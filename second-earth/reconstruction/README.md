@@ -58,3 +58,8 @@ See [world_state.py](world_state.py), [test_world_state.py](test_world_state.py)
 ## Quest 007 — First persistent scene
 
 See `persistent_scene.py`, `test_persistent_scene.py`, and `scene-007-reference.json`. This deterministic synthetic fixture contains eight stable objects and two distinct camera-view observation sets with shared visibility. Perception emits provenance-tagged proposals, a critic applies a confidence gate, and the integrator reuses Quest 006's persistent world-state fusion. JSON restoration and full replay are tested for deterministic equality. Camera observations are synthetic fixtures already expressed in the shared world frame; no image rendering, camera projection, depth inference, or vision model is included. See [Quest 007 implementation notes](../../docs/MACHX_SECOND_EARTH_QUEST_007_FIRST_PERSISTENT_SCENE_2026-11-28.md).
+
+
+## Quest 008 — Living World: gravity and collisions
+
+See `physics.py`, `living_world.py`, and `test_physics.py`. This isolated deterministic reference engine adds fixed-step semi-implicit Euler integration, constant gravity along -Y, a flat ground plane, and vertical contacts between axis-aligned boxes with overlapping X/Z footprints. The two-crate drop experiment is reproducible and uses explicit SI inputs. It does not modify Quest 006/007 persistence or infer physical properties from scene materials. Rotation, friction, sloped surfaces, fluids, and general 3D collision normals are not implemented. See [Quest 008 implementation notes](../../docs/MACHX_SECOND_EARTH_QUEST_008_LIVING_WORLD_2026-11-28.md).
