@@ -27,6 +27,18 @@ class Quest009EcosystemTests(unittest.TestCase):
     def test_reference_experiment_is_deterministic(self):
         self.assertEqual(run_reference_experiment(), run_reference_experiment())
 
+    def test_every_reference_step_closes_budget_and_keeps_stores_nonnegative(self):
+        experiment = run_reference_experiment()
+        for record in experiment["steps"]:
+            budget = record["budget"]
+            state = record["state"]
+            self.assertLessEqual(
+                abs(budget["balance_residual_m3"]), BALANCE_TOLERANCE_M3
+            )
+            self.assertGreaterEqual(state["soil_water_m3"], 0.0)
+            self.assertGreaterEqual(state["surface_water_m3"], 0.0)
+            self.assertGreaterEqual(state["biomass_kg"], 0.0)
+
     def test_water_budget_closes_with_internal_infiltration_transfer(self):
         state = EcosystemState(0.004, 0.001, 0.1)
         next_state, budget = step_ecosystem(
