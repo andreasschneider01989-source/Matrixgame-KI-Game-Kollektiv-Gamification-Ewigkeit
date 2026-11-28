@@ -37,6 +37,23 @@ class Quest008PhysicsTests(unittest.TestCase):
         )
         self.assertTrue(any(event["type"] == "box_contact" for event in world.events))
 
+    def test_ground_supported_stack_does_not_sink_or_drift(self):
+        world = reference_drop_world()
+        world.step(240)
+        lower = world.bodies["lower-crate"]
+        upper = world.bodies["upper-crate"]
+
+        self.assertGreaterEqual(
+            lower.position_m[1] - lower.half_extents_m[1],
+            world.ground_y_m - 1e-12,
+        )
+        self.assertAlmostEqual(lower.position_m[1], 0.5, places=10)
+        self.assertAlmostEqual(lower.velocity_m_s[1], 0.0, places=10)
+        self.assertGreaterEqual(
+            upper.position_m[1] - lower.position_m[1], 1.0 - 1e-10
+        )
+        self.assertAlmostEqual(upper.velocity_m_s[1], 0.0, places=10)
+
     def test_reference_experiment_is_reproducible(self):
         first = run_reference_drop()
         second = run_reference_drop()
