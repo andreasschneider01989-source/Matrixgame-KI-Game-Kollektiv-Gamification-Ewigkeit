@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "second-earth-scene-007-seed-42",
+  "status": "SYNTHETIC_REFERENCE_SCENE",
+  "seed": 42,
+  "coordinate_frame": "shared_world_xyz_metres",
+  "camera_views": [
+    {
+      "view_id": "camera-front",
+      "position_m": [0.0, 4.0, -8.0],
+      "visible_object_ids": ["tree-001", "tree-002", "rock-001", "water-001", "flower-001"]
+    },
+    {
+      "view_id": "camera-side",
+      "position_m": [14.0, 4.0, 4.0],
+      "visible_object_ids": ["tree-002", "rock-001", "water-001", "hill-001", "boulder-002", "grass-001"]
+    }
+  ],
+  "object_count": 8,
+  "object_ids": [
+    "tree-001",
+    "tree-002",
+    "rock-001",
+    "water-001",
+    "hill-001",
+    "flower-001",
+    "boulder-002",
+    "grass-001"
+  ],
+  "caveat": "Camera observations are synthetic fixtures with known world coordinates. No image rendering, camera projection, depth estimation, or computer-vision inference is implemented."
+}
