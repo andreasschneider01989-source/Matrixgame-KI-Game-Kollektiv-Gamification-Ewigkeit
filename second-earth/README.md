@@ -28,7 +28,8 @@ The JSON output records the config, policy parameters, seed range, model version
 - **Scientific council:** currently represented by three transparent rule policies; future LLMs may propose hypotheses or policies but must not directly mutate world state.
 - **LUMINI:** records the experiment manifest, evidence status, limitations, and next quest.
 - **3D adapter:** not implemented in this slice. A later adapter can map approved world-state snapshots to Minecraft Java or Luanti.
-- **Gaia Earth Lab:** existing water-cycle models remain the candidate hydrology module; this toy biomass/food model does not duplicate or replace them.
+- **Gaia Earth Lab / hydrology inventory:** the archived Earth Simulator 0.1 contains normalized soil-moisture and evaporation proxies, but its own specification lists runoff, groundwater, infiltration physics and a full water balance as omissions. It is not a reusable executable hydrology module.
+- **Quest 009 ecology:** adds a separate deterministic soil/surface-water budget with explicit rainfall, infiltration, runoff, drainage and evapotranspiration terms, plus a bounded plant-growth proxy. It remains a toy reference model, not a calibrated hydrology or ecology forecast.
 
 ## Next acceptance gate
 1. Python tests pass.
