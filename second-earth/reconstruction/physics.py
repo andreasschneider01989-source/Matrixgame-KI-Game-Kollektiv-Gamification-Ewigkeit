@@ -12,6 +12,7 @@ import math
 
 
 Vector3 = tuple[float, float, float]
+GROUND_CONTACT_TOLERANCE_M = 1e-10
 
 
 def _finite_vector(value: Vector3, name: str) -> None:
@@ -79,7 +80,18 @@ class PhysicsWorld:
 
             self._resolve_ground_contacts()
             self._resolve_vertical_box_contacts()
+            # Box positional correction must not push a ground-supported body
+            # through the ground plane. The next step starts from valid support.
+            self._resolve_ground_contacts()
             self.step_count += 1
+
+    def _is_ground_supported(self, body: RigidBox) -> bool:
+        """Whether the ground currently supports this body against downward motion."""
+        bottom_y = body.position_m[1] - body.half_extents_m[1]
+        return (
+            bottom_y <= self.ground_y_m + GROUND_CONTACT_TOLERANCE_M
+            and body.velocity_m_s[1] <= 0.0
+        )
 
     def _resolve_ground_contacts(self) -> None:
         for body_id in sorted(self.bodies):
@@ -112,10 +124,17 @@ class PhysicsWorld:
                 if overlap_x <= 0 or overlap_y <= 0 or overlap_z <= 0:
                     continue
 
-                # Quest 008 resolves only the vertical contact axis.
+                # Quest 008 resolves only the vertical contact axis. A body
+                # resting on the ground acts as an immovable support on this axis.
                 normal = 1.0 if by >= ay else -1.0
-                inv_a, inv_b = 1.0 / first.mass_kg, 1.0 / second.mass_kg
+                inv_a = 0.0 if self._is_ground_supported(first) else 1.0 / first.mass_kg
+                inv_b = 0.0 if self._is_ground_supported(second) else 1.0 / second.mass_kg
                 inv_sum = inv_a + inv_b
+                if inv_sum <= 0.0:
+                    # Both bodies are constrained by the ground; this simplified
+                    # vertical-only solver cannot resolve their lateral overlap.
+                    continue
+
                 correction = overlap_y / inv_sum
                 first.position_m = (ax, ay - normal * correction * inv_a, az)
                 second.position_m = (bx, by + normal * correction * inv_b, bz)
