@@ -53,3 +53,8 @@ See [world_state.py](world_state.py), [test_world_state.py](test_world_state.py)
 - Physics properties remain attached to material IDs from the Materials Lab, not inferred from color alone.
 - Agent proposals are not promoted to world rules until validated and human-approved.
 - Optimize multiple objectives: geometric fidelity, material fidelity, buildability, cost, time and playability. Keep the Pareto trade-offs visible rather than hiding them in one opaque score.
+
+
+## Quest 007 — First persistent scene
+
+See `persistent_scene.py`, `test_persistent_scene.py`, and `scene-007-reference.json`. This deterministic synthetic fixture contains eight stable objects and two distinct camera-view observation sets with shared visibility. Perception emits provenance-tagged proposals, a critic applies a confidence gate, and the integrator reuses Quest 006's persistent world-state fusion. JSON restoration and full replay are tested for deterministic equality. Camera observations are synthetic fixtures already expressed in the shared world frame; no image rendering, camera projection, depth inference, or vision model is included. See [Quest 007 implementation notes](../../docs/MACHX_SECOND_EARTH_QUEST_007_FIRST_PERSISTENT_SCENE_2026-11-28.md).
