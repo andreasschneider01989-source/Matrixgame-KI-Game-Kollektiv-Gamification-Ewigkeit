@@ -116,8 +116,10 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 - Added an isolated fixed-seed benchmark harness in `benchmarks/boulderdash/BoulderDashSimulationBenchmark.java`.
 - Reports per-run nanoseconds per environment tick and median; reports per-thread allocated bytes when supported by the JVM.
 - Verifies exact entity projection rebuild accounting and identical final-state fingerprints across repeated runs.
-- Default local profile: 5,000 warm-up ticks, 20,000 measured ticks, 5 repetitions.
-- CI runs the same full profile without timing thresholds. Timing is evidence tied to the runner environment, not a universal performance guarantee.
+- Default local and CI profile: 5,000 warm-up ticks, 20,000 measured ticks, 5 repetitions.
+- First Ubuntu / Temurin Java 17.0.21+2 reference: median 4,448 ns/tick and 20,376 allocated bytes/tick; observed time range 3,659–5,007 ns/tick.
+- All five final-state fingerprints matched; each run recorded 25,001 entity rebuilds (one initial plus one per tick).
+- This is a first baseline, not a before/after comparison or speedup claim. Timing is runner-specific.
 - Draft PR #120; Issue #120. No gameplay or physics changes.
 
 See `docs/BOULDERDASH_Q84_1_SIMULATION_BENCHMARK.md`.
@@ -148,7 +150,7 @@ See `docs/PERSONAL_FUTURE_QUEST_ARCHITECTURE.md`.
 
 1. Keep PR #112 → #114 → #118 → #119 in the editor/simulation chain; review PRs #120 (benchmark) and #121 (future-quest architecture) as separate follow-ons from #119. Keep all Draft; do not merge without approval.
 2. Phase 3, Phase 2F, and Phase 2G automated Java 17 regressions are green.
-3. Q84.1 now provides a repeatable baseline for tick duration, allocation pressure, deterministic state, and entity-index rebuild counts.
+3. Q84.1 has a first recorded baseline (4,448 ns/tick median; 20,376 bytes/tick on the documented runner). Next, compare any candidate optimization against this exact fixed-seed profile before claiming improvement.
 4. Schedule Windows GUI verification of editor layout, file dialogs, fill preview, rectangle drag-selection, transform preview, keyboard focus, and existing zoom/pan when ready.
 5. Next packaging increment: create a reproducible Eclipse import package and JAR build workflow, keeping Java 22 local compatibility distinct from the Java 17 CI baseline.
 6. Build Personal Future Quest as a separate offline-first module with synthetic tests before connecting any personal data.
