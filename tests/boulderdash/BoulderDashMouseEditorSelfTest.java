@@ -173,6 +173,8 @@ public final class BoulderDashMouseEditorSelfTest {
         check(rectangleEditor.selectRectangle(1, 1, 2, 1), "select marker-containing rectangle");
         check(!rectangleEditor.copySelection(), "copy rejects unique player marker");
         check(rectangleEditor.selectRectangle(3, 3, 4, 4), "select move source rectangle");
+        check(!rectangleEditor.pasteClipboardAt(2, 1),
+                "paste cannot overwrite the unique player marker");
         List<String> beforeMove = rectangleEditor.buildDefinition().rows();
         check(rectangleEditor.moveSelectionTo(5, 4), "move selected rectangle");
         List<String> afterMove = rectangleEditor.buildDefinition().rows();
@@ -186,6 +188,14 @@ public final class BoulderDashMouseEditorSelfTest {
         check(afterMove.stream().mapToInt(row -> (int) row.chars().filter(ch -> ch == 'P').count()).sum() == 1
                         && afterMove.stream().mapToInt(row -> (int) row.chars().filter(ch -> ch == 'E').count()).sum() == 1,
                 "rectangle operations preserve exactly one player and one exit marker");
+        check(rectangleEditor.moveSelectionTo(6, 3), "move supports overlapping source and destination rectangles");
+        List<String> afterOverlap = rectangleEditor.buildDefinition().rows();
+        check(rectangleEditor.undo(), "undo overlapping move in one step");
+        check(rectangleEditor.buildDefinition().rows().equals(afterMove),
+                "undo restores the complete pre-overlap grid");
+        check(rectangleEditor.redo(), "redo overlapping move");
+        check(rectangleEditor.buildDefinition().rows().equals(afterOverlap),
+                "redo reapplies overlapping move");
 
         LevelEditorPanel historyEditor = new LevelEditorPanel(model, () -> { });
         for (int i = 0; i < 105; i++) {
