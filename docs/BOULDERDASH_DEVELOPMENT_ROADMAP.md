@@ -26,10 +26,10 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 2D | Bounded editor undo/redo history | Draft PR #111; latest regression run passed |
 | 2E | Transactional brush strokes and editor affordances | Implemented in draft PR #112; Phase 2E CI passed |
 | 3 | Single-pass entity synchronization in simulation | Implemented in draft PR (Issue #113); CI pending |
-| 2F | Previewable connected-region fill | Implemented in Draft PR #117; Java 17 push and PR regressions pending |
+| 2F | Previewable connected-region fill | Implemented in Draft PR #117; Java 17 push and PR regressions passed |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
-**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113 → #117.  
+**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113 → #116.  
 Do not merge draft pull requests without explicit user approval.
 
 ## 3. Verified automated validation
@@ -118,11 +118,10 @@ See `docs/BOULDERDASH_PHASE_2F_REGION_FILL.md`.
 - Never claim a desktop GUI test was performed unless it actually was.
 - Do not merge draft PRs without explicit approval.
 
-## 9. Next actions
+## 10. Next actions
 
-1. Confirm Phase 2E workflow trigger cleanup with refreshed PR runs.
-2. Keep PR #112 stacked on PR #111 and in Draft.
-3. Validate Phase 3 single-pass entity synchronization with the focused Java 17 workflow and PR checks.
-4. Continue with Phase 2F region-fill editor work in its separate stacked PR.
-5. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
-6. Schedule Windows GUI verification when ready; connector-based GitHub work does not require a new login.
+1. Confirm Phase 2F Java 17 push and PR regression runs pass.
+2. Confirm Phase 3 single-pass entity synchronization remains green on its PR merge ref.
+3. Keep all stacked pull requests in Draft until predecessors are reviewed and desktop verification is scheduled.
+4. Prepare a reproducible Eclipse import package and JAR build workflow after editor behavior stabilizes.
+5. Perform Windows GUI verification of fill preview, mouse interaction, zoom/pan, and keyboard focus when ready.
