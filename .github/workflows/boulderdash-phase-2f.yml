@@ -1,0 +1,39 @@
+name: BoulderDash Phase 2F Region Fill
+
+on:
+  push:
+    branches: [ feature/boulderdash-phase-2f-region-fill ]
+    paths:
+      - 'MatrixgameBoulderDash.java'
+      - 'src/boulderdash/**'
+      - 'tests/boulderdash/**'
+      - 'docs/BOULDERDASH_PHASE_2F_REGION_FILL.md'
+      - '.github/workflows/boulderdash-phase-2f.yml'
+
+jobs:
+  editor-region-fill-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /MatrixgameBoulderDash.java
+            /src/boulderdash/
+            /tests/boulderdash/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile application and regression suites
+        run: |
+          mkdir -p build/boulderdash
+          javac -encoding UTF-8 -d build/boulderdash MatrixgameBoulderDash.java src/boulderdash/LevelDefinition.java src/boulderdash/LevelEditorPanel.java tests/boulderdash/MatrixgameBoulderDashSelfTest.java tests/boulderdash/LevelDefinitionSelfTest.java tests/boulderdash/BoulderDashLevelIntegrationSelfTest.java tests/boulderdash/BoulderDashMouseEditorSelfTest.java
+      - name: Run simulation core tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.MatrixgameBoulderDashSelfTest
+      - name: Run JSON regression tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.LevelDefinitionSelfTest
+      - name: Run model integration tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashLevelIntegrationSelfTest
+      - name: Run editor region-fill regression tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashMouseEditorSelfTest
