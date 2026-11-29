@@ -28,7 +28,8 @@ public final class MatrixgameBoulderDashSelfTest {
         MatrixgameBoulderDash.GameModel m=new MatrixgameBoulderDash.GameModel(
                 new MatrixgameBoulderDash.GameConfig(12,10,9L,0.0,4,3,2,130,false));
         int rocks=0, gems=0;
-        for (MatrixgameBoulderDash.Tile[] row:m.map) for (MatrixgameBoulderDash.Tile tile:row) {
+        for (int y=1;y<m.height-1;y++) for (int x=1;x<m.width-1;x++) {
+            MatrixgameBoulderDash.Tile tile=m.map[y][x];
             if (tile==MatrixgameBoulderDash.Tile.ROCK) rocks++;
             if (tile==MatrixgameBoulderDash.Tile.GEM) gems++;
         }
