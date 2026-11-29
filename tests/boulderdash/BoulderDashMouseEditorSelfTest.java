@@ -24,20 +24,34 @@ public final class BoulderDashMouseEditorSelfTest {
         check(editor.paintCell(2, 1), "move player start");
         check(editor.buildDefinition().rows().get(1).charAt(1) == '.', "old player start cleared");
         check(editor.buildDefinition().rows().get(1).charAt(2) == 'P', "new player start written");
+        check(editor.canUndo(), "player move is undoable");
+        check(editor.undo(), "undo player move");
+        check(editor.buildDefinition().rows().get(1).charAt(1) == 'P', "undo restores old player position");
+        check(editor.redo(), "redo player move");
+        check(editor.buildDefinition().rows().get(1).charAt(2) == 'P', "redo restores new player position");
 
         editor.selectTool("Ausgang");
         check(editor.paintCell(8, 6), "move exit");
         check(editor.buildDefinition().rows().get(1).charAt(8) == '.', "old exit cleared");
         check(editor.buildDefinition().rows().get(6).charAt(8) == 'E', "new exit written");
+        check(editor.undo(), "undo exit move");
+        check(editor.buildDefinition().rows().get(1).charAt(8) == 'E', "undo restores old exit");
+        check(editor.redo(), "redo exit move");
+        check(editor.buildDefinition().rows().get(6).charAt(8) == 'E', "redo restores new exit");
 
         editor.selectTool("Edelstein");
         check(editor.paintCell(4, 4), "paint gem");
         check(editor.countGems() == 2, "gem counter follows draft");
+        check(editor.undo(), "undo gem paint");
+        check(editor.countGems() == 1, "undo restores gem count");
+        check(editor.redo(), "redo gem paint");
+        check(editor.countGems() == 2, "redo restores gem count");
         check(editor.validateDraft(), "valid draft accepted");
         check(editor.applyDraft(), "valid draft applied");
         check(model.width == 10 && model.height == 8, "model dimensions preserved");
         check((int) model.player.x == 2 && (int) model.player.y == 1, "model player updated");
         check(model.map[4][4] == MatrixgameBoulderDash.Tile.GEM, "new gem applied");
+        check(!editor.canUndo() && !editor.canRedo(), "successful apply resets draft history");
 
         editor.selectTool("Fels");
         check(!editor.paintCell(0, 3), "boundary is immutable");
