@@ -53,7 +53,7 @@ public final class BoulderDashMouseEditorSelfTest {
         check(model.map[5][8] != MatrixgameBoulderDash.Tile.ROCK,
                 "invalid draft never mutates runtime model");
 
-        System.out.println("BoulderDash mouse editor self-tests: 14 passed.");
+        System.out.println("BoulderDash mouse editor self-tests completed successfully.");
     }
 
     private static void check(boolean value, String label) {
