@@ -26,7 +26,7 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 2D | Bounded editor undo/redo history | Draft PR #111; latest regression run passed |
 | 2E | Transactional brush strokes and editor affordances | Implemented in draft PR #112; Phase 2E CI passed |
 | 3 | Single-pass entity synchronization in simulation | Implemented in Draft PR #114; Java 17 push and PR regression passed |
-| 2F | Previewable connected-region fill | Planned in Issue #115; separate stacked PR in progress |
+| 2F | Previewable connected-region fill | Draft PR #118 open; clean-base Java 17 CI running |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
 **Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113 → #116.  
