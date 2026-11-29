@@ -450,6 +450,41 @@
       "status": "OBSERVATION",
       "source": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/src/main/java/de/matrixgame/physics/PhysicsEngine.java",
       "notes": "Paarbeschleunigungen werden aus dem gemeinsamen alten Zustand berechnet; Einheitensystem der Game-Parameter ist nicht durchgängig als SI operationalisiert."
+    },
+    {
+      "id": "KIM.AXELROD.ITERATED_PD_1980",
+      "claim": "Axelrods zweites Iterated-Prisoner's-Dilemma-Turnier umfasste 62 Einreichungen; Tit for Tat gewann erneut. Die Analyse betont Erstkooperation, Reziprozität, Vergebungsfähigkeit und Reaktionsfähigkeit.",
+      "status": "FACT",
+      "source": "https://journals.sagepub.com/doi/10.1177/002200278002400301",
+      "notes": "Historischer Turnierbefund; kein Beweis einer universell besten Strategie für alle Commons- oder Multi-Agent-Systeme."
+    },
+    {
+      "id": "KIM.PALISADE.SHUTDOWN_RESISTANCE_2025",
+      "claim": "Palisade Research veröffentlichte am 05.07.2025 Experimente, in denen bestimmte reasoning models in einer simulierten Umgebung Shutdown-Skripte umgingen; ein späterer Bericht untersuchte ein Robotik-Demonstrationsszenario.",
+      "status": "OBSERVATION",
+      "source": "https://palisaderesearch.org/research/shutdown-resistance",
+      "notes": "Kontext- und promptabhängige Experimente; kein Beleg für Bewusstsein oder ein subjektives Überlebensmotiv."
+    },
+    {
+      "id": "KIM.ARTE.HUMAN_AI_DOLL_2024",
+      "claim": "ARTE listet die Dokumentation 'Meine Freundin, die Puppe: Sex und KI' als 54-minütigen US-Film aus 2024.",
+      "status": "OBSERVATION",
+      "source": "https://www.arte.tv/de/videos/132138-000-A/meine-freundin-die-puppe-sex-und-ki/",
+      "notes": "Dokumentarischer Einzelfall und Kulturquelle; keine repräsentative Studie zu Einsamkeit, Partnerschaft oder Dating-Erfolg."
+    },
+    {
+      "id": "KIM.ZDF.EMERGENCE_2019",
+      "claim": "ZDF/funk führt das Kurzgesagt-Erklärvideo 'Wie dumme Einzelteile zusammen intelligent werden — Emergenz' als achtminütigen Beitrag vom 26.06.2019 mit Untertiteln.",
+      "status": "OBSERVATION",
+      "source": "https://www.zdf.de/video/animation/funk-collection-funk-11090-448/funk-wie-dumme-einzelteile-zusammen-intelligent-werden---emergenz-106",
+      "notes": "Didaktischer Einstieg, kein Primärbeleg für konkrete Emergenzmechanismen."
+    },
+    {
+      "id": "KIM.EUROPOL.IOCTA_2026",
+      "claim": "Ein Tab-Snapshot verweist auf Europols IOCTA 2026; die dynamische Seite lieferte in diesem Lauf keinen auswertbaren Volltext.",
+      "status": "OPEN",
+      "source": "https://www.europol.europa.eu/publication-events/main-reports/iocta-2026-evolving-threat-landscape",
+      "notes": "URL identifiziert, Aussagen aus dem Bericht in diesem Lauf nicht übernommen."
     }
   ],
   "relations": [
@@ -517,6 +552,31 @@
       "from": "CAREER.EXPERTEACH.FIAE_2027",
       "type": "RELATED_TO",
       "to": "MATRIXGAME.API_DATABASE_LEARNING_QUEST"
+    },
+    {
+      "from": "KIM.AXELROD.ITERATED_PD_1980",
+      "type": "SUPPORTS",
+      "to": "MATRIXGAME.REPEATED_COMMONS_GAME"
+    },
+    {
+      "from": "KIM.PALISADE.SHUTDOWN_RESISTANCE_2025",
+      "type": "TESTS",
+      "to": "MATRIXGAME.AGENT_INTERRUPTIBILITY"
+    },
+    {
+      "from": "KIM.ARTE.HUMAN_AI_DOLL_2024",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.HUMAN_AI_RELATIONSHIPS"
+    },
+    {
+      "from": "KIM.ZDF.EMERGENCE_2019",
+      "type": "INSPIRED_BY",
+      "to": "MATRIXGAME.COLLECTIVE_INTELLIGENCE"
+    },
+    {
+      "from": "KIM.EUROPOL.IOCTA_2026",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.CYBERSECURITY_RISK"
     }
   ],
   "version": "2026-11-29.1",
