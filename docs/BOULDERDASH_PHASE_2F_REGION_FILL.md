@@ -1,6 +1,6 @@
 # BoulderDash Phase 2F — Previewable connected-region fill
 
-**Branch:** `feature/boulderdash-phase-2f-region-fill`  
+**Branch:** `feature/boulderdash-phase-2f-region-fill-final`  
 **Depends on:** Phase 2E transactional brush strokes and Phase 3 simulation baseline  
 **Issue:** #115
 
@@ -36,4 +36,4 @@ The fill operation modifies only the local editor draft. It does not mutate the 
 
 ## Validation
 
-A focused Java 17 workflow compiles the full Swing application and runs simulation, JSON, model-integration, and editor regression suites. Windows mouse/hover rendering remains pending.
+A focused Java 17 pull-request workflow compiles the full Swing application and runs simulation, JSON, model-integration, and editor regression suites. The current PR merge-ref run passed. Windows mouse/hover rendering remains pending.
