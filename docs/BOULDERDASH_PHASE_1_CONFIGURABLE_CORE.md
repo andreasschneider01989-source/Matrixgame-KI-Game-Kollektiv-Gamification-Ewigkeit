@@ -44,3 +44,20 @@ GitHub Actions compiles the game and test harness with Java 17 and executes the 
 - STABLE MODE: keep current controls and analysis projection working.
 - EXPLORATORY MODE: implement new mechanics behind explicit configuration or separate modules.
 - INTEGRATION MODE: merge only after reproducible tests and review.
+
+## Run locally
+
+Compile and launch the Swing game from the repository root:
+
+```powershell
+mkdir build\boulderdash
+javac -d build\boulderdash MatrixgameBoulderDash.java
+java -cp build\boulderdash matrixgame.boulderdash.MatrixgameBoulderDash
+```
+
+Run the dependency-free regression checks:
+
+```powershell
+javac -d build\boulderdash MatrixgameBoulderDash.java tests\boulderdash\MatrixgameBoulderDashSelfTest.java
+java -Djava.awt.headless=true -cp build\boulderdash matrixgame.boulderdash.MatrixgameBoulderDashSelfTest
+```
