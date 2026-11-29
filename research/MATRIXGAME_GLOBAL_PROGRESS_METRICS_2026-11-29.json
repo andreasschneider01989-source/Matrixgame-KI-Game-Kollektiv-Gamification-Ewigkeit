@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "snapshot_id": "MATRIXGAME_GLOBAL_PROGRESS_METRICS_2026-11-29",
-  "as_of": "2026-11-29T16:44:17+01:00",
+  "as_of": "2026-11-29T17:11:35+01:00",
   "comparison_window": {
     "from": "2026-11-22",
     "to": "2026-11-29"
@@ -16,18 +16,37 @@
     "branch": "research/weekly-brief-2026-11-29",
     "generated_by": "AI-assisted research workflow",
     "human_approval": "pending",
-    "browser_live_tabs": "unavailable in this run; 2026-11-27 public metadata snapshot reviewed",
+    "browser_live_tabs": "unavailable in this run; 2026-11-27 public metadata snapshot reviewed; two specific public video transcripts were reviewed",
     "private_google_drive": "not accessed",
     "external_llm_queries": "none",
     "private_social_content": "excluded",
     "source_policy": "Prefer primary/institutional sources; distinguish event date, publication date, data period, estimate, forecast, model and fiction.",
-    "jobs_checked_on": "2026-11-29"
+    "jobs_checked_on": "2026-11-29",
+    "public_video_transcripts_reviewed": [
+      {
+        "video_id": "o_Hf1kVo23c",
+        "title": "What If YOU Were Born on a Generation Ship?",
+        "published_at": "2026-11-25",
+        "language": "en",
+        "status": "TRANSCRIPT_REVIEWED",
+        "evidence_type": "creator scenario; not scientific feasibility evidence"
+      },
+      {
+        "video_id": "LEENEFaVUzU",
+        "title": "The Last Human – A Glimpse Into The Far Future",
+        "published_at": "2022-06-28",
+        "language": "en",
+        "status": "TRANSCRIPT_REVIEWED",
+        "evidence_type": "long-term thought experiment; assumptions not forecasts"
+      }
+    ],
+    "playlist_live_metadata": "not verified: direct playlist pages unavailable; one candidate ID surfaced but ownership/replacement unresolved"
   },
   "metrics": [
     {
       "id": "AI.METR.TH2_HORIZON_DOUBLING_2026_11_20",
       "label": "Verdopplungszeit des Agenten-Aufgabenhorizonts",
-      "value": 3.6,
+      "value": 3.61,
       "unit": "Monate",
       "period": "METR kombinierte Testreihe TH1.1 + TH2; Veröffentlichung 2026-11-20",
       "evidence_status": "OBSERVATION",
@@ -38,7 +57,7 @@
         "published_at": "2026-11-20",
         "license": "not checked"
       },
-      "uncertainty_notes": "Benchmark- und Aufgabenfamilien-spezifisch; kein Moore's Law und kein Maß allgemeiner Berufsfähigkeit. METR berichtet keine starke Beschleunigung oder Verlangsamung des eigenen MCI."
+      "uncertainty_notes": "95-%-Konfidenzintervall 2.08–4.94 Monate für TH1.1+TH2. Separates TH2-verifizierbares Teilset: 1.65 Monate (95-%-KI 0.79–3.99), aber verrauscht; Task- und Datenfenster-spezifisch, kein allgemeines Moore's Law."
     },
     {
       "id": "AI.METR.TH2_VERIFIABLE_HORIZON_2026_11_20",
@@ -71,7 +90,7 @@
         "published_at": "November 2026",
         "license": "not checked"
       },
-      "uncertainty_notes": "Ein Monitor und ein überwachter Agent; Unterschiede hängen von Angriffsgenerierung und Optimierungsgrad ab. Kein allgemeiner Fehlerratenbereich für alle Systeme."
+      "uncertainty_notes": "AISI-Blog: 0.2 % (basic prompting) bis 23 % (optimiertes transcript editing). arXiv-Abstract: 6.4–23 % zwischen Methoden bei höchster beobachteter Optimierung; 0.5–20.8 % über Optimierungsstufen eines RL-Laufs. Ein ex-production GPT-5.4-Monitor und ein Qwen-3.8-27B-Agent; synthetische Transkripte sind Proxy, keine Deployment-Rate."
     },
     {
       "id": "AI.ACT.ARTICLE50_LEGACY_SYSTEM_DEADLINE_2026_12_02",
@@ -103,7 +122,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "Codezeilen ohne Leer- und Kommentarzeilen; formale Prüfung der Aussagen ist von menschlicher Aufarbeitung und Clay-Preisentscheidung zu trennen."
+      "uncertainty_notes": "299,902 Codezeilen in der lesbaren Fassung. MIT dokumentiert Kernel-/Vergleichsprüfungen. Fünf Hauptaussagen: RH plus vier Aussagen zu Dirichlet-L-Funktionen; Mathlib-Versionsäquivalenz zwischen Challenge und Kurzfassung nicht vollständig formal bewiesen."
     },
     {
       "id": "MATH.RH.LEAN_COMPACT_CODE_LINES_2026_11_25",
@@ -119,7 +138,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "Codezeilen ohne Leer- und Kommentarzeilen; die kleinere Codebasis erleichtert Prüfung, ersetzt aber keine verständliche mathematische Exposition."
+      "uncertainty_notes": "76,149 Codezeilen in der kompakten Fassung. Fünf Hauptaussagen: RH plus vier Aussagen zu Dirichlet-L-Funktionen; keine pauschale Formalisierung aller möglichen GRH-Verallgemeinerungen."
     },
     {
       "id": "ENERGY.IEA.HORMUZ_OIL_LOSS_2026_11",
@@ -335,33 +354,33 @@
       "label": "Fusionsenergie eines NIF-Schusses mit abgestuftem Dotierungsprofil",
       "value": 8.6,
       "unit": "MJ",
-      "period": "Experiment 2025-04-07; Fachartikel veröffentlicht 2026-11-24",
+      "period": "Paper veröffentlicht 2026-11-24; zugrunde liegender Schusszeitpunkt im geprüften Abstract nicht spezifiziert",
       "evidence_status": "OBSERVATION",
       "new_since_last_brief": true,
       "source": {
         "publisher": "Physical Review Letters",
-        "url": "https://doi.org/10.1103/PhysRevLett.137.215002",
+        "url": "https://doi.org/10.1103/2jhg-pclg",
         "published_at": "2026-11-24",
         "event_date": "2025-04-07",
         "license": "not checked"
       },
-      "uncertainty_notes": "Target-Ertrag, nicht Netto-Strom der Gesamtanlage; Target-Gain rund 4,1."
+      "uncertainty_notes": "8.6 MJ Fusionsenergie, Target-Gain etwa 4.1 und Ionentemperatur 20.1 keV laut Paper. Target-Gain ist nicht Netto-Strom der Gesamtanlage; Energiebedarf und Wandsteckdosenverluste sind separat."
     },
     {
       "id": "FUSION.ITER.VACUUM_VESSEL_MODULES_2026_11_26",
       "label": "Installierte ITER-Vakuumgefäß-Segmentmodule",
       "value": 7,
       "unit": "von 9 Modulen",
-      "period": "2026-11-26",
+      "period": "Montageoperation 2026-11-25 bis 2026-11-26; ITER-Mitteilung 2026-11-27",
       "evidence_status": "OBSERVATION",
       "new_since_last_brief": true,
       "source": {
         "publisher": "ITER Organization",
-        "url": "https://www.iter.org/node/20665/iter-vacuum-vessel-assembly-7th-sector-module-installed",
+        "url": "https://www.iter.org/iter-installs-seventh-sector-module-its-tightest-lift-yet",
         "published_at": "2026-11-26",
         "license": "not checked"
       },
-      "uncertainty_notes": "Montagefortschritt; kein Nachweis von Plasma-Betrieb oder Netto-Stromerzeugung."
+      "uncertainty_notes": "7 von 9 Segmentmodulen installiert; etwa 1,400 Tonnen, rund 5 cm seitliches Spiel. Montagefortschritt ist kein Nachweis von Fusionsbetrieb oder Netto-Strom."
     },
     {
       "id": "SPACE.BEPICOLOMBO.MERCURY_ORBIT_INSERTION_2026_11_21",
@@ -390,11 +409,11 @@
       "new_since_last_brief": true,
       "source": {
         "publisher": "FCC / Reuters / Space Law Journal",
-        "url": "https://spacelawjournal.com/fcc-spacex-starmind-million-satellite-licence/",
+        "url": "https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf",
         "published_at": "2026-11-25",
         "license": "not checked"
       },
-      "uncertainty_notes": "Zulassung betrifft Funk für Backup/Notfall-Telemetrie; Rechenleistung/Energieerzeugung sind nicht lizenziert oder demonstriert. Satelliten über 600 km erfordern einen finalen Trümmerplan."
+      "uncertainty_notes": "Maximal genehmigte Konstellation, nicht tatsächliche Deployment-Zahl. FCC grant in part/deferred in part; Funk nur für Backup-/Notfall-TT&C in Ka-Band; alternative Entsorgung über 600 km aufgeschoben; Fristen 2033/2035/2038/2040."
     },
     {
       "id": "KIM.YOUTUBE.PLAYLIST_COUNT_2026_11_08",
@@ -410,7 +429,7 @@
         "published_at": "2026-11-08",
         "license": "repository content"
       },
-      "uncertainty_notes": "Playlist-IDs und damalige Videozahlen sind gespeichert; Live-Inhalt, neue Videos und Transkripte konnten am 29.11. nicht aktualisiert werden."
+      "uncertainty_notes": "13 Einträge im KIM-Atlas, Metadatenstand 2026-11-08. Die ID PLY1XjePMcTb4 wirkt auffällig kurz und bleibt OPEN. Eine weitere öffentliche Suche lieferte PLfaNT9CeiUdLWomVyHDUecRNkox6vRmfO als Kandidat, aber keine Bestätigung von Eigentümerschaft oder Ersatz."
     },
     {
       "id": "KIM.BROWSER.TAB_SNAPSHOT_COUNT_2026_11_27",
@@ -426,7 +445,103 @@
         "published_at": "2026-11-27",
         "license": "repository content"
       },
-      "uncertainty_notes": "Tab-Metadaten vorhanden; vollständiger Seitenkontext, Transkripte und visuelle Details waren nicht lesbar."
+      "uncertainty_notes": "23 öffentliche Tab-URLs im Snapshot; Status metadata-only, Vollkontexte/Transkripte aus dem Snapshot nicht gelesen. In diesem Lauf wurden zwei konkrete öffentliche Video-Transkripte separat geprüft."
+    },
+    {
+      "id": "HPC.TOP500.LINE_SHINE_HPL_2026_11",
+      "label": "LineShine HPL-Leistung",
+      "value": 2198.4,
+      "unit": "PFlop/s",
+      "period": "TOP500 68. Ausgabe, veröffentlicht 2026-11-16",
+      "evidence_status": "FACT",
+      "new_since_last_brief": false,
+      "source": {
+        "publisher": "TOP500",
+        "url": "https://top500.org/lists/top500/2026/11/",
+        "published_at": "2026-11-16",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "Gemessener HPL-Rmax-Wert, nicht theoretische Peak-Leistung, nicht KI-Trainingsdurchsatz und kein allgemeines Compute-Maß."
+    },
+    {
+      "id": "HPC.TOP500.LINE_SHINE_POWER_2026_11",
+      "label": "LineShine Systemleistungsaufnahme laut TOP500",
+      "value": 42220,
+      "unit": "kW",
+      "period": "TOP500 68. Ausgabe, November 2026",
+      "evidence_status": "FACT",
+      "new_since_last_brief": false,
+      "source": {
+        "publisher": "TOP500",
+        "url": "https://top500.org/lists/top500/2026/11/",
+        "published_at": "2026-11-16",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "TOP500-Systemleistungsangabe; keine vollständige Standort-/Kühl-/Netz-PUE-Bilanz."
+    },
+    {
+      "id": "HPC.TOP500.JUPITER_HPL_2026_11",
+      "label": "JUPITER Booster HPL-Leistung",
+      "value": 1000,
+      "unit": "PFlop/s",
+      "period": "TOP500 68. Ausgabe, November 2026",
+      "evidence_status": "FACT",
+      "new_since_last_brief": false,
+      "source": {
+        "publisher": "TOP500",
+        "url": "https://top500.org/lists/top500/2026/11/",
+        "published_at": "2026-11-16",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "HPL-Rmax; Rang 5, erster europäischer Exascale-Eintrag. Nicht gleichbedeutend mit verfügbarer KI-Rechenkapazität."
+    },
+    {
+      "id": "HPC.TOP500.NEW_SYSTEMS_2026_11",
+      "label": "Neue Systeme in der TOP500-Novemberliste",
+      "value": 27,
+      "unit": "Systeme",
+      "period": "68. Ausgabe, November 2026",
+      "evidence_status": "FACT",
+      "new_since_last_brief": false,
+      "source": {
+        "publisher": "TOP500",
+        "url": "https://top500.org/news/top500-leadership-holds-steady-new-system-turnover-falls-historic-low/",
+        "published_at": "2026-11-16",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "5.4 % der Liste; niedrigster Wechsel seit Beginn der Rangliste. Bedeutet nicht, dass die gesamte Rechenleistung stagniert."
+    },
+    {
+      "id": "HEALTH.WHO.MEASLES_DOSE1_COVERAGE_2025",
+      "label": "Globale Masern-Impfabdeckung, erste Dosis",
+      "value": 84,
+      "unit": "%",
+      "period": "2025",
+      "evidence_status": "ESTIMATE",
+      "new_since_last_brief": true,
+      "source": {
+        "publisher": "WHO",
+        "url": "https://www.who.int/news/item/27-11-2026-historic-low-in-measles-deaths--but-immunization-gaps-threaten-progress",
+        "published_at": "2026-11-27",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "Globale WHO-Schätzung; Länder- und Bevölkerungsunterschiede bleiben groß."
+    },
+    {
+      "id": "HEALTH.WHO.MEASLES_DOSE2_COVERAGE_2025",
+      "label": "Globale Masern-Impfabdeckung, zweite Dosis",
+      "value": 77,
+      "unit": "%",
+      "period": "2025",
+      "evidence_status": "ESTIMATE",
+      "new_since_last_brief": true,
+      "source": {
+        "publisher": "WHO",
+        "url": "https://www.who.int/news/item/27-11-2026-historic-low-in-measles-deaths--but-immunization-gaps-threaten-progress",
+        "published_at": "2026-11-27",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "Globale WHO-Schätzung; die Lücke zur ersten Dosis ist für Ausbruchskontrolle relevant."
     }
   ],
   "claims": [
@@ -485,6 +600,41 @@
       "status": "OPEN",
       "source": "https://www.europol.europa.eu/publication-events/main-reports/iocta-2026-evolving-threat-landscape",
       "notes": "URL identifiziert, Aussagen aus dem Bericht in diesem Lauf nicht übernommen."
+    },
+    {
+      "id": "MATH.RH.LEAN_SCOPE_2026_11_29",
+      "claim": "Die veröffentlichte Lean-Entwicklung umfasst die Riemann-Hypothese und vier Aussagen zu Dirichlet-L-Funktionen; die Mathlib-Versionsäquivalenz zwischen Challenge- und Kurzfassung ist nicht vollständig formal nachgewiesen.",
+      "status": "OBSERVATION",
+      "source": "https://math.mit.edu/~drew/shortgrh/",
+      "notes": "MIT-Seite dokumentiert Kernel-/Vergleichsprüfungen; Clay-Seite zeigt weiter 'Active'. Formale Kernelprüfung, menschliche mathematische Aufarbeitung und Preisentscheidung getrennt behandeln."
+    },
+    {
+      "id": "KIM.JACOPIST.GENERATION_SHIP_2026_11_25",
+      "claim": "Das Video 'What If YOU Were Born on a Generation Ship?' entwirft ein 20.000-Personen-Szenario mit 96-jähriger Reise zu Alpha Centauri B.",
+      "status": "FICTION",
+      "source": "https://www.youtube.com/watch?v=o_Hf1kVo23c",
+      "notes": "Englisches Transkript geprüft. Keine vollständige technische Bilanz für Antrieb, Masse, Energie, Strahlenschutz, Wärme, Biosphäre, Genetik oder Ausfallraten; nicht als Machbarkeitsnachweis behandeln."
+    },
+    {
+      "id": "KIM.KURZGESAGT.LAST_HUMAN_2022_06_28",
+      "claim": "'The Last Human – A Glimpse Into The Far Future' nutzt Szenarioannahmen wie etwa eine Million Jahre mögliche Menschheitsdauer und 125 Millionen Geburten pro Jahr.",
+      "status": "MODEL",
+      "source": "https://www.youtube.com/watch?v=LEENEFaVUzU",
+      "notes": "Englisches Transkript geprüft. Annahmen sind keine Prognose; aktuelle UN-WPP-2024-Demografie separat verwenden."
+    },
+    {
+      "id": "PHYSICS.GRAVITYSIM.GEMINI_CLAMP_2026_11_29",
+      "claim": "GravityGemini begrenzt aufsummierte Beschleunigungskomponenten im inneren Paarlauf auf ±r/2, wobei r eine Länge und a eine Beschleunigung ist; die Begrenzung ist dimensionswidrig und kann Reihenfolgeabhängigkeit erzeugen.",
+      "status": "OBSERVATION",
+      "source": "GravitySim15082026.txt",
+      "notes": "Code-Review, kein neuer physikalischer Befund. Keine Java-Datei geändert; vor Änderung Referenztests und Erhaltungsgrößen messen."
+    },
+    {
+      "id": "KIM.YOUTUBE.PLAYLIST_CANDIDATE_2026_11_29",
+      "claim": "Eine öffentliche Suche nach 'Heiliges Hirn Matrixgame KI Game' lieferte den Kandidaten PLfaNT9CeiUdLWomVyHDUecRNkox6vRmfO; die Zuordnung als Nutzer-Playlist oder Ersatz einer bestehenden ID ist nicht bestätigt.",
+      "status": "OPEN",
+      "source": "https://www.youtube.com/playlist?list=PLfaNT9CeiUdLWomVyHDUecRNkox6vRmfO",
+      "notes": "Direkter Playlist-Abruf lieferte Cache miss; Kandidat nicht als verifiziert behandeln."
     }
   ],
   "relations": [
@@ -577,9 +727,49 @@
       "from": "KIM.EUROPOL.IOCTA_2026",
       "type": "RELATED_TO",
       "to": "MATRIXGAME.CYBERSECURITY_RISK"
+    },
+    {
+      "from": "HPC.TOP500.LINE_SHINE_HPL_2026_11",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.COMPUTE_EFFICIENCY"
+    },
+    {
+      "from": "HPC.TOP500.JUPITER_HPL_2026_11",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.GERMAN_HPC_ECOSYSTEM"
+    },
+    {
+      "from": "HEALTH.WHO.MEASLES_DOSE2_COVERAGE_2025",
+      "type": "SUPPORTS",
+      "to": "MATRIXGAME.PUBLIC_HEALTH_COMMONS"
+    },
+    {
+      "from": "MATH.RH.LEAN_SCOPE_2026_11_29",
+      "type": "SUPPORTS",
+      "to": "MATRIXGAME.FORMAL_VERIFICATION_PIPELINE"
+    },
+    {
+      "from": "KIM.JACOPIST.GENERATION_SHIP_2026_11_25",
+      "type": "INSPIRED_BY",
+      "to": "MATRIXGAME.INTERSTELLAR_SCENARIO"
+    },
+    {
+      "from": "KIM.KURZGESAGT.LAST_HUMAN_2022_06_28",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.FUTURE_DEMOGRAPHY"
+    },
+    {
+      "from": "PHYSICS.GRAVITYSIM.GEMINI_CLAMP_2026_11_29",
+      "type": "CHALLENGES",
+      "to": "MATRIXGAME.NEWTON_BASELINE"
+    },
+    {
+      "from": "CAREER.SOKABAU.FIAE_2027",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.JAVA_PORTFOLIO_QUEST"
     }
   ],
-  "version": "2026-11-29.1",
+  "version": "2026-11-29.2",
   "opportunities": [
     {
       "id": "CAREER.TELEKOM.FIAE_2027",
@@ -631,6 +821,26 @@
       "availability_status": "listed_open_at_check",
       "new_since_last_brief": false,
       "notes": "Direct application-development apprenticeship; not a Java-specific training."
+    },
+    {
+      "id": "CAREER.SOKABAU.FIAE_2027",
+      "employer": "Zusatzversorgungskasse des Baugewerbes AG (SOKA-BAU)",
+      "title": "Ausbildung Fachinformatiker:in Anwendungsentwicklung",
+      "location": "Rüsselsheim und/oder Wiesbaden, Hessen, Germany",
+      "start_date": "2027-08-01",
+      "contract": "Vollzeit-Ausbildung; 2 Jahre",
+      "requirements": "(Fach-)Abitur/Fachabitur; Java oder ABAP",
+      "monthly_compensation_eur_by_year": [
+        1335,
+        1729
+      ],
+      "compensation_basis": "Offizielle SOKA-BAU-Karriereseite; Brutto/Netto nicht gesondert bezeichnet",
+      "application_url": "https://soka-bau.homepagerecruiter.de/online-bewerbung/login/ausbildung-zum-zur-fachinformatiker-in-m-w-d-anwendungsentwicklung-3",
+      "employer_url": "https://www.sokabaukarriere.de/einstieg/ausbildung",
+      "checked_on": "2026-11-29",
+      "availability_status": "listed_open_at_check",
+      "new_since_last_brief": false,
+      "notes": "Zweijähriger direkter Anwendungsentwicklungsweg mit explizitem Java-/ABAP-Bezug; offizielle Karriereseite und Bewerbungsportal waren am Prüftag abrufbar."
     }
   ]
 }
