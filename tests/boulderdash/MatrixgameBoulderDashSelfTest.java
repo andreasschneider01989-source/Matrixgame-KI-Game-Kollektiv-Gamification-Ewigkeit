@@ -50,6 +50,30 @@ public final class MatrixgameBoulderDashSelfTest {
         check(m.performWait(),"wait should succeed");
         check(m.ticks==1 && m.player.age==age+1,"wait must advance exactly one turn and one age");
     }
+    private static void testEntityIndexSync() {
+        MatrixgameBoulderDash.GameModel m = emptyModel();
+        m.map[1][2] = MatrixgameBoulderDash.Tile.GEM;
+        m.rebuildEntities();
+        long before = m.entityRebuildCount;
+        check(m.performMove(1, 0), "move onto gem");
+        check(m.entityRebuildCount == before + 1,
+                "accepted player action rebuilds entity projection exactly once");
+        check(m.entities.stream().noneMatch(e -> e.type == MatrixgameBoulderDash.EntityType.GEM),
+                "collected gem is removed from entity projection");
+
+        m = emptyModel();
+        m.map[1][2] = MatrixgameBoulderDash.Tile.ROCK;
+        m.rebuildEntities();
+        check(m.performMove(1, 0), "push rock in open corridor");
+        check(m.map[2][3] == MatrixgameBoulderDash.Tile.ROCK,
+                "pushed rock receives its normal environment gravity step");
+        check(m.entities.stream().anyMatch(e -> e.type == MatrixgameBoulderDash.EntityType.ROCK
+                        && (int) e.x == 3 && (int) e.y == 2),
+                "rock entity projection matches post-tick grid");
+        check(m.entities.stream().noneMatch(e -> e.type == MatrixgameBoulderDash.EntityType.ROCK
+                        && (int) e.x == 2 && (int) e.y == 1),
+                "old rock entity position is absent");
+    }
     private static void testValidation() {
         boolean rejected=false;
         try { new MatrixgameBoulderDash.GameConfig(4,4,1L,0.5,0,0,0,130,false); }

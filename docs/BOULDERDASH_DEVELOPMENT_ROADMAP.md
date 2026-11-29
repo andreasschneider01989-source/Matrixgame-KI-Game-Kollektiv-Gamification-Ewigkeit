@@ -25,10 +25,12 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 2C | Mouse-based draft level editor | Draft PR #109; latest regression run passed |
 | 2D | Bounded editor undo/redo history | Draft PR #111; latest regression run passed |
 | 2E | Transactional brush strokes and editor affordances | Implemented in draft PR #112; Phase 2E CI passed |
-| 2F | Rectangular selection / fill tools | Candidate follow-up; not committed to scope |
+| 3 | Single-pass entity synchronization in simulation | Implemented in Draft PR #114; Java 17 push and PR regression passed |
+| 2F | Previewable connected-region fill | Draft PR #118 open; Java 17 branch and PR regression passed |
+| 2G | Rectangular selection, safe copy/paste and move | Draft PR #119 open; Java 17 branch and PR regressions passed |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
-**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112.  
+**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #114 → #118 → #119.  
 Do not merge draft pull requests without explicit user approval.
 
 ## 3. Verified automated validation
@@ -69,13 +71,39 @@ Runs 46222935973 (Phase 1) and 46222936005 (Phase 2B) predate the latest Phase 2
 
 Phase 2E does not rewind simulation ticks, player actions, or savegames.
 
-## 6. Next candidate increments
+## 6. Phase 3 — simulation efficiency
 
-**Phase 2F — authoring tools (candidate only):**
-- Rectangular selection and fill.
-- Preview before applying a bulk operation.
-- Entire bulk operation is one undo transaction.
-- Boundary and unique-marker invariants remain protected.
+- Removed a redundant entity-projection rebuild from the player-move substep.
+- The accepted action now performs one authoritative full-grid entity rebuild after its environment tick rather than one before and one after gravity.
+- Added a diagnostic rebuild counter and regression checks for exactly one rebuild per accepted move.
+- Verified projection consistency for gem collection and pushed/falling rocks.
+- No gameplay rules or physics parameters changed.
+- No wall-clock benchmark is claimed; the improvement is a reduction from two to one full-grid projection scans on the accepted-move path.
+
+See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
+
+**Verified CI (Java 17):**
+- Phase 3 branch workflow: run 46224645470 — passed compilation and all four regression suites.
+- Phase 3 PR merge-ref workflow: run 46224650457 — passed; latest roadmap-only head run 46225999149 — passed.
+- Phase 2D, Phase 2C, and Phase 2 JSON PR regressions: runs 46224650412, 46224650414, and 46224650441 — passed.
+- The legacy Phase 1 and Phase 2B workflows no longer trigger on this later stacked PR after their base-branch filters were narrowed.
+- Windows desktop GUI verification remains pending.
+
+## 7. Phase 2G — rectangular selection and region transforms
+
+- Drag-selects a normalized rectangular area of interior cells and draws a selection outline.
+- Copies the selected region into an editor-local clipboard.
+- Provides destination preview for paste and move operations.
+- Paste and move are each one Undo/Redo transaction; overlapping moves are supported.
+- Rejects boundary-crossing destinations and rectangles containing the unique player/exit markers.
+- All transforms remain draft-only; schema validation and atomic Apply remain the runtime commit boundary.
+- Headless tests cover selection normalization, copy/paste, move, boundary rejection, marker protection, and one-step undo/redo.
+
+**Verified CI (Java 17):**
+- Phase 2G branch workflow: run 46226010831 — passed compilation and all four regression suites.
+- Phase 2G PR merge-ref workflow: run 46226015973 — passed compilation and all four regression suites.
+- Phase 2D, Phase 2C, and Phase 2 JSON PR regressions: runs 46226015924, 46226015919, and 46226015941 — passed.
+- Windows drag-selection and preview rendering remain pending manual verification.
 
 **Later exploratory directions:**
 - Level replay and deterministic scenario analytics.
@@ -83,7 +111,43 @@ Phase 2E does not rewind simulation ticks, player actions, or savegames.
 - Infinity Canvas integration as a separate additive module.
 - Reproducible Eclipse import package and JAR build workflow.
 
-## 7. Engineering rules
+## 8. Q84.1 — reproducible simulation benchmark
+
+- Added an isolated fixed-seed benchmark harness in `benchmarks/boulderdash/BoulderDashSimulationBenchmark.java`.
+- Reports per-run nanoseconds per environment tick and median; reports per-thread allocated bytes when supported by the JVM.
+- Verifies exact entity projection rebuild accounting and identical final-state fingerprints across repeated runs.
+- Default local and CI profile: 5,000 warm-up ticks, 20,000 measured ticks, 5 repetitions.
+- First Ubuntu / Temurin Java 17.0.21+2 reference: median 4,448 ns/tick and 20,376 allocated bytes/tick; observed time range 3,659–5,007 ns/tick.
+- All five final-state fingerprints matched; each run recorded 25,001 entity rebuilds (one initial plus one per tick).
+- This is a first baseline, not a before/after comparison or speedup claim. Timing is runner-specific.
+- Draft PR #120; Issue #120. No gameplay or physics changes.
+
+See `docs/BOULDERDASH_Q84_1_SIMULATION_BENCHMARK.md`.
+
+## 9. Personal Future Quest architecture
+
+- Added a privacy-first design document for a human-controlled future-planning and motivation-support loop.
+- Uses optional self-reflection dimensions: wellbeing, competence, connection, self-efficacy, and resources.
+- Defines REGENERATION, STANDARD, and EXPLORATION modes, plus the flexible loop Stabilize → Connect → Create → Reflect.
+- Models scenarios with explicit assumptions, uncertainty, reversibility, and review indicators; does not claim deterministic prediction.
+- Public GitHub stores generic schemas and synthetic examples only. Private journals, health/medication details, finances, contact data, and identifiable personal history are explicitly excluded.
+- Draft PR #121; Issue #121. Documentation only.
+
+See `docs/PERSONAL_FUTURE_QUEST_ARCHITECTURE.md`.
+
+## 10. Personal Future Quest P0 — offline-first data contracts
+
+- Implemented an independent Java 17 module in `src/personalquest/PersonalFutureQuest.java`.
+- Defines DailyState, Quest, DecisionOption, Outcome, and Evidence records.
+- Human-selected modes: REGENERATION, STANDARD, EXPLORATION; capacity caps effort without inferring the mode from self-reports.
+- Deterministic QuestGenerator returns at most three suggestions and may return none.
+- Suggestions are reversible, never scheduled or executed automatically, and rest is a valid outcome.
+- Seven synthetic regression groups pass on the branch and PR merge ref.
+- Draft PR #122 follows architecture PR #121. No personal data or free-text journals are stored.
+
+See `docs/PERSONAL_FUTURE_QUEST_P0.md`.
+
+## 11. Engineering rules
 
 - Stable Mode: preserve known-good behavior and existing public constructors.
 - Exploratory Mode: new concepts live in isolated branches and do not replace stable code until tested.
@@ -94,10 +158,12 @@ Phase 2E does not rewind simulation ticks, player actions, or savegames.
 - Never claim a desktop GUI test was performed unless it actually was.
 - Do not merge draft PRs without explicit approval.
 
-## 8. Next actions
+## 12. Next actions
 
-1. Confirm Phase 2E workflow trigger cleanup with a refreshed PR run.
-2. Keep PR #112 stacked on PR #111 and draft.
-3. Consider Phase 2F only after Phase 2E review and Windows GUI verification.
-4. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
-5. Schedule Windows GUI verification when the user is ready; no GitHub re-login is required for the current connector-based work.
+1. Keep PR #112 → #114 → #118 → #119 in the editor/simulation chain; review PRs #120 (benchmark) and #121 (future-quest architecture) as separate follow-ons from #119; PR #122 is the offline P0 implementation stacked after #121. Keep all Draft; do not merge without approval.
+2. Phase 3, Phase 2F, and Phase 2G automated Java 17 regressions are green.
+3. Q84.1 has a first recorded baseline (4,448 ns/tick median; 20,376 bytes/tick on the documented runner). Next, compare any candidate optimization against this exact fixed-seed profile before claiming improvement.
+4. Schedule Windows GUI verification of editor layout, file dialogs, fill preview, rectangle drag-selection, transform preview, keyboard focus, and existing zoom/pan when ready.
+5. Next packaging increment: create a reproducible Eclipse import package and JAR build workflow, keeping Java 22 local compatibility distinct from the Java 17 CI baseline.
+6. Next Personal Future Quest increment: user-reviewed quest templates and a private/local storage boundary; do not connect personal data or external services yet.
+7. After editor stabilization, explore deterministic replay/scenario analytics as an isolated module for Matrixgame and Second Earth integrations.

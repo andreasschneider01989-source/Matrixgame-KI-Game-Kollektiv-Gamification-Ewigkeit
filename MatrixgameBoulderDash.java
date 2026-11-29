@@ -301,6 +301,8 @@ public final class MatrixgameBoulderDash extends JFrame {
         LevelDefinition activeLevel;
         Tile[][] map;
         final List<Entity> entities = new ArrayList<>();
+        // Diagnostic metric used to guard the cost of rebuilding the projection entity index.
+        long entityRebuildCount = 0;
         Entity player;
         int gemsCollected = 0;
         int gemsRequired;
@@ -450,6 +452,7 @@ public final class MatrixgameBoulderDash extends JFrame {
         }
 
         void rebuildEntities() {
+            entityRebuildCount++;
             entities.removeIf(e -> e.type != EntityType.PLAYER);
             for (int y = 0; y < height; y++) {
                 for (int x = 0; x < width; x++) {
@@ -515,7 +518,8 @@ public final class MatrixgameBoulderDash extends JFrame {
                 gameOver = true;
                 message = "Energie erschöpft. Drücke R für einen Neustart.";
             }
-            rebuildEntities();
+            // Entity projection is rebuilt once after the complete environment tick.
+            // Avoid a second full-grid scan here; performMove() always follows with tickEnvironment().
             return true;
         }
 

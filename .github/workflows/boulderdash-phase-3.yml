@@ -1,0 +1,39 @@
+name: BoulderDash Phase 3 Single-pass Entity Sync
+
+on:
+  push:
+    branches: [ feature/boulderdash-phase-3-single-pass-entity-sync ]
+    paths:
+      - 'MatrixgameBoulderDash.java'
+      - 'src/boulderdash/**'
+      - 'tests/boulderdash/**'
+      - 'docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md'
+      - '.github/workflows/boulderdash-phase-3.yml'
+
+jobs:
+  deterministic-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /MatrixgameBoulderDash.java
+            /src/boulderdash/
+            /tests/boulderdash/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile application and all BoulderDash regression suites
+        run: |
+          mkdir -p build/boulderdash
+          javac -encoding UTF-8 -d build/boulderdash MatrixgameBoulderDash.java src/boulderdash/LevelDefinition.java src/boulderdash/LevelEditorPanel.java tests/boulderdash/MatrixgameBoulderDashSelfTest.java tests/boulderdash/LevelDefinitionSelfTest.java tests/boulderdash/BoulderDashLevelIntegrationSelfTest.java tests/boulderdash/BoulderDashMouseEditorSelfTest.java
+      - name: Run simulation core tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.MatrixgameBoulderDashSelfTest
+      - name: Run JSON regression tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.LevelDefinitionSelfTest
+      - name: Run model integration tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashLevelIntegrationSelfTest
+      - name: Run editor regression tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashMouseEditorSelfTest
