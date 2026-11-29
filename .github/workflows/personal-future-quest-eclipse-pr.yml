@@ -1,0 +1,37 @@
+name: Personal Future Quest Eclipse Package PR Regression
+
+on:
+  pull_request:
+    branches: [ feature/personal-future-quest-p1-local-learning ]
+    paths:
+      - 'src/matrixgame/personalquest/**'
+      - 'tests/matrixgame/personalquest/**'
+      - '.project'
+      - '.classpath'
+      - '.github/workflows/personal-future-quest-eclipse-pr.yml'
+
+jobs:
+  compile-test-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/matrixgame/personalquest/
+            /tests/matrixgame/personalquest/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile module
+        run: |
+          mkdir -p build/personalquest/classes build/personalquest/tests
+          javac -encoding UTF-8 -d build/personalquest/classes src/matrixgame/personalquest/*.java
+          javac -encoding UTF-8 -cp build/personalquest/classes -d build/personalquest/tests tests/matrixgame/personalquest/*.java
+      - name: Run synthetic regression tests
+        run: |
+          java -Djava.awt.headless=true -cp build/personalquest/classes:build/personalquest/tests matrixgame.personalquest.PersonalFutureQuestSelfTest
+          java -Djava.awt.headless=true -cp build/personalquest/classes:build/personalquest/tests matrixgame.personalquest.QuestLearningStoreSelfTest
+      - name: Build reusable library JAR
+        run: jar --create --file build/personalquest/PersonalFutureQuest.jar -C build/personalquest/classes .
