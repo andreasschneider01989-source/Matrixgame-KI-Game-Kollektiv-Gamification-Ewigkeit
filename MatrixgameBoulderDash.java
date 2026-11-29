@@ -214,6 +214,7 @@ public final class MatrixgameBoulderDash extends JFrame {
     }
 
     static final class GameModel {
+        final GameConfig config;
         final int width, height;
         final long seed;
         final Random random;
