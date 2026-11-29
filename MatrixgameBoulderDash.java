@@ -425,8 +425,12 @@ public final class MatrixgameBoulderDash extends JFrame {
                 }
                 rows.add(row.toString());
             }
+            int remainingGems = 0;
+            for (Tile[] row : map) for (Tile tile : row) if (tile == Tile.GEM) remainingGems++;
+            // Export describes the current board as a fresh level, not an in-progress savegame.
+            int exportTarget = Math.min(gemsRequired, remainingGems);
             return new LevelDefinition(LevelDefinition.CURRENT_SCHEMA_VERSION, width, height,
-                    seed, gemsRequired, rows);
+                    seed, exportTarget, rows);
         }
 
         int randomInteriorX() { return 2 + random.nextInt(width - 4); }
