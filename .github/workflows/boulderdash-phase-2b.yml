@@ -9,6 +9,7 @@ on:
       - tests/boulderdash/**
       - .github/workflows/boulderdash-phase-2b.yml
   pull_request:
+    branches: [feature/boulderdash-phase-2-json-level-core]
     paths:
       - MatrixgameBoulderDash.java
       - src/boulderdash/**
