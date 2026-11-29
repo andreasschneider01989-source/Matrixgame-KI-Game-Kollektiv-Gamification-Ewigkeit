@@ -26,10 +26,10 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 2D | Bounded editor undo/redo history | Draft PR #111; latest regression run passed |
 | 2E | Transactional brush strokes and editor affordances | Implemented in draft PR #112; Phase 2E CI passed |
 | 3 | Single-pass entity synchronization in simulation | Implemented in draft PR (Issue #113); CI pending |
-| 2F | Rectangular selection / fill tools | Candidate follow-up; not committed to scope |
+| 2F | Previewable connected-region fill | Planned in Issue #115; separate stacked PR in progress |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
-**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113.  
+**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113 → #116.  
 Do not merge draft pull requests without explicit user approval.
 
 ## 3. Verified automated validation
