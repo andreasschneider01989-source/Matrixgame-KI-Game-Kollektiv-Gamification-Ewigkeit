@@ -226,7 +226,7 @@ public final class MatrixgameBoulderDash extends JFrame {
         int score = 0;
         int ticks = 0;
         boolean gameOver = false;
-        String message = "Sammle mindestens 5 Edelsteine und erreiche den Ausgang.";
+        String message;
 
         GameModel(int width, int height, long seed) { this(new GameConfig(width,height,seed,0.70,34,13,5,130,false)); }
 
@@ -234,6 +234,7 @@ public final class MatrixgameBoulderDash extends JFrame {
             this.config = Objects.requireNonNull(config, "config");
             this.width = config.width; this.height = config.height; this.seed = config.seed;
             this.gemsRequired = config.gemsRequired;
+            this.message = "Sammle mindestens " + gemsRequired + " Edelsteine und erreiche den Ausgang.";
             this.random = new Random(seed); reset();
         }
 
@@ -245,7 +246,7 @@ public final class MatrixgameBoulderDash extends JFrame {
             score = 0;
             ticks = 0;
             gameOver = false;
-            message = "Sammle mindestens 5 Edelsteine und erreiche den Ausgang.";
+            message = "Sammle mindestens " + gemsRequired + " Edelsteine und erreiche den Ausgang.";
 
             for (int y = 0; y < height; y++) {
                 for (int x = 0; x < width; x++) {
