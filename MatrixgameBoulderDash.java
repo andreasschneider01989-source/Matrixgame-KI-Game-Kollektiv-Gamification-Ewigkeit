@@ -5,6 +5,9 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import java.util.List;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 
 /**
  * Matrixgame Boulder Dash – 2D Grid MVP
@@ -68,6 +71,13 @@ public final class MatrixgameBoulderDash extends JFrame {
         restart.addActionListener(e -> restartGame());
         controls.add(restart);
 
+        JButton settings = new JButton("Einstellungen");
+        settings.addActionListener(e -> showSettingsDialog()); controls.add(settings);
+        JButton loadLevel = new JButton("Level laden");
+        loadLevel.addActionListener(e -> loadLevelFromFile()); controls.add(loadLevel);
+        JButton saveLevel = new JButton("Level speichern");
+        saveLevel.addActionListener(e -> saveLevelToFile()); controls.add(saveLevel);
+
         JButton pause = new JButton("Pause (P)");
         pause.addActionListener(e -> togglePause());
         controls.add(pause);
@@ -87,6 +97,7 @@ public final class MatrixgameBoulderDash extends JFrame {
                 refreshViews();
             }
         });
+        timer.setDelay(model.config.tickMillis);
         if (model.config.realtimeMode) timer.start();
 
         pack();
@@ -137,6 +148,73 @@ public final class MatrixgameBoulderDash extends JFrame {
     private void togglePause() {
         paused = !paused;
         refreshViews();
+    }
+
+    private void showSettingsDialog() {
+        GameConfig old = model.config;
+        JTextField width = new JTextField(Integer.toString(old.width));
+        JTextField height = new JTextField(Integer.toString(old.height));
+        JTextField seed = new JTextField(Long.toString(old.seed));
+        JTextField dirt = new JTextField(Double.toString(old.dirtDensity));
+        JTextField rocks = new JTextField(Integer.toString(old.rockCount));
+        JTextField gems = new JTextField(Integer.toString(old.gemCount));
+        JTextField target = new JTextField(Integer.toString(old.gemsRequired));
+        JCheckBox realtime = new JCheckBox("Echtzeitmodus", old.realtimeMode);
+        JPanel panel = new JPanel(new GridLayout(0, 2, 6, 6));
+        panel.add(new JLabel("Breite")); panel.add(width);
+        panel.add(new JLabel("Höhe")); panel.add(height);
+        panel.add(new JLabel("Seed")); panel.add(seed);
+        panel.add(new JLabel("Erd-Dichte (0–1)")); panel.add(dirt);
+        panel.add(new JLabel("Felsanzahl")); panel.add(rocks);
+        panel.add(new JLabel("Edelsteinanzahl")); panel.add(gems);
+        panel.add(new JLabel("Edelsteinziel")); panel.add(target);
+        panel.add(new JLabel("Spielmodus")); panel.add(realtime);
+        int result = JOptionPane.showConfirmDialog(this, panel, "BoulderDash – Welt konfigurieren",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if (result != JOptionPane.OK_OPTION) return;
+        try {
+            GameConfig next = new GameConfig(Integer.parseInt(width.getText().trim()),
+                    Integer.parseInt(height.getText().trim()), Long.parseLong(seed.getText().trim()),
+                    Double.parseDouble(dirt.getText().trim()), Integer.parseInt(rocks.getText().trim()),
+                    Integer.parseInt(gems.getText().trim()), Integer.parseInt(target.getText().trim()),
+                    old.tickMillis, realtime.isSelected());
+            model.configure(next);
+            timer.setDelay(next.tickMillis);
+            if (next.realtimeMode && !paused) timer.start(); else timer.stop();
+            refreshViews();
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Ungültige Konfiguration", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void loadLevelFromFile() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("BoulderDash-Level als JSON laden");
+        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        try {
+            String json = Files.readString(chooser.getSelectedFile().toPath(), StandardCharsets.UTF_8);
+            model.applyLevel(LevelDefinition.fromJson(json));
+            paused = false;
+            timer.stop();
+            refreshViews();
+        } catch (IOException | RuntimeException ex) {
+            JOptionPane.showMessageDialog(this, "Level wurde nicht geladen: " + ex.getMessage(),
+                    "Import fehlgeschlagen", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void saveLevelToFile() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("BoulderDash-Level als JSON speichern");
+        chooser.setSelectedFile(new java.io.File("boulderdash-level.json"));
+        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        try {
+            Files.writeString(chooser.getSelectedFile().toPath(), model.toLevelDefinition().toJson(),
+                    StandardCharsets.UTF_8);
+        } catch (IOException | RuntimeException ex) {
+            JOptionPane.showMessageDialog(this, "Level wurde nicht gespeichert: " + ex.getMessage(),
+                    "Export fehlgeschlagen", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void refreshViews() {
@@ -214,10 +292,11 @@ public final class MatrixgameBoulderDash extends JFrame {
     }
 
     static final class GameModel {
-        final GameConfig config;
-        final int width, height;
-        final long seed;
-        final Random random;
+        GameConfig config;
+        int width, height;
+        long seed;
+        Random random;
+        LevelDefinition activeLevel;
         Tile[][] map;
         final List<Entity> entities = new ArrayList<>();
         Entity player;
@@ -238,7 +317,19 @@ public final class MatrixgameBoulderDash extends JFrame {
             this.random = new Random(seed); reset();
         }
 
+        void configure(GameConfig next) {
+            config = Objects.requireNonNull(next, "config");
+            width = next.width; height = next.height; seed = next.seed;
+            gemsRequired = next.gemsRequired; random = new Random(seed); activeLevel = null;
+            resetGenerated();
+        }
+
         void reset() {
+            if (activeLevel != null) { applyLevel(activeLevel); return; }
+            resetGenerated();
+        }
+
+        private void resetGenerated() {
             random.setSeed(seed);
             map = new Tile[height][width];
             entities.clear();
@@ -272,6 +363,66 @@ public final class MatrixgameBoulderDash extends JFrame {
             placeRandom(Tile.ROCK, config.rockCount);
             placeRandom(Tile.GEM, config.gemCount);
             rebuildEntities();
+        }
+
+        void applyLevel(LevelDefinition level) {
+            Objects.requireNonNull(level, "level").validate();
+            Tile[][] nextMap = new Tile[level.height()][level.width()];
+            Entity nextPlayer = null;
+            for (int y = 0; y < level.height(); y++) {
+                String row = level.rows().get(y);
+                for (int x = 0; x < widthOf(level); x++) {
+                    char tile = row.charAt(x);
+                    switch (tile) {
+                        case '#' -> nextMap[y][x] = Tile.ROCK;
+                        case '.' -> nextMap[y][x] = Tile.EMPTY;
+                        case 'd' -> nextMap[y][x] = Tile.DIRT;
+                        case 'R' -> nextMap[y][x] = Tile.ROCK;
+                        case 'G' -> nextMap[y][x] = Tile.GEM;
+                        case 'E' -> nextMap[y][x] = Tile.EXIT;
+                        case 'P' -> { nextMap[y][x] = Tile.EMPTY; nextPlayer = new Entity("PLAYER", EntityType.PLAYER, x, y); }
+                        default -> throw new IllegalArgumentException("Unbekanntes Level-Zeichen: " + tile);
+                    }
+                }
+            }
+            int nextWidth = level.width(), nextHeight = level.height();
+            int rocks = 0, gems = 0;
+            for (Tile[] row : nextMap) for (Tile tile : row) {
+                if (tile == Tile.ROCK) rocks++;
+                if (tile == Tile.GEM) gems++;
+            }
+            GameConfig nextConfig = new GameConfig(nextWidth, nextHeight, level.seed(), 0.0,
+                    rocks, gems, level.requiredGems(), config.tickMillis, config.realtimeMode);
+            // Commit the new world only after parsing and validation have fully succeeded.
+            width = nextWidth; height = nextHeight; seed = level.seed(); config = nextConfig;
+            random = new Random(seed); activeLevel = level; map = nextMap; player = nextPlayer;
+            entities.clear(); entities.add(player);
+            gemsCollected = 0; score = 0; ticks = 0; gameOver = false;
+            gemsRequired = level.requiredGems();
+            message = "Eigenes Level: Sammle " + gemsRequired + " Edelsteine und erreiche den Ausgang.";
+            rebuildEntities();
+        }
+
+        private int widthOf(LevelDefinition level) { return level.width(); }
+
+        LevelDefinition toLevelDefinition() {
+            List<String> rows = new ArrayList<>();
+            for (int y = 0; y < height; y++) {
+                StringBuilder row = new StringBuilder(width);
+                for (int x = 0; x < width; x++) {
+                    if ((int) player.x == x && (int) player.y == y) { row.append('P'); continue; }
+                    row.append(switch (map[y][x]) {
+                        case EMPTY -> '.';
+                        case DIRT -> 'd';
+                        case ROCK -> (x == 0 || y == 0 || x == width - 1 || y == height - 1) ? '#' : 'R';
+                        case GEM -> 'G';
+                        case EXIT -> 'E';
+                    });
+                }
+                rows.add(row.toString());
+            }
+            return new LevelDefinition(LevelDefinition.CURRENT_SCHEMA_VERSION, width, height,
+                    seed, gemsRequired, rows);
         }
 
         int randomInteriorX() { return 2 + random.nextInt(width - 4); }
