@@ -21,10 +21,15 @@ final class LevelEditorPanel extends JPanel {
     private final JComboBox<Tool> tool = new JComboBox<>(Tool.values());
     private final JSpinner gemTarget = new JSpinner(new SpinnerNumberModel(1, 0, 999, 1));
     private final JLabel status = new JLabel("Entwurf geladen.");
+    private final JButton undoButton = new JButton("Rückgängig");
+    private final JButton redoButton = new JButton("Wiederholen");
     private char[][] draft;
     private static final int MAX_HISTORY = 100;
     private final Deque<EditorState> undoHistory = new ArrayDeque<>();
     private final Deque<EditorState> redoHistory = new ArrayDeque<>();
+    private boolean strokeActive;
+    private boolean strokeChanged;
+    private EditorState strokeBefore;
 
     private record EditorState(char[][] cells, int gemTarget) { }
 
@@ -48,13 +53,11 @@ final class LevelEditorPanel extends JPanel {
         gemTarget.setValue(model.gemsRequired);
         toolbar.add(gemTarget);
 
-        JButton undo = new JButton("Rückgängig");
-        undo.setActionCommand("undo");
-        undo.addActionListener(e -> undo());
-        toolbar.add(undo);
-        JButton redo = new JButton("Wiederholen");
-        redo.addActionListener(e -> redo());
-        toolbar.add(redo);
+        undoButton.setActionCommand("undo");
+        undoButton.addActionListener(e -> undo());
+        toolbar.add(undoButton);
+        redoButton.addActionListener(e -> redo());
+        toolbar.add(redoButton);
 
         JButton validate = new JButton("Entwurf prüfen");
         validate.addActionListener(e -> validateDraft());
@@ -84,6 +87,7 @@ final class LevelEditorPanel extends JPanel {
     }
 
     void reloadFromModel() {
+        cancelStroke();
         try {
             LevelDefinition level = model.toLevelDefinition();
             draft = new char[level.height()][level.width()];
@@ -116,7 +120,7 @@ final class LevelEditorPanel extends JPanel {
         if ((current == 'P' || current == 'E') && selected.symbol != current) return false;
         if (current == selected.symbol) return false;
 
-        recordUndoState();
+        if (!strokeActive) recordUndoState();
         if (selected.symbol == 'P') {
             if (current == 'E') return false;
             clearPrevious('P');
@@ -125,6 +129,8 @@ final class LevelEditorPanel extends JPanel {
             clearPrevious('E');
         }
         draft[y][x] = selected.symbol;
+        if (strokeActive) strokeChanged = true;
+
         int gems = countGems();
         SpinnerNumberModel spinner = (SpinnerNumberModel) gemTarget.getModel();
         spinner.setMaximum(Math.max(0, gems));
@@ -134,10 +140,49 @@ final class LevelEditorPanel extends JPanel {
         return true;
     }
 
+    /** Starts a draft transaction. Multiple successful cell edits become one history step. */
+    void beginStroke() {
+        if (strokeActive) endStroke();
+        strokeBefore = captureState();
+        strokeChanged = false;
+        strokeActive = true;
+    }
+
+    /** Commits the active transaction as one undo step; no-op strokes are ignored. */
+    void endStroke() {
+        if (!strokeActive) return;
+        if (strokeChanged) {
+            pushUndoState(strokeBefore);
+            redoHistory.clear();
+            refreshHistoryControls();
+        }
+        strokeActive = false;
+        strokeChanged = false;
+        strokeBefore = null;
+    }
+
+    /** Rolls back an in-progress transaction without adding it to either history stack. */
+    void cancelStroke() {
+        if (!strokeActive) return;
+        if (strokeChanged && strokeBefore != null) {
+            restoreState(strokeBefore);
+            status.setText("Zeichenstrich verworfen.");
+        }
+        strokeActive = false;
+        strokeChanged = false;
+        strokeBefore = null;
+        refreshHistoryControls();
+    }
+
     private void recordUndoState() {
-        undoHistory.push(captureState());
-        while (undoHistory.size() > MAX_HISTORY) undoHistory.removeLast();
+        pushUndoState(captureState());
         redoHistory.clear();
+        refreshHistoryControls();
+    }
+
+    private void pushUndoState(EditorState state) {
+        undoHistory.push(state);
+        while (undoHistory.size() > MAX_HISTORY) undoHistory.removeLast();
     }
 
     private EditorState captureState() {
@@ -161,23 +206,35 @@ final class LevelEditorPanel extends JPanel {
     private void clearHistory() {
         undoHistory.clear();
         redoHistory.clear();
+        refreshHistoryControls();
+    }
+
+    private void refreshHistoryControls() {
+        undoButton.setEnabled(canUndo());
+        redoButton.setEnabled(canRedo());
     }
 
     boolean canUndo() { return !undoHistory.isEmpty(); }
     boolean canRedo() { return !redoHistory.isEmpty(); }
+    boolean isUndoButtonEnabled() { return undoButton.isEnabled(); }
+    boolean isRedoButtonEnabled() { return redoButton.isEnabled(); }
 
     boolean undo() {
+        if (strokeActive) endStroke();
         if (undoHistory.isEmpty()) return false;
         redoHistory.push(captureState());
         restoreState(undoHistory.pop());
+        refreshHistoryControls();
         status.setText("Letzte Änderung rückgängig gemacht.");
         return true;
     }
 
     boolean redo() {
+        if (strokeActive) endStroke();
         if (redoHistory.isEmpty()) return false;
-        undoHistory.push(captureState());
+        pushUndoState(captureState());
         restoreState(redoHistory.pop());
+        refreshHistoryControls();
         status.setText("Änderung wiederhergestellt.");
         return true;
     }
@@ -216,6 +273,7 @@ final class LevelEditorPanel extends JPanel {
     }
 
     boolean applyDraft() {
+        endStroke();
         try {
             LevelDefinition level = buildDefinition();
             model.applyLevel(level);
@@ -236,8 +294,15 @@ final class LevelEditorPanel extends JPanel {
             setPreferredSize(new Dimension(840, 540));
             setBackground(new Color(12, 16, 22));
             MouseAdapter painter = new MouseAdapter() {
-                @Override public void mousePressed(MouseEvent e) { paintAt(e); }
+                @Override public void mousePressed(MouseEvent e) {
+                    if (!SwingUtilities.isLeftMouseButton(e)) return;
+                    beginStroke();
+                    paintAt(e);
+                }
                 @Override public void mouseDragged(MouseEvent e) { paintAt(e); }
+                @Override public void mouseReleased(MouseEvent e) {
+                    if (SwingUtilities.isLeftMouseButton(e)) endStroke();
+                }
                 private void paintAt(MouseEvent e) {
                     if (cellSize <= 0 || draft == null) return;
                     int x = (e.getX() - offsetX) / cellSize;

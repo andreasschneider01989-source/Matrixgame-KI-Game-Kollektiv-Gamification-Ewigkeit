@@ -20,13 +20,19 @@ public final class BoulderDashMouseEditorSelfTest {
         model.applyLevel(new LevelDefinition(1, 10, 8, 99L, 1, ROWS));
         LevelEditorPanel editor = new LevelEditorPanel(model, () -> { });
 
+        check(!editor.isUndoButtonEnabled() && !editor.isRedoButtonEnabled(),
+                "history buttons disabled initially");
+
         editor.selectTool("Spielerstart");
         check(editor.paintCell(2, 1), "move player start");
         check(editor.buildDefinition().rows().get(1).charAt(1) == '.', "old player start cleared");
         check(editor.buildDefinition().rows().get(1).charAt(2) == 'P', "new player start written");
-        check(editor.canUndo(), "player move is undoable");
+        check(editor.canUndo() && editor.isUndoButtonEnabled(), "player move is undoable");
         check(editor.undo(), "undo player move");
         check(editor.buildDefinition().rows().get(1).charAt(1) == 'P', "undo restores old player position");
+        check(!editor.canUndo() && editor.canRedo(), "undo updates history state");
+        check(!editor.isUndoButtonEnabled() && editor.isRedoButtonEnabled(),
+                "undo/redo buttons reflect available actions");
         check(editor.redo(), "redo player move");
         check(editor.buildDefinition().rows().get(1).charAt(2) == 'P', "redo restores new player position");
 
@@ -52,6 +58,8 @@ public final class BoulderDashMouseEditorSelfTest {
         check((int) model.player.x == 2 && (int) model.player.y == 1, "model player updated");
         check(model.map[4][4] == MatrixgameBoulderDash.Tile.GEM, "new gem applied");
         check(!editor.canUndo() && !editor.canRedo(), "successful apply resets draft history");
+        check(!editor.isUndoButtonEnabled() && !editor.isRedoButtonEnabled(),
+                "successful apply disables history buttons");
 
         editor.selectTool("Fels");
         check(!editor.paintCell(0, 3), "boundary is immutable");
@@ -69,6 +77,42 @@ public final class BoulderDashMouseEditorSelfTest {
         check(model.map[5][8] != MatrixgameBoulderDash.Tile.ROCK,
                 "invalid draft never mutates runtime model");
 
+        LevelEditorPanel strokeEditor = new LevelEditorPanel(model, () -> { });
+        strokeEditor.selectTool("Fels");
+        strokeEditor.beginStroke();
+        check(strokeEditor.paintCell(2, 2), "first cell in brush stroke");
+        check(strokeEditor.paintCell(3, 2), "second cell in brush stroke");
+        check(!strokeEditor.canUndo(), "uncommitted stroke is not yet a history entry");
+        strokeEditor.endStroke();
+        check(strokeEditor.canUndo() && strokeEditor.isUndoButtonEnabled(),
+                "completed stroke creates one undo entry");
+        check(strokeEditor.undo(), "undo complete brush stroke");
+        check(strokeEditor.buildDefinition().rows().get(2).charAt(2) == '.',
+                "stroke undo restores first cell");
+        check(strokeEditor.buildDefinition().rows().get(2).charAt(3) == '.',
+                "stroke undo restores second cell");
+        check(strokeEditor.redo(), "redo complete brush stroke");
+        check(strokeEditor.buildDefinition().rows().get(2).charAt(2) == 'R'
+                        && strokeEditor.buildDefinition().rows().get(2).charAt(3) == 'R',
+                "stroke redo restores both cells");
+
+        check(strokeEditor.undo(), "prepare cancellation with an existing redo step");
+        strokeEditor.beginStroke();
+        check(strokeEditor.paintCell(5, 2), "paint temporary cell before cancel");
+        strokeEditor.cancelStroke();
+        check(strokeEditor.buildDefinition().rows().get(2).charAt(5) == '.',
+                "cancel restores pre-stroke draft");
+        check(!strokeEditor.canUndo() && strokeEditor.canRedo(),
+                "cancel does not add a history step or erase prior redo history");
+
+        LevelEditorPanel noOpEditor = new LevelEditorPanel(model, () -> { });
+        noOpEditor.selectTool("Leer");
+        noOpEditor.beginStroke();
+        check(!noOpEditor.paintCell(2, 2), "painting existing empty tile is a no-op");
+        noOpEditor.endStroke();
+        check(!noOpEditor.canUndo() && !noOpEditor.canRedo(),
+                "no-op stroke does not create history");
+
         LevelEditorPanel historyEditor = new LevelEditorPanel(model, () -> { });
         for (int i = 0; i < 105; i++) {
             historyEditor.selectTool((i % 2 == 0) ? "Fels" : "Leer");
@@ -82,6 +126,7 @@ public final class BoulderDashMouseEditorSelfTest {
         historyEditor.selectTool("Fels");
         check(historyEditor.paintCell(7, 6), "new edit after undo");
         check(!historyEditor.canRedo(), "new edit clears redo history");
+        check(!historyEditor.isRedoButtonEnabled(), "redo button disabled after new edit");
 
         System.out.println("BoulderDash mouse editor self-tests completed successfully.");
     }
