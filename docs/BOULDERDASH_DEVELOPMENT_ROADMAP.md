@@ -26,10 +26,10 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 2D | Bounded editor undo/redo history | Draft PR #111; latest regression run passed |
 | 2E | Transactional brush strokes and editor affordances | Implemented in draft PR #112; Phase 2E CI passed |
 | 3 | Single-pass entity synchronization in simulation | Implemented in draft PR (Issue #113); CI pending |
-| 2F | Previewable connected-region fill | Planned in Issue #115; separate stacked PR in progress |
+| 2F | Previewable connected-region fill | Implemented in Draft PR #117; Java 17 push and PR regressions pending |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
-**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113 → #116.  
+**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113 → #117.  
 Do not merge draft pull requests without explicit user approval.
 
 ## 3. Verified automated validation
@@ -81,12 +81,25 @@ Phase 2E does not rewind simulation ticks, player actions, or savegames.
 
 See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 
-## 7. Next candidate increments
+## 7. Phase 2F — previewable connected-region fill
 
-**Phase 2F — previewable connected-region fill (planned in Issue #115):**
-- Preview the connected region before editing.
-- Apply the fill as one undoable transaction.
-- Protect the boundary and unique player/exit markers.
+- Added one-shot fill mode using the selected tile tool.
+- Hover preview shows the four-neighbor connected region before mutation.
+- Iterative flood fill avoids recursion and limits work to the selected region.
+- Outer boundary and unique player/exit markers are protected.
+- The bulk edit is one undo/redo transaction.
+- Gem target is recalculated once after the operation.
+- Draft isolation and atomic Apply remain unchanged.
+
+See `docs/BOULDERDASH_PHASE_2F_REGION_FILL.md`.
+
+## 8. Next candidate increments
+
+**Phase 2G — rectangular selection (candidate only):**
+- Optional rectangle selection for moving or copying a tile region.
+- Preview selected cells before applying a transform.
+- One selection transform equals one undo transaction.
+- Preserve boundary and marker invariants.
 
 **Later exploratory directions:**
 - Level replay and deterministic scenario analytics.
