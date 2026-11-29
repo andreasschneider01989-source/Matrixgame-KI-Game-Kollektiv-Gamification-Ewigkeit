@@ -77,10 +77,13 @@ A contributor may choose to publish a personal story, but the choice must be spe
 ## 7. First three implementation quests
 
 ### PUB-001 — Clear project entry point
+[Open community issue #129 — first-time reader review](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/129).
+
 Acceptance:
 - README has a short "Start here" section.
 - It links to contribution guidance and the current roadmap.
 - Implemented/proposed status is explicit.
+- A newcomer can report confusion without sharing personal information.
 
 ### PUB-002 — Good first contributions
 Acceptance:
