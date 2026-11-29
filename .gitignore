@@ -1,0 +1,6 @@
+# Local build output (including Eclipse and Personal Future Quest artifacts)
+/build/
+/target/
+
+# Eclipse workspace metadata (project-level .project and .classpath are intentionally tracked)
+/.metadata/

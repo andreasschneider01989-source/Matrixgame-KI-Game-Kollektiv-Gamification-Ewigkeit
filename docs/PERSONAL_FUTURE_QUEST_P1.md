@@ -50,10 +50,10 @@ Run both P0 and P1 tests with Java 17:
 ```bash
 mkdir -p build/personalquest
 javac -encoding UTF-8 -d build/personalquest \
-  src/personalquest/PersonalFutureQuest.java \
-  src/personalquest/QuestLearningStore.java \
-  tests/personalquest/PersonalFutureQuestSelfTest.java \
-  tests/personalquest/QuestLearningStoreSelfTest.java
+  src/matrixgame/personalquest/PersonalFutureQuest.java \
+  src/matrixgame/personalquest/QuestLearningStore.java \
+  tests/matrixgame/personalquest/PersonalFutureQuestSelfTest.java \
+  tests/matrixgame/personalquest/QuestLearningStoreSelfTest.java
 java -Djava.awt.headless=true -cp build/personalquest matrixgame.personalquest.PersonalFutureQuestSelfTest
 java -Djava.awt.headless=true -cp build/personalquest matrixgame.personalquest.QuestLearningStoreSelfTest
 ```

@@ -2,10 +2,10 @@ name: Personal Future Quest P1 Regression
 
 on:
   push:
-    branches: [ feature/personal-future-quest-p1-local-learning ]
+    branches: [ feature/personal-future-quest-eclipse-package ]
     paths:
-      - 'src/personalquest/**'
-      - 'tests/personalquest/**'
+      - 'src/matrixgame/personalquest/**'
+      - 'tests/matrixgame/personalquest/**'
       - '.github/workflows/personal-future-quest-p1.yml'
 
 jobs:
@@ -16,8 +16,8 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /src/personalquest/
-            /tests/personalquest/
+            /src/matrixgame/personalquest/
+            /tests/matrixgame/personalquest/
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -26,10 +26,10 @@ jobs:
         run: |
           mkdir -p build/personalquest
           javac -encoding UTF-8 -d build/personalquest \
-            src/personalquest/PersonalFutureQuest.java \
-            src/personalquest/QuestLearningStore.java \
-            tests/personalquest/PersonalFutureQuestSelfTest.java \
-            tests/personalquest/QuestLearningStoreSelfTest.java
+            src/matrixgame/personalquest/PersonalFutureQuest.java \
+            src/matrixgame/personalquest/QuestLearningStore.java \
+            tests/matrixgame/personalquest/PersonalFutureQuestSelfTest.java \
+            tests/matrixgame/personalquest/QuestLearningStoreSelfTest.java
       - name: Run P0 synthetic regression tests
         run: java -Djava.awt.headless=true -cp build/personalquest matrixgame.personalquest.PersonalFutureQuestSelfTest
       - name: Run P1 synthetic regression tests

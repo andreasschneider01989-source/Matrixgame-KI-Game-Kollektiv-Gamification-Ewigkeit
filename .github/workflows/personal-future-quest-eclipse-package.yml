@@ -1,0 +1,44 @@
+name: Personal Future Quest Eclipse Package
+
+on:
+  push:
+    branches: [ feature/personal-future-quest-eclipse-package ]
+    paths:
+      - 'src/matrixgame/personalquest/**'
+      - 'tests/matrixgame/personalquest/**'
+      - '.project'
+      - '.classpath'
+      - '.github/workflows/personal-future-quest-eclipse-package.yml'
+  workflow_dispatch:
+
+jobs:
+  compile-test-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/matrixgame/personalquest/
+            /tests/matrixgame/personalquest/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile module
+        run: |
+          mkdir -p build/personalquest/classes build/personalquest/tests
+          javac -encoding UTF-8 -d build/personalquest/classes src/matrixgame/personalquest/*.java
+          javac -encoding UTF-8 -cp build/personalquest/classes -d build/personalquest/tests tests/matrixgame/personalquest/*.java
+      - name: Run synthetic regression tests
+        run: |
+          java -Djava.awt.headless=true -cp build/personalquest/classes:build/personalquest/tests matrixgame.personalquest.PersonalFutureQuestSelfTest
+          java -Djava.awt.headless=true -cp build/personalquest/classes:build/personalquest/tests matrixgame.personalquest.QuestLearningStoreSelfTest
+      - name: Build reusable library JAR
+        run: jar --create --file build/personalquest/PersonalFutureQuest.jar -C build/personalquest/classes .
+      - name: Upload library artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PersonalFutureQuest-Java17
+          path: build/personalquest/PersonalFutureQuest.jar
+          if-no-files-found: error
