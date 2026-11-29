@@ -25,7 +25,7 @@ The first version uses the existing schema v1 tile alphabet:
 
 ## Automated checks
 
-The Phase 2C workflow compiles the complete Swing application and all three regression suites with Java 17. The mouse-editor tests cover:
+The Phase 2C workflow compiles the complete Swing application and all three regression suites with Java 17. Pull-request workflows use a sparse checkout of the relevant Java sources and tests, avoiding unrelated legacy repository filenames on CI runners. The mouse-editor tests cover:
 - Moving the unique player start and exit.
 - Painting gems and updating the gem counter.
 - Validating and applying a draft.
