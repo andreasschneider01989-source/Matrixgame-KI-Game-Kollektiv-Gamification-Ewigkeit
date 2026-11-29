@@ -25,6 +25,11 @@ public final class QuestLearningStoreSelfTest {
                 .record(new Outcome("q3", OutcomeStatus.DEFERRED, true));
         check(s.completed() == 1 && s.rested() == 1 && s.deferred() == 1 && s.total() == 3,
                 "outcomes aggregate into bounded categories");
+        boolean rejected = false;
+        try {
+            s.record(new Outcome("q4", OutcomeStatus.COMPLETED, false));
+        } catch (IllegalArgumentException expected) { rejected = true; }
+        check(rejected, "unconfirmed outcomes cannot update the learning store");
     }
     private static void testExplicitLocalPersistence() throws Exception {
         Path dir = Files.createTempDirectory("pquest-p1-test-");
