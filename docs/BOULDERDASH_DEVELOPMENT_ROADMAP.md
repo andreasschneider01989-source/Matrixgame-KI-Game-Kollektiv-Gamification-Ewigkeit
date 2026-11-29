@@ -95,11 +95,11 @@ See `docs/BOULDERDASH_PHASE_2F_REGION_FILL.md`.
 
 ## 8. Next candidate increments
 
-**Phase 2F — authoring tools (candidate only):**
-- Rectangular selection and fill.
-- Preview before applying a bulk operation.
-- Entire bulk operation is one undo transaction.
-- Boundary and unique-marker invariants remain protected.
+**Phase 2G — rectangular selection (candidate only):**
+- Optional rectangle selection for moving or copying a tile region.
+- Preview selected cells before applying a transform.
+- One selection transform equals one undo transaction.
+- Preserve boundary and marker invariants.
 
 **Later exploratory directions:**
 - Level replay and deterministic scenario analytics.
@@ -120,8 +120,8 @@ See `docs/BOULDERDASH_PHASE_2F_REGION_FILL.md`.
 
 ## 10. Next actions
 
-1. Confirm Phase 2E workflow trigger cleanup with a refreshed PR run.\n2. Validate Phase 3 single-pass entity synchronization with its focused Java 17 workflow.
-2. Keep PR #112 stacked on PR #111 and draft.
-3. Consider Phase 2F only after Phase 2E review and Windows GUI verification.
-4. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
-5. Schedule Windows GUI verification when the user is ready; no GitHub re-login is required for the current connector-based work.
+1. Confirm Phase 2F Java 17 push and PR regression runs pass.
+2. Confirm Phase 3 single-pass entity synchronization remains green on its PR merge ref.
+3. Keep all stacked pull requests in Draft until predecessors are reviewed and desktop verification is scheduled.
+4. Prepare a reproducible Eclipse import package and JAR build workflow after editor behavior stabilizes.
+5. Perform Windows GUI verification of fill preview, mouse interaction, zoom/pan, and keyboard focus when ready.
