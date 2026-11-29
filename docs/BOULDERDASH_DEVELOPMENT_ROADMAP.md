@@ -135,7 +135,19 @@ See `docs/BOULDERDASH_Q84_1_SIMULATION_BENCHMARK.md`.
 
 See `docs/PERSONAL_FUTURE_QUEST_ARCHITECTURE.md`.
 
-## 10. Engineering rules
+## 10. Personal Future Quest P0 — offline-first data contracts
+
+- Implemented an independent Java 17 module in `src/personalquest/PersonalFutureQuest.java`.
+- Defines DailyState, Quest, DecisionOption, Outcome, and Evidence records.
+- Human-selected modes: REGENERATION, STANDARD, EXPLORATION; capacity caps effort without inferring the mode from self-reports.
+- Deterministic QuestGenerator returns at most three suggestions and may return none.
+- Suggestions are reversible, never scheduled or executed automatically, and rest is a valid outcome.
+- Seven synthetic regression groups pass on the branch and PR merge ref.
+- Draft PR #122 follows architecture PR #121. No personal data or free-text journals are stored.
+
+See `docs/PERSONAL_FUTURE_QUEST_P0.md`.
+
+## 11. Engineering rules
 
 - Stable Mode: preserve known-good behavior and existing public constructors.
 - Exploratory Mode: new concepts live in isolated branches and do not replace stable code until tested.
@@ -146,12 +158,12 @@ See `docs/PERSONAL_FUTURE_QUEST_ARCHITECTURE.md`.
 - Never claim a desktop GUI test was performed unless it actually was.
 - Do not merge draft PRs without explicit approval.
 
-## 11. Next actions
+## 12. Next actions
 
-1. Keep PR #112 → #114 → #118 → #119 in the editor/simulation chain; review PRs #120 (benchmark) and #121 (future-quest architecture) as separate follow-ons from #119. Keep all Draft; do not merge without approval.
+1. Keep PR #112 → #114 → #118 → #119 in the editor/simulation chain; review PRs #120 (benchmark) and #121 (future-quest architecture) as separate follow-ons from #119; PR #122 is the offline P0 implementation stacked after #121. Keep all Draft; do not merge without approval.
 2. Phase 3, Phase 2F, and Phase 2G automated Java 17 regressions are green.
 3. Q84.1 has a first recorded baseline (4,448 ns/tick median; 20,376 bytes/tick on the documented runner). Next, compare any candidate optimization against this exact fixed-seed profile before claiming improvement.
 4. Schedule Windows GUI verification of editor layout, file dialogs, fill preview, rectangle drag-selection, transform preview, keyboard focus, and existing zoom/pan when ready.
 5. Next packaging increment: create a reproducible Eclipse import package and JAR build workflow, keeping Java 22 local compatibility distinct from the Java 17 CI baseline.
-6. Build Personal Future Quest as a separate offline-first module with synthetic tests before connecting any personal data.
+6. Next Personal Future Quest increment: user-reviewed quest templates and a private/local storage boundary; do not connect personal data or external services yet.
 7. After editor stabilization, explore deterministic replay/scenario analytics as an isolated module for Matrixgame and Second Earth integrations.
