@@ -21,7 +21,7 @@ public final class LevelDefinitionSelfTest {
         expectFailure(() -> LevelDefinition.fromJson(original.toJson().replace("\"schemaVersion\": 1", "\"schemaVersion\": 99")), "unknown version");
         expectFailure(() -> new LevelDefinition(1, 10, 8, 1L, 2, VALID), "unreachable gem target");
         expectFailure(() -> new LevelDefinition(1, 10, 8, 1L, 1, List.of(
-            "##########", "#P##d...E#", "#..G.....#", "#........#", "#....R...#", "#........#", "#........#", "##########")), "unreachable exit");
+            "##########", "#P..#...E#", "#..G#....#", "#...#....#", "#...#....#", "#...#....#", "#...#....#", "##########")), "unreachable exit");
         expectFailure(() -> new LevelDefinition(1, 10, 8, 1L, 1, List.of(
             "##########", "#P..d...E#", "#..G.....#", "#........#", "#....R...#", "#.......X#", "#........#", "##########")), "unknown tile");
         System.out.println("LevelDefinition self-tests: 5 passed.");
