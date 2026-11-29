@@ -25,7 +25,7 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 2C | Mouse-based draft level editor | Draft PR #109; latest regression run passed |
 | 2D | Bounded editor undo/redo history | Draft PR #111; latest regression run passed |
 | 2E | Transactional brush strokes and editor affordances | Implemented in draft PR #112; Phase 2E CI passed |
-| 3 | Single-pass entity synchronization in simulation | Implemented in draft PR (Issue #113); CI pending |
+| 3 | Single-pass entity synchronization in simulation | Implemented in Draft PR #114; Java 17 push and PR regression passed |
 | 2F | Previewable connected-region fill | Planned in Issue #115; separate stacked PR in progress |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
@@ -80,6 +80,13 @@ Phase 2E does not rewind simulation ticks, player actions, or savegames.
 - No wall-clock benchmark is claimed; the improvement is a reduction from two to one full-grid projection scans on the accepted-move path.
 
 See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
+
+**Verified CI (Java 17):**
+- Phase 3 branch workflow: run 46224645470 — passed compilation and all four regression suites.
+- Phase 3 PR merge-ref workflow: run 46224650457 — passed.
+- Phase 2D, Phase 2C, and Phase 2 JSON PR regressions: runs 46224650412, 46224650414, and 46224650441 — passed.
+- The legacy Phase 1 and Phase 2B workflows no longer trigger on this later stacked PR after their base-branch filters were narrowed.
+- Windows desktop GUI verification remains pending.
 
 ## 7. Next candidate increments
 
