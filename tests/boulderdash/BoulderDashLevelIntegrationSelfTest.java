@@ -48,7 +48,7 @@ public final class BoulderDashLevelIntegrationSelfTest {
         expectFailure(() -> model.applyLevel(null), "null level rejected");
         check(model.width == beforeWidth && model.ticks == beforeTicks, "failed import leaves model unchanged");
 
-        System.out.println("BoulderDash level integration self-tests: 8 passed.");
+        System.out.println("BoulderDash level integration self-tests: 11 passed.");
     }
 
     private static void expectFailure(Runnable action, String label) {
