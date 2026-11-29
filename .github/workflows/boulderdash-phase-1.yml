@@ -8,6 +8,7 @@ on:
       - tests/boulderdash/**
       - .github/workflows/boulderdash-phase-1.yml
   pull_request:
+    branches: [feature/boulderdash-phase-1-configurable-core]
     paths:
       - MatrixgameBoulderDash.java
       - tests/boulderdash/**
