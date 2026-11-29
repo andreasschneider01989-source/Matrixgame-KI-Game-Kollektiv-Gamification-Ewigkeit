@@ -26,10 +26,10 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 2D | Bounded editor undo/redo history | Draft PR #111; latest regression run passed |
 | 2E | Transactional brush strokes and editor affordances | Implemented in draft PR #112; Phase 2E CI passed |
 | 3 | Single-pass entity synchronization in simulation | Implemented in draft PR (Issue #113); CI pending |
-| 2F | Rectangular selection / fill tools | Candidate follow-up; not committed to scope |
+| 2F | Previewable connected-region fill | Implemented in draft PR (Issue #115); CI pending |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
-**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113.  
+**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113 → #115.  
 Do not merge draft pull requests without explicit user approval.
 
 ## 3. Verified automated validation
@@ -81,7 +81,19 @@ Phase 2E does not rewind simulation ticks, player actions, or savegames.
 
 See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 
-## 7. Next candidate increments
+## 7. Phase 2F — previewable connected-region fill
+
+- Added one-shot fill mode using the selected tile tool.
+- Hover preview shows the four-neighbor connected region before mutation.
+- Iterative flood fill avoids recursion and limits work to the selected region.
+- Outer boundary and unique player/exit markers are protected.
+- The bulk edit is one undo/redo transaction.
+- Gem target is recalculated once after the operation.
+- Draft isolation and atomic Apply remain unchanged.
+
+See `docs/BOULDERDASH_PHASE_2F_REGION_FILL.md`.
+
+## 8. Next candidate increments
 
 **Phase 2F — authoring tools (candidate only):**
 - Rectangular selection and fill.
@@ -95,7 +107,7 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 - Infinity Canvas integration as a separate additive module.
 - Reproducible Eclipse import package and JAR build workflow.
 
-## 8. Engineering rules
+## 9. Engineering rules
 
 - Stable Mode: preserve known-good behavior and existing public constructors.
 - Exploratory Mode: new concepts live in isolated branches and do not replace stable code until tested.
@@ -106,7 +118,7 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 - Never claim a desktop GUI test was performed unless it actually was.
 - Do not merge draft PRs without explicit approval.
 
-## 9. Next actions
+## 10. Next actions
 
 1. Confirm Phase 2E workflow trigger cleanup with a refreshed PR run.\n2. Validate Phase 3 single-pass entity synchronization with its focused Java 17 workflow.
 2. Keep PR #112 stacked on PR #111 and draft.
