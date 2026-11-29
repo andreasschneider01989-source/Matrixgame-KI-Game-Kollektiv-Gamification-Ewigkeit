@@ -22,9 +22,9 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 1 | Configurable deterministic core | Draft PR #103; earlier successful regression runs |
 | 2A | Versioned JSON level definition | Draft PR #105; earlier successful regression runs |
 | 2B | Swing settings and model integration | Draft PR #107; automated regression previously successful |
-| 2C | Mouse-based draft level editor | Draft PR #109; Phase 2C CI passed in the Phase 2D validation run |
-| 2D | Bounded editor undo/redo history | Draft PR #111; Phase 2D CI passed |
-| 2E | Transactional brush strokes and editor affordances | Planned; not implemented |
+| 2C | Mouse-based draft level editor | Draft PR #109; follow-up CI passed |
+| 2D | Bounded editor undo/redo history | Draft PR #111; follow-up CI passed |
+| 2E | Transactional brush strokes and editor affordances | Planned in Issue #112; not implemented |
 | 2F | Rectangular selection / fill tools | Candidate follow-up; not committed to scope |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
@@ -39,7 +39,13 @@ GitHub Actions run 46222233575, workflow "BoulderDash Phase 2D Editor History", 
 - model integration suite succeeded.
 - mouse editor / history regression suite succeeded.
 
-The PR regression run 46222233640 also completed successfully. These results validate the headless compilation and automated tests, not actual Windows desktop interaction.
+The PR regression run 46222233640 also completed successfully. Follow-up runs after the documentation and CI-scope update also passed:
+- Phase 2C Mouse Editor: run 46222701799.
+- Phase 2D PR Regression: run 46222701796.
+- Phase 2D Editor History: run 46222701808.
+- Phase 2 JSON core: run 46222701935.
+
+These results validate headless compilation and automated tests, not actual Windows desktop interaction.
 
 Phase 2D adds:
 - Maximum 100 undo snapshots.
@@ -57,7 +63,7 @@ This was a workflow-scope/configuration failure, not evidence that Phase 2D code
 - Phase 1 → `feature/boulderdash-phase-1-configurable-core`
 - Phase 2B → `feature/boulderdash-phase-2-json-level-core`
 
-The correction is committed on the Phase 2C branch. Recheck resulting CI activity before treating the cleanup as fully verified.
+Follow-up runs show only the intended Phase 2C/2D and Phase 2A checks on the latest Phase 2D commit; the unrelated Phase 1 and Phase 2B workflows no longer trigger for this later stacked PR. The trigger cleanup is therefore verified for the current PR path.
 
 ## 5. Phase 2E proposal
 
@@ -87,8 +93,7 @@ Suggested scope:
 
 ## 7. Next actions
 
-1. Confirm Phase 2C/2D pull-request state after the workflow-scope corrections.
-2. Keep PR #111 stacked on PR #109 and draft.
-3. Implement Phase 2E only after the current editor-history branch remains green.
-4. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
-5. Schedule Windows GUI verification when the user is ready; no GitHub re-login is required for the current connector-based work.
+1. Keep PR #111 stacked on PR #109 and draft.
+2. Implement Phase 2E (Issue #112) only after confirming the current editor-history branch remains green.
+3. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
+4. Schedule Windows GUI verification when the user is ready; no GitHub re-login is required for the current connector-based work.
