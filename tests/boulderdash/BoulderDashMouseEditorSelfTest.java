@@ -183,8 +183,9 @@ public final class BoulderDashMouseEditorSelfTest {
         check(rectangleEditor.redo(), "redo rectangle move");
         check(rectangleEditor.buildDefinition().rows().equals(afterMove),
                 "one redo reapplies rectangle move");
-        check(afterMove.get(1).contains("P") && afterMove.get(1).contains("E"),
-                "rectangle operations preserve unique markers");
+        check(afterMove.stream().mapToInt(row -> (int) row.chars().filter(ch -> ch == 'P').count()).sum() == 1
+                        && afterMove.stream().mapToInt(row -> (int) row.chars().filter(ch -> ch == 'E').count()).sum() == 1,
+                "rectangle operations preserve exactly one player and one exit marker");
 
         LevelEditorPanel historyEditor = new LevelEditorPanel(model, () -> { });
         for (int i = 0; i < 105; i++) {
