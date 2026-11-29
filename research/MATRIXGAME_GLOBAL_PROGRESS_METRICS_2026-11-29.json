@@ -150,7 +150,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "Codeumfang der lesbaren Fassung; Zeilenzahl ist kein Wahrheitsmaß. Entscheidend sind exakte Theoremaussage, Axiome, Mathlib-Version und Lean-Kernel-Prüfung."
+      "uncertainty_notes": "Codeumfang ist kein Wahrheitsmaß. Beide Fassungen bestanden Lean-Kernel-Replay und mehrere unabhängige Checker; die kompakte Fassung bestand den vollständigen paranoid Comparator auf zwei Maschinen. Die lesbare Fassung bestand auf der großen 1,5-TB-Maschine; der zweite Lauf auf 128 GB wurde wegen des 332-GB-Bedarfs von lean4lean abgebrochen, nicht wegen eines Gegenbeweises. Andere Mathlib-Version als die ursprüngliche Challenge-Fassung; die Bibliotheksdefinitionsäquivalenz ist nicht vollständig formal bewiesen."
     },
     {
       "id": "MATH.RH.LEAN_COMPACT_CODE_LINES_2026_11_25",
@@ -166,7 +166,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "Codeumfang der kompakten Fassung; andere Mathlib-Version als die ursprüngliche Challenge-Fassung. Theoremaussagen stimmen laut MIT-Prüfseite überein, Bibliotheksdefinitionsäquivalenz aber nicht vollständig formal bewiesen."
+      "uncertainty_notes": "Codeumfang ist kein Wahrheitsmaß. Beide Fassungen bestanden Lean-Kernel-Replay und mehrere unabhängige Checker; die kompakte Fassung bestand den vollständigen paranoid Comparator auf zwei Maschinen. Die lesbare Fassung bestand auf der großen 1,5-TB-Maschine; der zweite Lauf auf 128 GB wurde wegen des 332-GB-Bedarfs von lean4lean abgebrochen, nicht wegen eines Gegenbeweises. Andere Mathlib-Version als die ursprüngliche Challenge-Fassung; die Bibliotheksdefinitionsäquivalenz ist nicht vollständig formal bewiesen."
     },
     {
       "id": "ENERGY.IEA.HORMUZ_OIL_LOSS_2026_11",
@@ -411,7 +411,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "Sieben von neun Tokamak-Sektormodulen installiert; das am 25.–26.11. eingesetzte Modul ist Modul #9. Montagefortschritt, kein Kraftwerksbetrieb."
+      "uncertainty_notes": "Sieben von neun Tokamak-Sektormodulen installiert; das am 25.–26.11. eingesetzte Modul wird in der Quelle nicht als Modul #9 nummeriert. Montagefortschritt, kein Kraftwerksbetrieb."
     },
     {
       "id": "SPACE.BEPICOLOMBO.MERCURY_ORBIT_INSERTION_2026_11_21",
@@ -587,9 +587,10 @@
       "new_since_last_brief": false,
       "source": {
         "publisher": "IAEA",
-        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "url": "https://www.iaea.org/publications/16135/iaea-world-fusion-outlook-2026",
         "published_at": "2026-11-12",
-        "license": "not checked"
+        "license": "not checked",
+        "supporting_url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios"
       },
       "uncertainty_notes": "Umfasst unterschiedliche Reifegrade einschließlich geplanter Anlagen; nicht 174 kommerzielle Kraftwerke."
     },
@@ -603,9 +604,10 @@
       "new_since_last_brief": false,
       "source": {
         "publisher": "IAEA",
-        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "url": "https://www.iaea.org/publications/16135/iaea-world-fusion-outlook-2026",
         "published_at": "2026-11-12",
-        "license": "not checked"
+        "license": "not checked",
+        "supporting_url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios"
       },
       "uncertainty_notes": "Zählt angekündigte Pläne; nicht gebaut, nicht finanziert und nicht als sichere Inbetriebnahme zu verstehen."
     },
@@ -619,9 +621,10 @@
       "new_since_last_brief": false,
       "source": {
         "publisher": "IAEA World Fusion Outlook 2026 (FIA data contribution)",
-        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "url": "https://www.iaea.org/publications/16135/iaea-world-fusion-outlook-2026",
         "published_at": "2026-11-12",
-        "license": "not checked"
+        "license": "not checked",
+        "supporting_url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios"
       },
       "uncertainty_notes": "Berichtete neue Finanzierung; nicht direkt mit kumuliert zugesagtem Kapital anderer Datenanbieter vergleichbar."
     },
@@ -635,9 +638,10 @@
       "new_since_last_brief": false,
       "source": {
         "publisher": "IAEA World Fusion Outlook 2026",
-        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "url": "https://www.iaea.org/publications/16135/iaea-world-fusion-outlook-2026",
         "published_at": "2026-11-12",
-        "license": "not checked"
+        "license": "not checked",
+        "supporting_url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios"
       },
       "uncertainty_notes": "Mehr als 530 Mio. USD tatsächliche Lieferantenausgaben; nicht gleich Unternehmensfinanzierung oder Kraftwerksinvestition."
     },
@@ -651,9 +655,10 @@
       "new_since_last_brief": false,
       "source": {
         "publisher": "FusionX contribution to IAEA World Fusion Outlook 2026",
-        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "url": "https://www.iaea.org/publications/16135/iaea-world-fusion-outlook-2026",
         "published_at": "2026-11-12",
-        "license": "not checked"
+        "license": "not checked",
+        "supporting_url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios"
       },
       "uncertainty_notes": "FusionX-Schätzung auf Basis von Daten zu 92 privaten Fusionsunternehmen; keine IAEA-Prognose und keine bereits gesicherte Finanzierung."
     }
@@ -754,7 +759,7 @@
       "id": "FUSION.IAEA.WORLD_FUSION_OUTLOOK_2026",
       "claim": "Die IAEA zählt 174 Fusionsanlagen in Betrieb, im Bau oder in Planung und 26 angekündigte geplante Kraftwerke; das Outlook hebt Datenfundamente und den Fusion Data Lake für KI-Anwendungen hervor.",
       "status": "OBSERVATION",
-      "source": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+      "source": "https://www.iaea.org/publications/16135/iaea-world-fusion-outlook-2026",
       "notes": "Angekündigte Pläne und unterschiedliche Anlagenreifegrade nicht als kommerzielle Stromproduktion ausgeben; die 80-Mrd.-USD-Zahl stammt von FusionX, die 15–20-%-Zahl aus EUROfusion-Szenarien."
     },
     {
