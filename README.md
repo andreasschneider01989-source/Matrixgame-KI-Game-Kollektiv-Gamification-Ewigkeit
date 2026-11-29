@@ -36,6 +36,17 @@ This should make it easier to:
 
 The existing code and documentation provide a starting point for this process. The modular architecture described below is a **development plan**, not a claim that all components already exist or work together.
 
+## Start here — play, learn, contribute
+
+Matrixgame welcomes contributions beyond code: questions, experiments, source checks, translations, accessibility feedback, documentation, tests, and small implementation tasks.
+
+- [How to contribute](CONTRIBUTING.md)
+- [Public participation and community launch plan](docs/MATRIXGAME_PUBLIC_PARTICIPATION_PLAN.md)
+- [Collective Improvement Network — vision and roadmap](docs/COLLECTIVE_IMPROVEMENT_NETWORK.md)
+- [Learning quests and responsible gamification](docs/LEARNING_QUESTS_AND_GAMIFICATION.md)
+
+Start with one small, reproducible contribution. The repository distinguishes implemented and tested functionality from proposals and future research. Public collaboration is welcome; personal histories and private records are not a prerequisite for participation.
+
 ## Collective Improvement Network
 
 The broader vision for human–AI collaboration, cross-project improvement quests, evidence-aware knowledge sharing, and responsible automation is documented here:
