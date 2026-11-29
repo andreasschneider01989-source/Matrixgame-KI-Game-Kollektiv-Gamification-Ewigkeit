@@ -90,10 +90,11 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 
 ## 7. Next candidate increments
 
-**Phase 2F — previewable connected-region fill (planned in Issue #115):**
-- Preview the connected region before editing.
-- Apply the fill as one undoable transaction.
-- Protect the boundary and unique player/exit markers.
+**Phase 2G — rectangular selection (candidate only):**
+- Optional rectangle selection for moving or copying a tile region.
+- Preview selected cells before applying a transform.
+- One selection transform equals one undo transaction.
+- Preserve boundary and marker invariants.
 
 **Later exploratory directions:**
 - Level replay and deterministic scenario analytics.
@@ -114,9 +115,9 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 
 ## 9. Next actions
 
-1. Confirm Phase 2E workflow trigger cleanup with refreshed PR runs.
-2. Keep PR #112 stacked on PR #111 and in Draft.
-3. Validate Phase 3 single-pass entity synchronization with the focused Java 17 workflow and PR checks.
-4. Continue with Phase 2F region-fill editor work in its separate stacked PR.
-5. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
-6. Schedule Windows GUI verification when ready; connector-based GitHub work does not require a new login.
+1. Keep PR #112 → #114 → #118 stacked and in Draft; do not merge without approval.
+2. Phase 3 simulation optimization and Phase 2F region-fill regression suites are green on Java 17.
+3. Schedule Windows GUI verification of editor layout, file dialogs, hover preview, keyboard focus, and existing zoom/pan when ready.
+4. Next simulation experiment: add a fixed-seed benchmark harness to measure tick duration, allocation pressure, and entity-index rebuild counts before attempting further optimization.
+5. Next editor candidate: Phase 2G rectangular selection with preview and one-step undo.
+6. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
