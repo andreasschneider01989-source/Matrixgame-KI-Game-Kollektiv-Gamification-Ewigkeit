@@ -128,7 +128,7 @@ Zwei Playlists tragen denselben sichtbaren Titel „Künstliche Neuronale Netze�
 
 ### Jacopist
 
-Der öffentliche Kanal-Handle @Jacopist löst auf eine öffentliche Kanal-ID UCOH9G3SPMLaJ0t2MlZTMEhQ auf. Die öffentliche Kanalansicht listet unter anderem „I Simulated Life After an Alien Invasion“, „I Simulated An AI Takeover“ und „I Simulated a Hyper Realistic Nuclear War and Its Aftermath“. Das Video „I Simulated a Hyper Realistic Nuclear War and Its Aftermath“ ist unter https://www.youtube.com/watch?v=EG3UcMmgLcQ auffindbar.
+Der öffentliche Kanal-Handle @Jacopist löst auf eine öffentliche Kanal-ID UCOH9G3SPMLaJ0t2MlZTMEhQ auf. Die öffentliche Kanalansicht listet unter anderem „I Simulated Life After an Alien Invasion“ (YouTube-Index: ungefähr 1 Tag alt, 25:57), „I Simulated An AI Takeover“ (ungefähr 9 Tage alt, 28:31) und „I Simulated a Hyper Realistic Nuclear War and Its Aftermath“ (ungefähr 2 Wochen alt, 40:40). Das sind relative Altersangaben der Such-/Kanalansicht, keine unabhängig bestätigten exakten Veröffentlichungszeitpunkte. Für diese Videos wird CC angezeigt. Das Nuklearkrieg-Video ist unter https://www.youtube.com/watch?v=EG3UcMmgLcQ auffindbar.
 
 Die Beschreibung des Nuklearkriegs-Videos kennzeichnet das Szenario als fiktional, weist auf eine KI-generierte Stimme hin und nennt externe Referenzen, darunter Nuklearwirkungs-Literatur, FEMA, Nature Food, National Academies, UN-Bevölkerungsdaten und WHO. Das ist als Szenario-Design und Quellen-Mapping nützlich, nicht als beobachtete Kriegsprognose. Die YouTube-Oberfläche zeigt Untertitel/CC; ein vollständiges Transkript wurde in diesem Lauf nicht abgerufen. Kanal und Videos werden nicht als wissenschaftlich geprüftes Modell behandelt.
 
