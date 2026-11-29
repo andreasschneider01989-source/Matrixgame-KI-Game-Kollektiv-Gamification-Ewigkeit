@@ -1,0 +1,33 @@
+name: BoulderDash Q84.1 Simulation Benchmark
+
+on:
+  push:
+    branches: [ feature/boulderdash-benchmark-q84-1 ]
+    paths:
+      - 'MatrixgameBoulderDash.java'
+      - 'src/boulderdash/**'
+      - 'benchmarks/boulderdash/**'
+      - 'docs/BOULDERDASH_Q84_1_SIMULATION_BENCHMARK.md'
+      - '.github/workflows/boulderdash-q84-1-benchmark.yml'
+
+jobs:
+  deterministic-benchmark-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /MatrixgameBoulderDash.java
+            /src/boulderdash/
+            /benchmarks/boulderdash/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile simulation and benchmark
+        run: |
+          mkdir -p build/boulderdash
+          javac -encoding UTF-8 -d build/boulderdash MatrixgameBoulderDash.java src/boulderdash/LevelDefinition.java src/boulderdash/LevelEditorPanel.java benchmarks/boulderdash/BoulderDashSimulationBenchmark.java
+      - name: Run deterministic benchmark smoke profile
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashSimulationBenchmark 100 500 2
