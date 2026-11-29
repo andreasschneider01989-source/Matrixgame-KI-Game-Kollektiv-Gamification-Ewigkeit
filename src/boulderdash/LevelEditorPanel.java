@@ -9,6 +9,7 @@ import java.util.function.Consumer;
 
 /**
  * Draft-based mouse editor. Changes are isolated until a validated Apply.
+ * All edits are performed on a local character-grid snapshot before model commit.
  * The runtime model is only replaced after LevelDefinition validation succeeds.
  */
 final class LevelEditorPanel extends JPanel {
