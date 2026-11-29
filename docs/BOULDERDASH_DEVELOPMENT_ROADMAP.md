@@ -144,9 +144,9 @@ See `docs/PERSONAL_FUTURE_QUEST_ARCHITECTURE.md`.
 - Never claim a desktop GUI test was performed unless it actually was.
 - Do not merge draft PRs without explicit approval.
 
-## 9. Next actions
+## 11. Next actions
 
-1. Keep PR #112 → #114 → #118 → #119 → #120 and the documentation PR #121 in Draft; do not merge without approval.
+1. Keep PR #112 → #114 → #118 → #119 in the editor/simulation chain; review PRs #120 (benchmark) and #121 (future-quest architecture) as separate follow-ons from #119. Keep all Draft; do not merge without approval.
 2. Phase 3, Phase 2F, and Phase 2G automated Java 17 regressions are green.
 3. Q84.1 now provides a repeatable baseline for tick duration, allocation pressure, deterministic state, and entity-index rebuild counts.
 4. Schedule Windows GUI verification of editor layout, file dialogs, fill preview, rectangle drag-selection, transform preview, keyboard focus, and existing zoom/pan when ready.
