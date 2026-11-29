@@ -195,7 +195,7 @@ public final class MatrixgameBoulderDash extends JFrame {
             String json = Files.readString(chooser.getSelectedFile().toPath(), StandardCharsets.UTF_8);
             model.applyLevel(LevelDefinition.fromJson(json));
             paused = false;
-            timer.stop();
+            if (model.config.realtimeMode && !paused) timer.start(); else timer.stop();
             refreshViews();
         } catch (IOException | RuntimeException ex) {
             JOptionPane.showMessageDialog(this, "Level wurde nicht geladen: " + ex.getMessage(),
@@ -387,9 +387,11 @@ public final class MatrixgameBoulderDash extends JFrame {
             }
             int nextWidth = level.width(), nextHeight = level.height();
             int rocks = 0, gems = 0;
-            for (Tile[] row : nextMap) for (Tile tile : row) {
-                if (tile == Tile.ROCK) rocks++;
-                if (tile == Tile.GEM) gems++;
+            for (int y = 1; y < nextHeight - 1; y++) {
+                for (int x = 1; x < nextWidth - 1; x++) {
+                    if (nextMap[y][x] == Tile.ROCK) rocks++;
+                    if (nextMap[y][x] == Tile.GEM) gems++;
+                }
             }
             GameConfig nextConfig = new GameConfig(nextWidth, nextHeight, level.seed(), 0.0,
                     rocks, gems, level.requiredGems(), config.tickMillis, config.realtimeMode);
@@ -406,6 +408,8 @@ public final class MatrixgameBoulderDash extends JFrame {
         private int widthOf(LevelDefinition level) { return level.width(); }
 
         LevelDefinition toLevelDefinition() {
+            if (map[(int) player.y][(int) player.x] == Tile.EXIT)
+                throw new IllegalStateException("Der Spieler steht bereits auf dem Ausgang. Bitte vor dem Export neu starten.");
             List<String> rows = new ArrayList<>();
             for (int y = 0; y < height; y++) {
                 StringBuilder row = new StringBuilder(width);
