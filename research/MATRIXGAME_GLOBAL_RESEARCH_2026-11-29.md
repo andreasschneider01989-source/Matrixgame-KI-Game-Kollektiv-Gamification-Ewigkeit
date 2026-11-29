@@ -243,9 +243,9 @@ Die neue Datei research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md liegt bereit
 
 ### QUEST 3 — KIM-PROVENANCE-001
 **Ziel:** Video- und Playlistquellen maschinenlesbar, aber ohne Scheinvalidierung verbinden.  
-**Kleinster Schritt:** Jacopist-Kanal, das Nuklearkrieg-Szenariovideo und Kurzgesagts „The Last Human on Earth“ als drei Source-Nodes mit FICTION-/TAB_METADATA_ONLY-Status eintragen.  
-**Erfolgskriterium:** Jedes Video hat stabile URL/ID, Titel, Datum soweit belegt, Beschreibung, Transkriptstatus, Lizenzstatus und getrennte Fakten-/Szenario-Claims.  
-**Evidenzbedarf:** Vollständige Transkripte, Kapitel, Creator-Quellenlisten und unabhängige Primärquellen.
+**Kleinster Schritt:** Jacopists Generation-Ship-Video und Kurzgesagts „The Last Human – A Glimpse Into The Far Future“ als Source-Nodes mit TRANSCRIPT_REVIEWED markieren; die 13 Playlist-Einträge und den zusätzlichen Playlist-Kandidaten getrennt als OPEN/METADATA_ONLY führen.  
+**Erfolgskriterium:** Jedes Video hat stabile URL/ID, exakten Titel, Veröffentlichungsdatum soweit belegt, Beschreibung, Transkriptstatus, Lizenzstatus und getrennte Fakten-/Szenario-Claims.  
+**Evidenzbedarf:** Creator-Quellenlisten, unabhängige Primärquellen und Live-Verifikation der Playlist-Mitgliedschaften.
 
 ---
 
