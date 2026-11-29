@@ -23,6 +23,9 @@ final class LevelEditorPanel extends JPanel {
     private final JLabel status = new JLabel("Entwurf geladen.");
     private final JButton undoButton = new JButton("Rückgängig");
     private final JButton redoButton = new JButton("Wiederholen");
+    private final JToggleButton fillModeButton = new JToggleButton("Fläche füllen");
+    private boolean fillMode;
+    private List<Point> fillPreview = List.of();
     private char[][] draft;
     private static final int MAX_HISTORY = 100;
     private final Deque<EditorState> undoHistory = new ArrayDeque<>();
@@ -49,6 +52,9 @@ final class LevelEditorPanel extends JPanel {
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEFT));
         toolbar.add(new JLabel("Malwerkzeug:"));
         toolbar.add(tool);
+        fillModeButton.setToolTipText("Einmal klicken: zusammenhängende Fläche mit dem gewählten Werkzeug füllen");
+        fillModeButton.addActionListener(e -> setFillMode(fillModeButton.isSelected()));
+        toolbar.add(fillModeButton);
         toolbar.add(new JLabel("Edelsteinziel:"));
         gemTarget.setValue(model.gemsRequired);
         toolbar.add(gemTarget);
@@ -131,10 +137,7 @@ final class LevelEditorPanel extends JPanel {
         draft[y][x] = selected.symbol;
         if (strokeActive) strokeChanged = true;
 
-        int gems = countGems();
-        SpinnerNumberModel spinner = (SpinnerNumberModel) gemTarget.getModel();
-        spinner.setMaximum(Math.max(0, gems));
-        if (((Number) gemTarget.getValue()).intValue() > gems) gemTarget.setValue(gems);
+        refreshGemTargetForDraft();
         status.setText("Entwurf geändert – noch nicht übernommen.");
         canvas.repaint();
         return true;
@@ -172,6 +175,70 @@ final class LevelEditorPanel extends JPanel {
         strokeChanged = false;
         strokeBefore = null;
         refreshHistoryControls();
+    }
+
+    private void setFillMode(boolean enabled) {
+        fillMode = enabled;
+        if (!enabled) fillPreview = List.of();
+        status.setText(enabled
+                ? "Füllmodus aktiv – mit der Maus über eine Fläche fahren und klicken."
+                : "Füllmodus beendet.");
+        canvas.repaint();
+    }
+
+    /** Returns the connected, editable region that would be affected by a fill preview. */
+    List<Point> previewFillRegion(int x, int y) {
+        if (draft == null || x <= 0 || y <= 0 || y >= draft.length - 1
+                || x >= draft[0].length - 1) return List.of();
+        Tool selected = (Tool) tool.getSelectedItem();
+        if (selected == null || selected.symbol == 'P' || selected.symbol == 'E') return List.of();
+        char source = draft[y][x];
+        if (source == '#' || source == 'P' || source == 'E' || source == selected.symbol)
+            return List.of();
+
+        boolean[][] visited = new boolean[draft.length][draft[0].length];
+        ArrayDeque<Point> queue = new ArrayDeque<>();
+        List<Point> region = new ArrayList<>();
+        queue.add(new Point(x, y));
+        visited[y][x] = true;
+        int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        while (!queue.isEmpty()) {
+            Point current = queue.removeFirst();
+            if (draft[current.y][current.x] != source) continue;
+            region.add(current);
+            for (int[] direction : directions) {
+                int nx = current.x + direction[0], ny = current.y + direction[1];
+                if (nx <= 0 || ny <= 0 || nx >= draft[0].length - 1 || ny >= draft.length - 1)
+                    continue;
+                if (!visited[ny][nx] && draft[ny][nx] == source) {
+                    visited[ny][nx] = true;
+                    queue.addLast(new Point(nx, ny));
+                }
+            }
+        }
+        return List.copyOf(region);
+    }
+
+    /** Applies the currently previewable region as exactly one undoable editor transaction. */
+    boolean fillRegionAt(int x, int y) {
+        List<Point> region = previewFillRegion(x, y);
+        if (region.isEmpty()) return false;
+        Tool selected = (Tool) tool.getSelectedItem();
+        beginStroke();
+        for (Point cell : region) draft[cell.y][cell.x] = selected.symbol;
+        strokeChanged = true;
+        refreshGemTargetForDraft();
+        status.setText("Fläche gefüllt: " + region.size() + " Kacheln – noch nicht übernommen.");
+        canvas.repaint();
+        endStroke();
+        return true;
+    }
+
+    private void refreshGemTargetForDraft() {
+        int gems = countGems();
+        SpinnerNumberModel spinner = (SpinnerNumberModel) gemTarget.getModel();
+        spinner.setMaximum(Math.max(0, gems));
+        if (((Number) gemTarget.getValue()).intValue() > gems) gemTarget.setValue(gems);
     }
 
     private void recordUndoState() {
@@ -296,19 +363,40 @@ final class LevelEditorPanel extends JPanel {
             MouseAdapter painter = new MouseAdapter() {
                 @Override public void mousePressed(MouseEvent e) {
                     if (!SwingUtilities.isLeftMouseButton(e)) return;
+                    if (fillMode) {
+                        Point cell = toCell(e);
+                        if (cell != null) fillRegionAt(cell.x, cell.y);
+                        setFillMode(false);
+                        return;
+                    }
                     beginStroke();
                     paintAt(e);
                 }
-                @Override public void mouseDragged(MouseEvent e) { paintAt(e); }
-                @Override public void mouseReleased(MouseEvent e) {
-                    if (SwingUtilities.isLeftMouseButton(e)) endStroke();
+                @Override public void mouseDragged(MouseEvent e) {
+                    if (fillMode) updateFillPreview(e); else paintAt(e);
                 }
-                private void paintAt(MouseEvent e) {
-                    if (cellSize <= 0 || draft == null) return;
+                @Override public void mouseMoved(MouseEvent e) {
+                    if (fillMode) updateFillPreview(e);
+                }
+                @Override public void mouseReleased(MouseEvent e) {
+                    if (SwingUtilities.isLeftMouseButton(e) && !fillMode) endStroke();
+                }
+                private Point toCell(MouseEvent e) {
+                    if (cellSize <= 0 || draft == null || e.getX() < offsetX || e.getY() < offsetY)
+                        return null;
                     int x = (e.getX() - offsetX) / cellSize;
                     int y = (e.getY() - offsetY) / cellSize;
-                    if (e.getX() < offsetX || e.getY() < offsetY) return;
-                    paintCell(x, y);
+                    return x >= 0 && y >= 0 && x < draft[0].length && y < draft.length
+                            ? new Point(x, y) : null;
+                }
+                private void updateFillPreview(MouseEvent e) {
+                    Point cell = toCell(e);
+                    fillPreview = cell == null ? List.of() : previewFillRegion(cell.x, cell.y);
+                    repaint();
+                }
+                private void paintAt(MouseEvent e) {
+                    Point cell = toCell(e);
+                    if (cell != null) paintCell(cell.x, cell.y);
                 }
             };
             addMouseListener(painter);
@@ -349,6 +437,16 @@ final class LevelEditorPanel extends JPanel {
                         g.setFont(new Font("SansSerif", Font.BOLD, Math.max(9, cellSize / 2)));
                         g.drawString(String.valueOf(tile), px + cellSize / 3, py + cellSize * 2 / 3);
                     }
+                }
+            }
+            if (fillMode && !fillPreview.isEmpty()) {
+                g.setColor(new Color(255, 220, 80, 95));
+                for (Point cell : fillPreview) {
+                    int px = offsetX + cell.x * cellSize, py = offsetY + cell.y * cellSize;
+                    g.fillRect(px + 2, py + 2, Math.max(1, cellSize - 4), Math.max(1, cellSize - 4));
+                    g.setColor(new Color(255, 235, 150, 210));
+                    g.drawRect(px + 2, py + 2, Math.max(1, cellSize - 4), Math.max(1, cellSize - 4));
+                    g.setColor(new Color(255, 220, 80, 95));
                 }
             }
             g.dispose();
