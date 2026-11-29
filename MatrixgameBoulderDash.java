@@ -22,7 +22,7 @@ import java.util.List;
  * Java: 17+
  */
 public final class MatrixgameBoulderDash extends JFrame {
-    private final GameModel model = new GameModel(28, 18, 42L);
+    private final GameModel model = new GameModel(GameConfig.defaultConfig());
     private final GridPanel gridPanel = new GridPanel(model);
     private final ProjectionPanel projectionPanel = new ProjectionPanel(model);
     private final javax.swing.Timer timer;
@@ -81,13 +81,13 @@ public final class MatrixgameBoulderDash extends JFrame {
 
         bindKeys();
 
-        timer = new javax.swing.Timer(130, e -> {
+        timer = new javax.swing.Timer(model.config.tickMillis, e -> {
             if (!paused && !model.isGameOver()) {
                 model.tickEnvironment();
                 refreshViews();
             }
         });
-        timer.start();
+        if (model.config.realtimeMode) timer.start();
 
         pack();
         setMinimumSize(new Dimension(850, 650));
@@ -109,9 +109,7 @@ public final class MatrixgameBoulderDash extends JFrame {
         bind(im, am, "D", "moveRightD", () -> movePlayerInput(1, 0));
         bind(im, am, "SPACE", "waitTurn", () -> {
             if (!paused && !model.isGameOver()) {
-                model.playerWait();
-                model.tickEnvironment();
-                refreshViews();
+                if (model.performWait()) refreshViews();
             }
         });
         bind(im, am, "R", "restart", this::restartGame);
@@ -127,9 +125,7 @@ public final class MatrixgameBoulderDash extends JFrame {
 
     private void movePlayerInput(int dx, int dy) {
         if (paused || model.isGameOver()) return;
-        model.movePlayer(dx, dy);
-        model.tickEnvironment();
-        refreshViews();
+        if (model.performMove(dx, dy)) refreshViews();
     }
 
     private void restartGame() {
@@ -151,6 +147,23 @@ public final class MatrixgameBoulderDash extends JFrame {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new MatrixgameBoulderDash().setVisible(true));
+    }
+
+    static final class GameConfig {
+        final GameConfig config;
+        final int width, height;
+        final long seed;
+        final double dirtDensity;
+        final int rockCount, gemCount, gemsRequired, tickMillis;
+        final boolean realtimeMode;
+        GameConfig(int width, int height, long seed, double dirtDensity, int rockCount, int gemCount, int gemsRequired, int tickMillis, boolean realtimeMode) {
+            if (width < 8 || height < 8) throw new IllegalArgumentException("Spielfeld muss mindestens 8x8 sein.");
+            if (dirtDensity < 0 || dirtDensity > 1 || rockCount < 0 || gemCount < 0 || gemsRequired < 0 || gemsRequired > gemCount || tickMillis < 1) throw new IllegalArgumentException("Ungültige Spielkonfiguration.");
+            if (rockCount + gemCount + 1 > (width - 2) * (height - 2) - 5) throw new IllegalArgumentException("Zu viele Objekte für diese Spielfeldgröße.");
+            this.width=width; this.height=height; this.seed=seed; this.dirtDensity=dirtDensity;
+            this.rockCount=rockCount; this.gemCount=gemCount; this.gemsRequired=gemsRequired; this.tickMillis=tickMillis; this.realtimeMode=realtimeMode;
+        }
+        static GameConfig defaultConfig() { return new GameConfig(28,18,42L,0.70,34,13,5,130,false); }
     }
 
     enum Tile { EMPTY, DIRT, ROCK, GEM, EXIT }
@@ -209,18 +222,19 @@ public final class MatrixgameBoulderDash extends JFrame {
         final List<Entity> entities = new ArrayList<>();
         Entity player;
         int gemsCollected = 0;
-        int gemsRequired = 5;
+        int gemsRequired;
         int score = 0;
         int ticks = 0;
         boolean gameOver = false;
         String message = "Sammle mindestens 5 Edelsteine und erreiche den Ausgang.";
 
-        GameModel(int width, int height, long seed) {
-            this.width = width;
-            this.height = height;
-            this.seed = seed;
-            this.random = new Random(seed);
-            reset();
+        GameModel(int width, int height, long seed) { this(new GameConfig(width,height,seed,0.70,34,13,5,130,false)); }
+
+        GameModel(GameConfig config) {
+            this.config = Objects.requireNonNull(config, "config");
+            this.width = config.width; this.height = config.height; this.seed = config.seed;
+            this.gemsRequired = config.gemsRequired;
+            this.random = new Random(seed); reset();
         }
 
         void reset() {
@@ -238,7 +252,7 @@ public final class MatrixgameBoulderDash extends JFrame {
                     if (x == 0 || y == 0 || x == width - 1 || y == height - 1) {
                         map[y][x] = Tile.ROCK;
                     } else {
-                        map[y][x] = random.nextDouble() < 0.70 ? Tile.DIRT : Tile.EMPTY;
+                        map[y][x] = random.nextDouble() < config.dirtDensity ? Tile.DIRT : Tile.EMPTY;
                     }
                 }
             }
@@ -252,12 +266,10 @@ public final class MatrixgameBoulderDash extends JFrame {
             map[1][1] = Tile.EMPTY;
 
             place(Tile.EXIT, width - 2, height - 2);
-            for (int i = 0; i < 34; i++) place(Tile.ROCK, randomInteriorX(), randomInteriorY());
-            for (int i = 0; i < 13; i++) place(Tile.GEM, randomInteriorX(), randomInteriorY());
-
-            // Keep a small starting corridor open.
             for (int x = 1; x <= 4; x++) map[1][x] = Tile.EMPTY;
             for (int y = 1; y <= 3; y++) map[y][1] = Tile.EMPTY;
+            placeRandom(Tile.ROCK, config.rockCount);
+            placeRandom(Tile.GEM, config.gemCount);
             rebuildEntities();
         }
 
@@ -266,6 +278,13 @@ public final class MatrixgameBoulderDash extends JFrame {
 
         void place(Tile tile, int x, int y) {
             if (map[y][x] == Tile.EMPTY || map[y][x] == Tile.DIRT) map[y][x] = tile;
+        }
+
+        void placeRandom(Tile tile, int count) {
+            int placed=0, attempts=Math.max(100,width*height*10);
+            while (placed<count && attempts-->0) { int x=randomInteriorX(), y=randomInteriorY(); if (map[y][x]==Tile.EMPTY || map[y][x]==Tile.DIRT) { map[y][x]=tile; placed++; } }
+            for (int y=2; placed<count && y<height-1; y++) for (int x=2; placed<count && x<width-1; x++) if (map[y][x]==Tile.EMPTY || map[y][x]==Tile.DIRT) { map[y][x]=tile; placed++; }
+            if (placed!=count) throw new IllegalStateException("Objektanzahl konnte nicht platziert werden: "+tile);
         }
 
         void rebuildEntities() {
@@ -286,11 +305,14 @@ public final class MatrixgameBoulderDash extends JFrame {
             return x >= 0 && y >= 0 && x < width && y < height;
         }
 
-        void movePlayer(int dx, int dy) {
-            if (gameOver) return;
+        boolean performMove(int dx,int dy) { if (!movePlayer(dx,dy)) return false; tickEnvironment(); return true; }
+        boolean performWait() { if (gameOver) return false; playerWait(); tickEnvironment(); return true; }
+
+        boolean movePlayer(int dx, int dy) {
+            if (gameOver) return false;
             int nx = (int) player.x + dx;
             int ny = (int) player.y + dy;
-            if (!inside(nx, ny)) return;
+            if (!inside(nx, ny)) return false;
 
             Tile target = map[ny][nx];
             if (target == Tile.ROCK) {
@@ -300,8 +322,8 @@ public final class MatrixgameBoulderDash extends JFrame {
                     if (inside(beyondX, ny) && map[ny][beyondX] == Tile.EMPTY) {
                         map[ny][beyondX] = Tile.ROCK;
                         map[ny][nx] = Tile.EMPTY;
-                    } else return;
-                } else return;
+                    } else return false;
+                } else return false;
             } else if (target == Tile.DIRT) {
                 map[ny][nx] = Tile.EMPTY;
                 player.energy = clamp(player.energy - 0.004);
@@ -318,7 +340,7 @@ public final class MatrixgameBoulderDash extends JFrame {
                     message = "QUEST ERFOLGREICH! Ausgang erreicht.";
                 } else {
                     message = "Ausgang verschlossen: " + gemsCollected + "/" + gemsRequired + " Edelsteine.";
-                    return;
+                    return false;
                 }
             }
 
@@ -332,6 +354,7 @@ public final class MatrixgameBoulderDash extends JFrame {
                 message = "Energie erschöpft. Drücke R für einen Neustart.";
             }
             rebuildEntities();
+            return true;
         }
 
         void playerWait() {
@@ -341,8 +364,8 @@ public final class MatrixgameBoulderDash extends JFrame {
         }
 
         void tickEnvironment() {
-            if (gameOver) return;
             ticks++;
+            if (gameOver) { rebuildEntities(); return; }
             // Rocks fall one cell when the cell below is empty.
             for (int y = height - 2; y >= 1; y--) {
                 for (int x = 1; x < width - 1; x++) {
@@ -358,7 +381,6 @@ public final class MatrixgameBoulderDash extends JFrame {
                     }
                 }
             }
-            player.age++;
             rebuildEntities();
         }
 
@@ -464,7 +486,6 @@ public final class MatrixgameBoulderDash extends JFrame {
             g2.drawLine(left, top, left, bottom);
 
             List<Entity> data = new ArrayList<>(model.entities);
-            data.add(model.player);
             double minX = Double.POSITIVE_INFINITY, maxX = Double.NEGATIVE_INFINITY;
             double minY = Double.POSITIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY;
             for (Entity e : data) {
