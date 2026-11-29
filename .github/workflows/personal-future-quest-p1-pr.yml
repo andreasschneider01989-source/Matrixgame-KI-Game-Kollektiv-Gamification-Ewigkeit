@@ -1,0 +1,36 @@
+name: Personal Future Quest P1 Pull Request Regression
+
+on:
+  pull_request:
+    branches: [ feature/personal-future-quest-p0-offline ]
+    paths:
+      - 'src/personalquest/**'
+      - 'tests/personalquest/**'
+      - '.github/workflows/personal-future-quest-p1-pr.yml'
+
+jobs:
+  personal-quest-p1-pr-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/personalquest/
+            /tests/personalquest/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile Personal Future Quest P0 and P1
+        run: |
+          mkdir -p build/personalquest
+          javac -encoding UTF-8 -d build/personalquest \
+            src/personalquest/PersonalFutureQuest.java \
+            src/personalquest/QuestLearningStore.java \
+            tests/personalquest/PersonalFutureQuestSelfTest.java \
+            tests/personalquest/QuestLearningStoreSelfTest.java
+      - name: Run P0 synthetic regression tests
+        run: java -Djava.awt.headless=true -cp build/personalquest matrixgame.personalquest.PersonalFutureQuestSelfTest
+      - name: Run P1 synthetic regression tests
+        run: java -Djava.awt.headless=true -cp build/personalquest matrixgame.personalquest.QuestLearningStoreSelfTest
