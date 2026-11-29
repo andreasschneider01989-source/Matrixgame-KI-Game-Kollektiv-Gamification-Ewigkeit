@@ -2,7 +2,7 @@
 
 **Branch:** `feature/boulderdash-phase-2e-transactional-strokes`  
 **Depends on:** Phase 2D editor history  
-**Issue:** #112
+**Pull request / issue:** #112 (draft PR)
 
 ## Goal
 
@@ -36,4 +36,13 @@ This is editor-draft history only. It does not rewind simulation ticks, player a
 
 ## Validation
 
-GitHub Actions runs on Java 17. Automated results must be recorded separately from manual Windows GUI verification. Actual mouse interaction and layout remain unverified until tested on the user's desktop.
+**Passed:** GitHub Actions run 46222936045, "BoulderDash Phase 2E Transactional Strokes" (Java 17 compilation plus JSON, model-integration, and editor transaction regression suites).
+
+Also passed in the same validation batch:
+- Phase 2C Mouse Editor: run 46222935957.
+- Phase 2D Editor History: run 46222936016.
+- Phase 2 JSON core: run 46222935943.
+
+The older Phase 1 and Phase 2B runs (46222935973 and 46222936005) failed before the latest base-branch workflow-scope corrections were added. Their rerun/trigger behavior is not yet verified on a refreshed PR merge ref.
+
+Actual mouse interaction and layout on Windows remain unverified.
