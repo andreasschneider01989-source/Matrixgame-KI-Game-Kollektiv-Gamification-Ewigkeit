@@ -26,6 +26,18 @@ final class LevelEditorPanel extends JPanel {
     private final JToggleButton fillModeButton = new JToggleButton("Fläche füllen");
     private boolean fillMode;
     private List<Point> fillPreview = List.of();
+    private final JToggleButton selectModeButton = new JToggleButton("Rechteck wählen");
+    private final JButton copySelectionButton = new JButton("Kopieren");
+    private final JButton pasteSelectionButton = new JButton("Einfügen");
+    private final JButton moveSelectionButton = new JButton("Verschieben");
+    private boolean selectionMode;
+    private boolean transformMode;
+    private boolean moveTransform;
+    private Point selectionStart;
+    private Rectangle selection;
+    private Rectangle selectionPreview;
+    private Rectangle transformPreview;
+    private char[][] clipboard;
     private char[][] draft;
     private static final int MAX_HISTORY = 100;
     private final Deque<EditorState> undoHistory = new ArrayDeque<>();
@@ -55,6 +67,21 @@ final class LevelEditorPanel extends JPanel {
         fillModeButton.setToolTipText("Einmal klicken: zusammenhängende Fläche mit dem gewählten Werkzeug füllen");
         fillModeButton.addActionListener(e -> setFillMode(fillModeButton.isSelected()));
         toolbar.add(fillModeButton);
+        selectModeButton.setToolTipText("Rechteck mit gedrückter linker Maustaste aufziehen");
+        selectModeButton.addActionListener(e -> {
+            selectionMode = selectModeButton.isSelected();
+            if (selectionMode) setFillMode(false);
+            selectionPreview = null;
+            canvas.repaint();
+        });
+        toolbar.add(selectModeButton);
+        copySelectionButton.setToolTipText("Ausgewähltes Rechteck in den Editor-Zwischenspeicher kopieren");
+        copySelectionButton.addActionListener(e -> copySelection());
+        toolbar.add(copySelectionButton);
+        pasteSelectionButton.addActionListener(e -> beginTransform(false));
+        toolbar.add(pasteSelectionButton);
+        moveSelectionButton.addActionListener(e -> beginTransform(true));
+        toolbar.add(moveSelectionButton);
         toolbar.add(new JLabel("Edelsteinziel:"));
         gemTarget.setValue(model.gemsRequired);
         toolbar.add(gemTarget);
@@ -179,6 +206,12 @@ final class LevelEditorPanel extends JPanel {
 
     private void setFillMode(boolean enabled) {
         fillMode = enabled;
+        if (enabled) {
+            selectionMode = false;
+            selectModeButton.setSelected(false);
+            transformMode = false;
+            transformPreview = null;
+        }
         if (!enabled) fillPreview = List.of();
         status.setText(enabled
                 ? "Füllmodus aktiv – mit der Maus über eine Fläche fahren und klicken."
@@ -231,6 +264,106 @@ final class LevelEditorPanel extends JPanel {
         status.setText("Fläche gefüllt: " + region.size() + " Kacheln – noch nicht übernommen.");
         canvas.repaint();
         endStroke();
+        return true;
+    }
+
+
+    /** Selects a normalized interior rectangle; coordinates are grid cells, inclusive. */
+    boolean selectRectangle(int x1, int y1, int x2, int y2) {
+        if (draft == null) return false;
+        int left = Math.min(x1, x2), right = Math.max(x1, x2);
+        int top = Math.min(y1, y2), bottom = Math.max(y1, y2);
+        if (left <= 0 || top <= 0 || right >= draft[0].length - 1
+                || bottom >= draft.length - 1) return false;
+        selection = new Rectangle(left, top, right - left + 1, bottom - top + 1);
+        selectionPreview = null;
+        status.setText("Rechteck ausgewählt: " + selection.width + " × " + selection.height + ".");
+        canvas.repaint();
+        return true;
+    }
+
+    /** Copies only interior cells; unique player/exit markers are deliberately excluded. */
+    boolean copySelection() {
+        if (selection == null || selection.width <= 0 || selection.height <= 0) return false;
+        char[][] copy = new char[selection.height][selection.width];
+        for (int y = 0; y < selection.height; y++) {
+            for (int x = 0; x < selection.width; x++) {
+                char tile = draft[selection.y + y][selection.x + x];
+                if (tile == 'P' || tile == 'E') {
+                    status.setText("Bereich enthält Spieler/Ausgang – Kopieren nicht erlaubt.");
+                    return false;
+                }
+                copy[y][x] = tile;
+            }
+        }
+        clipboard = copy;
+        status.setText("Rechteck kopiert: " + selection.width + " × " + selection.height + ".");
+        return true;
+    }
+
+    private void beginTransform(boolean move) {
+        if (move && selection == null) {
+            status.setText("Zum Verschieben zuerst ein Rechteck auswählen.");
+            return;
+        }
+        if (!copySelection()) return;
+        transformMode = true;
+        moveTransform = move;
+        selectionMode = false;
+        selectModeButton.setSelected(false);
+        setFillMode(false);
+        transformPreview = null;
+        status.setText(move ? "Verschieben aktiv – Zielposition anklicken."
+                : "Einfügen aktiv – Zielposition anklicken.");
+        canvas.repaint();
+    }
+
+    private boolean canPlaceClipboardAt(int x, int y, Rectangle ignoredSource) {
+        if (clipboard == null || x <= 0 || y <= 0
+                || x + clipboard[0].length > draft[0].length - 1
+                || y + clipboard.length > draft.length - 1) return false;
+        for (int row = 0; row < clipboard.length; row++) {
+            for (int col = 0; col < clipboard[row].length; col++) {
+                int tx = x + col, ty = y + row;
+                if (ignoredSource != null && ignoredSource.contains(tx, ty)) continue;
+                if (draft[ty][tx] == 'P' || draft[ty][tx] == 'E') return false;
+            }
+        }
+        return true;
+    }
+
+    /** Pastes the editor-local clipboard as one undoable transaction. */
+    boolean pasteClipboardAt(int x, int y) {
+        if (!canPlaceClipboardAt(x, y, null)) return false;
+        beginStroke();
+        for (int row = 0; row < clipboard.length; row++)
+            System.arraycopy(clipboard[row], 0, draft[y + row], x, clipboard[row].length);
+        strokeChanged = true;
+        refreshGemTargetForDraft();
+        endStroke();
+        selection = new Rectangle(x, y, clipboard[0].length, clipboard.length);
+        status.setText("Rechteck eingefügt – noch nicht übernommen.");
+        canvas.repaint();
+        return true;
+    }
+
+    /** Moves the selected rectangle; overlapping source/destination regions are supported. */
+    boolean moveSelectionTo(int x, int y) {
+        if (selection == null || !copySelection()
+                || !canPlaceClipboardAt(x, y, selection)) return false;
+        Rectangle source = new Rectangle(selection);
+        beginStroke();
+        for (int row = 0; row < source.height; row++)
+            for (int col = 0; col < source.width; col++)
+                draft[source.y + row][source.x + col] = '.';
+        for (int row = 0; row < clipboard.length; row++)
+            System.arraycopy(clipboard[row], 0, draft[y + row], x, clipboard[row].length);
+        strokeChanged = true;
+        refreshGemTargetForDraft();
+        endStroke();
+        selection = new Rectangle(x, y, clipboard[0].length, clipboard.length);
+        status.setText("Rechteck verschoben – noch nicht übernommen.");
+        canvas.repaint();
         return true;
     }
 
@@ -363,6 +496,23 @@ final class LevelEditorPanel extends JPanel {
             MouseAdapter painter = new MouseAdapter() {
                 @Override public void mousePressed(MouseEvent e) {
                     if (!SwingUtilities.isLeftMouseButton(e)) return;
+                    if (transformMode) {
+                        Point cell = toCell(e);
+                        if (cell != null) {
+                            if (moveTransform) moveSelectionTo(cell.x, cell.y);
+                            else pasteClipboardAt(cell.x, cell.y);
+                        }
+                        transformMode = false;
+                        transformPreview = null;
+                        canvas.repaint();
+                        return;
+                    }
+                    if (selectionMode) {
+                        selectionStart = toCell(e);
+                        selectionPreview = selectionStart == null ? null
+                                : new Rectangle(selectionStart.x, selectionStart.y, 1, 1);
+                        return;
+                    }
                     if (fillMode) {
                         Point cell = toCell(e);
                         if (cell != null) fillRegionAt(cell.x, cell.y);
@@ -373,13 +523,39 @@ final class LevelEditorPanel extends JPanel {
                     paintAt(e);
                 }
                 @Override public void mouseDragged(MouseEvent e) {
-                    if (fillMode) updateFillPreview(e); else paintAt(e);
+                    if (selectionMode && selectionStart != null) updateSelectionPreview(e);
+                    else if (fillMode) updateFillPreview(e);
+                    else paintAt(e);
                 }
                 @Override public void mouseMoved(MouseEvent e) {
-                    if (fillMode) updateFillPreview(e);
+                    if (transformMode) updateTransformPreview(e);
+                    else if (fillMode) updateFillPreview(e);
                 }
                 @Override public void mouseReleased(MouseEvent e) {
-                    if (SwingUtilities.isLeftMouseButton(e) && !fillMode) endStroke();
+                    if (!SwingUtilities.isLeftMouseButton(e)) return;
+                    if (selectionMode && selectionStart != null) {
+                        Point end = toCell(e);
+                        if (end != null) selectRectangle(selectionStart.x, selectionStart.y, end.x, end.y);
+                        selectionStart = null;
+                        selectionPreview = null;
+                        repaint();
+                    } else if (!fillMode && !transformMode) endStroke();
+                }
+                private void updateSelectionPreview(MouseEvent e) {
+                    Point end = toCell(e);
+                    if (end == null) return;
+                    int left = Math.min(selectionStart.x, end.x), top = Math.min(selectionStart.y, end.y);
+                    selectionPreview = new Rectangle(left, top,
+                            Math.abs(selectionStart.x - end.x) + 1,
+                            Math.abs(selectionStart.y - end.y) + 1);
+                    repaint();
+                }
+                private void updateTransformPreview(MouseEvent e) {
+                    Point cell = toCell(e);
+                    transformPreview = cell != null && canPlaceClipboardAt(cell.x, cell.y,
+                            moveTransform ? selection : null)
+                            ? new Rectangle(cell.x, cell.y, clipboard[0].length, clipboard.length) : null;
+                    repaint();
                 }
                 private Point toCell(MouseEvent e) {
                     if (cellSize <= 0 || draft == null || e.getX() < offsetX || e.getY() < offsetY)
@@ -439,6 +615,10 @@ final class LevelEditorPanel extends JPanel {
                     }
                 }
             }
+            if (selection != null) drawRectangleOverlay(g, selection, new Color(90, 190, 255, 220));
+            if (selectionPreview != null) drawRectangleOverlay(g, selectionPreview, new Color(110, 210, 255, 220));
+            if (transformMode && transformPreview != null)
+                drawRectangleOverlay(g, transformPreview, new Color(100, 240, 150, 210));
             if (fillMode && !fillPreview.isEmpty()) {
                 g.setColor(new Color(255, 220, 80, 95));
                 for (Point cell : fillPreview) {
@@ -450,6 +630,17 @@ final class LevelEditorPanel extends JPanel {
                 }
             }
             g.dispose();
+        }
+
+        private void drawRectangleOverlay(Graphics2D g, Rectangle rectangle, Color color) {
+            int px = offsetX + rectangle.x * cellSize;
+            int py = offsetY + rectangle.y * cellSize;
+            int w = rectangle.width * cellSize, h = rectangle.height * cellSize;
+            g.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 45));
+            g.fillRect(px, py, w, h);
+            g.setColor(color);
+            g.setStroke(new BasicStroke(2f));
+            g.drawRect(px + 1, py + 1, Math.max(1, w - 2), Math.max(1, h - 2));
         }
     }
 }
