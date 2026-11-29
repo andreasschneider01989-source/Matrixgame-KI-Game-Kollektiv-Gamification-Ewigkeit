@@ -111,7 +111,29 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 - Infinity Canvas integration as a separate additive module.
 - Reproducible Eclipse import package and JAR build workflow.
 
-## 8. Engineering rules
+## 8. Q84.1 — reproducible simulation benchmark
+
+- Added an isolated fixed-seed benchmark harness in `benchmarks/boulderdash/BoulderDashSimulationBenchmark.java`.
+- Reports per-run nanoseconds per environment tick and median; reports per-thread allocated bytes when supported by the JVM.
+- Verifies exact entity projection rebuild accounting and identical final-state fingerprints across repeated runs.
+- Default local profile: 5,000 warm-up ticks, 20,000 measured ticks, 5 repetitions.
+- CI runs the same full profile without timing thresholds. Timing is evidence tied to the runner environment, not a universal performance guarantee.
+- Draft PR #120; Issue #120. No gameplay or physics changes.
+
+See `docs/BOULDERDASH_Q84_1_SIMULATION_BENCHMARK.md`.
+
+## 9. Personal Future Quest architecture
+
+- Added a privacy-first design document for a human-controlled future-planning and motivation-support loop.
+- Uses optional self-reflection dimensions: wellbeing, competence, connection, self-efficacy, and resources.
+- Defines REGENERATION, STANDARD, and EXPLORATION modes, plus the flexible loop Stabilize → Connect → Create → Reflect.
+- Models scenarios with explicit assumptions, uncertainty, reversibility, and review indicators; does not claim deterministic prediction.
+- Public GitHub stores generic schemas and synthetic examples only. Private journals, health/medication details, finances, contact data, and identifiable personal history are explicitly excluded.
+- Draft PR #121; Issue #121. Documentation only.
+
+See `docs/PERSONAL_FUTURE_QUEST_ARCHITECTURE.md`.
+
+## 10. Engineering rules
 
 - Stable Mode: preserve known-good behavior and existing public constructors.
 - Exploratory Mode: new concepts live in isolated branches and do not replace stable code until tested.
@@ -124,9 +146,10 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 
 ## 9. Next actions
 
-1. Keep PR #112 → #114 → #118 → #119 stacked and in Draft; do not merge without approval.
+1. Keep PR #112 → #114 → #118 → #119 → #120 and the documentation PR #121 in Draft; do not merge without approval.
 2. Phase 3, Phase 2F, and Phase 2G automated Java 17 regressions are green.
-3. Schedule Windows GUI verification of editor layout, file dialogs, fill preview, rectangle drag-selection, transform preview, keyboard focus, and existing zoom/pan when ready.
-4. Next simulation experiment: add a fixed-seed benchmark harness measuring tick duration, allocation pressure, and entity-index rebuild counts before further optimization.
+3. Q84.1 now provides a repeatable baseline for tick duration, allocation pressure, deterministic state, and entity-index rebuild counts.
+4. Schedule Windows GUI verification of editor layout, file dialogs, fill preview, rectangle drag-selection, transform preview, keyboard focus, and existing zoom/pan when ready.
 5. Next packaging increment: create a reproducible Eclipse import package and JAR build workflow, keeping Java 22 local compatibility distinct from the Java 17 CI baseline.
-6. After editor stabilization, explore deterministic replay/scenario analytics as an isolated module for Matrixgame and Second Earth integrations.
+6. Build Personal Future Quest as a separate offline-first module with synthetic tests before connecting any personal data.
+7. After editor stabilization, explore deterministic replay/scenario analytics as an isolated module for Matrixgame and Second Earth integrations.
