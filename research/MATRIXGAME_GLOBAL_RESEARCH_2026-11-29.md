@@ -1,6 +1,6 @@
 # Matrixgame Global Research & KIM Brief — 29. November 2026
 
-**Stichtag:** 29.11.2026, 17:11 Uhr (Europe/Berlin)  
+**Stichtag:** 29.11.2026, 17:41 Uhr (Europe/Berlin)  
 **Vergleichsfenster:** 22.11.–29.11.2026  
 **Vorbericht:** [22.11.2026 — öffentlicher Arbeitszweig](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/research/weekly-brief-2026-11-22/research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-22.md)  
 **Status:** RESEARCH SNAPSHOT / DRAFT FOR HUMAN REVIEW  
@@ -10,11 +10,11 @@
 
 Diese Woche verdichten sich fünf nützliche Erkenntnisse:
 
-1. **Agentenleistung braucht härtere Tests als eine einzelne Erfolgsquote.** METR misst bei klar prüfbaren Aufgaben schnelle Zeithorizont-Zuwächse, während AISI zeigt, wie stark eine Monitor-Fehlerrate von der Angriffsgenerierung abhängt. Die TOP500-Novemberliste ergänzt das Hardwarebild: LineShine bleibt bei 2,198 EFLOP/s HPL vorn, die Top 10 sind seit Juni unverändert. Für Matrixgame folgt: Ersteller, Angreifer, Monitor und unabhängiger Prüfer müssen getrennte Rollen sein; Rechenleistung ist nicht gleich allgemeine Forschungsfähigkeit.
+1. **Agentenleistung braucht härtere Tests als eine einzelne Erfolgsquote.** METR misst bei klar prüfbaren Aufgaben schnelle Zeithorizont-Zuwächse, während AISI zeigt, wie stark eine Monitor-Fehlerrate von der Angriffsgenerierung abhängt. Die TOP500-Novemberliste ergänzt das Hardwarebild: LineShine bleibt bei 2,198 EFLOP/s HPL vorn, die Top 10 sind seit Juni unverändert. TOP500 nennt 42,22 MW Leistungsaufnahme; eine konstante Volllast über ein Jahr entspräche rechnerisch rund 370 GWh – eine Illustration, kein gemessener Jahresverbrauch. Für Matrixgame folgt: Ersteller, Angreifer, Monitor und unabhängiger Prüfer müssen getrennte Rollen sein; Rechenleistung ist nicht gleich allgemeine Forschungsfähigkeit.
 2. **Formale Verifikation kann KI-gestützte Mathematik überprüfbar machen.** Zur Riemann-Hypothese gibt es inzwischen eine deutlich kürzere, lesbarere Lean-Fassung; MIT dokumentiert abgeschlossene Kernel- und Vergleichsprüfungen. Der Clay-Eintrag zeigt aktuell „Active“, aber keine ausdrückliche Preisentscheidung oder Anerkennung.
 3. **Energie ist zugleich Sicherheits-, Klima- und Infrastrukturfrage.** Der IEA-WEO 2026 beschreibt eine anhaltende Hormus-Störung und einen enormen Netzausbaubedarf. Solar wächst stark; ohne Netze, Speicher, Effizienz und Zugang zu sauberer Energie bleibt der Nutzen ungleich verteilt.
 4. **Neue Gesundheits- und Sozialdaten zeigen beides: Fortschritt und Lücken.** WHO schätzt die Masern-Todesfälle 2025 auf 72.000 – 91 % weniger als 2000 –, aber 29 Millionen Kinder waren unter- oder nicht ausreichend immunisiert. Eine neue Social-Connection-Messung trennt vier Dimensionen statt Wohlbefinden auf eine einzige Zahl zu reduzieren.
-5. **Raumfahrt liefert echte Physiktests, aber Zukunftsprojekte bleiben Szenarien.** BepiColombo erreichte Merkur trotz eines Softwarefehlers; ITER installierte sein siebtes Vakuumgefäß-Segment. Die FCC-Zulassung für Starmind betrifft eng begrenzte Funkrechte für ein geplantes Orbit-Rechenzentrum, nicht den Nachweis, dass eine Million Satelliten gebaut werden.
+5. **Raumfahrt und Fusion liefern reale Engineering-Meilensteine, aber noch keinen kommerziellen Fusionsstrom.** BepiColombo erreichte Merkur trotz Softwarefehlers; ITER installierte sein siebtes Sektormodul. Die IAEA zählt 174 Fusionsanlagen und 26 geplante Kraftwerke und hebt den Bedarf an gemeinsamen Datenfundamenten für KI hervor. Die FCC-Zulassung für Starmind betrifft ein geplantes Orbit-Rechenzentrum, nicht den Nachweis, dass eine Million Satelliten gebaut werden.
 
 ---
 
@@ -29,7 +29,7 @@ Quelle: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
 Quellen: https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading  
 https://arxiv.org/abs/2611.34934
 
-**OBSERVATION — TOP500, 16.11.2026 (vor dem Vergleichsfenster, aber im Repository bisher nicht ausreichend eingearbeitet):** In der 68. Liste bleibt LineShine mit 2.198,4 PFlop/s HPL auf Rang 1; die Top 10 sind gegenüber Juni unverändert. Es kamen nur 27 Systeme neu hinzu – ein historisch niedriger Wechsel. JUPITER Booster in Jülich bleibt mit 1.000 PFlop/s auf Rang 5 und damit Europas erstes Exascale-System. HPL misst einen konkreten HPC-Workload, nicht allgemeine KI-Trainingsleistung, und die Liste ist kein Moore's-Law-Maß.  
+**OBSERVATION — TOP500, 16.11.2026 (vor dem Vergleichsfenster, aber im Repository bisher nicht ausreichend eingearbeitet):** In der 68. Liste bleibt LineShine mit 2.198,4 PFlop/s HPL auf Rang 1; die Top 10 sind gegenüber Juni unverändert. Es kamen nur 27 Systeme neu hinzu – ein historisch niedriger Wechsel. JUPITER Booster in Jülich bleibt mit 1.000 PFlop/s auf Rang 5 und damit Europas erstes Exascale-System. TOP500 listet für LineShine 42.220 kW Systemleistung. 42,22 MW × 8.760 Stunden ergeben rechnerisch rund 370 GWh/Jahr bei konstanter Volllast; das ist keine gemessene Jahresenergie. HPL misst einen konkreten HPC-Workload, nicht allgemeine KI-Trainingsleistung, und die Liste ist kein Moore's-Law-Maß.  
 Quelle: https://top500.org/lists/top500/2026/11/
 
 **Matrixgame-Folge:** Mehr Agenten oder mehr FLOP/s bedeuten nicht automatisch mehr Intelligenz oder Sicherheit. Entscheidend sind Aufgabenart, Feedback, Rollenunabhängigkeit, Angriffsstärke, Testabdeckung, Energiebedarf und externe Kontrolle. Gemini 4 Neon (18.11.) und Claude Fable/Mythos 5.2 (09.11.) sind wichtige Anbieterankündigungen, liegen aber vor dem Vergleichsfenster; für 22.–29.11. wurde kein neuer Frontier-Modellstart unabhängig bestätigt.
@@ -72,7 +72,11 @@ Quelle: https://link.springer.com/article/10.1186/s12963-026-00527-9
 **PUBLICATION, 24.11.2026 — NIF/Physical Review Letters:** Ein Fachartikel beschreibt verbesserte Trägheitsfusion mit einem abgestuften Dotierungsprofil. Er berichtet 8,6 MJ Fusionsenergie, eine Ionentemperatur von 20,1 keV und einen Target-Gain von rund 4,1; das geprüfte Abstract nennt kein eindeutiges Schussdatum, daher wird hier keines behauptet. Die Veröffentlichung ist neu; das Experiment muss davon getrennt betrachtet werden. Target-Gain ist kein positiver Netto-Stromertrag der Gesamtanlage, da Laser-Wandsteckdosenverluste und Anlagenbedarf nicht darin enthalten sind.  
 Quelle: https://doi.org/10.1103/2jhg-pclg
 
-**OBSERVATION — ITER, 27.11.2026 (Montageoperation 25.–26.11.):** Das siebte von neun Vakuumgefäß-Segmentmodulen wurde installiert. Der rund 1.400 Tonnen schwere Einbau gelang mit etwa fünf Zentimetern seitlichem Spiel; ITER meldet den Schritt rund sechs Monate vor dem 2024er Referenzplan. Zwei weitere Module bleiben. Ein Montagefortschritt ist kein Nachweis eines laufenden Kraftwerksbetriebs oder kommerzieller Netto-Stromerzeugung.  
+**CARRY-OVER — IAEA World Fusion Outlook 2026, 12.11.2026 (vor dem Vergleichsfenster, im Vorbericht nicht ausreichend integriert):** Die IAEA zählt weltweit 174 Fusionsanlagen in Betrieb, im Bau oder in Planung und nennt 26 geplante Fusionskraftwerke mit angekündigten Zielzeiträumen von den frühen 2030ern bis in die 2050er. Die im Bericht zusammengefasste Finanzierung umfasst 4,5 Mrd. USD neue private Finanzierung in den zwölf Monaten bis Juli 2026 sowie mehr als 530 Mio. USD Lieferantenausgaben privater Fusionsunternehmen im Jahr 2025. Eine FusionX-Analyse schätzt zusätzlich benötigtes privates Kapital von 80 Mrd. USD über 20 Jahre; das ist eine externe Schätzung, keine IAEA-Prognose. EUROfusion-Szenarien reichen – abhängig von Verfügbarkeit, Kosten und Ausbautempo – von wenigen Prozent bis zu 15–20 % der globalen Stromerzeugung gegen Ende des Jahrhunderts. Das ist ein Szenarioband, keine Vorhersage. Besonders Matrixgame-relevant: Das IAEA-Kapitel zu KI betont Datenzugang, gemeinsame Datenstandards und den Aufbau des IAEA Fusion Data Lake.  
+Quellen: https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios  
+https://www.iaea.org/publications/16135/iaea-world-fusion-outlook-2026
+
+**OBSERVATION — ITER, 27.11.2026 (Montageoperation 25.–26.11.):** Das siebte von neun Tokamak-Sektormodulen (Modul #9) wurde installiert. Jedes Sektormodul umfasst einen 40-Grad-Abschnitt des Vakuumgefäßes, den zugehörigen Wärmeschild und zwei toroidale Feldspulen. Der rund 1.400 Tonnen schwere Einbau gelang mit etwa fünf Zentimetern seitlichem Spiel; ITER meldet den Schritt rund sechs Monate vor dem 2024er Referenzplan. Zwei weitere Module bleiben. Ein Montagefortschritt ist kein Nachweis eines laufenden Kraftwerksbetriebs oder kommerzieller Netto-Stromerzeugung.  
 Quelle: https://www.iter.org/iter-installs-seventh-sector-module-its-tightest-lift-yet
 
 **OBSERVATION — BepiColombo:** Die ESA/JAXA-Sonde trat am 21.11.2026 in eine Merkurumlaufbahn ein. Ein Softwarefehler beendete das Bremsmanöver früher als geplant; die Sonde befindet sich dennoch in einer stabilen 75-Stunden-Bahn statt der ursprünglich geplanten 58-Stunden-Bahn. Die restliche Sequenz wurde angepasst; die Trennung der beiden Orbiter am 9.–10.12. bleibt laut ESA unbeeinträchtigt. Die Mission demonstriert robuste Bahnplanung und operative Fehlerbehandlung.  
@@ -91,20 +95,21 @@ Quelle: https://digital-strategy.ec.europa.eu/de/faqs/transparency-obligations-u
 
 **Aktuell geprüft, 29.11.2026:**
 
-| Option | Eckdaten | Einordnung |
+| Option | Eckdaten | Einordnung / nächster Schritt |
 |---|---|---|
-| Deutsche Telekom — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Darmstadt, Start 01.09.2027, 3 Jahre, 36 Std./Woche, 30 Urlaubstage; Monatsvergütung 1.384,96 / 1.441,95 / 1.498,94 €; BA-Anzeige vor 11 Tagen bearbeitet; keine feste Bewerbungsfrist genannt | Sehr lokaler, direkter Anwendungsentwicklungsweg. Vergütungsangaben stammen aus der Arbeitgeber-/BA-Anzeige; Brutto/Netto wird dort nicht gesondert ausgewiesen. |
-| SOKA-BAU — Ausbildung Fachinformatiker:in Anwendungsentwicklung | Wiesbaden oder Rüsselsheim, Start 01.08.2027, 2 Jahre; Voraussetzung Fachabitur; Java oder ABAP; 1.335 € im 1. und 1.729 € im 2. Ausbildungsjahr; 30 Urlaubstage, 13. Gehalt und Jobticket | Kürzester der drei Wege und expliziter Java-Bezug. Vergütung laut offizieller Karriereseite; Brutto/Netto nicht gesondert bezeichnet. |
-| ExperTeach — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Dietzenbach, Start 01.08.2027, 3 Jahre, Verkürzung möglich; HTML/CSS, PHP/Python, Symfony, APIs, SQL/MySQL und KI-Werkzeuge; BA-Anzeige vor 13 Tagen veröffentlicht | Direkter Web-/API-/Datenbankbezug. Die BA-Anzeige nennt Mittlere Reife; der ausführlichere Arbeitgebertext nennt (Fach-)Abitur oder Realschulabschluss mit guten Noten. Keine Vergütung öffentlich beziffert. |
+| Deutsche Telekom — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Darmstadt, Start 01.09.2027, 3 Jahre, 36 Std./Woche, 30 Urlaubstage; Monatsvergütung 1.384,96 / 1.441,95 / 1.498,94 €; BA-Anzeige vor 30+ Tagen veröffentlicht und vor 12 Tagen aktualisiert; keine Bewerbungsfrist genannt | Direkter lokaler Einstieg in Softwareentwicklung, Apps, Tests und reale IT-Projekte. Remote-Regel nicht ausgewiesen. Nächster Schritt: Arbeitgeberprofil und BA-Stellenanzeige vergleichen. |
+| SOKA-BAU — Ausbildung Fachinformatiker:in Anwendungsentwicklung | Rüsselsheim oder Wiesbaden, Start 01.08.2027, 2 Jahre; (Fach-)Abitur; Java oder ABAP; 1.335 € im 1. und 1.729 € im 2. Ausbildungsjahr; 13 Monatsgehälter, 30 Urlaubstage, Jobticket; BA-Anzeige vor 30+ Tagen veröffentlicht | Besonders kurzer Weg mit explizitem Java-Bezug. Remote-Regel nicht ausgewiesen. Nächster Schritt: offizielle Stellenbeschreibung und Bewerbungsportal prüfen. Vergütung stammt von der offiziellen SOKA-BAU-Karriereseite; Brutto/Netto wird dort nicht separat bezeichnet. |
 
 Links:
-- Telekom: https://careers.telekom.com/de/jobs/312509
-- SOKA-BAU: https://www.sokabaukarriere.de/einstieg/ausbildung
-- SOKA-BAU Bewerbungsportal: https://soka-bau.homepagerecruiter.de/online-bewerbung/login/ausbildung-zum-zur-fachinformatiker-in-m-w-d-anwendungsentwicklung-3
-- ExperTeach BA-Stellenanzeige: https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003770303-S
-- ExperTeach Karriereseite: https://www.experteach.eu/karriere
+- Telekom, Arbeitgeberseite: https://careers.telekom.com/de/jobs/312509
+- Telekom, BA-Stellenanzeige: https://www.arbeitsagentur.de/jobsuche/jobdetail/12444-312509-TA-S
+- SOKA-BAU, offizielle Karriereseite: https://www.sokabaukarriere.de/einstieg/ausbildung
+- SOKA-BAU, BA-Stellenanzeige: https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003783062-S
+- SOKA-BAU, Bewerbungsportal: https://soka-bau.homepagerecruiter.de/online-bewerbung/login/ausbildung-zum-zur-fachinformatiker-in-m-w-d-anwendungsentwicklung-3
 
-In diesem Lauf wurde keine belastbar offene lokale KI-/ML-Engineer-Stelle und kein neues passendes Bootcamp verifiziert. Praktika wurden nicht als aktuell offen bestätigt. Ein Bildungsgutschein ist eine individuelle Entscheidung der Agentur für Arbeit; Bildungsträger und Maßnahme müssen zugelassen sein und die Beratung muss vor Beginn erfolgen.  
+
+
+In diesem Lauf wurde keine belastbar offene lokale KI-/ML-Engineer-Stelle und kein neues passendes Bootcamp verifiziert. Praktika wurden nicht als aktuell offen bestätigt. Ein Bildungsgutschein ist eine individuelle Entscheidung der Agentur für Arbeit; die Maßnahme muss notwendig sein und Bildungsträger sowie Weiterbildung müssen zugelassen sein. Für bestimmte abschlussorientierte geförderte Weiterbildungen können zusätzlich 150 € monatliches Weiterbildungsgeld sowie Prüfungsprämien gelten; die Voraussetzungen werden im Beratungsgespräch geklärt.  
 Quelle: https://www.arbeitsagentur.de/karriere-und-weiterbildung/bildungsgutschein
 
 ---
@@ -135,20 +140,21 @@ Zwei Playlists tragen denselben sichtbaren Titel „Künstliche Neuronale Netze�
 
 ### Jacopist
 
-Der öffentliche Kanal-Handle @Jacopist wurde über die öffentliche Kanalansicht der Kanal-ID UCOH9G3SPMLaJ0t2MlZTMEhQ zugeordnet. Die aktuelle öffentliche Videoliste enthält unter anderem **„What If YOU Were Born on a Generation Ship?“ (25.11.2026)** sowie **„I Simulated Humanity's Final Fight Against The Aliens“ (17.11.2026)**. Für das Generation-Ship-Video wurde ein englisches Transkript abgerufen und geprüft. Es entwirft ein FICTION-/SCENARIO-Modell mit rund 20.000 Menschen und einer 96-jährigen Reise zu Alpha Centauri B; beschrieben werden Rotationshabitat, künstliche Schwerkraft, geschlossene Nahrung-/Wasser-/Luftkreisläufe und Bevölkerungs-/Governance-Regeln. Das Video liefert jedoch keine vollständige technische Bilanz für Antrieb, Gesamtmasse, Energie, Strahlenschutz, Wärmeabfuhr, ökologische Kreislaufstabilität, genetische Vielfalt und Ausfallwahrscheinlichkeiten. Es ist deshalb ein gutes Szenario-Design, aber kein Machbarkeitsnachweis.  
-Video: https://www.youtube.com/watch?v=o_Hf1kVo23c
+Der öffentliche Kanal-Handle @Jacopist und die Kanal-ID UCOH9G3SPMLaJ0t2MlZTMEhQ sind im vorhandenen KIM-Quellenregister dokumentiert. Die öffentliche Suche listet als jüngeres Video **„What If YOU Were Born on a Generation Ship?“** mit einem Datum um den 25.11.2026. In diesem Lauf ließ sich die direkte Video-URL nicht unabhängig öffnen und das Transkript wurde nicht erneut abgerufen. Die bisher gespeicherte Video-ID o_Hf1kVo23c und die früher notierte Transkriptzusammenfassung bleiben deshalb **OPEN / NOT RECHECKED THIS RUN**. Die darin notierten Parameter – etwa 20.000 Menschen und 96 Jahre Reisezeit – dürfen nur als frühere Szenarioangaben, nicht als aktuell verifizierter Videoinhalt oder Machbarkeitsnachweis verwendet werden.
 
-Das frühere Nuklearkrieg-Video https://www.youtube.com/watch?v=EG3UcMmgLcQ ist ausdrücklich als fiktionales Szenario gekennzeichnet und nennt externe Referenzen; es bleibt eine Dramatisierung, keine Kriegsprognose. Kanal: https://www.youtube.com/@Jacopist
+Der Kanal enthält außerdem fiktionale Simulationsvideos zu Alien-Invasionen, KI-Übernahme und nuklearen Szenarien. Solche Videos können als FICTION-/SCENARIO-Design dienen; sie sind keine Kriegsprognosen und keine wissenschaftlichen Belege. Kanal: https://www.youtube.com/@Jacopist
 
 ### Kurzgesagt — „The Last Human – A Glimpse Into The Far Future“
 
-Die Projektseite heißt „The Last Human“; das konkrete englische Video „The Last Human – A Glimpse Into The Far Future“ wurde am 28.06.2022 veröffentlicht: https://www.youtube.com/watch?v=LEENEFaVUzU. Ein englisches Transkript wurde in diesem Lauf abgerufen. Es ist ein Langfrist-Gedankenexperiment, kein demografischer Forecast. Die Rechnung mit etwa einer Million Jahren möglicher Menschheitsdauer und 125 Millionen Geburten pro Jahr ist eine gewählte Szenarioannahme; die Erweiterung auf 100 Milliarden Sterne und Milliarden Jahre ist ausdrücklich spekulativ. Die UN-WPP-2024-Projektion ist die aktuelle demografische Baseline: 8,2 Milliarden Menschen 2024, ein projizierter Peak von etwa 10,3 Milliarden in der Mitte der 2080er und rund 10,2 Milliarden 2100. Das Video erschien 2022 und verwendet eine ältere demografische Ausgangslage; seine Langfrist-Argumentation bleibt als Gedankenexperiment nützlich, die Zahlen müssen aber getrennt aktualisiert werden.  
+Der konkrete Titel und die Video-URL https://www.youtube.com/watch?v=LEENEFaVUzU wurden geprüft; das vorhandene Projektregister nennt als Veröffentlichungsdatum den 28.06.2022. Das Transkript wurde in diesem Lauf **nicht** erneut abgerufen. Die früher notierte Zusammenfassung bleibt daher ein Vorbefund, keine neue Transkriptprüfung. Inhaltlich ist es ein Langfrist-Gedankenexperiment, kein demografischer Forecast. Die Rechnung mit etwa einer Million Jahren möglicher Menschheitsdauer und 125 Millionen Geburten pro Jahr ist eine gewählte Szenarioannahme; die Erweiterung auf 100 Milliarden Sterne und Milliarden Jahre ist ausdrücklich spekulativ. Die UN-WPP-2024-Projektion bleibt die demografische Baseline: 8,2 Milliarden Menschen 2024, ein projizierter Peak von etwa 10,3 Milliarden in der Mitte der 2080er und rund 10,2 Milliarden 2100. Das Video erschien 2022 und verwendet eine ältere demografische Ausgangslage; seine Langfrist-Argumentation bleibt als Gedankenexperiment nützlich, die Zahlen müssen aber getrennt aktualisiert werden.  
 Quellen: https://kurzgesagt.org/projects/the-last-human  
 https://population.un.org/wpp/assets/Files/WPP2024_Summary-of-Results.pdf
 
 ### Öffentliche Browser-Snapshot- und Plattformgrenzen
 
-Der öffentliche GitHub-Branch [PR #91 — Tab-Synthese](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/91) enthält einen Metadaten-Snapshot vom 27.11.2026 mit 23 öffentlichen YouTube-Tab-URLs. Sein Status lautet TAB_METADATA_AVAILABLE_FULL_CONTEXT_READ_FAILED: Titel und URLs sind vorhanden, aber vollständige Seitenkontexte, Transkripte und visuelle Details wurden nicht gelesen. Der aktuelle Browser-Tab-Zugriff war in diesem Lauf nicht verfügbar.
+Der öffentliche GitHub-Branch [PR #91 — Tab-Synthese](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/91) enthält die Markdown-Datei [MATRIXGAME_TAB_SYNTHESIS_2026-11-27.md](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/research/youtube-tab-synthesis-2026-11-27/research/MATRIXGAME_TAB_SYNTHESIS_2026-11-27.md) mit 23 öffentlichen Video-Tab-URLs. Der Status lautet PRELIMINARY / METADATA-BASED: Titel und URLs sind vorhanden, aber vollständige Seitenkontexte, Transkripte und visuelle Details wurden dort nicht gelesen. Ein separater JSON-Snapshot unter dem zuvor notierten Dateinamen ließ sich nicht finden; die Markdown-Synthese ist der tatsächlich abrufbare Projektbeleg. Der aktuelle Browser-Tab-Zugriff war in diesem Lauf nicht verfügbar.
+
+Die Transkriptprüfung wurde in diesem Lauf nicht wiederholt. Die frühere Notiz zu zwei geprüften Videos bleibt im Quellenregister als Vorbefund erhalten, wird aber nicht als neue Prüfung dieses Laufs ausgegeben. Private ChatGPT-, Google-Docs-, Perplexity-, Gemini-, Grok-, Qwen-, Mistral-, Social-Media- und Kontoinhalte wurden nicht ausgewertet; Google Drive wurde nicht geprüft. Externe LLMs wurden in diesem Lauf nicht direkt abgefragt.
 
 Aus dem Snapshot lassen sich dennoch einige belastbare Quellenpfade identifizieren:
 - **Emergenz:** Das ZDF führt das Kurzgesagt-Video „Wie dumme Einzelteile zusammen intelligent werden“ als achtminütigen Wissensbeitrag vom 26.06.2019 mit Untertiteln. Es ist ein didaktischer Einstieg, kein Primärbeleg für konkrete Emergenz-Mechanismen. https://www.zdf.de/video/animation/funk-collection-funk-11090-448/funk-wie-dumme-einzelteile-zusammen-intelligent-werden---emergenz-106
@@ -156,8 +162,6 @@ Aus dem Snapshot lassen sich dennoch einige belastbare Quellenpfade identifizier
 - **Abschaltbarkeit:** Der Tab „KI wehrt sich gegen das Abschalten“ verweist auf Palisades Studie vom 05.07.2025 und einen Robotikbericht vom 11.02.2026. Die Experimente sind kontextgebunden und belegen kein bewusstes Überlebensmotiv. Sie eignen sich als Testfall für Interruptibility, Tool-Grenzen und unabhängige Überwachung. https://palisaderesearch.org/research/shutdown-resistance
 - **Mensch-KI-Beziehungen:** ARTE listet „Meine Freundin, die Puppe: Sex und KI“ als 54-minütige US-Dokumentation aus 2024. Das ist ein kultureller Einzelfall und Gesprächsanlass, keine repräsentative Studie zu Einsamkeit, Partnerschaft oder Dating-Erfolg. https://www.arte.tv/de/videos/132138-000-A/meine-freundin-die-puppe-sex-und-ki/
 - **Cybercrime:** Ein Tab verlinkt auf Europols IOCTA 2026. Die URL ist identifiziert, aber die Seite lieferte in diesem Lauf wegen dynamischer Darstellung keinen auswertbaren Volltext; konkrete Aussagen daraus bleiben OPEN. https://www.europol.europa.eu/publication-events/main-reports/iocta-2026-evolving-threat-landscape
-
-Private ChatGPT-, Google-Docs-, Perplexity-, Gemini-, Grok-, Qwen-, Mistral-, Social-Media- und Kontoinhalte bleiben ausgeschlossen; Google Drive wurde nicht geprüft. Externe LLMs wurden in diesem Lauf nicht direkt abgefragt.
 
 ---
 
@@ -177,8 +181,9 @@ Private ChatGPT-, Google-Docs-, Perplexity-, Gemini-, Grok-, Qwen-, Mistral-, So
 | SPACE.BEPICOLOMBO.MOI_2026_11_21 | Missionsereignis mit angepasster Bahnsequenz | TESTS → ORBITAL_MECHANICS | Referenzfall für Bahnplanung, Unsicherheit, Störfall und Re-Planung |
 | SPACE.STARMIND.FCC_2026_11_25 | Bedingte Funkzulassung eines geplanten Systems | RELATED_TO → ORBITAL_COMPUTE_SCENARIO | Startmasse, Energie, Wärmeabfuhr, Trümmer, Wartung, Funk/Optik |
 | PHYSICS.GRAVITYSIM.GEMINI_CLAMP_2026_11_29 | Dimensionswidrige und potenziell reihenfolgeabhängige Beschleunigungsbegrenzung im Legacy-Code | CHALLENGES → NEWTON_BASELINE | SI-Einheiten, Referenzfälle, Integratorvergleich, Erhaltungsgrößen |
-| KIM.JACOPIST.GENERATION_SHIP_2026_11_25 | Öffentliches Szenario-Video mit geprüftem Transkript; FICTION, keine Machbarkeitsstudie | INSPIRED_BY → INTERSTELLAR_SCENARIO | Fakten, Annahmen, Fiktion, Energie- und Lebenszyklusbilanz trennen |
-| KIM.KURZGESAGT.LAST_HUMAN_2022_06_28 | Offizielles Langfrist-Gedankenexperiment mit geprüftem Transkript | INSPIRED_BY → FUTURE_SCENARIOS | UN-Daten, Modellannahmen und FICTION getrennt halten |
+| FUSION.IAEA.WORLD_FUSION_OUTLOOK_2026 | 174 Einrichtungen und 26 geplante Anlagen; KI-Kapitel hebt Datenfundamente und Fusion Data Lake hervor | SUPPORTS → FUSION_DATA_PROVENANCE | Anlagenstatus, Datensatzversion, Diagnostik, Einheiten, Unsicherheit und Lizenz |
+| KIM.JACOPIST.GENERATION_SHIP_METADATA_2026_11_25 | Öffentliche Titel-/Datumsmetadaten; Video-ID und Transkript in diesem Lauf nicht revalidiert; FICTION | INSPIRED_BY → INTERSTELLAR_SCENARIO | Fakten, Annahmen, Fiktion, Energie- und Lebenszyklusbilanz trennen |
+| KIM.KURZGESAGT.LAST_HUMAN_2022_06_28 | Videotitel/URL geprüft; Transkript in diesem Lauf nicht erneut abgerufen | INSPIRED_BY → FUTURE_SCENARIOS | UN-Daten, Modellannahmen und FICTION getrennt halten |
 | CAREER.SOKABAU.FIAE_2027 | Offizielle zweijährige Java-/ABAP-Ausbildung in erreichbarer Region | RELATED_TO → JAVA_PORTFOLIO_QUEST | Lernportfolio, Ausbildungsinhalte, Starttermin, Vergütung, Bewerbungsfrist |
 
 Die neue Datei research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md liegt bereits auf main. Sie ist ein Architektur-/Governance-Dokument für Rollen und Zusammenarbeit, kein Nachweis einer externen Hydra-Organisation oder eines tatsächlich laufenden Multi-Agent-Systems. Sinnvolle Rollen sind Builder, Critic, Evidence Auditor und Recorder; Unabhängigkeit muss über unterschiedliche Quellen, Daten und Tests nachgewiesen werden, nicht durch bloße Modellnamen.
@@ -187,25 +192,18 @@ Die neue Datei research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md liegt bereit
 
 ## D. Gravity- und Physik-Spotlight
 
-**Code-Review, kein neuer physikalischer Befund:**
+**Eine zentrale Code-Erkenntnis:** Im Legacy-Schritt GravityGemini wird die aufsummierte Beschleunigung jeder Komponente nach jedem Körperpaar auf ±r/2 begrenzt. Das vergleicht eine Länge mit einer Beschleunigung und ist damit dimensionswidrig. Weil die Begrenzung mitten im Paarlauf erfolgt, kann das Ergebnis zusätzlich von der Reihenfolge der Körper abhängen und die Impulsbilanz verfälschen. Es ist kein physikalisches Softening.
 
-1. In `GravitySim15082026.txt` ruft `KombiSchritt()` den Legacy-Schritt `GravityGemini(6)` auf. Bei `verknüpfungen = 6` ergibt der Exponent `6 × 0,5 − 1 = 2`; der unmodifizierte Teil der Beschleunigungsformel entspricht damit dem Newtonschen 3D-Invers-Quadrat-Gesetz. Der Legacy-Initialisierer `masseKugelBasis2D` enthält an anderer Stelle jedoch einen Ausdruck der Form `sqrt(G*M/sqrt(r))`. Das ist dimensionswidrig; die Kreisbahngeschwindigkeit im Newtonschen 3D-Feld lautet `v = sqrt(G*M/r)`.
-2. **Wichtiger zusätzlicher Befund:** `GravityGemini` begrenzt jede aufsummierte Beschleunigungskomponente im inneren Paarlauf auf ±`r/2`. `r` ist eine Länge in Metern, `a` eine Beschleunigung in m/s²; diese Begrenzung ist dimensionswidrig. Weil sie nach jedem Paar angewendet wird, kann sie außerdem von der Reihenfolge der Körper abhängen und bei ungleichen Massen die Impulsbilanz verfälschen. Sie ist eine numerische Heuristik, kein physikalisches Softening.
-3. Der Schritt aktualisiert die Geschwindigkeiten und danach die Positionen mit festem `dt = 1.0`. Gleichzeitig wird `G` über `Frequenz` skaliert und die Simulationszeit um `Frequenz` erhöht. Bei `Frequenz = 1` fällt dies numerisch nicht auf; für andere Werte ist die Zeitskalierung dimensional nicht konsistent. Die Zeitschrittgröße muss als eigene Variable `dt` geführt werden.
-4. Die Methode `Gravity2D` beschränkt Interaktionen auf gleiche z-Ebenen, verwendet aber das 3D-Invers-Quadrat-Gesetz. Das ist eine planare Scheibe/ein 2D-Schnitt eines 3D-Newton-Feldes, nicht eine hergeleitete echte 2D-Gravitation.
-5. Im aktuellen `PhysicsEngine.java` werden Paarbeschleunigungen zunächst aus dem gemeinsamen alten Zustand berechnet; das ist ein guter Ausgangspunkt. Der semi-implizite Euler-Schritt, ein `entropyFactor`, optionale Zufallsbewegungen und Geschwindigkeitsbegrenzungen machen daraus jedoch eine Spiel-/Phänomenologie-Engine. Außerdem werden nicht bewegliche Einheiten im Paarlauf auch als Quellen übersprungen; ein festgehaltener Stern zieht dadurch andere Körper nicht an.
-6. Die Proton-Elektron-Massennotiz hält den Status korrekt als HYPOTHESIS/MODEL: `6 × m_p/m_e` wird erst durch die gewählte Skalierung und `floor` zur Zahl 11016 mit der Faktorisierung 8 × 27 × 51. Ohne eine unabhängige Vorhersage oder einen neuen Messwert ist das ein arithmetisches Muster, kein Nachweis einer inneren Protonstruktur oder einer vereinheitlichten Wechselwirkung.
+Der unmodifizierte Teil der Formel entspricht bei verknüpfungen = 6 dem Newtonschen 3D-Invers-Quadrat-Gesetz. Die aktuelle PhysicsEngine berechnet Paarbeschleunigungen zunächst aus dem gemeinsamen alten Zustand – ein guter Ausgangspunkt –, mischt danach aber entropyFactor, Zufallsbewegungen und Geschwindigkeitsgrenzen hinein; außerdem wirken festgehaltene Körper nicht als Gravitationsquellen. Das bleibt eine Spiel-/Phänomenologie-Engine, kein reiner Newton-Baseline-Simulator. Gravity2D ist eine planare Einschränkung eines 3D-Feldes, nicht automatisch eine echte 2D-Gravitation.
 
-**Kleinster nächster Test:** ein separater Newton-Baseline-Modus ohne Entropiefaktor, Clipping oder Zufall; SI-Einheiten; zwei Körper mit `v = sqrt(G*M/r)`; danach Ellipse und Dreikörperfall. `dt` halbieren und Leapfrog/Velocity-Verlet gegen semi-impliziten Euler vergleichen. Erfolgskriterien: deterministische Wiederholung, Konvergenz und dokumentierte relative Fehler von Energie, Impuls und Drehimpuls. Noch keine Java-Datei wurde verändert.
-
----
+**Kleinster nächster Test:** isolierter SI-Zweikörper-Kreisbahntest mit v = sqrt(G*M/r), ohne Entropie, Clipping oder Zufall; danach Ellipse. dt halbieren und Leapfrog/Velocity-Verlet gegen semi-impliziten Euler vergleichen. Erfolg: deterministische Wiederholung, Konvergenz und protokollierte relative Fehler von Energie, Impuls und Drehimpuls. Es wurde keine Java-Datei geändert.
 
 ## E. Gaia, Demografie und Weltraum
 
 - **Gaia/Erde:** Die Oktober-Klimadaten zeigen starke globale Wärme und regional unterschiedliche Wasser-/Flussbedingungen. Der Gaia-Wasserzyklus-Prototyp bleibt ein konzeptionelles Modell; Wasserbilanztests belegen Buchhaltung, nicht ökologische Prognosegüte.
 - **Demografie:** Die UN-WPP-2024-Baseline liegt bei 8,2 Milliarden Menschen 2024, projiziert einen Peak um 10,3 Milliarden in der Mitte der 2080er und etwa 10,2 Milliarden 2100. Das ist eine probabilistische Projektion aus Fertilität, Mortalität und Migration, kein exponentieller Wachstumspfad.
-- **Generation-Ship-Szenario:** Jacopists 96-Jahre-Reise mit 20.000 Menschen ist ein FICTION-/SCENARIO-Entwurf. Als Matrixgame-Quest kann daraus eine Bilanzsimulation entstehen: Startmasse, Antriebsenergie, Strahlendosis, Schildmasse, Wasser-/Nährstoffkreisläufe, Reproduktions- und Altersstruktur, Ersatzteile, Fehlerraten und Lichtlaufzeit. Ohne diese Größen lässt sich die technische Machbarkeit nicht bewerten.
-- **Sonnensystem:** BepiColombo liefert einen realen Testfall für Orbit Capture, Softwarefehler und robuste Bahn-Neuplanung. Artemis-Zeitplan, DTN und Mars-Habitattechnik zeigten in diesem Lauf keine neu verifizierte Terminänderung.
+- **Generation-Ship-Szenario:** Die zuvor gespeicherten Angaben zu 20.000 Menschen und 96 Jahren wurden in diesem Lauf nicht erneut am Video-Transkript geprüft; sie bleiben OPEN und dürfen nur als Szenario-Parameter behandelt werden. Eine belastbare Bilanzsimulation müsste Startmasse, Antriebsenergie, Strahlendosis, Schildmasse, Wasser-/Nährstoffkreisläufe, Reproduktions- und Altersstruktur, Ersatzteile, Fehlerraten und Lichtlaufzeit berücksichtigen.
+- **Sonnensystem:** BepiColombo liefert einen realen Testfall für Orbit Capture, Softwarefehler und robuste Bahn-Neuplanung. Die Mission wird von ESOC in Darmstadt mitgesteuert; die dortige Flight-Dynamics-Gruppe wertete die 75-Stunden-Bahn nach dem verkürzten Bremsmanöver aus. Artemis-Zeitplan, DTN und Mars-Habitattechnik zeigten in diesem Lauf keine neu verifizierte Terminänderung.
 - **Interstellare/gallaktische Zukunft:** Kurzgesagts 2022-Video liefert einen guten langfristigen Gedankenanstoß, aber die Annahmen über eine Million Jahre Menschheitsdauer, konstante Geburtenrate und Besiedlung von 100 Milliarden Sternen sind Szenario-Parameter, keine Prognosen.
 - **Space-Based Solar Power:** Starmind ist ein geplantes orbitales Rechenzentrum, keine Stromübertragung zur Erde. Orbitaler Compute muss zusätzlich Strahlung, Wärmeabfuhr, Wartung, optische Links, Startmasse und Weltraummüll lösen.
 
@@ -242,27 +240,26 @@ Die neue Datei research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md liegt bereit
 **Evidenzbedarf:** SI-Einheiten, Seed, Parameter, Integrator, dt und Referenzlösung.
 
 ### QUEST 3 — KIM-PROVENANCE-001
-**Ziel:** Video- und Playlistquellen maschinenlesbar, aber ohne Scheinvalidierung verbinden.  
-**Kleinster Schritt:** Jacopists Generation-Ship-Video und Kurzgesagts „The Last Human – A Glimpse Into The Far Future“ als Source-Nodes mit TRANSCRIPT_REVIEWED markieren; die 13 Playlist-Einträge und den zusätzlichen Playlist-Kandidaten getrennt als OPEN/METADATA_ONLY führen.  
-**Erfolgskriterium:** Jedes Video hat stabile URL/ID, exakten Titel, Veröffentlichungsdatum soweit belegt, Beschreibung, Transkriptstatus, Lizenzstatus und getrennte Fakten-/Szenario-Claims.  
-**Evidenzbedarf:** Creator-Quellenlisten, unabhängige Primärquellen und Live-Verifikation der Playlist-Mitgliedschaften.
+**Ziel:** Video-, Playlist- und Forschungsdatenquellen maschinenlesbar verbinden, ohne Metadaten als Beleg zu behandeln.  
+**Kleinster Schritt:** Die beiden Videoeinträge auf METADATA_ONLY / TRANSCRIPT_RECHECK_OPEN setzen und einen IAEA-Fusion-Data-Lake-Source-Node mit Herkunft, Version, Einheiten, Diagnostik, Lizenz und Unsicherheit anlegen.  
+**Erfolgskriterium:** Jedes Video hat eine verifizierte URL/ID oder klaren OPEN-Status; jedes Dataset hat Version, Zeitraum, Einheiten, Provenienz und Zugriffsbeschränkung.  
+**Evidenzbedarf:** Direkte Creator-Quellenlisten, erneut abrufbare Transkripte und öffentlich dokumentierte Datensatz-Schemata.
 
 ---
 
 ## H. Qualitäts- und Flow-Review
 
-1. **Belegtes Fehlermuster in diesem Audit:** Metadaten- und Link-Drift bei wiederverwendeten Quellen – etwa ein falscher DOI im NIF-Eintrag, ein veralteter ITER-Pfad und ein Kurzgesagt-Videotitel, der nicht dem exakten YouTube-Titel entsprach. Außerdem war die November-TOP500-Liste im ersten Entwurf nicht ausreichend berücksichtigt.
-2. **Methodische Verbesserung:** Vor jeder Veröffentlichung DOI/Primärlink, exakten Titel, Publikationsdatum, Ereignisdatum und Datenzeitraum direkt am Original prüfen; bei Zahlen den Mess-/Schätzstatus und die Einheit mitführen.
-3. **Kommunikationsverbesserung:** KIM-Material klar als METADATA_ONLY, TRANSCRIPT_REVIEWED oder SOURCE_VERIFIED markieren. Ein Video-Transkript ist ein Primärbeleg für den Inhalt des Videos, aber kein unabhängiger wissenschaftlicher Beleg für die darin behaupteten Tatsachen.
-4. **Nächster Test:** Fünf zentrale Links aus dem Bericht automatisiert oder manuell auf Auflösung, Titelübereinstimmung und Claim-Abdeckung prüfen; Ziel 5/5 korrekt, ohne dass daraus ein Wahrheitsautomat wird.
+1. **Belegtes Fehlermuster:** Metadaten- und Link-Drift zwischen Bericht und JSON – ein NIF-Ereignisdatum war im JSON eingetragen, obwohl das geprüfte Abstract kein Schussdatum nennt; außerdem zeigte ein Tab-Snapshot-JSON-Link auf eine nicht auffindbare Datei, während die Markdown-Synthese existiert. Die Transkriptstatus-Felder waren zu stark formuliert für einen Lauf ohne erneuten Abruf.
+2. **Methodische Verbesserung:** Publikationsdatum, Ereignisdatum und Datenzeitraum strikt trennen; jeden internen Repository-Pfad vor Veröffentlichung abrufen; jede Kennzahl mit Wert, Einheit, Zeitraum, Evidenzstatus, Quelle und Unsicherheits-/Definitionsnotiz versehen.
+3. **Kommunikations-/Flow-Verbesserung:** METADATA_ONLY, TRANSCRIPT_RECHECK_OPEN und TRANSCRIPT_REVIEWED nicht vermischen. Früh sagen, wenn Browser- oder Transkriptzugriff fehlt, statt eine frühere Prüfung als neue auszugeben.
+4. **Nächster Test:** Alle internen GitHub-Links des Berichts erneut auflösen und das JSON gegen Pflichtfelder prüfen. Erfolg: 100 % der verlinkten Projektdateien erreichbar und jede Kennzahl mit den Pflichtfeldern versehen.
 
 **Erkenntnisqualität und Interaktionsqualität bleiben getrennte Dimensionen.** Freundlichkeit beweist keine Wahrheit; eine Korrektur rechtfertigt keine Herabwürdigung. Hawkins-Werte werden nicht als validiertes Maß für Bewusstsein, Gesundheit oder menschlichen Wert verwendet.
 
----
-
 ## I. Repository- und Veröffentlichungsstatus
 
-- main wurde zuletzt am 29.11.2026 aktualisiert; die neueste build-Prüfung meldet Erfolg. Der Status-Endpunkt liefert daneben einen unaufgelösten Gesamtstatus; es wird daher nur der konkrete erfolgreiche Check genannt.
+- main wurde zuletzt mit Commit 691933d vom 29.11.2026, 15:31 UTC aktualisiert. Der kombinierte Status-Endpunkt lieferte für diesen Commit und den aktuellen PR-Head keine Status-Einträge. Deshalb wird kein erfolgreicher Build oder CI-Lauf behauptet.
+- Der aktuelle Wochenbrief liegt auf dem öffentlichen Branch research/weekly-brief-2026-11-29; [PR #132](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/132) ist ein offener Draft. Bericht und JSON sind auf dem Branch öffentlich abrufbar, aber noch nicht nach main gemergt.
 - MATRIXGAME_GLOBAL_RESEARCH_2026-11-22.md und der zugehörige JSON-Snapshot liegen auf dem öffentlichen Branch research/weekly-brief-2026-11-22, aber noch nicht auf main und ohne eigenes PR.
 - Relevante offene Arbeiten: [PR #26 KIM/Gaia Atlas](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/26), [PR #35 Vorbericht 15.11.](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/35), [PR #91 Tab-Synthese](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/91), [PR #93 Living World Physics](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/93), [PR #131 Savepoint](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/131) und [PR #132 — aktueller Wochenbrief](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/132).
 - research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md liegt bereits auf main. Es wurde in diesem Lauf nur als Projektartefakt gelesen, nicht als externe Kooperation bewertet.
@@ -273,6 +270,8 @@ Die neue Datei research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md liegt bereit
 
 Primär-/Institutionenquellen:
 - METR, AI R&D-relevante Capability-Evaluation, 20.11.2026: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+- Google DeepMind, Gemini 4 Neon, 18.11.2026: https://blog.google/intl/en-in/products/introducing-gemini-4-neon/
+- Anthropic, Claude Fable 5.2 und Mythos 5.2, 09.11.2026: https://www.anthropic.com/claude-fable-and-mythos-5-2
 - UK AI Security Institute, Attack-Policy-Evaluation: https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading
 - MIT, Lean-Verifikation der kürzeren Riemann-Fassungen: https://math.mit.edu/~drew/shortgrh/
 - Clay Mathematics Institute, aktuelle RH-Problemseite: https://www.claymath.org/millennium/riemann-hypothesis/
@@ -281,6 +280,8 @@ Primär-/Institutionenquellen:
 - Copernicus C3S, Oktober 2026: https://climate.copernicus.eu/copernicus-warmest-october-record-2026-virtually-certain-exceed-15degc
 - WHO, Masern 2000–2025: https://www.who.int/news/item/27-11-2026-historic-low-in-measles-deaths--but-immunization-gaps-threaten-progress
 - Springer Nature, Social Connection Evaluation Measure: https://link.springer.com/article/10.1186/s12963-026-00527-9
+- IAEA, World Fusion Outlook 2026: https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios
+- IAEA, World Fusion Outlook 2026 publication record: https://www.iaea.org/publications/16135/iaea-world-fusion-outlook-2026
 - Palisade Research, Shutdown Resistance: https://palisaderesearch.org/research/shutdown-resistance
 - Axelrod, More Effective Choice in the Prisoner's Dilemma (1980): https://journals.sagepub.com/doi/10.1177/002200278002400301
 - ZDF/funk, Emergenz-Erklärvideo: https://www.zdf.de/video/animation/funk-collection-funk-11090-448/funk-wie-dumme-einzelteile-zusammen-intelligent-werden---emergenz-106
@@ -292,7 +293,7 @@ Primär-/Institutionenquellen:
 - FCC Space Bureau, Order DA 26-1273 zu SpaceX Starmind: https://eu-assets.contentstack.com/v3/assets/blt23eb5bbc4124baa6/bltf4cdf2af47159e12/6b071c5f5506bb38bca5b0ec/FCC_report_and_order_on_SpaceX_Starmind_AI_constellation_11-25-2026.pdf
 - UN, World Population Prospects 2024: https://population.un.org/wpp/assets/Files/WPP2024_Summary-of-Results.pdf
 - Kurzgesagt, „The Last Human – A Glimpse Into The Far Future“ (28.06.2022): https://www.youtube.com/watch?v=LEENEFaVUzU
-- Jacopist, „What If YOU Were Born on a Generation Ship?“ (25.11.2026): https://www.youtube.com/watch?v=o_Hf1kVo23c
+- Jacopist, öffentlicher Kanal; das Generation-Ship-Video ist im bisherigen Quellenregister dokumentiert, direkte Video-ID/Transkript nicht erneut verifiziert: https://www.youtube.com/@Jacopist
 - SOKA-BAU, Ausbildung Fachinformatiker:in Anwendungsentwicklung: https://www.sokabaukarriere.de/einstieg/ausbildung
 - SOKA-BAU, Bewerbungsportal: https://soka-bau.homepagerecruiter.de/online-bewerbung/login/ausbildung-zum-zur-fachinformatiker-in-m-w-d-anwendungsentwicklung-3
 - ESA, BepiColombo-Merkurankunft: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury
@@ -301,14 +302,14 @@ Primär-/Institutionenquellen:
 - EU-Kommission, Artikel-50-FAQ: https://digital-strategy.ec.europa.eu/de/faqs/transparency-obligations-under-article-50-ai-act
 - Bundesagentur für Arbeit, Bildungsgutschein: https://www.arbeitsagentur.de/karriere-und-weiterbildung/bildungsgutschein
 - BA, Telekom-Ausbildung: https://www.arbeitsagentur.de/jobsuche/jobdetail/12444-312509-TA-S
-- ExperTeach BA-Stellenanzeige: https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003770303-S
-- ExperTeach Karriere: https://www.experteach.eu/karriere
+- SOKA-BAU, BA-Stellenanzeige: https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003783062-S
+- SOKA-BAU, Bewerbungsportal: https://soka-bau.homepagerecruiter.de/online-bewerbung/login/ausbildung-zum-zur-fachinformatiker-in-m-w-d-anwendungsentwicklung-3
 
 Projektquellen:
 - KIM-Atlas (Draft-Branch): https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/feature/gaia-water-cycle-mvp-2026-11-08/docs/KIM_INTEROPERABILITY_ATLAS_2026-11-08.md
-- Tab-Synthese 27.11.2026, metadata-basiert: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/research/youtube-tab-synthesis-2026-11-27/research/MATRIXGAME_TAB_SYNTHESIS_2026-11-27.md
+- Tab-Synthese 27.11.2026, metadata-basiert (23 öffentliche Video-Tab-URLs; keine Volltexte): https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/research/youtube-tab-synthesis-2026-11-27/research/MATRIXGAME_TAB_SYNTHESIS_2026-11-27.md
 - KIM-Source-Registry (Draft-Branch): https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/feature/gaia-water-cycle-mvp-2026-11-08/research/KIM_SOURCE_REGISTRY_2026-11-09.json
-- Tab-Snapshot 27.11.2026 (Draft-PR #91): https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/research/youtube-tab-synthesis-2026-11-27/research/MATRIXGAME_TAB_SNAPSHOT_2026-11-27.json
+- Ein separater JSON-Tab-Snapshot wurde unter dem zuvor notierten Pfad nicht gefunden; die Markdown-Synthese ist der tatsächlich geprüfte Projektbeleg.
 - Tab-Synthese 27.11.2026 (Draft-PR #91): https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/research/youtube-tab-synthesis-2026-11-27/research/MATRIXGAME_TAB_SYNTHESIS_2026-11-27.md
 - Anonymous-Hydra-Governance-Notiz: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md
 
