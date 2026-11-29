@@ -61,8 +61,10 @@ public final class BoulderDashMouseEditorSelfTest {
         check(editor.validateDraft(), "draft remains valid after safe edits");
 
         editor.selectTool("Fels");
-        for (int x = 1; x < 9; x++)
+        for (int x = 1; x < 9; x++) {
+            if (x == 5) continue; // already occupied by the earlier rock-paint check
             check(editor.paintCell(x, 5), "build blocking rock barrier at x=" + x);
+        }
         check(!editor.validateDraft(), "unreachable exit rejected");
         check(model.map[5][8] != MatrixgameBoulderDash.Tile.ROCK,
                 "invalid draft never mutates runtime model");
