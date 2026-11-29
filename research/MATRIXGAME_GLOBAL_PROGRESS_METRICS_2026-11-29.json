@@ -20,7 +20,8 @@
     "private_google_drive": "not accessed",
     "external_llm_queries": "none",
     "private_social_content": "excluded",
-    "source_policy": "Prefer primary/institutional sources; distinguish event date, publication date, data period, estimate, forecast, model and fiction."
+    "source_policy": "Prefer primary/institutional sources; distinguish event date, publication date, data period, estimate, forecast, model and fiction.",
+    "jobs_checked_on": "2026-11-29"
   },
   "metrics": [
     {
@@ -506,7 +507,70 @@
       "from": "KIM.BROWSER.TAB_SNAPSHOT_COUNT_2026_11_27",
       "type": "RELATED_TO",
       "to": "MATRIXGAME.KIM_INTEROPERABILITY_ATLAS"
+    },
+    {
+      "from": "CAREER.TELEKOM.FIAE_2027",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.JAVA_PORTFOLIO_QUEST"
+    },
+    {
+      "from": "CAREER.EXPERTEACH.FIAE_2027",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.API_DATABASE_LEARNING_QUEST"
     }
   ],
-  "version": "2026-11-29.1"
+  "version": "2026-11-29.1",
+  "opportunities": [
+    {
+      "id": "CAREER.TELEKOM.FIAE_2027",
+      "employer": "Deutsche Telekom AG",
+      "title": "Ausbildung Fachinformatiker/in Anwendungsentwicklung",
+      "location": "Darmstadt, Hessen, Germany",
+      "start_date": "2027-09-01",
+      "contract": "Vollzeit-Ausbildung; 36 Stunden/Woche; 30 Urlaubstage",
+      "published_age_days_at_check": "30+",
+      "last_modified_age_days_at_check": 11,
+      "monthly_compensation_eur_by_year": [
+        1384.96,
+        1441.95,
+        1498.94
+      ],
+      "compensation_basis": "BA listing; gross/net not separately labeled on visible page",
+      "application_url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12444-312509-TA-S",
+      "employer_url": "https://careers.telekom.com/de/jobs/312509",
+      "checked_on": "2026-11-29",
+      "availability_status": "listed_open_at_check",
+      "new_since_last_brief": false,
+      "notes": "Direct application-development apprenticeship. No AI/ML specialization stated."
+    },
+    {
+      "id": "CAREER.EXPERTEACH.FIAE_2027",
+      "employer": "ExperTeach Gesellschaft für Netzwerkkompetenz mbH",
+      "title": "Ausbildung Fachinformatiker/in Anwendungsentwicklung",
+      "location": "Dietzenbach, Hessen, Germany",
+      "start_date": "2027-08-01",
+      "contract": "Vollzeit-Ausbildung; 3 years; shortening possible",
+      "published_age_days_at_check": 13,
+      "school_requirement": "Mittlere Reife (as listed by BA)",
+      "topics": [
+        "HTML",
+        "CSS",
+        "PHP",
+        "Python",
+        "Symfony",
+        "APIs",
+        "SQL",
+        "MySQL",
+        "AI coding tools"
+      ],
+      "monthly_compensation_eur": null,
+      "compensation_basis": "No amount publicly stated in the checked listing",
+      "application_url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003770303-S",
+      "employer_url": "https://www.experteach.eu/karriere",
+      "checked_on": "2026-11-29",
+      "availability_status": "listed_open_at_check",
+      "new_since_last_brief": false,
+      "notes": "Direct application-development apprenticeship; not a Java-specific training."
+    }
+  ]
 }
