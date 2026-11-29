@@ -58,14 +58,18 @@ final class LevelEditorPanel extends JPanel {
     }
 
     void reloadFromModel() {
-        LevelDefinition level = model.toLevelDefinition();
-        draft = new char[level.height()][level.width()];
-        for (int y = 0; y < level.height(); y++)
-            draft[y] = level.rows().get(y).toCharArray();
-        gemTarget.setValue(Math.min(model.gemsRequired, countGems()));
-        status.setText("Entwurf geladen – Änderungen werden erst nach „Übernehmen“ aktiv.");
-        canvas.revalidate();
-        canvas.repaint();
+        try {
+            LevelDefinition level = model.toLevelDefinition();
+            draft = new char[level.height()][level.width()];
+            for (int y = 0; y < level.height(); y++)
+                draft[y] = level.rows().get(y).toCharArray();
+            gemTarget.setValue(Math.min(model.gemsRequired, countGems()));
+            status.setText("Entwurf geladen – Änderungen werden erst nach „Übernehmen“ aktiv.");
+            canvas.revalidate();
+            canvas.repaint();
+        } catch (RuntimeException ex) {
+            status.setText("Neuladen nicht möglich: " + ex.getMessage());
+        }
     }
 
     void selectTool(String label) {
