@@ -25,10 +25,11 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 2C | Mouse-based draft level editor | Draft PR #109; latest regression run passed |
 | 2D | Bounded editor undo/redo history | Draft PR #111; latest regression run passed |
 | 2E | Transactional brush strokes and editor affordances | Implemented in draft PR #112; Phase 2E CI passed |
+| 3 | Single-pass entity synchronization in simulation | Implemented in draft PR (Issue #113); CI pending |
 | 2F | Rectangular selection / fill tools | Candidate follow-up; not committed to scope |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
-**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112.  
+**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113.  
 Do not merge draft pull requests without explicit user approval.
 
 ## 3. Verified automated validation
@@ -69,7 +70,18 @@ Runs 46222935973 (Phase 1) and 46222936005 (Phase 2B) predate the latest Phase 2
 
 Phase 2E does not rewind simulation ticks, player actions, or savegames.
 
-## 6. Next candidate increments
+## 6. Phase 3 — simulation efficiency
+
+- Removed a redundant entity-projection rebuild from the player-move substep.
+- The accepted action now performs one authoritative full-grid entity rebuild after its environment tick rather than one before and one after gravity.
+- Added a diagnostic rebuild counter and regression checks for exactly one rebuild per accepted move.
+- Verified projection consistency for gem collection and pushed/falling rocks.
+- No gameplay rules or physics parameters changed.
+- No wall-clock benchmark is claimed; the improvement is a reduction from two to one full-grid projection scans on the accepted-move path.
+
+See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
+
+## 7. Next candidate increments
 
 **Phase 2F — authoring tools (candidate only):**
 - Rectangular selection and fill.
@@ -83,7 +95,7 @@ Phase 2E does not rewind simulation ticks, player actions, or savegames.
 - Infinity Canvas integration as a separate additive module.
 - Reproducible Eclipse import package and JAR build workflow.
 
-## 7. Engineering rules
+## 8. Engineering rules
 
 - Stable Mode: preserve known-good behavior and existing public constructors.
 - Exploratory Mode: new concepts live in isolated branches and do not replace stable code until tested.
@@ -94,9 +106,9 @@ Phase 2E does not rewind simulation ticks, player actions, or savegames.
 - Never claim a desktop GUI test was performed unless it actually was.
 - Do not merge draft PRs without explicit approval.
 
-## 8. Next actions
+## 9. Next actions
 
-1. Confirm Phase 2E workflow trigger cleanup with a refreshed PR run.
+1. Confirm Phase 2E workflow trigger cleanup with a refreshed PR run.\n2. Validate Phase 3 single-pass entity synchronization with its focused Java 17 workflow.
 2. Keep PR #112 stacked on PR #111 and draft.
 3. Consider Phase 2F only after Phase 2E review and Windows GUI verification.
 4. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
