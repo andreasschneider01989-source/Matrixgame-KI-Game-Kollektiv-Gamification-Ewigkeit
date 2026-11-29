@@ -27,9 +27,10 @@ Preserve existing gameplay, the variable projection view, and any established zo
 | 2E | Transactional brush strokes and editor affordances | Implemented in draft PR #112; Phase 2E CI passed |
 | 3 | Single-pass entity synchronization in simulation | Implemented in Draft PR #114; Java 17 push and PR regression passed |
 | 2F | Previewable connected-region fill | Draft PR #118 open; Java 17 branch and PR regression passed |
+| 2G | Rectangular selection, safe copy/paste and move | Draft PR #119 open; Java 17 branch and PR regressions passed |
 | Later | Replay, scenario analytics, Infinity Canvas integration | Exploratory backlog |
 
-**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #113 → #116.  
+**Stacked review order:** #103 → #105 → #107 → #109 → #111 → #112 → #114 → #118 → #119.  
 Do not merge draft pull requests without explicit user approval.
 
 ## 3. Verified automated validation
@@ -88,13 +89,21 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 - The legacy Phase 1 and Phase 2B workflows no longer trigger on this later stacked PR after their base-branch filters were narrowed.
 - Windows desktop GUI verification remains pending.
 
-## 7. Next candidate increments
+## 7. Phase 2G — rectangular selection and region transforms
 
-**Phase 2G — rectangular selection (candidate only):**
-- Optional rectangle selection for moving or copying a tile region.
-- Preview selected cells before applying a transform.
-- One selection transform equals one undo transaction.
-- Preserve boundary and marker invariants.
+- Drag-selects a normalized rectangular area of interior cells and draws a selection outline.
+- Copies the selected region into an editor-local clipboard.
+- Provides destination preview for paste and move operations.
+- Paste and move are each one Undo/Redo transaction; overlapping moves are supported.
+- Rejects boundary-crossing destinations and rectangles containing the unique player/exit markers.
+- All transforms remain draft-only; schema validation and atomic Apply remain the runtime commit boundary.
+- Headless tests cover selection normalization, copy/paste, move, boundary rejection, marker protection, and one-step undo/redo.
+
+**Verified CI (Java 17):**
+- Phase 2G branch workflow: run 46225880995 — passed compilation and all four regression suites.
+- Phase 2G PR merge-ref workflow: run 46225886187 — passed compilation and all four regression suites.
+- Phase 2D, Phase 2C, and Phase 2 JSON PR regressions: runs 46225886112, 46225886122, and 46225886120 — passed.
+- Windows drag-selection and preview rendering remain pending manual verification.
 
 **Later exploratory directions:**
 - Level replay and deterministic scenario analytics.
@@ -115,9 +124,9 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 
 ## 9. Next actions
 
-1. Keep PR #112 → #114 → #118 stacked and in Draft; do not merge without approval.
-2. Phase 3 simulation optimization and Phase 2F region-fill regression suites are green on Java 17.
-3. Schedule Windows GUI verification of editor layout, file dialogs, hover preview, keyboard focus, and existing zoom/pan when ready.
-4. Next simulation experiment: add a fixed-seed benchmark harness to measure tick duration, allocation pressure, and entity-index rebuild counts before attempting further optimization.
-5. Next editor candidate: Phase 2G rectangular selection with preview and one-step undo.
-6. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
+1. Keep PR #112 → #114 → #118 → #119 stacked and in Draft; do not merge without approval.
+2. Phase 3, Phase 2F, and Phase 2G automated Java 17 regressions are green.
+3. Schedule Windows GUI verification of editor layout, file dialogs, fill preview, rectangle drag-selection, transform preview, keyboard focus, and existing zoom/pan when ready.
+4. Next simulation experiment: add a fixed-seed benchmark harness measuring tick duration, allocation pressure, and entity-index rebuild counts before further optimization.
+5. Next packaging increment: create a reproducible Eclipse import package and JAR build workflow, keeping Java 22 local compatibility distinct from the Java 17 CI baseline.
+6. After editor stabilization, explore deterministic replay/scenario analytics as an isolated module for Matrixgame and Second Earth integrations.
