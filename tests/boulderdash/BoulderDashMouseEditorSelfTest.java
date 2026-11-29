@@ -96,6 +96,7 @@ public final class BoulderDashMouseEditorSelfTest {
                         && strokeEditor.buildDefinition().rows().get(2).charAt(3) == 'R',
                 "stroke redo restores both cells");
 
+        check(strokeEditor.undo(), "prepare cancellation with an existing redo step");
         strokeEditor.beginStroke();
         check(strokeEditor.paintCell(5, 2), "paint temporary cell before cancel");
         strokeEditor.cancelStroke();
