@@ -1,0 +1,37 @@
+name: BoulderDash Phase 2E PR Regression
+
+on:
+  pull_request:
+    branches: [ feature/boulderdash-phase-2d-editor-history ]
+    paths:
+      - 'MatrixgameBoulderDash.java'
+      - 'src/boulderdash/**'
+      - 'tests/boulderdash/**'
+      - '.github/workflows/boulderdash-phase-2e.yml'
+      - '.github/workflows/boulderdash-phase-2e-pr.yml'
+
+jobs:
+  editor-transaction-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /MatrixgameBoulderDash.java
+            /src/boulderdash/
+            /tests/boulderdash/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile application and regression suites
+        run: |
+          mkdir -p build/boulderdash
+          javac -d build/boulderdash MatrixgameBoulderDash.java src/boulderdash/LevelDefinition.java src/boulderdash/LevelEditorPanel.java tests/boulderdash/LevelDefinitionSelfTest.java tests/boulderdash/BoulderDashLevelIntegrationSelfTest.java tests/boulderdash/BoulderDashMouseEditorSelfTest.java
+      - name: Run JSON regression tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.LevelDefinitionSelfTest
+      - name: Run model integration tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashLevelIntegrationSelfTest
+      - name: Run transactional editor regression tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashMouseEditorSelfTest

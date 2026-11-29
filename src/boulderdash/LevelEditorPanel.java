@@ -3,7 +3,9 @@ package matrixgame.boulderdash;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -20,6 +22,11 @@ final class LevelEditorPanel extends JPanel {
     private final JSpinner gemTarget = new JSpinner(new SpinnerNumberModel(1, 0, 999, 1));
     private final JLabel status = new JLabel("Entwurf geladen.");
     private char[][] draft;
+    private static final int MAX_HISTORY = 100;
+    private final Deque<EditorState> undoHistory = new ArrayDeque<>();
+    private final Deque<EditorState> redoHistory = new ArrayDeque<>();
+
+    private record EditorState(char[][] cells, int gemTarget) { }
 
     private enum Tool {
         EMPTY("Leer", '.'), DIRT("Erde", 'd'), ROCK("Fels", 'R'),
@@ -41,6 +48,14 @@ final class LevelEditorPanel extends JPanel {
         gemTarget.setValue(model.gemsRequired);
         toolbar.add(gemTarget);
 
+        JButton undo = new JButton("Rückgängig");
+        undo.setActionCommand("undo");
+        undo.addActionListener(e -> undo());
+        toolbar.add(undo);
+        JButton redo = new JButton("Wiederholen");
+        redo.addActionListener(e -> redo());
+        toolbar.add(redo);
+
         JButton validate = new JButton("Entwurf prüfen");
         validate.addActionListener(e -> validateDraft());
         toolbar.add(validate);
@@ -53,6 +68,16 @@ final class LevelEditorPanel extends JPanel {
 
         add(toolbar, BorderLayout.NORTH);
         add(canvas, BorderLayout.CENTER);
+        getInputMap(JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT)
+                .put(KeyStroke.getKeyStroke("control Z"), "editor-undo");
+        getActionMap().put("editor-undo", new AbstractAction() {
+            @Override public void actionPerformed(ActionEvent e) { undo(); }
+        });
+        getInputMap(JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT)
+                .put(KeyStroke.getKeyStroke("control Y"), "editor-redo");
+        getActionMap().put("editor-redo", new AbstractAction() {
+            @Override public void actionPerformed(ActionEvent e) { redo(); }
+        });
         status.setBorder(BorderFactory.createEmptyBorder(4, 8, 6, 8));
         add(status, BorderLayout.SOUTH);
         reloadFromModel();
@@ -65,6 +90,7 @@ final class LevelEditorPanel extends JPanel {
             for (int y = 0; y < level.height(); y++)
                 draft[y] = level.rows().get(y).toCharArray();
             gemTarget.setValue(Math.min(model.gemsRequired, countGems()));
+            clearHistory();
             status.setText("Entwurf geladen – Änderungen werden erst nach „Übernehmen“ aktiv.");
             canvas.revalidate();
             canvas.repaint();
@@ -88,7 +114,9 @@ final class LevelEditorPanel extends JPanel {
         if (selected == null) return false;
         char current = draft[y][x];
         if ((current == 'P' || current == 'E') && selected.symbol != current) return false;
+        if (current == selected.symbol) return false;
 
+        recordUndoState();
         if (selected.symbol == 'P') {
             if (current == 'E') return false;
             clearPrevious('P');
@@ -103,6 +131,54 @@ final class LevelEditorPanel extends JPanel {
         if (((Number) gemTarget.getValue()).intValue() > gems) gemTarget.setValue(gems);
         status.setText("Entwurf geändert – noch nicht übernommen.");
         canvas.repaint();
+        return true;
+    }
+
+    private void recordUndoState() {
+        undoHistory.push(captureState());
+        while (undoHistory.size() > MAX_HISTORY) undoHistory.removeLast();
+        redoHistory.clear();
+    }
+
+    private EditorState captureState() {
+        char[][] copy = new char[draft.length][];
+        for (int y = 0; y < draft.length; y++) copy[y] = draft[y].clone();
+        return new EditorState(copy, ((Number) gemTarget.getValue()).intValue());
+    }
+
+    private void restoreState(EditorState state) {
+        draft = new char[state.cells().length][];
+        for (int y = 0; y < state.cells().length; y++)
+            draft[y] = state.cells()[y].clone();
+        SpinnerNumberModel spinner = (SpinnerNumberModel) gemTarget.getModel();
+        int gems = countGems();
+        spinner.setMaximum(Math.max(0, gems));
+        gemTarget.setValue(Math.min(state.gemTarget(), gems));
+        canvas.revalidate();
+        canvas.repaint();
+    }
+
+    private void clearHistory() {
+        undoHistory.clear();
+        redoHistory.clear();
+    }
+
+    boolean canUndo() { return !undoHistory.isEmpty(); }
+    boolean canRedo() { return !redoHistory.isEmpty(); }
+
+    boolean undo() {
+        if (undoHistory.isEmpty()) return false;
+        redoHistory.push(captureState());
+        restoreState(undoHistory.pop());
+        status.setText("Letzte Änderung rückgängig gemacht.");
+        return true;
+    }
+
+    boolean redo() {
+        if (redoHistory.isEmpty()) return false;
+        undoHistory.push(captureState());
+        restoreState(redoHistory.pop());
+        status.setText("Änderung wiederhergestellt.");
         return true;
     }
 
@@ -143,6 +219,7 @@ final class LevelEditorPanel extends JPanel {
         try {
             LevelDefinition level = buildDefinition();
             model.applyLevel(level);
+            clearHistory();
             status.setText("Level übernommen. Die Spielwelt verwendet jetzt den geprüften Entwurf.");
             canvas.repaint();
             afterApply.accept(null);
