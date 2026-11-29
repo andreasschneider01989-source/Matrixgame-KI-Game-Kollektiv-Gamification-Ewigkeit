@@ -106,7 +106,9 @@ public final class BoulderDashSimulationBenchmark {
     private static long median(long[] values) {
         long[] sorted = values.clone();
         Arrays.sort(sorted);
-        return sorted[sorted.length / 2];
+        int middle = sorted.length / 2;
+        return sorted.length % 2 == 1 ? sorted[middle]
+                : sorted[middle - 1] + (sorted[middle] - sorted[middle - 1]) / 2;
     }
 
     private static long medianAvailable(long[] values) {
