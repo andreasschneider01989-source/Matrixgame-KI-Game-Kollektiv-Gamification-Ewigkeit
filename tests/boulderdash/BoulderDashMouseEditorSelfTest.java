@@ -69,6 +69,20 @@ public final class BoulderDashMouseEditorSelfTest {
         check(model.map[5][8] != MatrixgameBoulderDash.Tile.ROCK,
                 "invalid draft never mutates runtime model");
 
+        LevelEditorPanel historyEditor = new LevelEditorPanel(model, () -> { });
+        for (int i = 0; i < 105; i++) {
+            historyEditor.selectTool((i % 2 == 0) ? "Fels" : "Leer");
+            check(historyEditor.paintCell(6, 6), "history stress edit " + i);
+        }
+        int undoCount = 0;
+        while (historyEditor.undo()) undoCount++;
+        check(undoCount == 100, "history is capped at 100 snapshots");
+        check(!historyEditor.canUndo(), "oldest history beyond cap is discarded");
+        check(historyEditor.canRedo(), "undo populates redo history");
+        historyEditor.selectTool("Fels");
+        check(historyEditor.paintCell(7, 6), "new edit after undo");
+        check(!historyEditor.canRedo(), "new edit clears redo history");
+
         System.out.println("BoulderDash mouse editor self-tests completed successfully.");
     }
 
