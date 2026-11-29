@@ -113,6 +113,46 @@ public final class BoulderDashMouseEditorSelfTest {
         check(!noOpEditor.canUndo() && !noOpEditor.canRedo(),
                 "no-op stroke does not create history");
 
+        LevelEditorPanel fillEditor = new LevelEditorPanel(model, () -> { });
+        List<String> beforeFill = fillEditor.buildDefinition().rows();
+        fillEditor.selectTool("Erde");
+        List<java.awt.Point> preview = fillEditor.previewFillRegion(2, 2);
+        check(preview.size() > 1, "connected-region fill preview identifies multiple cells");
+        check(preview.stream().allMatch(p -> beforeFill.get(p.y).charAt(p.x) == '.'),
+                "fill preview contains only the connected source tile");
+        check(fillEditor.fillRegionAt(2, 2), "fill connected empty region");
+        List<String> afterFill = fillEditor.buildDefinition().rows();
+        check(!afterFill.equals(beforeFill), "fill changes the draft");
+        check(fillEditor.canUndo(), "bulk fill creates one undo transaction");
+        check(fillEditor.undo(), "undo complete region fill");
+        check(fillEditor.buildDefinition().rows().equals(beforeFill),
+                "one undo restores the entire pre-fill grid");
+        check(fillEditor.redo(), "redo complete region fill");
+        check(fillEditor.buildDefinition().rows().equals(afterFill),
+                "one redo restores the entire filled grid");
+        check(afterFill.get(0).equals(beforeFill.get(0)), "fill never changes immutable boundary");
+        check(afterFill.get(1).contains("P") && afterFill.get(6).contains("E"),
+                "fill preserves unique player and exit markers");
+
+        LevelEditorPanel gemFillEditor = new LevelEditorPanel(model, () -> { });
+        gemFillEditor.selectTool("Erde");
+        check(gemFillEditor.countGems() == 1, "gem fill starts with one gem");
+        check(gemFillEditor.fillRegionAt(4, 4), "fill connected gem region");
+        check(gemFillEditor.countGems() == 0 && gemFillEditor.buildDefinition().requiredGems() == 0,
+                "bulk gem removal clamps gem target once to remaining gems");
+        check(gemFillEditor.undo(), "undo gem region fill");
+        check(gemFillEditor.countGems() == 1 && gemFillEditor.buildDefinition().requiredGems() == 1,
+                "undo restores gem and target");
+
+        LevelEditorPanel noOpFillEditor = new LevelEditorPanel(model, () -> { });
+        noOpFillEditor.selectTool("Leer");
+        check(noOpFillEditor.previewFillRegion(2, 2).isEmpty(), "same-tile fill preview is empty");
+        check(!noOpFillEditor.fillRegionAt(2, 2), "same-tile fill is a no-op");
+        noOpFillEditor.selectTool("Spielerstart");
+        check(noOpFillEditor.previewFillRegion(2, 2).isEmpty(), "marker tools cannot be used for region fill");
+        check(!noOpFillEditor.fillRegionAt(0, 0), "boundary cannot be region-filled");
+        check(!noOpFillEditor.canUndo(), "no-op fill creates no history entry");
+
         LevelEditorPanel historyEditor = new LevelEditorPanel(model, () -> { });
         for (int i = 0; i < 105; i++) {
             historyEditor.selectTool((i % 2 == 0) ? "Fels" : "Leer");
