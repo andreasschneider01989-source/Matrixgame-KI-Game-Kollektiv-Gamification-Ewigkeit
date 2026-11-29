@@ -1,4 +1,5 @@
 name: BoulderDash Phase 2E Transactional Strokes
+# The PR counterpart is installed on the Phase 2D base branch.
 
 on:
   push:
