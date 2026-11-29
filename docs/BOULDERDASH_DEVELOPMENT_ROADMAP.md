@@ -84,7 +84,7 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 
 **Verified CI (Java 17):**
 - Phase 3 branch workflow: run 46224645470 — passed compilation and all four regression suites.
-- Phase 3 PR merge-ref workflow: run 46224650457 — passed.
+- Phase 3 PR merge-ref workflow: run 46224650457 — passed; latest roadmap-only head run 46225999149 — passed.
 - Phase 2D, Phase 2C, and Phase 2 JSON PR regressions: runs 46224650412, 46224650414, and 46224650441 — passed.
 - The legacy Phase 1 and Phase 2B workflows no longer trigger on this later stacked PR after their base-branch filters were narrowed.
 - Windows desktop GUI verification remains pending.
@@ -100,9 +100,9 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 - Headless tests cover selection normalization, copy/paste, move, boundary rejection, marker protection, and one-step undo/redo.
 
 **Verified CI (Java 17):**
-- Phase 2G branch workflow: run 46225880995 — passed compilation and all four regression suites.
-- Phase 2G PR merge-ref workflow: run 46225886187 — passed compilation and all four regression suites.
-- Phase 2D, Phase 2C, and Phase 2 JSON PR regressions: runs 46225886112, 46225886122, and 46225886120 — passed.
+- Phase 2G branch workflow: run 46226010831 — passed compilation and all four regression suites.
+- Phase 2G PR merge-ref workflow: run 46226015973 — passed compilation and all four regression suites.
+- Phase 2D, Phase 2C, and Phase 2 JSON PR regressions: runs 46226015924, 46226015919, and 46226015941 — passed.
 - Windows drag-selection and preview rendering remain pending manual verification.
 
 **Later exploratory directions:**
