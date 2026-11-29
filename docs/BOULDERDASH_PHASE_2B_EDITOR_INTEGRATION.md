@@ -40,7 +40,7 @@ The Phase 2B workflow compiles the complete Swing application, JSON model, and b
 - The editor currently configures generated worlds through a settings dialog; it is not yet a mouse-based tile painting editor.
 - Imported level JSON supports the documented schema v1 only.
 - Basic reachability treats rocks as blocking and does not model push sequences or falling-rock timing.
-- The model export serializes the current board and player position. Export while standing on the exit is rejected because schema v1 requires distinct player and exit cells.
+- The model export serializes the current board and player position as a fresh level, not a savegame. The required-gem target is capped at the number of gems still present. Export while standing on the exit is rejected because schema v1 requires distinct player and exit cells.
 - Manual visual verification of Swing dialogs, file chooser behavior, keyboard focus, and variable projection is still required on a desktop.
 
 ## Run locally (PowerShell)
