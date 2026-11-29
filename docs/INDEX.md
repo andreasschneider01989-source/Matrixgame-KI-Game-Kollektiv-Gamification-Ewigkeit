@@ -14,6 +14,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
+- [Von Anonymous zur verantwortlichen kollektiven Intelligenz](../research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md) — historische Einordnung, Hydra-Governance, Zero Trust, LUMINI-Anschluss und sichere Entwicklungsquests.
 - [LUMINI Compiler and Simulation](LUMINI_COMPILER_SIMULATION_AND_CAREER_ENGINE_2026-11-07.md) — Entwurf für typisierte Modelle und reproduzierbare Simulationen.
 - [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) — ausführbarer Formel-Compiler 0.1 mit AST, SI-Dimensionsanalyse, Model IR, CLI, Tests und klaren Grenzen.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
