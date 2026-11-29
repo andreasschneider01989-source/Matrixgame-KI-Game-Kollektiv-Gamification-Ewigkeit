@@ -32,7 +32,8 @@
 - Windows PowerShell import/build guide added.
 - Workflow builds a reusable library JAR after P0/P1 tests and uploads it as an artifact.
 - Initial PR workflow run 46228884464 failed during checkout, before compilation, because the repository contains legacy root-level filenames too long for the runner filesystem.
-- Both branch and PR workflows were updated to use sparse checkout limited to the Personal Future Quest source and test paths. A successful rerun has not yet been observed; do not claim the package build passed until it does.
+- Both branch and PR workflows were updated to use sparse checkout limited to the Personal Future Quest source and test paths.
+- PR merge-ref rerun 46229659878 passed checkout, Java compilation, P0/P1 synthetic regression tests, and reusable library JAR build. The PR workflow does not upload the JAR artifact; the branch workflow is configured to do so.
 - Windows Eclipse GUI verification remains pending.
 
 ### BoulderDash
@@ -47,7 +48,8 @@
 - Contribution guide and public participation plan added on branch `docs/matrixgame-public-participation`.
 - README onboarding links included.
 - PUB-001 / Issue #129 invites a first-time reader review; no coding or personal disclosure required.
-- Documentation PR #128 is ready for human review; no claim that a global community network is already operational.
+- Documentation PR #128 is ready for review; no claim that a global community network is already operational.
+- Savepoint PR #131 is open for review and preserves this checkpoint as a durable GitHub document.
 
 ## Active pull requests
 
@@ -61,7 +63,7 @@
 - [#126 Eclipse import and JAR packaging](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/126)
 - [#128 Public onboarding and participation](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/128)
 
-All work remains reviewable and no merge has been performed in this checkpoint.
+PRs #124, #126, and #128 have been marked ready for review. PR #131 carries this savepoint. No merge has been performed in this checkpoint.
 
 ## Next actions
 
