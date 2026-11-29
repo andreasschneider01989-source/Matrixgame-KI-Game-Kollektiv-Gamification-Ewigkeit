@@ -156,6 +156,36 @@ public final class BoulderDashMouseEditorSelfTest {
         check(!noOpFillEditor.fillRegionAt(0, 0), "boundary cannot be region-filled");
         check(!noOpFillEditor.canUndo(), "no-op fill creates no history entry");
 
+        LevelEditorPanel rectangleEditor = new LevelEditorPanel(model, () -> { });
+        check(rectangleEditor.selectRectangle(4, 4, 2, 2), "rectangle selection normalizes drag direction");
+        check(rectangleEditor.copySelection(), "copy selected rectangle");
+        List<String> beforePaste = rectangleEditor.buildDefinition().rows();
+        check(rectangleEditor.pasteClipboardAt(5, 2), "paste copied rectangle into interior");
+        List<String> afterPaste = rectangleEditor.buildDefinition().rows();
+        check(!afterPaste.equals(beforePaste), "paste changes draft");
+        check(rectangleEditor.undo(), "undo pasted rectangle in one step");
+        check(rectangleEditor.buildDefinition().rows().equals(beforePaste),
+                "one undo restores full pre-paste draft");
+        check(rectangleEditor.redo(), "redo pasted rectangle");
+        check(rectangleEditor.buildDefinition().rows().equals(afterPaste),
+                "one redo restores full pasted rectangle");
+        check(!rectangleEditor.pasteClipboardAt(0, 0), "paste cannot overwrite immutable boundary");
+        check(rectangleEditor.selectRectangle(1, 1, 2, 1), "select marker-containing rectangle");
+        check(!rectangleEditor.copySelection(), "copy rejects unique player marker");
+        check(rectangleEditor.selectRectangle(3, 3, 4, 4), "select move source rectangle");
+        List<String> beforeMove = rectangleEditor.buildDefinition().rows();
+        check(rectangleEditor.moveSelectionTo(5, 4), "move selected rectangle");
+        List<String> afterMove = rectangleEditor.buildDefinition().rows();
+        check(!afterMove.equals(beforeMove), "move changes draft");
+        check(rectangleEditor.undo(), "undo move in one step");
+        check(rectangleEditor.buildDefinition().rows().equals(beforeMove),
+                "one undo restores both source and destination");
+        check(rectangleEditor.redo(), "redo rectangle move");
+        check(rectangleEditor.buildDefinition().rows().equals(afterMove),
+                "one redo reapplies rectangle move");
+        check(afterMove.get(1).contains("P") && afterMove.get(1).contains("E"),
+                "rectangle operations preserve unique markers");
+
         LevelEditorPanel historyEditor = new LevelEditorPanel(model, () -> { });
         for (int i = 0; i < 105; i++) {
             historyEditor.selectTool((i % 2 == 0) ? "Fels" : "Leer");
