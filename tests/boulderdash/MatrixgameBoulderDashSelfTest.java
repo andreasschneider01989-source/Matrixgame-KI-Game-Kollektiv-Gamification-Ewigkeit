@@ -6,8 +6,8 @@ import java.util.Arrays;
 public final class MatrixgameBoulderDashSelfTest {
     private MatrixgameBoulderDashSelfTest() { }
     public static void main(String[] args) {
-        testDefaults(); testDeterminism(); testMoveTurn(); testInvalidMove(); testWaitTurn(); testValidation();
-        System.out.println("BoulderDash self-tests: 6 passed.");
+        testDefaults(); testDeterminism(); testConfiguredCounts(); testMoveTurn(); testInvalidMove(); testWaitTurn(); testValidation();
+        System.out.println("BoulderDash self-tests: 7 passed.");
     }
     private static MatrixgameBoulderDash.GameModel emptyModel() {
         return new MatrixgameBoulderDash.GameModel(new MatrixgameBoulderDash.GameConfig(12,10,7L,0.0,0,0,0,130,false));
@@ -23,6 +23,16 @@ public final class MatrixgameBoulderDashSelfTest {
         a.performMove(1,0); a.reset();
         check(Arrays.deepEquals(a.map,b.map),"reset must restore same map");
         check(a.ticks==0 && a.score==0 && a.gemsCollected==0,"reset did not clear counters");
+    }
+    private static void testConfiguredCounts() {
+        MatrixgameBoulderDash.GameModel m=new MatrixgameBoulderDash.GameModel(
+                new MatrixgameBoulderDash.GameConfig(12,10,9L,0.0,4,3,2,130,false));
+        int rocks=0, gems=0;
+        for (MatrixgameBoulderDash.Tile[] row:m.map) for (MatrixgameBoulderDash.Tile tile:row) {
+            if (tile==MatrixgameBoulderDash.Tile.ROCK) rocks++;
+            if (tile==MatrixgameBoulderDash.Tile.GEM) gems++;
+        }
+        check(rocks==4 && gems==3,"configured object counts must be exact");
     }
     private static void testMoveTurn() {
         MatrixgameBoulderDash.GameModel m=emptyModel(); double age=m.player.age;
