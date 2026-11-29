@@ -68,6 +68,14 @@ final class LevelEditorPanel extends JPanel {
         canvas.repaint();
     }
 
+    void selectTool(String label) {
+        for (int i = 0; i < tool.getItemCount(); i++) {
+            Tool candidate = tool.getItemAt(i);
+            if (candidate.label.equals(label)) { tool.setSelectedIndex(i); return; }
+        }
+        throw new IllegalArgumentException("Unknown editor tool: " + label);
+    }
+
     boolean paintCell(int x, int y) {
         if (draft == null || x <= 0 || y <= 0 || y >= draft.length - 1 || x >= draft[0].length - 1)
             return false;
