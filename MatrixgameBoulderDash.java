@@ -28,6 +28,7 @@ public final class MatrixgameBoulderDash extends JFrame {
     private final GameModel model = new GameModel(GameConfig.defaultConfig());
     private final GridPanel gridPanel = new GridPanel(model);
     private final ProjectionPanel projectionPanel = new ProjectionPanel(model);
+    private final LevelEditorPanel editorPanel = new LevelEditorPanel(model, this::refreshViews);
     private final javax.swing.Timer timer;
     private boolean paused = false;
 
@@ -42,6 +43,7 @@ public final class MatrixgameBoulderDash extends JFrame {
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Spielwelt", gridPanel);
         tabs.addTab("Variablen-Canvas", projectionPanel);
+        tabs.addTab("Level-Editor", editorPanel);
         add(tabs, BorderLayout.CENTER);
 
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT));
