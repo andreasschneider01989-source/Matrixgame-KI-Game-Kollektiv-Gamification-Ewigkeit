@@ -165,18 +165,21 @@ Private ChatGPT-, Google-Docs-, Perplexity-, Gemini-, Grok-, Qwen-, Mistral-, So
 
 | Claim-ID | Evidenz | Sinnvolle Relation | Matrixgame-Adapter |
 |---|---|---|---|
-| AI.METR.TH2_HORIZON_2026_11_20 | Benchmark-Resultat mit Aufgaben- und Feedbackgrenzen | SUPPORTS → AGENT_TASK_HORIZON | Aufgabenfamilie, Human-Baseline, Erfolgsschwelle, Laufzeit, Seeds |
-| AI.AISI.ATTACK_POLICY_2026_11_23 | Eine Fallstudie; Fehlerrate stark policy-abhängig | CHALLENGES → MONITOR_ONLY_SAFETY | Red-Team-Generator, Optimierungsstufen, unabhängiger Monitor, reale Incident-Replays |
-| MATH.RH.LEAN_SHORT_2026_11_25 | Formalisierte Aussagen; unabhängige Kernel-/Comparator-Prüfungen | SUPPORTS → FORMAL_VERIFICATION_PIPELINE | Claim-ID, exakte Theorem-Aussage, Axiome, Commit, Kernel-Logs |
+| AI.METR.TH2_HORIZON_2026_11_20 | Benchmark mit 95-%-Konfidenzintervallen und klaren Aufgabenfamilien | SUPPORTS → AGENT_TASK_HORIZON | Aufgabenfamilie, Human-Baseline, Erfolgsschwelle, Laufzeit, Seeds |
+| AI.AISI.ATTACK_POLICY_2026_11_25 | Eine Fallstudie; Fehlerrate hängt stark von Methode und Optimierungsgrad ab | CHALLENGES → MONITOR_ONLY_SAFETY | Red-Team-Generator, Optimierungsstufen, unabhängiger Monitor, reale Incident-Replays |
+| HPC.TOP500.LINE_SHINE_2026_11 | HPL-Messwert 2,198 EFLOP/s; Top 10 unverändert | RELATED_TO → COMPUTE_EFFICIENCY | Benchmark, Rmax, Leistungsaufnahme, Workload und Messdatum |
+| MATH.RH.LEAN_SHORT_2026_11_25 | Fünf formalisierte Hauptaussagen; unabhängige Kernelprüfungen, aber Mathlib-Versionsnuance | SUPPORTS → FORMAL_VERIFICATION_PIPELINE | Exakte Theorem-Aussage, Axiome, Commit, Kernel-Logs, Bibliotheksversion |
 | ENERGY.IEA.WEO_2026 | Institutioneller Energiebericht und Szenarien | SUPPORTS → GRID_FLEXIBILITY_QUEST | GW/GWh/TWh getrennt, Netzkilometer, Nachfrage, Speicher, Szenario |
 | HEALTH.WHO.MEASLES_2025 | WHO-Modellschätzung mit Impf- und Ausbruchsdaten | SUPPORTS → PUBLIC_HEALTH_COMMONS | Population, Abdeckung, Zeitreihe, Unsicherheit, regionale Disaggregation |
 | SOCIAL.SCM_2026_11_24 | Erste Validierung einer vierdimensionalen Messung | SUPPORTS → HUMAN_FLOURISHING_MODEL | Freiwillige subjektive Dimensionen, kein Persönlichkeits- oder Wertscore |
-| FUSION.NIF.RAMPED_DOPING_2026_11_24 | Peer-Review-Publikation zu einem 2025er Experiment | SUPPORTS → ICF_TARGET_YIELD | Target-Gain getrennt von Anlagen-Nettoenergie |
+| FUSION.NIF.RAMPED_DOPING_2026_11_24 | Peer-Review-Publikation zu Trägheitsfusion; Target-Gain bleibt vom Anlagen-Netto getrennt | SUPPORTS → ICF_TARGET_YIELD | Target-Gain getrennt von Anlagen-Nettoenergie |
+| SPACE.ITER.SECTOR_MODULE_2026_11_27 | Siebtes von neun Vakuumgefäß-Segmentmodulen installiert | RELATED_TO → FUSION_ENGINEERING | Montagezustand, Toleranzen, Terminplan, kein Kraftwerksbetrieb |
 | SPACE.BEPICOLOMBO.MOI_2026_11_21 | Missionsereignis mit angepasster Bahnsequenz | TESTS → ORBITAL_MECHANICS | Referenzfall für Bahnplanung, Unsicherheit, Störfall und Re-Planung |
 | SPACE.STARMIND.FCC_2026_11_25 | Bedingte Funkzulassung eines geplanten Systems | RELATED_TO → ORBITAL_COMPUTE_SCENARIO | Startmasse, Energie, Wärmeabfuhr, Trümmer, Wartung, Funk/Optik |
-| PHYSICS.GRAVITYSIM.DIMENSIONALITY_2026_11_29 | Code-Review eines Legacy-Initialisierers und des aktuellen Game-Engines | CHALLENGES → NEWTON_BASELINE | SI-Einheiten, Referenzfälle, Integratorvergleich, Erhaltungsgrößen |
-| KIM.JACOPIST.SCENARIO_MEDIA | Öffentliche Szenario-Videos mit expliziter Fiktion-Kennzeichnung | INSPIRED_BY → SCENARIO_DESIGN | Fakten, Annahmen, Fiktion, Quellen und Transkriptstatus trennen |
-| KIM.KURZGESAGT.LAST_HUMAN | Offizielles Langfrist-Gedankenexperiment | INSPIRED_BY → FUTURE_SCENARIOS | Datenbasis, Modellannahmen und FICTION getrennt halten |
+| PHYSICS.GRAVITYSIM.GEMINI_CLAMP_2026_11_29 | Dimensionswidrige und potenziell reihenfolgeabhängige Beschleunigungsbegrenzung im Legacy-Code | CHALLENGES → NEWTON_BASELINE | SI-Einheiten, Referenzfälle, Integratorvergleich, Erhaltungsgrößen |
+| KIM.JACOPIST.GENERATION_SHIP_2026_11_25 | Öffentliches Szenario-Video mit geprüftem Transkript; FICTION, keine Machbarkeitsstudie | INSPIRED_BY → INTERSTELLAR_SCENARIO | Fakten, Annahmen, Fiktion, Energie- und Lebenszyklusbilanz trennen |
+| KIM.KURZGESAGT.LAST_HUMAN_2022_06_28 | Offizielles Langfrist-Gedankenexperiment mit geprüftem Transkript | INSPIRED_BY → FUTURE_SCENARIOS | UN-Daten, Modellannahmen und FICTION getrennt halten |
+| CAREER.SOKABAU.FIAE_2027 | Offizielle zweijährige Java-/ABAP-Ausbildung in erreichbarer Region | RELATED_TO → JAVA_PORTFOLIO_QUEST | Lernportfolio, Ausbildungsinhalte, Starttermin, Vergütung, Bewerbungsfrist |
 
 Die neue Datei research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md liegt bereits auf main. Sie ist ein Architektur-/Governance-Dokument für Rollen und Zusammenarbeit, kein Nachweis einer externen Hydra-Organisation oder eines tatsächlich laufenden Multi-Agent-Systems. Sinnvolle Rollen sind Builder, Critic, Evidence Auditor und Recorder; Unabhängigkeit muss über unterschiedliche Quellen, Daten und Tests nachgewiesen werden, nicht durch bloße Modellnamen.
 
