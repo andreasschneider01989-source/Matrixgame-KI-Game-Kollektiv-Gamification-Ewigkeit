@@ -26,7 +26,8 @@ A level is determined by its immutable configuration and seed. Calling reset wit
 3. Exactly one tick and one age increment per accepted move.
 4. Invalid moves do not advance the world.
 5. Waiting advances exactly one turn.
-6. Invalid configurations are rejected.
+6. Configured rock and gem counts are placed exactly.
+7. Invalid configurations are rejected.
 
 GitHub Actions compiles the game and test harness with Java 17 and executes the self-tests.
 
