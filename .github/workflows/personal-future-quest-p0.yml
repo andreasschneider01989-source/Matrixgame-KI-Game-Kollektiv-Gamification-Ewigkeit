@@ -1,0 +1,30 @@
+name: Personal Future Quest P0 Regression
+
+on:
+  push:
+    branches: [ feature/personal-future-quest-p0-offline ]
+    paths:
+      - 'src/personalquest/**'
+      - 'tests/personalquest/**'
+      - '.github/workflows/personal-future-quest-p0.yml'
+
+jobs:
+  personal-quest-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/personalquest/
+            /tests/personalquest/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile Personal Future Quest module
+        run: |
+          mkdir -p build/personalquest
+          javac -encoding UTF-8 -d build/personalquest src/personalquest/PersonalFutureQuest.java tests/personalquest/PersonalFutureQuestSelfTest.java
+      - name: Run synthetic regression tests
+        run: java -Djava.awt.headless=true -cp build/personalquest matrixgame.personalquest.PersonalFutureQuestSelfTest
