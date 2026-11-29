@@ -93,15 +93,16 @@ Quelle: https://digital-strategy.ec.europa.eu/de/faqs/transparency-obligations-u
 
 | Option | Eckdaten | Einordnung |
 |---|---|---|
-| Deutsche Telekom — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Darmstadt, Start 01.09.2027, 36 Std./Woche, 30 Urlaubstage; angezeigte Monatsvergütung 1.384,96 / 1.441,95 / 1.498,94 € für die Ausbildungsjahre; BA-Anzeige zuletzt vor 11 Tagen bearbeitet | Direkter Anwendungsentwicklungsweg. Vergütungsangaben stammen aus der BA-Anzeige; die Seite kennzeichnet sie nicht gesondert als Netto. |
-| ExperTeach — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Dietzenbach, Start 01.08.2027, 3 Jahre, Verkürzung möglich; HTML/CSS, PHP/Python, Symfony, APIs, SQL/MySQL und KI-Werkzeuge; geforderter Schulabschluss laut BA-Anzeige: Mittlere Reife; BA-Anzeige laut Suchindex vor 13 Tagen veröffentlicht | Direkter Anwendungsentwicklungsweg mit konkretem Web-/API-/Datenbankbezug; keine Java-spezifische Ausbildung erkennbar. Gehalt wird öffentlich nicht beziffert. |
+| Deutsche Telekom — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Darmstadt, Start 01.09.2027, 3 Jahre, 36 Std./Woche, 30 Urlaubstage; Monatsvergütung 1.384,96 / 1.441,95 / 1.498,94 €; BA-Anzeige vor 11 Tagen bearbeitet; keine feste Bewerbungsfrist genannt | Sehr lokaler, direkter Anwendungsentwicklungsweg. Vergütungsangaben stammen aus der Arbeitgeber-/BA-Anzeige; Brutto/Netto wird dort nicht gesondert ausgewiesen. |
+| SOKA-BAU — Ausbildung Fachinformatiker:in Anwendungsentwicklung | Rüsselsheim und/oder Wiesbaden, Start 01.08.2027, 2 Jahre; (Fach-)Abitur/Fachabitur; Java oder ABAP; 1.335 € im 1. und 1.729 € im 2. Ausbildungsjahr | Kürzester der drei Wege und expliziter Java-Bezug. Vergütung laut offizieller Karriereseite; Brutto/Netto nicht gesondert bezeichnet. |
+| ExperTeach — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Dietzenbach, Start 01.08.2027, 3 Jahre, Verkürzung möglich; HTML/CSS, PHP/Python, Symfony, APIs, SQL/MySQL und KI-Werkzeuge; BA-Anzeige vor 13 Tagen veröffentlicht | Direkter Web-/API-/Datenbankbezug. Die BA-Anzeige nennt Mittlere Reife; der ausführlichere Arbeitgebertext nennt (Fach-)Abitur oder Realschulabschluss mit guten Noten. Keine Vergütung öffentlich beziffert. |
 
 Links:
-- Telekom: https://www.arbeitsagentur.de/jobsuche/jobdetail/12444-312509-TA-S
+- Telekom: https://careers.telekom.com/de/jobs/312509
+- SOKA-BAU: https://www.sokabaukarriere.de/einstieg/ausbildung
+- SOKA-BAU Bewerbungsportal: https://soka-bau.homepagerecruiter.de/online-bewerbung/login/ausbildung-zum-zur-fachinformatiker-in-m-w-d-anwendungsentwicklung-3
 - ExperTeach BA-Stellenanzeige: https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003770303-S
 - ExperTeach Karriereseite: https://www.experteach.eu/karriere
-- SOKA-BAU Karriereseite: https://www.sokabaukarriere.de/einstieg/ausbildung
-- SOKA-BAU Bewerbungsportal: https://soka-bau.homepagerecruiter.de/online-bewerbung/login/ausbildung-zum-zur-fachinformatiker-in-m-w-d-anwendungsentwicklung-3
 
 In diesem Lauf wurde keine belastbar offene lokale KI-/ML-Engineer-Stelle und kein neues passendes Bootcamp verifiziert. Praktika wurden nicht als aktuell offen bestätigt. Ein Bildungsgutschein ist eine individuelle Entscheidung der Agentur für Arbeit; Bildungsträger und Maßnahme müssen zugelassen sein und die Beratung muss vor Beginn erfolgen.  
 Quelle: https://www.arbeitsagentur.de/karriere-und-weiterbildung/bildungsgutschein
