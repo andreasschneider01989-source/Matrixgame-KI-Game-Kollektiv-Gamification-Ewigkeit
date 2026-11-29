@@ -132,7 +132,7 @@ public final class PersonalFutureQuest {
                                 "Send or prepare one considerate message, or identify a useful source of support.", 2),
                         quest("create-001", Category.CREATE,
                                 "Create a small visible result",
-                                "Spend a bounded block on one chosen skill, task, or project.", 2));
+                                "Spend a bounded block on one chosen skill, task, or project.", 3));
                 case EXPLORATION -> List.of(
                         quest("create-002", Category.CREATE,
                                 "Run a small reversible experiment",
