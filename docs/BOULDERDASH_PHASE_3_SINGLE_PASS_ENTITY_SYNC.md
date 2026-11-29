@@ -42,3 +42,6 @@ The Java 17 workflow compiles the full Swing source and runs:
 - mouse-editor and history regression tests.
 
 Manual Windows GUI verification remains pending.
+
+
+The predecessor branch also defines a pull-request merge-ref workflow for the same simulation, JSON, integration, and editor regression suites. Its result is tracked separately from the branch-push run.
