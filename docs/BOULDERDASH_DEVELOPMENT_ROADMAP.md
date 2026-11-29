@@ -83,11 +83,10 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 
 ## 7. Next candidate increments
 
-**Phase 2F — authoring tools (candidate only):**
-- Rectangular selection and fill.
-- Preview before applying a bulk operation.
-- Entire bulk operation is one undo transaction.
-- Boundary and unique-marker invariants remain protected.
+**Phase 2F — previewable connected-region fill (planned in Issue #115):**
+- Preview the connected region before editing.
+- Apply the fill as one undoable transaction.
+- Protect the boundary and unique player/exit markers.
 
 **Later exploratory directions:**
 - Level replay and deterministic scenario analytics.
@@ -108,8 +107,9 @@ See `docs/BOULDERDASH_PHASE_3_SINGLE_PASS_ENTITY_SYNC.md`.
 
 ## 9. Next actions
 
-1. Confirm Phase 2E workflow trigger cleanup with a refreshed PR run.\n2. Validate Phase 3 single-pass entity synchronization with its focused Java 17 workflow.
-2. Keep PR #112 stacked on PR #111 and draft.
-3. Consider Phase 2F only after Phase 2E review and Windows GUI verification.
-4. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
-5. Schedule Windows GUI verification when the user is ready; no GitHub re-login is required for the current connector-based work.
+1. Confirm Phase 2E workflow trigger cleanup with refreshed PR runs.
+2. Keep PR #112 stacked on PR #111 and in Draft.
+3. Validate Phase 3 single-pass entity synchronization with the focused Java 17 workflow and PR checks.
+4. Continue with Phase 2F region-fill editor work in its separate stacked PR.
+5. Later create a reproducible Eclipse import package and JAR through a dedicated build workflow.
+6. Schedule Windows GUI verification when ready; connector-based GitHub work does not require a new login.
