@@ -37,6 +37,13 @@ public final class BoulderDashLevelIntegrationSelfTest {
         LevelDefinition roundTrip = LevelDefinition.fromJson(exported.toJson());
         check(roundTrip.rows().equals(LEVEL_ROWS), "model export round-trip");
 
+        model.performMove(1, 0);
+        model.performMove(0, 1);
+        model.performMove(1, 0);
+        check(model.gemsCollected == 1, "gem collection before export");
+        LevelDefinition collectedExport = model.toLevelDefinition();
+        check(collectedExport.requiredGems() == 0, "export normalizes target to remaining gems");
+
         MatrixgameBoulderDash.GameConfig config =
                 new MatrixgameBoulderDash.GameConfig(12, 10, 77L, 0.25, 4, 3, 2, 130, false);
         model.configure(config);
@@ -48,7 +55,7 @@ public final class BoulderDashLevelIntegrationSelfTest {
         expectFailure(() -> model.applyLevel(null), "null level rejected");
         check(model.width == beforeWidth && model.ticks == beforeTicks, "failed import leaves model unchanged");
 
-        System.out.println("BoulderDash level integration self-tests: 11 passed.");
+        System.out.println("BoulderDash level integration self-tests: 13 passed.");
     }
 
     private static void expectFailure(Runnable action, String label) {
