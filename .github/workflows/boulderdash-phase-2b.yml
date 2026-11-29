@@ -35,8 +35,10 @@ jobs:
       - name: Compile Swing application and test suites
         run: |
           mkdir -p build/boulderdash
-          javac -d build/boulderdash MatrixgameBoulderDash.java src/boulderdash/LevelDefinition.java tests/boulderdash/LevelDefinitionSelfTest.java tests/boulderdash/BoulderDashLevelIntegrationSelfTest.java
+          javac -d build/boulderdash MatrixgameBoulderDash.java src/boulderdash/LevelDefinition.java src/boulderdash/LevelEditorPanel.java tests/boulderdash/LevelDefinitionSelfTest.java tests/boulderdash/BoulderDashLevelIntegrationSelfTest.java tests/boulderdash/BoulderDashMouseEditorSelfTest.java
       - name: Run JSON level tests
         run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.LevelDefinitionSelfTest
       - name: Run game integration tests
         run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashLevelIntegrationSelfTest
+      - name: Run mouse editor regression tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashMouseEditorSelfTest
