@@ -1,0 +1,61 @@
+package matrixgame.boulderdash;
+
+import java.util.List;
+
+public final class BoulderDashMouseEditorSelfTest {
+    private static final List<String> ROWS = List.of(
+        "##########",
+        "#P......E#",
+        "#........#",
+        "#..G.....#",
+        "#........#",
+        "#........#",
+        "#........#",
+        "##########"
+    );
+
+    public static void main(String[] args) {
+        MatrixgameBoulderDash.GameModel model =
+                new MatrixgameBoulderDash.GameModel(MatrixgameBoulderDash.GameConfig.defaultConfig());
+        model.applyLevel(new LevelDefinition(1, 10, 8, 99L, 1, ROWS));
+        LevelEditorPanel editor = new LevelEditorPanel(model, () -> { });
+
+        editor.selectTool("Spielerstart");
+        check(editor.paintCell(2, 1), "move player start");
+        check(editor.buildDefinition().rows().get(1).charAt(1) == '.', "old player start cleared");
+        check(editor.buildDefinition().rows().get(1).charAt(2) == 'P', "new player start written");
+
+        editor.selectTool("Ausgang");
+        check(editor.paintCell(8, 6), "move exit");
+        check(editor.buildDefinition().rows().get(1).charAt(8) == '.', "old exit cleared");
+        check(editor.buildDefinition().rows().get(6).charAt(8) == 'E', "new exit written");
+
+        editor.selectTool("Edelstein");
+        check(editor.paintCell(4, 4), "paint gem");
+        check(editor.countGems() == 2, "gem counter follows draft");
+        check(editor.validateDraft(), "valid draft accepted");
+        check(editor.applyDraft(), "valid draft applied");
+        check(model.width == 10 && model.height == 8, "model dimensions preserved");
+        check((int) model.player.x == 2 && (int) model.player.y == 1, "model player updated");
+        check(model.map[4][4] == MatrixgameBoulderDash.Tile.GEM, "new gem applied");
+
+        editor.selectTool("Fels");
+        check(!editor.paintCell(0, 3), "boundary is immutable");
+        check(editor.paintCell(5, 5), "interior rock paint");
+        editor.selectTool("Leer");
+        check(!editor.paintCell(2, 1), "player marker cannot be erased");
+        check(editor.validateDraft(), "draft remains valid after safe edits");
+
+        editor.selectTool("Fels");
+        check(editor.paintCell(8, 5), "block exit approach");
+        check(!editor.validateDraft(), "unreachable exit rejected");
+        check(model.map[5][8] != MatrixgameBoulderDash.Tile.ROCK,
+                "invalid draft never mutates runtime model");
+
+        System.out.println("BoulderDash mouse editor self-tests: 14 passed.");
+    }
+
+    private static void check(boolean value, String label) {
+        if (!value) throw new AssertionError(label);
+    }
+}
