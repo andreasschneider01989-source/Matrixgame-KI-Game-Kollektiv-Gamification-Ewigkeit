@@ -2,7 +2,7 @@ name: BoulderDash Phase 2F Region Fill
 
 on:
   push:
-    branches: [ feature/boulderdash-phase-2f-region-fill ]
+    branches: [ feature/boulderdash-phase-2f-region-fill-final ]
     paths:
       - 'MatrixgameBoulderDash.java'
       - 'src/boulderdash/**'
