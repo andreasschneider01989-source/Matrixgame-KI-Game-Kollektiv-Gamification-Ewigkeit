@@ -89,12 +89,13 @@ Quelle: https://digital-strategy.ec.europa.eu/de/faqs/transparency-obligations-u
 
 | Option | Eckdaten | Einordnung |
 |---|---|---|
-| Deutsche Telekom — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Darmstadt, Start 01.09.2027, 36 Std./Woche, 30 Urlaubstage; angezeigte Monatsvergütung 1.384,96 / 1.441,95 / 1.498,94 € für die Ausbildungsjahre | Direkter Anwendungsentwicklungsweg. Vergütungsangaben stammen aus der BA-Anzeige; die Seite kennzeichnet sie nicht gesondert als Netto. |
-| ExperTeach — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Dietzenbach, Start 01.08.2027, 3 Jahre, Verkürzung möglich; HTML/CSS, PHP/Python, Symfony, APIs, Datenbanken/MySQL und KI-Werkzeuge; (Fach-)Abitur oder Realschulabschluss mit guten Leistungen; Deutsch C1 | Direkter Anwendungsentwicklungsweg mit konkretem Web-/API-/Datenbankbezug. Gehalt wird öffentlich nicht beziffert. |
+| Deutsche Telekom — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Darmstadt, Start 01.09.2027, 36 Std./Woche, 30 Urlaubstage; angezeigte Monatsvergütung 1.384,96 / 1.441,95 / 1.498,94 € für die Ausbildungsjahre; BA-Anzeige zuletzt vor 11 Tagen bearbeitet | Direkter Anwendungsentwicklungsweg. Vergütungsangaben stammen aus der BA-Anzeige; die Seite kennzeichnet sie nicht gesondert als Netto. |
+| ExperTeach — Ausbildung Fachinformatiker/in Anwendungsentwicklung | Dietzenbach, Start 01.08.2027, 3 Jahre, Verkürzung möglich; HTML/CSS, PHP/Python, Symfony, APIs, SQL/MySQL und KI-Werkzeuge; geforderter Schulabschluss laut BA-Anzeige: Mittlere Reife; BA-Anzeige laut Suchindex vor 13 Tagen veröffentlicht | Direkter Anwendungsentwicklungsweg mit konkretem Web-/API-/Datenbankbezug; keine Java-spezifische Ausbildung erkennbar. Gehalt wird öffentlich nicht beziffert. |
 
 Links:
 - Telekom: https://www.arbeitsagentur.de/jobsuche/jobdetail/12444-312509-TA-S
-- ExperTeach: https://www.experteach.eu/karriere
+- ExperTeach BA-Stellenanzeige: https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003770303-S
+- ExperTeach Karriereseite: https://www.experteach.eu/karriere
 
 In diesem Lauf wurde keine belastbar offene lokale KI-/ML-Engineer-Stelle und kein neues passendes Bootcamp verifiziert. Praktika wurden nicht als aktuell offen bestätigt. Ein Bildungsgutschein ist eine individuelle Entscheidung der Agentur für Arbeit; Bildungsträger und Maßnahme müssen zugelassen sein und die Beratung muss vor Beginn erfolgen.  
 Quelle: https://www.arbeitsagentur.de/karriere-und-weiterbildung/bildungsgutschein
@@ -265,6 +266,7 @@ Primär-/Institutionenquellen:
 - EU-Kommission, Artikel-50-FAQ: https://digital-strategy.ec.europa.eu/de/faqs/transparency-obligations-under-article-50-ai-act
 - Bundesagentur für Arbeit, Bildungsgutschein: https://www.arbeitsagentur.de/karriere-und-weiterbildung/bildungsgutschein
 - BA, Telekom-Ausbildung: https://www.arbeitsagentur.de/jobsuche/jobdetail/12444-312509-TA-S
+- ExperTeach BA-Stellenanzeige: https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003770303-S
 - ExperTeach Karriere: https://www.experteach.eu/karriere
 
 Projektquellen:
