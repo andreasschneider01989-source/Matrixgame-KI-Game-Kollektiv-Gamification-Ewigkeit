@@ -31,4 +31,4 @@ jobs:
           mkdir -p build/boulderdash
           javac -encoding UTF-8 -d build/boulderdash MatrixgameBoulderDash.java src/boulderdash/LevelDefinition.java src/boulderdash/LevelEditorPanel.java benchmarks/boulderdash/BoulderDashSimulationBenchmark.java
       - name: Run deterministic benchmark smoke profile
-        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashSimulationBenchmark 100 500 2
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashSimulationBenchmark 5000 20000 5
