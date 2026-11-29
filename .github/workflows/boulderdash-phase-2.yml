@@ -1,0 +1,40 @@
+name: BoulderDash Phase 2 JSON core
+
+on:
+  push:
+    branches: [feature/boulderdash-phase-2-json-level-core]
+    paths:
+      - src/boulderdash/**
+      - tests/boulderdash/**
+      - docs/BOULDERDASH_LEVEL_JSON_V1.md
+      - .github/workflows/boulderdash-phase-2.yml
+  pull_request:
+    paths:
+      - src/boulderdash/**
+      - tests/boulderdash/**
+      - docs/BOULDERDASH_LEVEL_JSON_V1.md
+      - .github/workflows/boulderdash-phase-2.yml
+  workflow_dispatch:
+
+jobs:
+  compile-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/boulderdash/
+            /tests/boulderdash/
+            /docs/BOULDERDASH_LEVEL_JSON_V1.md
+            /.github/workflows/boulderdash-phase-2.yml
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile level model and tests
+        run: |
+          mkdir -p build/boulderdash
+          javac -d build/boulderdash src/boulderdash/LevelDefinition.java tests/boulderdash/LevelDefinitionSelfTest.java
+      - name: Run JSON and validation tests
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.LevelDefinitionSelfTest
