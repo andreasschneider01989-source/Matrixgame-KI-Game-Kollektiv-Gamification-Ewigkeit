@@ -6,6 +6,7 @@ on:
     paths:
       - MatrixgameBoulderDash.java
       - tests/boulderdash/**
+      - src/boulderdash/**
       - .github/workflows/boulderdash-phase-1.yml
   pull_request:
     paths:
@@ -24,6 +25,7 @@ jobs:
           sparse-checkout: |
             /MatrixgameBoulderDash.java
             /tests/boulderdash/
+            /src/boulderdash/
             /.github/workflows/boulderdash-phase-1.yml
       - uses: actions/setup-java@v4
         with:
@@ -32,6 +34,10 @@ jobs:
       - name: Compile game and self-tests
         run: |
           mkdir -p build/boulderdash
-          javac -d build/boulderdash MatrixgameBoulderDash.java tests/boulderdash/MatrixgameBoulderDashSelfTest.java
+          if [ -f src/boulderdash/LevelDefinition.java ]; then
+            javac -d build/boulderdash MatrixgameBoulderDash.java src/boulderdash/LevelDefinition.java tests/boulderdash/MatrixgameBoulderDashSelfTest.java
+          else
+            javac -d build/boulderdash MatrixgameBoulderDash.java tests/boulderdash/MatrixgameBoulderDashSelfTest.java
+          fi
       - name: Run deterministic self-tests
         run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.MatrixgameBoulderDashSelfTest
