@@ -26,6 +26,9 @@ public final class QuestLearningStore {
         }
         public LearningSnapshot record(Outcome outcome) {
             Objects.requireNonNull(outcome, "outcome");
+            if (!outcome.userConfirmed()) {
+                throw new IllegalArgumentException("Only a user-confirmed outcome can update learning counts.");
+            }
             return switch (outcome.status()) {
                 case COMPLETED -> new LearningSnapshot(completed + 1, partial, deferred, declined, rested);
                 case PARTIAL -> new LearningSnapshot(completed, partial + 1, deferred, declined, rested);
