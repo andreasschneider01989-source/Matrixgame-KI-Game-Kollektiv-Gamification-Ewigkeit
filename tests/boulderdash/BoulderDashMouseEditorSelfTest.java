@@ -134,10 +134,13 @@ public final class BoulderDashMouseEditorSelfTest {
         check(afterFill.get(1).contains("P") && afterFill.get(6).contains("E"),
                 "fill preserves unique player and exit markers");
 
-        LevelEditorPanel gemFillEditor = new LevelEditorPanel(model, () -> { });
+        MatrixgameBoulderDash.GameModel gemModel =
+                new MatrixgameBoulderDash.GameModel(MatrixgameBoulderDash.GameConfig.defaultConfig());
+        gemModel.applyLevel(new LevelDefinition(1, 10, 8, 42L, 1, ROWS));
+        LevelEditorPanel gemFillEditor = new LevelEditorPanel(gemModel, () -> { });
         gemFillEditor.selectTool("Erde");
         check(gemFillEditor.countGems() == 1, "gem fill starts with one gem");
-        check(gemFillEditor.fillRegionAt(4, 4), "fill connected gem region");
+        check(gemFillEditor.fillRegionAt(3, 3), "fill connected gem region");
         check(gemFillEditor.countGems() == 0 && gemFillEditor.buildDefinition().requiredGems() == 0,
                 "bulk gem removal clamps gem target once to remaining gems");
         check(gemFillEditor.undo(), "undo gem region fill");
