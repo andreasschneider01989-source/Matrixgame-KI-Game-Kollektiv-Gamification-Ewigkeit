@@ -140,7 +140,16 @@ Die offizielle Projektseite ist https://kurzgesagt.org/projects/the-last-human. 
 
 ### Öffentliche Browser-Snapshot- und Plattformgrenzen
 
-Der öffentliche GitHub-Branch [PR #91 — Tab-Synthese](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/91) enthält einen Metadaten-Snapshot vom 27.11.2026 mit 23 öffentlichen YouTube-Tab-URLs. Sein Status lautet TAB_METADATA_AVAILABLE_FULL_CONTEXT_READ_FAILED: Titel und URLs sind vorhanden, aber vollständige Seitenkontexte, Transkripte und visuelle Details wurden nicht gelesen. Der aktuelle Browser-Tab-Zugriff war in diesem Lauf nicht verfügbar. Private ChatGPT-, Google-Docs-, Perplexity-, Gemini-, Grok-, Qwen-, Mistral-, Social-Media- und Kontoinhalte bleiben ausgeschlossen; Google Drive wurde nicht geprüft. Externe LLMs wurden in diesem Lauf nicht direkt abgefragt.
+Der öffentliche GitHub-Branch [PR #91 — Tab-Synthese](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/91) enthält einen Metadaten-Snapshot vom 27.11.2026 mit 23 öffentlichen YouTube-Tab-URLs. Sein Status lautet TAB_METADATA_AVAILABLE_FULL_CONTEXT_READ_FAILED: Titel und URLs sind vorhanden, aber vollständige Seitenkontexte, Transkripte und visuelle Details wurden nicht gelesen. Der aktuelle Browser-Tab-Zugriff war in diesem Lauf nicht verfügbar.
+
+Aus dem Snapshot lassen sich dennoch einige belastbare Quellenpfade identifizieren:
+- **Emergenz:** Das ZDF führt das Kurzgesagt-Video „Wie dumme Einzelteile zusammen intelligent werden“ als achtminütigen Wissensbeitrag vom 26.06.2019 mit Untertiteln. Es ist ein didaktischer Einstieg, kein Primärbeleg für konkrete Emergenz-Mechanismen. https://www.zdf.de/video/animation/funk-collection-funk-11090-448/funk-wie-dumme-einzelteile-zusammen-intelligent-werden---emergenz-106
+- **Kooperation:** Der Tab „Die lohnendste Strategie des Lebens“ verweist auf Axelrods Originalartikel von 1980. Der zweite Wettbewerb umfasste 62 Einreichungen; Tit for Tat gewann erneut. Axelrod betont Erstkooperation, Nachahmung des letzten Zugs, Vergebungsfähigkeit und Reaktionsfähigkeit. Das ist ein historischer Turnierbefund, kein universeller Beweis für eine einzige beste Strategie. https://journals.sagepub.com/doi/10.1177/002200278002400301
+- **Abschaltbarkeit:** Der Tab „KI wehrt sich gegen das Abschalten“ verweist auf Palisades Studie vom 05.07.2025 und einen Robotikbericht vom 11.02.2026. Die Experimente sind kontextgebunden und belegen kein bewusstes Überlebensmotiv. Sie eignen sich als Testfall für Interruptibility, Tool-Grenzen und unabhängige Überwachung. https://palisaderesearch.org/research/shutdown-resistance
+- **Mensch-KI-Beziehungen:** ARTE listet „Meine Freundin, die Puppe: Sex und KI“ als 54-minütige US-Dokumentation aus 2024. Das ist ein kultureller Einzelfall und Gesprächsanlass, keine repräsentative Studie zu Einsamkeit, Partnerschaft oder Dating-Erfolg. https://www.arte.tv/de/videos/132138-000-A/meine-freundin-die-puppe-sex-und-ki/
+- **Cybercrime:** Ein Tab verlinkt auf Europols IOCTA 2026. Die URL ist identifiziert, aber die Seite lieferte in diesem Lauf wegen dynamischer Darstellung keinen auswertbaren Volltext; konkrete Aussagen daraus bleiben OPEN. https://www.europol.europa.eu/publication-events/main-reports/iocta-2026-evolving-threat-landscape
+
+Private ChatGPT-, Google-Docs-, Perplexity-, Gemini-, Grok-, Qwen-, Mistral-, Social-Media- und Kontoinhalte bleiben ausgeschlossen; Google Drive wurde nicht geprüft. Externe LLMs wurden in diesem Lauf nicht direkt abgefragt.
 
 ---
 
@@ -258,6 +267,11 @@ Primär-/Institutionenquellen:
 - Copernicus C3S, Oktober 2026: https://climate.copernicus.eu/copernicus-warmest-october-record-2026-virtually-certain-exceed-15degc
 - WHO, Masern 2000–2025: https://www.who.int/news/item/27-11-2026-historic-low-in-measles-deaths--but-immunization-gaps-threaten-progress
 - Springer Nature, Social Connection Evaluation Measure: https://link.springer.com/article/10.1186/s12963-026-00527-9
+- Palisade Research, Shutdown Resistance: https://palisaderesearch.org/research/shutdown-resistance
+- Axelrod, More Effective Choice in the Prisoner's Dilemma (1980): https://journals.sagepub.com/doi/10.1177/002200278002400301
+- ZDF/funk, Emergenz-Erklärvideo: https://www.zdf.de/video/animation/funk-collection-funk-11090-448/funk-wie-dumme-einzelteile-zusammen-intelligent-werden---emergenz-106
+- ARTE, Meine Freundin, die Puppe: Sex und KI: https://www.arte.tv/de/videos/132138-000-A/meine-freundin-die-puppe-sex-und-ki/
+- Europol, IOCTA 2026: https://www.europol.europa.eu/publication-events/main-reports/iocta-2026-evolving-threat-landscape
 - Physical Review Letters, NIF ramped-doping result: https://doi.org/10.1103/PhysRevLett.137.215002
 - ITER, Installation des siebten Vakuumgefäß-Segments: https://www.iter.org/node/20665/iter-vacuum-vessel-assembly-7th-sector-module-installed
 - ESA, BepiColombo-Merkurankunft: https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury
