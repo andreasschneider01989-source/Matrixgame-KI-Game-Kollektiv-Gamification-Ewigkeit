@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "snapshot_id": "MATRIXGAME_GLOBAL_PROGRESS_METRICS_2026-11-29",
-  "as_of": "2026-11-29T17:11:35+01:00",
+  "as_of": "2026-11-29T17:41:30+01:00",
   "comparison_window": {
     "from": "2026-11-22",
     "to": "2026-11-29"
@@ -16,31 +16,55 @@
     "branch": "research/weekly-brief-2026-11-29",
     "generated_by": "AI-assisted research workflow",
     "human_approval": "pending",
-    "browser_live_tabs": "unavailable in this run; 2026-11-27 public metadata snapshot reviewed; two specific public video transcripts were reviewed",
+    "browser_live_tabs": "unavailable in this run; the 2026-11-27 public Markdown tab synthesis was inspected; full page contexts and transcripts were not re-read",
     "private_google_drive": "not accessed",
     "external_llm_queries": "none",
     "private_social_content": "excluded",
     "source_policy": "Prefer primary/institutional sources; distinguish event date, publication date, data period, estimate, forecast, model and fiction.",
     "jobs_checked_on": "2026-11-29",
-    "public_video_transcripts_reviewed": [
+    "public_video_transcripts_reviewed": [],
+    "playlist_live_metadata": "not verified: direct playlist pages unavailable; one candidate ID surfaced but ownership/replacement unresolved",
+    "transcript_access": "no transcript was re-fetched in this run; previous transcript-review records are retained only as prior notes and are not represented as a new verification",
+    "previously_recorded_transcript_claims": [
       {
         "video_id": "o_Hf1kVo23c",
         "title": "What If YOU Were Born on a Generation Ship?",
         "published_at": "2026-11-25",
-        "language": "en",
-        "status": "TRANSCRIPT_REVIEWED",
-        "evidence_type": "creator scenario; not scientific feasibility evidence"
+        "prior_record_status": "TRANSCRIPT_REVIEWED",
+        "status": "NOT_RECHECKED_THIS_RUN",
+        "notes": "The direct video URL and transcript were not independently re-fetched in this run; retain as OPEN until reverified."
       },
       {
         "video_id": "LEENEFaVUzU",
         "title": "The Last Human – A Glimpse Into The Far Future",
         "published_at": "2022-06-28",
-        "language": "en",
-        "status": "TRANSCRIPT_REVIEWED",
-        "evidence_type": "long-term thought experiment; assumptions not forecasts"
+        "prior_record_status": "TRANSCRIPT_REVIEWED",
+        "status": "NOT_RECHECKED_THIS_RUN",
+        "notes": "Video title/URL were checked; transcript was not re-fetched in this run."
       }
     ],
-    "playlist_live_metadata": "not verified: direct playlist pages unavailable; one candidate ID surfaced but ownership/replacement unresolved"
+    "internal_link_audit": [
+      {
+        "path": "docs/KIM_INTEROPERABILITY_ATLAS_2026-11-08.md",
+        "branch": "feature/gaia-water-cycle-mvp-2026-11-08",
+        "status": "FOUND"
+      },
+      {
+        "path": "research/MATRIXGAME_TAB_SYNTHESIS_2026-11-27.md",
+        "branch": "research/youtube-tab-synthesis-2026-11-27",
+        "status": "FOUND"
+      },
+      {
+        "path": "research/MATRIXGAME_TAB_SNAPSHOT_2026-11-27.json",
+        "branch": "research/youtube-tab-synthesis-2026-11-27",
+        "status": "NOT_FOUND"
+      },
+      {
+        "path": "research/KIM_SOURCE_REGISTRY_2026-11-09.json",
+        "branch": "feature/gaia-water-cycle-mvp-2026-11-08",
+        "status": "FOUND"
+      }
+    ]
   },
   "metrics": [
     {
@@ -57,7 +81,7 @@
         "published_at": "2026-11-20",
         "license": "not checked"
       },
-      "uncertainty_notes": "95-%-Konfidenzintervall 2.08–4.94 Monate für TH1.1+TH2. Separates TH2-verifizierbares Teilset: 1.65 Monate (95-%-KI 0.79–3.99), aber verrauscht; Task- und Datenfenster-spezifisch, kein allgemeines Moore's Law."
+      "uncertainty_notes": "Geschätzte Verdopplungszeit; 95-%-Konfidenzintervall 2,08–4,94 Monate. Benchmark auf klar prüfbaren Aufgaben, kein allgemeines Maß für Intelligenz oder Autonomie."
     },
     {
       "id": "AI.METR.TH2_VERIFIABLE_HORIZON_2026_11_20",
@@ -73,7 +97,7 @@
         "published_at": "2026-11-20",
         "license": "not checked"
       },
-      "uncertainty_notes": "Nur verifizierbare Aufgaben; nicht auf offene Forschungs- oder reale Arbeitsaufgaben übertragbar."
+      "uncertainty_notes": "Geschätzter 50-%-Aufgaben-Zeithorizont im verifizierbaren TH2-Subset; 95-%-Intervall und Stichproben-/Aufgabenabhängigkeit beachten."
     },
     {
       "id": "AI.AISI.MONITOR_MISS_RATE_RANGE_2026_11",
@@ -90,7 +114,11 @@
         "published_at": "November 2026",
         "license": "not checked"
       },
-      "uncertainty_notes": "AISI-Blog: 0.2 % (basic prompting) bis 23 % (optimiertes transcript editing). arXiv-Abstract: 6.4–23 % zwischen Methoden bei höchster beobachteter Optimierung; 0.5–20.8 % über Optimierungsstufen eines RL-Laufs. Ein ex-production GPT-5.4-Monitor und ein Qwen-3.8-27B-Agent; synthetische Transkripte sind Proxy, keine Deployment-Rate."
+      "uncertainty_notes": "Eine AISI-Fallstudie mit einem Monitor und einem überwachten Agenten; 0,2 % bei einfachem Prompting bis 23 % bei optimiertem Transcript-Editing. Nicht auf alle Modelle übertragbar; das arXiv-Abstract vergleicht bei maximaler Optimierung 6,4–23 % zwischen Methoden.",
+      "value": {
+        "min": 0.2,
+        "max": 23
+      }
     },
     {
       "id": "AI.ACT.ARTICLE50_LEGACY_SYSTEM_DEADLINE_2026_12_02",
@@ -106,7 +134,7 @@
         "published_at": "2026-07-24",
         "license": "not checked"
       },
-      "uncertainty_notes": "Gilt nur für die begrenzte Übergangsfrist der maschinenlesbaren Kennzeichnung/Erkennbarkeit; keine allgemeine neue Pflicht für jede private Veröffentlichung. Persönliche nichtberufliche Nutzung ist laut FAQ vom Betreiberbegriff ausgenommen."
+      "uncertainty_notes": "Die Frist betrifft nur Art. 50 Abs. 2 für generative KI-Systeme, die vor dem 02.08.2026 in Verkehr gebracht wurden; nicht pauschal jede private Veröffentlichung oder jedes KI-System."
     },
     {
       "id": "MATH.RH.LEAN_READABLE_CODE_LINES_2026_11_25",
@@ -122,7 +150,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "299,902 Codezeilen in der lesbaren Fassung. MIT dokumentiert Kernel-/Vergleichsprüfungen. Fünf Hauptaussagen: RH plus vier Aussagen zu Dirichlet-L-Funktionen; Mathlib-Versionsäquivalenz zwischen Challenge und Kurzfassung nicht vollständig formal bewiesen."
+      "uncertainty_notes": "Codeumfang der lesbaren Fassung; Zeilenzahl ist kein Wahrheitsmaß. Entscheidend sind exakte Theoremaussage, Axiome, Mathlib-Version und Lean-Kernel-Prüfung."
     },
     {
       "id": "MATH.RH.LEAN_COMPACT_CODE_LINES_2026_11_25",
@@ -138,7 +166,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "76,149 Codezeilen in der kompakten Fassung. Fünf Hauptaussagen: RH plus vier Aussagen zu Dirichlet-L-Funktionen; keine pauschale Formalisierung aller möglichen GRH-Verallgemeinerungen."
+      "uncertainty_notes": "Codeumfang der kompakten Fassung; andere Mathlib-Version als die ursprüngliche Challenge-Fassung. Theoremaussagen stimmen laut MIT-Prüfseite überein, Bibliotheksdefinitionsäquivalenz aber nicht vollständig formal bewiesen."
     },
     {
       "id": "ENERGY.IEA.HORMUZ_OIL_LOSS_2026_11",
@@ -154,7 +182,7 @@
         "published_at": "2026-11-19",
         "license": "CC BY 4.0 (report)"
       },
-      "uncertainty_notes": "IEA-Angabe zu kumulativen Versorgungsausfällen infolge der Hormus-Störung; nicht mit globalem Jahresverbrauch oder tatsächlich nicht geförderter Menge jeder einzelnen Anlage gleichsetzen."
+      "uncertainty_notes": "IEA-Schätzung kumulierter Ausfälle bis November 2026; nicht mit dauerhaft verlorener Förderung oder Jahresverbrauch gleichsetzen."
     },
     {
       "id": "ENERGY.IEA.HORMUZ_GAS_LOSS_2026_11",
@@ -170,7 +198,7 @@
         "published_at": "2026-11-19",
         "license": "CC BY 4.0 (report)"
       },
-      "uncertainty_notes": "IEA-Angabe zu kumulativen Versorgungsausfällen; keine Prognose für das gesamte Jahr."
+      "uncertainty_notes": "IEA-Schätzung kumulierter Ausfälle bis November 2026; Definition und geografische Abgrenzung nach WEO 2026."
     },
     {
       "id": "ENERGY.IEA.SOLAR_GENERATION_INCREASE_2025",
@@ -186,7 +214,7 @@
         "published_at": "2026-11-19",
         "license": "CC BY 4.0 (report)"
       },
-      "uncertainty_notes": "Erzeugungsmenge, keine installierte Leistung in GW."
+      "uncertainty_notes": "Tatsächlicher Zuwachs der Stromerzeugung in TWh, nicht installierte Leistung in GW."
     },
     {
       "id": "ENERGY.IEA.GRID_NEW_LINES_NEED_10Y",
@@ -202,7 +230,7 @@
         "published_at": "2026-11-19",
         "license": "CC BY 4.0 (report)"
       },
-      "uncertainty_notes": "Planungs-/Szenariobedarf, keine bereits gebaute Leitungslänge."
+      "uncertainty_notes": "Modellierter/abgeleiteter Ausbau- und Erneuerungsbedarf für die nächsten zehn Jahre; kein bereits gebautes Netz und keine garantierte Realisierung."
     },
     {
       "id": "ENERGY.IEA.GRID_UPGRADE_NEED_10Y",
@@ -218,7 +246,7 @@
         "published_at": "2026-11-19",
         "license": "CC BY 4.0 (report)"
       },
-      "uncertainty_notes": "Planungs-/Szenariobedarf, keine bereits modernisierte Leitungslänge."
+      "uncertainty_notes": "Modellierter/abgeleiteter Ausbau- und Erneuerungsbedarf für die nächsten zehn Jahre; kein bereits gebautes Netz und keine garantierte Realisierung."
     },
     {
       "id": "CLIMATE.COPERNICUS.OCTOBER_ANOMALY_2026",
@@ -234,7 +262,7 @@
         "published_at": "2026-11-05",
         "license": "not checked"
       },
-      "uncertainty_notes": "Monatsmittel; kein Ersatz für die langfristige Paris-Schwellenbewertung."
+      "uncertainty_notes": "ERA5-Monatsanomalie relativ 1850–1900; Monatswert nicht mit langfristigem Paris-Schwellenwert gleichsetzen."
     },
     {
       "id": "CLIMATE.COPERNICUS.ANNUAL_2026_FORECAST",
@@ -251,7 +279,11 @@
         "published_at": "2026-11-05",
         "license": "not checked"
       },
-      "uncertainty_notes": "95-%-Vorhersageintervall; noch kein gemessener Jahresabschluss und nicht identisch mit langfristigem Paris-Limit."
+      "uncertainty_notes": "Modellprognose auf ERA5-Daten bis Oktober 2026, kein gemessener Jahresabschluss; einzelne Kalenderjahre sind nicht identisch mit langfristigem Paris-Ziel.",
+      "value": {
+        "min": 1.56,
+        "max": 1.61
+      }
     },
     {
       "id": "HEALTH.WHO.MEASLES_DEATHS_2025",
@@ -267,7 +299,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "WHO-Modellschätzung auf Basis gemeldeter Fälle; Schätzungen werden revidiert. 91 % weniger als 2000."
+      "uncertainty_notes": "WHO-Schätzung/Impfabdeckung für 2025; globale Aggregate verdecken regionale Unterschiede und Unsicherheiten."
     },
     {
       "id": "HEALTH.WHO.MEASLES_UNDERIMMUNIZED_CHILDREN_2025",
@@ -283,7 +315,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "WHO/UNICEF-Impfabdeckungsmodell; nicht als exakte individuelle Zählung zu verstehen."
+      "uncertainty_notes": "WHO-Schätzung/Impfabdeckung für 2025; globale Aggregate verdecken regionale Unterschiede und Unsicherheiten."
     },
     {
       "id": "HEALTH.WHO.MEASLES_OUTBREAK_COUNTRIES_2025",
@@ -299,7 +331,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "WHO-Definition großer oder störender Ausbrüche; regionale Unterschiede bleiben groß."
+      "uncertainty_notes": "WHO-Schätzung/Impfabdeckung für 2025; globale Aggregate verdecken regionale Unterschiede und Unsicherheiten."
     },
     {
       "id": "SOCIAL.SCM.PANEL_A_N_2026_11_24",
@@ -315,7 +347,7 @@
         "published_at": "2026-11-24",
         "license": "CC BY 4.0"
       },
-      "uncertainty_notes": "Panelgröße, keine Prävalenzschätzung; australische Population."
+      "uncertainty_notes": "Erstvalidierung in zwei australischen Panels; keine klinische Diagnose, kein universeller Persönlichkeitsscore und keine individuelle Kompatibilitätsmessung."
     },
     {
       "id": "SOCIAL.SCM.PANEL_B_N_2026_11_24",
@@ -331,7 +363,7 @@
         "published_at": "2026-11-24",
         "license": "CC BY 4.0"
       },
-      "uncertainty_notes": "Panelgröße, keine Prävalenzschätzung; australische Population."
+      "uncertainty_notes": "Erstvalidierung in zwei australischen Panels; keine klinische Diagnose, kein universeller Persönlichkeitsscore und keine individuelle Kompatibilitätsmessung."
     },
     {
       "id": "SOCIAL.SCM.ITEM_COUNT_2026_11_24",
@@ -347,10 +379,10 @@
         "published_at": "2026-11-24",
         "license": "CC BY 4.0"
       },
-      "uncertainty_notes": "Vier Dimensionen: strukturelle Einbindung, soziale Unterstützung, Qualität und affektive Verbundenheit; initiale Validierung."
+      "uncertainty_notes": "Erstvalidierung in zwei australischen Panels; keine klinische Diagnose, kein universeller Persönlichkeitsscore und keine individuelle Kompatibilitätsmessung."
     },
     {
-      "id": "FUSION.NIF.TARGET_YIELD_2025_PUBLISHED_2026_11_24",
+      "id": "FUSION.NIF.TARGET_YIELD_PUBLISHED_2026_11_24",
       "label": "Fusionsenergie eines NIF-Schusses mit abgestuftem Dotierungsprofil",
       "value": 8.6,
       "unit": "MJ",
@@ -361,13 +393,12 @@
         "publisher": "Physical Review Letters",
         "url": "https://doi.org/10.1103/2jhg-pclg",
         "published_at": "2026-11-24",
-        "event_date": "2025-04-07",
         "license": "not checked"
       },
-      "uncertainty_notes": "8.6 MJ Fusionsenergie, Target-Gain etwa 4.1 und Ionentemperatur 20.1 keV laut Paper. Target-Gain ist nicht Netto-Strom der Gesamtanlage; Energiebedarf und Wandsteckdosenverluste sind separat."
+      "uncertainty_notes": "8,6 MJ Target-Ausbeute und Target-Gain ca. 4,1; der geprüfte Abstract nennt kein eindeutiges Schussdatum. Target-Gain ist kein Netto-Stromertrag der Gesamtanlage."
     },
     {
-      "id": "FUSION.ITER.VACUUM_VESSEL_MODULES_2026_11_26",
+      "id": "FUSION.ITER.SECTOR_MODULES_INSTALLED_2026_11_27",
       "label": "Installierte ITER-Vakuumgefäß-Segmentmodule",
       "value": 7,
       "unit": "von 9 Modulen",
@@ -377,10 +408,10 @@
       "source": {
         "publisher": "ITER Organization",
         "url": "https://www.iter.org/iter-installs-seventh-sector-module-its-tightest-lift-yet",
-        "published_at": "2026-11-26",
+        "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "7 von 9 Segmentmodulen installiert; etwa 1,400 Tonnen, rund 5 cm seitliches Spiel. Montagefortschritt ist kein Nachweis von Fusionsbetrieb oder Netto-Strom."
+      "uncertainty_notes": "Sieben von neun Tokamak-Sektormodulen installiert; das am 25.–26.11. eingesetzte Modul ist Modul #9. Montagefortschritt, kein Kraftwerksbetrieb."
     },
     {
       "id": "SPACE.BEPICOLOMBO.MERCURY_ORBIT_INSERTION_2026_11_21",
@@ -397,7 +428,7 @@
         "event_date": "2026-11-21",
         "license": "not checked"
       },
-      "uncertainty_notes": "Softwarefehler beendete das Bremsmanöver vorzeitig; stabile 75-h-Bahn statt ursprünglich geplanter 58-h-Bahn. ESA meldet, dass die Anpassung die Orbiter-Trennung am 9.–10.12. nicht beeinträchtigt."
+      "uncertainty_notes": "Ereignis 21.11.; ESA-Bericht 23.11.; 75-Stunden-Sicherheitsbahn statt 58-Stunden-Plan nach vorzeitig beendetem Bremsmanöver durch Softwareproblem; ESOC Darmstadt; MPO–Mio-Trennung 9.–10.12. geplant."
     },
     {
       "id": "SPACE.STARMIND.FCC_MAX_SATELLITES_2026_11_25",
@@ -405,7 +436,7 @@
       "value": 1000000,
       "unit": "Satelliten",
       "period": "FCC-Zulassung 2026-11-25",
-      "evidence_status": "PLANNED",
+      "evidence_status": "FACT",
       "new_since_last_brief": true,
       "source": {
         "publisher": "FCC / Reuters / Space Law Journal",
@@ -413,7 +444,8 @@
         "published_at": "2026-11-25",
         "license": "not checked"
       },
-      "uncertainty_notes": "Maximal genehmigte Konstellation, nicht tatsächliche Deployment-Zahl. FCC grant in part/deferred in part; Funk nur für Backup-/Notfall-TT&C in Ka-Band; alternative Entsorgung über 600 km aufgeschoben; Fristen 2033/2035/2038/2040."
+      "uncertainty_notes": "FCC-Zulassungsobergrenze für eine geplante Konstellation; der konkrete Funkumfang betrifft Backup-/Notfall-TT&C, primäre Kommunikation ist optisch. Nicht gebaut oder gestartet; die Entsorgungsfrage für bestimmte Orbits bleibt teilweise offen.",
+      "project_status": "PLANNED"
     },
     {
       "id": "KIM.YOUTUBE.PLAYLIST_COUNT_2026_11_08",
@@ -421,7 +453,7 @@
       "value": 13,
       "unit": "Playlists",
       "period": "Sichtbarer Stand 2026-11-08",
-      "evidence_status": "TAB_METADATA_ONLY",
+      "evidence_status": "OBSERVATION",
       "new_since_last_brief": false,
       "source": {
         "publisher": "Matrixgame KIM Atlas",
@@ -429,7 +461,8 @@
         "published_at": "2026-11-08",
         "license": "repository content"
       },
-      "uncertainty_notes": "13 Einträge im KIM-Atlas, Metadatenstand 2026-11-08. Die ID PLY1XjePMcTb4 wirkt auffällig kurz und bleibt OPEN. Eine weitere öffentliche Suche lieferte PLfaNT9CeiUdLWomVyHDUecRNkox6vRmfO als Kandidat, aber keine Bestätigung von Eigentümerschaft oder Ersatz."
+      "uncertainty_notes": "13 IDs im KIM-Atlas, Stand 08.11.2026; direkte Playlist-Seiten konnten in diesem Lauf nicht live geprüft werden; eine auffällig kurze ID bleibt OPEN.",
+      "review_state": "METADATA_ONLY"
     },
     {
       "id": "KIM.BROWSER.TAB_SNAPSHOT_COUNT_2026_11_27",
@@ -437,15 +470,16 @@
       "value": 23,
       "unit": "Tab-URLs",
       "period": "Snapshot 2026-11-27",
-      "evidence_status": "TAB_METADATA_ONLY",
+      "evidence_status": "OBSERVATION",
       "new_since_last_brief": true,
       "source": {
-        "publisher": "Matrixgame tab snapshot",
-        "url": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/research/youtube-tab-synthesis-2026-11-27/research/MATRIXGAME_TAB_SNAPSHOT_2026-11-27.json",
+        "publisher": "Matrixgame tab synthesis",
+        "url": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/research/youtube-tab-synthesis-2026-11-27/research/MATRIXGAME_TAB_SYNTHESIS_2026-11-27.md",
         "published_at": "2026-11-27",
         "license": "repository content"
       },
-      "uncertainty_notes": "23 öffentliche Tab-URLs im Snapshot; Status metadata-only, Vollkontexte/Transkripte aus dem Snapshot nicht gelesen. In diesem Lauf wurden zwei konkrete öffentliche Video-Transkripte separat geprüft."
+      "uncertainty_notes": "23 öffentliche Video-Tab-URLs in der Markdown-Synthese; Titel/URLs vorhanden, Volltexte/Transkripte nicht gelesen. Separater JSON-Snapshot-Pfad wurde nicht gefunden.",
+      "review_state": "METADATA_ONLY"
     },
     {
       "id": "HPC.TOP500.LINE_SHINE_HPL_2026_11",
@@ -461,7 +495,7 @@
         "published_at": "2026-11-16",
         "license": "not checked"
       },
-      "uncertainty_notes": "Gemessener HPL-Rmax-Wert, nicht theoretische Peak-Leistung, nicht KI-Trainingsdurchsatz und kein allgemeines Compute-Maß."
+      "uncertainty_notes": "HPL-Leistung eines konkreten Benchmarks, nicht allgemeine KI-Trainingsleistung oder Transistor-Dichte."
     },
     {
       "id": "HPC.TOP500.LINE_SHINE_POWER_2026_11",
@@ -477,7 +511,7 @@
         "published_at": "2026-11-16",
         "license": "not checked"
       },
-      "uncertainty_notes": "TOP500-Systemleistungsangabe; keine vollständige Standort-/Kühl-/Netz-PUE-Bilanz."
+      "uncertainty_notes": "TOP500-Leistungswert 42,22 MW. Eine Multiplikation mit 8.760 h ergibt nur ein hypothetisches Volllastjahr, nicht den gemessenen Jahresenergieverbrauch."
     },
     {
       "id": "HPC.TOP500.JUPITER_HPL_2026_11",
@@ -493,7 +527,7 @@
         "published_at": "2026-11-16",
         "license": "not checked"
       },
-      "uncertainty_notes": "HPL-Rmax; Rang 5, erster europäischer Exascale-Eintrag. Nicht gleichbedeutend mit verfügbarer KI-Rechenkapazität."
+      "uncertainty_notes": "HPL-Leistung des JUPITER Booster; Ranglistenwert, kein allgemeines Maß für KI-Leistung."
     },
     {
       "id": "HPC.TOP500.NEW_SYSTEMS_2026_11",
@@ -509,7 +543,7 @@
         "published_at": "2026-11-16",
         "license": "not checked"
       },
-      "uncertainty_notes": "5.4 % der Liste; niedrigster Wechsel seit Beginn der Rangliste. Bedeutet nicht, dass die gesamte Rechenleistung stagniert."
+      "uncertainty_notes": "Neue Einträge in der November-2026-Liste; die halbjährliche Liste ist kein Moore's-Law-Zeitverlauf."
     },
     {
       "id": "HEALTH.WHO.MEASLES_DOSE1_COVERAGE_2025",
@@ -525,7 +559,7 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "Globale WHO-Schätzung; Länder- und Bevölkerungsunterschiede bleiben groß."
+      "uncertainty_notes": "WHO-Schätzung/Impfabdeckung für 2025; globale Aggregate verdecken regionale Unterschiede und Unsicherheiten."
     },
     {
       "id": "HEALTH.WHO.MEASLES_DOSE2_COVERAGE_2025",
@@ -541,7 +575,87 @@
         "published_at": "2026-11-27",
         "license": "not checked"
       },
-      "uncertainty_notes": "Globale WHO-Schätzung; die Lücke zur ersten Dosis ist für Ausbruchskontrolle relevant."
+      "uncertainty_notes": "WHO-Schätzung/Impfabdeckung für 2025; globale Aggregate verdecken regionale Unterschiede und Unsicherheiten."
+    },
+    {
+      "id": "FUSION.IAEA.FACILITIES_COUNT_2026_11_12",
+      "label": "Weltweit erfasste Fusionsanlagen",
+      "value": 174,
+      "unit": "Einrichtungen",
+      "period": "IAEA World Fusion Outlook 2026; in Betrieb, im Bau oder geplant",
+      "evidence_status": "OBSERVATION",
+      "new_since_last_brief": false,
+      "source": {
+        "publisher": "IAEA",
+        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "published_at": "2026-11-12",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "Umfasst unterschiedliche Reifegrade einschließlich geplanter Anlagen; nicht 174 kommerzielle Kraftwerke."
+    },
+    {
+      "id": "FUSION.IAEA.PLANNED_POWER_PLANTS_2026_11_12",
+      "label": "Angekündigte geplante Fusionskraftwerke",
+      "value": 26,
+      "unit": "geplante Anlagen",
+      "period": "IAEA World Fusion Outlook 2026; Zieltermine frühe 2030er bis 2050er",
+      "evidence_status": "OBSERVATION",
+      "new_since_last_brief": false,
+      "source": {
+        "publisher": "IAEA",
+        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "published_at": "2026-11-12",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "Zählt angekündigte Pläne; nicht gebaut, nicht finanziert und nicht als sichere Inbetriebnahme zu verstehen."
+    },
+    {
+      "id": "FUSION.IAEA.PRIVATE_FUNDING_12M_2026_07",
+      "label": "Neue private Fusionsfinanzierung in den zwölf Monaten bis Juli 2026",
+      "value": 4.5,
+      "unit": "Milliarden USD",
+      "period": "Zwölf Monate bis Juli 2026",
+      "evidence_status": "OBSERVATION",
+      "new_since_last_brief": false,
+      "source": {
+        "publisher": "IAEA World Fusion Outlook 2026 (FIA data contribution)",
+        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "published_at": "2026-11-12",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "Berichtete neue Finanzierung; nicht direkt mit kumuliert zugesagtem Kapital anderer Datenanbieter vergleichbar."
+    },
+    {
+      "id": "FUSION.IAEA.SUPPLIER_SPENDING_2025",
+      "label": "Lieferantenausgaben privater Fusionsunternehmen",
+      "value": 530,
+      "unit": "Millionen USD",
+      "period": "Kalenderjahr 2025",
+      "evidence_status": "OBSERVATION",
+      "new_since_last_brief": false,
+      "source": {
+        "publisher": "IAEA World Fusion Outlook 2026",
+        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "published_at": "2026-11-12",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "Mehr als 530 Mio. USD tatsächliche Lieferantenausgaben; nicht gleich Unternehmensfinanzierung oder Kraftwerksinvestition."
+    },
+    {
+      "id": "FUSION.IAEA.ADDITIONAL_CAPITAL_ESTIMATE_20Y",
+      "label": "Geschätzter zusätzlicher privater Kapitalbedarf für Kommerzialisierung",
+      "value": 80,
+      "unit": "Milliarden USD",
+      "period": "Nächste 20 Jahre ab Veröffentlichung 2026",
+      "evidence_status": "ESTIMATE",
+      "new_since_last_brief": false,
+      "source": {
+        "publisher": "FusionX contribution to IAEA World Fusion Outlook 2026",
+        "url": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+        "published_at": "2026-11-12",
+        "license": "not checked"
+      },
+      "uncertainty_notes": "FusionX-Schätzung auf Basis von Daten zu 92 privaten Fusionsunternehmen; keine IAEA-Prognose und keine bereits gesicherte Finanzierung."
     }
   ],
   "claims": [
@@ -635,6 +749,27 @@
       "status": "OPEN",
       "source": "https://www.youtube.com/playlist?list=PLfaNT9CeiUdLWomVyHDUecRNkox6vRmfO",
       "notes": "Direkter Playlist-Abruf lieferte Cache miss; Kandidat nicht als verifiziert behandeln."
+    },
+    {
+      "id": "FUSION.IAEA.WORLD_FUSION_OUTLOOK_2026",
+      "claim": "Die IAEA zählt 174 Fusionsanlagen in Betrieb, im Bau oder in Planung und 26 angekündigte geplante Kraftwerke; das Outlook hebt Datenfundamente und den Fusion Data Lake für KI-Anwendungen hervor.",
+      "status": "OBSERVATION",
+      "source": "https://www.iaea.org/newscenter/news/world-fusion-outlook-2026-ai-the-us-80-billion-financing-challenge-and-future-deployment-scenarios",
+      "notes": "Angekündigte Pläne und unterschiedliche Anlagenreifegrade nicht als kommerzielle Stromproduktion ausgeben; die 80-Mrd.-USD-Zahl stammt von FusionX, die 15–20-%-Zahl aus EUROfusion-Szenarien."
+    },
+    {
+      "id": "KIM.TRANSCRIPT_STATUS_2026_11_29",
+      "claim": "In diesem Lauf wurden die zuvor notierten Jacopist- und Kurzgesagt-Transkripte nicht erneut abgerufen; die frühere Prüfnotiz wird nicht als neue Verifikation ausgegeben.",
+      "status": "OPEN",
+      "source": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/research/youtube-tab-synthesis-2026-11-27/research/MATRIXGAME_TAB_SYNTHESIS_2026-11-27.md",
+      "notes": "Live-Browserzugriff nicht verfügbar; Video-Metadaten und Transkriptstatus getrennt halten."
+    },
+    {
+      "id": "REPO.CI_STATUS_2026_11_29",
+      "claim": "Für den main-Commit und den aktuellen PR-Head wurden keine Status-Einträge vom kombinierten Status-Endpunkt zurückgegeben; ein erfolgreicher CI-Lauf ist daher nicht bestätigt.",
+      "status": "OBSERVATION",
+      "source": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/132",
+      "notes": "Leerer Status ist weder Erfolg noch Fehler; es wurden keine Java-Dateien verändert."
     }
   ],
   "relations": [
@@ -662,11 +797,6 @@
       "from": "SOCIAL.SCM.ITEM_COUNT_2026_11_24",
       "type": "SUPPORTS",
       "to": "MATRIXGAME.HUMAN_FLOURISHING_MODEL"
-    },
-    {
-      "from": "FUSION.NIF.TARGET_YIELD_2025_PUBLISHED_2026_11_24",
-      "type": "SUPPORTS",
-      "to": "MATRIXGAME.ICF_TARGET_YIELD"
     },
     {
       "from": "SPACE.BEPICOLOMBO.MERCURY_ORBIT_INSERTION_2026_11_21",
@@ -767,9 +897,39 @@
       "from": "CAREER.SOKABAU.FIAE_2027",
       "type": "RELATED_TO",
       "to": "MATRIXGAME.JAVA_PORTFOLIO_QUEST"
+    },
+    {
+      "from": "FUSION.IAEA.FACILITIES_COUNT_2026_11_12",
+      "type": "SUPPORTS",
+      "to": "MATRIXGAME.FUSION_DATA_LAKE_PROVENANCE"
+    },
+    {
+      "from": "FUSION.IAEA.PLANNED_POWER_PLANTS_2026_11_12",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.FUSION_DEPLOYMENT_SCENARIOS"
+    },
+    {
+      "from": "FUSION.IAEA.PRIVATE_FUNDING_12M_2026_07",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.FUSION_SUPPLY_CHAIN"
+    },
+    {
+      "from": "FUSION.IAEA.ADDITIONAL_CAPITAL_ESTIMATE_20Y",
+      "type": "CHALLENGES",
+      "to": "MATRIXGAME.FUSION_COMMERCIALIZATION_MODEL"
+    },
+    {
+      "from": "FUSION.NIF.TARGET_YIELD_PUBLISHED_2026_11_24",
+      "type": "SUPPORTS",
+      "to": "MATRIXGAME.ICF_TARGET_YIELD"
+    },
+    {
+      "from": "FUSION.ITER.SECTOR_MODULES_INSTALLED_2026_11_27",
+      "type": "RELATED_TO",
+      "to": "MATRIXGAME.FUSION_ENGINEERING"
     }
   ],
-  "version": "2026-11-29.2",
+  "version": "2026-11-29.3",
   "opportunities": [
     {
       "id": "CAREER.TELEKOM.FIAE_2027",
