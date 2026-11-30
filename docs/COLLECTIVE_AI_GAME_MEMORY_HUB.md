@@ -85,6 +85,21 @@ Required safeguards:
 
 Success criterion: a reproducible notebook or program, a concise report, and a clear statement of what the calculations do and do not support.
 
+
+### Q5 — Gravity: Adaptive Time & Pairwise Convergence
+**Status:** OPEN · **Priority:** high research value, non-urgent · **Mode:** EXPLORATORY
+
+Research two distinct mechanisms without conflating them:
+
+1. **Adaptive Newton integration:** preserve a convenient outer game-loop cadence while using smaller internal steps near close encounters or rapid acceleration changes. Compare fixed-step Euler, velocity-Verlet/leapfrog, and adaptive substepping against analytic Kepler cases or a validated high-accuracy reference.
+2. **Pairwise monotone convergence:** test an optional, explicitly non-Newtonian operator that makes a selected two-body pair closer after each outer update. A monotone-distance rule is not implied by Newtonian attraction: elliptic and hyperbolic trajectories can recede after periapsis. Treat convergence as a separate damping/projection/game rule and measure its effects on energy, momentum, angular momentum, and centre of mass.
+
+Existing starting point: `GravitySim15082026.txt`, including `KombiSchritt()`, `GravityGemini(int)`, `Gravity(int)`, and `MasseKugel.updatePosition(double)`. The source audit notes fixed `updatePosition(1.0)`, component-wise acceleration clipping in `GravityGemini`, and random/order-dependent pair updates in `Gravity`. Verify current implementations before changing them.
+
+Detailed specification: [Gravity Quest GQ-01 — Adaptive Time & Pairwise Convergence](../research/GRAVITY_QUEST_ADAPTIVE_TIME_PAIRWISE_CONVERGENCE_2026-11-30.md).
+
+Priority rule: this is not an urgent daily task. Keep personal balance and time-sensitive real-life tasks first. Offer at most one small voluntary research step per week, rotating it with Java Blackbox, LUMINI, and Sextel rather than presenting all tracks at once.
+
 ## Reminder and motivation protocol for future AI sessions
 
 At the start of a relevant Matrixgame session:
