@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "repeated-dilemma-v1",
+  "seed": 42,
+  "rounds": 12,
+  "startEnergy": 8,
+  "maxEnergy": 12,
+  "payoffs": {
+    "COOPERATE_COOPERATE": [2, 2],
+    "COOPERATE_DEFECT": [-2, 4],
+    "DEFECT_COOPERATE": [4, -2],
+    "DEFECT_DEFECT": [-1, -1]
+  }
+}
