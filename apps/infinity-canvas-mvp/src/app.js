@@ -99,7 +99,7 @@ function renderWorldSnapshotInspector(object) {
     rock: "#73808f",
     dirt: "#7e4e2b",
     empty: "#161d27",
-    gem: "#1eaa be".replace(" ", ""),
+    gem: "#1eaabe",
     exit: "#419150"
   };
   for (const tile of plan.tiles) {
