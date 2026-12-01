@@ -24,7 +24,7 @@ test("finds a deterministic minimum-cost route on open terrain", () => {
 });
 
 test("dirt has a higher planning cost than a clear detour", () => {
-  const grid = plan([".....", ".....", "..d.."]);
+  const grid = plan([".....", "..d..", "....."]);
   const route = findTacticalRoute(grid, { x: 0, y: 1 }, { x: 4, y: 1 });
   assert.equal(route.cost, 6);
   assert.equal(route.steps, 6);
