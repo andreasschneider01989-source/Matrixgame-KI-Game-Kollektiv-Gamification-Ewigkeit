@@ -1,0 +1,38 @@
+name: LIFE Quest 017 Algorithm Proposals
+
+on:
+  push:
+    paths:
+      - "research/algorithm-proposals/**"
+      - ".github/workflows/life-quest-017-algorithm-proposals.yml"
+  pull_request:
+    paths:
+      - "research/algorithm-proposals/**"
+      - ".github/workflows/life-quest-017-algorithm-proposals.yml"
+
+jobs:
+  proposal-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The repository contains historical filenames exceeding Linux path limits.
+          # Sparse checkout keeps this isolated CI job scoped to the quest files.
+          sparse-checkout: |
+            research/algorithm-proposals
+            .github/workflows
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax checks
+        run: |
+          node --check research/algorithm-proposals/proposal-contract.mjs
+          node --check research/algorithm-proposals/run-proposal-validation.mjs
+      - name: Contract tests
+        run: node --test research/algorithm-proposals/algorithm-proposals.test.mjs
+      - name: Deterministic CLI output
+        run: |
+          node research/algorithm-proposals/run-proposal-validation.mjs > /tmp/proposals-a.json
+          node research/algorithm-proposals/run-proposal-validation.mjs > /tmp/proposals-b.json
+          cmp /tmp/proposals-a.json /tmp/proposals-b.json
