@@ -43,7 +43,7 @@ test("tie breaking is stable and start equals goal has zero cost", () => {
   const second = findTacticalRoute(grid, { x: 1, y: 1 }, { x: 2, y: 2 });
   assert.deepEqual(first, second);
   assert.deepEqual(first.path, [
-    { x: 1, y: 1 }, { x: 1, y: 0 }, { x: 2, y: 0 }, { x: 2, y: 1 }, { x: 2, y: 2 }
+    { x: 1, y: 1 }, { x: 2, y: 1 }, { x: 2, y: 2 }
   ]);
   assert.deepEqual(findTacticalRoute(grid, { x: 1, y: 1 }, { x: 1, y: 1 }),
     { path: [{ x: 1, y: 1 }], cost: 0, steps: 0 });
