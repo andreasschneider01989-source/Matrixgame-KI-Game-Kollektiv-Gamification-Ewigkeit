@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "1.0.0",
+  "experiment": "LIFE_QUEST_015",
+  "scenario": {
+    "id": "repeated-dilemma-v1",
+    "seed": 42,
+    "rounds": 12,
+    "startEnergy": 8,
+    "maxEnergy": 12,
+    "payoffs": {
+      "COOPERATE_COOPERATE": [
+        2,
+        2
+      ],
+      "COOPERATE_DEFECT": [
+        -2,
+        4
+      ],
+      "DEFECT_COOPERATE": [
+        4,
+        -2
+      ],
+      "DEFECT_DEFECT": [
+        -1,
+        -1
+      ]
+    }
+  },
+  "matchups": [
+    {
+      "scenarioId": "repeated-dilemma-v1",
+      "seed": 42,
+      "policies": {
+        "A": "TIT_FOR_TAT",
+        "B": "TIT_FOR_TAT"
+      },
+      "initial": {
+        "energyA": 8,
+        "energyB": 8
+      },
+      "final": {
+        "energyA": 12,
+        "energyB": 12
+      },
+      "roundsPlayed": 12,
+      "termination": "MAX_ROUNDS_REACHED",
+      "metrics": {
+        "A": {
+          "cooperationActions": 12,
+          "defectionActions": 0,
+          "resourcesShared": 12,
+          "resourcesWithheld": 0,
+          "energyGained": 24,
+          "energySpent": 0,
+          "energyOverflow": 20,
+          "energyBalanceDelta": 0
+        },
+        "B": {
+          "cooperationActions": 12,
+          "defectionActions": 0,
+          "resourcesShared": 12,
+          "resourcesWithheld": 0,
+          "energyGained": 24,
+          "energySpent": 0,
+          "energyOverflow": 20,
+          "energyBalanceDelta": 0
+        },
+        "cooperationRate": 1,
+        "resourcesShared": 12,
+        "resourcesWithheld": 0,
+        "mutualSurvival": true
+      }
+    },
+    {
+      "scenarioId": "repeated-dilemma-v1",
+      "seed": 42,
+      "policies": {
+        "A": "TIT_FOR_TAT",
+        "B": "FORGIVER"
+      },
+      "initial": {
+        "energyA": 8,
+        "energyB": 8
+      },
+      "final": {
+        "energyA": 12,
+        "energyB": 12
+      },
+      "roundsPlayed": 12,
+      "termination": "MAX_ROUNDS_REACHED",
+      "metrics": {
+        "A": {
+          "cooperationActions": 12,
+          "defectionActions": 0,
+          "resourcesShared": 12,
+          "resourcesWithheld": 0,
+          "energyGained": 24,
+          "energySpent": 0,
+          "energyOverflow": 20,
+          "energyBalanceDelta": 0
+        },
+        "B": {
+          "cooperationActions": 12,
+          "defectionActions": 0,
+          "resourcesShared": 12,
+          "resourcesWithheld": 0,
+          "energyGained": 24,
+          "energySpent": 0,
+          "energyOverflow": 20,
+          "energyBalanceDelta": 0
+        },
+        "cooperationRate": 1,
+        "resourcesShared": 12,
+        "resourcesWithheld": 0,
+        "mutualSurvival": true
+      }
+    },
+    {
+      "scenarioId": "repeated-dilemma-v1",
+      "seed": 42,
+      "policies": {
+        "A": "TIT_FOR_TAT",
+        "B": "DEFECTOR"
+      },
+      "initial": {
+        "energyA": 8,
+        "energyB": 8
+      },
+      "final": {
+        "energyA": 0,
+        "energyB": 6
+      },
+      "roundsPlayed": 7,
+      "termination": "PLAYER_A_DEPLETED",
+      "metrics": {
+        "A": {
+          "cooperationActions": 1,
+          "defectionActions": 6,
+          "resourcesShared": 0,
+          "resourcesWithheld": 6,
+          "energyGained": 0,
+          "energySpent": 8,
+          "energyOverflow": 0,
+          "energyBalanceDelta": 0
+        },
+        "B": {
+          "cooperationActions": 0,
+          "defectionActions": 7,
+          "resourcesShared": 0,
+          "resourcesWithheld": 7,
+          "energyGained": 4,
+          "energySpent": 6,
+          "energyOverflow": 0,
+          "energyBalanceDelta": 0
+        },
+        "cooperationRate": 0.0714,
+        "resourcesShared": 0,
+        "resourcesWithheld": 13,
+        "mutualSurvival": false
+      }
+    },
+    {
+      "scenarioId": "repeated-dilemma-v1",
+      "seed": 42,
+      "policies": {
+        "A": "FORGIVER",
+        "B": "FORGIVER"
+      },
+      "initial": {
+        "energyA": 8,
+        "energyB": 8
+      },
+      "final": {
+        "energyA": 12,
+        "energyB": 12
+      },
+      "roundsPlayed": 12,
+      "termination": "MAX_ROUNDS_REACHED",
+      "metrics": {
+        "A": {
+          "cooperationActions": 12,
+          "defectionActions": 0,
+          "resourcesShared": 12,
+          "resourcesWithheld": 0,
+          "energyGained": 24,
+          "energySpent": 0,
+          "energyOverflow": 20,
+          "energyBalanceDelta": 0
+        },
+        "B": {
+          "cooperationActions": 12,
+          "defectionActions": 0,
+          "resourcesShared": 12,
+          "resourcesWithheld": 0,
+          "energyGained": 24,
+          "energySpent": 0,
+          "energyOverflow": 20,
+          "energyBalanceDelta": 0
+        },
+        "cooperationRate": 1,
+        "resourcesShared": 12,
+        "resourcesWithheld": 0,
+        "mutualSurvival": true
+      }
+    },
+    {
+      "scenarioId": "repeated-dilemma-v1",
+      "seed": 42,
+      "policies": {
+        "A": "FORGIVER",
+        "B": "DEFECTOR"
+      },
+      "initial": {
+        "energyA": 8,
+        "energyB": 8
+      },
+      "final": {
+        "energyA": 0,
+        "energyB": 12
+      },
+      "roundsPlayed": 5,
+      "termination": "PLAYER_A_DEPLETED",
+      "metrics": {
+        "A": {
+          "cooperationActions": 3,
+          "defectionActions": 2,
+          "resourcesShared": 0,
+          "resourcesWithheld": 2,
+          "energyGained": 0,
+          "energySpent": 8,
+          "energyOverflow": 0,
+          "energyBalanceDelta": 0
+        },
+        "B": {
+          "cooperationActions": 0,
+          "defectionActions": 5,
+          "resourcesShared": 0,
+          "resourcesWithheld": 5,
+          "energyGained": 12,
+          "energySpent": 2,
+          "energyOverflow": 6,
+          "energyBalanceDelta": 0
+        },
+        "cooperationRate": 0.3,
+        "resourcesShared": 0,
+        "resourcesWithheld": 7,
+        "mutualSurvival": false
+      }
+    },
+    {
+      "scenarioId": "repeated-dilemma-v1",
+      "seed": 42,
+      "policies": {
+        "A": "DEFECTOR",
+        "B": "DEFECTOR"
+      },
+      "initial": {
+        "energyA": 8,
+        "energyB": 8
+      },
+      "final": {
+        "energyA": 0,
+        "energyB": 0
+      },
+      "roundsPlayed": 8,
+      "termination": "BOTH_DEPLETED",
+      "metrics": {
+        "A": {
+          "cooperationActions": 0,
+          "defectionActions": 8,
+          "resourcesShared": 0,
+          "resourcesWithheld": 8,
+          "energyGained": 0,
+          "energySpent": 8,
+          "energyOverflow": 0,
+          "energyBalanceDelta": 0
+        },
+        "B": {
+          "cooperationActions": 0,
+          "defectionActions": 8,
+          "resourcesShared": 0,
+          "resourcesWithheld": 8,
+          "energyGained": 0,
+          "energySpent": 8,
+          "energyOverflow": 0,
+          "energyBalanceDelta": 0
+        },
+        "cooperationRate": 0,
+        "resourcesShared": 0,
+        "resourcesWithheld": 16,
+        "mutualSurvival": false
+      }
+    }
+  ]
+}
