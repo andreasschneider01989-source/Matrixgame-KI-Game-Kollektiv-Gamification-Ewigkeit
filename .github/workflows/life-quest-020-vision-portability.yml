@@ -1,0 +1,39 @@
+name: LIFE Quest 020 Vision Portability
+
+on:
+  push:
+    paths:
+      - "research/vision-portability/**"
+      - "examples/vision-package.matrixgame.v1.json"
+      - ".github/workflows/life-quest-020-vision-portability.yml"
+  pull_request:
+    paths:
+      - "research/vision-portability/**"
+      - "examples/vision-package.matrixgame.v1.json"
+      - ".github/workflows/life-quest-020-vision-portability.yml"
+
+jobs:
+  vision-package-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/vision-portability
+            examples/vision-package.matrixgame.v1.json
+            .github/workflows
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax checks
+        run: |
+          node --check research/vision-portability/vision-package-contract.mjs
+          node --check research/vision-portability/validate-vision-package.mjs
+      - name: Contract tests
+        run: node --test research/vision-portability/vision-package-contract.test.mjs
+      - name: Deterministic CLI output
+        run: |
+          node research/vision-portability/validate-vision-package.mjs > /tmp/vision-a.json
+          node research/vision-portability/validate-vision-package.mjs > /tmp/vision-b.json
+          cmp /tmp/vision-a.json /tmp/vision-b.json
