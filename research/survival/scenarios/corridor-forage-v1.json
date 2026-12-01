@@ -1,0 +1,20 @@
+{
+  "id": "corridor-forage-v1",
+  "seed": 42,
+  "width": 12,
+  "height": 7,
+  "start": { "x": 2, "y": 3 },
+  "startEnergy": 6,
+  "maxEnergy": 10,
+  "maxTicks": 30,
+  "visionRadius": 4,
+  "costs": { "move": 1, "wait": 1, "collect": 1 },
+  "resources": [
+    { "id": "berry-01", "x": 4, "y": 3, "energy": 4 },
+    { "id": "berry-02", "x": 5, "y": 3, "energy": 4 },
+    { "id": "berry-03", "x": 6, "y": 3, "energy": 4 },
+    { "id": "berry-04", "x": 7, "y": 3, "energy": 4 },
+    { "id": "berry-05", "x": 8, "y": 3, "energy": 4 },
+    { "id": "berry-06", "x": 9, "y": 3, "energy": 4 }
+  ]
+}

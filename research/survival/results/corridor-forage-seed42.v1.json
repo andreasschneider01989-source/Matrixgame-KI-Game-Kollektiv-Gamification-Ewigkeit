@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "experiment": "LIFE_QUEST_013",
+  "scenario": {
+    "id": "corridor-forage-v1",
+    "seed": 42,
+    "width": 12,
+    "height": 7,
+    "start": { "x": 2, "y": 3 },
+    "startEnergy": 6,
+    "maxEnergy": 10,
+    "maxTicks": 30,
+    "visionRadius": 4,
+    "resources": [
+      { "id": "berry-01", "x": 4, "y": 3, "energy": 4 },
+      { "id": "berry-02", "x": 5, "y": 3, "energy": 4 },
+      { "id": "berry-03", "x": 6, "y": 3, "energy": 4 },
+      { "id": "berry-04", "x": 7, "y": 3, "energy": 4 },
+      { "id": "berry-05", "x": 8, "y": 3, "energy": 4 },
+      { "id": "berry-06", "x": 9, "y": 3, "energy": 4 }
+    ],
+    "costs": { "move": 1, "wait": 1, "collect": 1 }
+  },
+  "policyConfig": {
+    "policies": ["BLIND_FORAGER", "ALWAYS_WAIT", "PERCEPTION_GATED"],
+    "energyReserve": 1,
+    "heading": "EAST"
+  },
+  "results": [
+    {
+      "policy": "BLIND_FORAGER",
+      "initial": { "x": 2, "y": 3, "energy": 6 },
+      "final": { "x": 11, "y": 3, "energy": 0 },
+      "metrics": { "ticks": 17, "moves": 9, "waits": 8, "explicitCollectActions": 0, "blockedMoves": 7, "resourcesCollected": 6, "energySpent": 23, "energyGained": 24, "energyOverflow": 7, "energyBalanceDelta": 0, "survivalRate": 0.5667 },
+      "termination": "ENERGY_DEPLETED"
+    },
+    {
+      "policy": "ALWAYS_WAIT",
+      "initial": { "x": 2, "y": 3, "energy": 6 },
+      "final": { "x": 2, "y": 3, "energy": 0 },
+      "metrics": { "ticks": 6, "moves": 0, "waits": 6, "explicitCollectActions": 0, "blockedMoves": 0, "resourcesCollected": 0, "energySpent": 6, "energyGained": 0, "energyOverflow": 0, "energyBalanceDelta": 0, "survivalRate": 0.2 },
+      "termination": "ENERGY_DEPLETED"
+    },
+    {
+      "policy": "PERCEPTION_GATED",
+      "initial": { "x": 2, "y": 3, "energy": 6 },
+      "final": { "x": 9, "y": 3, "energy": 0 },
+      "metrics": { "ticks": 17, "moves": 7, "waits": 10, "explicitCollectActions": 0, "blockedMoves": 0, "resourcesCollected": 6, "energySpent": 23, "energyGained": 24, "energyOverflow": 7, "energyBalanceDelta": 0, "survivalRate": 0.5667 },
+      "termination": "ENERGY_DEPLETED"
+    }
+  ]
+}

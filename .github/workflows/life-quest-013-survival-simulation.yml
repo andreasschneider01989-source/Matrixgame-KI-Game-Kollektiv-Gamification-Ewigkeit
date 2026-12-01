@@ -1,0 +1,42 @@
+name: LIFE Quest 013 Survival Simulation
+
+on:
+  push:
+    branches: [ feature/life-quest-013-multi-round-survival-sim-2026-12-01 ]
+    paths:
+      - 'research/agents/**'
+      - 'research/survival/**'
+      - '.github/workflows/life-quest-013-survival-simulation.yml'
+  pull_request:
+    branches: [ feature/life-quest-011-perception-gated-agents-2026-12-01 ]
+    paths:
+      - 'research/agents/**'
+      - 'research/survival/**'
+      - '.github/workflows/life-quest-013-survival-simulation.yml'
+
+jobs:
+  deterministic-simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.github/workflows/
+            /research/agents/
+            /research/survival/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          node --check research/agents/survival-agent-policy.js
+          node --check research/survival/survival-simulation.mjs
+          node --check research/survival/run-survival-comparison.mjs
+      - name: Unit tests
+        run: node --test research/agents/survival-agent-policy.test.js research/survival/survival-simulation.test.mjs
+      - name: Reproducible CLI output
+        run: |
+          node research/survival/run-survival-comparison.mjs > /tmp/run-a.json
+          node research/survival/run-survival-comparison.mjs > /tmp/run-b.json
+          cmp /tmp/run-a.json /tmp/run-b.json
