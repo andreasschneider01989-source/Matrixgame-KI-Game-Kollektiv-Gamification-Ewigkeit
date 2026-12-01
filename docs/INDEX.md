@@ -9,6 +9,12 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Leitfaden für Sprachmodelle und andere automatisierte Leser](AI_READING_GUIDE.md)
 - [llms.txt](../llms.txt)
 
+## Entwicklung und Engineering
+
+- [IDE-first AI Pair Programming Workflow](AI_IDE_DEVELOPMENT_WORKFLOW_2026-12-02.md) — lokaler IDE-Workflow für Mistral Vibe, Continue und Coding-Agenten; Spracheingabe, Tests, Diffs und menschliche Freigabe.
+- [Java Architecture and Modularization Roadmap](JAVA_MODULARIZATION_ROADMAP_2026-12-02.md) — Bestandsaufnahme der Java-Builds, Paketgrenzen, Generics, schrittweise Migration und nächste Quests.
+- [Repository agent instructions](../AGENTS.md) — knappe, provider-neutrale Arbeitsregeln für Coding-Agenten.
+
 ## Architektur und Zusammenarbeit
 
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
