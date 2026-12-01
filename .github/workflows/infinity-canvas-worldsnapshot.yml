@@ -7,7 +7,7 @@ on:
       - 'apps/infinity-canvas-mvp/**'
       - '.github/workflows/infinity-canvas-worldsnapshot.yml'
   pull_request:
-    branches: [ feat/infinity-canvas-mvp-0 ]
+    branches: [ feat/infinity-canvas-mvp-0, feature/infinity-canvas-boulderdash-snapshot-import-2026-12-01 ]
     paths:
       - 'apps/infinity-canvas-mvp/**'
       - '.github/workflows/infinity-canvas-worldsnapshot.yml'
