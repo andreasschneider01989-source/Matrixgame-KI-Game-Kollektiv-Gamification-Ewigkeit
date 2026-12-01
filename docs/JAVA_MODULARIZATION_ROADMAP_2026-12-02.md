@@ -200,3 +200,11 @@ A refactor is not complete because classes look more neatly separated. It is com
 - no duplicate simulation state or engine was introduced;
 - generated/local/private data stays out of Git;
 - a short handoff explains the structure to the next human or AI contributor.
+
+
+## 10. External engineering references
+
+- [Java Language Specification — Packages and Modules](https://docs.oracle.com/javase/specs/jls/se25/html/jls-7.html): package and module accessibility rules.
+- [Java Language Specification — Types and Type Erasure](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html): parameterized types, compile-time well-formedness and erasure.
+- [Oracle Java Generics Tutorial — Type Erasure](https://docs.oracle.com/javase/tutorial/java/generics/erasure.html): why generics provide stronger compile-time checks and how type erasure is implemented.
+- [Apache Maven — Guide to Working with Multiple Modules](https://maven.apache.org/guides/mini/guide-multiple-modules.html): reactor collection and dependency-aware build ordering.
