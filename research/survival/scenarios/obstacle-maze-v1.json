@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "obstacle-maze-v1",
+  "seed": 15,
+  "width": 9,
+  "height": 7,
+  "start": { "x": 1, "y": 1 },
+  "startEnergy": 8,
+  "maxEnergy": 12,
+  "maxTicks": 35,
+  "visionRadius": 5,
+  "resources": [
+    { "id": "maze-1", "x": 7, "y": 1, "energy": 4 },
+    { "id": "maze-2", "x": 7, "y": 5, "energy": 4 }
+  ],
+  "obstacles": [
+    { "x": 2, "y": 0 }, { "x": 2, "y": 1 }, { "x": 2, "y": 2 }, { "x": 2, "y": 3 },
+    { "x": 4, "y": 3 }, { "x": 5, "y": 3 }, { "x": 6, "y": 3 }, { "x": 7, "y": 3 },
+    { "x": 5, "y": 4 }, { "x": 5, "y": 5 }
+  ]
+}
