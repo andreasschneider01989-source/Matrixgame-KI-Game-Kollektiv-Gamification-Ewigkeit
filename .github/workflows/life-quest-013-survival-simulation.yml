@@ -8,7 +8,7 @@ on:
       - 'research/survival/**'
       - '.github/workflows/life-quest-013-survival-simulation.yml'
   pull_request:
-    branches: [ feature/life-quest-013-multi-round-survival-sim-2026-12-01 ]
+    branches: [ feature/life-quest-011-perception-gated-agents-2026-12-01 ]
     paths:
       - 'research/agents/**'
       - 'research/survival/**'
