@@ -1,0 +1,28 @@
+name: Infinity Canvas WorldSnapshot Import
+
+on:
+  push:
+    branches: [ feature/infinity-canvas-boulderdash-snapshot-import-2026-12-01 ]
+    paths:
+      - 'apps/infinity-canvas-mvp/**'
+      - '.github/workflows/infinity-canvas-worldsnapshot.yml'
+  pull_request:
+    branches: [ feat/infinity-canvas-mvp-0, feature/infinity-canvas-boulderdash-snapshot-import-2026-12-01 ]
+    paths:
+      - 'apps/infinity-canvas-mvp/**'
+      - '.github/workflows/infinity-canvas-worldsnapshot.yml'
+
+jobs:
+  canvas-snapshot-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /apps/infinity-canvas-mvp/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Canvas model and WorldSnapshot adapter tests
+        run: node --test apps/infinity-canvas-mvp/tests/*.test.js
