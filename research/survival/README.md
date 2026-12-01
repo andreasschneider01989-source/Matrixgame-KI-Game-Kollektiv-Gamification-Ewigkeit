@@ -33,11 +33,20 @@ An optional scenario JSON path may be passed to the CLI.
 - Energy is capped; overflow is reported so energy accounting can be checked.
 - Maximum tick count and energy depletion end a run.
 
+## Baseline result (corridor-forage-v1, seed metadata 42)
+The committed result file is `results/corridor-forage-seed42.v1.json`.
+- BLIND_FORAGER: 17 ticks, 6 resources, 7 blocked moves.
+- ALWAYS_WAIT: 6 ticks, no resources.
+- PERCEPTION_GATED: 17 ticks, 6 resources, no blocked moves.
+- All three ended by energy depletion; both foraging policies had equal survival duration in this scenario.
+- Every run has `energyBalanceDelta = 0`, including energy overflow at the energy cap.
+
+This is a single corridor fixture, not evidence that perception-gated agents are universally superior. It does show fewer blocked moves for the perception-gated policy under these specific rules.
+
 ## Known limitations
 - The seed is provenance metadata for this fixed fixture; the engine does not yet generate random maps from it.
 - Movement uses open grid cells; obstacles, pathfinding and terrain costs are not yet integrated.
 - No reproduction, age, health, social behavior, memory, learning or resource regeneration.
-- Policy scores are scenario-dependent; one corridor is not evidence of general superiority.
 - A blind forager can collect by physical contact even though it does not use resource observations.
 
 ## Extension sequence
