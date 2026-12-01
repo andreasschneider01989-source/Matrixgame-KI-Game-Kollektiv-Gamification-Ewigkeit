@@ -21,7 +21,7 @@ function validateScenario(scenario) {
   if (Object.values(costs).some(value => !Number.isFinite(value) || value < 0)) throw new Error("Action costs must be non-negative finite numbers.");
 }
 
-function createWorld(scenario) {
+function cloneWorld(scenario) {
   return { width: scenario.width, height: scenario.height, resources: clone(scenario.resources).map(resource => ({ ...resource, remaining: 1 })) };
 }
 
@@ -33,25 +33,37 @@ function inside(world, point) {
   return Number.isInteger(point?.x) && Number.isInteger(point?.y) && point.x >= 0 && point.y >= 0 && point.x < world.width && point.y < world.height;
 }
 
+function spendEnergy(agent, amount, metrics) {
+  const spent = Math.min(agent.energy, amount);
+  agent.energy -= spent;
+  metrics.energySpent += spent;
+  return spent;
+}
+
 function resolveCollection(world, agent, target, metrics, costs, maxEnergy) {
   if (target.x !== agent.x || target.y !== agent.y) return false;
   const resource = world.resources.find(item => item.remaining > 0 && item.x === target.x && item.y === target.y);
   if (!resource) return false;
+  if (agent.energy < costs.collect) {
+    spendEnergy(agent, agent.energy, metrics);
+    metrics.insufficientEnergyActions += 1;
+    return false;
+  }
+  spendEnergy(agent, costs.collect, metrics);
   resource.remaining = 0;
-  const afterCostAndReward = agent.energy - costs.collect + resource.energy;
-  metrics.energyOverflow += Math.max(0, afterCostAndReward - maxEnergy);
-  agent.energy = Math.min(maxEnergy, afterCostAndReward);
-  metrics.energySpent += costs.collect;
+  const afterReward = agent.energy + resource.energy;
+  metrics.energyOverflow += Math.max(0, afterReward - maxEnergy);
+  agent.energy = Math.min(maxEnergy, afterReward);
   metrics.energyGained += resource.energy;
   metrics.resourcesCollected += 1;
   return true;
 }
 
 function runOne(scenario, policy, options = {}) {
-  const world = createWorld(scenario);
+  const world = cloneWorld(scenario);
   const agent = { x: scenario.start.x, y: scenario.start.y, energy: scenario.startEnergy };
   const costs = { ...DEFAULT_COSTS, ...(scenario.costs ?? {}) };
-  const metrics = { ticks: 0, moves: 0, waits: 0, explicitCollectActions: 0, blockedMoves: 0, resourcesCollected: 0, energySpent: 0, energyGained: 0, energyOverflow: 0 };
+  const metrics = { ticks: 0, moves: 0, waits: 0, explicitCollectActions: 0, blockedMoves: 0, insufficientEnergyActions: 0, resourcesCollected: 0, energySpent: 0, energyGained: 0, energyOverflow: 0 };
   let termination = "MAX_TICKS_REACHED";
 
   for (let tick = 0; tick < scenario.maxTicks && agent.energy > 0; tick += 1) {
@@ -61,30 +73,31 @@ function runOne(scenario, policy, options = {}) {
     if (proposal.action === "MOVE") {
       const distance = Math.abs(proposal.target.x - agent.x) + Math.abs(proposal.target.y - agent.y);
       if (inside(world, proposal.target) && distance === 1) {
-        agent.x = proposal.target.x;
-        agent.y = proposal.target.y;
-        metrics.moves += 1;
-        agent.energy -= costs.move;
-        metrics.energySpent += costs.move;
-        // Contact pickup is an environmental rule shared by every policy.
-        resolveCollection(world, agent, agent, metrics, costs, scenario.maxEnergy);
+        if (agent.energy < costs.move) {
+          metrics.insufficientEnergyActions += 1;
+          spendEnergy(agent, agent.energy, metrics);
+        } else {
+          spendEnergy(agent, costs.move, metrics);
+          agent.x = proposal.target.x;
+          agent.y = proposal.target.y;
+          metrics.moves += 1;
+          // Contact pickup is a shared environment rule, independent of policy.
+          resolveCollection(world, agent, agent, metrics, costs, scenario.maxEnergy);
+        }
       } else {
         metrics.blockedMoves += 1;
         metrics.waits += 1;
-        agent.energy -= costs.wait;
-        metrics.energySpent += costs.wait;
+        spendEnergy(agent, costs.wait, metrics);
       }
     } else if (proposal.action === "COLLECT") {
       metrics.explicitCollectActions += 1;
-      if (!resolveCollection(world, agent, proposal.target, metrics, costs, scenario.maxEnergy)) {
+      if (!resolveCollection(world, agent, proposal.target, metrics, costs, scenario.maxEnergy) && agent.energy > 0) {
         metrics.waits += 1;
-        agent.energy -= costs.wait;
-        metrics.energySpent += costs.wait;
+        spendEnergy(agent, costs.wait, metrics);
       }
     } else {
       metrics.waits += 1;
-      agent.energy -= costs.wait;
-      metrics.energySpent += costs.wait;
+      spendEnergy(agent, costs.wait, metrics);
     }
     metrics.ticks += 1;
   }
