@@ -1,0 +1,40 @@
+name: LIFE Quest 014 Scenario Suite
+
+on:
+  push:
+    branches: [ feature/life-quest-014-scenario-suite-2026-12-01 ]
+    paths:
+      - 'research/survival/**'
+      - '.github/workflows/life-quest-014-scenario-suite.yml'
+  pull_request:
+    branches: [ feature/life-quest-013-multi-round-survival-sim-2026-12-01 ]
+    paths:
+      - 'research/survival/**'
+      - '.github/workflows/life-quest-014-scenario-suite.yml'
+
+jobs:
+  scenario-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.github/workflows/
+            /research/survival/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          node --check research/survival/v2/seeded-scenario-generator.mjs
+          node --check research/survival/v2/survival-agent-policy-v2.mjs
+          node --check research/survival/v2/survival-simulation-v2.mjs
+          node --check research/survival/v2/run-multi-seed-experiment.mjs
+      - name: Unit tests
+        run: node --test research/survival/v2/survival-simulation-v2.test.mjs
+      - name: Reproducible experiment
+        run: |
+          node research/survival/v2/run-multi-seed-experiment.mjs > /tmp/experiment-a.json
+          node research/survival/v2/run-multi-seed-experiment.mjs > /tmp/experiment-b.json
+          cmp /tmp/experiment-a.json /tmp/experiment-b.json
