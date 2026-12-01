@@ -1,0 +1,39 @@
+name: LIFE Quest 015 Social Strategies
+
+on:
+  push:
+    branches: [ feature/life-quest-015-social-strategies-2026-12-01 ]
+    paths:
+      - 'research/social/**'
+      - '.github/workflows/life-quest-015-social-strategies.yml'
+  pull_request:
+    branches: [ feature/life-quest-014-scenario-suite-2026-12-01 ]
+    paths:
+      - 'research/social/**'
+      - '.github/workflows/life-quest-015-social-strategies.yml'
+
+jobs:
+  deterministic-social-simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.github/workflows/
+            /research/social/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          node --check research/social/social-strategy-policy.mjs
+          node --check research/social/repeated-interaction-simulation.mjs
+          node --check research/social/run-social-comparison.mjs
+      - name: Unit tests
+        run: node --test research/social/repeated-interaction-simulation.test.mjs
+      - name: Deterministic CLI output
+        run: |
+          node research/social/run-social-comparison.mjs > /tmp/run-a.json
+          node research/social/run-social-comparison.mjs > /tmp/run-b.json
+          cmp /tmp/run-a.json /tmp/run-b.json
