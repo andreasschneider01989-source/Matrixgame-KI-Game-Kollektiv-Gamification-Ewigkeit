@@ -37,3 +37,4 @@ jobs:
           node research/social/run-social-comparison.mjs > /tmp/run-a.json
           node research/social/run-social-comparison.mjs > /tmp/run-b.json
           cmp /tmp/run-a.json /tmp/run-b.json
+          cmp /tmp/run-a.json research/social/results/repeated-dilemma-seed42.v1.json
