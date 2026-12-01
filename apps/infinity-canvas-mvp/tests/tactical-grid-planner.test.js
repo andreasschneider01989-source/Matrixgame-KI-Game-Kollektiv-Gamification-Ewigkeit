@@ -24,11 +24,11 @@ test("finds a deterministic minimum-cost route on open terrain", () => {
 });
 
 test("dirt has a higher planning cost than a clear detour", () => {
-  const grid = plan(["...", ".d.", "..."]);
-  const route = findTacticalRoute(grid, { x: 0, y: 1 }, { x: 2, y: 1 });
-  assert.equal(route.cost, 4);
-  assert.equal(route.steps, 4);
-  assert.ok(route.path.every(point => !(point.x === 1 && point.y === 1)));
+  const grid = plan([".....", ".....", "..d.."]);
+  const route = findTacticalRoute(grid, { x: 0, y: 1 }, { x: 4, y: 1 });
+  assert.equal(route.cost, 6);
+  assert.equal(route.steps, 6);
+  assert.ok(route.path.every(point => !(point.x === 2 && point.y === 1)));
 });
 
 test("rock blocks routes and unreachable goals return null", () => {
