@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "matrixgame.ecogrid-run.v1",
+  "epistemicStatus": "MODEL",
+  "scenario": {
+    "id": "synthetic-soil-water-demo-001",
+    "title": "Synthetic two-cell soil-water and plant-growth fixture",
+    "description": "Illustrative deterministic teaching fixture. Not a real location, forecast, or calibrated ecological model.",
+    "seed": 42,
+    "timeStep": {
+      "value": 1,
+      "unit": "day"
+    }
+  },
+  "model": {
+    "id": "soil-water-budget-toy.v1",
+    "assumptions": [
+      "All cells are synthetic and spatially independent in this first fixture.",
+      "Water stores use millimetres water equivalent.",
+      "Fluxes are totals over one declared time step.",
+      "Plant growth is a bounded toy response to soil water and light.",
+      "No temperature, carbon-cycle, biodiversity, or regional climate prediction is represented."
+    ],
+    "equations": {
+      "soilWaterNext": "soilWater + precipitation + inflow - infiltrationOut - evapotranspiration - runoff",
+      "biomassGrowth": "min(maxGrowth, growthRate * waterFactor * lightFactor)"
+    }
+  },
+  "units": {
+    "soilWater": "mm_water_equivalent",
+    "precipitation": "mm_water_equivalent_per_step",
+    "evapotranspiration": "mm_water_equivalent_per_step",
+    "runoff": "mm_water_equivalent_per_step",
+    "biomass": "normalized_toy_unit",
+    "growth": "normalized_toy_unit_per_step"
+  },
+  "cells": [
+    {
+      "id": "cell-0-0",
+      "position": {"x": 0, "y": 0},
+      "initial": {
+        "soilWater": 12.0,
+        "precipitation": 3.0,
+        "inflow": 0.0,
+        "infiltrationOut": 1.0,
+        "evapotranspiration": 2.0,
+        "runoff": 1.0,
+        "biomass": 0.4,
+        "lightFactor": 0.8
+      },
+      "expected": {
+        "soilWaterNext": 11.0,
+        "waterBalanceResidual": 0.0,
+        "nonNegative": true
+      }
+    },
+    {
+      "id": "cell-0-1",
+      "position": {"x": 0, "y": 1},
+      "initial": {
+        "soilWater": 0.0,
+        "precipitation": 0.0,
+        "inflow": 0.0,
+        "infiltrationOut": 0.0,
+        "evapotranspiration": 0.0,
+        "runoff": 0.0,
+        "biomass": 0.2,
+        "lightFactor": 0.8
+      },
+      "expected": {
+        "soilWaterNext": 0.0,
+        "growth": 0.0,
+        "nonNegative": true
+      }
+    }
+  ],
+  "validation": {
+    "required": [
+      "water_balance_within_tolerance",
+      "no_negative_water",
+      "no_negative_biomass",
+      "growth_zero_under_dry_limit",
+      "bounded_growth",
+      "deterministic_replay",
+      "json_round_trip"
+    ],
+    "tolerance": 1e-9
+  },
+  "provenance": {
+    "dataClass": "SYNTHETIC",
+    "source": "matrixgame-example-fixture",
+    "realWorldLocation": null,
+    "reviewStatus": "UNREVIEWED_EXAMPLE"
+  },
+  "privacy": {
+    "containsPersonalData": false,
+    "containsHealthData": false,
+    "exportPolicy": "PUBLIC_SYNTHETIC_ONLY"
+  }
+}
