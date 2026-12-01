@@ -1,0 +1,143 @@
+{
+  "fixtureId": "algorithm-proposal-bundle-v1-seed-42",
+  "proposals": [
+    {
+      "schemaVersion": "algorithm-proposal.v1",
+      "proposalId": "proposal-local-frontier-001",
+      "version": 1,
+      "agentId": "fixture-agent-scout",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "parentProposalId": null,
+      "objective": "Reduce repeated visits to already depleted resource cells in the synthetic corridor scenario.",
+      "hypothesis": "A policy that ranks currently observed active resources by Manhattan distance will reduce avoidable revisits compared with a fixed directional sweep under the same observation envelope.",
+      "method": {
+        "summary": "Rank only active resources present in the supplied observation envelope; break equal-distance ties by stable row-major coordinate order.",
+        "pseudocode": [
+          "read the LOCAL_RADIUS observation only",
+          "filter observed resources to active=true",
+          "rank by Manhattan distance, then y, then x",
+          "propose a move toward the first ranked resource",
+          "if no resource is observed, propose WAIT"
+        ]
+      },
+      "requiredObservationChannels": ["LOCAL_RADIUS"],
+      "inputContract": {
+        "description": "A validated observation envelope with local active-resource records and agent position.",
+        "fields": ["agent.position", "channels.LOCAL_RADIUS.resources"]
+      },
+      "complexity": {
+        "time": "O(k log k), where k is the number of resources in the local envelope",
+        "space": "O(k) for the ranked candidate list"
+      },
+      "failureModes": [
+        "Local sensing may miss a closer resource outside the configured radius.",
+        "A target may become depleted before the next resolver step.",
+        "Distance ranking ignores terrain cost unless the resolver exposes it."
+      ],
+      "candidatePatch": "PSEUDOCODE ONLY: sort observed active resources by (Manhattan distance, y, x); propose the first target. This text is inert and must not be executed.",
+      "provenance": {
+        "source": "synthetic-fixture",
+        "runId": "quest017-fixture-run-001",
+        "scenarioId": "perception-corridor-v1",
+        "seed": 42
+      },
+      "reproducibility": {
+        "commands": [
+          "node --test research/algorithm-proposals/algorithm-proposals.test.mjs",
+          "node research/algorithm-proposals/run-proposal-validation.mjs"
+        ],
+        "testCases": ["same-observation-same-ranking", "hidden-resource-not-accessed", "stable-coordinate-tie-break"]
+      }
+    },
+    {
+      "schemaVersion": "algorithm-proposal.v1",
+      "proposalId": "proposal-map-frontier-001",
+      "version": 1,
+      "agentId": "fixture-agent-cartographer",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "parentProposalId": "proposal-local-frontier-001",
+      "objective": "Compare local-only resource targeting with static-map-aware exploration.",
+      "hypothesis": "Static map markers may improve route planning in some fixed layouts, but they do not reveal dynamic resource depletion and may not improve survival in every scenario.",
+      "method": {
+        "summary": "Use static map markers to choose a frontier cell, then rely on LIVE_WORLD or local sensing to establish current resource activity.",
+        "pseudocode": [
+          "read MAP_KNOWLEDGE static markers",
+          "do not infer dynamic activity from static markers",
+          "rank reachable frontier markers by estimated path cost",
+          "confirm target activity through an enabled dynamic observation channel",
+          "propose a move only when the target is currently confirmed"
+        ]
+      },
+      "requiredObservationChannels": ["MAP_KNOWLEDGE", "LOCAL_RADIUS"],
+      "inputContract": {
+        "description": "A validated observation envelope with static markers and local dynamic resource observations.",
+        "fields": ["channels.MAP_KNOWLEDGE.markers", "channels.LOCAL_RADIUS.resources"]
+      },
+      "complexity": {
+        "time": "O(m log m) for m candidate static markers, excluding path search",
+        "space": "O(m) for candidate ranking"
+      },
+      "failureModes": [
+        "Static map markers may be stale with respect to dynamic resource activity.",
+        "The local channel may not yet confirm a distant marker.",
+        "Path cost estimates may not match the resolver's actual movement rules."
+      ],
+      "candidatePatch": "PSEUDOCODE ONLY: rank static markers, but require dynamic confirmation before proposing target pursuit. This text is inert and must not be executed.",
+      "provenance": {
+        "source": "synthetic-fixture",
+        "runId": "quest017-fixture-run-002",
+        "scenarioId": "perception-corridor-v1",
+        "seed": 42
+      },
+      "reproducibility": {
+        "commands": [
+          "node --test research/algorithm-proposals/algorithm-proposals.test.mjs",
+          "node research/algorithm-proposals/run-proposal-validation.mjs"
+        ],
+        "testCases": ["static-marker-not-dynamic-fact", "channel-requirements-declared", "baseline-comparison-required"]
+      }
+    }
+  ],
+  "critiques": [
+    {
+      "schemaVersion": "algorithm-critique.v1",
+      "critiqueId": "critique-reproducibility-001",
+      "version": 1,
+      "agentId": "fixture-agent-reviewer",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "targetProposalId": "proposal-local-frontier-001",
+      "verdict": "REVISE",
+      "rationale": "The proposal is sufficiently specified for a controlled prototype, but it needs held-out layouts and a baseline comparison before any performance claim.",
+      "evidence": [
+        "Observation dependency is limited to LOCAL_RADIUS.",
+        "Tie-breaking is deterministic.",
+        "The stated failure modes include limited visibility and stale targets."
+      ],
+      "reproducibility": {
+        "status": "NOT_REPRODUCED",
+        "command": "node --test research/algorithm-proposals/algorithm-proposals.test.mjs",
+        "resultRef": "fixture-only; no strategy benchmark executed"
+      }
+    },
+    {
+      "schemaVersion": "algorithm-critique.v1",
+      "critiqueId": "critique-map-boundary-001",
+      "version": 1,
+      "agentId": "fixture-agent-reviewer",
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "targetProposalId": "proposal-map-frontier-001",
+      "verdict": "UNCERTAIN",
+      "rationale": "The separation of static map knowledge from dynamic activity is appropriate, but the proposal has not been tested against a local-only baseline.",
+      "evidence": [
+        "Static markers are not treated as proof of current activity.",
+        "The proposal declares both required observation channels.",
+        "Path-cost behavior remains dependent on the resolver contract."
+      ],
+      "reproducibility": {
+        "status": "NOT_REPRODUCED",
+        "command": "node research/algorithm-proposals/run-proposal-validation.mjs",
+        "resultRef": "fixture-validation-only; no gameplay outcome measured"
+      }
+    }
+  ]
+}
