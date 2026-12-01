@@ -79,6 +79,8 @@ public final class MatrixgameBoulderDash extends JFrame {
         loadLevel.addActionListener(e -> loadLevelFromFile()); controls.add(loadLevel);
         JButton saveLevel = new JButton("Level speichern");
         saveLevel.addActionListener(e -> saveLevelToFile()); controls.add(saveLevel);
+        JButton exportSnapshot = new JButton("WorldSnapshot exportieren");
+        exportSnapshot.addActionListener(e -> saveWorldSnapshotToFile()); controls.add(exportSnapshot);
 
         JButton pause = new JButton("Pause (P)");
         pause.addActionListener(e -> togglePause());
@@ -216,6 +218,20 @@ public final class MatrixgameBoulderDash extends JFrame {
         } catch (IOException | RuntimeException ex) {
             JOptionPane.showMessageDialog(this, "Level wurde nicht gespeichert: " + ex.getMessage(),
                     "Export fehlgeschlagen", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void saveWorldSnapshotToFile() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("BoulderDash WorldSnapshot als JSON speichern");
+        chooser.setSelectedFile(new java.io.File("boulderdash-worldsnapshot.json"));
+        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        try {
+            String snapshot = BoulderDashWorldSnapshotExporter.export(model);
+            Files.writeString(chooser.getSelectedFile().toPath(), snapshot, StandardCharsets.UTF_8);
+        } catch (IOException | RuntimeException ex) {
+            JOptionPane.showMessageDialog(this, "WorldSnapshot wurde nicht gespeichert: " + ex.getMessage(),
+                    "Snapshot-Export fehlgeschlagen", JOptionPane.ERROR_MESSAGE);
         }
     }
 
