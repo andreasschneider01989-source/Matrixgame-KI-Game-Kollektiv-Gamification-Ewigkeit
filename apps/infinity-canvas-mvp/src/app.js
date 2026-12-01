@@ -1,4 +1,5 @@
 import { parseDocument, searchObjects, serializeDocument } from "./model.js";
+import { adaptWorldSnapshot } from "./world-snapshot-adapter.js";
 
 const canvas = document.querySelector("#world");
 const ctx = canvas.getContext("2d");
@@ -116,6 +117,13 @@ document.querySelector("#file").addEventListener("change",async e=>{
   const f=e.target.files?.[0];if(!f)return;
   try{setDocument(parseDocument(await f.text()));status.textContent="Imported "+f.name;}
   catch(err){status.textContent="Import rejected: "+err.message;}
+  e.target.value="";
+});
+document.querySelector("#load-snapshot").addEventListener("click",()=>document.querySelector("#snapshot-file").click());
+document.querySelector("#snapshot-file").addEventListener("change",async e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  try{const snapshot=JSON.parse(await f.text());setDocument(adaptWorldSnapshot(snapshot));status.textContent="Imported read-only WorldSnapshot: "+snapshot.snapshotId;}
+  catch(err){status.textContent="WorldSnapshot rejected: "+err.message;}
   e.target.value="";
 });
 document.querySelector("#reset").addEventListener("click",async()=>{camera={x:innerWidth/2,y:innerHeight/2,zoom:1};await loadFixture();draw();});
