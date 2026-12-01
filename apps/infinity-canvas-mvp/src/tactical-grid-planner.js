@@ -2,7 +2,7 @@ const TRAVERSAL_COST = Object.freeze({
   empty: 1,
   gem: 1,
   exit: 1,
-  dirt: 2,
+  dirt: 3,
   rock: Infinity
 });
 
