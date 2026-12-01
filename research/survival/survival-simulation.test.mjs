@@ -8,20 +8,15 @@ const scenario = JSON.parse(await readFile(
 
 test("all policies start from identical initial conditions", () => {
   const result = runSurvivalComparison(scenario);
-  for (const entry of result.results) {
-    assert.deepEqual(entry.initial, { x: 2, y: 3, energy: 6 });
-  }
+  for (const entry of result.results) assert.deepEqual(entry.initial, { x: 2, y: 3, energy: 6 });
 });
 
 test("comparison replay is deterministic", () => {
-  const first = serializeComparison(runSurvivalComparison(scenario));
-  const second = serializeComparison(runSurvivalComparison(scenario));
-  assert.equal(first, second);
+  assert.equal(serializeComparison(runSurvivalComparison(scenario)), serializeComparison(runSurvivalComparison(scenario)));
 });
 
 test("always-wait baseline consumes energy and eventually depletes", () => {
-  const result = runSurvivalComparison(scenario);
-  const entry = result.results.find(item => item.policy === "ALWAYS_WAIT");
+  const entry = runSurvivalComparison(scenario).results.find(item => item.policy === "ALWAYS_WAIT");
   assert.equal(entry.termination, "ENERGY_DEPLETED");
   assert.equal(entry.metrics.resourcesCollected, 0);
   assert.equal(entry.metrics.waits, entry.metrics.ticks);
@@ -37,9 +32,8 @@ test("foraging policies collect resources in the corridor", () => {
 });
 
 test("perception-gated policy acts only on visible resources", () => {
-  const narrow = { ...scenario, visionRadius: 0 };
-  const result = runSurvivalComparison(narrow, { policies: ["PERCEPTION_GATED"] });
-  const entry = result.results[0];
+  const entry = runSurvivalComparison({ ...scenario, visionRadius: 0 },
+    { policies: ["PERCEPTION_GATED"] }).results[0];
   assert.equal(entry.metrics.resourcesCollected, 0);
   assert.equal(entry.metrics.waits, entry.metrics.ticks);
 });
@@ -49,17 +43,22 @@ test("result carries versioned provenance and policy configuration", () => {
   assert.equal(result.schemaVersion, "1.0.0");
   assert.equal(result.experiment, "LIFE_QUEST_013");
   assert.equal(result.scenario.seed, 42);
-  assert.deepEqual(result.policyConfig.policies,
-    ["BLIND_FORAGER", "ALWAYS_WAIT", "PERCEPTION_GATED"]);
+  assert.deepEqual(result.policyConfig.policies, ["BLIND_FORAGER", "ALWAYS_WAIT", "PERCEPTION_GATED"]);
 });
 
 test("scenario validation rejects out-of-bounds resources", () => {
-  const invalid = { ...scenario, resources: [{ id: "bad", x: 99, y: 0, energy: 1 }] };
-  assert.throws(() => runSurvivalComparison(invalid), /Resources require/);
+  assert.throws(() => runSurvivalComparison({ ...scenario, resources: [{ id: "bad", x: 99, y: 0, energy: 1 }] }), /Resources require/);
 });
 
 test("world fixture is not mutated by a comparison", () => {
   const before = JSON.stringify(scenario);
   runSurvivalComparison(scenario);
   assert.equal(JSON.stringify(scenario), before);
+});
+
+test("energy accounting balances exactly, including overflow at the energy cap", () => {
+  for (const entry of runSurvivalComparison(scenario).results) {
+    assert.equal(entry.metrics.energyBalanceDelta, 0, entry.policy);
+    assert.ok(entry.metrics.energyOverflow >= 0);
+  }
 });
