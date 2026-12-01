@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "vision-package.v1",
+  "packageId": "matrixgame-rational-collaboration",
+  "version": "0.1.0",
+  "title": "Matrixgame — Rational Collaboration & Portable Visions",
+  "summary": "A modular, evidence-aware architecture for turning shared goals into voluntary, reviewable collaboration and reusable improvements.",
+  "audience": ["project contributors", "open-source communities", "human and AI research collaborators"],
+  "goals": [
+    {
+      "id": "portable-context",
+      "description": "Transfer project context between repositories, tools and collaborators without silently losing provenance or uncertainty.",
+      "status": "proposed",
+      "acceptanceCriteria": ["JSON package validates", "Markdown handoff can be generated", "unsupported fields are reported"]
+    },
+    {
+      "id": "voluntary-collaboration",
+      "description": "Make suitable contribution opportunities understandable and easy to accept or decline.",
+      "status": "proposed",
+      "acceptanceCriteria": ["task scope and effort are explicit", "external outreach requires human approval"]
+    }
+  ],
+  "evidenceLabels": ["FACT_MEASUREMENT", "MODEL", "HYPOTHESIS", "FORECAST", "DECISION", "FICTION_GAME_MODEL"],
+  "architecture": [
+    "VisionPackage",
+    "CapabilityOffer",
+    "CollaborationOpportunity",
+    "ResourceAllocationProposal",
+    "CommunicationPacket",
+    "ContributionRecord"
+  ],
+  "dependencies": ["LIFE Quest 016", "LIFE Quest 017", "LIFE Quest 018", "LIFE Quest 019"],
+  "openQuestions": [
+    "Which exchange formats should be supported first?",
+    "Which public communities have an explicit and relevant contribution route?",
+    "How should contributor-selected attribution preferences be represented?"
+  ],
+  "provenance": {
+    "sourceRepository": "andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit",
+    "sourceRefs": ["LIFE Quest 020 issue #162"],
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "maintainer": "project-maintainer"
+  },
+  "license": "inherit-from-source-artifacts-and-verify-before-redistribution",
+  "privacy": "public",
+  "export": {
+    "formats": ["json", "markdown"],
+    "lossPolicy": "report-unsupported-fields-never-silently-drop"
+  }
+}
