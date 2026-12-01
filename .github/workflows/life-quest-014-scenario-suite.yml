@@ -38,3 +38,12 @@ jobs:
           node research/survival/v2/run-multi-seed-experiment.mjs > /tmp/experiment-a.json
           node research/survival/v2/run-multi-seed-experiment.mjs > /tmp/experiment-b.json
           cmp /tmp/experiment-a.json /tmp/experiment-b.json
+          mkdir -p /tmp/life-quest-014
+          cp /tmp/experiment-a.json /tmp/life-quest-014/life-quest-014-experiment-v1.json
+      - name: Archive versioned experiment result
+        uses: actions/upload-artifact@v4
+        with:
+          name: life-quest-014-experiment-v1
+          path: /tmp/life-quest-014/life-quest-014-experiment-v1.json
+          if-no-files-found: error
+          retention-days: 90
