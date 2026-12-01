@@ -62,3 +62,20 @@ test("energy accounting balances exactly, including overflow at the energy cap",
     assert.ok(entry.metrics.energyOverflow >= 0);
   }
 });
+
+test("insufficient energy cannot create negative energy or move", () => {
+  const tiny = {
+    ...scenario,
+    startEnergy: 1,
+    maxEnergy: 1,
+    resources: [{ id: "nearby", x: 3, y: 3, energy: 4 }],
+    costs: { move: 2, wait: 1, collect: 1 }
+  };
+  const entry = runSurvivalComparison(tiny, {
+    policies: ["PERCEPTION_GATED"], energyReserve: 0
+  }).results[0];
+  assert.equal(entry.final.energy, 0);
+  assert.equal(entry.metrics.moves, 0);
+  assert.equal(entry.metrics.insufficientEnergyActions, 1);
+  assert.equal(entry.metrics.energyBalanceDelta, 0);
+});
