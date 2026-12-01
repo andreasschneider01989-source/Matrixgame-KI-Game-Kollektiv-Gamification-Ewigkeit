@@ -26,7 +26,7 @@ node research/social/run-social-comparison.mjs
 ```
 
 ## Metrics
-Cooperation rate, resources shared, resources withheld, per-agent energy accounting, mutual survival and termination reason. The suite compares all six unordered pairings, including self-play.
+Cooperation rate, resources shared, resources withheld, per-agent energy accounting, mutual survival and termination reason. The suite compares all six unordered pairings, including self-play. The committed reference output is `results/repeated-dilemma-seed42.v1.json`; CI regenerates the CLI output and compares it byte-for-byte with this artifact.
 
 ## Reproducibility and boundaries
 - Scenario seed is provenance metadata for this fixed payoff fixture; no random map or stochastic strategy is generated.
