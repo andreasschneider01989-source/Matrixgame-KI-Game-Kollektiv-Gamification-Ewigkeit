@@ -1,6 +1,7 @@
 import { parseDocument, searchObjects, serializeDocument } from "./model.js";
 import { adaptWorldSnapshot } from "./world-snapshot-adapter.js";
 import { createWorldGridRenderPlan } from "./world-snapshot-grid.js";
+import { findTacticalRoute } from "./tactical-grid-planner.js";
 
 const canvas = document.querySelector("#world");
 const ctx = canvas.getContext("2d");
@@ -135,8 +136,68 @@ function renderWorldSnapshotInspector(object) {
   inspector.append(wrap);
 
   const selection = document.createElement("p");
-  selection.textContent = "Select a cell or entity to inspect its coordinates.";
+  selection.textContent = "Select a cell to inspect it and preview a route from the player.";
   inspector.append(selection);
+  const player = plan.entities.find(entity => entity.entityType === "PLAYER");
+  let plannedRoute = null;
+  const clearRoute = document.createElement("button");
+  clearRoute.type = "button";
+  clearRoute.className = "object-row";
+  clearRoute.textContent = "Route preview löschen";
+  clearRoute.addEventListener("click", () => {
+    plannedRoute = null;
+    selection.textContent = "Route preview gelöscht. Wähle ein neues Ziel.";
+    redrawGrid();
+  });
+  inspector.append(clearRoute);
+
+  function redrawGrid() {
+    gridCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
+    for (const tile of plan.tiles) {
+      const px = tile.x * plan.cellSize;
+      const py = tile.y * plan.cellSize;
+      gridCtx.fillStyle = tileColors[tile.kind];
+      gridCtx.fillRect(px, py, plan.cellSize, plan.cellSize);
+      gridCtx.strokeStyle = "rgba(255,255,255,.12)";
+      gridCtx.lineWidth = 1;
+      gridCtx.strokeRect(px + .5, py + .5, Math.max(0, plan.cellSize - 1), Math.max(0, plan.cellSize - 1));
+    }
+    if (plannedRoute?.path.length) {
+      gridCtx.save();
+      gridCtx.strokeStyle = "#ffe16b";
+      gridCtx.lineWidth = Math.max(2, plan.cellSize * .16);
+      gridCtx.setLineDash([Math.max(3, plan.cellSize * .2), Math.max(2, plan.cellSize * .12)]);
+      gridCtx.beginPath();
+      plannedRoute.path.forEach((point, index) => {
+        const cx = (point.x + .5) * plan.cellSize;
+        const cy = (point.y + .5) * plan.cellSize;
+        if (index === 0) gridCtx.moveTo(cx, cy); else gridCtx.lineTo(cx, cy);
+      });
+      gridCtx.stroke();
+      gridCtx.restore();
+    }
+    for (const entity of plan.entities) {
+      const cx = (entity.x + .5) * plan.cellSize;
+      const cy = (entity.y + .5) * plan.cellSize;
+      const radius = Math.max(2, plan.cellSize * .28);
+      gridCtx.lineWidth = Math.max(1, plan.cellSize * .08);
+      if (entity.entityType === "PLAYER") {
+        gridCtx.fillStyle = "#ffd241";
+        gridCtx.strokeStyle = "#111827";
+        gridCtx.beginPath(); gridCtx.arc(cx, cy, radius, 0, Math.PI * 2); gridCtx.fill(); gridCtx.stroke();
+      } else if (entity.entityType === "GEM") {
+        gridCtx.fillStyle = "#b4ffff";
+        gridCtx.beginPath(); gridCtx.moveTo(cx, cy-radius); gridCtx.lineTo(cx+radius, cy); gridCtx.lineTo(cx, cy+radius); gridCtx.lineTo(cx-radius, cy); gridCtx.closePath(); gridCtx.fill();
+      } else if (entity.entityType === "ROCK") {
+        gridCtx.strokeStyle = "#e5e7eb";
+        gridCtx.beginPath(); gridCtx.arc(cx, cy, radius, 0, Math.PI * 2); gridCtx.stroke();
+      } else if (entity.entityType === "EXIT") {
+        gridCtx.strokeStyle = "#ffffff";
+        gridCtx.strokeRect(cx-radius, cy-radius, radius*2, radius*2);
+      }
+    }
+  }
+
   gridCanvas.addEventListener("click", event => {
     const rect = gridCanvas.getBoundingClientRect();
     const localX = (event.clientX - rect.left) * gridCanvas.width / rect.width;
@@ -144,8 +205,26 @@ function renderWorldSnapshotInspector(object) {
     const x = Math.floor(localX / plan.cellSize);
     const y = Math.floor(localY / plan.cellSize);
     const tile = plan.tiles[y * plan.gridWidth + x];
-    if (tile) selection.textContent = "Cell (" + x + ", " + y + ") · " + tile.kind + " · symbol " + tile.symbol;
+    if (!tile) return;
+    if (!player) {
+      selection.textContent = "Cell (" + x + ", " + y + ") · " + tile.kind + " · no PLAYER entity found for route planning.";
+      return;
+    }
+    try {
+      plannedRoute = findTacticalRoute(plan, { x: player.x, y: player.y }, { x, y });
+      selection.textContent = "Cell (" + x + ", " + y + ") · " + tile.kind + " · "
+        + (plannedRoute
+          ? "route cost " + plannedRoute.cost + " · " + plannedRoute.steps + " steps · heuristic preview only."
+          : "no route under the current planning policy.");
+      redrawGrid();
+    } catch (error) {
+      plannedRoute = null;
+      selection.textContent = "Route preview unavailable: " + error.message;
+      redrawGrid();
+    }
   });
+
+  redrawGrid();
 
   const entityHeading = document.createElement("h4");
   entityHeading.textContent = "Entities";
