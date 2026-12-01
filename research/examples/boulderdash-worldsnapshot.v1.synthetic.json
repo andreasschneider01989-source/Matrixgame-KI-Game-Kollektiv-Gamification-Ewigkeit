@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "matrixgame.world-snapshot.v1",
+  "snapshotId": "boulderdash-empty-model-seed-7-tick-0",
+  "runId": "synthetic-boulderdash-demo-001",
+  "modelVersion": "boulderdash-game-model-phase-3",
+  "epistemicStatus": "MODEL",
+  "dataClass": "SYNTHETIC",
+  "tick": 0,
+  "configuration": {
+    "width": 12,
+    "height": 10,
+    "seed": 7,
+    "dirtDensity": 0.0,
+    "rockCount": 0,
+    "gemCount": 0,
+    "gemsRequired": 0,
+    "realtimeMode": false
+  },
+  "status": {
+    "score": 0,
+    "gemsCollected": 0,
+    "gemsRequired": 0,
+    "gameOver": false
+  },
+  "entities": [
+    {
+      "id": "PLAYER",
+      "entityType": "PLAYER",
+      "gridPosition": {"x": 1, "y": 1},
+      "variables": {
+        "energy": 1.0,
+        "motivation": 0.85,
+        "cooperation": 0.65,
+        "stress": 0.05,
+        "health": 1.0,
+        "score": 0.0,
+        "age": 0.0
+      },
+      "variableSemantics": "Symbolic game values only; not clinical or real-world measurements."
+    },
+    {
+      "id": "EXIT",
+      "entityType": "EXIT",
+      "gridPosition": {"x": 10, "y": 8},
+      "variables": {}
+    }
+  ],
+  "units": {
+    "gridPosition": "GRID_CELL",
+    "energy": "GAME_UNIT",
+    "motivation": "GAME_UNIT",
+    "cooperation": "GAME_UNIT",
+    "stress": "GAME_UNIT",
+    "health": "GAME_UNIT",
+    "score": "GAME_SCORE",
+    "age": "GAME_TICK"
+  },
+  "provenance": {
+    "source": "MatrixgameBoulderDashSelfTest.emptyModel",
+    "sourceBranch": "feature/boulderdash-phase-3-single-pass-entity-sync",
+    "seed": 7,
+    "realWorldLocation": null,
+    "reviewStatus": "SYNTHETIC_EXAMPLE_NOT_CAPTURED_RUNTIME_STATE"
+  },
+  "canvasProjection": {
+    "objectType": "SimulationRun",
+    "layoutCoordinatesArePresentationOnly": true,
+    "canonicalGridCoordinatesPath": "snapshot.entities[].gridPosition"
+  }
+}
