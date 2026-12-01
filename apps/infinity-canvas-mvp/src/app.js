@@ -1,5 +1,6 @@
 import { parseDocument, searchObjects, serializeDocument } from "./model.js";
 import { adaptWorldSnapshot } from "./world-snapshot-adapter.js";
+import { createWorldGridRenderPlan } from "./world-snapshot-grid.js";
 
 const canvas = document.querySelector("#world");
 const ctx = canvas.getContext("2d");
@@ -62,16 +63,126 @@ function renderList() {
     b.addEventListener("click",()=>select(o.id)); objectList.append(b);
   }
 }
+function renderWorldSnapshotInspector(object) {
+  const snapshot = object.snapshot;
+  const plan = createWorldGridRenderPlan(snapshot);
+  const heading = document.createElement("h4");
+  heading.textContent = "World grid · read-only";
+  inspector.append(heading);
+
+  const summary = document.createElement("p");
+  summary.textContent = plan.gridWidth + " × " + plan.gridHeight + " cells · "
+    + plan.entities.length + " entities · tick " + snapshot.tick;
+  inspector.append(summary);
+
+  const wrap = document.createElement("div");
+  wrap.style.overflow = "auto";
+  wrap.style.padding = "8px";
+  wrap.style.background = "#08111f";
+  wrap.style.border = "1px solid #34506e";
+  wrap.style.borderRadius = "8px";
+
+  const gridCanvas = document.createElement("canvas");
+  gridCanvas.width = plan.pixelWidth;
+  gridCanvas.height = plan.pixelHeight;
+  gridCanvas.tabIndex = 0;
+  gridCanvas.setAttribute("role", "img");
+  gridCanvas.setAttribute("aria-label", "Read-only BoulderDash grid. Click a cell to inspect its tile.");
+  gridCanvas.style.display = "block";
+  gridCanvas.style.maxWidth = "100%";
+  gridCanvas.style.height = "auto";
+  gridCanvas.style.imageRendering = "pixelated";
+  const gridCtx = gridCanvas.getContext("2d");
+  if (!gridCtx) throw new Error("Could not create grid preview context.");
+
+  const tileColors = {
+    rock: "#73808f",
+    dirt: "#7e4e2b",
+    empty: "#161d27",
+    gem: "#1eaabe",
+    exit: "#419150"
+  };
+  for (const tile of plan.tiles) {
+    const px = tile.x * plan.cellSize;
+    const py = tile.y * plan.cellSize;
+    gridCtx.fillStyle = tileColors[tile.kind];
+    gridCtx.fillRect(px, py, plan.cellSize, plan.cellSize);
+    gridCtx.strokeStyle = "rgba(255,255,255,.12)";
+    gridCtx.lineWidth = 1;
+    gridCtx.strokeRect(px + .5, py + .5, Math.max(0, plan.cellSize - 1), Math.max(0, plan.cellSize - 1));
+  }
+  for (const entity of plan.entities) {
+    const cx = (entity.x + .5) * plan.cellSize;
+    const cy = (entity.y + .5) * plan.cellSize;
+    const radius = Math.max(2, plan.cellSize * .28);
+    gridCtx.lineWidth = Math.max(1, plan.cellSize * .08);
+    if (entity.entityType === "PLAYER") {
+      gridCtx.fillStyle = "#ffd241";
+      gridCtx.strokeStyle = "#111827";
+      gridCtx.beginPath(); gridCtx.arc(cx, cy, radius, 0, Math.PI * 2); gridCtx.fill(); gridCtx.stroke();
+    } else if (entity.entityType === "GEM") {
+      gridCtx.fillStyle = "#b4ffff";
+      gridCtx.beginPath(); gridCtx.moveTo(cx, cy-radius); gridCtx.lineTo(cx+radius, cy); gridCtx.lineTo(cx, cy+radius); gridCtx.lineTo(cx-radius, cy); gridCtx.closePath(); gridCtx.fill();
+    } else if (entity.entityType === "ROCK") {
+      gridCtx.strokeStyle = "#e5e7eb";
+      gridCtx.beginPath(); gridCtx.arc(cx, cy, radius, 0, Math.PI * 2); gridCtx.stroke();
+    } else if (entity.entityType === "EXIT") {
+      gridCtx.strokeStyle = "#ffffff";
+      gridCtx.strokeRect(cx-radius, cy-radius, radius*2, radius*2);
+    }
+  }
+  wrap.append(gridCanvas);
+  inspector.append(wrap);
+
+  const selection = document.createElement("p");
+  selection.textContent = "Select a cell or entity to inspect its coordinates.";
+  inspector.append(selection);
+  gridCanvas.addEventListener("click", event => {
+    const rect = gridCanvas.getBoundingClientRect();
+    const localX = (event.clientX - rect.left) * gridCanvas.width / rect.width;
+    const localY = (event.clientY - rect.top) * gridCanvas.height / rect.height;
+    const x = Math.floor(localX / plan.cellSize);
+    const y = Math.floor(localY / plan.cellSize);
+    const tile = plan.tiles[y * plan.gridWidth + x];
+    if (tile) selection.textContent = "Cell (" + x + ", " + y + ") · " + tile.kind + " · symbol " + tile.symbol;
+  });
+
+  const entityHeading = document.createElement("h4");
+  entityHeading.textContent = "Entities";
+  inspector.append(entityHeading);
+  const entityList = document.createElement("nav");
+  entityList.setAttribute("aria-label", "Snapshot entities");
+  for (const entity of plan.entities) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "object-row";
+    button.textContent = entity.entityType + " · " + entity.id + " · (" + entity.x + ", " + entity.y + ")";
+    button.addEventListener("click", () => {
+      const source = snapshot.entities.find(item => item.id === entity.id);
+      selection.textContent = entity.entityType + " · " + entity.id + " · Grid ("
+        + entity.x + ", " + entity.y + ") · Variables "
+        + JSON.stringify(source?.variables ?? {});
+    });
+    entityList.append(button);
+  }
+  inspector.append(entityList);
+  const note = document.createElement("small");
+  note.textContent = "Canonical grid coordinates are read-only. Canvas camera and layout state are separate.";
+  inspector.append(note);
+}
+
 function select(id) {
   selectedId=id; const o=doc.objects.find(x=>x.id===id);
   inspector.replaceChildren();
   if(!o){ inspector.textContent="Select an object to inspect it."; draw(); return; }
   const h=document.createElement("h3"); h.textContent=o.title; inspector.append(h);
   for(const [k,v] of Object.entries(o)) {
+    if(k === "snapshot") continue;
     const p=document.createElement("p"); const strong=document.createElement("strong"); strong.textContent=k+": ";
     const span=document.createElement("span"); span.textContent=typeof v==="object"?JSON.stringify(v):String(v);
     p.append(strong,span); inspector.append(p);
   }
+  if(o.snapshot?.grid) renderWorldSnapshotInspector(o);
   draw();
 }
 function setDocument(next) {
