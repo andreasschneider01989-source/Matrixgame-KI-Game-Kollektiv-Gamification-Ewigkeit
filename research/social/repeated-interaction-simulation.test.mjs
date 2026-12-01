@@ -65,3 +65,14 @@ test("energy accounting balances for every matchup, including depletion and over
     assert.equal(result.metrics.B.energyBalanceDelta, 0, result.policies.A + "/" + result.policies.B + " player B");
   }
 });
+
+test("swapping player order preserves symmetric payoff outcomes", () => {
+  const forward = runSocialMatchup(scenario, "TIT_FOR_TAT", "DEFECTOR");
+  const reverse = runSocialMatchup(scenario, "DEFECTOR", "TIT_FOR_TAT");
+  assert.equal(forward.roundsPlayed, reverse.roundsPlayed);
+  assert.equal(forward.final.energyA, reverse.final.energyB);
+  assert.equal(forward.final.energyB, reverse.final.energyA);
+  assert.equal(forward.metrics.cooperationRate, reverse.metrics.cooperationRate);
+  assert.equal(forward.metrics.resourcesShared, reverse.metrics.resourcesShared);
+  assert.equal(forward.metrics.resourcesWithheld, reverse.metrics.resourcesWithheld);
+});
