@@ -6,6 +6,11 @@ on:
     paths:
       - 'apps/infinity-canvas-mvp/**'
       - '.github/workflows/infinity-canvas-grid.yml'
+  pull_request:
+    branches: [ feature/infinity-canvas-boulderdash-snapshot-import-2026-12-01 ]
+    paths:
+      - 'apps/infinity-canvas-mvp/**'
+      - '.github/workflows/infinity-canvas-grid.yml'
 
 jobs:
   canvas-grid-tests:
@@ -19,5 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check Canvas app syntax
+        run: node --check apps/infinity-canvas-mvp/src/app.js
       - name: Run all Canvas model, adapter and grid tests
         run: node --test apps/infinity-canvas-mvp/tests/*.test.js
