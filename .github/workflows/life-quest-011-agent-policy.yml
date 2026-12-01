@@ -1,0 +1,26 @@
+name: LIFE Quest 011 Agent Policy
+
+on:
+  push:
+    branches: [ feature/life-quest-011-perception-gated-agents-2026-12-01 ]
+    paths:
+      - 'research/agents/**'
+      - '.github/workflows/life-quest-011-agent-policy.yml'
+  pull_request:
+    branches: [ feature/life-quest-011-perception-gated-agents-2026-12-01 ]
+    paths:
+      - 'research/agents/**'
+      - '.github/workflows/life-quest-011-agent-policy.yml'
+
+jobs:
+  policy-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check syntax
+        run: node --check research/agents/survival-agent-policy.js
+      - name: Run deterministic policy tests
+        run: node --test research/agents/survival-agent-policy.test.js
