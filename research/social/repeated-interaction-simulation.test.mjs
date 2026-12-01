@@ -58,3 +58,10 @@ test("scenario fixture is not mutated", () => {
   runSocialStrategySuite(scenario);
   assert.equal(JSON.stringify(scenario), before);
 });
+
+test("energy accounting balances for every matchup, including depletion and overflow", () => {
+  for (const result of runSocialStrategySuite(scenario).matchups) {
+    assert.equal(result.metrics.A.energyBalanceDelta, 0, result.policies.A + "/" + result.policies.B + " player A");
+    assert.equal(result.metrics.B.energyBalanceDelta, 0, result.policies.A + "/" + result.policies.B + " player B");
+  }
+});
