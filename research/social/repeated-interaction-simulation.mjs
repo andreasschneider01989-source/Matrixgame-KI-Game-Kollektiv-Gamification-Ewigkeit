@@ -33,7 +33,7 @@ function payoffKey(actionA, actionB) {
 function applyDelta(energy, delta, maxEnergy, metrics, player) {
   const raw = energy + delta;
   if (delta > 0) metrics[player].energyGained += delta;
-  if (delta < 0) metrics[player].energySpent += -delta;
+  if (delta < 0) metrics[player].energySpent += Math.min(energy, -delta);
   const overflow = Math.max(0, raw - maxEnergy);
   metrics[player].energyOverflow += overflow;
   return Math.max(0, Math.min(maxEnergy, raw));
@@ -110,7 +110,8 @@ export function runSocialMatchup(scenario, policyA, policyB) {
 export function runSocialStrategySuite(scenario, policies = SOCIAL_POLICIES) {
   validateScenario(scenario);
   if (!Array.isArray(policies) || policies.length === 0
-      || policies.some(policy => !SOCIAL_POLICIES.includes(policy))) {
+      || policies.some(policy => !SOCIAL_POLICIES.includes(policy))
+      || new Set(policies).size !== policies.length) {
     throw new Error("policies must be a non-empty list of supported strategies.");
   }
   const matchups = [];
