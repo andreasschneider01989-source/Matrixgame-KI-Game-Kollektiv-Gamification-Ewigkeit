@@ -1,0 +1,32 @@
+name: Infinity Canvas Tactical Grid Planner
+
+on:
+  push:
+    branches: [ feature/infinity-canvas-tactical-grid-planner-2026-12-01 ]
+    paths:
+      - 'apps/infinity-canvas-mvp/**'
+      - '.github/workflows/infinity-canvas-tactical-grid.yml'
+  pull_request:
+    branches: [ feature/infinity-canvas-boulderdash-grid-view-2026-12-01 ]
+    paths:
+      - 'apps/infinity-canvas-mvp/**'
+      - '.github/workflows/infinity-canvas-tactical-grid.yml'
+
+jobs:
+  tactical-grid-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /apps/infinity-canvas-mvp/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Canvas app and planner syntax
+        run: |
+          node --check apps/infinity-canvas-mvp/src/app.js
+          node --check apps/infinity-canvas-mvp/src/tactical-grid-planner.js
+      - name: Run all Canvas model, adapter, grid and planner tests
+        run: node --test apps/infinity-canvas-mvp/tests/*.test.js
