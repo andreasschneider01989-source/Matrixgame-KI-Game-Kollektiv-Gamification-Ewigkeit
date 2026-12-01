@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "resource-poor-v1",
+  "seed": 13,
+  "width": 8,
+  "height": 6,
+  "start": { "x": 1, "y": 2 },
+  "startEnergy": 5,
+  "maxEnergy": 10,
+  "maxTicks": 25,
+  "visionRadius": 3,
+  "resources": [{ "id": "scarce-1", "x": 6, "y": 4, "energy": 3 }],
+  "obstacles": [{ "x": 2, "y": 2 }, { "x": 3, "y": 2 }, { "x": 4, "y": 2 }]
+}

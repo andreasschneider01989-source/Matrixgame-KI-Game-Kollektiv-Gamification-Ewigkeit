@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "open-field-v1",
+  "seed": 11,
+  "width": 8,
+  "height": 6,
+  "start": { "x": 1, "y": 2 },
+  "startEnergy": 7,
+  "maxEnergy": 12,
+  "maxTicks": 30,
+  "visionRadius": 5,
+  "resources": [
+    { "id": "open-1", "x": 3, "y": 2, "energy": 4 },
+    { "id": "open-2", "x": 5, "y": 2, "energy": 4 },
+    { "id": "open-3", "x": 6, "y": 4, "energy": 4 }
+  ],
+  "obstacles": []
+}

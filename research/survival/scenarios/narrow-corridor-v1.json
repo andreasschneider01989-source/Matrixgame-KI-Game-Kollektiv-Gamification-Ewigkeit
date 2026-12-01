@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "narrow-corridor-v1",
+  "seed": 12,
+  "width": 9,
+  "height": 5,
+  "start": { "x": 1, "y": 2 },
+  "startEnergy": 7,
+  "maxEnergy": 12,
+  "maxTicks": 30,
+  "visionRadius": 4,
+  "resources": [
+    { "id": "corridor-1", "x": 3, "y": 2, "energy": 4 },
+    { "id": "corridor-2", "x": 5, "y": 2, "energy": 4 },
+    { "id": "corridor-3", "x": 7, "y": 2, "energy": 4 }
+  ],
+  "obstacles": [
+    { "x": 0, "y": 1 }, { "x": 1, "y": 1 }, { "x": 2, "y": 1 }, { "x": 3, "y": 1 },
+    { "x": 4, "y": 1 }, { "x": 5, "y": 1 }, { "x": 6, "y": 1 }, { "x": 7, "y": 1 }, { "x": 8, "y": 1 },
+    { "x": 0, "y": 3 }, { "x": 1, "y": 3 }, { "x": 2, "y": 3 }, { "x": 3, "y": 3 },
+    { "x": 4, "y": 3 }, { "x": 5, "y": 3 }, { "x": 6, "y": 3 }, { "x": 7, "y": 3 }, { "x": 8, "y": 3 }
+  ]
+}
