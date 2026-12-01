@@ -1,0 +1,35 @@
+{
+  "id": "perception-corridor-v1",
+  "seed": 42,
+  "worldState": {
+    "width": 8,
+    "height": 5,
+    "staticMap": {
+      "terrain": [
+        "........",
+        "..##....",
+        "........",
+        "....#...",
+        "........"
+      ],
+      "resourceMarkers": [
+        { "id": "marker-near", "x": 2, "y": 1 },
+        { "id": "marker-far", "x": 7, "y": 4 }
+      ]
+    },
+    "resources": [
+      { "id": "near-active", "x": 2, "y": 1, "active": true, "energy": 3 },
+      { "id": "far-active", "x": 7, "y": 4, "active": true, "energy": 5 },
+      { "id": "depleted-hidden", "x": 3, "y": 2, "active": false, "energy": 4 }
+    ]
+  },
+  "agent": { "id": "agent-a", "x": 1, "y": 1 },
+  "inbox": [
+    { "from": "agent-b", "type": "RESOURCE_HINT", "payload": { "x": 7, "y": 4 } }
+  ],
+  "profiles": [
+    { "id": "LOCAL_ONLY", "channels": ["LOCAL_RADIUS"], "localRadius": 2 },
+    { "id": "MAP_AWARE", "channels": ["LOCAL_RADIUS", "MAP_KNOWLEDGE"], "localRadius": 2 },
+    { "id": "FULL_EXPERIMENTAL", "channels": ["LOCAL_RADIUS", "MAP_KNOWLEDGE", "LIVE_WORLD", "COMMUNICATION"], "localRadius": 2 }
+  ]
+}

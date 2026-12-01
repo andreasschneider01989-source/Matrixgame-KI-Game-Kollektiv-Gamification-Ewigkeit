@@ -1,0 +1,38 @@
+name: LIFE Quest 016 Perception Matrix
+
+on:
+  push:
+    branches: [ feature/life-quest-016-perception-matrix-2026-12-01 ]
+    paths:
+      - 'research/perception/**'
+      - '.github/workflows/life-quest-016-perception-matrix.yml'
+  pull_request:
+    branches: [ feature/life-quest-015-social-strategies-2026-12-01 ]
+    paths:
+      - 'research/perception/**'
+      - '.github/workflows/life-quest-016-perception-matrix.yml'
+
+jobs:
+  perception-boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.github/workflows/
+            /research/perception/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          node --check research/perception/observation-envelope.mjs
+          node --check research/perception/run-perception-matrix.mjs
+      - name: Unit tests
+        run: node --test research/perception/perception-matrix.test.mjs
+      - name: Deterministic CLI output
+        run: |
+          node research/perception/run-perception-matrix.mjs > /tmp/perception-a.json
+          node research/perception/run-perception-matrix.mjs > /tmp/perception-b.json
+          cmp /tmp/perception-a.json /tmp/perception-b.json
