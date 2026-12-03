@@ -4,14 +4,14 @@
   "title": "Matrixgame Formula Registry v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "registryVersion", "description", "formulas", "notes"],
+  "required": ["schemaVersion", "registryVersion", "description", "entries", "notes"],
   "properties": {
     "schemaVersion": { "const": "matrixgame.formula-registry.v1" },
     "registryVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "description": { "type": "string", "minLength": 1 },
     "formulas": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": { "type": "object", "additionalProperties": false, "required": ["id", "path"], "properties": { "id": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" }, "path": { "type": "string", "minLength": 1 } } },
       "uniqueItems": true
     },
     "notes": { "type": "array", "items": { "type": "string" } }
