@@ -5,7 +5,7 @@ Extend the reusable Newtonian dynamics core with a game-agnostic pairwise gravit
 
 ## Equations
 For bodies A and B, displacement from A to B is r = x_B - x_A:
-- F_(A on B) = G m_A m_B r / |r|^3
+- F_(A on B) = -G m_A m_B r / |r|^3
 - F_(B on A) = -F_(A on B)
 - g = mu / R^2, where mu = GM
 
