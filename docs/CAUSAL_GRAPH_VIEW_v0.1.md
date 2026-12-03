@@ -1,6 +1,6 @@
 # Causal Graph View v0.1
 
-**Status:** additive Canvas integration prototype; Node 22 CI validation pending.  
+**Status:** additive Canvas integration prototype; Node 22 CI PASS on 2026-12-03: 94/94 full-suite tests, browser entrypoint syntax check and Infinity Canvas MVP workflow passed.  
 **Module ID:** `org.matrixgame.visualization.causal-graph-view`
 
 ## Purpose
