@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "matrixgame.module-manifest.v1",
+  "module": {
+    "id": "org.matrixgame.visualization.axis-mapping",
+    "name": "Axis Mapping",
+    "version": "0.1.0",
+    "description": "Read-only projection of numeric WorldSnapshot variables onto selectable canvas axes."
+  },
+  "compatibility": {
+    "coreApi": "^0.1.0",
+    "schemas": [
+      "matrixgame.world-snapshot.v1",
+      "matrixgame.axis-projection.v1"
+    ]
+  },
+  "entrypoint": {
+    "kind": "esm",
+    "path": "./src/axis-mapping.js",
+    "exports": [
+      "discoverNumericVariables",
+      "projectSnapshotVariables"
+    ]
+  },
+  "capabilities": [
+    "snapshot.read",
+    "view.project"
+  ],
+  "inputs": [
+    {
+      "id": "world-snapshot",
+      "schema": "matrixgame.world-snapshot.v1",
+      "access": "read-only"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "axis-projection",
+      "schema": "matrixgame.axis-projection.v1"
+    }
+  ],
+  "determinism": {
+    "reproducible": true,
+    "seeded": true,
+    "notes": "Pure deterministic projection; no random source."
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false,
+    "canonicalStateWrite": false,
+    "dynamicCode": false
+  },
+  "validation": {
+    "testCommand": "node --test apps/infinity-canvas-mvp/tests/*.test.js",
+    "tested": false
+  },
+  "dependencies": [],
+  "license": "UNSPECIFIED"
+}
