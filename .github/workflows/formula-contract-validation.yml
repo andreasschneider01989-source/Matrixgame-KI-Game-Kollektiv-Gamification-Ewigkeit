@@ -6,6 +6,10 @@ on:
       - "schemas/matrixgame.formula-*.v1.schema.json"
       - "schemas/matrixgame.expression-ast.v1.schema.json"
       - "schemas/matrixgame.causal-*.v1.schema.json"
+      - "apps/infinity-canvas-mvp/src/causal-graph-adapter.js"
+      - "apps/infinity-canvas-mvp/tests/causal-graph-adapter.test.js"
+      - "apps/infinity-canvas-mvp/modules/causal-graph-adapter.module.json"
+      - "schemas/matrixgame.causal-graph.v1.schema.json"
       - "apps/infinity-canvas-mvp/src/formula-contract.js"
       - "apps/infinity-canvas-mvp/src/math-expression.js"
       - "apps/infinity-canvas-mvp/src/causal-state-engine.js"
@@ -19,6 +23,7 @@ on:
       - "docs/MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md"
       - "docs/SAFE_MATH_EXPRESSION_ENGINE_v0.1.md"
       - "docs/CAUSAL_STATE_ENGINE_v0.1.md"
+      - "docs/CAUSAL_GRAPH_ADAPTER_v0.1.md"
       - ".github/workflows/formula-contract-validation.yml"
 
 permissions:
@@ -39,6 +44,7 @@ jobs:
             /docs/MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md
             /docs/SAFE_MATH_EXPRESSION_ENGINE_v0.1.md
             /docs/CAUSAL_STATE_ENGINE_v0.1.md
+            /docs/CAUSAL_GRAPH_ADAPTER_v0.1.md
             /docs/NEWTONIAN_GRAVITY_VALIDATION.md
           sparse-checkout-cone-mode: false
       - name: Set up Node.js

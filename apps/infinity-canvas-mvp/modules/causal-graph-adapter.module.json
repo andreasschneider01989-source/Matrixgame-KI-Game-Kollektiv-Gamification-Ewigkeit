@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "matrixgame.module-manifest.v1",
+  "module": {
+    "id": "org.matrixgame.visualization.causal-graph-adapter",
+    "name": "Causal Graph Adapter",
+    "version": "0.1.0",
+    "description": "Converts deterministic causal event traces into a validated time-indexed graph and read-only axis-mapping snapshot."
+  },
+  "compatibility": {
+    "coreApi": "^0.1.0",
+    "schemas": ["matrixgame.causal-events.v1", "matrixgame.causal-graph.v1"]
+  },
+  "entrypoint": {
+    "kind": "esm",
+    "path": "./src/causal-graph-adapter.js",
+    "exports": ["buildCausalGraph", "toAxisMappingSnapshot"]
+  },
+  "capabilities": ["simulation.trace.read", "graph.project", "view.project"],
+  "inputs": [{ "id": "causal-events", "schema": "matrixgame.causal-events.v1", "access": "read-only" }],
+  "outputs": [{ "id": "causal-graph", "schema": "matrixgame.causal-graph.v1" }],
+  "determinism": {
+    "reproducible": true,
+    "seeded": false,
+    "notes": "Pure deterministic transformation; input ordering does not affect output ordering."
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false,
+    "canonicalStateWrite": false,
+    "dynamicCode": false
+  },
+  "validation": {
+    "testCommand": "node --test apps/infinity-canvas-mvp/tests/causal-graph-adapter.test.js",
+    "tested": true
+  },
+  "dependencies": [
+    { "moduleId": "org.matrixgame.simulation.causal-state-engine", "version": "^0.1.0" },
+    { "moduleId": "org.matrixgame.visualization.axis-mapping", "version": "^0.1.0" }
+  ],
+  "license": "MIT"
+}

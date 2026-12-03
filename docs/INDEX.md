@@ -20,6 +20,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [WORLD MEMORY Wellbeing and Positive-Impact Outcome Framework](../research/WORLD_MEMORY_WELLBEING_OUTCOME_FRAMEWORK.md) — mehrdimensionale Wirkungsmessung für Lebensqualität und Zukunftsfähigkeit.
 - [WORLD MEMORY Quest 001](../templates/WORLD_MEMORY_QUEST_001.md) — erster reproduzierbarer Experimentauftrag.
 
+## Entwicklungssteuerung
+
+- [Development Continuity and Backlog Regeneration (2026-12-03)](DEVELOPMENT_CONTINUITY_AND_BACKLOG_2026-12-03.md) — PR-Abhängigkeitskette, Validierungsstatus, nächste Integrationsaufgabe und Backlog-Hygiene.
+
 ## Architektur und Zusammenarbeit
 
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
@@ -43,6 +47,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Formula Registry and Validation v0.1](MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md) — versionierte Formelspezifikationen, SI-Dimensionsprüfung und abgestufte Validierungsnachweise.
 - [Safe Math Expression Engine v0.1](SAFE_MATH_EXPRESSION_ENGINE_v0.1.md) — begrenzter Parser, portabler AST, automatische Dimensionsherleitung und numerische Auswertung.
 - [Causal State Engine v0.1](CAUSAL_STATE_ENGINE_v0.1.md) — deterministische Zeitschritte, simultane Zustandsupdates, SI-Prüfung und nachvollziehbare Kausalitätsspuren.
+- [Causal Graph Adapter v0.1](CAUSAL_GRAPH_ADAPTER_v0.1.md) — übersetzt Kausalitätsereignisse in einen zeitindizierten Graphen und verbindet ihn mit Axis Mapping.
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
