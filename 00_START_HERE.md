@@ -10,6 +10,10 @@ This repository is an evolving collection of Matrixgame / Collective AI Game con
 - [`llms.txt`](llms.txt): compact machine-readable orientation.
 - [Game protocol](matrixgame-protocol/README.md): local prototype and its deployment boundaries.
 
+## Development continuity
+
+- [Development Orchestration & Continuity](docs/DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md): read this first when continuing implementation; it contains the session-start protocol, verified task sequence, dependency checks, and next-step policy.
+
 ## Selected concrete artifacts
 
 - [`MatrixgameBoulderDash.java`](MatrixgameBoulderDash.java): standalone Java Swing grid-game prototype.
