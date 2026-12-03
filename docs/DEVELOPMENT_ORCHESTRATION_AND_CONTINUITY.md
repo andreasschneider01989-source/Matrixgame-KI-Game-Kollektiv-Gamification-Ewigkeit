@@ -56,7 +56,8 @@ Within a priority, prefer work with high reuse, low risk, clear acceptance crite
 | P0 | [PR #174 — Causal State Engine](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/174) | Open draft; reported CI pass: 79/79 | Inspect PR #173/#172 ancestry and integrate in exact dependency order |
 | P0 | [PR #175 — Causal Graph Adapter](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/175) | Open draft; reported CI pass: 88/88 | Depends on #174 and Axis Mapping; verify branch ancestry before integration |
 | P1 | [Issue #176 — Canvas causal trace import](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/176) | Implementation in [draft PR #177](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177) | Browser smoke test; then integrate only after #175 and required ancestry |
-| P1 | [PR #177 — Causal Graph Canvas View](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177) | Open draft; reported Node 22 CI 94/94, syntax check and Canvas MVP workflow pass | Manual browser test still outstanding; preserve read-only overlay boundary |
+| P1 | [PR #177 — Causal Graph Canvas View](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177) | Open draft; Node 22 CI 94/94, syntax check and Canvas MVP workflow pass | Manual browser test still outstanding; preserve read-only overlay boundary |
+| P1 | [PR #180 — Safe Point baseline](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/180) | Open draft stacked on #177; Node 22 full suite 99/99, syntax check and Canvas MVP workflow pass | Browser interaction and human review remain outstanding; do not merge before parent chain |
 
 The PRs are stacked across several feature branches. **Do not assume the numeric PR order alone is the merge order.** Read each PR's base/head and parent dependency before changing branches. If any parent is not ready, work on independent docs/tests/fixtures rather than attempting an unsafe merge.
 
@@ -133,6 +134,18 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 The candidate checkpoint is tracked in [`MATRIXGAME_SAFE_POINT_2026-12-03.md`](MATRIXGAME_SAFE_POINT_2026-12-03.md) and implemented by `apps/infinity-canvas-mvp/tests/safe-point-baseline.test.js`. It validates module manifest consistency, unique module IDs, entrypoint/test-file presence, dependency resolution, prototype permission boundaries, and schema parseability. The candidate is stacked on the causal graph Canvas branch and is not merged into `main` until the complete dependency chain is reviewed. A passing test run is necessary but does not replace browser testing or human review.
 
 ## 10. Progress log
+
+### 2026-12-03 — Safe Point candidate CI verified
+
+- Added `tests/safe-point-baseline.test.js` with five cross-module checks: manifest validity/unique IDs, entrypoint and test-command existence, dependency resolution, prototype permission boundaries, and schema parseability.
+- Added `docs/MATRIXGAME_SAFE_POINT_2026-12-03.md`; linked it from README and docs index.
+- Opened draft PR #180 stacked on PR #177, not directly on `main`.
+- Node 22 Formula Contract Validation passed **99/99** tests and browser entrypoint syntax check: [run #47077011449](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077011449).
+- Infinity Canvas MVP model smoke test passed: [run #47077011518](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077011518).
+- Tested PR head: `e0f5fc29224690e94d37d883feca840abcef591b`.
+- Remaining: manual browser interaction, review actual PR DAG, human review and integration after parent chain. This is a CI-verified candidate, not a merged stable release.
+
+
 
 ### 2026-12-03 — continuity plan established
 
