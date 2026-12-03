@@ -11,6 +11,7 @@ Add a deterministic, read-only scatter projection of numeric entity variables. T
 ## Data contract
 
 - Source: `WorldSnapshot.entities[].variables`.
+- Demo: `apps/infinity-canvas-mvp/data/asterion-axis-demo.v1.json` (fictional, seed 42, three entities and three declared variables). Import it through the Canvas **Import WorldSnapshot** control.
 - Optional metadata: `WorldSnapshot.variableDescriptors` (array or keyed object); supported fields are `id/key/name/label/unit/description`.
 - Numeric variables without metadata remain usable but display an empty unit and an explicit "unit not declared" description.
 - An entity is plotted only when both selected values are finite numbers.
