@@ -145,7 +145,7 @@ The 2D grid view and free-coordinate view are distinct projections of the same s
 3. Import a known, versioned `WorldSnapshot` fixture.
 4. Render grid tiles and entity overlays using the existing renderer.
 5. Confirm inspector selection and immutable source data.
-6. Add axis mappings for arbitrary numeric variables.
+6. Add axis mappings for arbitrary numeric variables (tracked in [issue #167](../issues/167)).
 7. Add causal and communication edge overlays as separate display layers.
 8. Add time scrubber using stored snapshots/events.
 9. Add explicit proposal controls; do not connect Canvas gestures directly to authoritative state mutation.
