@@ -7,7 +7,7 @@ Extend the reusable Newtonian dynamics core with a game-agnostic pairwise gravit
 For bodies A and B, displacement from A to B is r = x_B - x_A:
 - F_(A on B) = -G m_A m_B r / |r|^3
 - F_(B on A) = -F_(A on B)
-- g = mu / R^2, where mu = GM
+- g = mu / R^2, where mu = GM\n- T = 2 pi sqrt(a^3 / (mu_1 + mu_2)) for the ideal relative two-body Kepler period
 
 The pair is evaluated once per unordered pair. Forces are accumulated, not integrated here. The host then passes the force-bearing bodies to stepNewtonianWorld.
 
@@ -33,7 +33,7 @@ Sources:
 - This module computes forces only. It does not own simulation time, mutate canonical state, or decide collisions.
 - Pairwise evaluation is O(N^2). Larger systems may later use a Barnes-Hut tree or an established N-body library.
 
-## Verification
+## Orbital reference calculations\nThe fixture solar-system-orbit-reference.v1.json stores ideal two-body estimates for Earth-Sun and Earth-Moon using JPL gravitational parameters. The Earth-Sun result is close to the sidereal year. The Earth-Moon result is intentionally compared with the sidereal month using a tolerance: the real lunar orbit is perturbed by the Sun and other bodies, and a rounded mean distance is not a full osculating orbit solution. These checks validate dimensional consistency and the ideal two-body baseline; they are not ephemeris-grade predictions.\n\n## Verification
 Run: node --test apps/infinity-canvas-mvp/tests/newtonian-gravity.test.js
 
 Tests cover direction, inverse-square magnitude, pair symmetry, total force balance, input immutability, Earth reference estimate, invalid inputs, and empty/single-body systems.
