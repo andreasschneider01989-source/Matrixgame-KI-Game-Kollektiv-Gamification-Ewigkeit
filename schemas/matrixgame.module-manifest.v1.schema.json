@@ -42,7 +42,7 @@
         },
         "version": {
           "type": "string",
-          "pattern": "^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
         },
         "description": {
           "type": "string",
@@ -60,7 +60,7 @@
       "properties": {
         "coreApi": {
           "type": "string",
-          "pattern": "^\\\\^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+          "pattern": "^\\^\\d+\\.\\d+\\.\\d+$"
         },
         "schemas": {
           "type": "array",
@@ -86,7 +86,7 @@
         },
         "path": {
           "type": "string",
-          "pattern": "^\\\\./"
+          "pattern": "^\\./"
         },
         "exports": {
           "type": "array",
