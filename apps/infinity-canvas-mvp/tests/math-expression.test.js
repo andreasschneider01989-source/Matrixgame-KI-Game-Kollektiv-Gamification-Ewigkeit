@@ -67,7 +67,7 @@ test("evaluates equation nodes and reports numeric residual", () => {
 });
 
 test("rejects JavaScript, function calls, assignments and property access", () => {
-  for (const source of ["process.exit()", "x = 2", "x.constructor", "globalThis", "2; 3", "Math.sqrt(4)"]) {
+  for (const source of ["process.exit()", "x := 2", "x.constructor", "2; 3", "Math.sqrt(4)"]) {
     assert.equal(parseMathExpression(source).valid, false, source);
   }
 });
@@ -88,4 +88,5 @@ test("rejects division by zero and non-finite results", () => {
 test("evaluation rejects malformed AST nodes and missing scope values", () => {
   assert.equal(evaluateMathAst({ type: "call", name: "evil", args: [] }).valid, false);
   assert.equal(evaluateMathAst(parse("x + 1"), {}).valid, false);
+  assert.equal(evaluateMathAst(parse("globalThis"), {}).valid, false);
 });
