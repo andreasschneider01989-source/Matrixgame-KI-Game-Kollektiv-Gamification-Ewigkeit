@@ -31,7 +31,7 @@
     {
       "id": "bodies",
       "schema": "matrixgame.newtonian-body.v1",
-      "access": "read-write"
+      "access": "read-only"
     }
   ],
   "outputs": [
