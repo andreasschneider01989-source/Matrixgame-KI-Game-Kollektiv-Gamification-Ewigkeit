@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  evaluateMathAst,
+  inferExpressionDimensions,
+  parseMathExpression
+} from "../src/math-expression.js";
+
+const dimensions = {
+  F: { M: 1, L: 1, T: -2, I: 0, Theta: 0, N: 0, J: 0 },
+  G: { M: -1, L: 3, T: -2, I: 0, Theta: 0, N: 0, J: 0 },
+  m1: { M: 1, L: 0, T: 0, I: 0, Theta: 0, N: 0, J: 0 },
+  m2: { M: 1, L: 0, T: 0, I: 0, Theta: 0, N: 0, J: 0 },
+  r: { M: 0, L: 1, T: 0, I: 0, Theta: 0, N: 0, J: 0 },
+  v: { M: 0, L: 1, T: -1, I: 0, Theta: 0, N: 0, J: 0 },
+  t: { M: 0, L: 0, T: 1, I: 0, Theta: 0, N: 0, J: 0 }
+};
+
+function parse(source) {
+  const result = parseMathExpression(source);
+  assert.equal(result.valid, true, result.errors.join("; "));
+  return result.ast;
+}
+
+test("parses a Newtonian force equation into a JSON-compatible AST", () => {
+  const ast = parse("F = G * m1 * m2 / r^2");
+  assert.equal(ast.type, "equation");
+  assert.equal(ast.left.name, "F");
+  assert.equal(ast.right.type, "binary");
+  assert.doesNotThrow(() => JSON.stringify(ast));
+});
+
+test("infers matching SI dimensions for the Newtonian force equation", () => {
+  const result = inferExpressionDimensions(parse("F = G * m1 * m2 / r^2"), dimensions);
+  assert.equal(result.valid, true, result.errors.join("; "));
+  assert.deepEqual(result.dimension, dimensions.F);
+});
+
+test("rejects addition of incompatible physical dimensions", () => {
+  const result = inferExpressionDimensions(parse("r + t"), dimensions);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.includes("matching dimensions")));
+});
+
+test("derives dimensions through multiplication, division and integer powers", () => {
+  const result = inferExpressionDimensions(parse("r / t"), dimensions);
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.dimension, dimensions.v);
+});
+
+test("rejects unknown symbols and non-integer dimensional exponents", () => {
+  assert.equal(inferExpressionDimensions(parse("unknown + 1"), dimensions).valid, false);
+  assert.equal(inferExpressionDimensions(parse("r ^ 0.5"), dimensions).valid, false);
+});
+
+test("evaluates numeric expressions without JavaScript eval", () => {
+  const ast = parse("G * m1 * m2 / r^2");
+  const result = evaluateMathAst(ast, { G: 1, m1: 2, m2: 3, r: 2 });
+  assert.equal(result.valid, true);
+  assert.equal(result.value, 1.5);
+});
+
+test("evaluates equation nodes and reports numeric residual", () => {
+  const result = evaluateMathAst(parse("2 + 3 = 5"));
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.value, { left: 5, right: 5, residual: 0, matches: true });
+});
+
+test("rejects JavaScript, function calls, assignments and property access", () => {
+  for (const source of ["process.exit()", "x = 2", "x.constructor", "globalThis", "2; 3", "Math.sqrt(4)"]) {
+    assert.equal(parseMathExpression(source).valid, false, source);
+  }
+});
+
+test("enforces source, node and nesting limits", () => {
+  assert.equal(parseMathExpression("1 + 2", { maxLength: 2 }).valid, false);
+  assert.equal(parseMathExpression("1 + 2 + 3", { maxNodes: 2 }).valid, false);
+  assert.equal(parseMathExpression("((((1))))", { maxDepth: 2 }).valid, false);
+});
+
+test("rejects division by zero and non-finite results", () => {
+  const zero = evaluateMathAst(parse("1 / 0"));
+  assert.equal(zero.valid, false);
+  const overflow = evaluateMathAst(parse("999999999999999999999999 ^ 999999999999999999999999"));
+  assert.equal(overflow.valid, false);
+});
+
+test("evaluation rejects malformed AST nodes and missing scope values", () => {
+  assert.equal(evaluateMathAst({ type: "call", name: "evil", args: [] }).valid, false);
+  assert.equal(evaluateMathAst(parse("x + 1"), {}).valid, false);
+});
