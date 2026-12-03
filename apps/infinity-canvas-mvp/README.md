@@ -27,10 +27,15 @@ node --test apps/infinity-canvas-mvp/tests/*.test.js
 - Imports and exports JSON while preserving unknown document/object properties.
 - Imports read-only WorldSnapshots and displays their 2D grid.
 - Projects numeric entity variables onto selectable X/Y axes with deterministic linear scaling; missing values are counted.
+- Converts Causal State Engine traces into time-indexed causal graph data and an Axis Mapping-compatible read-only snapshot.
 - Includes a fictional ASTERION WorldSnapshot fixture to try the variable projection.
 - Defines a reusable module manifest contract, compatibility checker and explicit capability allowlist helper.
 - Includes a keyboard-accessible object list and non-colour type labels.
 - Uses no runtime dependency and makes no network requests except loading its local fixture.
+
+## Causal graph adapter
+
+The renderer-neutral causal trace adapter is documented in `../../docs/CAUSAL_GRAPH_ADAPTER_v0.1.md`. Its ESM API is `src/causal-graph-adapter.js`; it validates event/edge consistency and produces a time-indexed graph plus an Axis Mapping-compatible read-only snapshot. It does not yet wire trace import into the Canvas UI.
 
 ## Newtonian dynamics core
 
