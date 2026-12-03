@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/matrixgame.formula-spec.v1.schema.json",
+  "title": "Matrixgame Formula Specification v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "formula", "variables", "dimensionCheck", "assumptions", "validFor", "limitations", "derivation", "validation", "provenance"],
+  "properties": {
+    "schemaVersion": { "const": "matrixgame.formula-spec.v1" },
+    "formula": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "version", "domain", "epistemicStatus", "expression", "description"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "domain": { "type": "string", "minLength": 1 },
+        "epistemicStatus": { "enum": ["FACT", "MODEL", "HYPOTHESIS", "OPEN", "FICTION"] },
+        "expression": { "type": "string", "minLength": 1 },
+        "latex": { "type": "string" },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "variables": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["symbol", "name", "role", "unit", "dimension"],
+        "properties": {
+          "symbol": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "role": { "enum": ["input", "output", "constant", "parameter"] },
+          "unit": { "type": "string", "minLength": 1 },
+          "dimension": { "$ref": "#/$defs/dimension" }
+        }
+      }
+    },
+    "dimensionCheck": {
+      "type": "object", "additionalProperties": false,
+      "required": ["lhs", "rhs", "method"],
+      "properties": {
+        "lhs": { "$ref": "#/$defs/dimension" },
+        "rhs": { "$ref": "#/$defs/dimension" },
+        "method": { "const": "SI_BASE_DIMENSION_VECTOR" }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "validFor": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "derivation": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["step", "kind", "statement"],
+        "properties": {
+          "step": { "type": "integer", "minimum": 1 },
+          "kind": { "enum": ["definition", "law", "algebra", "approximation", "assumption", "interpretation"] },
+          "statement": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "validation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "levels", "referenceCases"],
+      "properties": {
+        "status": { "enum": ["NOT_RUN", "PARTIAL", "PASSED", "FAILED"] },
+        "levels": {
+          "type": "array",
+          "items": { "enum": ["STRUCTURAL", "DIMENSIONAL", "REFERENCE_NUMERIC", "PROPERTY_BASED", "SYMBOLIC_EQUIVALENCE", "FORMAL_PROOF"] }
+        },
+        "referenceCases": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sources", "notes"],
+      "properties": {
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object", "additionalProperties": false,
+      "required": ["M", "L", "T", "I", "Theta", "N", "J"],
+      "properties": {
+        "M": { "type": "integer" },
+        "L": { "type": "integer" },
+        "T": { "type": "integer" },
+        "I": { "type": "integer" },
+        "Theta": { "type": "integer" },
+        "N": { "type": "integer" },
+        "J": { "type": "integer" }
+      }
+    }
+  }
+}
