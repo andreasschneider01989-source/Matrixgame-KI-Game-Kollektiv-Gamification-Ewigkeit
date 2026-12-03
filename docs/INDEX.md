@@ -42,6 +42,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Newtonian Gravity Validation v0.1](NEWTONIAN_GRAVITY_VALIDATION.md) — Gravitationskräfte, SI-Referenzwerte und idealisierte Bahnperioden.
 - [Formula Registry and Validation v0.1](MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md) — versionierte Formelspezifikationen, SI-Dimensionsprüfung und abgestufte Validierungsnachweise.
 - [Safe Math Expression Engine v0.1](SAFE_MATH_EXPRESSION_ENGINE_v0.1.md) — begrenzter Parser, portabler AST, automatische Dimensionsherleitung und numerische Auswertung.
+- [Causal State Engine v0.1](CAUSAL_STATE_ENGINE_v0.1.md) — deterministische Zeitschritte, simultane Zustandsupdates, SI-Prüfung und nachvollziehbare Kausalitätsspuren.
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
