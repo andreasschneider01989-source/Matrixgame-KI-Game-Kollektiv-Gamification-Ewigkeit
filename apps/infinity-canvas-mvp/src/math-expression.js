@@ -64,7 +64,7 @@ export function parseMathExpression(source, limits = {}) {
       index += identifier[0].length;
       continue;
     }
-    const operator = /^[+\-*/^()=]/.exec(rest);
+    const operator = /^[+\-*\/^()=]/.exec(rest);
     if (operator) {
       tokens.push({ type: operator[0], value: operator[0] });
       index += 1;
