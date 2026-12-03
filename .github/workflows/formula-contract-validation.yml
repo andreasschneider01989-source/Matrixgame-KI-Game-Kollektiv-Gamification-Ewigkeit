@@ -58,5 +58,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Check browser entrypoint syntax
+        run: node --check apps/infinity-canvas-mvp/src/app.js
       - name: Run all Infinity Canvas tests
         run: node --test apps/infinity-canvas-mvp/tests/*.test.js
