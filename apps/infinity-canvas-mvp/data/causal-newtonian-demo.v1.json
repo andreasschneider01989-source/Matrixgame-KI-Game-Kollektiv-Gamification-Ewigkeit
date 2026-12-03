@@ -1,0 +1,198 @@
+{
+  "events": [
+    {
+      "eventId": "asterion:1:update_position",
+      "tick": 1,
+      "time": 1,
+      "modelId": "constant_acceleration",
+      "ruleId": "update_position",
+      "target": "x",
+      "before": 0,
+      "after": 0.5,
+      "delta": 0.5,
+      "causes": [
+        {
+          "variableId": "a",
+          "sourceTick": 0,
+          "value": 0.5
+        },
+        {
+          "variableId": "v",
+          "sourceTick": 0,
+          "value": 0
+        },
+        {
+          "variableId": "x",
+          "sourceTick": 0,
+          "value": 0
+        }
+      ],
+      "dt": 1
+    },
+    {
+      "eventId": "asterion:1:update_velocity",
+      "tick": 1,
+      "time": 1,
+      "modelId": "constant_acceleration",
+      "ruleId": "update_velocity",
+      "target": "v",
+      "before": 0,
+      "after": 0.5,
+      "delta": 0.5,
+      "causes": [
+        {
+          "variableId": "a",
+          "sourceTick": 0,
+          "value": 0.5
+        }
+      ],
+      "dt": 1
+    },
+    {
+      "eventId": "asterion:2:update_position",
+      "tick": 2,
+      "time": 2,
+      "modelId": "constant_acceleration",
+      "ruleId": "update_position",
+      "target": "x",
+      "before": 0.5,
+      "after": 1.5,
+      "delta": 1,
+      "causes": [
+        {
+          "variableId": "a",
+          "sourceTick": 1,
+          "value": 0.5
+        },
+        {
+          "variableId": "v",
+          "sourceTick": 1,
+          "value": 0.5
+        },
+        {
+          "variableId": "x",
+          "sourceTick": 1,
+          "value": 0.5
+        }
+      ],
+      "dt": 1
+    },
+    {
+      "eventId": "asterion:2:update_velocity",
+      "tick": 2,
+      "time": 2,
+      "modelId": "constant_acceleration",
+      "ruleId": "update_velocity",
+      "target": "v",
+      "before": 0.5,
+      "after": 1,
+      "delta": 0.5,
+      "causes": [
+        {
+          "variableId": "a",
+          "sourceTick": 1,
+          "value": 0.5
+        }
+      ],
+      "dt": 1
+    }
+  ],
+  "causalEdges": [
+    {
+      "from": {
+        "variableId": "a",
+        "tick": 0
+      },
+      "to": {
+        "variableId": "x",
+        "tick": 1
+      },
+      "ruleId": "update_position",
+      "eventId": "asterion:1:update_position"
+    },
+    {
+      "from": {
+        "variableId": "v",
+        "tick": 0
+      },
+      "to": {
+        "variableId": "x",
+        "tick": 1
+      },
+      "ruleId": "update_position",
+      "eventId": "asterion:1:update_position"
+    },
+    {
+      "from": {
+        "variableId": "x",
+        "tick": 0
+      },
+      "to": {
+        "variableId": "x",
+        "tick": 1
+      },
+      "ruleId": "update_position",
+      "eventId": "asterion:1:update_position"
+    },
+    {
+      "from": {
+        "variableId": "a",
+        "tick": 0
+      },
+      "to": {
+        "variableId": "v",
+        "tick": 1
+      },
+      "ruleId": "update_velocity",
+      "eventId": "asterion:1:update_velocity"
+    },
+    {
+      "from": {
+        "variableId": "a",
+        "tick": 1
+      },
+      "to": {
+        "variableId": "x",
+        "tick": 2
+      },
+      "ruleId": "update_position",
+      "eventId": "asterion:2:update_position"
+    },
+    {
+      "from": {
+        "variableId": "v",
+        "tick": 1
+      },
+      "to": {
+        "variableId": "x",
+        "tick": 2
+      },
+      "ruleId": "update_position",
+      "eventId": "asterion:2:update_position"
+    },
+    {
+      "from": {
+        "variableId": "x",
+        "tick": 1
+      },
+      "to": {
+        "variableId": "x",
+        "tick": 2
+      },
+      "ruleId": "update_position",
+      "eventId": "asterion:2:update_position"
+    },
+    {
+      "from": {
+        "variableId": "a",
+        "tick": 1
+      },
+      "to": {
+        "variableId": "v",
+        "tick": 2
+      },
+      "ruleId": "update_velocity",
+      "eventId": "asterion:2:update_velocity"
+    }
+  ]
+}
