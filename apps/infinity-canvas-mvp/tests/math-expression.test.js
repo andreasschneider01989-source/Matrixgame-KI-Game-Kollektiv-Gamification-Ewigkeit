@@ -64,6 +64,8 @@ test("evaluates equation nodes and reports numeric residual", () => {
   const result = evaluateMathAst(parse("2 + 3 = 5"));
   assert.equal(result.valid, true);
   assert.deepEqual(result.value, { left: 5, right: 5, residual: 0, matches: true });
+  const floating = evaluateMathAst(parse("0.1 + 0.2 = 0.3"));
+  assert.equal(floating.value.matches, true);
 });
 
 test("rejects JavaScript, function calls, assignments and property access", () => {
@@ -85,8 +87,18 @@ test("rejects division by zero and non-finite results", () => {
   assert.equal(overflow.valid, false);
 });
 
-test("evaluation rejects malformed AST nodes and missing scope values", () => {
+test("evaluation rejects malformed AST nodes, missing values and getter-backed scopes", () => {
   assert.equal(evaluateMathAst({ type: "call", name: "evil", args: [] }).valid, false);
   assert.equal(evaluateMathAst(parse("x + 1"), {}).valid, false);
   assert.equal(evaluateMathAst(parse("globalThis"), {}).valid, false);
+  let getterCalled = false;
+  const scope = Object.defineProperty({}, "x", { get() { getterCalled = true; return 3; } });
+  assert.equal(evaluateMathAst(parse("x + 1"), scope).valid, false);
+  assert.equal(getterCalled, false);
+});
+
+test("expression AST schema is valid JSON and declares the supported node union", () => {
+  const schema = JSON.parse(readFileSync(new URL("../../../schemas/matrixgame.expression-ast.v1.schema.json", import.meta.url), "utf8"));
+  assert.equal(schema.title, "Matrixgame Safe Math Expression AST v1");
+  assert.equal(schema.oneOf.length, 5);
 });
