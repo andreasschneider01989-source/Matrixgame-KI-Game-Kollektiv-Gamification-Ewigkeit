@@ -88,6 +88,6 @@ test("dimensional comparison requires complete integer vectors", () => {
 test("validation is pure and does not mutate formula records", () => {
   const before = structuredClone(force);
   validateFormulaSpec(force);
-  validateFormulaRegistry({ schemaVersion: "matrixgame.formula-registry.v1", formulas: [force] });
+  validateFormulaRegistry({ schemaVersion: "matrixgame.formula-registry.v1", entries: [{ id: force.formula.id, path: "./newtonian-gravity.formula.json" }] }, [force]);
   assert.deepEqual(force, before);
 });
