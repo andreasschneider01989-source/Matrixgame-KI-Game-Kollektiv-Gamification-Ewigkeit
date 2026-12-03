@@ -135,6 +135,68 @@ function renderCausalControls() {
   });
   label.append(slider);
   panel.append(label);
+  const searchLabel = document.createElement("label");
+  searchLabel.textContent = "Find variable, event or rule";
+  searchLabel.style.display = "block";
+  const filter = document.createElement("input");
+  filter.type = "search";
+  filter.placeholder = "Filter graph items…";
+  filter.setAttribute("aria-label", "Filter causal graph nodes and edges");
+  filter.style.width = "100%";
+  searchLabel.append(filter);
+  panel.append(searchLabel);
+  const nodeDetails = document.createElement("details");
+  const nodeSummary = document.createElement("summary");
+  nodeSummary.textContent = "Keyboard-accessible nodes";
+  nodeDetails.append(nodeSummary);
+  const nodeList = document.createElement("nav");
+  nodeList.setAttribute("aria-label", "Causal graph nodes");
+  nodeDetails.append(nodeList);
+  panel.append(nodeDetails);
+  const edgeDetails = document.createElement("details");
+  const edgeSummary = document.createElement("summary");
+  edgeSummary.textContent = "Keyboard-accessible dependencies";
+  edgeDetails.append(edgeSummary);
+  const edgeList = document.createElement("nav");
+  edgeList.setAttribute("aria-label", "Causal graph dependencies");
+  edgeDetails.append(edgeList);
+  panel.append(edgeDetails);
+  function refreshAccessibleItems() {
+    const query = filter.value.trim().toLocaleLowerCase();
+    nodeList.replaceChildren();
+    const matchingNodes = visibleCausalPlan?.nodes.filter(node =>
+      [node.id, node.variableId, node.tick, node.value, node.eventIds.join(" ")]
+        .some(value => String(value).toLocaleLowerCase().includes(query))) ?? [];
+    for (const node of matchingNodes.slice(0, 100)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "object-row";
+      button.textContent = node.variableId + " · tick " + node.tick + " · " + node.value;
+      button.setAttribute("aria-pressed", String(node.id === selectedCausalNodeId));
+      button.addEventListener("click", () => selectCausalNode(node.id));
+      nodeList.append(button);
+    }
+    const nodeNote = document.createElement("small");
+    nodeNote.textContent = matchingNodes.length + " matching nodes · showing " + Math.min(100, matchingNodes.length);
+    nodeList.append(nodeNote);
+    edgeList.replaceChildren();
+    const matchingEdges = visibleCausalPlan?.edges.filter(edge =>
+      [edge.id, edge.eventId, edge.ruleId, edge.sourceNodeId, edge.targetNodeId]
+        .some(value => String(value).toLocaleLowerCase().includes(query))) ?? [];
+    for (const edge of matchingEdges.slice(0, 100)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "object-row";
+      button.textContent = edge.sourceNodeId + " → " + edge.targetNodeId + " · " + edge.ruleId;
+      button.addEventListener("click", () => selectCausalEdge(edge.id));
+      edgeList.append(button);
+    }
+    const edgeNote = document.createElement("small");
+    edgeNote.textContent = matchingEdges.length + " matching dependencies · showing " + Math.min(100, matchingEdges.length);
+    edgeList.append(edgeNote);
+  }
+  filter.addEventListener("input", refreshAccessibleItems);
+  refreshAccessibleItems();
   const clear = document.createElement("button");
   clear.type = "button";
   clear.className = "object-row";
@@ -150,6 +212,30 @@ function renderCausalControls() {
     draw();
   });
   panel.append(clear);
+}
+
+function selectCausalEdge(id) {
+  const edge = causalGraph?.edges.find(item => item.id === id);
+  if (!edge) return;
+  selectedId = null;
+  selectedCausalNodeId = null;
+  inspector.replaceChildren();
+  const heading = document.createElement("h3");
+  heading.textContent = "Declared dependency";
+  inspector.append(heading);
+  for (const [key, value] of Object.entries(edge)) {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = key + ": ";
+    const span = document.createElement("span");
+    span.textContent = String(value);
+    p.append(strong, span);
+    inspector.append(p);
+  }
+  const note = document.createElement("small");
+  note.textContent = "This edge records a declared computational input in the model trace. It is not independent evidence of empirical causation.";
+  inspector.append(note);
+  draw();
 }
 
 function selectCausalNode(id) {
