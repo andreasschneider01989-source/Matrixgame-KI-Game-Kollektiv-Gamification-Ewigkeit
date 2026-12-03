@@ -32,6 +32,10 @@ node --test apps/infinity-canvas-mvp/tests/*.test.js
 - Includes a keyboard-accessible object list and non-colour type labels.
 - Uses no runtime dependency and makes no network requests except loading its local fixture.
 
+## Newtonian dynamics core
+
+The reusable, game-agnostic mechanics prototype is documented in `../../docs/MATRIXGAME_NEWTONIAN_DYNAMICS_CORE_v0.1.md`. Its ESM API is `src/newtonian-dynamics.js`; the manifest is `modules/newtonian-dynamics.module.json`; tests are in `tests/newtonian-dynamics.test.js`. It uses SI units and semi-implicit Euler integration. It does not yet include gravity, collision detection or relativistic physics.
+
 ## Reusable modules
 
 See `../../docs/MATRIXGAME_REUSABLE_MODULE_STANDARD_v0.1.md` for the cross-game module contract. The Axis Mapping example manifest is `modules/axis-mapping.module.json`; its schema is `../../schemas/matrixgame.module-manifest.v1.schema.json`. The contract validator checks declarations only and never loads module code.
