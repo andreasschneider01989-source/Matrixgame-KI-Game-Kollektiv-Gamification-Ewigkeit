@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { stepCausalState } from "../src/causal-state-engine.js";
 import { parseMathExpression } from "../src/math-expression.js";
 
@@ -147,4 +148,18 @@ test("enforces configured variable, rule and AST limits", () => {
   assert.equal(stepCausalState(state, motionModel(), { maxVariables: 2 }).valid, false);
   assert.equal(stepCausalState(state, motionModel(), { maxRules: 1 }).valid, false);
   assert.equal(stepCausalState(state, motionModel(), { maxAstNodes: 1 }).valid, false);
+});
+
+test("causal state, model and event schemas are valid JSON with stable identifiers", () => {
+  const paths = [
+    "../../../schemas/matrixgame.causal-state.v1.schema.json",
+    "../../../schemas/matrixgame.causal-model.v1.schema.json",
+    "../../../schemas/matrixgame.causal-events.v1.schema.json"
+  ];
+  const schemas = paths.map(path => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")));
+  assert.deepEqual(schemas.map(schema => schema.title), [
+    "Matrixgame Causal State Engine v1",
+    "Matrixgame Causal Transition Model v1",
+    "Matrixgame Causal Events and Edges v1"
+  ]);
 });
