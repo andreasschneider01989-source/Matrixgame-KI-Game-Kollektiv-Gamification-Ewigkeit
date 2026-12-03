@@ -1,5 +1,5 @@
 const ID_PATTERN = /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/;
-const VERSION_PATTERN = /^\\d+\\.\\d+\\.\\d+$/;
+const VERSION_PATTERN = /^\d+\.\d+\.\d+$/;
 const DIMENSION_KEYS = ["M", "L", "T", "I", "Theta", "N", "J"];
 const EPISTEMIC_STATUSES = new Set(["FACT", "MODEL", "HYPOTHESIS", "OPEN", "FICTION"]);
 const VALIDATION_LEVELS = new Set([
