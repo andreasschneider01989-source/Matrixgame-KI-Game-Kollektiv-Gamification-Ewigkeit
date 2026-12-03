@@ -8,19 +8,60 @@
   },
   "compatibility": {
     "coreApi": "^0.1.0",
-    "schemas": ["matrixgame.newtonian-body.v1", "matrixgame.gravity-reference.v1", "matrixgame.orbit-reference.v1"]
+    "schemas": [
+      "matrixgame.newtonian-body.v1",
+      "matrixgame.gravity-reference.v1",
+      "matrixgame.orbit-reference.v1"
+    ]
   },
   "entrypoint": {
     "kind": "esm",
     "path": "./src/newtonian-gravity.js",
-    "exports": ["gravitationalForceOnB", "applyNewtonianGravity", "gravitationalAcceleration", "keplerPeriodSeconds"]
+    "exports": [
+      "gravitationalForceOnB",
+      "applyNewtonianGravity",
+      "gravitationalAcceleration",
+      "keplerPeriodSeconds"
+    ]
   },
-  "capabilities": ["physics.body.read", "physics.gravity.calculate", "physics.state.propose"],
-  "inputs": [{ "id": "bodies", "schema": "matrixgame.newtonian-body.v1", "access": "read-only" }],
-  "outputs": [{ "id": "gravity-forces", "schema": "matrixgame.force-vector.v1" }],
-  "determinism": { "reproducible": true, "seeded": false, "notes": "Pure deterministic pairwise force calculations; no random source." },
-  "permissions": { "network": false, "filesystem": false, "canonicalStateWrite": false, "dynamicCode": false },
-  "validation": { "testCommand": "node --test apps/infinity-canvas-mvp/tests/newtonian-gravity.test.js", "tested": false },
-  "dependencies": [{ "moduleId": "org.matrixgame.physics.newtonian-dynamics", "version": "^0.1.0" }],
+  "capabilities": [
+    "physics.body.read",
+    "physics.gravity.calculate",
+    "physics.state.propose"
+  ],
+  "inputs": [
+    {
+      "id": "bodies",
+      "schema": "matrixgame.newtonian-body.v1",
+      "access": "read-only"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "gravity-bodies",
+      "schema": "matrixgame.newtonian-body.v1"
+    }
+  ],
+  "determinism": {
+    "reproducible": true,
+    "seeded": false,
+    "notes": "Pure deterministic pairwise force calculations; no random source."
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false,
+    "canonicalStateWrite": false,
+    "dynamicCode": false
+  },
+  "validation": {
+    "testCommand": "node --test apps/infinity-canvas-mvp/tests/newtonian-gravity.test.js",
+    "tested": false
+  },
+  "dependencies": [
+    {
+      "moduleId": "org.matrixgame.physics.newtonian-dynamics",
+      "version": "^0.1.0"
+    }
+  ],
   "license": "UNSPECIFIED"
 }
