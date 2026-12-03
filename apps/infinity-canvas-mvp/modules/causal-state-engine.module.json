@@ -8,7 +8,7 @@
   },
   "compatibility": {
     "coreApi": "^0.1.0",
-    "schemas": ["matrixgame.causal-state.v1", "matrixgame.expression-ast.v1"]
+    "schemas": ["matrixgame.causal-state.v1", "matrixgame.causal-model.v1", "matrixgame.causal-events.v1", "matrixgame.expression-ast.v1"]
   },
   "entrypoint": {
     "kind": "esm",
