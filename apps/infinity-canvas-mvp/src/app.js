@@ -113,6 +113,7 @@ function renderCausalControls() {
     panel.textContent = "No causal trace imported.";
     return;
   }
+  visibleCausalPlan = buildCausalGraphRenderPlan(causalGraph, { minTick: 0, maxTick: causalGraphMaxTick, originX: 80, originY: 40 });
   const heading = document.createElement("p");
   heading.textContent = causalGraph.nodeCount + " nodes · " + causalGraph.edgeCount
     + " declared dependencies · ticks 0–" + (causalGraph.tickRange?.max ?? 0);
@@ -132,6 +133,7 @@ function renderCausalControls() {
     causalGraphMaxTick = Number(slider.value);
     label.textContent = "Visible through tick " + causalGraphMaxTick;
     draw();
+    refreshAccessibleItems();
   });
   label.append(slider);
   panel.append(label);
