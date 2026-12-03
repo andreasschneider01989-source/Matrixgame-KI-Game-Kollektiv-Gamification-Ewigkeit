@@ -28,7 +28,7 @@ test("Newton II: F = m*a and semi-implicit position update", () => {
 });
 
 test("Newton III: pair interaction applies equal and opposite forces", () => {
-  const a = body("a"), b = body("b");
+  const a = body("a"), b = body("b", { massKg: 5 });
   const pair = applyPairForce(a, b, { x: 12, y: -4, z: 2 });
   assert.deepEqual(pair.bodyA.forceN, { x: -12, y: 4, z: -2 });
   assert.deepEqual(pair.bodyB.forceN, { x: 12, y: -4, z: 2 });
@@ -55,6 +55,7 @@ test("static bodies do not move but may participate in a reaction pair", () => {
   const pair = applyPairForce(a, b, { x: 4, y: 0, z: 0 });
   const next = stepNewtonianWorld([pair.bodyA, pair.bodyB], 1).bodies;
   assert.deepEqual(next[0].positionM, { x: 0, y: 0, z: 0 });
+  assert.deepEqual(next[0].velocityMps, { x: 0, y: 0, z: 0 });
   assert.deepEqual(next[1].velocityMps, { x: 2, y: 0, z: 0 });
 });
 
