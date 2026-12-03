@@ -1,0 +1,56 @@
+# Infinity Canvas – Variable Axis Mapping MVP 1
+
+**Status:** additive prototype on `feature/infinity-canvas-axis-mapping-2026-12-03`  
+**Parent:** `feature/infinity-canvas-tactical-grid-planner-2026-12-01`  
+**Issue:** #167
+
+## Purpose
+
+Add a deterministic, read-only scatter projection of numeric entity variables. The original snapshot remains canonical and unchanged. This first increment supports LINEAR scaling only.
+
+## Data contract
+
+- Source: `WorldSnapshot.entities[].variables`.
+- Optional metadata: `WorldSnapshot.variableDescriptors` (array or keyed object); supported fields are `id/key/name/label/unit/description`.
+- Numeric variables without metadata remain usable but display an empty unit and an explicit "unit not declared" description.
+- An entity is plotted only when both selected values are finite numbers.
+- Missing, null, NaN and infinite values are excluded and counted.
+- Constant domains are expanded by a small deterministic margin to avoid division by zero.
+- No values or units are invented. The Canvas does not infer a physical dimension from a variable name.
+
+## API
+
+`discoverNumericVariables(snapshot)` returns stable variable descriptors.
+
+`projectSnapshotVariables(snapshot, mapping, width, height, padding)` returns screen points, data domains, visible count and invalid/missing count.
+
+The view projection is deterministic and does not mutate the source snapshot.
+
+## Current limitations
+
+- LINEAR only; LOG and other transforms are deliberately rejected.
+- No interpolation, causal inference or forecasting.
+- No arbitrary expression execution.
+- A variable without a descriptor has no declared unit.
+- This module is a projection helper; UI integration and browser verification are separate tasks.
+
+## Inspiration and design transfer
+
+- **Battle for Wesnoth:** hex-grid tactical play, explicit unit capabilities, terrain and campaign progression. Transfer the clarity of tile costs, unit state and explainable action previews; do not copy combat-centric objectives.
+- **Freeciv / FreeOrion:** turn-based 4X layers for technology, diplomacy, exploration and resource constraints. Transfer long-horizon planning, tech trees and multi-turn consequences.
+- **Mindustry:** visible production chains, bottlenecks, logistics and automation. Transfer inspectable material-flow networks and bottleneck quests.
+- **OpenTTD:** network planning, throughput, routing and economic feedback. Transfer route overlays and measurable system performance.
+- **OpenSpiel:** common game API and algorithms across cooperative, general-sum, sequential/simultaneous and imperfect-information games. Use as an algorithmic reference or optional Python experiment adapter, not as a required Canvas dependency.
+- **PettingZoo:** explicit multi-agent environment interfaces, with sequential AEC and simultaneous Parallel APIs. Useful for future agent scheduling contracts.
+- **Mesa:** modular agent-based modeling, spatial grids, data collection, analysis and browser visualization. Useful as a research comparison for MYCELIUM and Second Earth scenarios.
+
+The design lesson is to separate the authoritative simulation, agent API, strategy policy, visualization, and learning/quest layer. The same world snapshot should support multiple views and multiple game rules.
+
+## Next implementation quests
+
+1. Connect the projection helper to the Snapshot Inspector with X/Y selectors.
+2. Add descriptor/unit legend and exportable view-state JSON.
+3. Add causal and communication edge overlays as independent layers.
+4. Add a time scrubber over stored snapshots/events.
+5. Add an ASTERION fixture with explicit fictional physics parameters and a stable seed.
+6. Add agent action proposals with observation boundaries and deterministic resolution.
