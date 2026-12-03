@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/matrixgame.expression-ast.v1.schema.json",
+  "title": "Matrixgame Safe Math Expression AST v1",
+  "oneOf": [
+    { "$ref": "#/$defs/number" },
+    { "$ref": "#/$defs/symbol" },
+    { "$ref": "#/$defs/unary" },
+    { "$ref": "#/$defs/binary" },
+    { "$ref": "#/$defs/equation" }
+  ],
+  "$defs": {
+    "number": { "type": "object", "additionalProperties": false, "required": ["type", "value"], "properties": { "type": { "const": "number" }, "value": { "type": "number" } } },
+    "symbol": { "type": "object", "additionalProperties": false, "required": ["type", "name"], "properties": { "type": { "const": "symbol" }, "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" } } },
+    "unary": { "type": "object", "additionalProperties": false, "required": ["type", "operator", "argument"], "properties": { "type": { "const": "unary" }, "operator": { "enum": ["+", "-"] }, "argument": { "$ref": "#/$defs/expression" } } },
+    "binary": { "type": "object", "additionalProperties": false, "required": ["type", "operator", "left", "right"], "properties": { "type": { "const": "binary" }, "operator": { "enum": ["+", "-", "*", "/", "^"] }, "left": { "$ref": "#/$defs/expression" }, "right": { "$ref": "#/$defs/expression" } } },
+    "equation": { "type": "object", "additionalProperties": false, "required": ["type", "left", "right"], "properties": { "type": { "const": "equation" }, "left": { "$ref": "#/$defs/expression" }, "right": { "$ref": "#/$defs/expression" } } },
+    "expression": { "oneOf": [{ "$ref": "#/$defs/number" }, { "$ref": "#/$defs/symbol" }, { "$ref": "#/$defs/unary" }, { "$ref": "#/$defs/binary" }] }
+  }
+}

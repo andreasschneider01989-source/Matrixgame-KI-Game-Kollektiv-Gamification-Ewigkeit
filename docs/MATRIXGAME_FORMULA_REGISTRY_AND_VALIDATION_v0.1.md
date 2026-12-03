@@ -53,7 +53,10 @@ The contract uses an SI base-dimension exponent vector in the order M, L, T, I, 
 
 The first implementation compares declared left-hand and right-hand vectors. It does not yet infer dimensions by parsing expressions. This avoids pretending that a free-text equation parser is a trusted symbolic engine.
 
-## Physics module boundaries\nThe Newtonian Dynamics Core remains responsible for force accumulation and time integration. Pairwise gravity and ideal two-body reference helpers are declared separately in `modules/newtonian-gravity.module.json`, with an explicit dependency on the dynamics core. Both consume and return immutable SI-unit body records described by `schemas/matrixgame.newtonian-body.v1.schema.json`.\n\n## First formula record
+## Physics module boundaries
+The Newtonian Dynamics Core remains responsible for force accumulation and time integration. Pairwise gravity and ideal two-body reference helpers are declared separately in `modules/newtonian-gravity.module.json`, with an explicit dependency on the dynamics core. Both consume and return immutable SI-unit body records described by `schemas/matrixgame.newtonian-body.v1.schema.json`.
+
+## First formula record
 
 The initial registry contains three formula records: Newtonian gravitational-force magnitude, gravitational acceleration, and the ideal two-body Kepler period. The Newtonian gravitational-force record at `apps/infinity-canvas-mvp/examples/formulas/newtonian-gravity.formula.json` records:
 `F = G * m1 * m2 / r^2`.
