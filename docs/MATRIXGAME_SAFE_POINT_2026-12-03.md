@@ -1,6 +1,6 @@
 # Matrixgame Safe Point — Candidate 2026-12-03
 
-**Status:** candidate baseline on a feature branch; not merged into `main`.  
+**Status:** CI-verified candidate baseline on a feature branch; not merged into `main`.  
 **Branch:** `feature/matrixgame-safe-point-2026-12-03`  
 **Parent snapshot:** `5b7685e7a20684a09e5f8d01723803de8804faba` (Causal Graph Canvas PR #177 head).  
 **Purpose:** establish a reproducible, testable checkpoint for future Matrixgame and Collective AI Game development.
@@ -78,8 +78,11 @@ A green CI run does not mean the branch is merged or production-ready. Browser i
 ## Evidence log
 
 - Parent commit: `5b7685e7a20684a09e5f8d01723803de8804faba`.
-- Baseline test and Safe Point workflow: pending on branch creation.
+- Baseline test: **5 Safe Point checks passed** as part of the complete **99/99** Node 22 test suite. [Formula Contract Validation run #47077011449](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077011449) passed, including browser entrypoint syntax check.
+- [Infinity Canvas MVP run #47077011518](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077011518) passed its model smoke test.
+- Tested head commit: `e0f5fc29224690e94d37d883feca840abcef591b`.
 - Browser/manual verification: pending.
+- Browser/manual interaction verification: pending.
 - Human review and merge: pending.
 
 Update this file with exact commit SHA, workflow run links, test counts and remaining limitations after each validation cycle.
