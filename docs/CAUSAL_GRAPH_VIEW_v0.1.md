@@ -18,7 +18,10 @@ The overlay uses the existing Canvas camera transform, so pan and zoom apply con
 - Use **Import Causal Trace** to load a local `matrixgame.causal-events.v1` JSON document.
 - A valid import replaces only the causal overlay; invalid JSON or invalid trace leaves the previous overlay and Canvas document intact.
 - Use the **Visible through tick** slider to reveal the graph incrementally.
-- Select a node to inspect its variable, tick, time, value, event provenance and adjacent declared dependencies.
+- Select a node with the mouse or the keyboard-accessible node list to inspect its variable, tick, time, value, event provenance and adjacent declared dependencies.
+- Select a dependency from the keyboard-accessible edge list to inspect its rule and event provenance.
+- Search the accessible lists to find nodes and dependencies in larger traces; the list renders at most 100 matches at a time.
+- A two-tick Newtonian trace is provided at `apps/infinity-canvas-mvp/data/causal-newtonian-demo.v1.json`.
 - Axis Mapping receives a read-only projection of graph nodes with `time`, `value`, and `tick`.
 
 ## Boundaries
@@ -33,4 +36,4 @@ The overlay uses the existing Canvas camera transform, so pan and zoom apply con
 
 `node --test apps/infinity-canvas-mvp/tests/causal-graph-view.test.js`
 
-Tests cover deterministic positions, tick filtering, edge visibility, configurable spacing, input immutability and invalid options.
+Tests cover deterministic positions, tick filtering, edge visibility, configurable spacing, input immutability and invalid options. The adapter test suite also validates the Newtonian demo fixture and its axis projection.
