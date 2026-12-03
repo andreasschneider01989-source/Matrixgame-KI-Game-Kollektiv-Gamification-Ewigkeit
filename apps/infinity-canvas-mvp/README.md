@@ -10,7 +10,7 @@ From this directory, start any static HTTP server (the browser fetches the JSON 
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/apps/infinity-canvas-mvp/ when serving from the repository root, or http://localhost:8000/ when serving this directory.
+Open http://localhost:8000/apps/infinity-canvas-mvp/ when serving from the repository root, or http://localhost:8000/ when serving this directory. Use **Import WorldSnapshot** and select `data/asterion-axis-demo.v1.json` to try the X/Y variable selectors.
 
 ## Test
 
@@ -27,6 +27,7 @@ node --test apps/infinity-canvas-mvp/tests/*.test.js
 - Imports and exports JSON while preserving unknown document/object properties.
 - Imports read-only WorldSnapshots and displays their 2D grid.
 - Projects numeric entity variables onto selectable X/Y axes with deterministic linear scaling; missing values are counted.
+- Includes a fictional ASTERION WorldSnapshot fixture to try the variable projection.
 - Includes a keyboard-accessible object list and non-colour type labels.
 - Uses no runtime dependency and makes no network requests except loading its local fixture.
 
