@@ -34,8 +34,8 @@ function motionModel() {
     id: "constant_acceleration",
     dt: 1,
     rules: [
-      { id: "update-position", target: "x", expressionAst: ast("x + (v + a * dt) * dt") },
-      { id: "update-velocity", target: "v", expressionAst: ast("v + a * dt") }
+      { id: "update_position", target: "x", expressionAst: ast("x + (v + a * dt) * dt") },
+      { id: "update_velocity", target: "v", expressionAst: ast("v + a * dt") }
     ]
   };
 }
@@ -72,7 +72,7 @@ test("supports repeated ticks and deterministic replay from the same initial sta
 test("emits stable event IDs and time-indexed causal edges", () => {
   const result = stepCausalState(world(), motionModel());
   assert.equal(result.events.length, 2);
-  assert.equal(result.events[0].eventId, "asterion:1:update-position");
+  assert.equal(result.events[0].eventId, "asterion:1:update_position");
   assert.ok(result.causalEdges.some(edge =>
     edge.from.variableId === "v" && edge.from.tick === 0
     && edge.to.variableId === "x" && edge.to.tick === 1
@@ -84,7 +84,7 @@ test("rejects dimensionally invalid rules without partially changing state", () 
   const model = {
     id: "invalid_model",
     dt: 1,
-    rules: [{ id: "bad-position", target: "x", expressionAst: ast("x + v") }]
+    rules: [{ id: "bad_position", target: "x", expressionAst: ast("x + v") }]
   };
   const result = stepCausalState(state, model);
   assert.equal(result.valid, false);
@@ -95,7 +95,7 @@ test("rejects dimensionally invalid rules without partially changing state", () 
 
 test("rejects duplicate rule targets to avoid order-dependent overwrites", () => {
   const model = motionModel();
-  model.rules.push({ id: "second-position", target: "x", expressionAst: ast("x + 1") });
+  model.rules.push({ id: "second_position", target: "x", expressionAst: ast("x + 1") });
   const result = stepCausalState(world(), model);
   assert.equal(result.valid, false);
   assert.ok(result.errors.some(error => error.includes("Only one rule")));
@@ -126,7 +126,7 @@ test("fails atomically when a computed value overflows", () => {
   const model = {
     id: "overflow_model",
     dt: 2,
-    rules: [{ id: "update-velocity", target: "v", expressionAst: ast("v + a * dt") }]
+    rules: [{ id: "update_velocity", target: "v", expressionAst: ast("v + a * dt") }]
   };
   const result = stepCausalState(state, model);
   assert.equal(result.valid, false);
