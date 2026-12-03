@@ -18,7 +18,7 @@ Separate five layers:
 4. **Validation evidence:** dimensional checks, reference calculations, property tests, symbolic equivalence or formal proof.
 5. **Presentation and learning:** human-readable derivation, visual variable mapping, quest and feedback.
 
-The formula record is data. The validator does not parse the equation string, generate executable code, or prove the derivation.
+The formula record is data. The registry index stores stable formula IDs and relative paths; a host resolves those files and passes the resulting records to the validator. The validator does not read files, access the network, parse the equation string, generate executable code, or prove the derivation.
 
 ## Formula status and verification ladder
 
@@ -64,7 +64,7 @@ The record distinguishes the scalar magnitude from the vector implementation tha
 
 - `compareDimensions(lhs, rhs)`
 - `validateFormulaSpec(spec)`
-- `validateFormulaRegistry(registry)`
+- `validateFormulaRegistry(registryIndex, resolvedFormulaSpecs)`
 
 All functions are deterministic, side-effect-free and do not mutate inputs. They do not load modules, access the network, write files, or execute formula text.
 
