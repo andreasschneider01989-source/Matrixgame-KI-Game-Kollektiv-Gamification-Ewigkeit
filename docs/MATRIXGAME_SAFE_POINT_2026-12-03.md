@@ -78,9 +78,9 @@ A green CI run does not mean the branch is merged or production-ready. Browser i
 ## Evidence log
 
 - Parent commit: `5b7685e7a20684a09e5f8d01723803de8804faba`.
-- Baseline test: **5 Safe Point checks passed** as part of the complete **99/99** Node 22 test suite. [Formula Contract Validation run #47077011449](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077011449) passed, including browser entrypoint syntax check.
-- [Infinity Canvas MVP run #47077011518](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077011518) passed its model smoke test.
-- Tested head commit: `e0f5fc29224690e94d37d883feca840abcef591b`.
+- Baseline test: **5 Safe Point checks passed** as part of the complete **99/99** Node 22 test suite. [Formula Contract Validation run #47077107746](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077107746) passed **99/99** tests, including browser entrypoint syntax check.
+- [Infinity Canvas MVP run #47077107840](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077107840) passed its model smoke test.
+- Latest tested head commit: `e14670da43ec1c3be349dc68a83afdefa9b9e4c7` (includes the documentation and roadmap updates; test/source tree unchanged from the initial validated code commit `e0f5fc29224690e94d37d883feca840abcef591b`).
 - Browser/manual verification: pending.
 - Browser/manual interaction verification: pending.
 - Human review and merge: pending.
