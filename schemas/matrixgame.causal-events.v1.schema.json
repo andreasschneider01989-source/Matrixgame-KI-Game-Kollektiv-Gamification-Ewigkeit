@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/matrixgame.causal-events.v1.schema.json",
+  "title": "Matrixgame Causal Events and Edges v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["events", "causalEdges"],
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["eventId", "tick", "time", "modelId", "ruleId", "target", "before", "after", "delta", "causes", "dt"],
+        "properties": {
+          "eventId": { "type": "string" },
+          "tick": { "type": "integer", "minimum": 1 },
+          "time": { "type": "number" },
+          "modelId": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "target": { "type": "string" },
+          "before": { "type": "number" },
+          "after": { "type": "number" },
+          "delta": { "type": "number" },
+          "dt": { "type": "number", "exclusiveMinimum": 0 },
+          "causes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["variableId", "sourceTick", "value"],
+              "properties": {
+                "variableId": { "type": "string" },
+                "sourceTick": { "type": "integer", "minimum": 0 },
+                "value": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "causalEdges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "ruleId", "eventId"],
+        "properties": {
+          "from": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["variableId", "tick"],
+            "properties": {
+              "variableId": { "type": "string" },
+              "tick": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "to": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["variableId", "tick"],
+            "properties": {
+              "variableId": { "type": "string" },
+              "tick": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "ruleId": { "type": "string" },
+          "eventId": { "type": "string" }
+        }
+      }
+    }
+  }
+}
