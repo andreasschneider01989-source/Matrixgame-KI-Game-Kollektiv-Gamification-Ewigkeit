@@ -54,6 +54,17 @@ test("rejects unknown symbols and non-integer dimensional exponents", () => {
   assert.equal(inferExpressionDimensions(parse("r ^ 0.5"), dimensions).valid, false);
 });
 
+test("dimension inference enforces resource limits and does not invoke getters", () => {
+  const deepAst = { type: "number", value: 1 };
+  let nested = deepAst;
+  for (let index = 0; index < 40; index += 1) nested = { type: "unary", operator: "-", argument: nested };
+  assert.equal(inferExpressionDimensions(nested, {}, { maxDepth: 8 }).valid, false);
+  let getterCalled = false;
+  const symbols = Object.defineProperty({}, "r", { get() { getterCalled = true; return dimensions.r; } });
+  assert.equal(inferExpressionDimensions(parse("r"), symbols).valid, false);
+  assert.equal(getterCalled, false);
+});
+
 test("evaluates numeric expressions without JavaScript eval", () => {
   const ast = parse("G * m1 * m2 / r^2");
   const result = evaluateMathAst(ast, { G: 1, m1: 2, m2: 3, r: 2 });
