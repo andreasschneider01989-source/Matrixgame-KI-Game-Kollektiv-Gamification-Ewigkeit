@@ -70,3 +70,10 @@ export function gravitationalAcceleration(muM3PerS2, radiusM) {
   finitePositive(radiusM, "radiusM");
   return muM3PerS2 / (radiusM * radiusM);
 }
+
+/** Ideal two-body Kepler period for relative semimajor axis a and combined mu. */
+export function keplerPeriodSeconds(combinedMuM3PerS2, semiMajorAxisM) {
+  finitePositive(combinedMuM3PerS2, "combinedMuM3PerS2");
+  finitePositive(semiMajorAxisM, "semiMajorAxisM");
+  return 2 * Math.PI * Math.sqrt((semiMajorAxisM ** 3) / combinedMuM3PerS2);
+}
