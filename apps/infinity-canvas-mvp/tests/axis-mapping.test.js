@@ -58,3 +58,15 @@ test("projection does not mutate canonical snapshot", () => {
   projectSnapshotVariables(snapshot, { xVariable: "energy", yVariable: "motivation" }, 400, 300);
   assert.deepEqual(snapshot, before);
 });
+
+test("uses declared variable names and units without guessing units", () => {
+  const described = {
+    ...snapshot,
+    variableDescriptors: [{ id: "energy", name: "Energy", unit: "J" }]
+  };
+  const energy = discoverNumericVariables(described).find(item => item.id === "energy");
+  assert.equal(energy.name, "Energy");
+  assert.equal(energy.unit, "J");
+  const motivation = discoverNumericVariables(described).find(item => item.id === "motivation");
+  assert.equal(motivation.unit, "");
+});
