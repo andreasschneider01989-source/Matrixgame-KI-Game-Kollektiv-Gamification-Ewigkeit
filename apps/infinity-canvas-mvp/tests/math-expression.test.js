@@ -37,10 +37,13 @@ test("infers matching SI dimensions for the Newtonian force equation", () => {
   assert.deepEqual(result.dimension, dimensions.F);
 });
 
-test("rejects addition of incompatible physical dimensions", () => {
+test("rejects addition and equation sides with incompatible physical dimensions", () => {
   const result = inferExpressionDimensions(parse("r + t"), dimensions);
   assert.equal(result.valid, false);
   assert.ok(result.errors.some(error => error.includes("matching dimensions")));
+  const equation = inferExpressionDimensions(parse("r = t"), dimensions);
+  assert.equal(equation.valid, false);
+  assert.ok(equation.errors.some(error => error.includes("incompatible dimensions")));
 });
 
 test("derives dimensions through multiplication, division and integer powers", () => {
