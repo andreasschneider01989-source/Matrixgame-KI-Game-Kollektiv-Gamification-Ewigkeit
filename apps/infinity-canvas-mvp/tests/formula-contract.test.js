@@ -71,8 +71,11 @@ test("rejects unsupported epistemic and validation statuses", () => {
 });
 
 test("registry rejects duplicate formula ids and invalid members", () => {
-  const registry = { schemaVersion: "matrixgame.formula-registry.v1", formulas: [force, structuredClone(force)] };
-  const result = validateFormulaRegistry(registry);
+  const registry = { schemaVersion: "matrixgame.formula-registry.v1", entries: [
+    { id: force.formula.id, path: "./newtonian-gravity.formula.json" },
+    { id: force.formula.id, path: "./duplicate.json" }
+  ] };
+  const result = validateFormulaRegistry(registry, [force]);
   assert.equal(result.valid, false);
   assert.ok(result.errors.some(item => item.includes("Duplicate formula id")));
 });
