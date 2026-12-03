@@ -23,7 +23,7 @@ export function gravitationalForceOnB(bodyA, bodyB, gravitationalConstant = DEFA
   const displacement = vectorDifference(bodyA.positionM, bodyB.positionM);
   const r2 = magnitudeSquared(displacement);
   if (!Number.isFinite(r2) || r2 <= 0) throw new RangeError("Gravitational force is undefined for coincident or invalid positions.");
-  const scale = gravitationalConstant * bodyA.massKg * bodyB.massKg / (r2 * Math.sqrt(r2));
+  const scale = -gravitationalConstant * bodyA.massKg * bodyB.massKg / (r2 * Math.sqrt(r2));
   return { x: displacement.x * scale, y: displacement.y * scale, z: displacement.z * scale };
 }
 
