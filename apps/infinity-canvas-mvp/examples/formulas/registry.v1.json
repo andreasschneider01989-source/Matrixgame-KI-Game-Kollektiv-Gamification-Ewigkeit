@@ -2,11 +2,14 @@
   "schemaVersion": "matrixgame.formula-registry.v1",
   "registryVersion": "0.1.0",
   "description": "Curated, machine-readable formula specifications used by Matrixgame research prototypes.",
-  "formulas": [
-    "./newtonian-gravity.formula.json"
-  ],
   "notes": [
     "Registry paths are declarative references; this file does not load or execute formula expressions.",
     "Formula validation status is tracked per formula record."
+  ],
+  "entries": [
+    {
+      "id": "physics.newton.gravity.force",
+      "path": "./newtonian-gravity.formula.json"
+    }
   ]
 }
