@@ -120,21 +120,48 @@ export function validateFormulaSpec(spec) {
   return { valid: errors.length === 0, errors, warnings, dimensional };
 }
 
-/** Validate a registry and reject duplicate formula identifiers. */
-export function validateFormulaRegistry(registry) {
-  if (!isRecord(registry) || registry.schemaVersion !== "matrixgame.formula-registry.v1" || !Array.isArray(registry.formulas)) {
-    return { valid: false, errors: ["Registry must use matrixgame.formula-registry.v1 and contain a formulas array."], results: [] };
+/** Validate a registry index against formula specs already resolved by the caller. No file or network access occurs. */
+export function validateFormulaRegistry(registry, resolvedFormulaSpecs = []) {
+  if (!isRecord(registry) || registry.schemaVersion !== "matrixgame.formula-registry.v1" || !Array.isArray(registry.entries)) {
+    return { valid: false, errors: ["Registry must use matrixgame.formula-registry.v1 and contain an entries array."], results: [] };
   }
-  const ids = new Set();
+  if (!Array.isArray(resolvedFormulaSpecs)) {
+    return { valid: false, errors: ["resolvedFormulaSpecs must be an array supplied by the caller."], results: [] };
+  }
   const errors = [];
-  const results = registry.formulas.map(spec => {
-    const result = validateFormulaSpec(spec);
-    if (spec?.formula?.id) {
-      if (ids.has(spec.formula.id)) errors.push("Duplicate formula id: " + spec.formula.id);
-      ids.add(spec.formula.id);
+  const entries = new Map();
+  for (const entry of registry.entries) {
+    if (!isRecord(entry) || typeof entry.id !== "string" || !ID_PATTERN.test(entry.id)
+        || typeof entry.path !== "string" || !entry.path.trim()) {
+      errors.push("Each registry entry needs a stable id and a non-empty path.");
+      continue;
     }
-    if (!result.valid) errors.push(...result.errors.map(error => (spec?.formula?.id ?? "unknown") + ": " + error));
-    return { id: spec?.formula?.id ?? null, ...result };
-  });
+    if (entries.has(entry.id)) errors.push("Duplicate formula id: " + entry.id);
+    entries.set(entry.id, entry.path);
+  }
+  const specsById = new Map();
+  for (const spec of resolvedFormulaSpecs) {
+    const id = spec?.formula?.id;
+    if (typeof id !== "string") {
+      errors.push("Resolved formula spec is missing formula.id.");
+      continue;
+    }
+    if (specsById.has(id)) errors.push("Duplicate resolved formula spec: " + id);
+    specsById.set(id, spec);
+  }
+  const results = [];
+  for (const [id] of entries) {
+    const spec = specsById.get(id);
+    if (!spec) {
+      errors.push("Registry entry has no resolved formula spec: " + id);
+      continue;
+    }
+    const result = validateFormulaSpec(spec);
+    results.push({ id, ...result });
+    if (!result.valid) errors.push(...result.errors.map(error => id + ": " + error));
+  }
+  for (const id of specsById.keys()) {
+    if (!entries.has(id)) errors.push("Resolved formula spec is not listed in registry: " + id);
+  }
   return { valid: errors.length === 0, errors, results };
 }
