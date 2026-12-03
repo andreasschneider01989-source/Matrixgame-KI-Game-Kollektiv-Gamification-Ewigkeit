@@ -12,6 +12,7 @@ on:
       - "apps/infinity-canvas-mvp/index.html"
       - "apps/infinity-canvas-mvp/tests/causal-graph-adapter.test.js"
       - "apps/infinity-canvas-mvp/tests/causal-graph-view.test.js"
+      - "apps/infinity-canvas-mvp/tests/safe-point-baseline.test.js"
       - "apps/infinity-canvas-mvp/modules/causal-graph-adapter.module.json"
       - "apps/infinity-canvas-mvp/modules/causal-graph-view.module.json"
       - "schemas/matrixgame.causal-graph.v1.schema.json"
