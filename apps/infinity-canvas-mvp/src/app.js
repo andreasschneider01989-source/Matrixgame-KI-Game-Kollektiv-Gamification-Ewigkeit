@@ -3,6 +3,8 @@ import { adaptWorldSnapshot } from "./world-snapshot-adapter.js";
 import { createWorldGridRenderPlan } from "./world-snapshot-grid.js";
 import { findTacticalRoute } from "./tactical-grid-planner.js";
 import { discoverNumericVariables, projectSnapshotVariables } from "./axis-mapping.js";
+import { buildCausalGraph, toAxisMappingSnapshot } from "./causal-graph-adapter.js";
+import { buildCausalGraphRenderPlan } from "./causal-graph-view.js";
 
 const canvas = document.querySelector("#world");
 const ctx = canvas.getContext("2d");
@@ -16,6 +18,10 @@ let camera = { x: innerWidth / 2, y: innerHeight / 2, zoom: 1 };
 let selectedId = null;
 let drag = null;
 let visibleObjects = [];
+let causalGraph = null;
+let causalGraphMaxTick = Number.MAX_SAFE_INTEGER;
+let selectedCausalNodeId = null;
+let visibleCausalPlan = null;
 
 function resize() {
   const dpr = Math.max(1, window.devicePixelRatio || 1);
@@ -44,6 +50,7 @@ function draw() {
     ctx.fillStyle="#9fb4ce"; ctx.font="11px system-ui"; ctx.fillText(r.label || "", (p.x+q.x)/2+5,(p.y+q.y)/2-5);
   }
   visibleObjects = searchObjects(doc, search.value);
+  drawCausalGraphLayer();
   for (const o of visibleObjects) {
     const p=toScreen(o), radius=Math.max(7,13*camera.zoom);
     if(p.x < -180 || p.y < -80 || p.x>w+180 || p.y>h+80) continue;
@@ -57,6 +64,130 @@ function draw() {
   document.querySelector("#count").textContent=visibleObjects.length+" / "+doc.objects.length+" objects";
   renderList();
 }
+function drawCausalGraphLayer() {
+  if (!causalGraph) { visibleCausalPlan = null; return; }
+  visibleCausalPlan = buildCausalGraphRenderPlan(causalGraph, {
+    minTick: 0,
+    maxTick: causalGraphMaxTick,
+    originX: 80,
+    originY: 40
+  });
+  const byId = new Map(visibleCausalPlan.nodes.map(node => [node.id, node]));
+  ctx.save();
+  ctx.lineWidth = 2;
+  for (const edge of visibleCausalPlan.edges) {
+    const source = byId.get(edge.sourceNodeId);
+    const target = byId.get(edge.targetNodeId);
+    if (!source || !target) continue;
+    const a = toScreen(source), b = toScreen(target);
+    ctx.strokeStyle = "rgba(246,200,95,.62)";
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  }
+  for (const node of visibleCausalPlan.nodes) {
+    const p = toScreen(node);
+    const width = Math.max(100, 150 * camera.zoom);
+    const height = Math.max(34, 42 * camera.zoom);
+    if (p.x < -width || p.y < -height || p.x > canvas.clientWidth + width || p.y > canvas.clientHeight + height) continue;
+    ctx.fillStyle = node.id === selectedCausalNodeId ? "#73551c" : "#26384d";
+    ctx.strokeStyle = node.id === selectedCausalNodeId ? "#fff0b0" : "#f6c85f";
+    ctx.lineWidth = node.id === selectedCausalNodeId ? 3 : 1.5;
+    ctx.beginPath();
+    ctx.roundRect(p.x - width / 2, p.y - height / 2, width, height, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#fff4d1";
+    ctx.font = "11px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText(node.label, p.x, p.y + 4);
+  }
+  ctx.restore();
+}
+
+function renderCausalControls() {
+  const panel = document.querySelector("#causal-controls");
+  panel.replaceChildren();
+  if (!causalGraph) {
+    panel.textContent = "No causal trace imported.";
+    return;
+  }
+  const heading = document.createElement("p");
+  heading.textContent = causalGraph.nodeCount + " nodes · " + causalGraph.edgeCount
+    + " declared dependencies · ticks 0–" + (causalGraph.tickRange?.max ?? 0);
+  panel.append(heading);
+  const label = document.createElement("label");
+  label.textContent = "Visible through tick " + causalGraphMaxTick;
+  label.style.display = "block";
+  const slider = document.createElement("input");
+  slider.type = "range";
+  slider.min = "0";
+  slider.max = String(causalGraph.tickRange?.max ?? 0);
+  slider.step = "1";
+  slider.value = String(Math.min(causalGraphMaxTick, Number(slider.max)));
+  slider.disabled = Number(slider.max) === 0;
+  slider.style.width = "100%";
+  slider.addEventListener("input", () => {
+    causalGraphMaxTick = Number(slider.value);
+    label.textContent = "Visible through tick " + causalGraphMaxTick;
+    draw();
+  });
+  label.append(slider);
+  panel.append(label);
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.className = "object-row";
+  clear.textContent = "Remove causal overlay";
+  clear.addEventListener("click", () => {
+    causalGraph = null;
+    selectedCausalNodeId = null;
+    causalGraphMaxTick = Number.MAX_SAFE_INTEGER;
+    panel.replaceChildren();
+    panel.textContent = "No causal trace imported.";
+    inspector.textContent = "Select an object to inspect it.";
+    status.textContent = "Causal graph overlay removed; canvas document unchanged.";
+    draw();
+  });
+  panel.append(clear);
+}
+
+function selectCausalNode(id) {
+  const node = causalGraph?.nodes.find(item => item.id === id);
+  if (!node) return;
+  selectedId = null;
+  selectedCausalNodeId = id;
+  inspector.replaceChildren();
+  const heading = document.createElement("h3");
+  heading.textContent = node.variableId + " · tick " + node.tick;
+  inspector.append(heading);
+  for (const [key, value] of Object.entries(node)) {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = key + ": ";
+    const span = document.createElement("span");
+    span.textContent = Array.isArray(value) ? value.join(", ") : String(value);
+    p.append(strong, span);
+    inspector.append(p);
+  }
+  const related = causalGraph.edges.filter(edge =>
+    edge.sourceNodeId === node.id || edge.targetNodeId === node.id);
+  const edgeHeading = document.createElement("h4");
+  edgeHeading.textContent = "Declared dependencies (" + related.length + ")";
+  inspector.append(edgeHeading);
+  for (const edge of related) {
+    const p = document.createElement("p");
+    p.textContent = edge.sourceNodeId + " → " + edge.targetNodeId
+      + " · rule " + edge.ruleId + " · event " + edge.eventId;
+    inspector.append(p);
+  }
+  const note = document.createElement("small");
+  note.textContent = "Graph edges represent declared computational inputs, not proof of empirical real-world causation. The imported trace and canonical simulation state remain unchanged.";
+  inspector.append(note);
+  renderVariableAxisInspector(toAxisMappingSnapshot(causalGraph));
+  draw();
+}
+
 function renderList() {
   objectList.replaceChildren();
   for (const o of visibleObjects) {
@@ -378,7 +509,7 @@ function renderVariableAxisInspector(snapshot) {
 }
 
 function select(id) {
-  selectedId=id; const o=doc.objects.find(x=>x.id===id);
+  selectedId=id; selectedCausalNodeId=null; const o=doc.objects.find(x=>x.id===id);
   inspector.replaceChildren();
   if(!o){ inspector.textContent="Select an object to inspect it."; draw(); return; }
   const h=document.createElement("h3"); h.textContent=o.title; inspector.append(h);
@@ -409,8 +540,14 @@ function screenToWorld(x,y){return {x:(x-camera.x)/camera.zoom,y:(y-camera.y)/ca
 canvas.addEventListener("pointerdown",e=>{
   canvas.setPointerCapture(e.pointerId);
   const rect=canvas.getBoundingClientRect(), x=e.clientX-rect.left,y=e.clientY-rect.top;
+  const graphHit = [...(visibleCausalPlan?.nodes ?? [])].reverse().find(node => {
+    const p = toScreen(node);
+    return Math.abs(p.x - x) <= Math.max(54, 75 * camera.zoom)
+      && Math.abs(p.y - y) <= Math.max(20, 21 * camera.zoom);
+  });
   const hit=[...visibleObjects].reverse().find(o=>{const p=toScreen(o);return Math.hypot(p.x-x,p.y-y)<Math.max(16,20*camera.zoom);});
-  if(hit){select(hit.id);drag={kind:"object",id:hit.id,lastX:x,lastY:y};}
+  if (graphHit) { selectCausalNode(graphHit.id); drag=null; }
+  else if(hit){select(hit.id);drag={kind:"object",id:hit.id,lastX:x,lastY:y};}
   else drag={kind:"pan",lastX:x,lastY:y};
 });
 canvas.addEventListener("pointermove",e=>{
@@ -437,6 +574,23 @@ document.querySelector("#file").addEventListener("change",async e=>{
   e.target.value="";
 });
 document.querySelector("#load-snapshot").addEventListener("click",()=>document.querySelector("#snapshot-file").click());
+document.querySelector("#load-causal").addEventListener("click",()=>document.querySelector("#causal-file").click());
+document.querySelector("#causal-file").addEventListener("change",async e=>{
+  const file=e.target.files?.[0]; if(!file)return;
+  try {
+    const parsed=JSON.parse(await file.text());
+    const nextGraph=buildCausalGraph(parsed);
+    causalGraph=nextGraph;
+    causalGraphMaxTick=nextGraph.tickRange?.max ?? 0;
+    selectedCausalNodeId=null;
+    renderCausalControls();
+    status.textContent="Imported causal trace · "+nextGraph.nodeCount+" nodes · "+nextGraph.edgeCount+" dependencies · read-only overlay.";
+    draw();
+  } catch(error) {
+    status.textContent="Causal trace rejected: "+error.message;
+  }
+  e.target.value="";
+});
 document.querySelector("#snapshot-file").addEventListener("change",async e=>{
   const f=e.target.files?.[0];if(!f)return;
   try{const snapshot=JSON.parse(await f.text());setDocument(adaptWorldSnapshot(snapshot));status.textContent="Imported read-only WorldSnapshot: "+snapshot.snapshotId;}
@@ -446,4 +600,5 @@ document.querySelector("#snapshot-file").addEventListener("change",async e=>{
 document.querySelector("#reset").addEventListener("click",async()=>{camera={x:innerWidth/2,y:innerHeight/2,zoom:1};await loadFixture();draw();});
 window.addEventListener("resize",resize);
 window.addEventListener("keydown",e=>{if(e.key==="Escape")select(null);if((e.key==="+"||e.key==="=")&&!e.target.matches("input")){camera.zoom=Math.min(4,camera.zoom*1.15);draw();}if(e.key==="-"&&!e.target.matches("input")){camera.zoom=Math.max(.15,camera.zoom/1.15);draw();}});
+renderCausalControls();
 loadFixture().then(resize).catch(e=>{status.textContent=e.message;});
