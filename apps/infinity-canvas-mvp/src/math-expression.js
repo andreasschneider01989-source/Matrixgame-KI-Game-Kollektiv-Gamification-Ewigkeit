@@ -239,7 +239,13 @@ function evaluateNode(node, scope, depth, budget) {
   if (!isRecord(node)) fail("Malformed AST node.");
   if (node.type === "number" && Number.isFinite(node.value)) return node.value;
   if (node.type === "symbol") {
-    const value = scope instanceof Map ? scope.get(node.name) : scope?.[node.name];
+    let value;
+    if (scope instanceof Map) {
+      value = scope.get(node.name);
+    } else if (isRecord(scope)) {
+      const descriptor = Object.getOwnPropertyDescriptor(scope, node.name);
+      value = descriptor && Object.hasOwn(descriptor, "value") ? descriptor.value : undefined;
+    }
     if (typeof value !== "number" || !Number.isFinite(value)) fail("Missing or non-finite numeric value for symbol: " + node.name);
     return value;
   }
@@ -264,7 +270,9 @@ function evaluateNode(node, scope, depth, budget) {
   if (node.type === "equation") {
     const left = evaluateNode(node.left, scope, depth + 1, budget);
     const right = evaluateNode(node.right, scope, depth + 1, budget);
-    return { left, right, residual: left - right, matches: Object.is(left, right) };
+    const residual = left - right;
+    const tolerance = budget.tolerance;
+    return { left, right, residual, matches: Math.abs(residual) <= tolerance * Math.max(1, Math.abs(left), Math.abs(right)) };
   }
   fail("Unsupported or malformed AST node type.");
 }
@@ -273,11 +281,13 @@ function evaluateNode(node, scope, depth, budget) {
 export function evaluateMathAst(ast, scope = {}, limits = {}) {
   const maxNodes = limits.maxNodes ?? DEFAULT_LIMITS.maxNodes;
   const maxDepth = limits.maxDepth ?? DEFAULT_LIMITS.maxDepth;
-  if (!Number.isInteger(maxNodes) || !Number.isInteger(maxDepth) || maxNodes < 1 || maxDepth < 1) {
-    return { valid: false, value: null, errors: ["Evaluation limits must be positive integers."] };
+  const tolerance = limits.tolerance ?? 1e-12;
+  if (!Number.isInteger(maxNodes) || !Number.isInteger(maxDepth) || maxNodes < 1 || maxDepth < 1
+      || typeof tolerance !== "number" || !Number.isFinite(tolerance) || tolerance < 0) {
+    return { valid: false, value: null, errors: ["Evaluation limits and tolerance must be valid non-negative values."] };
   }
   try {
-    const value = evaluateNode(ast, scope, 0, { count: 0, maxNodes, maxDepth });
+    const value = evaluateNode(ast, scope, 0, { count: 0, maxNodes, maxDepth, tolerance });
     return { valid: true, value, errors: [] };
   } catch (error) {
     return { valid: false, value: null, errors: [error.message] };
