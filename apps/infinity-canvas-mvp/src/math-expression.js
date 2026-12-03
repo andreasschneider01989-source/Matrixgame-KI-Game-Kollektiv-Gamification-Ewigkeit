@@ -14,9 +14,11 @@ function isRecord(value) {
 }
 
 function isDimension(value) {
-  return isRecord(value)
-    && DIMENSION_KEYS.every(key => Number.isInteger(value[key]))
-    && Object.keys(value).every(key => DIMENSION_KEYS.includes(key));
+  if (!isRecord(value) || !Object.keys(value).every(key => DIMENSION_KEYS.includes(key))) return false;
+  return DIMENSION_KEYS.every(key => {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    return descriptor && Object.hasOwn(descriptor, "value") && Number.isInteger(descriptor.value);
+  });
 }
 
 function dimension(values = {}) {
