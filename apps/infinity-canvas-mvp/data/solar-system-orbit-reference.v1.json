@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "matrixgame.orbit-reference.v1",
+  "status": "REFERENCE_DATA",
+  "source": "JPL Solar System Dynamics Astrodynamic Parameters",
+  "sourceUrl": "https://ssd.jpl.nasa.gov/astro_par.html",
+  "models": [
+    {
+      "id": "earth-sun-ideal-two-body",
+      "description": "Idealized two-body Kepler reference using the sum of Sun and Earth gravitational parameters.",
+      "combinedMuM3PerS2": 1.3271283864171493e20,
+      "relativeSemiMajorAxisM": 149597870700,
+      "expectedPeriodDays": 365.25635,
+      "statusNote": "Reference calculation; real planetary ephemerides include perturbations from other bodies."
+    },
+    {
+      "id": "earth-moon-ideal-two-body",
+      "description": "Idealized Earth-Moon relative two-body estimate using combined gravitational parameters and rounded mean distance.",
+      "combinedMuM3PerS2": 4.03503235625e14,
+      "relativeSemiMajorAxisM": 384400000,
+      "expectedPeriodDays": 27.284606,
+      "comparisonReferenceSiderealMonthDays": 27.321661,
+      "statusNote": "The small difference is expected because the real Moon is also perturbed by the Sun and other bodies; mean distance is not a complete osculating orbital element set."
+    }
+  ],
+  "units": {
+    "combinedMuM3PerS2": "m^3/s^2",
+    "relativeSemiMajorAxisM": "m",
+    "expectedPeriodDays": "day"
+  }
+}
