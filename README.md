@@ -16,6 +16,12 @@ It brings together material developed over multiple iterations, including:
 
 Some concepts and architectural structures described in this documentation are goals for future development. They should not be interpreted as implemented or tested functionality unless the corresponding code is present and verified.
 
+## Living Development Continuity
+
+The operational roadmap for future human and AI-assisted development sessions is maintained in one place:
+
+- [Development Orchestration & Continuity](docs/DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — session-start reading order, priority and dependency map, autonomous execution boundaries, definition of done, and progress log. Future AI contributors should read this document before selecting work and refresh it after each completed development slice.
+
 ## Development Vision
 
 The long-term goal is to transform the most useful existing Java implementations, prototypes, and ideas into a modular, extensible, and maintainable simulation framework.
