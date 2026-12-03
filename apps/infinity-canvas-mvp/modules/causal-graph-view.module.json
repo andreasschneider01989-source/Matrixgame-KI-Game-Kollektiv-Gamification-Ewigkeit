@@ -50,7 +50,7 @@
   },
   "validation": {
     "testCommand": "node --test apps/infinity-canvas-mvp/tests/causal-graph-view.test.js",
-    "tested": false
+    "tested": true
   },
   "dependencies": [
     {
