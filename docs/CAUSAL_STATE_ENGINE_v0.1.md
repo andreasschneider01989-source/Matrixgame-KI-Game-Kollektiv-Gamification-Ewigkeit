@@ -1,6 +1,6 @@
 # Causal State Engine v0.1
 
-**Status:** additive prototype; CI execution pending.  
+**Status:** additive prototype; Node 22 CI PASS on 2026-12-03 (79/79 full-suite tests).  
 **Module ID:** `org.matrixgame.simulation.causal-state-engine`  
 **Entry point:** `apps/infinity-canvas-mvp/src/causal-state-engine.js`
 
@@ -72,7 +72,7 @@ From repository root:
 node --test apps/infinity-canvas-mvp/tests/causal-state-engine.test.js
 ```
 
-The dedicated tests cover time progression, semi-implicit Euler, simultaneous updates, deterministic replay, event IDs, causal edges, dimensional rejection, duplicate targets, invalid inputs, immutability, atomic overflow failure, getter-backed AST rejection and resource limits. CI must pass before this module is described as validated.
+The 12 dedicated tests cover time progression, semi-implicit Euler, simultaneous updates, deterministic replay, event IDs, causal edges, dimensional rejection, duplicate targets, invalid inputs, immutability, atomic overflow failure, getter-backed AST rejection, resource limits and schema JSON parsing. GitHub Actions run #21 passed the complete Infinity Canvas Node suite: 79 tests, 79 passed, 0 failed. Research artifact validation run #41 and Infinity Canvas MVP run #56 also passed. This validates the current test suite, not the scientific adequacy of every model using the engine.
 
 ## Reuse roadmap
 
