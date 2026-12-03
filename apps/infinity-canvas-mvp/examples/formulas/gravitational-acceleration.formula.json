@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "matrixgame.formula-spec.v1",
+  "formula": {
+    "id": "physics.newton.gravity.acceleration",
+    "name": "Newtonian gravitational acceleration",
+    "version": "0.1.0",
+    "domain": "classical-mechanics",
+    "epistemicStatus": "MODEL",
+    "expression": "g = mu / r^2",
+    "latex": "g = \\\\frac{\\\\mu}{r^2}",
+    "description": "Magnitude of gravitational acceleration outside an ideal spherical or point-mass source."
+  },
+  "variables": [
+    {
+      "symbol": "g",
+      "name": "gravitational acceleration",
+      "role": "output",
+      "unit": "m/s^2",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      }
+    },
+    {
+      "symbol": "mu",
+      "name": "standard gravitational parameter GM",
+      "role": "parameter",
+      "unit": "m^3/s^2",
+      "dimension": {
+        "M": 0,
+        "L": 3,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      }
+    },
+    {
+      "symbol": "r",
+      "name": "distance from source centre",
+      "role": "input",
+      "unit": "m",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      }
+    }
+  ],
+  "dimensionCheck": {
+    "lhs": {
+      "M": 0,
+      "L": 1,
+      "T": -2,
+      "I": 0,
+      "Theta": 0,
+      "N": 0,
+      "J": 0
+    },
+    "rhs": {
+      "M": 0,
+      "L": 1,
+      "T": -2,
+      "I": 0,
+      "Theta": 0,
+      "N": 0,
+      "J": 0
+    },
+    "method": "SI_BASE_DIMENSION_VECTOR"
+  },
+  "assumptions": [
+    "Spherically symmetric source or point-mass approximation",
+    "r is measured from the source centre and is non-zero"
+  ],
+  "validFor": [
+    "Exterior Newtonian gravitational field in the weak-field, low-speed regime"
+  ],
+  "limitations": [
+    "Does not model oblateness, rotation, local geology, tides or relativistic corrections"
+  ],
+  "derivation": [
+    {
+      "step": 1,
+      "kind": "law",
+      "statement": "Newton's inverse-square gravitational force gives F = G M m / r^2."
+    },
+    {
+      "step": 2,
+      "kind": "algebra",
+      "statement": "Divide by the test mass m and set mu = G M to obtain g = mu / r^2."
+    }
+  ],
+  "validation": {
+    "status": "NOT_RUN",
+    "levels": [],
+    "referenceCases": [
+      "earth-gravity-reference.v1.json"
+    ]
+  },
+  "provenance": {
+    "sources": [
+      "https://ssd.jpl.nasa.gov/astro_par.html"
+    ],
+    "notes": "Structured model specification. This record is not a symbolic or formal proof."
+  }
+}
