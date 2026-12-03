@@ -39,7 +39,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Forschung und konkrete Artefakte
 
-- [Formula Registry and Validation v0.1](MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md) — versionierte Formelspezifikationen, SI-Dimensionsprüfung und abgestufte Validierungsnachweise.
+- [Newtonian Gravity Validation v0.1](NEWTONIAN_GRAVITY_VALIDATION.md) — Gravitationskräfte, SI-Referenzwerte und idealisierte Bahnperioden.\n- [Formula Registry and Validation v0.1](MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md) — versionierte Formelspezifikationen, SI-Dimensionsprüfung und abgestufte Validierungsnachweise.
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
