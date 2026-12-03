@@ -28,8 +28,13 @@ node --test apps/infinity-canvas-mvp/tests/*.test.js
 - Imports read-only WorldSnapshots and displays their 2D grid.
 - Projects numeric entity variables onto selectable X/Y axes with deterministic linear scaling; missing values are counted.
 - Includes a fictional ASTERION WorldSnapshot fixture to try the variable projection.
+- Defines a reusable module manifest contract, compatibility checker and explicit capability allowlist helper.
 - Includes a keyboard-accessible object list and non-colour type labels.
 - Uses no runtime dependency and makes no network requests except loading its local fixture.
+
+## Reusable modules
+
+See `../../docs/MATRIXGAME_REUSABLE_MODULE_STANDARD_v0.1.md` for the cross-game module contract. The Axis Mapping example manifest is `modules/axis-mapping.module.json`; its schema is `../../schemas/matrixgame.module-manifest.v1.schema.json`. The contract validator checks declarations only and never loads module code.
 
 ## Boundaries
 
