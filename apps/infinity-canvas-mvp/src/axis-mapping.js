@@ -22,7 +22,7 @@ export function discoverNumericVariables(snapshot) {
   }
   for (const entity of snapshot.entities) {
     for (const [key, value] of Object.entries(entity.variables ?? {})) {
-      if (typeof value !== "number") continue;
+      if (!Number.isFinite(value)) continue;
       if (!descriptors.has(key)) descriptors.set(key, {
         id: key, name: key, unit: "", description: "Unit variable (unit not declared)"
       });
@@ -30,13 +30,17 @@ export function discoverNumericVariables(snapshot) {
   }
   return [...descriptors.values()]
     .filter(descriptor => snapshot.entities.some(entity =>
-      typeof entity.variables?.[descriptor.id] === "number"))
+      Number.isFinite(entity.variables?.[descriptor.id])))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function extent(values) {
   if (!values.length) return null;
-  let min = Math.min(...values), max = Math.max(...values);
+  let min = Infinity, max = -Infinity;
+  for (const value of values) {
+    if (value < min) min = value;
+    if (value > max) max = value;
+  }
   if (min === max) {
     const delta = Math.max(Math.abs(min) * 0.05, 0.5);
     min -= delta;
