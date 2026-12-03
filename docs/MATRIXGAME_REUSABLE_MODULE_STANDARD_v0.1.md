@@ -46,7 +46,7 @@ A manifest is declarative, not authorization. The host must compare requested ca
 
 - Module versions use MAJOR.MINOR.PATCH.
 - The prototype core API range supports only `^MAJOR.MINOR.PATCH`.
-- A caret range accepts the same major version and a host version at least as new as the declared minor/patch baseline.
+- Caret compatibility follows SemVer: for a non-zero major, the host must remain on that major and meet the minimum version; for `^0.minor.patch`, the host must remain on that same zero-major minor line; for `^0.0.patch`, the host must remain on `0.0` and meet the patch baseline.
 - Breaking schema changes require a new schema identifier or a versioned migration.
 - Unknown extension fields should be namespaced (for example `x-matrixgame-...`) and preserved by adapters where feasible.
 
