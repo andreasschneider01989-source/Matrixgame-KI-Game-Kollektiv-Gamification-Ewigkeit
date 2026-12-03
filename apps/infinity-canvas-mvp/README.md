@@ -28,6 +28,7 @@ node --test apps/infinity-canvas-mvp/tests/*.test.js
 - Imports read-only WorldSnapshots and displays their 2D grid.
 - Projects numeric entity variables onto selectable X/Y axes with deterministic linear scaling; missing values are counted.
 - Converts Causal State Engine traces into time-indexed causal graph data and an Axis Mapping-compatible read-only snapshot.
+- Imports validated causal traces into a separate read-only graph overlay with tick filtering, node inspection and axis projection.
 - Includes a fictional ASTERION WorldSnapshot fixture to try the variable projection.
 - Defines a reusable module manifest contract, compatibility checker and explicit capability allowlist helper.
 - Includes a keyboard-accessible object list and non-colour type labels.
@@ -35,7 +36,7 @@ node --test apps/infinity-canvas-mvp/tests/*.test.js
 
 ## Causal graph adapter
 
-The renderer-neutral causal trace adapter is documented in `../../docs/CAUSAL_GRAPH_ADAPTER_v0.1.md`. Its ESM API is `src/causal-graph-adapter.js`; it validates event/edge consistency and produces a time-indexed graph plus an Axis Mapping-compatible read-only snapshot. It does not yet wire trace import into the Canvas UI.
+The renderer-neutral causal trace adapter is documented in `../../docs/CAUSAL_GRAPH_ADAPTER_v0.1.md`. Its ESM API is `src/causal-graph-adapter.js`; it validates event/edge consistency and produces a time-indexed graph plus an Axis Mapping-compatible read-only snapshot. The Canvas UI imports local JSON traces, filters by tick, renders nodes and declared dependencies, and exposes node provenance in the inspector. See `../../docs/CAUSAL_GRAPH_VIEW_v0.1.md`.
 
 ## Newtonian dynamics core
 
