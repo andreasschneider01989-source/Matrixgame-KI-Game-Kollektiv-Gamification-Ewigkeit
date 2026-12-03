@@ -31,7 +31,7 @@ function world() {
 
 function motionModel() {
   return {
-    id: "constant-acceleration",
+    id: "constant_acceleration",
     dt: 1,
     rules: [
       { id: "update-position", target: "x", expressionAst: ast("x + (v + a * dt) * dt") },
@@ -82,7 +82,7 @@ test("emits stable event IDs and time-indexed causal edges", () => {
 test("rejects dimensionally invalid rules without partially changing state", () => {
   const state = world();
   const model = {
-    id: "invalid-model",
+    id: "invalid_model",
     dt: 1,
     rules: [{ id: "bad-position", target: "x", expressionAst: ast("x + v") }]
   };
@@ -124,7 +124,7 @@ test("fails atomically when a computed value overflows", () => {
   const state = world();
   state.variables.find(item => item.id === "a").value = Number.MAX_VALUE;
   const model = {
-    id: "overflow-model",
+    id: "overflow_model",
     dt: 2,
     rules: [{ id: "update-velocity", target: "v", expressionAst: ast("v + a * dt") }]
   };
@@ -137,7 +137,7 @@ test("fails atomically when a computed value overflows", () => {
 test("rejects malformed or accessor-backed AST data without invoking getters", () => {
   let invoked = false;
   const unsafeAst = Object.defineProperty({}, "type", { get() { invoked = true; return "number"; } });
-  const model = { id: "unsafe-model", dt: 1, rules: [{ id: "unsafe", target: "x", expressionAst: unsafeAst }] };
+  const model = { id: "unsafe_model", dt: 1, rules: [{ id: "unsafe", target: "x", expressionAst: unsafeAst }] };
   const result = stepCausalState(world(), model);
   assert.equal(result.valid, false);
   assert.equal(invoked, false);
