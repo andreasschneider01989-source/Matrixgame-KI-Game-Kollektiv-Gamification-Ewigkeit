@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "matrixgame.formula-spec.v1",
+  "formula": {
+    "id": "physics.newton.gravity.force",
+    "name": "Newtonian gravitational force",
+    "version": "0.1.0",
+    "domain": "classical-mechanics",
+    "epistemicStatus": "MODEL",
+    "expression": "F = G * m1 * m2 / r^2",
+    "latex": "F = G \\frac{m_1 m_2}{r^2}",
+    "description": "Magnitude of the attractive Newtonian force between two point masses."
+  },
+  "variables": [
+    { "symbol": "F", "name": "force", "role": "output", "unit": "N", "dimension": { "M": 1, "L": 1, "T": -2, "I": 0, "Theta": 0, "N": 0, "J": 0 } },
+    { "symbol": "G", "name": "gravitational constant", "role": "constant", "unit": "m^3 kg^-1 s^-2", "dimension": { "M": -1, "L": 3, "T": -2, "I": 0, "Theta": 0, "N": 0, "J": 0 } },
+    { "symbol": "m1", "name": "mass 1", "role": "input", "unit": "kg", "dimension": { "M": 1, "L": 0, "T": 0, "I": 0, "Theta": 0, "N": 0, "J": 0 } },
+    { "symbol": "m2", "name": "mass 2", "role": "input", "unit": "kg", "dimension": { "M": 1, "L": 0, "T": 0, "I": 0, "Theta": 0, "N": 0, "J": 0 } },
+    { "symbol": "r", "name": "distance", "role": "input", "unit": "m", "dimension": { "M": 0, "L": 1, "T": 0, "I": 0, "Theta": 0, "N": 0, "J": 0 } }
+  ],
+  "dimensionCheck": {
+    "lhs": { "M": 1, "L": 1, "T": -2, "I": 0, "Theta": 0, "N": 0, "J": 0 },
+    "rhs": { "M": 1, "L": 1, "T": -2, "I": 0, "Theta": 0, "N": 0, "J": 0 },
+    "method": "SI_BASE_DIMENSION_VECTOR"
+  },
+  "assumptions": ["Two point masses", "Newtonian weak-field, low-speed approximation", "r is non-zero"],
+  "validFor": ["Classical gravity at non-relativistic speeds"],
+  "limitations": ["Not a relativistic gravity model", "Point-mass singularity at r = 0", "Force magnitude formula omits direction; vector implementation supplies attraction direction"],
+  "derivation": [
+    { "step": 1, "kind": "law", "statement": "Newton's universal gravitation law supplies the inverse-square magnitude." },
+    { "step": 2, "kind": "interpretation", "statement": "The vector implementation points along the line joining the masses toward the attracting body." }
+  ],
+  "validation": { "status": "NOT_RUN", "levels": [], "referenceCases": ["earth-gravity-reference.v1.json", "solar-system-orbit-reference.v1.json"] },
+  "provenance": { "sources": ["https://ssd.jpl.nasa.gov/astro_par.html"], "notes": "Formula record is a structured research artifact. The formula contract does not establish empirical truth or symbolic proof." }
+}
