@@ -16,6 +16,10 @@ It brings together material developed over multiple iterations, including:
 
 Some concepts and architectural structures described in this documentation are goals for future development. They should not be interpreted as implemented or tested functionality unless the corresponding code is present and verified.
 
+## Verified Safe Point Candidate
+
+A candidate integration checkpoint for the reusable Infinity Canvas research modules is documented in [Matrixgame Safe Point 2026-12-03](docs/MATRIXGAME_SAFE_POINT_2026-12-03.md). It is a feature-branch candidate, not yet merged into `main`; its status must be read together with the linked CI runs and dependency chain.
+
 ## Development Vision
 
 The long-term goal is to transform the most useful existing Java implementations, prototypes, and ideas into a modular, extensible, and maintainable simulation framework.
