@@ -54,3 +54,18 @@ The design lesson is to separate the authoritative simulation, agent API, strate
 4. Add a time scrubber over stored snapshots/events.
 5. Add an ASTERION fixture with explicit fictional physics parameters and a stable seed.
 6. Add agent action proposals with observation boundaries and deterministic resolution.
+
+
+## Upstream references
+
+These links are research references, not copied code or bundled dependencies:
+
+- Battle for Wesnoth: https://github.com/wesnoth/wesnoth
+- Freeciv: https://github.com/freeciv/freeciv
+- Mindustry: https://github.com/Anuken/Mindustry
+- OpenTTD: https://github.com/OpenTTD/OpenTTD
+- OpenSpiel: https://github.com/google-deepmind/open_spiel
+- PettingZoo: https://github.com/Farama-Foundation/PettingZoo
+- Mesa: https://github.com/mesa/mesa
+
+Before copying or adapting code, assets, maps, rulesets or data, review the exact upstream license and any asset/data-specific terms. This prototype currently contains original Matrixgame code only.
