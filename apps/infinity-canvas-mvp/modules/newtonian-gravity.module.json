@@ -9,9 +9,7 @@
   "compatibility": {
     "coreApi": "^0.1.0",
     "schemas": [
-      "matrixgame.newtonian-body.v1",
-      "matrixgame.gravity-reference.v1",
-      "matrixgame.orbit-reference.v1"
+      "matrixgame.newtonian-body.v1"
     ]
   },
   "entrypoint": {
