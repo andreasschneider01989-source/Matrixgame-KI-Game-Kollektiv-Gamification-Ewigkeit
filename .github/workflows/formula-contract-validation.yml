@@ -32,6 +32,7 @@ jobs:
             /schemas/
             /docs/INDEX.md
             /docs/MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md
+            /docs/SAFE_MATH_EXPRESSION_ENGINE_v0.1.md
             /docs/NEWTONIAN_GRAVITY_VALIDATION.md
           sparse-checkout-cone-mode: false
       - name: Set up Node.js
