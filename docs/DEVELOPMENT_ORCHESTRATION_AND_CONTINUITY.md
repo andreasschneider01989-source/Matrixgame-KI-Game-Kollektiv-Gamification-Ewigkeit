@@ -59,7 +59,7 @@ Within a priority, prefer work with high reuse, low risk, clear acceptance crite
 | P1 | [PR #177 — Causal Graph Canvas View](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177) | Open draft; Node 22 CI 94/94, syntax check and Canvas MVP workflow pass | Manual browser test still outstanding; preserve read-only overlay boundary |
 | P1 | [PR #180 — Safe Point baseline](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/180) | Open draft stacked on #177; Node 22 full suite 99/99, syntax check and Canvas MVP workflow pass | Browser interaction and human review remain outstanding; do not merge before parent chain |
 
-The PRs are stacked across several feature branches. **Do not assume the numeric PR order alone is the merge order.** Read each PR's base/head and parent dependency before changing branches. If any parent is not ready, work on independent docs/tests/fixtures rather than attempting an unsafe merge.
+The actual ancestry inspected on 2026-12-03 is: **PR #65 → #70 → #139 → #141 → #144 → #168 → #169 → #170 → #171 → #172 → #173 → #174 → #175 → #177 → #180**. Each link was verified from the child PR's base branch and SHA matching the parent PR's head SHA. PR #148 is a sibling experiment based on the tactical-grid branch (#144's head); it is not an ancestor of the current Safe Point. PR #181 was closed as a duplicate CI-fix branch; its sparse-checkout workflow change was applied directly to PR #65's feature branch. The previous PR #65 Python workflow failed before tests because checkout hit unrelated legacy filenames exceeding filesystem component limits. The replacement workflow passed independently on the matching fix branch in [run #47077402118](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077402118). **Do not assume the numeric PR order alone is the merge order.** Read each PR's base/head and parent dependency before changing branches. If any parent is not ready, work on independent docs/tests/fixtures rather than attempting an unsafe merge.
 
 ### Next reusable UI modules
 
@@ -134,6 +134,12 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 The candidate checkpoint is tracked in [`MATRIXGAME_SAFE_POINT_2026-12-03.md`](MATRIXGAME_SAFE_POINT_2026-12-03.md) and implemented by `apps/infinity-canvas-mvp/tests/safe-point-baseline.test.js`. It validates module manifest consistency, unique module IDs, entrypoint/test-file presence, dependency resolution, prototype permission boundaries, and schema parseability. The candidate is stacked on the causal graph Canvas branch and is not merged into `main` until the complete dependency chain is reviewed. A passing test run is necessary but does not replace browser testing or human review.
 
 ## 10. Progress log
+
+### Dependency DAG correction — 2026-12-03
+
+Verified exact parent chain for the Safe Point: #65 → #70 → #139 → #141 → #144 → #168 → #169 → #170 → #171 → #172 → #173 → #174 → #175 → #177 → #180. PR #148 is a sibling, not an ancestor. All these PRs remain open drafts at the time of inspection; no merge is claimed. The original PR #65 Python workflow failed at checkout due to unrelated overlong archive filenames. A sparse-checkout Python syntax workflow was applied to the #65 branch and independently passed on its companion branch in [run #47077402118](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47077402118).
+
+
 
 ### 2026-12-03 — Safe Point candidate CI verified
 
