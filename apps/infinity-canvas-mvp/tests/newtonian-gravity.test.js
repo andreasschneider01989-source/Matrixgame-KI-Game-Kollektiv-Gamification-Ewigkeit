@@ -17,6 +17,8 @@ test("pair force follows inverse-square magnitude and points toward source", () 
   const f = gravitationalForceOnB(a, b);
   close(f.x, -DEFAULT_GRAVITATIONAL_CONSTANT * 10 * 20 / 4);
   close(f.y, 0);
+  const farther = gravitationalForceOnB(a, { ...b, positionM: { x: 4, y: 0, z: 0 } });
+  close(Math.abs(f.x) / Math.abs(farther.x), 4);
 });
 
 test("pair force has equal and opposite reaction", () => {
