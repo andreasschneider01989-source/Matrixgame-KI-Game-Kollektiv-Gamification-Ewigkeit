@@ -30,7 +30,9 @@ The current foundation is a deliberately stacked sequence. The PRs are drafts an
 
 ## 3. Next integration task
 
-Issue #176 — **Import causal traces and inspect time-indexed causal graphs** — is the next user-visible Canvas task.
+Issue #176 — **Import causal traces and inspect time-indexed causal graphs** — is implemented in draft PR #177 and passes 94/94 Node 22 tests plus browser entrypoint syntax and Canvas MVP CI. It remains unmerged and stacked on PR #175.
+
+The next reusable UI modules are tracked separately: issue #178 (runtime keyboard/mouse action mapping) followed by issue #179 (contextual help and mission panel). The help panel must consume the action registry rather than maintain a duplicate shortcut list.
 
 Acceptance target:
 1. Import a local `matrixgame.causal-events.v1` JSON trace.
