@@ -4,7 +4,8 @@ import {
   DEFAULT_GRAVITATIONAL_CONSTANT,
   gravitationalAcceleration,
   gravitationalForceOnB,
-  applyNewtonianGravity
+  applyNewtonianGravity,
+  keplerPeriodSeconds
 } from "../src/newtonian-gravity.js";
 
 const close = (actual, expected, relative = 1e-10) =>
@@ -55,4 +56,22 @@ test("empty and single-body worlds remain valid", () => {
   assert.deepEqual(applyNewtonianGravity([]), []);
   const one = { id: "solo", massKg: 1, positionM: { x: 1, y: 2, z: 3 }, velocityMps: { x: 0, y: 0, z: 0 } };
   assert.equal(applyNewtonianGravity([one]).length, 1);
+});
+
+test("Earth-Sun ideal two-body period matches the sidereal-year scale", () => {
+  const sunMu = 1.3271244004127942e20;
+  const earthMu = 3.98600435507e14;
+  const semiMajorAxis = 149597870700;
+  const days = keplerPeriodSeconds(sunMu + earthMu, semiMajorAxis) / 86400;
+  close(days, 365.25635, 2e-7);
+});
+
+test("Earth-Moon ideal two-body period is a close but simplified lunar reference", () => {
+  const earthMu = 3.98600435507e14;
+  const moonMu = 4.902800118e12;
+  const meanDistance = 384400000;
+  const days = keplerPeriodSeconds(earthMu + moonMu, meanDistance) / 86400;
+  close(days, 27.284606, 2e-7);
+  assert.ok(Math.abs(days - 27.321661) / 27.321661 < 0.002,
+    "The idealized two-body result should remain within 0.2% of the sidereal-month reference.");
 });
