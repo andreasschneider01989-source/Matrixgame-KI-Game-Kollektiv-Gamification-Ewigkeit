@@ -43,6 +43,7 @@ export function buildCausalGraph(trace, options = {}) {
   }
 
   const nodes = new Map();
+  const seenEventIds = new Set();
   const expectedEdges = new Map();
 
   function addNode(variableId, tick, time, value, eventId) {
@@ -80,7 +81,7 @@ export function buildCausalGraph(trace, options = {}) {
     const delta = own(event, "delta");
     const causes = own(event, "causes");
 
-    if (typeof eventId !== "string" || !eventId.trim() || eventById.has(eventId)) {
+    if (typeof eventId !== "string" || !eventId.trim() || seenEventIds.has(eventId)) {
       fail("Causal event IDs must be unique non-empty strings.");
     }
     if (!Number.isSafeInteger(tick) || tick < 1 || !Number.isFinite(time)
@@ -93,6 +94,7 @@ export function buildCausalGraph(trace, options = {}) {
     }
     if (!Array.isArray(causes)) fail("Causal event causes must be an array.");
 
+    seenEventIds.add(eventId);
     const sourceTick = tick - 1;
     addNode(target, sourceTick, time - dt, before, eventId);
     addNode(target, tick, time, after, eventId);
