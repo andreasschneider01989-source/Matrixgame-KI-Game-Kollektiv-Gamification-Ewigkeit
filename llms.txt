@@ -2,6 +2,10 @@
 
 This repository is a changing collection of prototypes, proposals, research notes, and historical material, not one completed simulator. Read source files before making claims. See [Start here](00_START_HERE.md), the [documentation index](docs/INDEX.md), and the [AI reading guide](docs/AI_READING_GUIDE.md).
 
+## Development continuity
+
+- [Development Orchestration & Continuity](docs/DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md): mandatory session hand-off for AI coding agents; read first before continuing implementation. Includes priority order, dependency checks, execution policy, acceptance criteria and progress log.
+
 ## Entry points
 
 - [README](README.md): project status and direction.
