@@ -18,8 +18,17 @@ jobs:
   formula-contract:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout relevant project paths only
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /apps/infinity-canvas-mvp/
+            /.github/workflows/
+            /schemas/
+            /docs/INDEX.md
+            /docs/MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md
+            /docs/NEWTONIAN_GRAVITY_VALIDATION.md
+          sparse-checkout-cone-mode: false
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
