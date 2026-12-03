@@ -118,8 +118,11 @@ export function checkModuleCompatibility(manifest, hostApiVersion) {
   if (requiredVersion && hostVersion) {
     const [requiredMajor, requiredMinor, requiredPatch] = requiredVersion;
     const [hostMajor, hostMinor, hostPatch] = hostVersion;
-    const meetsMinimum = hostMinor > requiredMinor
-      || (hostMinor === requiredMinor && hostPatch >= requiredPatch);
+    const meetsMinimum = requiredMajor > 0
+      ? (hostMinor > requiredMinor || (hostMinor === requiredMinor && hostPatch >= requiredPatch))
+      : requiredMinor > 0
+        ? (hostMinor === requiredMinor && hostPatch >= requiredPatch)
+        : (hostMinor === 0 && hostPatch >= requiredPatch);
     if (hostMajor !== requiredMajor || !meetsMinimum) {
       errors.push("Host API " + hostApiVersion + " does not satisfy " + required + ".");
     }
@@ -132,5 +135,6 @@ export function checkModuleCompatibility(manifest, hostApiVersion) {
  */
 export function findUnapprovedCapabilities(manifest, allowedCapabilities = []) {
   const allowed = new Set(allowedCapabilities);
-  return (manifest?.capabilities ?? []).filter(capability => !allowed.has(capability));
+  if (!Array.isArray(manifest?.capabilities)) return [];
+  return manifest.capabilities.filter(capability => !allowed.has(capability));
 }
