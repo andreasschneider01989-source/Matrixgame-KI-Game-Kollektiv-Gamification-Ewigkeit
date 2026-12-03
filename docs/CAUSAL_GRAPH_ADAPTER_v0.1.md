@@ -1,6 +1,6 @@
 # Causal Graph Adapter v0.1
 
-**Status:** additive prototype; validation pending.  
+**Status:** additive prototype; Node 22 CI PASS on 2026-12-03 (88/88 full-suite tests).  
 **Module ID:** `org.matrixgame.visualization.causal-graph-adapter`
 
 ## Purpose
