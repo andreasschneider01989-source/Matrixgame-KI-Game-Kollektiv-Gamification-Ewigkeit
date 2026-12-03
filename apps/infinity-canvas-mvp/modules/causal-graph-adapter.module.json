@@ -31,7 +31,7 @@
   },
   "validation": {
     "testCommand": "node --test apps/infinity-canvas-mvp/tests/causal-graph-adapter.test.js",
-    "tested": false
+    "tested": true
   },
   "dependencies": [
     { "moduleId": "org.matrixgame.simulation.causal-state-engine", "version": "^0.1.0" },
