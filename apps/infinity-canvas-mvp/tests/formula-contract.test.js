@@ -94,12 +94,20 @@ test("validation is pure and does not mutate formula records", () => {
 });
 
 test("canonical formula fixture resolves through the registry index", () => {
-  const formula = JSON.parse(readFileSync(new URL("../examples/formulas/newtonian-gravity.formula.json", import.meta.url), "utf8"));
+  const formulas = [
+    "newtonian-gravity.formula.json",
+    "gravitational-acceleration.formula.json",
+    "kepler-period.formula.json"
+  ].map(name => JSON.parse(readFileSync(new URL("../examples/formulas/" + name, import.meta.url), "utf8")));
   const registry = JSON.parse(readFileSync(new URL("../examples/formulas/registry.v1.json", import.meta.url), "utf8"));
-  const result = validateFormulaRegistry(registry, [formula]);
+  const result = validateFormulaRegistry(registry, formulas);
   assert.equal(result.valid, true);
-  assert.equal(result.results.length, 1);
-  assert.equal(result.results[0].id, "physics.newton.gravity.force");
+  assert.equal(result.results.length, 3);
+  assert.deepEqual(result.results.map(item => item.id).sort(), [
+    "physics.newton.gravity.acceleration",
+    "physics.newton.gravity.force",
+    "physics.newton.kepler.period"
+  ]);
 });
 
 test("published JSON schemas and example records are valid JSON documents", () => {
