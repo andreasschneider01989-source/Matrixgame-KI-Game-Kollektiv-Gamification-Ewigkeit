@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { compareDimensions, validateFormulaRegistry, validateFormulaSpec } from "../src/formula-contract.js";
 
 const force = {
@@ -90,4 +91,26 @@ test("validation is pure and does not mutate formula records", () => {
   validateFormulaSpec(force);
   validateFormulaRegistry({ schemaVersion: "matrixgame.formula-registry.v1", entries: [{ id: force.formula.id, path: "./newtonian-gravity.formula.json" }] }, [force]);
   assert.deepEqual(force, before);
+});
+
+test("canonical formula fixture resolves through the registry index", () => {
+  const formula = JSON.parse(readFileSync(new URL("../examples/formulas/newtonian-gravity.formula.json", import.meta.url), "utf8"));
+  const registry = JSON.parse(readFileSync(new URL("../examples/formulas/registry.v1.json", import.meta.url), "utf8"));
+  const result = validateFormulaRegistry(registry, [formula]);
+  assert.equal(result.valid, true);
+  assert.equal(result.results.length, 1);
+  assert.equal(result.results[0].id, "physics.newton.gravity.force");
+});
+
+test("published JSON schemas and example records are valid JSON documents", () => {
+  const paths = [
+    "../../../schemas/matrixgame.formula-spec.v1.schema.json",
+    "../../../schemas/matrixgame.formula-registry.v1.schema.json",
+    "../../../schemas/matrixgame.formula-validation.v1.schema.json"
+  ];
+  for (const relativePath of paths) {
+    const parsed = JSON.parse(readFileSync(new URL(relativePath, import.meta.url), "utf8"));
+    assert.equal(typeof parsed.$schema, "string");
+    assert.equal(typeof parsed.title, "string");
+  }
 });
