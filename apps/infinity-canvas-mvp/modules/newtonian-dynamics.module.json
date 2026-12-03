@@ -4,7 +4,7 @@
     "id": "org.matrixgame.physics.newtonian-dynamics",
     "name": "Newtonian Dynamics Core",
     "version": "0.1.0",
-    "description": "Three-dimensional SI-unit Newtonian dynamics, pairwise gravity and ideal two-body reference calculations."
+    "description": "Three-dimensional SI-unit Newtonian force accumulation and time-step integration for reusable simulations."
   },
   "compatibility": {
     "coreApi": "^0.1.0",
@@ -19,11 +19,7 @@
     "exports": [
       "applyForce",
       "applyPairForce",
-      "stepNewtonianWorld",
-      "gravitationalForceOnB",
-      "applyNewtonianGravity",
-      "gravitationalAcceleration",
-      "keplerPeriodSeconds"
+      "stepNewtonianWorld"
     ]
   },
   "capabilities": [
