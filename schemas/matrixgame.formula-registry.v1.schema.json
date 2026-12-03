@@ -9,7 +9,7 @@
     "schemaVersion": { "const": "matrixgame.formula-registry.v1" },
     "registryVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "description": { "type": "string", "minLength": 1 },
-    "formulas": {
+    "entries": {
       "type": "array",
       "items": { "type": "object", "additionalProperties": false, "required": ["id", "path"], "properties": { "id": { "type": "string", "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$" }, "path": { "type": "string", "minLength": 1 } } },
       "uniqueItems": true
