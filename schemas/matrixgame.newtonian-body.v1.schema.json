@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/matrixgame.newtonian-body.v1.schema.json",
+  "title": "Matrixgame Newtonian Body v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "massKg", "positionM", "velocityMps"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "massKg": { "type": "number", "exclusiveMinimum": 0 },
+    "positionM": { "$ref": "#/$defs/vector3" },
+    "velocityMps": { "$ref": "#/$defs/vector3" },
+    "forceN": { "$ref": "#/$defs/vector3" },
+    "isStatic": { "type": "boolean" },
+    "accelerationMps2": { "$ref": "#/$defs/vector3" },
+    "lastNetForceN": { "$ref": "#/$defs/vector3" }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}
