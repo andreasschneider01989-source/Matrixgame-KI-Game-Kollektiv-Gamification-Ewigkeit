@@ -83,3 +83,12 @@ The dedicated tests cover time progression, semi-implicit Euler, simultaneous up
 5. **v0.5 — visualization adapter:** map variables, rules and causal edges to Infinity Canvas axes and graph layers.
 
 Domain-specific meaning stays outside the core. MYCELIUM may define water and biodiversity variables; Second Earth may define energy and habitat variables; Boulder Dash may define position and velocity. The engine only enforces declared dimensions and transition semantics.
+
+## Design inspirations
+
+The implementation follows common, inspectable simulation principles without importing another engine:
+- [ECS.js](https://github.com/PJensen/ecs-js) emphasizes deterministic, caller-driven stepping and composable state.
+- [Sequent](https://github.com/kindredgroup/sequent) describes event timelines, replay and the need to invalidate later history when an earlier point is changed. Branch editing is intentionally deferred here.
+- [Agent-driven simulation-engine](https://github.com/francochiaro/simulation-engine) uses semantic event traces as artifacts separate from the visual replay. This module likewise emits data traces rather than pixels.
+
+These projects are design references, not dependencies and not evidence that Matrixgame's implementation is validated.
