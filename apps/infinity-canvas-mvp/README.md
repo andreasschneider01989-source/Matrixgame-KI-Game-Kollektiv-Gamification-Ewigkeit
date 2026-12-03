@@ -10,7 +10,7 @@ From this directory, start any static HTTP server (the browser fetches the JSON 
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/apps/infinity-canvas-mvp/ when serving from the repository root, or http://localhost:8000/ when serving this directory. Use **Import WorldSnapshot** and select `data/asterion-axis-demo.v1.json` to try the X/Y variable selectors.
+Open http://localhost:8000/apps/infinity-canvas-mvp/ when serving from the repository root, or http://localhost:8000/ when serving this directory. Use **Import WorldSnapshot** and select `data/asterion-axis-demo.v1.json` to try the X/Y variable selectors. Use **Import Causal Trace** and select `data/causal-newtonian-demo.v1.json` to inspect a two-tick causal graph.
 
 ## Test
 
