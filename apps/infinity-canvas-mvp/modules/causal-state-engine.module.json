@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "matrixgame.module-manifest.v1",
+  "module": {
+    "id": "org.matrixgame.simulation.causal-state-engine",
+    "name": "Causal State Engine",
+    "version": "0.1.0",
+    "description": "Deterministic simultaneous state transitions with SI dimensional checks, time progression, event traces and explicit causal edges."
+  },
+  "compatibility": {
+    "coreApi": "^0.1.0",
+    "schemas": ["matrixgame.causal-state.v1", "matrixgame.causal-model.v1", "matrixgame.causal-events.v1", "matrixgame.expression-ast.v1"]
+  },
+  "entrypoint": {
+    "kind": "esm",
+    "path": "./src/causal-state-engine.js",
+    "exports": ["stepCausalState"]
+  },
+  "capabilities": [
+    "simulation.state.transition",
+    "simulation.time.advance",
+    "simulation.causality.trace",
+    "simulation.deterministic.replay"
+  ],
+  "inputs": [
+    { "id": "causal-state", "schema": "matrixgame.causal-state.v1", "access": "read-only" },
+    { "id": "transition-model", "schema": "matrixgame.causal-model.v1", "access": "read-only" }
+  ],
+  "outputs": [
+    { "id": "next-state", "schema": "matrixgame.causal-state.v1" },
+    { "id": "causal-events", "schema": "matrixgame.causal-events.v1" }
+  ],
+  "determinism": {
+    "reproducible": true,
+    "seeded": false,
+    "notes": "Rules read one previous-state snapshot and commit simultaneously in declared rule order. No random sources or external side effects."
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false,
+    "canonicalStateWrite": false,
+    "dynamicCode": false
+  },
+  "validation": {
+    "testCommand": "node --test apps/infinity-canvas-mvp/tests/causal-state-engine.test.js",
+    "tested": true
+  },
+  "dependencies": [
+    { "moduleId": "org.matrixgame.research.safe-expression-engine", "version": "^0.1.0" }
+  ],
+  "license": "UNSPECIFIED"
+}
