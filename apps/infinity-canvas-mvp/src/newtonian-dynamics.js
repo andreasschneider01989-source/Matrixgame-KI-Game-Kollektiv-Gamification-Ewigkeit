@@ -79,7 +79,7 @@ export function stepNewtonianWorld(bodies, dtSeconds) {
       ? { x: 0, y: 0, z: 0 }
       : scaleVector(forceN, 1 / body.massKg);
     const velocityMps = body.isStatic
-      ? vectorOrZero(body.velocityMps)
+      ? { x: 0, y: 0, z: 0 }
       : addVectors(vectorOrZero(body.velocityMps), scaleVector(accelerationMps2, dtSeconds));
     const positionM = body.isStatic
       ? vectorOrZero(body.positionM)
