@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/matrixgame.causal-graph.v1.schema.json",
+  "title": "Matrixgame Causal Graph v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "nodeCount", "edgeCount", "tickRange", "nodes", "edges"],
+  "properties": {
+    "schemaVersion": { "const": "matrixgame.causal-graph.v1" },
+    "nodeCount": { "type": "integer", "minimum": 0 },
+    "edgeCount": { "type": "integer", "minimum": 0 },
+    "tickRange": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "variableId", "tick", "time", "value", "eventIds"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "variableId": { "type": "string", "minLength": 1 },
+          "tick": { "type": "integer", "minimum": 0 },
+          "time": { "type": "number" },
+          "value": { "type": "number" },
+          "eventIds": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "sourceNodeId", "targetNodeId", "eventId", "ruleId", "sourceValue", "targetValue", "delta"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "sourceNodeId": { "type": "string", "minLength": 1 },
+          "targetNodeId": { "type": "string", "minLength": 1 },
+          "eventId": { "type": "string", "minLength": 1 },
+          "ruleId": { "type": "string", "minLength": 1 },
+          "sourceValue": { "type": "number" },
+          "targetValue": { "type": "number" },
+          "delta": { "type": "number" }
+        }
+      }
+    }
+  }
+}
