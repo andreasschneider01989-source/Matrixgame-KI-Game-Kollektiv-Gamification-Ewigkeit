@@ -20,6 +20,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [WORLD MEMORY Wellbeing and Positive-Impact Outcome Framework](../research/WORLD_MEMORY_WELLBEING_OUTCOME_FRAMEWORK.md) — mehrdimensionale Wirkungsmessung für Lebensqualität und Zukunftsfähigkeit.
 - [WORLD MEMORY Quest 001](../templates/WORLD_MEMORY_QUEST_001.md) — erster reproduzierbarer Experimentauftrag.
 
+## Entwicklungssteuerung
+
+- [Development Continuity and Backlog Regeneration (2026-12-03)](DEVELOPMENT_CONTINUITY_AND_BACKLOG_2026-12-03.md) — PR-Abhängigkeitskette, Validierungsstatus, nächste Integrationsaufgabe und Backlog-Hygiene.
+
 ## Architektur und Zusammenarbeit
 
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
