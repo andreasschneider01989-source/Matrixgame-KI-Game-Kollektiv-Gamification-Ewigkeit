@@ -20,6 +20,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [WORLD MEMORY Wellbeing and Positive-Impact Outcome Framework](../research/WORLD_MEMORY_WELLBEING_OUTCOME_FRAMEWORK.md) — mehrdimensionale Wirkungsmessung für Lebensqualität und Zukunftsfähigkeit.
 - [WORLD MEMORY Quest 001](../templates/WORLD_MEMORY_QUEST_001.md) — erster reproduzierbarer Experimentauftrag.
 
+## Safe Point und Validierung
+
+- [Matrixgame Safe Point 2026-12-03](MATRIXGAME_SAFE_POINT_2026-12-03.md) — Kandidaten-Baseline mit modulübergreifenden Tests, Berechtigungsgrenzen, Abhängigkeitsprüfung und klaren Validierungs-Gates.
+
 ## Entwicklungssteuerung
 
 - [Development Continuity and Backlog Regeneration (2026-12-03)](DEVELOPMENT_CONTINUITY_AND_BACKLOG_2026-12-03.md) — PR-Abhängigkeitskette, Validierungsstatus, nächste Integrationsaufgabe und Backlog-Hygiene.
