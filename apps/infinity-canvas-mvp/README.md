@@ -10,14 +10,14 @@ From this directory, start any static HTTP server (the browser fetches the JSON 
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/apps/infinity-canvas-mvp/ when serving from the repository root, or http://localhost:8000/ when serving this directory.
+Open http://localhost:8000/apps/infinity-canvas-mvp/ when serving from the repository root, or http://localhost:8000/ when serving this directory. Use **Import WorldSnapshot** and select `data/asterion-axis-demo.v1.json` to try the X/Y variable selectors.
 
 ## Test
 
 Requires Node.js 20 or newer:
 
 ```bash
-node --test apps/infinity-canvas-mvp/tests/model.test.js
+node --test apps/infinity-canvas-mvp/tests/*.test.js
 ```
 
 ## MVP 0 features
@@ -25,11 +25,14 @@ node --test apps/infinity-canvas-mvp/tests/model.test.js
 - Loads a versioned JSON fixture with Mission, Quest, KnowledgeNode, Evidence, SimulationRun, and Agent objects.
 - Draws relations, supports pan, object dragging, cursor-centred zoom, selection, inspector, and search.
 - Imports and exports JSON while preserving unknown document/object properties.
+- Imports read-only WorldSnapshots and displays their 2D grid.
+- Projects numeric entity variables onto selectable X/Y axes with deterministic linear scaling; missing values are counted.
+- Includes a fictional ASTERION WorldSnapshot fixture to try the variable projection.
 - Includes a keyboard-accessible object list and non-colour type labels.
 - Uses no runtime dependency and makes no network requests except loading its local fixture.
 
 ## Boundaries
 
-This is a canvas-document editor, not the simulation engine. Moving an object changes only its local canvas coordinates. It cannot alter canonical simulation state. No accounts, multiplayer, CRDT, external LLM, live WorldSnapshot adapter, or arbitrary code execution are included. Those require separate reviewed stages.
+This is a canvas-document editor and read-only snapshot visualizer, not the simulation engine. Moving an object changes only its local canvas coordinates. It cannot alter canonical simulation state. No accounts, multiplayer, CRDT, external LLM, live WorldSnapshot adapter, or arbitrary code execution are included. Those require separate reviewed stages.
 
 Canvas coordinates are layout coordinates, not physical units. The fixture's SimulationRun is explicitly illustrative, not an empirical result.

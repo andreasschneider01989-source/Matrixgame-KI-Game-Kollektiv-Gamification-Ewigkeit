@@ -2,6 +2,7 @@ import { parseDocument, searchObjects, serializeDocument } from "./model.js";
 import { adaptWorldSnapshot } from "./world-snapshot-adapter.js";
 import { createWorldGridRenderPlan } from "./world-snapshot-grid.js";
 import { findTacticalRoute } from "./tactical-grid-planner.js";
+import { discoverNumericVariables, projectSnapshotVariables } from "./axis-mapping.js";
 
 const canvas = document.querySelector("#world");
 const ctx = canvas.getContext("2d");
@@ -248,6 +249,132 @@ function renderWorldSnapshotInspector(object) {
   const note = document.createElement("small");
   note.textContent = "Canonical grid coordinates are read-only. Canvas camera and layout state are separate.";
   inspector.append(note);
+  renderVariableAxisInspector(snapshot);
+}
+
+function renderVariableAxisInspector(snapshot) {
+  const variables = discoverNumericVariables(snapshot);
+  const section = document.createElement("section");
+  section.style.marginTop = "18px";
+  section.style.paddingTop = "12px";
+  section.style.borderTop = "1px solid #34506e";
+  const heading = document.createElement("h4");
+  heading.textContent = "Variable projection · read-only";
+  section.append(heading);
+  if (!variables.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No numeric entity variables in this snapshot. Add finite numeric values to entities[].variables to enable axis mapping.";
+    section.append(empty);
+    inspector.append(section);
+    return;
+  }
+  const controls = document.createElement("div");
+  controls.style.display = "grid";
+  controls.style.gridTemplateColumns = "1fr 1fr";
+  controls.style.gap = "8px";
+  const makeSelect = (axis, selectedId) => {
+    const label = document.createElement("label");
+    label.textContent = axis + " axis";
+    label.style.display = "grid";
+    label.style.gap = "4px";
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", axis + " axis variable");
+    select.style.minWidth = "0";
+    select.style.width = "100%";
+    select.style.color = "#e7f0fc";
+    select.style.background = "#172940";
+    select.style.border = "1px solid #34506e";
+    select.style.borderRadius = "7px";
+    select.style.padding = "7px";
+    for (const variable of variables) {
+      const option = document.createElement("option");
+      option.value = variable.id;
+      option.textContent = variable.name + (variable.unit ? " [" + variable.unit + "]" : " [unit n/a]");
+      select.append(option);
+    }
+    select.value = selectedId;
+    label.append(select);
+    return select;
+  };
+  const xSelect = makeSelect("X", variables[0].id);
+  const ySelect = makeSelect("Y", (variables[1] ?? variables[0]).id);
+  controls.append(xSelect, ySelect);
+  section.append(controls);
+  const plot = document.createElement("canvas");
+  plot.width = 520;
+  plot.height = 300;
+  plot.style.display = "block";
+  plot.style.width = "100%";
+  plot.style.height = "auto";
+  plot.style.marginTop = "10px";
+  plot.style.background = "#08111f";
+  plot.style.border = "1px solid #34506e";
+  plot.setAttribute("role", "img");
+  plot.setAttribute("aria-label", "Scatter plot of selected numeric variables for snapshot entities.");
+  section.append(plot);
+  const summary = document.createElement("p");
+  summary.setAttribute("aria-live", "polite");
+  section.append(summary);
+  const legend = document.createElement("small");
+  section.append(legend);
+
+  function redraw() {
+    const xVariable = variables.find(item => item.id === xSelect.value);
+    const yVariable = variables.find(item => item.id === ySelect.value);
+    const result = projectSnapshotVariables(snapshot, {
+      xVariable: xSelect.value,
+      yVariable: ySelect.value,
+      scaleMode: "LINEAR"
+    }, plot.width, plot.height, 48);
+    const context = plot.getContext("2d");
+    context.clearRect(0, 0, plot.width, plot.height);
+    context.fillStyle = "#08111f";
+    context.fillRect(0, 0, plot.width, plot.height);
+    context.strokeStyle = "#7890aa";
+    context.lineWidth = 1;
+    context.beginPath();
+    context.moveTo(48, 12); context.lineTo(48, 252); context.lineTo(504, 252);
+    context.stroke();
+    context.fillStyle = "#c5d4e7";
+    context.font = "12px system-ui";
+    context.textAlign = "center";
+    context.fillText(xVariable.name + (xVariable.unit ? " [" + xVariable.unit + "]" : ""), 276, 286);
+    context.save();
+    context.translate(14, 132);
+    context.rotate(-Math.PI / 2);
+    context.fillText(yVariable.name + (yVariable.unit ? " [" + yVariable.unit + "]" : ""), 0, 0);
+    context.restore();
+    context.textAlign = "start";
+    if (result.points.length) {
+      for (const point of result.points) {
+        context.beginPath();
+        context.arc(point.screenX, point.screenY, 5, 0, Math.PI * 2);
+        context.fillStyle = "#63d7ff";
+        context.fill();
+        context.strokeStyle = "#e7f0fc";
+        context.stroke();
+      }
+      context.fillStyle = "#9eb5ce";
+      context.font = "10px system-ui";
+      context.fillText(result.xDomain.min.toPrecision(4), 48, 268);
+      context.textAlign = "right";
+      context.fillText(result.xDomain.max.toPrecision(4), 504, 268);
+      context.textAlign = "start";
+      context.fillText(result.yDomain.max.toPrecision(4), 52, 22);
+      context.fillText(result.yDomain.min.toPrecision(4), 52, 246);
+    } else {
+      context.fillStyle = "#f6c85f";
+      context.fillText("No finite value pairs available for this axis selection.", 62, 140);
+    }
+    summary.textContent = result.visibleCount + " plotted · " + result.missingOrInvalid
+      + " missing/invalid · LINEAR scale";
+    legend.textContent = "X: " + xVariable.name + " · Y: " + yVariable.name
+      + " · projection only; source snapshot unchanged.";
+  }
+  xSelect.addEventListener("change", redraw);
+  ySelect.addEventListener("change", redraw);
+  redraw();
+  inspector.append(section);
 }
 
 function select(id) {
