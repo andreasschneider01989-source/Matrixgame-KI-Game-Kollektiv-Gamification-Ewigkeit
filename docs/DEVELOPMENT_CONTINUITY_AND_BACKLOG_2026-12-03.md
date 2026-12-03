@@ -23,8 +23,9 @@ The current foundation is a deliberately stacked sequence. The PRs are drafts an
 ## 2. Validation state
 
 - PR #174's Formula Contract Validation completed with 79/79 tests passing, and its research-artifact and Infinity Canvas workflows passed.
-- PR #175 initially exposed a missing event-ID set in the adapter. The CI failure was inspected, the implementation corrected, and a fresh three-workflow run was triggered.
-- Until the latest PR #175 workflow results are green, the graph adapter remains **validation pending**.
+- PR #175 initially exposed a missing event-ID set in the adapter. The CI failure was inspected, the implementation corrected, and the complete workflow rerun.
+- PR #175 now passes the full Infinity Canvas suite: **88/88 tests**, plus research artifact validation and the Infinity Canvas MVP workflow.
+- The graph adapter remains a tested prototype; Canvas UI trace import is still tracked separately as issue #176.
 - A green test suite validates tested software behavior, not the empirical truth of a simulation's assumptions or its real-world causal interpretation.
 
 ## 3. Next integration task
