@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "matrixgame.world-snapshot.v1",
+  "snapshotId": "asterion-axis-demo-seed-42-tick-0",
+  "modelVersion": "asterion-fictional-ecosystem-0.1",
+  "scenarioId": "asterion-research-outpost",
+  "epistemicStatus": "FICTIONAL_MODEL",
+  "tick": 0,
+  "configuration": {
+    "width": 8,
+    "height": 6,
+    "seed": 42,
+    "world": "ASTERION",
+    "mode": "EXPLORATORY"
+  },
+  "status": {
+    "phase": "RESEARCH",
+    "mission": "Balance energy, water and team motivation"
+  },
+  "grid": {
+    "width": 8,
+    "height": 6,
+    "rows": [
+      "########",
+      "#......#",
+      "#......#",
+      "#......#",
+      "#......#",
+      "########"
+    ]
+  },
+  "entities": [
+    {
+      "id": "habitat-alpha",
+      "entityType": "HABITAT",
+      "gridPosition": {
+        "x": 2,
+        "y": 2
+      },
+      "variables": {
+        "energy": 82,
+        "motivation": 71,
+        "water": 64
+      }
+    },
+    {
+      "id": "mycelium-node",
+      "entityType": "MYCELIUM_NODE",
+      "gridPosition": {
+        "x": 5,
+        "y": 2
+      },
+      "variables": {
+        "energy": 45,
+        "motivation": 88,
+        "water": 91
+      }
+    },
+    {
+      "id": "research-rover",
+      "entityType": "AGENT",
+      "gridPosition": {
+        "x": 4,
+        "y": 4
+      },
+      "variables": {
+        "energy": 63,
+        "motivation": 56,
+        "water": 38
+      }
+    }
+  ],
+  "variableDescriptors": [
+    {
+      "id": "energy",
+      "name": "Energy reserve",
+      "unit": "game units",
+      "description": "Fictional resource reserve"
+    },
+    {
+      "id": "motivation",
+      "name": "Team motivation",
+      "unit": "index 0–100",
+      "description": "Fictional game indicator, not a validated psychological measurement"
+    },
+    {
+      "id": "water",
+      "name": "Available water",
+      "unit": "game units",
+      "description": "Fictional local water stock"
+    }
+  ],
+  "units": {
+    "gridPosition": "GRID_CELL"
+  },
+  "provenance": {
+    "source": "matrixgame-original-fiction-fixture",
+    "seed": 42,
+    "createdFor": "Infinity Canvas axis mapping MVP 1"
+  }
+}
