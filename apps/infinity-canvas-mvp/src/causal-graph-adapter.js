@@ -1,4 +1,5 @@
 const DEFAULT_LIMITS = Object.freeze({ maxEvents: 50000, maxEdges: 100000 });
+const ID_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
 function record(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -41,12 +42,11 @@ export function buildCausalGraph(trace, options = {}) {
     fail("Trace causalEdges must be an array within maxEdges.");
   }
 
-  const eventById = new Map();
   const nodes = new Map();
   const expectedEdges = new Map();
 
   function addNode(variableId, tick, time, value, eventId) {
-    if (typeof variableId !== "string" || !variableId.trim()
+    if (typeof variableId !== "string" || !ID_PATTERN.test(variableId)
         || !Number.isSafeInteger(tick) || tick < 0
         || !Number.isFinite(time) || !Number.isFinite(value)) {
       fail("Causal graph node contains an invalid variable, tick, time or value.");
@@ -85,15 +85,14 @@ export function buildCausalGraph(trace, options = {}) {
     }
     if (!Number.isSafeInteger(tick) || tick < 1 || !Number.isFinite(time)
         || !Number.isFinite(dt) || dt <= 0) fail("Causal event time fields are invalid.");
-    if (typeof modelId !== "string" || !modelId.trim()
-        || typeof ruleId !== "string" || !ruleId.trim()
-        || typeof target !== "string" || !target.trim()) fail("Causal event identity fields are invalid.");
+    if (typeof modelId !== "string" || !ID_PATTERN.test(modelId)
+        || typeof ruleId !== "string" || !ID_PATTERN.test(ruleId)
+        || typeof target !== "string" || !ID_PATTERN.test(target)) fail("Causal event identity fields are invalid.");
     if (![before, after, delta].every(Number.isFinite) || !closeEnough(after - before, delta)) {
       fail("Causal event delta does not match after - before.");
     }
     if (!Array.isArray(causes)) fail("Causal event causes must be an array.");
 
-    eventById.set(eventId, event);
     const sourceTick = tick - 1;
     addNode(target, sourceTick, time - dt, before, eventId);
     addNode(target, tick, time, after, eventId);
@@ -170,12 +169,14 @@ export function toAxisMappingSnapshot(graph) {
       || !Array.isArray(own(graph, "nodes"))) {
     fail("Expected a matrixgame.causal-graph.v1 graph.");
   }
+  const nodes = own(graph, "nodes");
+  if (!Array.isArray(nodes)) fail("Causal graph nodes must be an array.");
   return {
     schemaVersion: "matrixgame.causal-graph-snapshot.v1",
-    entities: graph.nodes.map(node => ({
-      id: node.id,
+    entities: nodes.map(node => ({
+      id: own(node, "id"),
       entityType: "CAUSAL_VARIABLE",
-      variables: { time: node.time, value: node.value, tick: node.tick }
+      variables: { time: own(node, "time"), value: own(node, "value"), tick: own(node, "tick") }
     })),
     variableDescriptors: [
       { id: "time", name: "Simulation time", unit: "s", description: "Simulation clock derived from the trace." },
