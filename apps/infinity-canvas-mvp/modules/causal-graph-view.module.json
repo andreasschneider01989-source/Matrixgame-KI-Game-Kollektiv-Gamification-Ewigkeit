@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "matrixgame.module-manifest.v1",
+  "module": {
+    "id": "org.matrixgame.visualization.causal-graph-view",
+    "name": "Causal Graph View",
+    "version": "0.1.0",
+    "description": "Deterministic tick-filtered layout and read-only Canvas rendering for validated causal graphs."
+  },
+  "compatibility": {
+    "coreApi": "^0.1.0",
+    "schemas": [
+      "matrixgame.causal-graph.v1",
+      "matrixgame.causal-events.v1"
+    ]
+  },
+  "entrypoint": {
+    "kind": "esm",
+    "path": "./src/causal-graph-view.js",
+    "exports": [
+      "buildCausalGraphRenderPlan"
+    ]
+  },
+  "capabilities": [
+    "graph.layout",
+    "view.project"
+  ],
+  "inputs": [
+    {
+      "id": "causal-graph",
+      "schema": "matrixgame.causal-graph.v1",
+      "access": "read-only"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "causal-graph-render-plan",
+      "schema": "matrixgame.causal-graph-render-plan.v1"
+    }
+  ],
+  "determinism": {
+    "reproducible": true,
+    "seeded": false,
+    "notes": "Pure deterministic layout. View coordinates do not alter simulation coordinates."
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false,
+    "canonicalStateWrite": false,
+    "dynamicCode": false
+  },
+  "validation": {
+    "testCommand": "node --test apps/infinity-canvas-mvp/tests/causal-graph-view.test.js",
+    "tested": false
+  },
+  "dependencies": [
+    {
+      "moduleId": "org.matrixgame.visualization.causal-graph-adapter",
+      "version": "^0.1.0"
+    }
+  ],
+  "license": "MIT"
+}
