@@ -32,7 +32,7 @@ The view projection is deterministic and does not mutate the source snapshot.
 - No interpolation, causal inference or forecasting.
 - No arbitrary expression execution.
 - A variable without a descriptor has no declared unit.
-- This module is a projection helper; UI integration and browser verification are separate tasks.
+- The Snapshot Inspector now exposes X/Y selectors and a read-only scatter plot. Browser/manual verification remains pending.
 
 ## Inspiration and design transfer
 
@@ -48,7 +48,7 @@ The design lesson is to separate the authoritative simulation, agent API, strate
 
 ## Next implementation quests
 
-1. Connect the projection helper to the Snapshot Inspector with X/Y selectors.
+1. Verify the integrated Snapshot Inspector with real WorldSnapshot fixtures and browser testing.
 2. Add descriptor/unit legend and exportable view-state JSON.
 3. Add causal and communication edge overlays as independent layers.
 4. Add a time scrubber over stored snapshots/events.
