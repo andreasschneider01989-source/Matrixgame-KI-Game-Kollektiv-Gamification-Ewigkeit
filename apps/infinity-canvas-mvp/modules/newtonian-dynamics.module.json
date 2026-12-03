@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "matrixgame.module-manifest.v1",
+  "module": {
+    "id": "org.matrixgame.physics.newtonian-dynamics",
+    "name": "Newtonian Dynamics Core",
+    "version": "0.1.0",
+    "description": "Three-dimensional SI-unit Newtonian force accumulation and time-step integration for reusable simulations."
+  },
+  "compatibility": {
+    "coreApi": "^0.1.0",
+    "schemas": [
+      "matrixgame.world-snapshot.v1",
+      "matrixgame.newtonian-body.v1"
+    ]
+  },
+  "entrypoint": {
+    "kind": "esm",
+    "path": "./src/newtonian-dynamics.js",
+    "exports": [
+      "applyForce",
+      "applyPairForce",
+      "stepNewtonianWorld"
+    ]
+  },
+  "capabilities": [
+    "physics.body.read",
+    "physics.force.accumulate",
+    "physics.state.propose"
+  ],
+  "inputs": [
+    {
+      "id": "bodies",
+      "schema": "matrixgame.newtonian-body.v1",
+      "access": "read-write"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "next-bodies",
+      "schema": "matrixgame.newtonian-body.v1"
+    }
+  ],
+  "determinism": {
+    "reproducible": true,
+    "seeded": false,
+    "notes": "Pure deterministic SI-unit integration; no randomness. The host supplies dtSeconds and ordered force inputs."
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false,
+    "canonicalStateWrite": false,
+    "dynamicCode": false
+  },
+  "validation": {
+    "testCommand": "node --test apps/infinity-canvas-mvp/tests/newtonian-dynamics.test.js",
+    "tested": false
+  },
+  "dependencies": [],
+  "license": "UNSPECIFIED"
+}
