@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "matrixgame.gravity-reference.v1",
+  "fixtureId": "earth-gravity-de440-mean-radius",
+  "status": "REFERENCE_DATA",
+  "description": "Reproducible Newtonian point-mass estimate at Earth's mean radius. Not a local gravimeter reading.",
+  "source": {
+    "earthGravitationalParameter": "https://ssd.jpl.nasa.gov/astro_par.html",
+    "earthFacts": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+  },
+  "inputs": {
+    "earthMuM3PerS2": 398600435507000,
+    "meanEarthRadiusM": 6371000,
+    "standardGravityMps2": 9.80665
+  },
+  "expected": {
+    "pointMassAccelerationMps2": 9.820250,
+    "standardGravityDefinitionMps2": 9.80665,
+    "comparisonNote": "These values are not interchangeable. The point-mass estimate uses GM/r^2 and mean radius; standard gravity is an exact conventional definition. Actual surface gravity varies with latitude, elevation, Earth shape, rotation and local geology."
+  },
+  "units": {
+    "earthMuM3PerS2": "m^3/s^2",
+    "meanEarthRadiusM": "m",
+    "accelerationMps2": "m/s^2"
+  }
+}
