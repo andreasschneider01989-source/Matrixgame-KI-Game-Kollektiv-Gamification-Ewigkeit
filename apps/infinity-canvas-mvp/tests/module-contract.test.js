@@ -60,7 +60,8 @@ test("rejects duplicate capabilities and duplicate input identifiers", () => {
 
 test("checks minimum compatible core API version", () => {
   assert.equal(checkModuleCompatibility(manifest, "0.1.0").compatible, true);
-  assert.equal(checkModuleCompatibility(manifest, "0.2.0").compatible, true);
+  assert.equal(checkModuleCompatibility(manifest, "0.1.9").compatible, true);
+  assert.equal(checkModuleCompatibility(manifest, "0.2.0").compatible, false);
   assert.equal(checkModuleCompatibility(manifest, "0.0.9").compatible, false);
   assert.equal(checkModuleCompatibility(manifest, "1.0.0").compatible, false);
   assert.equal(checkModuleCompatibility(manifest, "not-a-version").compatible, false);
