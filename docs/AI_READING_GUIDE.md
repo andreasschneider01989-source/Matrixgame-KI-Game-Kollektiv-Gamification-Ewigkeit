@@ -2,6 +2,10 @@
 
 Use this guide when language models or other automated tools read this repository. It is an evolving collection of prototypes, proposals, research notes, and historical conversations—not one completed simulator.
 
+## Mandatory continuation protocol for development sessions
+
+Before implementing or planning the next task, read [`DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md`](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md). Treat it as the durable operational hand-off. Then verify live issue, PR, branch ancestry and CI status; the roadmap is a dated snapshot, not live state. Choose the highest-priority unblocked task, make a small additive change, test it, and update the roadmap and relevant issue/PR. Do not claim continuous background execution: work resumes only when a session or explicitly configured automation runs. Human approval is required for merges, destructive changes, deployments, external publication or material architecture decisions.
+
 ## Suggested reading order
 
 1. [`../README.md`](../README.md) for status and development direction.
