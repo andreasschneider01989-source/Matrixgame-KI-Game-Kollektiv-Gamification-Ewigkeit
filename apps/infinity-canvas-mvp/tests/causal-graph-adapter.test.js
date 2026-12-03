@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { buildCausalGraph, toAxisMappingSnapshot } from "../src/causal-graph-adapter.js";
 import { projectSnapshotVariables } from "../src/axis-mapping.js";
 
@@ -98,4 +99,17 @@ test("empty trace returns a valid empty graph", () => {
   assert.equal(graph.nodeCount,0);
   assert.equal(graph.edgeCount,0);
   assert.equal(graph.tickRange,null);
+});
+
+test("imports the documented two-tick Newtonian demo trace fixture", () => {
+  const trace = JSON.parse(readFileSync(new URL("../data/causal-newtonian-demo.v1.json", import.meta.url), "utf8"));
+  const graph = buildCausalGraph(trace);
+  assert.equal(graph.tickRange.min, 0);
+  assert.equal(graph.tickRange.max, 2);
+  assert.equal(graph.nodeCount, 8);
+  assert.equal(graph.edgeCount, 8);
+  const projection = projectSnapshotVariables(toAxisMappingSnapshot(graph), {
+    xVariable: "time", yVariable: "value", scaleMode: "LINEAR"
+  }, 520, 300);
+  assert.equal(projection.visibleCount, 8);
 });

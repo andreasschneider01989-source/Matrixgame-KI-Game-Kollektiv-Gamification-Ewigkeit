@@ -7,8 +7,13 @@ on:
       - "schemas/matrixgame.expression-ast.v1.schema.json"
       - "schemas/matrixgame.causal-*.v1.schema.json"
       - "apps/infinity-canvas-mvp/src/causal-graph-adapter.js"
+      - "apps/infinity-canvas-mvp/src/causal-graph-view.js"
+      - "apps/infinity-canvas-mvp/src/app.js"
+      - "apps/infinity-canvas-mvp/index.html"
       - "apps/infinity-canvas-mvp/tests/causal-graph-adapter.test.js"
+      - "apps/infinity-canvas-mvp/tests/causal-graph-view.test.js"
       - "apps/infinity-canvas-mvp/modules/causal-graph-adapter.module.json"
+      - "apps/infinity-canvas-mvp/modules/causal-graph-view.module.json"
       - "schemas/matrixgame.causal-graph.v1.schema.json"
       - "apps/infinity-canvas-mvp/src/formula-contract.js"
       - "apps/infinity-canvas-mvp/src/math-expression.js"
@@ -24,6 +29,7 @@ on:
       - "docs/SAFE_MATH_EXPRESSION_ENGINE_v0.1.md"
       - "docs/CAUSAL_STATE_ENGINE_v0.1.md"
       - "docs/CAUSAL_GRAPH_ADAPTER_v0.1.md"
+      - "docs/CAUSAL_GRAPH_VIEW_v0.1.md"
       - ".github/workflows/formula-contract-validation.yml"
 
 permissions:
@@ -45,11 +51,14 @@ jobs:
             /docs/SAFE_MATH_EXPRESSION_ENGINE_v0.1.md
             /docs/CAUSAL_STATE_ENGINE_v0.1.md
             /docs/CAUSAL_GRAPH_ADAPTER_v0.1.md
+            /docs/CAUSAL_GRAPH_VIEW_v0.1.md
             /docs/NEWTONIAN_GRAVITY_VALIDATION.md
           sparse-checkout-cone-mode: false
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Check browser entrypoint syntax
+        run: node --check apps/infinity-canvas-mvp/src/app.js
       - name: Run all Infinity Canvas tests
         run: node --test apps/infinity-canvas-mvp/tests/*.test.js
