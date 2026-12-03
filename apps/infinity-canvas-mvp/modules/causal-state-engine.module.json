@@ -42,7 +42,7 @@
   },
   "validation": {
     "testCommand": "node --test apps/infinity-canvas-mvp/tests/causal-state-engine.test.js",
-    "tested": false
+    "tested": true
   },
   "dependencies": [
     { "moduleId": "org.matrixgame.research.safe-expression-engine", "version": "^0.1.0" }
