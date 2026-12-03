@@ -1,0 +1,39 @@
+name: Formula Contract Validation
+
+on:
+  pull_request:
+    paths:
+      - "schemas/matrixgame.formula-*.v1.schema.json"
+      - "apps/infinity-canvas-mvp/src/formula-contract.js"
+      - "apps/infinity-canvas-mvp/tests/formula-contract.test.js"
+      - "apps/infinity-canvas-mvp/examples/formulas/**"
+      - "apps/infinity-canvas-mvp/modules/formula-contract.module.json"
+      - "docs/MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md"
+      - ".github/workflows/formula-contract-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  formula-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout relevant project paths only
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /apps/infinity-canvas-mvp/
+            /.github/workflows/
+            /schemas/
+            /docs/INDEX.md
+            /docs/MATRIXGAME_FORMULA_REGISTRY_AND_VALIDATION_v0.1.md
+            /docs/NEWTONIAN_GRAVITY_VALIDATION.md
+          sparse-checkout-cone-mode: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run formula contract tests
+        run: node --test apps/infinity-canvas-mvp/tests/formula-contract.test.js
+      - name: Run complete Infinity Canvas test suite
+        run: node --test apps/infinity-canvas-mvp/tests/*.test.js

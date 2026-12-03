@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "matrixgame.module-manifest.v1",
+  "module": {
+    "id": "org.matrixgame.research.formula-contract",
+    "name": "Formula Contract",
+    "version": "0.1.0",
+    "description": "Versioned formula specifications, SI dimensional consistency checks and validation-status tracking."
+  },
+  "compatibility": {
+    "coreApi": "^0.1.0",
+    "schemas": [
+      "matrixgame.formula-spec.v1",
+      "matrixgame.formula-registry.v1",
+      "matrixgame.formula-validation.v1"
+    ]
+  },
+  "entrypoint": {
+    "kind": "esm",
+    "path": "./src/formula-contract.js",
+    "exports": [
+      "compareDimensions",
+      "validateFormulaSpec",
+      "validateFormulaRegistry"
+    ]
+  },
+  "capabilities": [
+    "formula.spec.read",
+    "formula.spec.validate"
+  ],
+  "inputs": [
+    {
+      "id": "formula-spec",
+      "schema": "matrixgame.formula-spec.v1",
+      "access": "read-only"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "formula-validation",
+      "schema": "matrixgame.formula-validation.v1"
+    }
+  ],
+  "determinism": {
+    "reproducible": true,
+    "seeded": false,
+    "notes": "Pure structural and dimensional checks; no random source or external calls."
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false,
+    "canonicalStateWrite": false,
+    "dynamicCode": false
+  },
+  "validation": {
+    "testCommand": "node --test apps/infinity-canvas-mvp/tests/formula-contract.test.js",
+    "tested": false
+  },
+  "dependencies": [],
+  "license": "UNSPECIFIED"
+}

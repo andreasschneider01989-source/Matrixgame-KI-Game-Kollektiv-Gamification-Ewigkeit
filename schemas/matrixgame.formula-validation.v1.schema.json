@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/matrixgame.formula-validation.v1.schema.json",
+  "title": "Matrixgame Formula Validation Result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["valid", "errors", "warnings", "dimensional"],
+  "properties": {
+    "valid": { "type": "boolean" },
+    "errors": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "dimensional": {
+      "type": ["object", "null"],
+      "properties": {
+        "comparable": { "type": "boolean" },
+        "consistent": { "type": "boolean" },
+        "mismatches": { "type": "array", "items": { "type": "string" } },
+        "errors": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["comparable", "consistent", "errors"],
+      "additionalProperties": true
+    }
+  }
+}

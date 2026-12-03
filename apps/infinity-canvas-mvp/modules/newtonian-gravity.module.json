@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "matrixgame.module-manifest.v1",
+  "module": {
+    "id": "org.matrixgame.physics.newtonian-gravity",
+    "name": "Newtonian Gravity",
+    "version": "0.1.0",
+    "description": "Pairwise inverse-square gravity, gravitational acceleration and ideal two-body Kepler reference calculations."
+  },
+  "compatibility": {
+    "coreApi": "^0.1.0",
+    "schemas": [
+      "matrixgame.newtonian-body.v1"
+    ]
+  },
+  "entrypoint": {
+    "kind": "esm",
+    "path": "./src/newtonian-gravity.js",
+    "exports": [
+      "gravitationalForceOnB",
+      "applyNewtonianGravity",
+      "gravitationalAcceleration",
+      "keplerPeriodSeconds"
+    ]
+  },
+  "capabilities": [
+    "physics.body.read",
+    "physics.gravity.calculate",
+    "physics.state.propose"
+  ],
+  "inputs": [
+    {
+      "id": "bodies",
+      "schema": "matrixgame.newtonian-body.v1",
+      "access": "read-only"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "gravity-bodies",
+      "schema": "matrixgame.newtonian-body.v1"
+    }
+  ],
+  "determinism": {
+    "reproducible": true,
+    "seeded": false,
+    "notes": "Pure deterministic pairwise force calculations; no random source."
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false,
+    "canonicalStateWrite": false,
+    "dynamicCode": false
+  },
+  "validation": {
+    "testCommand": "node --test apps/infinity-canvas-mvp/tests/newtonian-gravity.test.js",
+    "tested": false
+  },
+  "dependencies": [
+    {
+      "moduleId": "org.matrixgame.physics.newtonian-dynamics",
+      "version": "^0.1.0"
+    }
+  ],
+  "license": "UNSPECIFIED"
+}

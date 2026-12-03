@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "matrixgame.formula-spec.v1",
+  "formula": {
+    "id": "physics.newton.kepler.period",
+    "name": "Ideal two-body Kepler period",
+    "version": "0.1.0",
+    "domain": "celestial-mechanics",
+    "epistemicStatus": "MODEL",
+    "expression": "T = 2 * pi * sqrt(a^3 / (mu1 + mu2))",
+    "latex": "T = 2\\\\pi\\\\sqrt{\\\\frac{a^3}{\\\\mu_1+\\\\mu_2}}",
+    "description": "Orbital period for the relative two-body problem using the relative semi-major axis and the sum of gravitational parameters."
+  },
+  "variables": [
+    {
+      "symbol": "T",
+      "name": "orbital period",
+      "role": "output",
+      "unit": "s",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 1,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      }
+    },
+    {
+      "symbol": "a",
+      "name": "relative semi-major axis",
+      "role": "input",
+      "unit": "m",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      }
+    },
+    {
+      "symbol": "mu1",
+      "name": "primary gravitational parameter",
+      "role": "parameter",
+      "unit": "m^3/s^2",
+      "dimension": {
+        "M": 0,
+        "L": 3,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      }
+    },
+    {
+      "symbol": "mu2",
+      "name": "secondary gravitational parameter",
+      "role": "parameter",
+      "unit": "m^3/s^2",
+      "dimension": {
+        "M": 0,
+        "L": 3,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      }
+    },
+    {
+      "symbol": "pi",
+      "name": "circle constant",
+      "role": "constant",
+      "unit": "1",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      }
+    }
+  ],
+  "dimensionCheck": {
+    "lhs": {
+      "M": 0,
+      "L": 0,
+      "T": 1,
+      "I": 0,
+      "Theta": 0,
+      "N": 0,
+      "J": 0
+    },
+    "rhs": {
+      "M": 0,
+      "L": 0,
+      "T": 1,
+      "I": 0,
+      "Theta": 0,
+      "N": 0,
+      "J": 0
+    },
+    "method": "SI_BASE_DIMENSION_VECTOR"
+  },
+  "assumptions": [
+    "Isolated Newtonian two-body system",
+    "a is the relative orbit semi-major axis",
+    "Both bodies are treated as point masses for the orbital dynamics"
+  ],
+  "validFor": [
+    "Bound elliptic two-body orbit in classical Newtonian mechanics"
+  ],
+  "limitations": [
+    "Does not include perturbations from additional bodies, non-spherical mass distributions, tides or relativistic effects"
+  ],
+  "derivation": [
+    {
+      "step": 1,
+      "kind": "law",
+      "statement": "Use Newtonian central gravity for the relative two-body motion."
+    },
+    {
+      "step": 2,
+      "kind": "algebra",
+      "statement": "Combine the gravitational parameters mu1 and mu2 in the relative equation of motion."
+    },
+    {
+      "step": 3,
+      "kind": "algebra",
+      "statement": "Apply the Kepler period relation T = 2 pi sqrt(a^3 / (mu1 + mu2))."
+    }
+  ],
+  "validation": {
+    "status": "NOT_RUN",
+    "levels": [],
+    "referenceCases": [
+      "solar-system-orbit-reference.v1.json"
+    ]
+  },
+  "provenance": {
+    "sources": [
+      "https://ssd.jpl.nasa.gov/astro_par.html"
+    ],
+    "notes": "Structured model specification. This record is not a symbolic or formal proof."
+  }
+}
