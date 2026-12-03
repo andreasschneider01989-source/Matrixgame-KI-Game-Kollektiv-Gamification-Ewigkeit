@@ -160,7 +160,10 @@ export function parseMathExpression(source, limits = {}) {
 
 function lookupDimension(symbolDimensions, name) {
   if (symbolDimensions instanceof Map) return symbolDimensions.get(name);
-  if (isRecord(symbolDimensions)) return symbolDimensions[name];
+  if (isRecord(symbolDimensions)) {
+    const descriptor = Object.getOwnPropertyDescriptor(symbolDimensions, name);
+    return descriptor && Object.hasOwn(descriptor, "value") ? descriptor.value : undefined;
+  }
   return undefined;
 }
 
@@ -185,9 +188,17 @@ function constantValue(ast) {
 }
 
 /** Infer SI base dimensions without evaluating or executing expression text. */
-export function inferExpressionDimensions(ast, symbolDimensions) {
+export function inferExpressionDimensions(ast, symbolDimensions, limits = {}) {
   const errors = [];
-  const visit = node => {
+  const maxNodes = limits.maxNodes ?? DEFAULT_LIMITS.maxNodes;
+  const maxDepth = limits.maxDepth ?? DEFAULT_LIMITS.maxDepth;
+  if (!Number.isInteger(maxNodes) || !Number.isInteger(maxDepth) || maxNodes < 1 || maxDepth < 1) {
+    return { valid: false, dimension: null, errors: ["Inference limits must be positive integers."] };
+  }
+  let nodeCount = 0;
+  const visit = (node, depth = 0) => {
+    nodeCount += 1;
+    if (nodeCount > maxNodes || depth > maxDepth) { errors.push("Inference resource limit exceeded."); return null; }
     if (!isRecord(node)) { errors.push("Malformed AST node."); return null; }
     if (node.type === "number") return Number.isFinite(node.value) ? dimension() : (errors.push("Invalid numeric AST node."), null);
     if (node.type === "symbol") {
@@ -195,18 +206,18 @@ export function inferExpressionDimensions(ast, symbolDimensions) {
       if (!isDimension(value)) { errors.push("Missing or invalid dimension for symbol: " + node.name); return null; }
       return dimension(value);
     }
-    if (node.type === "unary" && ["+", "-"].includes(node.operator)) return visit(node.argument);
+    if (node.type === "unary" && ["+", "-"].includes(node.operator)) return visit(node.argument, depth + 1);
     if (node.type === "equation") {
-      const lhs = visit(node.left);
-      const rhs = visit(node.right);
+      const lhs = visit(node.left, depth + 1);
+      const rhs = visit(node.right, depth + 1);
       if (!lhs || !rhs) return null;
       const comparison = compareDimensions(lhs, rhs);
       if (!comparison.consistent) errors.push("Equation sides have incompatible dimensions.");
       return comparison.consistent ? lhs : null;
     }
     if (node.type === "binary" && ["+", "-", "*", "/", "^"].includes(node.operator)) {
-      const left = visit(node.left);
-      const right = visit(node.right);
+      const left = visit(node.left, depth + 1);
+      const right = visit(node.right, depth + 1);
       if (!left || !right) return null;
       if (node.operator === "+" || node.operator === "-") {
         const comparison = compareDimensions(left, right);
@@ -230,7 +241,7 @@ export function inferExpressionDimensions(ast, symbolDimensions) {
     return null;
   };
   const result = visit(ast);
-  return { valid: errors.length === 0 && result !== null, dimension: result, errors };
+  return { valid: errors.length === 0 && result !== null, dimension: result, errors, nodeCount };
 }
 
 function evaluateNode(node, scope, depth, budget) {
