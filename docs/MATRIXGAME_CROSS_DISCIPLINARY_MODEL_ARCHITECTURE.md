@@ -1,8 +1,8 @@
 # Matrixgame — Cross-disciplinary model architecture
 
-**Version:** 0.1.0  
-**Date:** 23 November 2026  
-**Status:** Architecture plus first Python MVP
+**Version:** 0.2.0  
+**Date:** 5 December 2026  
+**Status:** Architecture plus dependency-free Python MVP and reproducible stochastic design
 
 ## 1. The development chain
 
@@ -25,17 +25,21 @@ LANGUAGE + LOGIC + MATHEMATICS
  COLLECTIVE DECISIONS + GAME DESIGN
               |
               v
- MEASUREMENT -> LEARNING -> REVISION -> next model
+MEASUREMENT -> STOCHASTIC EXPERIMENT -> REVIEW -> REVISION
+              |
+              v
+DIGITAL TWIN -> SAFETY REVIEW -> HUMAN-APPROVED MATERIAL ACTION
 ~~~
 
-This is a didactic dependency map: later questions can reuse concepts, constraints and methods from earlier disciplines. It is not a claim that all science is strictly one-way or reducible to one foundational equation. Feedback, emergence, environment and cross-level explanations remain possible.
+This is a didactic dependency map, not a claim that science is strictly one-way or reducible to one foundational equation. Feedback, emergence, environment and cross-level explanations remain possible.
 
 ## 2. Layer contracts and implementation status
 
 | Layer | Contribution | Python MVP | Status |
 |---|---|---|---|
 | Language, logic, provenance | Concepts, claims, assumptions, sources and evidence labels | ModelClaim, ParameterBinding, EvidenceStatus | Data structures; no NLP compiler |
-| Mathematics | Equations, probability, optimization and dimensions | Shannon entropy, softmax, SI dimension algebra | Implemented; unit tests |
+| Mathematics | Equations, probability, optimization and dimensions | Shannon entropy, softmax, SI dimensional algebra | Implemented; unit tests |
+| Stochastic design | Seeded Monte Carlo, quantiles, standard error and Latin-hypercube parameter design | matrixgame_science.stochastic | Implemented; unit tests |
 | Physics | Motion, force, energy and spatial relations | Newtonian point-source acceleration, kinetic energy, kinematics | Implemented; unit tests |
 | Chemistry / biochemistry | Concentration and enzyme kinetics | Michaelis–Menten rate | Implemented; unit tests |
 | Biology / evolution | Population shares and differential reproduction | Discrete replicator step | Implemented; unit tests |
@@ -56,18 +60,23 @@ This is a didactic dependency map: later questions can reuse concepts, constrain
 - Softmax decision: P(a_i) = exp(u_i/T)/sum_j exp(u_j/T).
 - Pareto dominance: one option is dominated if another is at least as good on all maximized objectives and strictly better on one.
 
-The uploaded notebook motivated several of these implementations; the larger collection contains the physics, entropy, evolution, machine-learning and vision-layer formulas. This implementation is a curated subset, not a transcription of every formula.
+## 4. Stochastic experiment contract
 
-## 4. Corrections before reuse
+The new stochastic module exposes:
+- monte_carlo(sampler, sample_count, seed) with an isolated random.Random generator.
+- latin_hypercube(sample_count, bounds, seed) for stratified, reproducible input designs.
+- summarize_samples(values) for sample mean, unbiased variance, standard error, extrema and interpolated quantiles.
 
-1. Validate probability vectors: finite, non-negative and positive total.
-2. Use numerically stable softmax by subtracting the largest score.
-3. Check replicator input lengths and normalized population shares.
-4. Reject coincident gravitational points instead of returning infinities.
-5. Keep a consistent gravity-vector direction: source minus target.
-6. Do not encode emotion-to-action effects as universal truths; require explicit scenario parameters.
-7. Never map a natural-language keyword to an unexplained scalar.
-8. Keep information entropy distinct from thermodynamic entropy.
+Every experiment should record:
+- model version and code commit;
+- seed and sampling design;
+- input distributions and their evidence status;
+- sample count and output quantiles;
+- assumptions, omissions and validity domain;
+- source data and hashes where applicable;
+- held-out comparison or empirical calibration before predictive claims.
+
+A seed makes a run reproducible, not true. A scenario quantile range is not automatically an empirical confidence interval.
 
 ## 5. Cross-layer composition
 
@@ -75,37 +84,31 @@ Do not pass arbitrary numbers between domains. Every interface must define varia
 
 For example, an enzyme model requires substrate concentration and Michaelis constant in the same concentration unit, plus a maximum reaction rate. A gravitational acceleration in m/s² is not a concentration. A biochemical bridge needs measured variables and a scientifically specified conversion.
 
-## 6. Personal and collective future support
+## 6. Two-world bridge as a game model
 
-The library can support optional quests based on a person's stated goals, resources, constraints and consent. It can present several reversible actions with expected benefits, costs, uncertainty and trade-offs. The person can choose, modify, pause or reject them.
+The Anna / Old Worlds / New Worlds narrative is translated into a paired scenario experiment, not a factual model of consciousness or societies:
+- one group contributes ecological and experiential knowledge;
+- another contributes computing, formal methods and infrastructure;
+- a bridge protocol models understandable teaching, trust-building, local adaptation and source transparency;
+- a baseline is compared with the bridge across the same sampled input scenarios.
 
-No fixed universal ranking of values is imposed. Health, happiness, learning, freedom, financial security, relationships, sustainability and cooperation may conflict. Pareto analysis keeps such trade-offs visible; value weights must be explicit and user-controlled.
+The demo outputs shared knowledge, cooperation and ecosystem-resilience scores. Their coefficients are illustrative GAME parameters. The result is useful for testing code paths and exploring assumptions, not for forecasting real communities or proving that the intervention works.
 
-Public source files remain general. Do not place private health, financial, family or other personal context in repository code, public experiment logs or issue comments.
+See [Two Worlds, Lumini Bridge and Stochastic Quests](TWO_WORLDS_LUMINI_BRIDGE_AND_STOCHASTIC_QUESTS.md).
 
-## 7. Reproducibility rules
+## 7. Privacy and agency
 
-Every new model should include:
-- symbolic equation and variable meanings;
-- units and dimensional checks where applicable;
-- validity domain and assumptions;
-- source or derivation;
-- deterministic tests and boundary tests;
-- fixed random seeds when stochastic behavior is added;
-- run manifest with code version, inputs, seed, source data and outputs;
-- distinct labels for implementation, testing and empirical validation.
-
-Passing a unit test proves only that the implementation matches the tested specification for those cases. It does not prove that a model describes nature completely or predicts real-world outcomes.
+Personal health, financial, family or other sensitive context remains outside public model inputs and repository logs. Quests are voluntary, reversible and optional. A model does not diagnose a person, determine their will, or authorize consequential real-world actions.
 
 ## 8. Roadmap
 
-**0.1 — this branch:** dependency-free package, evidence/provenance types, dimensions, selected physics/chemistry/biology/neuroscience/psychology/collective functions, tests and demo.
+**0.1:** dependency-free package, evidence/provenance types, dimensions, selected physics/chemistry/biology/neuroscience/psychology/collective functions, tests and demo.
 
-**0.2:** formula registry, unit-aware domain interfaces, reproducible RunManifest and stochastic experiment API.
+**0.2:** seeded Monte Carlo, quantiles, Latin-hypercube designs and paired two-world scenario demo.
 
-**0.3:** restricted LUMINI-to-Model-IR translator and Python adapter that can call registered functions only.
+**0.3:** run manifests, unit-aware model interfaces, formula registry and registered-function-only LUMINI adapter.
 
-**Later:** sourced chemistry, systems biology, ecology and neuroscience models; comparison with measured datasets; collective agent experiments; human-reviewed goal-support quests.
+**Later:** sourced chemistry, systems biology, ecology and neuroscience models; comparison with measured datasets; sensitivity analysis; digital twins and carefully reviewed material prototypes.
 
 **Success criterion:** another contributor can understand a variable, run the tests, reproduce the demo, distinguish evidence from hypothesis, and add a formula without breaking existing behavior.
 
