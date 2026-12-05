@@ -9,7 +9,7 @@ A small dependency-free Python package that turns selected Matrixgame formulae i
 
 1. **Language, logic and provenance:** preserve concepts, symbolic expressions, assumptions, sources and evidence labels. Numeric parameters must be explicit; free text is never silently converted into physical values.
 2. **Mathematics and stochastic design:** probability, Shannon information entropy, stable softmax, Monte Carlo sampling, quantiles and Latin-hypercube designs.
-3. **Physics:** Newtonian point-source gravity, kinetic energy, relative position and constant-acceleration kinematics.
+3. **Physics and spatial topology:** Newtonian point-source gravity, kinematics, plus explicit 3D orthogonal-grid neighbours (a graph convention, not a thermodynamic law).
 4. **Chemistry / biochemistry:** Michaelis–Menten enzyme kinetics.
 5. **Biology / evolution:** discrete proportional-fitness replicator step.
 6. **Neuroscience / cognition:** simple artificial-neuron activation.
@@ -34,6 +34,7 @@ python examples/two_worlds_bridge_demo.py
 - monte_carlo(sampler, sample_count, seed) runs a caller-defined scalar model with a private, reproducible random.Random instance.
 - latin_hypercube(sample_count, bounds, seed) returns a reproducible stratified parameter design.
 - summarize_samples(values) requires at least two finite samples and reports sample mean, unbiased sample variance, standard error, extrema and interpolated quantiles.
+- orthogonal_neighbors_3d(point, shape) returns the in-bounds axis-aligned neighbours of a 3D integer-grid point; an interior point has six.
 
 A fixed seed supports repeatability, not truth. Quantiles of a scenario model are not empirical confidence intervals and are not automatically calibrated forecasts. Every run still needs explicit assumptions, units where applicable, a model version, and comparison with observations before predictive claims are made.
 
@@ -46,6 +47,7 @@ A fixed seed supports repeatability, not truth. Quantiles of a scenario model ar
 - The sigmoid unit is an artificial neuron, not a biological neuron model.
 - Softmax choices are not clinical measurements or validated psychological assessments.
 - Pareto analysis exposes trade-offs; it does not decide which values should dominate.
+- The 2*n direction rule is a configurable spatial-neighbour convention, not a physical law about entropy.
 - The two-world bridge demo uses normalized GAME parameters. It is not a forecast of real societies, ecosystems, consciousness or telepathy.
 - The package does not determine a person's will. Goals, consent, constraints and final decisions remain with the person.
 
