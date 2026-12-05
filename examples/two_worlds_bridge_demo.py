@@ -2,6 +2,8 @@
 
 All variables are normalized GAME parameters. This is a pedagogical scenario,
 not an empirical model of real societies, biology, consciousness or telepathy.
+Consent is an explicit input: knowledge transfer without participation can
+reduce trust in this model, and the bridge protocol is not guaranteed to win.
 """
 from __future__ import annotations
 
@@ -14,7 +16,8 @@ PARAMETER_BOUNDS = (
     (0.25, 0.90),  # Initial fear / perceived threat
     (0.35, 0.95),  # Teaching quality
     (0.25, 0.90),  # Ecosystem health
-    (0.05, 0.50),  # Miscommunication probability / intensity
+    (0.05, 0.75),  # Miscommunication probability / intensity
+    (0.00, 1.00),  # Consent / readiness to participate voluntarily
 )
 
 
@@ -22,46 +25,65 @@ def clamp01(value: float) -> float:
     return min(1.0, max(0.0, value))
 
 
-def simulate_worlds(parameters: tuple[float, ...], *, bridge_protocol: bool) -> tuple[float, float, float]:
-    old_knowledge, trust, fear, teaching, ecology, miscommunication = parameters
+def simulate_worlds(
+    parameters: tuple[float, ...],
+    *,
+    bridge_protocol: bool,
+) -> tuple[float, float, float]:
+    (
+        old_knowledge,
+        trust,
+        fear,
+        teaching,
+        ecology,
+        miscommunication,
+        consent,
+    ) = parameters
     old_knowledge = clamp01(old_knowledge)
     trust = clamp01(trust)
     fear = clamp01(fear)
     ecology = clamp01(ecology)
+    consent = clamp01(consent)
     new_knowledge = 0.75
 
-    # Short, discrete learning loop. Coefficients are explicit GAME assumptions.
+    # Short, discrete learning loop. All coefficients are explicit GAME assumptions.
     for _ in range(40):
         communication_quality = teaching * (1.0 - miscommunication)
         if bridge_protocol:
-            communication_quality *= 0.45 + 0.55 * trust
-            learning_rate = 0.038
-            trust_gain = 0.026
-            fear_reduction = 0.022
+            communication_quality *= (0.25 + 0.75 * trust) * consent
+            learning_rate = 0.041
+            trust_gain = 0.035
+            fear_reduction = 0.026
         else:
-            communication_quality *= 0.55
-            learning_rate = 0.016
+            communication_quality *= 0.45
+            learning_rate = 0.014
             trust_gain = 0.010
-            fear_reduction = 0.006
+            fear_reduction = 0.005
 
         comprehension = communication_quality * (1.0 - 0.65 * fear)
-        knowledge_gain = learning_rate * comprehension * (1.0 - old_knowledge)
-        old_knowledge = clamp01(old_knowledge + knowledge_gain)
+        old_knowledge = clamp01(
+            old_knowledge
+            + learning_rate * comprehension * (1.0 - old_knowledge)
+        )
 
         trust_delta = (
             trust_gain * comprehension
-            - 0.018 * fear * miscommunication
+            - 0.025 * fear * miscommunication
         )
+        if bridge_protocol:
+            # Trust falls when a "bridge" is imposed without voluntary readiness.
+            trust_delta -= 0.008 * (1.0 - consent)
         trust = clamp01(trust + trust_delta)
 
-        fear_delta = (
-            -fear_reduction * trust * teaching
-            + 0.010 * miscommunication
-        )
-        fear = clamp01(fear + fear_delta)
+        fear_delta = -fear_reduction * trust * teaching
+        if bridge_protocol:
+            fear_delta *= consent
+        fear = clamp01(fear + fear_delta + 0.012 * miscommunication)
+        if bridge_protocol and consent < 0.25:
+            fear = clamp01(fear + 0.008)
 
-        # A small illustrative link from shared learning and cooperation
-        # to ecological stewardship. It is an assumption, not a biology law.
+        # Illustrative link from shared learning and cooperation to stewardship.
+        # This is a game rule, not a biological or ecological law.
         stewardship = 0.55 * old_knowledge + 0.45 * trust
         ecology = clamp01(
             ecology + 0.0035 * stewardship * (1.0 - ecology)
@@ -96,8 +118,9 @@ def main() -> None:
             paired_differences[name].append(bridge[index] - baseline[index])
 
     print("Two-world bridge experiment — GAME MODEL ONLY")
-    print("Design: 256 paired Latin-hypercube input scenarios; seed=20261205")
-    print("Values are normalized scenario outputs, not real-world forecasts.")
+    print("Design: 256 paired Latin-hypercube scenarios; seed=20261205")
+    print("Parameters include consent and miscommunication.")
+    print("Values are normalized scenario deltas, not real-world forecasts.")
     for name in metric_names:
         result = summarize_samples(paired_differences[name])
         q05, q50, q95 = (value for _, value in result.quantiles)
