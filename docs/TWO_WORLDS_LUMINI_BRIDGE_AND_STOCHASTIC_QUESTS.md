@@ -175,7 +175,7 @@ Für die erste Code-Iteration ist Mesa naheliegend, weil unser MVP bereits Pytho
 | Q-LUM-01 | Lumini Knowledge Bridge | Ein Wissensknoten wird mit Quelle, Status, Einheit und Zielbeziehung validiert |
 | Q-STO-01 | Reproduzierbare Stochastik | gleicher Seed → gleiche Werte; LHS-Strata vollständig und ohne Duplikate |
 | Q-TWO-01 | Zwei-Welten-Demo | gepaarter Vergleich, dokumentierte Parameter und Ergebnisquantile |
-| Q-GRAPH-01 | Six-Neighbour Grid | jeder 3D-Gitterknoten hat maximal sechs orthogonale Nachbarn |
+| Q-GRAPH-01 | Six-Neighbour Grid | Implementiert: orthogonal_neighbors_3d liefert deterministische In-Bounds-Nachbarn; Tests prüfen Innen-, Rand- und Fehlerfälle |
 | Q-OPEN-01 | Open Knowledge Transfer | Lernmaterial, Lizenz, Sicherheits- und Datenschutzgrenzen sichtbar |
 | Q-ROB-01 | Materialer Prototyp | erst Simulation, dann unabhängige Sicherheitsprüfung und menschliche Freigabe |
 
