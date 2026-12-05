@@ -78,6 +78,8 @@ def summarize_samples(
 ) -> SampleSummary:
     """Summarize already-generated samples without changing or resampling them."""
     values = _finite_sample_values(samples)
+    if len(values) < 2:
+        raise ValueError("At least two samples are required to estimate variance.")
     requested = _validate_quantiles(quantiles)
     sorted_values = sorted(values)
 
@@ -91,12 +93,8 @@ def summarize_samples(
         mean += delta / count
         sum_squared_deviations += delta * (value - mean)
 
-    if count < 2:
-        variance = 0.0
-        standard_error = 0.0
-    else:
-        variance = sum_squared_deviations / (count - 1)
-        standard_error = math.sqrt(variance / count)
+    variance = sum_squared_deviations / (count - 1)
+    standard_error = math.sqrt(variance / count)
 
     return SampleSummary(
         sample_count=count,
