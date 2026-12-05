@@ -41,6 +41,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Forschung und konkrete Artefakte
 
+- [Focus Loop: attention, learning and open infrastructure (2026-12-05)](../research/MATRIXGAME_FOCUS_LOOP_OPEN_INFRA_2026-12-05.md) — audio-friendly adaptive teaching, evidence-aware gamification, open AI interoperability and measurable performance engineering.
+
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
