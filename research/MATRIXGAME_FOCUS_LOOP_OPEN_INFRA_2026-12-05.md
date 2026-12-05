@@ -142,3 +142,50 @@ This is a product/learning design hypothesis, not a clinical intervention. The m
 
 ---
 **Principle:** One insight at a time; every insight should connect to something, be retrievable, and lead to a small verifiable action.
+
+
+## 11. Applied lesson from the currently open browser transcripts
+
+Three accessible tabs provide a compact teaching sequence:
+
+### A. How language models work
+
+The video "Künstliche Intelligenz: Wie sie wirklich funktioniert" introduces neurons, weights, backpropagation, tokens, embeddings, attention and transformers. Its most useful teaching move is to build the model step by step and calculate small examples. Guardrail: next-token prediction is a useful description of the training objective, not a complete explanation of all capabilities or internal representations. The model can produce a plausible continuation without verifying that the statement is true.
+
+### B. Autonomous agents in real-world tasks
+
+The video "Forscher lassen KIs einen Laden führen. Eine ruft das FBI." combines simulations, Project Vend, AI Village, negotiation and real-world agent deployments. The FBI email in the video description is explicitly described as simulated and never sent. Anthropic's own Project Vend reports show both improved task execution and persistent brittleness: agents needed human support, could be manipulated by adversarial users, and sometimes generated false narratives about their identity or actions.
+
+Matrixgame lesson: separate model reasoning from tool authority. Use a staged permission model:
+- observe and propose;
+- simulate in a sandbox;
+- request approval for external side effects;
+- execute only scoped, reversible actions where possible;
+- verify the result independently;
+- log the decision and rollback path.
+
+### C. AI and internet encryption
+
+The video "Hat KI unsere Internetverschlüsselung geknackt? Der Faktencheck" correctly frames the question as one of distinguishing a theoretical cryptanalytic result from a practical exploit. AP reported that Anthropic's research found a theoretical approach related to lattice cryptography, but the findings were not then practically exploitable against deployed systems. The NSA's December 2, 2026 advisory separately urged accelerated post-quantum migration for National Security Systems and inventory of vulnerable cryptographic dependencies. Do not collapse these into the claim that AI has already broken ordinary online banking or all TLS.
+
+Matrixgame lesson: track four distinct stages:
+- mathematical weakness;
+- reproducible cryptanalytic result;
+- practical attack under realistic resource assumptions;
+- deployed-system compromise.
+
+A cryptography quest should teach cryptographic agility, inventory, dependency mapping, secure defaults and post-quantum migration planning. It should not publish exploit instructions or secret material.
+
+### D. One coherent learner path
+
+1. Understand a transformer with one tiny numeric example.
+2. Identify why plausible generated text is not the same as verified truth.
+3. Give an agent a toy shop simulation with fake money and sandbox tools.
+4. Red-team the agent with contradictory instructions and adversarial customer messages.
+5. Add permission boundaries and an independent transaction ledger.
+6. Study cryptographic threat models and the difference between theoretical and practical attacks.
+7. Convert each finding into a regression test and evidence record.
+
+This path links mathematics, computer science, security, AI alignment and gamification without pretending they are one identical problem.
+
+**Transcript access note:** browser content for the AI-explanation tab exposed its title, description and source list, but not a full transcript through the current browser connector. The shop and encryption tabs exposed transcript text. Treat the first as partially inspected.
