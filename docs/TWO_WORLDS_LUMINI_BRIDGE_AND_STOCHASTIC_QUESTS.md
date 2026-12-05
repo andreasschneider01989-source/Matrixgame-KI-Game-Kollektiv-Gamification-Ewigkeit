@@ -134,6 +134,16 @@ Die siebte Eingabevariable ist die Zustimmung zur Teilnahme. Unterhalb des Opt-i
 
 Die Demo nutzt 256 gepaarte Latin-Hypercube-Szenarien mit festem Seed. Die Differenzen zeigen, wie sich die gesetzten Modellannahmen über den gewählten Parameterraum verhalten. Sie beweisen nicht, dass reale Gesellschaften sich so entwickeln.
 
+Beispielausgabe für den dokumentierten Code-Stand (Seed 20261205, 256 gepaarte Szenarien; Differenz Brücke minus Baseline):
+
+| Spielmetrik | Mittelwert | 5-%-Quantil | Median | 95-%-Quantil |
+|---|---:|---:|---:|---:|
+| Geteiltes Wissen | +0,0228 | −0,0006 | +0,0101 | +0,0890 |
+| Kooperation | +0,0770 | 0,0000 | +0,0351 | +0,2981 |
+| Ökosystem-Resilienz | +0,0252 | −0,0001 | +0,0109 | +0,0971 |
+
+Die Zahlen sind **Ausgaben dieses konkreten Spielmodells**, keine gemessenen sozialen Wirkungen. Die Quantile beschreiben die ausgewählten Szenarioeingaben, nicht ein empirisches Konfidenzintervall. Bereits kleine Änderungen an Parametern, Schwellenwerten oder Update-Regeln können die Ergebnisse verändern.
+
 Ausführen:
 - python -m pytest
 - python examples/two_worlds_bridge_demo.py
