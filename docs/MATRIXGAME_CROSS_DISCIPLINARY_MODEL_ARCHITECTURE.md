@@ -41,6 +41,7 @@ This is a didactic dependency map, not a claim that science is strictly one-way 
 | Mathematics | Equations, probability, optimization and dimensions | Shannon entropy, softmax, SI dimensional algebra | Implemented; unit tests |
 | Stochastic design | Seeded Monte Carlo, quantiles, standard error and Latin-hypercube parameter design | matrixgame_science.stochastic | Implemented; unit tests |
 | Physics | Motion, force, energy and spatial relations | Newtonian point-source acceleration, kinetic energy, kinematics | Implemented; unit tests |
+| Spatial topology | Explicit local adjacency on finite 3D grids | orthogonal_neighbors_3d; orthogonal_direction_count | Implemented; unit tests |
 | Chemistry / biochemistry | Concentration and enzyme kinetics | Michaelis–Menten rate | Implemented; unit tests |
 | Biology / evolution | Population shares and differential reproduction | Discrete replicator step | Implemented; unit tests |
 | Neuroscience / cognition | Simplified signal-processing abstraction | Sigmoid artificial neuron | Implemented; unit tests |
@@ -78,7 +79,11 @@ Every experiment should record:
 
 A seed makes a run reproducible, not true. A scenario quantile range is not automatically an empirical confidence interval.
 
-## 5. Cross-layer composition
+## 5. Spatial-neighbour convention
+
+The historical 2*n direction formula is implemented as an axis-aligned grid convention. In three dimensions, an interior lattice point has at most six orthogonal neighbours. Boundary points have fewer. This is a deterministic graph-topology helper; it is not a definition of thermodynamic entropy, a claim about all physical interactions, or evidence that natural systems interact only along coordinate axes.
+
+## 6. Cross-layer composition
 
 Do not pass arbitrary numbers between domains. Every interface must define variable names, units, conversion rules, assumptions, validity range, evidence status and uncertainty.
 
@@ -100,7 +105,7 @@ See [Two Worlds, Lumini Bridge and Stochastic Quests](TWO_WORLDS_LUMINI_BRIDGE_A
 
 Personal health, financial, family or other sensitive context remains outside public model inputs and repository logs. Quests are voluntary, reversible and optional. A model does not diagnose a person, determine their will, or authorize consequential real-world actions.
 
-## 8. Roadmap
+## 9. Roadmap
 
 **0.1:** dependency-free package, evidence/provenance types, dimensions, selected physics/chemistry/biology/neuroscience/psychology/collective functions, tests and demo.
 
