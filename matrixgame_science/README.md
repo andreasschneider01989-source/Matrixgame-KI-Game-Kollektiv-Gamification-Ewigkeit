@@ -33,7 +33,7 @@ python examples/two_worlds_bridge_demo.py
 
 - monte_carlo(sampler, sample_count, seed) runs a caller-defined scalar model with a private, reproducible random.Random instance.
 - latin_hypercube(sample_count, bounds, seed) returns a reproducible stratified parameter design.
-- summarize_samples(values) reports sample mean, unbiased sample variance, standard error, extrema and interpolated quantiles.
+- summarize_samples(values) requires at least two finite samples and reports sample mean, unbiased sample variance, standard error, extrema and interpolated quantiles.
 
 A fixed seed supports repeatability, not truth. Quantiles of a scenario model are not empirical confidence intervals and are not automatically calibrated forecasts. Every run still needs explicit assumptions, units where applicable, a model version, and comparison with observations before predictive claims are made.
 
