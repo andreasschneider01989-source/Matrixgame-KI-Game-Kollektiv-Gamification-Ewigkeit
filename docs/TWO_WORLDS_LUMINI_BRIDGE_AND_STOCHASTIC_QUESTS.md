@@ -130,7 +130,7 @@ Spätere Erweiterungspfade:
 
 Die Datei examples/two_worlds_bridge_demo.py modelliert zwei abstrakte Agentengruppen. Sie vergleicht eine Baseline mit einem expliziten Brückenprotokoll, das verständliche Wissensvermittlung, lokales Anpassungsvermögen und freiwillige Zustimmung berücksichtigt.
 
-Die siebte Eingabevariable ist die Zustimmung zur Teilnahme. Bei geringer Zustimmung oder starker Fehlkommunikation kann das Brückenprotokoll im Modell schlechter abschneiden als die Baseline. Das ist beabsichtigt: Ein Netzwerk darf Kooperation nicht durch Zwang simulieren oder nur positive Ergebnisse erzwingen.
+Die siebte Eingabevariable ist die Zustimmung zur Teilnahme. Unterhalb des Opt-in-Schwellenwerts von 0,25 wird die Brückenintervention nicht aktiviert; der Baseline-Prozess bleibt unverändert. Damit kann das Modell nicht durch fehlende Zustimmung eine Intervention erzwingen. Auch oberhalb des Schwellenwerts können Fehlkommunikation und ungünstige Ausgangsbedingungen die Ergebnisse begrenzen.
 
 Die Demo nutzt 256 gepaarte Latin-Hypercube-Szenarien mit festem Seed. Die Differenzen zeigen, wie sich die gesetzten Modellannahmen über den gewählten Parameterraum verhalten. Sie beweisen nicht, dass reale Gesellschaften sich so entwickeln.
 
