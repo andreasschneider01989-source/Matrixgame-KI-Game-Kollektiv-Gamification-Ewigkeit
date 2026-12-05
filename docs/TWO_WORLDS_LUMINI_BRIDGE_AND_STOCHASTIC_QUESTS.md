@@ -118,6 +118,7 @@ Der neue Python-Baustein matrixgame_science.stochastic bietet:
 - Minimum, Maximum und lineare Quantile (5 %, 50 %, 95 %).
 - Latin-Hypercube-Designs, bei denen jede Eingabedimension alle gleich breiten Strata einmal abdeckt.
 - Eingabevalidierung für nicht-endliche Werte und ungültige Grenzen.
+- Mindestens zwei Mess- bzw. Simulationswerte, bevor eine Stichprobenvarianz ausgegeben wird.
 
 Ein Seed macht einen Lauf reproduzierbar, aber nicht wahr. Ein Quantilbereich aus einem hypothetischen Szenariomodell ist kein empirisches Konfidenzintervall und keine Vorhersagegarantie.
 
