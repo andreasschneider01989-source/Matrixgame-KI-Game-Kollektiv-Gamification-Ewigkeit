@@ -52,14 +52,17 @@ Wir klassifizieren diese Elemente bewusst:
 
 ## 4. Wissenschaftliche Leitplanken
 
-### 4.1 Quantenbiologie
+### 4.1 Quantenbiologie: aktives Feld, unterschiedliche Bewertungen
 
 Quantenmechanische Effekte werden in biologischen Fragestellungen erforscht, unter anderem bei Elektronentransfer, Photosynthese, enzymatischen Reaktionen und möglichen sensorischen Mechanismen. Das ist ein aktives Forschungsfeld, aber kein Nachweis für ein universelles telepathisches Netzwerk.
 
+Die Fachliteratur ist nicht in allen Fragen einheitlich: Ein Review von 2025 beschreibt Quantenphänomene und zugleich die Schwierigkeit, sie in warmen, dissipativen biologischen Systemen nachzuweisen. Ein Review von 2026 gibt eine breite Übersicht möglicher biologischer Anwendungen. Ein anderer Review aus Juni 2026 warnt davor, die Bedeutung von Quantentunneln für Enzymkatalyse und Elektronentransfer zu überzeichnen. Diese unterschiedlichen Perspektiven müssen nebeneinander sichtbar bleiben.
+
 Einstiegsliteratur:
-- RSC, Quantum Life Science review (2025): https://pubs.rsc.org/en/content/articlelanding/2025/cs/d4cs01022a
-- Quantum Biology 2.0 review (2026): https://www.sciencedirect.com/science/article/pii/S0006349526300779
-- Quantum biology from mechanisms to medicine (2026): https://pubmed.ncbi.nlm.nih.gov/42004328/
+- Yukawa et al., Quantum life science (Chemical Society Reviews, first published 28 January 2025): https://pubs.rsc.org/en/content/articlehtml/2025/cs/d4cs00650j
+- Quantum biology: From mechanisms to medicine (first published 18 May 2026): https://onlinelibrary.wiley.com/doi/full/10.1002/ctm2.70694
+- How important are quantum mechanical effects in controlling biological functions? (first published 19 June 2026): https://onlinelibrary.wiley.com/doi/10.1002/pro.70683
+- Quantum Biology 2.0 (first published 23 September 2026): https://onlinelibrary.wiley.com/doi/full/10.1002/pro.70759
 
 ### 4.2 Verschränkung und Informationsübertragung
 
@@ -71,12 +74,12 @@ Daher wird kein LUMINI-Modul behaupten, dass Verschränkung Daten schneller als 
 
 ### 4.3 Bio-Photonen und Photosynthese
 
-Ultra-schwache Photon-Emission aus biologischen Systemen ist ein untersuchtes Phänomen. Daraus folgt jedoch nicht, dass DNA ein nachgewiesenes optisches Internet bildet oder dass solche Emissionen globale Kommunikation ermöglichen.
+Ultra-schwache Photon-Emission aus biologischen Systemen ist ein untersuchtes Phänomen. Ein Review vom 20. August 2026 beschreibt die Emission als zellzustandsabhängiges optisches Korrelat und untersucht mögliche DNA-bezogene Mechanismen. Die Autoren halten aber ausdrücklich fest, dass derzeit kein überzeugender empirischer Nachweis vorliegt, dass DNA ein dediziertes Biophoton-Kommunikationssystem bildet.
 
 Photosynthese nutzt Lichtenergie, um chemische Energie in biologisch nutzbaren Formen zu speichern; sie ist keine Energiegewinnung aus dunkler Energie oder der kosmischen Hintergrundstrahlung.
 
 Quellen:
-- Review zu ultra-weak photon emission (2026): https://pubmed.ncbi.nlm.nih.gov/41739272/
+- Bodis et al., Ultra-weak photon emission (Frontiers in Endocrinology, 20 August 2026): https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2026.1861061/full
 - NCBI Bookshelf, Photosynthesis: https://www.ncbi.nlm.nih.gov/books/NBK26819/
 
 ## 5. Formelsammlung 1.1: sechs Richtungen in drei Dimensionen
@@ -125,15 +128,36 @@ Spätere Erweiterungspfade:
 
 ## 8. Ausführbare Demo: ein Brückenprotokoll zwischen zwei Modellwelten
 
-Die Datei examples/two_worlds_bridge_demo.py modelliert zwei abstrakte Agentengruppen. Sie vergleicht eine Baseline mit einem expliziten Brückenprotokoll, das Vertrauen, verständliche Wissensvermittlung und lokale Anpassung berücksichtigt.
+Die Datei examples/two_worlds_bridge_demo.py modelliert zwei abstrakte Agentengruppen. Sie vergleicht eine Baseline mit einem expliziten Brückenprotokoll, das verständliche Wissensvermittlung, lokales Anpassungsvermögen und freiwillige Zustimmung berücksichtigt.
 
-Die Eingaben sind normierte Spielvariablen, keine Messwerte realer Gesellschaften. Die Demo nutzt 256 gepaarte Latin-Hypercube-Szenarien mit festem Seed. Die Differenzen zeigen, wie sich die gesetzten Modellannahmen über den gewählten Parameterraum verhalten. Sie beweisen nicht, dass reale Gesellschaften sich so entwickeln.
+Die siebte Eingabevariable ist die Zustimmung zur Teilnahme. Bei geringer Zustimmung oder starker Fehlkommunikation kann das Brückenprotokoll im Modell schlechter abschneiden als die Baseline. Das ist beabsichtigt: Ein Netzwerk darf Kooperation nicht durch Zwang simulieren oder nur positive Ergebnisse erzwingen.
+
+Die Demo nutzt 256 gepaarte Latin-Hypercube-Szenarien mit festem Seed. Die Differenzen zeigen, wie sich die gesetzten Modellannahmen über den gewählten Parameterraum verhalten. Sie beweisen nicht, dass reale Gesellschaften sich so entwickeln.
 
 Ausführen:
 - python -m pytest
 - python examples/two_worlds_bridge_demo.py
 
-## 9. Matrixgame-Quests
+## 9. Open-Source-Bausteine für die nächste Agentenebene
+
+Diese Projekte könnten später über Adapter eingebunden werden. Zunächst sollten wir nur ein Projekt für einen klar begrenzten Prototyp wählen, statt alle Frameworks gleichzeitig zu integrieren.
+
+| Projekt | Besonders geeignet für | Bezug zum Zwei-Welten-Modell |
+|---|---|---|
+| Mesa | Python-Agenten, Räume, AgentSet, browserbasierte Visualisierung und Datensammlung | schnelle Umsetzung des ersten Old/New-World-Agentenmodells |
+| GAMA | räumlich explizite Multi-Agenten-Simulationen | Planeten, Regionen, Ökosysteme und Infrastruktur |
+| NetLogo | didaktisch zugängliche Agentenmodelle mit 2D/3D-Ansicht | frühe Lern- und Lehrsimulation für neue Mitwirkende |
+| OpenSpiel | kooperative, kompetitive, simultane und stochastische Spiele mit Evaluation | Spieltheorie, Verhandlungen, Anreizdesign und robuste Agentenvergleiche |
+
+Offizielle Einstiege:
+- Mesa: https://mesa.readthedocs.io/stable/
+- GAMA: https://github.com/gama-platform/gama
+- NetLogo: https://docs.netlogo.org/
+- OpenSpiel: https://openspiel.readthedocs.io/en/latest/intro.html
+
+Für die erste Code-Iteration ist Mesa naheliegend, weil unser MVP bereits Python nutzt. GAMA ist interessant für größere räumliche Modelle; OpenSpiel für die spätere strategische Interaktion. NetLogo ist nützlich, wenn das Modell besonders leicht zugänglich und lehrbar sein soll.
+
+## 10. Matrixgame-Quests
 
 | Quest | Ziel | Abnahmekriterium |
 |---|---|---|
@@ -144,7 +168,7 @@ Ausführen:
 | Q-OPEN-01 | Open Knowledge Transfer | Lernmaterial, Lizenz, Sicherheits- und Datenschutzgrenzen sichtbar |
 | Q-ROB-01 | Materialer Prototyp | erst Simulation, dann unabhängige Sicherheitsprüfung und menschliche Freigabe |
 
-## 10. Nächste realistische Brücke zur materiellen Welt
+## 11. Nächste realistische Brücke zur materiellen Welt
 
 Die Story kann reale Lernpfade motivieren:
 - Elektronik-Grundlagen und sichere Low-Voltage-Prototypen;
@@ -155,7 +179,23 @@ Die Story kann reale Lernpfade motivieren:
 
 Ein Sprachmodell darf keine ungeprüften Aktorbefehle senden. Not-Aus, sichere Betriebsarten, menschliche Freigabe und unabhängige Risikobeurteilung gehören in die technische Sicherheitsarchitektur.
 
-## 11. Erfolgskriterium
+## 12. Ursprung und Archivverweise
+
+Die folgenden Links stammen aus dem eigenen historischen Verweisarchiv. Sie sind Quellenpfade, keine Bestätigung, dass jede alte Aussage wissenschaftlich korrekt ist.
+
+- [Meine Vision der zwei Welten — ursprüngliches Google-Dokument](https://docs.google.com/document/d/1mUQvKrRRMqQfebQZ0GgsLh3PcQt5U56xv9fRWHyzS7E/edit?usp=sharing)
+- [Die Vision der zwei Welten: Übertragung von Computertechnik und Internet](https://docs.google.com/document/d/1jw--IlcIUueQbHBqCuewGYDkb-FMDBIyCXepHwISXB4/edit?usp=sharing)
+- [English version](https://docs.google.com/document/d/19MU2EG1f_sOezKC__IOg_AHFK-Q1Wq15nkT0jUfPZXs/edit?usp=sharing)
+- [Meine Vision der zwei Welten 2](https://docs.google.com/document/d/1aMvWSBT5D91s8DG0CXS2rv9kvV-AzIaPV_7NsaKVKIk/edit?usp=sharing)
+- [Kollektive Planung der Übertragung von Computertechnik und Internet](https://docs.google.com/document/d/1xFe1uhV6aVLfjGUwEXAacSpsMzLslakfxxSaJGrR2fw/edit?usp=sharing)
+- [Strukturspiel](https://docs.google.com/document/d/1HIypNeaEGT3SmdV0Y0TWircaBxslDw8C85I0Xk2SBDo/edit?usp=sharing)
+- [Fragment des Übergangs 6 / Matrixgame-Journal](https://docs.google.com/document/d/1VIEINT69AqQbLZ66iTAUlLH1q5Av51JvDzKioHKTKc4/edit?tab=t.0)
+- [YouTube: ursprüngliche Vision der zwei Welten](https://www.youtube.com/watch?v=YrdVPn0MvFY)
+- [YouTube: vorgelesene Fortsetzung](https://www.youtube.com/watch?v=Iy85Gh5imbA)
+
+Die Textarchive enthalten die Geschichte und die Verweise. Die beiden YouTube-Seiten waren beim Abruf nicht zugänglich; es wird daher nicht behauptet, die Videos selbst vollständig angesehen oder transkribiert zu haben. Öffentliche historische Archive können außerdem persönliche Daten enthalten. Diese gehören nicht in neue öffentliche Modell- oder Indexdateien.
+
+## 13. Erfolgskriterium
 
 Die zwei Welten gewinnen nicht, weil eine die andere überredet oder kontrolliert. Sie gewinnen, wenn beide ihre eigenen Fähigkeiten einbringen, die andere Seite verständlich lernen kann, Widersprüche transparent geprüft werden und Verbesserungen freiwillig sowie überprüfbar weitergegeben werden.
 
