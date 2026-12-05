@@ -12,17 +12,22 @@ This repository is a changing collection of prototypes, proposals, research note
 - [Documentation index](docs/INDEX.md): selected topic map.
 - [Universal Knowledge Engine](docs/UNIVERSAL_KNOWLEDGE_ENGINE.md): proposed knowledge/evidence architecture.
 - [Knowledge Node and Evidence Schema](docs/KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md): structured claim and evidence model.
-- [Collective Improvement Network](docs/COLLECTIVE_IMPROVEMENT_NETWORK.md): collaboration vision and roadmap.
+- [Collective Improvement Network](docs/COLLECTIVE_IMPROVEMENT_NETWORK.md): vision and roadmap.
+- [Two Worlds, Lumini Bridge and Stochastic Quests](docs/TWO_WORLDS_LUMINI_BRIDGE_AND_STOCHASTIC_QUESTS.md): source-derived Anna / Old Worlds / New Worlds narrative, science-vs-fiction labels, reproducible stochastic design and next quests.
+- [Psychiatric Autonomy and Coercion Minimization](docs/PSYCHIATRIC_AUTONOMY_AND_COERCION_MINIMIZATION.md): rights-aware design note on psychiatric coercion prevention, German/Hessian legal context, patient records and complaint routes.
+- [Knowledge to Material Systems and Safe Robotics](docs/KNOWLEDGE_TO_MATERIAL_SYSTEMS_AND_SAFE_ROBOTICS.md): proposed pipeline from typed knowledge and simulation to safely validated robotics and production.
 - [Learning Quests](docs/LEARNING_QUESTS_AND_GAMIFICATION.md): proposed learning mechanics.
 - [Game protocol](matrixgame-protocol/README.md): local prototype and deployment cautions.
 
-## Selected artifacts
+## Selected executable artifacts
 
-- [Java Boulder Dash](MatrixgameBoulderDash.java): standalone grid-game prototype; inspect source for actual behavior.
-- [Python model](modellierung_des_kollektiven_bewusstseins.py): notebook-derived example; assumptions are not automatically validated.
+- [Matrixgame Science Library](matrixgame_science/README.md): dependency-free scientific and stochastic primitives.
+- [Two-world bridge experiment](examples/two_worlds_bridge_demo.py): 256 paired Latin-hypercube scenario design; GAME MODEL only.
+- [Java Boulder Dash](MatrixgameBoulderDash.java): standalone grid-game prototype.
+- [Python consciousness model](modellierung_des_kollektiven_bewusstseins.py): notebook-derived example; assumptions are not automatically empirically validated.
 - [Physics A–Z Atlas](docs/PHYSICS_AZ_ATLAS.md): physics reference structure.
 - [Historical concept and transcript](Matrixgam%20und%20Kollektives%20Bewusstsein%20und%20KI-Game12.11.2026.md): source history, not a canonical specification.
 
 ## Handling
 
-Distinguish implementation, tests, proposals, observations, hypotheses, metaphors, and fiction. Do not present game scores or speculative claims as validated findings. Do not repeat personal/contact/payment or sensitive health details from historical files. Keep sharing voluntary; verify scientific and medical claims against reliable sources.
+Distinguish implementation, tests, proposals, observations, hypotheses, metaphors, and fiction. Do not present game scores or speculative claims as validated findings. Do not repeat personal/contact/payment or sensitive health details from historical files. Keep sharing voluntary; verify scientific and medical claims against reliable sources. Public indexing by search engines or model crawlers is not guaranteed.
