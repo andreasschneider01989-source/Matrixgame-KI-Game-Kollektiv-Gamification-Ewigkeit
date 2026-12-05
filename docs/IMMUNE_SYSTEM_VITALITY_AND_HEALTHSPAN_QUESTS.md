@@ -363,6 +363,7 @@ Die bestehende Matrixgame-Science-Bibliothek ist laut ihrem README ein experimen
 - Trivedi et al., [Therapeutic reversal of cellular senescence: systematic review of human clinical trials](https://pubmed.ncbi.nlm.nih.gov/42834340/), British Journal of Clinical Pharmacology, 5. Oktober 2026.
 - WHO, [Physical activity](https://www.who.int/news-room/fact-sheets/detail/physical-activity), 4. November 2026.
 - WHO, [Healthy ageing and functional ability](https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability).
+- NIH, [Healthy Aging](https://health.nih.gov/health-topics/healthy-aging) — Bewegung, Ernährung, Schlaf, Blutdruck und Rauchstopp als gesundheitsbezogene Ansatzpunkte.
 - RKI / STIKO, [Vaccination recommendations 2026](https://www.rki.de/EN/Topics/Infectious-diseases/Immunisation/STIKO/STIKO-recommendations/recommendations_content.html).
 - Bundesministerium für Gesundheit, [Schutzimpfungen und spezifische Vorsorge](https://www.bundesgesundheitsministerium.de/themen/praevention/impfungen/schutzimpfungen).
 
