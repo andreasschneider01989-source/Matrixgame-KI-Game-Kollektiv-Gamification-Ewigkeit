@@ -2,14 +2,15 @@
 
 All variables are normalized GAME parameters. This is a pedagogical scenario,
 not an empirical model of real societies, biology, consciousness or telepathy.
-Consent is an explicit input: knowledge transfer without participation can
-reduce trust in this model, and the bridge protocol is not guaranteed to win.
+Consent is an explicit input: below the opt-in threshold the bridge protocol
+does not activate and leaves the baseline process unchanged.
 """
 from __future__ import annotations
 
 from matrixgame_science.stochastic import latin_hypercube, summarize_samples
 
 
+CONSENT_THRESHOLD = 0.25
 PARAMETER_BOUNDS = (
     (0.10, 0.35),  # Old-world starting technology knowledge
     (0.15, 0.75),  # Initial inter-world trust
@@ -44,6 +45,11 @@ def simulate_worlds(
     fear = clamp01(fear)
     ecology = clamp01(ecology)
     consent = clamp01(consent)
+
+    # A bridge is not imposed. Opt-out means no bridge intervention.
+    if bridge_protocol and consent < CONSENT_THRESHOLD:
+        bridge_protocol = False
+
     new_knowledge = 0.75
 
     # Short, discrete learning loop. All coefficients are explicit GAME assumptions.
@@ -70,17 +76,12 @@ def simulate_worlds(
             trust_gain * comprehension
             - 0.025 * fear * miscommunication
         )
-        if bridge_protocol:
-            # Trust falls when a "bridge" is imposed without voluntary readiness.
-            trust_delta -= 0.008 * (1.0 - consent)
         trust = clamp01(trust + trust_delta)
 
         fear_delta = -fear_reduction * trust * teaching
         if bridge_protocol:
             fear_delta *= consent
         fear = clamp01(fear + fear_delta + 0.012 * miscommunication)
-        if bridge_protocol and consent < 0.25:
-            fear = clamp01(fear + 0.008)
 
         # Illustrative link from shared learning and cooperation to stewardship.
         # This is a game rule, not a biological or ecological law.
@@ -119,7 +120,7 @@ def main() -> None:
 
     print("Two-world bridge experiment — GAME MODEL ONLY")
     print("Design: 256 paired Latin-hypercube scenarios; seed=20261205")
-    print("Parameters include consent and miscommunication.")
+    print(f"Bridge opt-in threshold: {CONSENT_THRESHOLD:.2f}")
     print("Values are normalized scenario deltas, not real-world forecasts.")
     for name in metric_names:
         result = summarize_samples(paired_differences[name])
