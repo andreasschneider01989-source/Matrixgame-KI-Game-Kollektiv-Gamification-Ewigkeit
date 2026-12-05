@@ -19,8 +19,9 @@ This repository is a changing collection of prototypes, proposals, research note
 
 ## Selected executable artifacts
 
-- [Matrixgame Science Library](matrixgame_science/README.md): dependency-free scientific and stochastic primitives.
+- [Matrixgame Science Library](matrixgame_science/README.md): dependency-free scientific, spatial-topology and stochastic primitives.
 - [Two-world bridge experiment](examples/two_worlds_bridge_demo.py): 256 paired Latin-hypercube scenario design; GAME MODEL only.
+- [3D grid topology](matrixgame_science/spatial.py): deterministic 2*n axis-neighbour convention; not a physical entropy law.
 - [Java Boulder Dash](MatrixgameBoulderDash.java): standalone grid-game prototype.
 - [Python consciousness model](modellierung_des_kollektiven_bewusstseins.py): notebook-derived example; assumptions are not automatically empirically validated.
 - [Physics A–Z Atlas](docs/PHYSICS_AZ_ATLAS.md): physics reference structure.
