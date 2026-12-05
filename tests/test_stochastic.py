@@ -67,4 +67,6 @@ def test_summary_rejects_non_finite_or_empty_samples():
     with pytest.raises(ValueError):
         summarize_samples(())
     with pytest.raises(ValueError):
+        summarize_samples((1.0,))
+    with pytest.raises(ValueError):
         summarize_samples((1.0, float("inf")))
