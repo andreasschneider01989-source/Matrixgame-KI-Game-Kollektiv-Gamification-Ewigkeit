@@ -53,6 +53,25 @@ Open the generated workspace from VS Code with **File → Open Workspace from Fi
 - Do not paste passwords, personal access tokens, or recovery codes into chat, terminal transcripts, issues, or source files.
 - If an IDE agent asks for permission, check the exact action and resource. A remembered grant should be limited to a project, tool, action class, and session where possible; secrets, account changes, external writes, and destructive operations remain explicit.
 
+## Mistral Vibe permissions without repeated routine prompts
+
+The repository includes a reviewed project-level profile in **.vibe/config.toml**:
+
+- **smart-approve** is the default policy: routine safe calls can run without repetitive prompts; risky or ambiguous calls still ask.
+- Ordinary repository file reads are always allowed.
+- Sensitive-file protections such as **.env** and **.envrc** remain active.
+- Access outside the working directory still asks.
+- File edits and shell commands are not globally auto-approved.
+
+Mistral Vibe requires a one-time **Trust folder** decision before it loads project-level configuration. Review **.vibe/config.toml** and **.vibe/README.md**, then trust the repository in Vibe. If the folder is not trusted, the project profile is ignored and the user-level settings apply.
+
+This reduces routine friction; it is not blanket approval or a sandbox. **Always allow** is not a storage setting: disk capacity does not grant application permissions. A repeated prompt can also mean the target path, command, working directory, or risk scope changed.
+
+Official references:
+- [Mistral Vibe — safety, approvals and permissions](https://docs.mistral.ai/vibe/code/safety-approvals-permissions)
+- [Mistral Vibe — configuration reference](https://docs.mistral.ai/vibe/code/cli/configuration-reference)
+- [VS Code — manage agent approvals](https://code.visualstudio.com/docs/agents/run/approvals)
+
 ## 3. Run the BoulderDash regression suites
 
 The current BoulderDash WorldSnapshot branch has a phase-specific Java 17 CI workflow. Its source layout is not fully covered by the repository-root Maven POM: the BoulderDash application, editor and tests are compiled explicitly by the workflow.
