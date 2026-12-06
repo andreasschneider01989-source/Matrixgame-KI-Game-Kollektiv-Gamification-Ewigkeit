@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/material-catalog-v0.1.schema.json",
+  "title": "Matrixgame Material Catalog 0.1",
+  "type": "object",
+  "required": ["schema", "catalogVersion", "materials"],
+  "properties": {
+    "schema": {"const": "matrixgame.material-catalog/0.1"},
+    "catalogVersion": {"type": "string", "minLength": 1},
+    "materials": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/material"}},
+    "buildRecipes": {"type": "array", "items": {"$ref": "#/$defs/buildRecipe"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "material": {
+      "type": "object",
+      "required": ["id", "displayName", "family", "phase", "properties", "tags", "description"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "displayName": {"type": "string", "minLength": 1},
+        "family": {"enum": ["METAL", "ROCK", "WOOD", "GLASS", "POLYMER", "CERAMIC", "LIQUID", "GAS", "COMPOSITE", "CUSTOM"]},
+        "phase": {"enum": ["SOLID", "LIQUID", "GAS", "PLASMA", "GRANULAR"]},
+        "properties": {"type": "array", "items": {"$ref": "#/$defs/property"}},
+        "appearance": {"$ref": "#/$defs/pbrAppearance"},
+        "composition": {"$ref": "#/$defs/composition"},
+        "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "description": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "property": {
+      "type": "object",
+      "required": ["key", "value", "unit", "evidenceClass", "dataOrigin", "validityNote"],
+      "properties": {
+        "key": {"enum": ["density", "staticFriction", "dynamicFriction", "restitution", "youngsModulus", "poissonRatio", "tensileStrength", "compressiveStrength", "thermalConductivity", "specificHeat", "meltingPoint", "thermalExpansion", "electricalResistivity", "refractiveIndex", "hardnessMohs", "impactToughness"]},
+        "value": {"type": "number"},
+        "unit": {"type": "string", "minLength": 1},
+        "uncertainty": {"type": "number", "minimum": 0},
+        "evidenceClass": {"enum": ["FACT", "MODEL", "HYPOTHESIS", "OPEN", "FICTION"]},
+        "dataOrigin": {"enum": ["LIVE_MEASURED", "SYNTHETIC_TEST", "MODEL_ASSUMPTION", "FALLBACK"]},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "context": {"$ref": "#/$defs/measurementContext"},
+        "validityNote": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"evidenceClass": {"const": "FACT"}}, "required": ["evidenceClass"]},
+         "then": {"properties": {"dataOrigin": {"const": "LIVE_MEASURED"}}, "required": ["provenance"]}},
+        {"if": {"properties": {"dataOrigin": {"enum": ["SYNTHETIC_TEST", "MODEL_ASSUMPTION", "FALLBACK"]}}, "required": ["dataOrigin"]},
+         "then": {"properties": {"evidenceClass": {"not": {"const": "FACT"}}}}}
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["provider", "sourceReference", "retrievedAt", "datasetId", "contentSha256", "note"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "sourceReference": {"type": "string", "minLength": 1},
+        "retrievedAt": {"type": "string", "minLength": 1},
+        "datasetId": {"type": "string", "minLength": 1},
+        "contentSha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "measurementContext": {
+      "type": "object",
+      "properties": {
+        "temperatureKelvin": {"type": "number", "exclusiveMinimum": 0},
+        "pressurePascal": {"type": "number", "minimum": 0},
+        "moistureFraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "sampleCondition": {"type": "string"},
+        "batchId": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "pbrAppearance": {
+      "type": "object",
+      "required": ["baseColor", "metallic", "roughness"],
+      "properties": {
+        "baseColor": {"type": "array", "prefixItems": [{"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}], "minItems": 4, "maxItems": 4},
+        "metallic": {"type": "number", "minimum": 0, "maximum": 1},
+        "roughness": {"type": "number", "minimum": 0, "maximum": 1},
+        "emissiveStrength": {"type": "number", "minimum": 0},
+        "baseColorTextureRef": {"type": "string"},
+        "normalTextureRef": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "composition": {
+      "type": "object",
+      "required": ["basis", "constituents", "porosity"],
+      "properties": {
+        "basis": {"enum": ["MASS_FRACTION", "VOLUME_FRACTION"]},
+        "constituents": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["materialId", "fraction"], "properties": {"materialId": {"type": "string"}, "fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}}, "additionalProperties": false}},
+        "porosity": {"type": "number", "minimum": 0, "exclusiveMaximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "buildRecipe": {
+      "type": "object",
+      "required": ["recipeId", "label", "components"],
+      "properties": {
+        "recipeId": {"type": "string"},
+        "label": {"type": "string"},
+        "components": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["componentId", "materialId", "shape", "dimensionsMeters", "quantity", "createCollider"], "properties": {
+          "componentId": {"type": "string"},
+          "materialId": {"type": "string"},
+          "shape": {"enum": ["BLOCK", "BOX", "SPHERE", "CYLINDER", "VOXEL", "MESH"]},
+          "dimensionsMeters": {"type": "array", "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "exclusiveMinimum": 0}, {"type": "number", "exclusiveMinimum": 0}], "minItems": 3, "maxItems": 3},
+          "quantity": {"type": "integer", "minimum": 1, "maximum": 1000000},
+          "createCollider": {"type": "boolean"}
+        }, "additionalProperties": false}}
+      },
+      "additionalProperties": false
+    }
+  }
+}
