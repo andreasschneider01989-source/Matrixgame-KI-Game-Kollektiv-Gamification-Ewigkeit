@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.0.0",
+  "reportId": "MATRIXGAME-GLOBAL-2026-12-06",
+  "generatedAt": "2026-12-06",
+  "cutoffDate": "2026-12-06",
+  "comparisonBaseline": "2026-11-06",
+  "note": "Values preserve their source period and evidence type. Forecasts are not observations. This snapshot does not imply continuous monitoring between runs.",
+  "metrics": [
+    {
+      "id": "AI-OSWORLD-2025",
+      "name": "OSWorld computer-use agent task success",
+      "value": 66.3,
+      "unit": "percent",
+      "period": "2025 benchmark results reported in AI Index 2026",
+      "status": "OBSERVATION",
+      "source": "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance",
+      "uncertainty": "Benchmark-specific; not a universal measure of agent reliability. Human comparison reported as 72.35%."
+    },
+    {
+      "id": "AI-INCIDENTS-2025",
+      "name": "Documented AI incidents",
+      "value": 362,
+      "unit": "reported incidents",
+      "period": "calendar year 2025",
+      "status": "OBSERVATION",
+      "source": "https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai",
+      "uncertainty": "Database counts depend on coverage and reporting; not a risk-normalized incidence rate. 2024 comparison: 233."
+    },
+    {
+      "id": "ENERGY-DEMAND-GROWTH-2026",
+      "name": "Global electricity demand growth",
+      "value": 3.6,
+      "unit": "percent year-on-year",
+      "period": "2026",
+      "status": "FORECAST",
+      "source": "https://www.iea.org/reports/electricity-mid-year-update-2026/executive-summary",
+      "uncertainty": "IEA forecast, not final annual observation."
+    },
+    {
+      "id": "ENERGY-DEMAND-GROWTH-2027",
+      "name": "Global electricity demand growth",
+      "value": 3.8,
+      "unit": "percent year-on-year",
+      "period": "2027",
+      "status": "FORECAST",
+      "source": "https://www.iea.org/reports/electricity-mid-year-update-2026/executive-summary",
+      "uncertainty": "IEA forecast, not final annual observation."
+    },
+    {
+      "id": "ENERGY-CONSUMPTION-2025",
+      "name": "Global electricity consumption",
+      "value": 28600,
+      "unit": "TWh",
+      "period": "2025",
+      "status": "ESTIMATE",
+      "source": "https://www.iea.org/reports/electricity-mid-year-update-2026/executive-summary",
+      "uncertainty": "IEA reported reference value; global total electricity consumption."
+    },
+    {
+      "id": "ENERGY-CONSUMPTION-2027",
+      "name": "Global electricity consumption",
+      "value": 30700,
+      "unit": "TWh",
+      "period": "2027",
+      "status": "FORECAST",
+      "source": "https://www.iea.org/reports/electricity-mid-year-update-2026/executive-summary",
+      "uncertainty": "IEA forecast. Do not interpret as installed capacity."
+    },
+    {
+      "id": "DATACENTER-GROWTH-2025",
+      "name": "Data-centre electricity use growth",
+      "value": 17,
+      "unit": "percent year-on-year",
+      "period": "2025",
+      "status": "OBSERVATION",
+      "source": "https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions",
+      "uncertainty": "Data centres overall; AI-focused data centres grew faster, but this value is not AI-only."
+    },
+    {
+      "id": "CLIMATE-OCT-2026",
+      "name": "Global surface air temperature anomaly",
+      "value": 1.75,
+      "unit": "°C relative to 1850–1900",
+      "period": "October 2026",
+      "status": "OBSERVATION",
+      "source": "https://climate.copernicus.eu/2026-and-4-year-global-temperature-average-track-exceed-15degc-above-pre-industrial-levels",
+      "uncertainty": "ERA5 monthly anomaly; one month is not a long-term Paris warming level."
+    },
+    {
+      "id": "CLIMATE-YEAR-2026",
+      "name": "Annual global temperature anomaly",
+      "value": [
+        1.56,
+        1.61
+      ],
+      "unit": "°C relative to 1850–1900",
+      "period": "calendar year 2026",
+      "status": "FORECAST",
+      "source": "https://climate.copernicus.eu/climate-bulletin",
+      "uncertainty": "Copernicus statistical prediction using ERA5 data through October 2026; prediction interval/range is source-specific."
+    },
+    {
+      "id": "CLIMATE-FOURYEAR-2023-2026",
+      "name": "Mean temperature anomaly",
+      "value": ">1.5",
+      "unit": "°C relative to 1850–1900",
+      "period": "2023–2026",
+      "status": "FORECAST",
+      "source": "https://climate.copernicus.eu/2026-and-4-year-global-temperature-average-track-exceed-15degc-above-pre-industrial-levels",
+      "uncertainty": "Expected four-year mean; distinct from the formal long-term Paris goal assessment."
+    },
+    {
+      "id": "PHYS-G-2022",
+      "name": "Newtonian constant of gravitation",
+      "value": 6.6743e-11,
+      "unit": "m^3 kg^-1 s^-2",
+      "period": "CODATA 2022 recommended value",
+      "status": "FACT",
+      "source": "https://physics.nist.gov/constants/",
+      "uncertainty": "Standard uncertainty 0.00015e-11; relative standard uncertainty 2.2e-5."
+    },
+    {
+      "id": "PHYS-MP-ME-2022",
+      "name": "Proton-electron mass ratio",
+      "value": 1836.152673426,
+      "unit": "dimensionless",
+      "period": "CODATA 2022 recommended value",
+      "status": "FACT",
+      "source": "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme%7Csearch_for=ratio",
+      "uncertainty": "Standard uncertainty 0.000000032; a rounded integer pattern is not evidence of a new interaction."
+    },
+    {
+      "id": "SOC-WHO-DIMENSIONS",
+      "name": "Social connection dimensions",
+      "value": [
+        "structure",
+        "function",
+        "quality"
+      ],
+      "unit": "conceptual dimensions",
+      "period": "WHO Commission on Social Connection, 2025",
+      "status": "FACT",
+      "source": "https://www.who.int/news-room/questions-and-answers/item/social-connection",
+      "uncertainty": "Conceptual framework; not a single validated score for an individual."
+    },
+    {
+      "id": "CAREER-TELEKOM-DA",
+      "name": "Fachinformatiker/in Anwendungsentwicklung apprenticeship",
+      "value": "listed; start 2027-09-01",
+      "unit": "job listing status",
+      "period": "checked 2026-12-06",
+      "status": "OBSERVATION",
+      "source": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12444-312509-TA-S",
+      "uncertainty": "Availability may change; listing says no fixed deadline while online. Location Darmstadt, full-time."
+    },
+    {
+      "id": "KIM-JACOPIST-CHANNEL",
+      "name": "Public Jacopist channel metadata",
+      "value": {
+        "subscribersApprox": 71000,
+        "videoCount": 15,
+        "featuredVideo": "What If YOU Were Born on a Generation Ship"
+      },
+      "unit": "channel metadata",
+      "period": "retrieved 2026-12-06",
+      "status": "OBSERVATION",
+      "source": "https://www.youtube.com/@Jacopist",
+      "uncertainty": "Platform metadata changes; scenario videos are not independently reproducible scientific simulations unless source data/model are provided."
+    },
+    {
+      "id": "KIM-KURZGESAGT-LAST-HUMAN",
+      "name": "The Last Human – A Glimpse Into The Far Future",
+      "value": "published 2022-06-28",
+      "unit": "video publication date",
+      "period": "2022",
+      "status": "FACT",
+      "source": "https://www.youtube.com/watch?v=LEENEFaVUzU",
+      "uncertainty": "Description verified; full transcript not verified in this run."
+    },
+    {
+      "id": "KIM-KURZGESAGT-SOLAR-SYSTEM",
+      "name": "Why Humanity Will Never Leave The Solar System",
+      "value": "published 2026-08-04",
+      "unit": "video publication date",
+      "period": "2026",
+      "status": "FACT",
+      "source": "https://www.youtube.com/watch?v=Cyl3X88KEgg",
+      "uncertainty": "Description verified; full transcript not verified in this run."
+    }
+  ],
+  "graph": [
+    {
+      "id": "NODE-AI-AGENT-RELIABILITY",
+      "status": "OBSERVATION",
+      "relations": [
+        {
+          "type": "SUPPORTED_BY",
+          "target": "AI-OSWORLD-2025"
+        },
+        {
+          "type": "CHALLENGES",
+          "target": "unbounded-autonomy-assumption"
+        }
+      ]
+    },
+    {
+      "id": "NODE-AI-ENERGY-COUPLING",
+      "status": "MODEL",
+      "relations": [
+        {
+          "type": "SUPPORTED_BY",
+          "target": "DATACENTER-GROWTH-2025"
+        },
+        {
+          "type": "RELATED_TO",
+          "target": "ENERGY-DEMAND-GROWTH-2026"
+        }
+      ]
+    },
+    {
+      "id": "NODE-CLIMATE-2026",
+      "status": "OBSERVATION",
+      "relations": [
+        {
+          "type": "SUPPORTED_BY",
+          "target": "CLIMATE-OCT-2026"
+        },
+        {
+          "type": "FORECASTS",
+          "target": "CLIMATE-YEAR-2026"
+        }
+      ]
+    },
+    {
+      "id": "NODE-GRAVITY-REFERENCE",
+      "status": "FACT",
+      "relations": [
+        {
+          "type": "DERIVES_FROM",
+          "target": "PHYS-G-2022"
+        }
+      ]
+    },
+    {
+      "id": "NODE-KIM-VIDEO-TO-CLAIM",
+      "status": "OPEN",
+      "relations": [
+        {
+          "type": "INSPIRED_BY",
+          "target": "KIM-JACOPIST-CHANNEL"
+        },
+        {
+          "type": "INSPIRED_BY",
+          "target": "KIM-KURZGESAGT-LAST-HUMAN"
+        }
+      ]
+    }
+  ]
+}
