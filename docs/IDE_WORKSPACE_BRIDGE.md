@@ -22,7 +22,7 @@ The main checkout also contains the Matrixgame Java core, Python formula package
 - JDK 17 or newer on PATH (**java -version** and **javac -version**).
 - Visual Studio Code with the **Extension Pack for Java**; Python extensions are recommended for the Python projects.
 
-The setup script uses the existing **origin** remote and fetches branch references. It does not require a paid plugin or a cloud service.
+The setup script verifies that **origin** points to this repository, then reads the selected branches from the repository's public HTTPS URL with interactive credential helpers disabled for that read-only fetch. It does not need to launch a browser login merely to download public source. Future pushes still require the account's normal GitHub write authentication; credentials are never bypassed or stored by the script. It does not require a paid plugin or a separate cloud service.
 
 ## 2. Create the connected VS Code workspace
 
@@ -45,6 +45,13 @@ The script is deliberately non-destructive:
 - Each worktree has its own branch and working tree; commits remain on that branch.
 
 Open the generated workspace from VS Code with **File → Open Workspace from File** if it did not open automatically. Accept the extension recommendations. The Java extension pack supports Maven, Eclipse and Gradle Java project models through the Java language server.
+
+## Permission and login behaviour
+
+- Fetching public source code is anonymous and non-interactive in the setup script; it should not open a GitHub sign-in page.
+- Pushing commits is a separate write action and may require GitHub authentication.
+- Do not paste passwords, personal access tokens, or recovery codes into chat, terminal transcripts, issues, or source files.
+- If an IDE agent asks for permission, check the exact action and resource. A remembered grant should be limited to a project, tool, action class, and session where possible; secrets, account changes, external writes, and destructive operations remain explicit.
 
 ## 3. Run the BoulderDash regression suites
 
