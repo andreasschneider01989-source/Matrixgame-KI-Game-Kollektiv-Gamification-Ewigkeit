@@ -23,7 +23,7 @@ Repository: `andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamificat
 | PR #207 | Open draft; mergeable; GitHub Actions passed | Grid Physics Core: quadtree/octree, mass/density, cursor zoom, AABB impact and Unit combat foundation |
 | Issue #208 | Open | Bridge existing Java Units to grid physics with explicit unit scales and MERGE / BOUNCE / BOUNCE_WITH_DAMAGE policies |
 | PR #209 (this milestone) | This branch | Material Catalog Core v0.1 |
-| Q210 | Proposed in this checkpoint | Material / WorldSnapshot / Engine Bridge |
+| Issue #209 (Q210) | Open | Material / WorldSnapshot / Engine Bridge |
 
 Do not merge draft PRs automatically. Resolve cross-branch dependencies and review first.
 
@@ -32,7 +32,9 @@ Do not merge draft PRs automatically. Resolve cross-branch dependencies and revi
 - Scene Snapshot PR #205 had a successful Java 17 compile, 20 assertions and JSON Schema/semantic fixture validation in Actions run #47617470326.
 - Grid Physics PR #207 had a successful Java 17 compile with `-Xlint:all -Werror` and deterministic self-tests in Actions run #47619040694.
 - Grid Physics local harness passed 34 assertions across 10 test groups at creation time.
-- Material Catalog local harness passed 36 assertions across 15 test groups; its JSON Schema and semantic fixture checks passed for four synthetic materials and one build recipe. The PR workflow repeats these checks on GitHub.
+- Material Catalog local harness passed 36 assertions across 15 test groups; its JSON Schema and semantic fixture checks passed for four synthetic materials and one build recipe.
+- Material Catalog GitHub Actions run #47620924094 passed Java 17 compile, all deterministic self-tests and JSON Schema/semantic checks.
+- CI run: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47620924094
 
 These results confirm software behavior against its tests, not empirical validity of the underlying physical models.
 
