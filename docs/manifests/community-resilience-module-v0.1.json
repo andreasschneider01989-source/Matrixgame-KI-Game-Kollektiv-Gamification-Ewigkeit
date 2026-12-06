@@ -1,0 +1,45 @@
+{
+  "moduleId": "matrixgame.community-resilience-defense",
+  "version": "0.1.0",
+  "title": "Matrixgame Community Resilience Defense Lab",
+  "epistemicStatus": "MODEL",
+  "implementationStatus": "TESTED",
+  "runtime": {
+    "language": "Java",
+    "minimumVersion": "17",
+    "ui": "Swing",
+    "externalDependencies": []
+  },
+  "entryPoint": "rhgr.MatrixgameDefenseLab",
+  "simulationApi": "rhgr.DefenseSimulation",
+  "scenarioSchema": "matrixgame.scenario/0.1",
+  "capabilities": [
+    "REGIONAL_GRID",
+    "SEEDED_TURNS",
+    "RESOURCE_ALLOCATION",
+    "PUBLIC_TRUST_MODEL",
+    "CARE_CAPACITY_MODEL",
+    "RESEARCH_UNLOCK",
+    "IMMUTABLE_POLICY_SNAPSHOT",
+    "EVENT_LOG",
+    "STATE_HASH"
+  ],
+  "permissions": {
+    "network": false,
+    "filesystemRuntime": false,
+    "telemetry": false,
+    "personalData": false
+  },
+  "scientificValidation": "NOT_PERFORMED",
+  "limitations": [
+    "Not an epidemiological model",
+    "Not a medical or policy decision tool",
+    "Not a pathogen or immune-cell simulator",
+    "Swing rendering not yet manually smoke-tested"
+  ],
+  "integrationStatus": {
+    "universalGridAdapter": "PLANNED",
+    "scenarioImport": "PLANNED",
+    "scenarioEditor": "PLANNED"
+  }
+}
