@@ -24,11 +24,11 @@ A property also has uncertainty, evidence class, data origin, provenance, option
 
 ### B. Rendering appearance
 
-`PbrAppearance` stores base colour RGBA, metallic factor, roughness, emission and texture references. It is intentionally not a physics model. This matches the role of glTF's metallic-roughness material fields and shader-graph standards such as MaterialX.
+`PbrAppearance` stores base colour RGBA, metallic factor, roughness, emission and texture references. It is intentionally not a physics model. This matches the role of glTF's metallic-roughness material fields and shader-graph standards such as MaterialX. If a target engine cannot represent this visual layer, `AdaptedMaterial.pbrOmitted` reports the loss instead of silently discarding it.
 
 ### C. Contact interaction
 
-Two materials form a contact pair. A caller explicitly chooses how friction and restitution are combined (average, geometric mean, minimum, maximum or multiply). We do not hard-code one engine's default as a universal physical law. Jolt, for example, exposes per-body friction/restitution and configurable pair-combination functions.
+Two materials form a contact pair. `contactMaterialOf(MaterialDefinition)` extracts static friction, dynamic friction and restitution for the physics adapter. Missing coefficients raise an explicit error; the adapter never silently invents defaults. A caller explicitly chooses how friction and restitution are combined (average, geometric mean, minimum, maximum or multiply). We do not hard-code one engine's default as a universal physical law. Jolt, for example, exposes per-body friction/restitution and configurable pair-combination functions.
 
 ### D. Construction recipe
 
