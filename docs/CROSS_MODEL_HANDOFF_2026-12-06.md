@@ -90,11 +90,10 @@ The review was visible in the Mistral tab but its attempted GitHub comment did n
 ## Current PR and issue dependency update (2026-12-06)
 - PR #196 remains an open draft against `main`: Universal Grid Lab v0.12.0 baseline + isolated tower rules.
 - PR #195 remains an open documentation draft based on PR #196's branch. It now includes the multiscale architecture and real-world data adapter/evidence contract notes.
-- PR #201 is the clean Q89 read-only viewer draft, based on the PR #195 docs branch and changing only `tools/memory_library_viewer.py`.
-- Earlier PR #199 was closed as superseded after retargeting it caused unrelated branch files to enter the diff.
-- Issue #200 tracks the real-world dataset adapter/pipeline implementation; it explicitly depends on Issue #194's scenario/action-resolver foundation.
-- Latest checked Actions state: no workflow runs returned for the PR #201 branch or the PR #195 documentation branch. Do not claim CI validation.
-- Suggested dependency order: PR #196 → PR #195 → PR #201. Issue #194's scenario import/export and action-resolver work remains the runtime priority; Issue #200 is downstream.
+- PR #202 is the current clean Q89 read-only viewer draft, based on the latest PR #195 docs branch and changing only `tools/memory_library_viewer.py`.
+- PR #201 was closed as superseded after the documentation base advanced; PR #199 was previously closed as superseded for the same dependency-cleanup reason.
+- Suggested dependency order is now PR #196 → PR #195 → PR #202.
+- Issue #200 tracks the real-world data adapter/pipeline implementation; it explicitly depends on Issue #194.
 
 
 ## Multi-agent operating model
