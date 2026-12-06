@@ -61,6 +61,13 @@ Last observed output: `MatrixgameDefenseSelfTest: 29 checks passed.` Clean compi
 ## Next smallest task
 Build a scenario/map editor and validate versioned Scenario IR import/export. After that, write an adapter that routes approved actions through the canonical Universal Grid Lab resolver. Keep immune-tissue modelling separate until its Java source is recovered or reimplemented and tested.
 
+## Real-world data integration roadmap
+- Added `docs/REAL_WORLD_DATA_ADAPTERS_AND_EVIDENCE_CONTRACT_2026-12-06.md`: a proposed dataset manifest, normalized observation record, transformation provenance, privacy classes, adapter lifecycle and forecast-validation plan.
+- Initial public sources reviewed: World Bank API v2, Eurostat SDMX 3.0, Maddison Project Database 2023, GISCO, Copernicus STAC, WHO GHO, OECD SDMX and OpenNeuro/BIDS.
+- Historical and spatial data need explicit versions, boundary vintages, units and retrieval snapshots; Eurostat warns that older observation values can be lost when a dataset is revised.
+- First health path is aggregate WHO/OECD indicators. Psychology research and individual-level health records have stricter access, ethics and privacy gates. Gamification data starts synthetic; real telemetry must be opt-in and minimized.
+- This is a proposal only. No live data adapter or clinical/psychological predictor is implemented. The current Scenario IR / action-resolver foundation remains first.
+
 ## Cross-model review follow-up (Mistral tab, 2026-12-06)
 A review response surfaced in the connected Mistral conversation. Its useful suggestions were checked and incorporated into the multiscale architecture note:
 - Reject coupling port type/dimension mismatches; require explicitly registered converters for unit conversion.
