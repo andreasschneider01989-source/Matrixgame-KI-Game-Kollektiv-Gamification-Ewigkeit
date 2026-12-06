@@ -103,3 +103,10 @@ The review was visible in the Mistral tab but its attempted GitHub comment did n
 - Mistral Vibe's official docs describe filesystem/shell coding and GitHub-backed PR workflows; VS Code documents multiple agent harnesses and diff review. Colab remains an exploratory notebook runtime, not durable storage.
 - Current session verified GitHub and the Mistral tab as readable; Colab/Qwen/Marketplace pages were not readable through current browser access. No IDE or Colab execution is claimed.
 
+
+## Colab notebook starter
+- Added `notebooks/Matrixgame_Data_Contract_Lab_0_1.ipynb` (Notebook v4.5, 14 cells). It loads the dataset schema and synthetic fixture from this branch, validates with JSON Schema Draft 2020-12, checks cross-record bindings and missingness, plots only synthetic values, and prints a package fingerprint.
+- The notebook does not fetch live data and does not connect to the Java simulator. This is a safe starter experiment, not a forecast.
+- Open from the repository using Google Colab; preserve the notebook in GitHub as the durable experiment record. Colab VMs can be deleted after idle time and are subject to max runtime/usage limits.
+- Google announced Colab Gemini Custom Instructions and Learn Mode on 2026-04-08; custom instructions can be saved at notebook level and Learn Mode can guide stepwise learning. This is useful for tutoring through the notebook, not a substitute for independent validation.
+
