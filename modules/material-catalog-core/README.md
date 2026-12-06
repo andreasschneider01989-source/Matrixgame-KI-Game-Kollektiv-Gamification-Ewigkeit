@@ -38,3 +38,11 @@ Use `File → Import → General → Existing Projects into Workspace`, then cho
 ## Current limitations
 
 No automated material-property database downloads, no environmental interpolation, no universal composite laws for strength/conductivity/fracture, no runtime engine plug-ins yet, and no arbitrary LLM code execution. LLM outputs must pass schemas, units, evidence gates, deterministic validators and authorization.
+
+## Related project continuity and integration work
+
+- [Material/WorldSnapshot/Engine Quest Q210 — Issue #209](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/209)
+- [Legacy Unit and collision-policy bridge — Issue #208](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/208)
+- [Material Inspector and construction editor UX](../../blob/feature/material-catalog-engine-bridge-2026-12-06/docs/MATERIAL_EDITOR_AND_BUILD_RECIPE_UX_2026-12-06.md)
+- [Multi-model proposal gateway](../../blob/feature/material-catalog-engine-bridge-2026-12-06/docs/MULTI_MODEL_PROPOSAL_GATEWAY_2026-12-06.md)
+- [Architecture checkpoint 2026-12-06](../../blob/feature/material-catalog-engine-bridge-2026-12-06/docs/MATRIXGAME_ARCHITECTURE_CHECKPOINT_2026-12-06.md)
