@@ -8,13 +8,16 @@ Advance Matrixgame from isolated grid and defense rules toward a validated, impo
 
 ## Current GitHub work
 - Parent draft PR #196: Universal Grid Lab v0.12.0 baseline + isolated tower rules.
-- Stacked documentation draft PR #195: Plague Cure response-game design + Compiler Level 2 production loop + QUEST-001 + docs index.
+- Stacked documentation draft PR #195: Plague Cure response-game design + Compiler Level 2 production loop + QUEST-001 + scenario-IR boundary/schema + docs index.
 - Issue #194: Q-DEF-02 integration of Resilience Grid and Immune Learning into the canonical Universal Grid Lab.
-- Relevant branch for the new docs: `docs/resilience-defense-compiler-loop-2026-12-06`.
-- Base branch for the parent Java baseline: `feature/defense-tower-prototype-001`.
+- Docs branch: `docs/resilience-defense-compiler-loop-2026-12-06`.
+- Parent code branch: `feature/defense-tower-prototype-001`.
 
 ## Local runnable artefact
-`MatrixgameDefenseLab_Eclipse_v0.1.zip` is a standalone Eclipse project, Java 17+, Swing, no external dependencies. It compiles and reports 29 passing deterministic self-test checks with OpenJDK 21. It is not yet committed as source to the repository and does not replace Universal Grid Lab v0.12.0.
+`MatrixgameDefenseLab_Eclipse_v0.1.zip` is a standalone Eclipse project, Java 17+, Swing, no external dependencies. It compiles with `javac --release 17 -Xlint:all` and reports 29 deterministic self-test checks passed. Its scenario JSON also validates against its JSON Schema using Python jsonschema. It is not yet committed as source to the repository and does not replace Universal Grid Lab v0.12.0.
+
+## Compiler boundary
+The repository already has a tested LUMINI formula compiler 0.1 for a restricted scalar subset: lexer/parser, symbol resolution, SI dimensional checks, LUMINI Model IR 0.1 and the registered `formula.scalar` engine. It does not yet compile arbitrary agent worlds or grid games. The local `matrixgame.scenario/0.1` file is a separate declarative scenario contract with its own JSON Schema, not LUMINI Model IR. Future adapters must preserve this separation.
 
 ## Existing immune work — truth status
 - Historical Swing snippets `MatrixgameImmuneSystemv50` and `MatrixgameImmuneEvolutionV51` exist in large historical copy/paste documents; they are rudimentary and not maintained modules.
@@ -25,14 +28,19 @@ Advance Matrixgame from isolated grid and defense rules toward a validated, impo
 - Mistral browser tab was readable and included the two-worlds / Aethel-Lumini bridge story, multi-layer immune model, healthspan plugin concepts and six-layer didactics. Treat story material as FICTION and scientific claims as requiring independent sources.
 - Qwen browser tab could not be read because the browser extension lacked permission for that host. Request a copy/paste or updated browser permission before relying on its contents.
 
+## GitHub review status
+- PR #196 is an open draft parent PR to main. Its Python application Actions run succeeded, but this does not verify Java compilation. At branch comparison time, its head was 4 commits ahead and 9 behind main; review ancestry before merge.
+- PR #195 is an open draft documentation PR based on PR #196's branch. No Actions run was returned for its head.
+- Do not merge either PR without human review and a clean dependency sequence.
+
 ## Exact verification for the local project
 
 ```powershell
-javac -encoding UTF-8 -Xlint:all -d bin src\rhgr\*.java test\rhgr\*.java
+javac --release 17 -encoding UTF-8 -Xlint:all -d bin src\rhgr\*.java test\rhgr\*.java
 java -Djava.awt.headless=true -cp bin rhgr.MatrixgameDefenseSelfTest
 ```
 
 Last observed output: `MatrixgameDefenseSelfTest: 29 checks passed.` Clean compile, no warnings. Interactive Swing rendering has not been manually smoke-tested in a desktop session.
 
 ## Next smallest task
-Build a scenario/map editor and validate versioned Model IR JSON. After that, write an adapter that routes approved actions through the canonical Universal Grid Lab resolver. Keep immune-tissue modelling as a separate typed model until its Java source is recovered or reimplemented and tested.
+Build a scenario/map editor and validate versioned Scenario IR import/export. After that, write an adapter that routes approved actions through the canonical Universal Grid Lab resolver. Keep immune-tissue modelling separate until its Java source is recovered or reimplemented and tested.
