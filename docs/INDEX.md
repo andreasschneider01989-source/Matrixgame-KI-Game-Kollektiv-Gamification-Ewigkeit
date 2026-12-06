@@ -18,6 +18,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) — ausführbarer Formel-Compiler 0.1 mit AST, SI-Dimensionsanalyse, Model IR, CLI, Tests und klaren Grenzen.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [LUMINI IR vs. Scenario IR contract](LUMINI_IR_AND_SCENARIO_IR_CONTRACT_2026-12-06.md) — Trennung des bestehenden skalaren LUMINI-IR vom neuen Grid-/Szenariovertrag.
+- [Community resilience Scenario IR example](examples/community-resilience-v0.1.json) — illustrative grid, variables, resources and allowed actions.
+- [Community resilience module manifest](manifests/community-resilience-module-v0.1.json) — module ID, runtime, capabilities, permissions and verification status.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
