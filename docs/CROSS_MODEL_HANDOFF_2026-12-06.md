@@ -89,3 +89,10 @@ The review was visible in the Mistral tab but its attempted GitHub comment did n
 - Latest checked Actions state: no workflow runs returned for the PR #201 branch or the PR #195 documentation branch. Do not claim CI validation.
 - Suggested dependency order: PR #196 → PR #195 → PR #201. Issue #194's scenario import/export and action-resolver work remains the runtime priority; Issue #200 is downstream.
 
+
+## Multi-agent operating model
+- Added `docs/MULTI_AGENT_COLLABORATION_PLAYBOOK_2026-12-06.md`: role separation for the project owner, ChatGPT, Mistral Vibe, Claude Code/VS Code, Colab and open-source reviewers.
+- GitHub issues, feature branches, PRs, run manifests and this handoff are the persistent shared state. Parallel work must use separate branches/files; no automatic merge from model agreement.
+- Mistral Vibe's official docs describe filesystem/shell coding and GitHub-backed PR workflows; VS Code documents multiple agent harnesses and diff review. Colab remains an exploratory notebook runtime, not durable storage.
+- Current session verified GitHub and the Mistral tab as readable; Colab/Qwen/Marketplace pages were not readable through current browser access. No IDE or Colab execution is claimed.
+
