@@ -1,4 +1,5 @@
 name: Scene Quest Core Java
+
 on:
   pull_request:
     paths:
@@ -9,11 +10,16 @@ on:
     paths:
       - "modules/scene-quest-core/**"
       - ".github/workflows/scene-quest-core.yml"
+
 jobs:
   compile-and-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            modules/scene-quest-core
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
