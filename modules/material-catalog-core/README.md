@@ -46,3 +46,9 @@ No automated material-property database downloads, no environmental interpolatio
 - [Material Inspector and construction editor UX](../../blob/feature/material-catalog-engine-bridge-2026-12-06/docs/MATERIAL_EDITOR_AND_BUILD_RECIPE_UX_2026-12-06.md)
 - [Multi-model proposal gateway](../../blob/feature/material-catalog-engine-bridge-2026-12-06/docs/MULTI_MODEL_PROPOSAL_GATEWAY_2026-12-06.md)
 - [Architecture checkpoint 2026-12-06](../../blob/feature/material-catalog-engine-bridge-2026-12-06/docs/MATRIXGAME_ARCHITECTURE_CHECKPOINT_2026-12-06.md)
+
+## Related quests
+
+- [Q208 — Legacy Unit / collision-policy bridge](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/208)
+- [Q210 — Material / WorldSnapshot / Engine Bridge](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/209)
+- [Q211 — Sourced material dataset and physical-model validation](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/211)
