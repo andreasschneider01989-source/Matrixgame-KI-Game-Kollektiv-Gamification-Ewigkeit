@@ -119,3 +119,11 @@ A passing test proves that tested behavior matches the tested contract; it does 
 A browser tab being visible does not automatically mean it can be read or controlled by every connected tool. In the 2026-12-06 session, GitHub and the Mistral conversation were readable; the open Colab, Qwen and VS Code Marketplace tabs were not readable through the available browser access. Do not claim that those pages, runtime sessions or local IDE projects were inspected or executed.
 
 **Principle:** many models may contribute; one versioned repository, explicit contracts, reproducible tests and human review keep the work coherent.
+
+
+### Google Colab + Gemini
+- Colab is well suited to exploratory Python, data profiling, reproducible notebooks and visual checks. Its notebooks are `.ipynb`; notebook files can be stored in GitHub, while the VM execution environment is temporary.
+- Google's Colab FAQ states that VMs can be deleted after idle periods and that free runtimes may run for at most 12 hours depending on availability and usage. Runtime availability and limits vary; do not treat a running kernel as durable storage.
+- Google announced notebook-level Gemini Custom Instructions and Learn Mode in Colab on 2026-04-08. Use Learn Mode for step-by-step explanation and Custom Instructions to keep the Matrixgame conventions visible in the notebook.
+- Save source URLs, schema versions, package hashes, environment details and results back to GitHub. Never store API keys or private/restricted health records in notebooks or outputs.
+
