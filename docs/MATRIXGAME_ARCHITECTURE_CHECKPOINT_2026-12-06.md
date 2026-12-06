@@ -143,6 +143,7 @@ Supporting specifications are recorded in [Material Editor and Build Recipe UX](
 7. Introduce an AI proposal gateway: schema-validated declarative commands, deterministic validators, reviewable patches and explicit authorization; no direct arbitrary execution or write access from an LLM.
 
 ### Q211 — Material data and model validation
+- GitHub tracking issue: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/211
 - Select a small number of well-documented materials.
 - Store source, sample condition, temperature, pressure, uncertainty and applicable ranges.
 - Compare model outputs against independent references; maintain sensitivity and boundary tests.
@@ -150,6 +151,6 @@ Supporting specifications are recorded in [Material Editor and Build Recipe UX](
 
 ## 8. Restart instructions
 
-When continuing this project, read this checkpoint first, then inspect current PR/Issue status in GitHub. Start with the unmerged material PR and Q208/Q210 dependencies. Re-run Java 17 CI. Do not merge drafts or change the authoritative simulator until snapshot and unit-compatibility tests pass.
+When continuing this project, read this checkpoint first, then inspect current PR/Issue status in GitHub. Start with draft PR #210 and Issues #208 (unit/collision bridge), #209 (Q210 material/WorldSnapshot/engine bridge), and #211 (sourced materials/physical validation). Re-run Java 17 CI. Do not merge drafts or change the authoritative simulator until snapshot and unit-compatibility tests pass.
 
 **Project motto:** one world state, many ways to explore it; don't silently turn assumptions into facts; make the game better than we found it.
