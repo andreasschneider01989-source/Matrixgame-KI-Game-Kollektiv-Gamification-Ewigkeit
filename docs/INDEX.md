@@ -21,6 +21,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
 - [Transparent Assistance Protocol](TRANSPARENT_ASSISTANCE_PROTOCOL.md) — Status, Gründe und sichere Alternativen bei vollständiger, teilweiser oder blockierter KI-Hilfe.
+- [Compiler Level 2 production loop](COMPILER_LEVEL_2_PRODUCTION_LOOP_2026-12-06.md) — Quest-to-Model-IR-to-code pipeline, validation, tests, cross-model handoff and review gates.
+- [Plague Inc: The Cure → Matrixgame resilience defense](PLAGUE_CURE_RESILIENCE_DEFENSE_ARCHITECTURE_2026-12-06.md) — public-health response-game design translated into original Matrixgame systems, with explicit scientific and safety boundaries.
 
 ## Fragment 6 – Kontinuität und Synthese
 
