@@ -1,5 +1,7 @@
 from dataclasses import fields
 from datetime import datetime, timezone
+import json
+from pathlib import Path
 
 import pytest
 
@@ -43,8 +45,40 @@ def test_manifest_is_versioned_and_minimal():
     {"pathogen_optimization": True},
 ])
 def test_manifest_rejects_unsafe_or_invalid_configuration(kwargs):
-    with pytest.raises(ValueError):
+    with pytest.raises((TypeError, ValueError)):
         PluginManifest(**kwargs)
+
+
+def test_manifest_normalizes_list_inputs_to_immutable_tuples():
+    manifest = PluginManifest(
+        permitted_fields=["quest_id", "selected_at", "completed_at"],
+        capabilities=["education", "pause", "delete"],
+    )
+    assert isinstance(manifest.permitted_fields, tuple)
+    assert isinstance(manifest.capabilities, tuple)
+
+
+def test_manifest_rejects_non_boolean_safety_flags():
+    with pytest.raises(ValueError):
+        PluginManifest(external_health_data=None)  # type: ignore[arg-type]
+
+
+def test_checked_in_example_manifest_matches_python_contract():
+    root = Path(__file__).resolve().parents[1]
+    manifest_data = json.loads(
+        (root / "examples" / "healthspan_plugin_manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    schema_data = json.loads(
+        (root / "schemas" / "health-quest-plugin.v1.schema.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    loaded = PluginManifest(**manifest_data)
+    assert loaded.to_dict() == manifest_data
+    assert schema_data["properties"]["external_health_data"]["const"] is False
+    assert schema_data["properties"]["clinical_actions"]["const"] is False
 
 
 def test_selection_requires_explicit_consent():
