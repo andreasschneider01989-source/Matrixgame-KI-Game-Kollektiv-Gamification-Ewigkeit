@@ -19,6 +19,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [LUMINI IR vs. Scenario IR contract](LUMINI_IR_AND_SCENARIO_IR_CONTRACT_2026-12-06.md) — Trennung des bestehenden skalaren LUMINI-IR vom neuen Grid-/Szenariovertrag.
 - [Community resilience Scenario IR example](examples/community-resilience-v0.1.json) — illustrative grid, variables, resources and allowed actions.
+- [Immune memory catalog schema](schemas/immune-memory-catalog-v0.1.schema.json) and [example](examples/immune-memory-catalog-v0.1.json) — safe, abstract educational memory records.
+- [Safe capability policy schema](schemas/safe-capability-policy-v0.1.schema.json) and [example](examples/safe-capability-policy-v0.1.json) — capability allow/review/deny contract for generated code.
 - [Community resilience module manifest](manifests/community-resilience-module-v0.1.json) — module ID, runtime, capabilities, permissions and verification status.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
@@ -27,6 +29,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Compiler Level 2 production loop](COMPILER_LEVEL_2_PRODUCTION_LOOP_2026-12-06.md) — Quest-to-contract-to-code pipeline, validation, tests, cross-model handoff and review gates.
 - [Plague Inc: The Cure → Matrixgame resilience defense](PLAGUE_CURE_RESILIENCE_DEFENSE_ARCHITECTURE_2026-12-06.md) — public-health response-game design translated into original Matrixgame systems, with explicit scientific and safety boundaries.
 - [Cross-model handoff (2026-12-06)](CROSS_MODEL_HANDOFF_2026-12-06.md) — current branches, PRs, artifact status and model/browser-access limitations.
+- [Adaptive immune memory and safe pattern library](ADAPTIVE_IMMUNE_MEMORY_AND_SAFE_PATTERN_LIBRARY_2026-12-06.md) — biological memory, immune data sources, safety-policy registry and defensive game rules.
 
 ## Fragment 6 – Kontinuität und Synthese
 
