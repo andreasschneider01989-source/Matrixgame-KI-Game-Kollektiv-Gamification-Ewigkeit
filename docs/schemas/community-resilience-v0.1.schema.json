@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/matrixgame/community-resilience-v0.1.schema.json",
+  "$id": "urn:matrixgame:schema:community-resilience:0.1",
   "title": "Matrixgame Community Resilience Scenario 0.1",
   "type": "object",
   "additionalProperties": false,
