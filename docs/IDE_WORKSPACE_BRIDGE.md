@@ -69,7 +69,7 @@ The same worktree directories can be imported into the existing Eclipse workspac
 3. Keep the Forecast Ledger and Causal Engine branches as separate projects until their build metadata and dependency boundaries are explicitly unified.
 4. The Infinity Canvas worktree is a JavaScript project; it can be edited in VS Code alongside the Java worktrees.
 
-Eclipse-generated **.project**, **.classpath**, and **.settings/** files are ignored by this repository's .gitignore so local workspace metadata is not accidentally committed. Do not copy one worktree's generated classpath into another branch.
+The setup script adds **.project**, **.classpath**, and **.settings/** to the local Git exclude file, so generated Eclipse metadata are ignored in every linked worktree without being committed. The root .gitignore also covers the main checkout. Do not copy one worktree's generated classpath into another branch.
 
 ## 5. Important build boundary
 
