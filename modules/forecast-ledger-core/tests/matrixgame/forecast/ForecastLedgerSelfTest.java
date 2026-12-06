@@ -66,6 +66,8 @@ public final class ForecastLedgerSelfTest {
         TemporalSnapshot second = ForecastLedgerCore.snapshotAt(CUTOFF, history());
         check(originalHash.equals(second.sha256()), "identical ordered source data produces stable snapshot hash");
         check(originalHash.matches("[0-9a-f]{64}"), "snapshot hash is SHA-256");
+        expectIllegal(() -> new TemporalSnapshot(CUTOFF, first.observations(), ForecastLedgerCore.hash("forged")),
+                "snapshot constructor rejects a hash not matching its observations");
     }
 
     private static void testDuplicateAndInvalidObservations() {
@@ -143,6 +145,9 @@ public final class ForecastLedgerSelfTest {
         check(close(evaluation.absoluteError(), 5.0), "absolute error is correct");
         check(close(evaluation.squaredError(), 25.0), "squared error is correct");
         check(Boolean.TRUE.equals(evaluation.insidePredictionInterval()), "interval coverage flag is correct");
+        expectIllegal(() -> new EvaluationRecord(ForecastLedgerCore.hash("bad-evaluation"), forecast.forecastId(),
+                TARGET_END, 105.0, 100.0, 999.0, 999.0, true, ForecastLedgerCore.hash("outcome")),
+                "evaluation constructor rejects inconsistent error metrics");
         ScoreSummary scores = ForecastLedgerCore.summarize(List.of(
                 new ScoredPair(10, 8), new ScoredPair(10, 12), new ScoredPair(10, 10)), 2.0);
         check(close(scores.mae(), 4.0 / 3.0), "MAE is correct");
