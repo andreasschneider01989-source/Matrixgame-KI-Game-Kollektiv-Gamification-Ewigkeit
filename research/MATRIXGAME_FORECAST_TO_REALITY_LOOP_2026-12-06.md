@@ -335,7 +335,31 @@ Alle wissenschaftlichen Quellen begründen Methoden und Vorsichtsmaßnahmen. Sie
 
 ---
 
-## Schluss: Der Simulator soll aus der Realität lernen
+## 12. Live-Status und Integrationsreihenfolge (6. Dezember 2026)
+
+Dieser Abschnitt ist ein GitHub-Status-Snapshot aus der aktuellen Sitzung. Er ersetzt keine spätere Live-Prüfung.
+
+### Verifizierter Integrationsstand
+- PR #212 enthält diesen Bericht, den Global-Research-Bericht und die maschinenlesbaren Metriken. Er ist weiterhin Draft und nicht gemergt. Der Python-Workflow am aktualisierten Head `dfa1fab037c40beec94add1cb66938a0bf0ce339` lief erfolgreich (Run #47688426565). Das ist kein Java-Compile und keine wissenschaftliche Validierung.
+- Issue #67 wurde um Phase 5 (Forecast Ledger & Temporal Replay Contract) ergänzt.
+- PR #174, #175 und #177 sind offene Drafts in einer gestapelten Abhängigkeitskette. Auf den geprüften Head-Commits waren die jeweiligen Formula-Contract-, Canvas-MVP- und Research-Artifact-Workflows erfolgreich. Keiner dieser PRs ist gemergt.
+- PR #180 ist ebenfalls Draft. Sein Base-Branch ist derselbe Feature-Branch wie der Head-Branch von #177, aber der bei #180 gespeicherte Base-SHA (`5b7685e7a20684a09e5f8d01723803de8804faba`) unterscheidet sich vom aktuellen Head-SHA von #177 (`1c5c5e0a2eadf1f9d711bcee1c060144479e90b7`). Vor einer Integration muss die tatsächliche Commit-Abstammung geprüft und #180 gegebenenfalls auf den aktuellen Elternstand aktualisiert werden.
+- PR #152 blieb Draft; sein Scenario-Suite-Workflow auf dem geprüften Head-Commit war erfolgreich.
+- PR #205 (Snapshot), #207 (Grid-Physik) und #210 (Materialkatalog) sind weiterhin offene Drafts auf separaten Feature-Branches. Die bereits dokumentierten erfolgreichen Tests beziehen sich auf die jeweiligen geprüften Commit-Versionen, nicht auf eine integrierte Gesamtplattform.
+- Issue #200 fordert explizit die Szenario-/Action-Resolver-Grundlage aus #194, bevor echte Datensätze an den laufenden Simulationszustand gebunden werden.
+
+### Empfohlene Reihenfolge
+1. **Integration vor Erweiterung:** die alte PR-Kette #169 → #170 → #171 → #172 → #173 → #174 → #175 → #177 und den Safe-Point-Zweig #180 topologisch prüfen. Base/Head, Commit-Ancestry, Review-Feedback und aktuelle CI gemeinsam kontrollieren. Nicht nach PR-Nummer allein mergen.
+2. **Kleinster vertikaler Forecast-Slice:** zuerst lokale synthetische Temporal-Replay-Verträge für #67 bauen: Cutoff, Forecast-Freeze, Run-Hash, zwei Baselines und ein EvaluationRecord.
+3. **Weltzustand anbinden:** nach Prüfung/Integration des Snapshot-Vertrags #205 und der nötigen Engine-/Szenarioverträge auf denselben WorldSnapshot- und Model-IR-Vertrag aufsetzen.
+4. **Datenquelle anschließen:** #200 erst nach #194 mit einer kleinen, quellengerecht dokumentierten öffentlichen Zeitreihe starten. Für WORLD MEMORY 001 bleibt GDELT-Coding ein Medien-/Datenprodukt, nicht die vollständige Wirklichkeit.
+5. **Kollektive Arena und Canvas:** erst wenn derselbe Forecast-Lauf reproduzierbar ist, Modelle fair gegeneinander antreten lassen und Forecast-vs-Reality im Canvas darstellen.
+
+Die sinnvollste konkrete Coding-Quest ist damit nicht „noch mehr globale Simulation“, sondern **ein synthetischer, leakage-sicherer Forecast-Replay-Test in #67**. Er legt einen wiederverwendbaren Vertrag für spätere Physik-, Gaia-, Energie- und Agentenmodelle.
+
+---
+
+## 13. Schluss: Der Simulator soll aus der Realität lernen
 
 Die Vision wird greifbarer, wenn jede Runde eine überprüfbare Spur hinterlässt:
 
