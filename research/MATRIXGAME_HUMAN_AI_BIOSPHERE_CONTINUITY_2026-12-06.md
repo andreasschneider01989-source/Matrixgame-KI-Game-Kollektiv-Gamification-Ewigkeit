@@ -3,7 +3,7 @@
 
 **Date:** 2026-12-06  
 **Status:** Research brief / architecture proposal / not yet implemented  
-**Primary quest:** [Q219 — Human–AI–Biosphere Continuity](../issues/219)  
+**Primary quest:** [Q219 — Human–AI–Biosphere Continuity](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/219)  
 **Related work:** #162, #135, #200, #97, #67, #158
 
 > **Guiding principle:** Connection without erasure. Augmentation without coercion. Evidence before confidence.
