@@ -283,3 +283,16 @@ Official API references:
 - V2 response enhancements, including observation status: https://datahelpdesk.worldbank.org/knowledgebase/articles/1886674-new-features-and-enhancements-in-the-v2-api
 
 The current fixture in `docs/examples/dataset-package-synthetic-v0.1.json` is deliberately synthetic and is not a World Bank extract. It tests the contract only.
+
+
+## 12. Colab notebook starter
+
+A repository notebook is provided at `notebooks/Matrixgame_Data_Contract_Lab_0_1.ipynb`. It:
+- loads the schema and explicitly synthetic fixture from this branch;
+- validates using the full JSON Schema Draft 2020-12 validator (`jsonschema`);
+- performs cross-record consistency checks;
+- preserves and displays missingness separately from numeric zero;
+- plots synthetic values with a clear not-for-inference label;
+- records a canonical package fingerprint.
+
+It intentionally does not query the World Bank or bind data to the simulator. The next live-data step should be a separate, reviewed change. Colab supports notebook-level Gemini Custom Instructions and Learn Mode according to Google's April 8, 2026 announcement; this may help explain code step by step, but does not replace tests or source review.
