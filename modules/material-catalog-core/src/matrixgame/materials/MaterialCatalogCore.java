@@ -241,6 +241,23 @@ public final class MaterialCatalogCore {
             requireRange(restitution, 0, 1, "restitution");
         }
     }
+
+    /** Extract a complete contact profile; missing coefficients are never defaulted silently. */
+    public static ContactMaterial contactMaterialOf(MaterialDefinition material) {
+        Objects.requireNonNull(material, "material");
+        return new ContactMaterial(requiredProperty(material, PropertyKey.STATIC_FRICTION),
+                requiredProperty(material, PropertyKey.DYNAMIC_FRICTION),
+                requiredProperty(material, PropertyKey.RESTITUTION));
+    }
+
+    private static double requiredProperty(MaterialDefinition material, PropertyKey key) {
+        MaterialProperty property = material.properties().get(key);
+        if (property == null) {
+            throw new IllegalStateException("Material " + material.id() + " is missing " + key.jsonKey());
+        }
+        return property.value();
+    }
+
     public record ContactResponse(double staticFriction, double dynamicFriction, double restitution) { }
 
     public static ContactResponse combineContact(ContactMaterial a, ContactMaterial b,
@@ -340,7 +357,7 @@ public final class MaterialCatalogCore {
     }
     public record AdaptedMaterial(String engineId, String engineMaterialId,
             Map<PropertyKey, MaterialProperty> physicsProperties, PbrAppearance pbrAppearance,
-            Set<PropertyKey> omittedProperties, Map<String, String> customMetadata) {
+            boolean pbrOmitted, Set<PropertyKey> omittedProperties, Map<String, String> customMetadata) {
         public AdaptedMaterial {
             physicsProperties = Map.copyOf(physicsProperties);
             omittedProperties = Set.copyOf(omittedProperties);
@@ -358,12 +375,13 @@ public final class MaterialCatalogCore {
         }
         String alias = engine.materialAliases().getOrDefault(material.id(), material.id());
         PbrAppearance pbr = engine.supportsPbr() ? material.appearance() : null;
+        boolean pbrOmitted = material.appearance() != null && !engine.supportsPbr();
         Map<String, String> metadata = new HashMap<>();
         metadata.put("matrixgame.materialId", material.id());
         metadata.put("matrixgame.family", material.family().name());
         metadata.put("matrixgame.phase", material.phase().name());
         if (engine.supportsCustomProperties()) metadata.put("matrixgame.catalogVersion", "material-catalog/0.1");
-        return new AdaptedMaterial(engine.engineId(), alias, supported, pbr, omitted, metadata);
+        return new AdaptedMaterial(engine.engineId(), alias, supported, pbr, pbrOmitted, omitted, metadata);
     }
 
     private static String blankToNull(String value) { return value == null || value.isBlank() ? null : value; }
