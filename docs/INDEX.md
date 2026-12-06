@@ -43,6 +43,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 - [Matrixgame Global Research & KIM Brief (2026-12-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-12-06.md) — weekly evidence-aware update, KIM source check, physics spotlight, career option and quality/flow review.
 - [Machine-readable metrics and knowledge graph (2026-12-06)](../research/MATRIXGAME_GLOBAL_PROGRESS_METRICS_2026-12-06.json) — typed values, periods, evidence status, sources and relations.
+- [Vom Modell zur überprüften Zukunft — Forecast-to-Reality Loop](../research/MATRIXGAME_FORECAST_TO_REALITY_LOOP_2026-12-06.md) — World Memory, zeitliche Daten-Cutoffs, probabilistische Prognosebewertung und Quest-Integration.
 
 ## Forschung und konkrete Artefakte
 
