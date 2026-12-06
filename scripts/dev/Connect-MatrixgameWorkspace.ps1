@@ -35,7 +35,7 @@ if ([string]::IsNullOrWhiteSpace([string]($origin | Select-Object -First 1))) {
 }
 
 Write-Host "Fetching remote branch references..." -ForegroundColor Cyan
-Invoke-Git -Arguments @("fetch", "origin", "--prune") | Out-Null
+Invoke-Git -Arguments @("fetch", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*") | Out-Null
 
 $parentDirectory = Split-Path -Parent $repoRoot
 $worktreeRoot = Join-Path $parentDirectory "Matrixgame-Workspaces"
@@ -135,6 +135,22 @@ $workspace = [ordered]@{
             "ms-python.python",
             "ms-python.vscode-pylance"
         )
+    }
+}
+
+$excludePathOutput = Invoke-Git -Arguments @("rev-parse", "--git-path", "info/exclude")
+$excludePathText = ([string]($excludePathOutput | Select-Object -First 1)).Trim()
+if (-not [System.IO.Path]::IsPathRooted($excludePathText)) {
+    $excludePathText = Join-Path $repoRoot $excludePathText
+}
+$localExcludeLines = @("**/.project", "**/.classpath", "**/.settings/")
+$existingExcludeLines = @()
+if (Test-Path -LiteralPath $excludePathText) {
+    $existingExcludeLines = Get-Content -LiteralPath $excludePathText
+}
+foreach ($line in $localExcludeLines) {
+    if ($existingExcludeLines -notcontains $line) {
+        Add-Content -LiteralPath $excludePathText -Value $line -Encoding UTF8
     }
 }
 
