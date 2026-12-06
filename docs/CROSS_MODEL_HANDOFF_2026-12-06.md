@@ -33,6 +33,12 @@ The repository already has a tested LUMINI formula compiler 0.1 for a restricted
 - Mistral browser tab was readable and included the two-worlds / Aethel-Lumini bridge story, multi-layer immune model, healthspan plugin concepts and six-layer didactics. Treat story material as FICTION and scientific claims as requiring independent sources.
 - Qwen browser tab could not be read because the browser extension lacked permission for that host. Request a copy/paste or updated browser permission before relying on its contents.
 
+## New future architecture note
+- `docs/MULTISCALE_COLLECTIVE_COGNITION_AND_FORMAT_STACK_2026-12-06.md` records a future multiscale design: independently runnable individual, group, organisation, regional, planetary and interplanetary modules, with explicit optional coupling.
+- The implementation target is measurable collective cognition and coordination, not a claim that groups or planets have a unified subjective consciousness.
+- Recommended stack: Markdown for vision and Quest Briefs; YAML for human-authored declarations; JSON plus JSON Schema for validated contracts; LaTeX for mathematical notation; XML-like tags for clear prompt boundaries; Mermaid for diagrams; Python for research prototypes; Java for the runtime.
+- This is a proposal only. The current smallest task remains Scenario IR import/export and the reviewed adapter to the canonical Universal Grid Lab resolver. A two-layer individual/group experiment belongs to a later phase.
+
 ## New immune-memory design
 - Issue #197 tracks an evidence-calibrated educational memory catalog and a separate capability-level code safety registry.
 - Draft schemas and examples are stored under `docs/schemas/` and `docs/examples/`; JSON syntax and structural constraints were checked against the examples.
