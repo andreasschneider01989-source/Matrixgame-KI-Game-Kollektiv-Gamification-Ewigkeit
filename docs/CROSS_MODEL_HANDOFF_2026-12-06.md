@@ -109,3 +109,10 @@ The review was visible in the Mistral tab but its attempted GitHub comment did n
 - Open from the repository using Google Colab; preserve the notebook in GitHub as the durable experiment record. Colab VMs can be deleted after idle time and are subject to max runtime/usage limits.
 - Google announced Colab Gemini Custom Instructions and Learn Mode on 2026-04-08; custom instructions can be saved at notebook level and Learn Mode can guide stepwise learning. This is useful for tutoring through the notebook, not a substitute for independent validation.
 
+
+## Final Q89 viewer pointer — 2026-12-06
+- The documentation branch now includes the dataset package schema/example and the Colab Data Contract Lab notebook.
+- PR #199 and PR #201 are closed as superseded. PR #202 is also superseded because this base branch continued to advance while data and notebook artifacts were added.
+- A final clean viewer PR is being recreated as PR #203 from the latest base. It must change only `tools/memory_library_viewer.py`.
+- After PR #203 is created, avoid further commits to this docs branch until the viewer PR has been reviewed or its base is refreshed.
+- Merge dependency order: PR #196 → PR #195 → PR #203. Issue #194 remains the runtime implementation priority; Issue #200 is downstream.
