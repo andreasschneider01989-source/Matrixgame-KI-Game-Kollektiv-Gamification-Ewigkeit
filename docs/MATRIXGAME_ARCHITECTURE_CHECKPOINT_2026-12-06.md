@@ -33,8 +33,8 @@ Do not merge draft PRs automatically. Resolve cross-branch dependencies and revi
 - Grid Physics PR #207 had a successful Java 17 compile with `-Xlint:all -Werror` and deterministic self-tests in Actions run #47619040694.
 - Grid Physics local harness passed 34 assertions across 10 test groups at creation time.
 - Material Catalog local harness passed 41 assertions across 16 test groups; its JSON Schema and semantic fixture checks passed for four synthetic materials and one build recipe.
-- Material Catalog GitHub Actions run #47621389168 on the updated contact/PBR adapter code passed Java 17 compile, all 41 deterministic assertions and JSON Schema/semantic checks.
-- Verified CI run: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47621389168
+- Material Catalog GitHub Actions run #47621744688 on the updated contact/PBR adapter code passed Java 17 compile, all 41 deterministic assertions and JSON Schema/semantic checks.
+- Verified CI run: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47621744688
 
 These results confirm software behavior against its tests, not empirical validity of the underlying physical models.
 
