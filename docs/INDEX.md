@@ -22,6 +22,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Immune memory catalog schema](schemas/immune-memory-catalog-v0.1.schema.json) and [example](examples/immune-memory-catalog-v0.1.json) — safe, abstract educational memory records.
 - [Safe capability policy schema](schemas/safe-capability-policy-v0.1.schema.json) and [example](examples/safe-capability-policy-v0.1.json) — capability allow/review/deny contract for generated code.
 - [Community resilience module manifest](manifests/community-resilience-module-v0.1.json) — module ID, runtime, capabilities, permissions and verification status.
+- [Multiscale collective cognition and compiler format stack](MULTISCALE_COLLECTIVE_COGNITION_AND_FORMAT_STACK_2026-12-06.md) — proposed independent and coupled scales from individual to interplanetary, plus Markdown/YAML/JSON/LaTeX/XML/Python/Java format roles.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
