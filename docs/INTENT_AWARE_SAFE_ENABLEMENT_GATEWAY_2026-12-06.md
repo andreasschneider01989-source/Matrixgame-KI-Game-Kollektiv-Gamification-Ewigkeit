@@ -29,7 +29,7 @@ Venice's policy describes zero-data-retention commitments for model providers un
 
 ## 3. Architectural placement
 
-This gateway extends the existing [Multi-Model Proposal Gateway](MULTI_MODEL_PROPOSAL_GATEWAY_2026-12-06.md) contract. It does not create another authoritative world state, tool router or approval hierarchy.
+This gateway extends the existing [Multi-Model Proposal Gateway in draft PR #210](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/feature/material-catalog-engine-bridge-2026-12-06/docs/MULTI_MODEL_PROPOSAL_GATEWAY_2026-12-06.md) contract. It does not create another authoritative world state, tool router or approval hierarchy.
 
 Relevant existing work:
 - LIFE Quest 016–018 / Issue #155: perception contracts and safe code proposal pipeline.
