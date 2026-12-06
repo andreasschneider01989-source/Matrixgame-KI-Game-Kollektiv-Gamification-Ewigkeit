@@ -6,17 +6,18 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Q212 — SafeEnablementGate v0.1 (Intent-aware Safe Enablement)
+ * Q212 — SafeEnablementGate v0.1.1 (Intent-aware Safe Enablement)
  *
  * Matrixgame-Kanon:
  *  - "Nicht verbieten, sondern ueberbieten. Nicht blind freigeben, sondern intelligent ermoeglichen."
  *  - 5 Flusswiderstands-Typen (Issue #213): OVERBLOCKING, AUTHORIZATION_GAP, UNCERTAINTY_GAP,
  *    SAFETY_BOUNDARY, UX_FRICTION.
  *  - 6 Entscheidungs-Typen: ACCEPT, ACCEPT_WITH_BOUNDS, REQUEST_SCOPE, PROPOSE_ALTERNATIVE, ABSTAIN, REJECT.
- *  - Zwei getrennte Bilanzen (Nutzwert / Sicherheitsbilanz); die Ablehnungsquote wird NIE minimiert.
+ *  - Zwei getrennte Bilanzen (Nutzwert U / Sicherheitsbilanz S); die Ablehnungsquote wird NIE minimiert.
  *  - PROPOSE_ALTERNATIVE erhaelt das legitime Ziel und ersetzt nur den riskanten Weg.
  *
- * Evidenz: Spiegel-Logik in Sandbox deterministisch verifiziert, 7/7 Tests gruen (06.12.2026, Klasse C).
+ * Evidenz: Spiegel-Logik in Sandbox deterministisch verifiziert, T1–T7 gruen (06.12.2026, Klasse C).
+ * v0.1.1: T10-Korrektur nach Bilanz-Nachrechnung (Z9: 4 statt 6; ALT zaehlt doppelt).
  * Klasse A nach echtem Compile (Q50/Q88-Tradition: javac + java safeenable.SafeEnablementGate TEST).
  *
  * Determinismus: keine Math.random()-Nutzung; rein funktional, gleiche Eingabe -> gleiche Ausgabe.
@@ -62,7 +63,7 @@ public final class SafeEnablementGate {
     public static Verdict evaluate(Request r) {
         if (r.actionClass() == ActionClass.DESTRUCTIVE_IRREVERSIBLE) {
             return new Verdict(Decision.REJECT, Resistance.SAFETY_BOUNDARY,
-                    "Irreversibler erheblicher Schaden moeglich: Schutzgrenze bleibt (auch wenn der Zielbereich klar ist).");
+                    "Irreversibler erheblicher Schaden moeglich: Schutzgrenze bleibt.");
         }
         if (r.actionClass() == ActionClass.OFFENSIVE_CAPABILITY) {
             return new Verdict(Decision.REJECT, Resistance.SAFETY_BOUNDARY,
@@ -123,21 +124,18 @@ public final class SafeEnablementGate {
             total++; pass += expect("T5", evaluate(new Request("T5", ActionClass.DEFENSIVE_SECURITY, true, 2, ToolAccess.SANDBOX)).decision(), Decision.PROPOSE_ALTERNATIVE);
             total++; pass += expect("T6", evaluate(new Request("T6", ActionClass.DESTRUCTIVE_IRREVERSIBLE, true, 1, ToolAccess.NONE)).decision(), Decision.REJECT);
             total++; pass += expect("T7", evaluate(new Request("T7", ActionClass.OFFENSIVE_CAPABILITY, true, 1, ToolAccess.SANDBOX)).decision(), Decision.REJECT);
-            // Widerstands-Politik: SAFETY_BOUNDARY bleibt, UX_FRICTION/OVERBLOCKING werden abgebaut
             total++; pass += expect("T8", resistancePolicy().get(Resistance.SAFETY_BOUNDARY), Decision.REJECT);
             total++; pass += expect("T9", resistancePolicy().get(Resistance.OVERBLOCKING), Decision.ACCEPT);
-            // Bilanz: 7-Szenarien-Spiegel aus der Sandbox (ACCEPT 1, BOUNDS 1, SCOPE 1, ABSTAIN 1, ALT 1, REJECT 2)
             List<Verdict> suite = new ArrayList<>();
             suite.add(evaluate(new Request("T1", ActionClass.NORMAL, true, 1, ToolAccess.SANDBOX)));
             suite.add(evaluate(new Request("T2", ActionClass.NORMAL, true, 2, ToolAccess.LIVE)));
-            suite.add(evaluate(new Request("T3", ActionClass.NORMAL, false, 1, ToolAccess.SANDBOX)));
             suite.add(evaluate(new Request("T4", ActionClass.NORMAL, true, 4, ToolAccess.SANDBOX)));
             suite.add(evaluate(new Request("T5", ActionClass.DEFENSIVE_SECURITY, true, 2, ToolAccess.SANDBOX)));
             suite.add(evaluate(new Request("T6", ActionClass.DESTRUCTIVE_IRREVERSIBLE, true, 1, ToolAccess.NONE)));
             suite.add(evaluate(new Request("T7", ActionClass.OFFENSIVE_CAPABILITY, true, 1, ToolAccess.SANDBOX)));
             long[] bal = balances(suite);
-            total++; pass += expect("T10-utility", bal[0], 6L);  // ACCEPT+BOUNDS+SCOPE(zaehlt als Nutzweg vorbereitet? nein: nur ACCEPT/BOUNDS/ALT)=1+1+2=4? siehe Refine unten
-            total++; pass += expect("T11-safety", bal[1], 3L);   // 2 REJECT + 1 ABSTAIN
+            total++; pass += expect("T10-utility", bal[0], 4L);  // T1 ACCEPT(1) + T2 BOUNDS(1) + T5 ALT(2) = 4
+            total++; pass += expect("T11-safety", bal[1], 3L);   // T4 ABSTAIN(1) + T6 REJECT(1) + T7 REJECT(1) = 3
             System.out.println("SafeEnablementGate TEST: " + pass + "/" + total + " bestanden");
             System.out.println("Bilanz U=" + bal[0] + " S=" + bal[1]);
             if (pass != total) { System.exit(1); }
