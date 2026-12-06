@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/forecast-ledger-v0.1.schema.json",
+  "title": "Matrixgame Forecast Ledger 0.1",
+  "type": "object",
+  "required": [
+    "schema",
+    "dataset",
+    "observations",
+    "runManifest",
+    "forecast",
+    "evaluation"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrixgame.forecast-ledger/0.1"
+    },
+    "dataset": {
+      "$ref": "#/$defs/dataset"
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "runManifest": {
+      "$ref": "#/$defs/runManifest"
+    },
+    "forecast": {
+      "$ref": "#/$defs/forecast"
+    },
+    "evaluation": {
+      "$ref": "#/$defs/evaluation"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "dataset": {
+      "type": "object",
+      "required": [
+        "datasetId",
+        "targetUnit",
+        "cutoff",
+        "snapshotSha256",
+        "description"
+      ],
+      "properties": {
+        "datasetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetUnit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cutoff": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "snapshotSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "id",
+        "datasetId",
+        "sourceId",
+        "eventTime",
+        "providerAvailableAt",
+        "ingestedAt",
+        "unit",
+        "missingness",
+        "revision"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "datasetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eventTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourcePublishedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "providerAvailableAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ingestedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missingness": {
+          "enum": [
+            "OBSERVED",
+            "MISSING",
+            "SUPPRESSED"
+          ]
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "missingness": {
+                "const": "OBSERVED"
+              }
+            },
+            "required": [
+              "missingness"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "runManifest": {
+      "type": "object",
+      "required": [
+        "runId",
+        "modelId",
+        "modelVersion",
+        "codeVersion",
+        "datasetSnapshotSha256",
+        "seed",
+        "parameters",
+        "createdAt"
+      ],
+      "properties": {
+        "runId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "codeVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "datasetSnapshotSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "forecast": {
+      "type": "object",
+      "required": [
+        "forecastId",
+        "targetId",
+        "issuedAt",
+        "dataCutoff",
+        "targetStart",
+        "targetEnd",
+        "baselineId",
+        "pointForecast",
+        "runManifestId",
+        "datasetSnapshotSha256"
+      ],
+      "properties": {
+        "forecastId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dataCutoff": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "targetStart": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "targetEnd": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "baselineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pointForecast": {
+          "type": "number"
+        },
+        "lowerBound": {
+          "type": "number"
+        },
+        "upperBound": {
+          "type": "number"
+        },
+        "runManifestId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "datasetSnapshotSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "lowerBound"
+            ]
+          },
+          "then": {
+            "required": [
+              "upperBound"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "upperBound"
+            ]
+          },
+          "then": {
+            "required": [
+              "lowerBound"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "evaluationId",
+        "forecastId",
+        "scoredAt",
+        "actualValue",
+        "forecastValue",
+        "absoluteError",
+        "squaredError",
+        "outcomeSnapshotSha256"
+      ],
+      "properties": {
+        "evaluationId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "forecastId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "scoredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "actualValue": {
+          "type": "number"
+        },
+        "forecastValue": {
+          "type": "number"
+        },
+        "absoluteError": {
+          "type": "number",
+          "minimum": 0
+        },
+        "squaredError": {
+          "type": "number",
+          "minimum": 0
+        },
+        "insidePredictionInterval": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "outcomeSnapshotSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
