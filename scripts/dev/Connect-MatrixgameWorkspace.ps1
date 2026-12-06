@@ -147,7 +147,7 @@ $excludePathText = ([string]($excludePathOutput | Select-Object -First 1)).Trim(
 if (-not [System.IO.Path]::IsPathRooted($excludePathText)) {
     $excludePathText = Join-Path $repoRoot $excludePathText
 }
-$localExcludeLines = @("**/.project", "**/.classpath", "**/.settings/")
+$localExcludeLines = @("**/.project", "**/.classpath", "**/.settings/", "**/build/", "**/target/", "**/__pycache__/", "**/node_modules/")
 $existingExcludeLines = @()
 if (Test-Path -LiteralPath $excludePathText) {
     $existingExcludeLines = Get-Content -LiteralPath $excludePathText
