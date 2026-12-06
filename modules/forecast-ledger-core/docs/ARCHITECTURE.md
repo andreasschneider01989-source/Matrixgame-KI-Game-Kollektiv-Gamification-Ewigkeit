@@ -13,7 +13,7 @@ Every source observation keeps four timestamps separate:
 - `providerAvailableAt`: when the provider exposed the record to consumers.
 - `ingestedAt`: when this installation ingested it.
 
-A record is usable at cutoff `T` only when `max(providerAvailableAt, ingestedAt) <= T`. Event time alone never makes a record available. This blocks delayed provider records and records ingested locally after the cutoff.
+A record is usable at cutoff T only when max(providerAvailableAt, ingestedAt) <= T. Event time alone never makes a record available. This blocks delayed provider records and records ingested locally after the cutoff.
 
 ## Identity and reproducibility
 
@@ -25,20 +25,25 @@ The Java implementation uses SHA-256 and length-prefixed canonical fields. It in
 
 Java records and defensive copies protect the stored values from mutation. Any revision is a new forecast ID and must preserve its relationship to the previous record in a future ledger/persistence adapter. The current module does not implement database persistence or a revision chain.
 
-## Baselines and metrics
+## Baselines, backtest and metrics
 
 The included baselines are deliberately simple and interpretable:
 
-- `lastWeekBaseline`: sum the seven corresponding daily values from the previous week.
+- `lastWeekBaseline`: sum the matching daily values from the previous week.
 - `rollingFourWeekMeanBaseline`: mean the last 28 complete daily values and scale to the requested horizon.
 
-Both require one observation per UTC day and a consistent unit. Missing observations cause an explicit error rather than imputation. Point metrics are MAE, RMSE and MASE. Probabilistic metrics such as CRPS or Brier score are intentionally not yet implemented; their definitions and input distributions should be added in a separate reviewed slice.
+`RollingOriginBacktestRunner` evaluates both baselines at each chronological origin. It builds the training snapshot from records available by that origin's cutoff and excludes event dates at or beyond the target window. It builds a separate outcome snapshot at the declared evaluation cutoff and refuses to score until the target window has closed. Missing, duplicate, non-midnight, or mixed-unit daily outcomes fail explicitly.
+
+The runner assumes the source adapter exposes finalized daily aggregates; it cannot infer finality from timestamps alone. Multiple daily revisions also require an explicit source-specific selection policy. Overlapping forecast horizons are allowed, so pooled sample counts are forecast-origin/horizon pairs rather than unique calendar days.
+
+Point metrics are MAE and RMSE. MASE is available only when an externally justified positive scale is supplied. Probabilistic metrics such as CRPS or Brier score are not implemented; add them only after calibrated forecast distributions or suitable event probabilities exist.
+
+See [ROLLING_ORIGIN_BACKTEST.md](ROLLING_ORIGIN_BACKTEST.md) for its full execution contract and assumptions.
 
 ## Next adapters
 
 1. A persistence/serialization adapter for the versioned JSON schemas.
-2. A source adapter with licensing, retrieval, availability and revision metadata.
-3. A rolling-origin backtest runner.
-4. A read-only adapter for SceneSnapshot / Infinity Canvas layers.
+2. A source adapter with licensing, retrieval, availability, revision and daily-completeness metadata.
+3. A read-only adapter for SceneSnapshot / Infinity Canvas layers.
 
-None of those adapters should bypass the cutoff, snapshot hash or immutable forecast contract.
+None of those adapters should bypass the cutoff, snapshot hash, finality policy or immutable forecast contract.

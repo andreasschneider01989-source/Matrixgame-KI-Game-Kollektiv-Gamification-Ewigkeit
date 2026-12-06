@@ -32,7 +32,9 @@ jobs:
           javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
       - name: Run deterministic Java self-tests
         working-directory: modules/forecast-ledger-core
-        run: java -cp out matrixgame.forecast.ForecastLedgerSelfTest
+        run: |
+          java -cp out matrixgame.forecast.ForecastLedgerSelfTest
+          java -cp out matrixgame.forecast.RollingOriginBacktestSelfTest
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
