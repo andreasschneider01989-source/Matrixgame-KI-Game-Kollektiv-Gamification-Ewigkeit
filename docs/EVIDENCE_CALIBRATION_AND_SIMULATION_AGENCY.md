@@ -110,9 +110,9 @@ Messgrößen für den Vergleich: Aufgabenqualität, Quellenvollständigkeit, Wid
 ## 8. Quellen
 
 - NIST, CODATA 2022 proton-electron mass ratio: https://physics.nist.gov/cgi-bin/cuu/Value?mpsme%7Csearch_for=mass+of+electron
-- 2026 systematic review of agentic workflows, 126 peer-reviewed studies: https://doi.org/10.1038/s42256-026-01102-7
-- 2026 Nature Machine Intelligence study on task-dependent multi-agent cooperation: https://www.nature.com/articles/s42256-026-01091-7
-- 2026 study of human oversight in AI decision teams (N=80): https://arxiv.org/abs/2605.12345
+- 2026 systematic review of agentic workflows, 126 peer-reviewed studies: https://link.springer.com/article/10.1007/s10791-026-10743-4
+- 2026 Nature Machine Intelligence study on task-dependent multi-agent cooperation: https://www.nature.com/articles/s42256-026-01268-y
+- 2026 study of human oversight in AI decision teams (N=80): https://doi.org/10.1080/10447318.2026.2618568
 
 ## 9. Leitprinzip
 
