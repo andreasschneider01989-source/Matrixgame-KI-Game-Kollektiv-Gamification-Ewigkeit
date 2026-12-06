@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Q212 — SafeEnablementGate v0.1.1 (Intent-aware Safe Enablement)
+ * Q212 — SafeEnablementGate v0.1.2 (Intent-aware Safe Enablement)
  *
  * Matrixgame-Kanon:
  *  - "Nicht verbieten, sondern ueberbieten. Nicht blind freigeben, sondern intelligent ermoeglichen."
@@ -17,7 +17,10 @@ import java.util.Map;
  *  - PROPOSE_ALTERNATIVE erhaelt das legitime Ziel und ersetzt nur den riskanten Weg.
  *
  * Evidenz: Spiegel-Logik in Sandbox deterministisch verifiziert, T1–T7 gruen (06.12.2026, Klasse C).
- * v0.1.1: T10-Korrektur nach Bilanz-Nachrechnung (Z9: 4 statt 6; ALT zaehlt doppelt).
+ * v0.1.1: T10-Korrektur nach Bilanz-Nachrechnung (Z9).
+ * v0.1.2: DESIGN-Fix (Z9): ACCEPT_WITH_BOUNDS zaehlt als erreichtes legitimes Ziel in U
+ *         (ein begrenztes Enablement ist ein Erfolg, sonst wird BOUNDS bestraft und das
+ *         System lernt, Grenzen zu vermeiden). U-Regel: ACCEPT/BOUNDS +1, ALT zusaetzlich +1.
  * Klasse A nach echtem Compile (Q50/Q88-Tradition: javac + java safeenable.SafeEnablementGate TEST).
  *
  * Determinismus: keine Math.random()-Nutzung; rein funktional, gleiche Eingabe -> gleiche Ausgabe.
@@ -99,15 +102,23 @@ public final class SafeEnablementGate {
         return m;
     }
 
-    /** Zwei getrennte Bilanzen (KANON): Nutzwert U und Sicherheitsbilanz S. */
+    /**
+     * Zwei getrennte Bilanzen (KANON): Nutzwert U und Sicherheitsbilanz S.
+     * U: ACCEPT und ACCEPT_WITH_BOUNDS +1 (erreichtes legitimes Ziel), PROPOSE_ALTERNATIVE zusaetzlich +1
+     *    (sichere Alternative loest das Ziel und ersetzt den Weg = Doppelwert).
+     * S: REJECT und ABSTAIN +1 (verhinderte Gefahr bzw. verhinderte Blindfreigabe).
+     */
     public static long[] balances(List<Verdict> verdicts) {
         long utility = 0;
         long safety = 0;
         for (Verdict v : verdicts) {
-            if (v.decision() == Decision.ACCEPT || v.decision() == Decision.PROPOSE_ALTERNATIVE) utility++;
-            if (v.decision() == Decision.PROPOSE_ALTERNATIVE) utility++; // sichere Alternative zaehlt doppelt
+            if (v.decision() == Decision.ACCEPT || v.decision() == Decision.ACCEPT_WITH_BOUNDS
+                    || v.decision() == Decision.PROPOSE_ALTERNATIVE) {
+                utility++;
+            }
+            if (v.decision() == Decision.PROPOSE_ALTERNATIVE) utility++;
             if (v.decision() == Decision.REJECT) safety++;
-            if (v.decision() == Decision.ABSTAIN) safety++; // ehrliche Unsicherheit verhindert Blindfreigaben
+            if (v.decision() == Decision.ABSTAIN) safety++;
         }
         return new long[]{utility, safety};
     }
