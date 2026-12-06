@@ -61,6 +61,13 @@ Last observed output: `MatrixgameDefenseSelfTest: 29 checks passed.` Clean compi
 ## Next smallest task
 Build a scenario/map editor and validate versioned Scenario IR import/export. After that, write an adapter that routes approved actions through the canonical Universal Grid Lab resolver. Keep immune-tissue modelling separate until its Java source is recovered or reimplemented and tested.
 
+## Dataset package contract 0.1
+- Added `docs/schemas/dataset-package-v0.1.schema.json` and `docs/examples/dataset-package-synthetic-v0.1.json`.
+- The package separates a dataset manifest from individual observations and preserves units, time periods, geography/boundary metadata, source provenance, privacy class, explicit missingness states and the distinction between synthetic and source-backed data.
+- The example is deliberately synthetic and must not be used as a real demographic observation.
+- Performed 10 targeted structural/semantic checks against the fetched fixture (including identity bindings, missingness semantics and synthetic labels). This was not a full JSON Schema Draft 2020-12 validation.
+- Proposed first external pilot: World Bank V2 population-total series for Germany (`SP.POP.TOTL`); request template and official API references are recorded in the data adapter note. The request has not yet been executed.
+
 ## Real-world data integration roadmap
 - Added `docs/REAL_WORLD_DATA_ADAPTERS_AND_EVIDENCE_CONTRACT_2026-12-06.md`: a proposed dataset manifest, normalized observation record, transformation provenance, privacy classes, adapter lifecycle and forecast-validation plan.
 - Initial public sources reviewed: World Bank API v2, Eurostat SDMX 3.0, Maddison Project Database 2023, GISCO, Copernicus STAC, WHO GHO, OECD SDMX and OpenNeuro/BIDS.
