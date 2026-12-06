@@ -17,12 +17,14 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Compiler and Simulation](LUMINI_COMPILER_SIMULATION_AND_CAREER_ENGINE_2026-11-07.md) — Entwurf für typisierte Modelle und reproduzierbare Simulationen.
 - [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) — ausführbarer Formel-Compiler 0.1 mit AST, SI-Dimensionsanalyse, Model IR, CLI, Tests und klaren Grenzen.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
+- [LUMINI IR vs. Scenario IR contract](LUMINI_IR_AND_SCENARIO_IR_CONTRACT_2026-12-06.md) — Trennung des bestehenden skalaren LUMINI-IR vom neuen Grid-/Szenariovertrag.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
 - [Transparent Assistance Protocol](TRANSPARENT_ASSISTANCE_PROTOCOL.md) — Status, Gründe und sichere Alternativen bei vollständiger, teilweiser oder blockierter KI-Hilfe.
-- [Compiler Level 2 production loop](COMPILER_LEVEL_2_PRODUCTION_LOOP_2026-12-06.md) — Quest-to-Model-IR-to-code pipeline, validation, tests, cross-model handoff and review gates.
+- [Compiler Level 2 production loop](COMPILER_LEVEL_2_PRODUCTION_LOOP_2026-12-06.md) — Quest-to-contract-to-code pipeline, validation, tests, cross-model handoff and review gates.
 - [Plague Inc: The Cure → Matrixgame resilience defense](PLAGUE_CURE_RESILIENCE_DEFENSE_ARCHITECTURE_2026-12-06.md) — public-health response-game design translated into original Matrixgame systems, with explicit scientific and safety boundaries.
+- [Cross-model handoff (2026-12-06)](CROSS_MODEL_HANDOFF_2026-12-06.md) — current branches, PRs, artifact status and model/browser-access limitations.
 
 ## Fragment 6 – Kontinuität und Synthese
 
@@ -41,6 +43,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
+- [Community Resilience Scenario schema](schemas/community-resilience-v0.1.schema.json) — typed and safety-bounded scenario envelope for the local Eclipse prototype.
 - [Java Boulder Dash prototype](../MatrixgameBoulderDash.java) — Spielcode direkt prüfen, nicht aus Beschreibungen auf weitere Funktionen schließen.
 - [Python consciousness model](../modellierung_des_kollektiven_bewusstseins.py) — notebook-abgeleitetes Beispielmodell, keine automatische empirische Validierung.
 - [Historical concept and conversation material](../Matrixgam%20und%20Kollektives%20Bewusstsein%20und%20KI-Game12.11.2026.md) — Primärmaterial zur Entstehungsgeschichte, keine kompakte Spezifikation.
