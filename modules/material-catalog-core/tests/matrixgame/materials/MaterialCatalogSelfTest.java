@@ -115,7 +115,7 @@ public final class MaterialCatalogSelfTest {
                 List.of(new Constituent("demo.a", .5), new Constituent("demo.stone", .5)), 0);
         expectIllegal(() -> new MaterialCatalog("0.1", List.of(base("demo.stone", 2500),
                 material("demo.a", MaterialFamily.COMPOSITE, Map.of(), null, a),
-                material("demo.b", MaterialFamily.COMPOSITE, Map.of(), null, b)), "composition cycles rejected");
+                material("demo.b", MaterialFamily.COMPOSITE, Map.of(), null, b))), "composition cycles rejected");
     }
     private static void testContactCombinationRules() {
         ContactResponse response = MaterialCatalogCore.combineContact(
