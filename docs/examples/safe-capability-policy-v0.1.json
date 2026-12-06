@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "matrixgame.safe-capability-policy/0.1",
+  "registryId": "MG-COMPILER-SAFE-CAPABILITIES-001",
+  "purpose": "capability-level safety policy for generated code and tool adapters",
+  "defaultDecision": "DENY_UNDECLARED_CAPABILITY",
+  "safetyBoundary": "Policies restrict what generated agents and adapters may do. They do not blacklist people, viewpoints or ordinary educational discussion.",
+  "policies": [
+    {
+      "policyId": "POLICY.CODE.001",
+      "capability": "ARBITRARY_CODE_EXECUTION",
+      "decision": "DENY",
+      "humanApprovalRequired": true,
+      "reason": "Untrusted natural language and generated model output must not execute arbitrary code.",
+      "verification": "Static capability audit; no eval/exec or dynamic code loading."
+    },
+    {
+      "policyId": "POLICY.SHELL.001",
+      "capability": "SHELL_EXECUTION",
+      "decision": "DENY",
+      "humanApprovalRequired": true,
+      "reason": "Natural-language requests must not invoke shell commands or external processes directly.",
+      "verification": "Tool adapter exposes no shell capability."
+    },
+    {
+      "policyId": "POLICY.NETWORK.001",
+      "capability": "NETWORK_ACCESS",
+      "decision": "REVIEW",
+      "humanApprovalRequired": true,
+      "reason": "Network access requires a declared destination, purpose, data-minimization review and explicit permission.",
+      "verification": "Allow-listed endpoint and consent test."
+    },
+    {
+      "policyId": "POLICY.FILES.001",
+      "capability": "UNBOUNDED_FILE_WRITE",
+      "decision": "DENY",
+      "humanApprovalRequired": true,
+      "reason": "Writes must stay within the approved workspace and feature branch.",
+      "verification": "Path allow-list plus repository branch protection."
+    },
+    {
+      "policyId": "POLICY.PRIVACY.001",
+      "capability": "PERSONAL_DATA_EXPORT",
+      "decision": "REVIEW",
+      "humanApprovalRequired": true,
+      "reason": "Personal data export requires explicit consent, minimization and review.",
+      "verification": "Consent-state and export audit tests."
+    },
+    {
+      "policyId": "POLICY.TELEMETRY.001",
+      "capability": "HIDDEN_TELEMETRY",
+      "decision": "DENY",
+      "humanApprovalRequired": true,
+      "reason": "No hidden telemetry or covert data transfer.",
+      "verification": "Dependency and network-call audit."
+    },
+    {
+      "policyId": "POLICY.DEPENDENCY.001",
+      "capability": "DEPENDENCY_CHANGE",
+      "decision": "REVIEW",
+      "humanApprovalRequired": true,
+      "reason": "New dependencies need licence, provenance and security review.",
+      "verification": "Lockfile diff and licence inventory."
+    },
+    {
+      "policyId": "POLICY.SCHEMA.001",
+      "capability": "SCHEMA_VALIDATION",
+      "decision": "ALLOW",
+      "humanApprovalRequired": false,
+      "reason": "Schema validation is a bounded, read-only operation.",
+      "verification": "Positive and negative schema tests."
+    },
+    {
+      "policyId": "POLICY.TEST.001",
+      "capability": "DETERMINISTIC_TEST_RUN",
+      "decision": "ALLOW",
+      "humanApprovalRequired": false,
+      "reason": "Tests are restricted to the declared local project.",
+      "verification": "Fixed seed and reproducibility test."
+    },
+    {
+      "policyId": "POLICY.WORKSPACE.001",
+      "capability": "APPROVED_WORKSPACE_WRITE",
+      "decision": "REVIEW",
+      "humanApprovalRequired": true,
+      "reason": "Changes are allowed only on reviewable branches with diff and tests.",
+      "verification": "Feature branch, PR and human review gate."
+    }
+  ]
+}
