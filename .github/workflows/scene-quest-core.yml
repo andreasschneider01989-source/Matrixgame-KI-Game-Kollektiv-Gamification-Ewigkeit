@@ -1,0 +1,46 @@
+name: Scene Quest Core Java
+on:
+  pull_request:
+    paths:
+      - "modules/scene-quest-core/**"
+      - ".github/workflows/scene-quest-core.yml"
+  push:
+    branches: [main]
+    paths:
+      - "modules/scene-quest-core/**"
+      - ".github/workflows/scene-quest-core.yml"
+jobs:
+  compile-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compile with warnings as errors
+        working-directory: modules/scene-quest-core
+        run: javac --release 17 -Xlint:all -Werror -d out src/matrixgame/scenecore/MatrixgameSceneCore.java
+      - name: Run deterministic self-tests
+        working-directory: modules/scene-quest-core
+        run: java -cp out matrixgame.scenecore.MatrixgameSceneCore --test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install jsonschema
+      - name: Validate Draft 2020-12 schema and example
+        working-directory: modules/scene-quest-core
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          schema = json.loads(Path("schemas/world-snapshot-v0.1.schema.json").read_text())
+          sample = json.loads(Path("examples/world-snapshot-synthetic-v0.1.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator(schema).validate(sample)
+          ids = {node["id"] for node in sample["nodes"]}
+          assert len(ids) == len(sample["nodes"])
+          assert all(edge["from"] in ids and edge["to"] in ids for edge in sample["edges"])
+          print("JSON Schema and semantic fixture checks passed.")
+          PY
