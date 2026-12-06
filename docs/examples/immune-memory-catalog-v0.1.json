@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "matrixgame.immune-memory-catalog/0.1",
+  "catalogId": "MG-IMMUNE-MEMORY-EDU-001",
+  "title": "Adaptive Immune Memory — Educational Starter Catalog",
+  "intendedUse": "educational immune-system explanation and simulation design",
+  "medicalUse": false,
+  "operationalBiosecurityUse": false,
+  "safetyBoundary": "Abstract educational concepts only. No pathogen genomes, receptor sequences, operational pathogen features, cultivation, evolution, immune evasion, transmission or virulence instructions.",
+  "records": [
+    {
+      "entryId": "IMMUNE.INNATE.PATTERN.001",
+      "title": "Innate pattern recognition",
+      "recognitionLayer": "INNATE_PATTERN_RECOGNITION",
+      "summary": "Innate immune receptors detect broad classes of recurring molecular patterns and help initiate early protective responses. This layer is not the same as long-term antigen-specific adaptive memory.",
+      "evidenceStatus": "FACT",
+      "implementationStatus": "PLANNED",
+      "context": "Conceptual first-response layer for an educational simulation. Model detection, signaling, recruitment and regulation as distinct states.",
+      "uncertainty": "A simulation's normalized detection weights are model parameters, not measured clinical probabilities.",
+      "limitations": [
+        "Do not encode pathogen-specific operational vulnerabilities.",
+        "Do not equate every non-self signal with a threat.",
+        "Inflammatory response can also contribute to tissue damage."
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "JAN-IMMUNOLOGY-INNATE-ADAPTIVE",
+          "title": "Principles of innate and adaptive immunity",
+          "publicationDate": "2001-01-01",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK27090/",
+          "relation": "Foundational overview of innate recognition and adaptive clonal selection."
+        }
+      ],
+      "lastReviewed": "2026-12-06"
+    },
+    {
+      "entryId": "IMMUNE.ADAPTIVE.REPERTOIRE.001",
+      "title": "Adaptive receptor repertoire as a distributed molecular record",
+      "recognitionLayer": "B_CELL_MEMORY",
+      "summary": "B-cell and T-cell populations carry diverse antigen-receptor repertoires. Receptor diversity is generated during lymphocyte development and then shaped by selection and antigen exposure. Memory populations support faster responses after re-exposure.",
+      "evidenceStatus": "FACT",
+      "implementationStatus": "PLANNED",
+      "context": "Use as the central library metaphor: the 'index' is distributed across cells, receptor repertoires and memory populations rather than stored in one central file.",
+      "uncertainty": "Observed repertoire data depends on sample, tissue, host genotype, assay and sequencing/annotation quality.",
+      "limitations": [
+        "A molecular record is not a complete list of all pathogens.",
+        "Do not model universal or guaranteed immunity.",
+        "No raw receptor or pathogen sequence data is included in this educational catalog."
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "NATURE-REV-GEN-2026-REPERTOIRE",
+          "title": "Sequencing and analysis of the human adaptive immune receptor repertoire",
+          "publicationDate": "2026-11-02",
+          "url": "https://doi.org/10.1038/s41576-026-01026-1",
+          "relation": "Reviews repertoire generation, exposure-associated molecular records and sequencing."
+        },
+        {
+          "sourceId": "NATURE-REV-IMM-2024-MEMORY",
+          "title": "A guide to adaptive immune memory",
+          "publicationDate": "2024-06-03",
+          "url": "https://doi.org/10.1038/s41577-024-01040-6",
+          "relation": "Reviews memory B cells, memory T cells and antibody-producing plasma cells."
+        }
+      ],
+      "lastReviewed": "2026-12-06"
+    },
+    {
+      "entryId": "IMMUNE.TCELL.MHC.001",
+      "title": "T-cell recognition requires antigen presentation",
+      "recognitionLayer": "T_CELL_MHC_RECOGNITION",
+      "summary": "Conventional T-cell receptors recognize antigen-derived peptides presented by MHC molecules. The simulation should not treat T-cell recognition as a direct free-floating string match.",
+      "evidenceStatus": "FACT",
+      "implementationStatus": "PLANNED",
+      "context": "Represent antigen presentation, receptor recognition and co-stimulation as separate conceptual events.",
+      "uncertainty": "A toy model can represent these dependencies but cannot reproduce full immunological specificity.",
+      "limitations": [
+        "No peptide sequence or receptor sequence data in this catalog.",
+        "No design or optimization of immune-evasion mechanisms."
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "NCBI-ANTIGEN-RECOGNITION",
+          "title": "Antigen Recognition by B-cell and T-cell Receptors",
+          "publicationDate": "2001-01-01",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK10770/",
+          "relation": "Explains different recognition modes of B-cell and T-cell receptors."
+        }
+      ],
+      "lastReviewed": "2026-12-06"
+    },
+    {
+      "entryId": "IMMUNE.EVIDENCE.QUALITY.001",
+      "title": "Assay context and negative results matter",
+      "recognitionLayer": "EVIDENCE_QUALITY",
+      "summary": "Immune recognition records must preserve assay type, host context, measured outcome and negative or ambiguous findings. A published receptor–epitope annotation is not automatically a reliable universal match.",
+      "evidenceStatus": "FACT",
+      "implementationStatus": "PLANNED",
+      "context": "The IEDB is a curated research resource. Its 2026 update describes receptor-data standardization and curation, and discusses quality limitations in some receptor–epitope data.",
+      "uncertainty": "Evidence quality varies by assay and annotation pipeline. Predictions and experimentally measured results must remain separate.",
+      "limitations": [
+        "No single confidence number may erase assay context.",
+        "Do not treat predicted binding as experimentally confirmed protection.",
+        "No bulk copying of sequence-level entries into the Matrixgame starter catalog."
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "IEDB-2026-UPDATE",
+          "title": "The Immune Epitope Database in 2026: updates of immune receptor data",
+          "publicationDate": "2026-11-10",
+          "url": "https://doi.org/10.1093/nar/gkag1120",
+          "relation": "Describes IEDB receptor records, standardization, assay context and data-quality challenges."
+        }
+      ],
+      "lastReviewed": "2026-12-06"
+    }
+  ]
+}
