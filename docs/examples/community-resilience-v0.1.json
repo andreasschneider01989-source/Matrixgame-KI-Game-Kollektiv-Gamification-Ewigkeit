@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "matrixgame.scenario/0.1",
+  "scenarioId": "COMMUNITY-RESILIENCE-001",
+  "title": "Community Resilience: Prevention, Care, Trust and Research",
+  "epistemicStatus": "MODEL",
+  "implementationStatus": "PROTOTYPE",
+  "intendedUse": "Educational strategy-game sandbox",
+  "medicalOrPolicyDecisionUse": false,
+  "challengeModel": {
+    "kind": "externally-authored-scenario-pressure-curve",
+    "pathogenReplication": false,
+    "pathogenEvolution": false,
+    "transmissionOptimization": false,
+    "note": "The challenge curve is a game pressure input, not an epidemiological equation."
+  },
+  "grid": {
+    "width": 20,
+    "height": 12,
+    "regionCount": 240
+  },
+  "resourceModel": {
+    "budgetStart": 520,
+    "staffStart": 18,
+    "budgetPerTurn": 28
+  },
+  "stateVariables": [
+    {
+      "id": "challengeLoad",
+      "range": [
+        0,
+        100
+      ],
+      "unit": "game points",
+      "status": "MODEL_START"
+    },
+    {
+      "id": "protection",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "normalized game factor",
+      "status": "MODEL_START"
+    },
+    {
+      "id": "careCapacity",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "normalized game factor",
+      "status": "MODEL_START"
+    },
+    {
+      "id": "trust",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "normalized game factor",
+      "status": "MODEL_START"
+    },
+    {
+      "id": "fatigue",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "normalized game factor",
+      "status": "MODEL_START"
+    },
+    {
+      "id": "detection",
+      "range": [
+        0,
+        1
+      ],
+      "unit": "normalized game factor",
+      "status": "MODEL_START"
+    }
+  ],
+  "actions": [
+    "PREVENTION",
+    "CARE",
+    "OUTREACH",
+    "SOCIAL_SUPPORT",
+    "TESTING",
+    "RESEARCH",
+    "DISTRIBUTION"
+  ],
+  "safetyBoundary": "No medical guidance, pathogen engineering, transmission optimization, or individual risk prediction."
+}

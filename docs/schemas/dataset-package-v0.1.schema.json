@@ -1,0 +1,595 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:schema:dataset-package:0.1",
+  "title": "Matrixgame Dataset Package 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "manifest",
+    "observations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "matrixgame.dataset-package/0.1"
+    },
+    "manifest": {
+      "$ref": "#/$defs/manifest"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    }
+  },
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "datasetId",
+        "datasetVersion",
+        "title",
+        "domain",
+        "source",
+        "snapshot",
+        "licence",
+        "permittedUses",
+        "privacyClass",
+        "variables",
+        "limitations"
+      ],
+      "properties": {
+        "datasetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "datasetVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "enum": [
+            "HISTORY",
+            "ECONOMY",
+            "POPULATION",
+            "GEOGRAPHY",
+            "ENVIRONMENT",
+            "PUBLIC_HEALTH",
+            "PSYCHOLOGY_RESEARCH",
+            "GAMIFICATION"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "publisher",
+            "sourceUri",
+            "citation"
+          ],
+          "properties": {
+            "publisher": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceUri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "sourceDatasetId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sourceVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "citation": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "format",
+            "createdAt",
+            "retrievedAt",
+            "sha256"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "EXTERNAL_SOURCE_SNAPSHOT",
+                "SYNTHETIC_FIXTURE"
+              ]
+            },
+            "format": {
+              "enum": [
+                "JSON",
+                "CSV",
+                "TSV",
+                "PARQUET",
+                "NETCDF",
+                "GEOJSON",
+                "GEOPACKAGE",
+                "OTHER"
+              ]
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "retrievedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "EXTERNAL_SOURCE_SNAPSHOT"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "retrievedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "licence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "termsUri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "permittedUses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "RESEARCH",
+              "EDUCATION",
+              "SIMULATION",
+              "TESTING",
+              "PUBLICATION"
+            ]
+          }
+        },
+        "privacyClass": {
+          "enum": [
+            "PUBLIC_AGGREGATE",
+            "PUBLIC_RESEARCH",
+            "RESTRICTED_RESEARCH",
+            "PRIVATE_PERSONAL"
+          ]
+        },
+        "temporalCoverage": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end",
+            "frequency"
+          ],
+          "properties": {
+            "start": {
+              "type": "string",
+              "minLength": 4
+            },
+            "end": {
+              "type": "string",
+              "minLength": 4
+            },
+            "frequency": {
+              "enum": [
+                "IRREGULAR",
+                "DAILY",
+                "WEEKLY",
+                "MONTHLY",
+                "QUARTERLY",
+                "ANNUAL"
+              ]
+            }
+          }
+        },
+        "spatialCoverage": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "boundaryVersion",
+            "crs"
+          ],
+          "properties": {
+            "level": {
+              "enum": [
+                "GLOBAL",
+                "COUNTRY",
+                "NUTS",
+                "LAU",
+                "GRID",
+                "POINT",
+                "NON_SPATIAL"
+              ]
+            },
+            "boundaryVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "crs": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "variables": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "variableId",
+              "sourceVariableCode",
+              "label",
+              "valueType",
+              "unit",
+              "description"
+            ],
+            "properties": {
+              "variableId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceVariableCode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "valueType": {
+                "enum": [
+                  "NUMBER",
+                  "STRING",
+                  "BOOLEAN"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "methodology": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updateCadence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revisionPolicy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observationId",
+        "datasetId",
+        "datasetVersion",
+        "variableId",
+        "value",
+        "unit",
+        "status",
+        "period",
+        "geography",
+        "qualityFlags"
+      ],
+      "properties": {
+        "observationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRecordId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "datasetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "datasetVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variableId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "OBSERVED",
+            "ESTIMATE",
+            "FORECAST",
+            "SUPPRESSED",
+            "NOT_REPORTED",
+            "NOT_APPLICABLE",
+            "UNKNOWN",
+            "SYNTHETIC"
+          ]
+        },
+        "period": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end",
+            "label",
+            "frequency"
+          ],
+          "properties": {
+            "start": {
+              "type": "string",
+              "minLength": 4
+            },
+            "end": {
+              "type": "string",
+              "minLength": 4
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "frequency": {
+              "enum": [
+                "IRREGULAR",
+                "DAILY",
+                "WEEKLY",
+                "MONTHLY",
+                "QUARTERLY",
+                "ANNUAL"
+              ]
+            }
+          }
+        },
+        "geography": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "geoId",
+            "name",
+            "level",
+            "boundaryVersion",
+            "crs"
+          ],
+          "properties": {
+            "geoId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "level": {
+              "enum": [
+                "GLOBAL",
+                "COUNTRY",
+                "NUTS",
+                "LAU",
+                "GRID",
+                "POINT",
+                "NON_SPATIAL"
+              ]
+            },
+            "boundaryVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "crs": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "denominator": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "sampleSize": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "standardError": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "lowerBound": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upperBound": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "qualityFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "SUPPRESSED",
+                  "NOT_REPORTED",
+                  "NOT_APPLICABLE",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "SYNTHETIC"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "sourceRecordId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

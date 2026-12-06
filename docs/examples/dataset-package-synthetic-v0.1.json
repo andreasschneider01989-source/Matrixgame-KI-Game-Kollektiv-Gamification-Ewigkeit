@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "matrixgame.dataset-package/0.1",
+  "manifest": {
+    "datasetId": "fixture.synthetic-population-001",
+    "datasetVersion": "0.1.0",
+    "title": "Synthetic annual population fixture — Germany",
+    "domain": "POPULATION",
+    "source": {
+      "publisher": "Matrixgame synthetic test fixture",
+      "sourceUri": "urn:matrixgame:synthetic-fixture:population-001",
+      "sourceDatasetId": null,
+      "sourceVersion": null,
+      "citation": "Synthetic demonstration values created only to test the Matrixgame dataset contract. Not an external observation."
+    },
+    "snapshot": {
+      "kind": "SYNTHETIC_FIXTURE",
+      "format": "JSON",
+      "createdAt": "2026-12-06T00:00:00Z",
+      "retrievedAt": null,
+      "sha256": null
+    },
+    "licence": "Project-generated synthetic example; no external dataset is redistributed.",
+    "termsUri": null,
+    "permittedUses": [
+      "EDUCATION",
+      "SIMULATION",
+      "TESTING"
+    ],
+    "privacyClass": "PUBLIC_AGGREGATE",
+    "temporalCoverage": {
+      "start": "2022",
+      "end": "2023",
+      "frequency": "ANNUAL"
+    },
+    "spatialCoverage": {
+      "level": "COUNTRY",
+      "boundaryVersion": "ISO-3166-1 alpha-3 identifiers; no geometry supplied",
+      "crs": null
+    },
+    "variables": [
+      {
+        "variableId": "population.total.synthetic",
+        "sourceVariableCode": "population.total.synthetic",
+        "label": "Total population (synthetic)",
+        "valueType": "NUMBER",
+        "unit": "person",
+        "description": "Synthetic integer-like population count for schema and pipeline tests only."
+      }
+    ],
+    "methodology": "Hand-authored synthetic values; no statistical or demographic inference.",
+    "updateCadence": "Never; version changes only when the fixture is intentionally revised.",
+    "revisionPolicy": "Version the fixture and retain the prior package with its checksum.",
+    "limitations": [
+      "Not real Germany population data.",
+      "Not a source for forecasts, policy analysis or health conclusions."
+    ]
+  },
+  "observations": [
+    {
+      "observationId": "fixture.synthetic-population-001.DEU.2022",
+      "sourceRecordId": "synthetic-row-1",
+      "datasetId": "fixture.synthetic-population-001",
+      "datasetVersion": "0.1.0",
+      "variableId": "population.total.synthetic",
+      "value": 83000000,
+      "unit": "person",
+      "status": "SYNTHETIC",
+      "period": {
+        "start": "2022",
+        "end": "2022",
+        "label": "2022",
+        "frequency": "ANNUAL"
+      },
+      "geography": {
+        "geoId": "DEU",
+        "name": "Germany (synthetic fixture only)",
+        "level": "COUNTRY",
+        "boundaryVersion": "ISO-3166-1 alpha-3 identifiers; no geometry supplied",
+        "crs": null
+      },
+      "denominator": null,
+      "sampleSize": null,
+      "standardError": null,
+      "lowerBound": null,
+      "upperBound": null,
+      "qualityFlags": [
+        "SYNTHETIC",
+        "NOT_FOR_INFERENCE"
+      ],
+      "notes": "This number is illustrative and must never be treated as an observed population value."
+    },
+    {
+      "observationId": "fixture.synthetic-population-001.DEU.2023",
+      "sourceRecordId": "synthetic-row-2",
+      "datasetId": "fixture.synthetic-population-001",
+      "datasetVersion": "0.1.0",
+      "variableId": "population.total.synthetic",
+      "value": 83500000,
+      "unit": "person",
+      "status": "SYNTHETIC",
+      "period": {
+        "start": "2023",
+        "end": "2023",
+        "label": "2023",
+        "frequency": "ANNUAL"
+      },
+      "geography": {
+        "geoId": "DEU",
+        "name": "Germany (synthetic fixture only)",
+        "level": "COUNTRY",
+        "boundaryVersion": "ISO-3166-1 alpha-3 identifiers; no geometry supplied",
+        "crs": null
+      },
+      "denominator": null,
+      "sampleSize": null,
+      "standardError": null,
+      "lowerBound": null,
+      "upperBound": null,
+      "qualityFlags": [
+        "SYNTHETIC",
+        "NOT_FOR_INFERENCE"
+      ],
+      "notes": "Synthetic trend used only for testing date ordering and chart rendering."
+    },
+    {
+      "observationId": "fixture.synthetic-population-001.DEU.2024",
+      "sourceRecordId": "synthetic-row-3",
+      "datasetId": "fixture.synthetic-population-001",
+      "datasetVersion": "0.1.0",
+      "variableId": "population.total.synthetic",
+      "value": null,
+      "unit": "person",
+      "status": "NOT_REPORTED",
+      "period": {
+        "start": "2024",
+        "end": "2024",
+        "label": "2024",
+        "frequency": "ANNUAL"
+      },
+      "geography": {
+        "geoId": "DEU",
+        "name": "Germany (synthetic fixture only)",
+        "level": "COUNTRY",
+        "boundaryVersion": "ISO-3166-1 alpha-3 identifiers; no geometry supplied",
+        "crs": null
+      },
+      "denominator": null,
+      "sampleSize": null,
+      "standardError": null,
+      "lowerBound": null,
+      "upperBound": null,
+      "qualityFlags": [
+        "SYNTHETIC_FIXTURE",
+        "MISSINGNESS_EXAMPLE"
+      ],
+      "notes": "Demonstrates that not-reported is null, not zero."
+    }
+  ]
+}

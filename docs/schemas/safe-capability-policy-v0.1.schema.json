@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:schema:safe-capability-policy:0.1",
+  "title": "Matrixgame Safe Capability Policy Registry 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "registryId",
+    "purpose",
+    "defaultDecision",
+    "policies",
+    "safetyBoundary"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "matrixgame.safe-capability-policy/0.1"
+    },
+    "registryId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "const": "capability-level safety policy for generated code and tool adapters"
+    },
+    "defaultDecision": {
+      "const": "DENY_UNDECLARED_CAPABILITY"
+    },
+    "safetyBoundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policyId",
+          "capability",
+          "decision",
+          "humanApprovalRequired",
+          "reason",
+          "verification"
+        ],
+        "properties": {
+          "policyId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "enum": [
+              "ARBITRARY_CODE_EXECUTION",
+              "SHELL_EXECUTION",
+              "NETWORK_ACCESS",
+              "UNBOUNDED_FILE_WRITE",
+              "PERSONAL_DATA_EXPORT",
+              "HIDDEN_TELEMETRY",
+              "DEPENDENCY_CHANGE",
+              "SCHEMA_VALIDATION",
+              "DETERMINISTIC_TEST_RUN",
+              "APPROVED_WORKSPACE_WRITE"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "DENY",
+              "REVIEW",
+              "ALLOW"
+            ]
+          },
+          "humanApprovalRequired": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
