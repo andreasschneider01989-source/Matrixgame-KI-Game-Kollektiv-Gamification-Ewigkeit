@@ -39,6 +39,11 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
 - [Consciousness simulator review and plan](CONSCIOUSNESS_SIMULATOR_V014_REVIEW_AND_V015_PLAN.md) — Review und Vorschläge, nicht automatisch implementiert.
 
+## Weekly research briefs
+
+- [Matrixgame Global Research & KIM Brief (2026-12-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-12-06.md) — weekly evidence-aware update, KIM source check, physics spotlight, career option and quality/flow review.
+- [Machine-readable metrics and knowledge graph (2026-12-06)](../research/MATRIXGAME_GLOBAL_PROGRESS_METRICS_2026-12-06.json) — typed values, periods, evidence status, sources and relations.
+
 ## Forschung und konkrete Artefakte
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.

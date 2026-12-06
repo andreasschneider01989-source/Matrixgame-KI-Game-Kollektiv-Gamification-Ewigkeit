@@ -76,6 +76,13 @@ The following research documents extend the Universal Knowledge Engine with a da
 
 The report distinguishes observations, estimates, forecasts, models, hypotheses, and fiction. Metrics must be interpreted with their own period, unit, definition, and source. In particular, installed capacity is not electricity generation; target gain is not net fusion-plant output; and a one-year temperature anomaly is not identical to a long-term warming level.
 
+## Matrixgame Global Research — 6 December 2026
+
+The weekly brief consolidates evidence-checked developments in AI, energy, climate, physics, education, social connection and the KIM source atlas. Forecasts, observations, models and open questions remain separate. The report also records the current repository development status without treating draft pull requests as merged functionality.
+
+- [Global Research & KIM Brief — 6 December 2026](research/MATRIXGAME_GLOBAL_RESEARCH_2026-12-06.md)
+- [Machine-readable progress metrics and knowledge graph — 6 December 2026](research/MATRIXGAME_GLOBAL_PROGRESS_METRICS_2026-12-06.json)
+
 ## Social connection, wellbeing and safety — 6 November 2026
 
 A new research note integrates social connection, respectful dating and communication, emotion regulation, recovery-aware safeguards, and non-addictive gamification. It separates evidence from design models and open questions; it is a public concept document, not a clinical guide or an implemented feature.
