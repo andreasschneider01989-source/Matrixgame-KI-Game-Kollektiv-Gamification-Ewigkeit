@@ -8,6 +8,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -17,32 +18,17 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 
-/**
- * Engine-neutral, dependency-free contracts for temporal observations, immutable forecasts,
- * deterministic run manifests, baseline forecasts and post-horizon evaluation.
- * Java 17+. This module does not fetch data, execute models or mutate a simulation world.
- */
+/** Engine-neutral, dependency-free temporal forecast contracts. Java 17+. */
 public final class ForecastLedgerCore {
     private ForecastLedgerCore() { }
 
     public enum Missingness { OBSERVED, MISSING, SUPPRESSED }
 
-    /**
-     * Times are intentionally separate. providerAvailableAt is when the provider exposed the
-     * record; ingestedAt is when this system stored it. sourcePublishedAt may be unknown.
-     */
+    /** Source publication time is optional; provider availability and local ingestion remain distinct. */
     public record ObservationEnvelope(
-            String id,
-            String datasetId,
-            String sourceId,
-            Instant eventTime,
-            Instant sourcePublishedAt,
-            Instant providerAvailableAt,
-            Instant ingestedAt,
-            Double value,
-            String unit,
-            Missingness missingness,
-            String revision) {
+            String id, String datasetId, String sourceId, Instant eventTime, Instant sourcePublishedAt,
+            Instant providerAvailableAt, Instant ingestedAt, Double value, String unit,
+            Missingness missingness, String revision) {
         public ObservationEnvelope {
             requireText(id, "id");
             requireText(datasetId, "datasetId");
@@ -62,20 +48,19 @@ public final class ForecastLedgerCore {
             }
         }
 
-        /** Data is usable only after both provider availability and local ingestion. */
+        /** A datum is usable only after both provider availability and local ingestion. */
         public Instant usableAt() {
             return providerAvailableAt.isAfter(ingestedAt) ? providerAvailableAt : ingestedAt;
         }
     }
 
-    /** Immutable point-in-time view of records that were actually usable at the cutoff. */
-    public record TemporalSnapshot(
-            Instant cutoff,
-            List<ObservationEnvelope> observations,
-            String sha256) {
+    /** Immutable point-in-time view of records actually usable at the cutoff. */
+    public record TemporalSnapshot(Instant cutoff, List<ObservationEnvelope> observations, String sha256) {
         public TemporalSnapshot {
             Objects.requireNonNull(cutoff, "cutoff");
-            observations = List.copyOf(Objects.requireNonNull(observations, "observations"));
+            List<ObservationEnvelope> sorted = new ArrayList<>(Objects.requireNonNull(observations, "observations"));
+            sorted.sort(Comparator.comparing(ObservationEnvelope::eventTime).thenComparing(ObservationEnvelope::id));
+            observations = List.copyOf(sorted);
             requireSha256(sha256, "sha256");
             Set<String> ids = new HashSet<>();
             for (ObservationEnvelope observation : observations) {
@@ -87,19 +72,17 @@ public final class ForecastLedgerCore {
                     throw new IllegalArgumentException("Duplicate observation ID: " + observation.id());
                 }
             }
+            String expectedHash = hash(snapshotCanonical(cutoff, observations));
+            if (!expectedHash.equals(sha256)) {
+                throw new IllegalArgumentException("Snapshot hash does not match canonical observations");
+            }
         }
     }
 
     /** Canonical run identity. Parameters are sorted and copied before hashing. */
     public record RunManifest(
-            String runId,
-            String modelId,
-            String modelVersion,
-            String codeVersion,
-            String datasetSnapshotSha256,
-            long seed,
-            Map<String, String> parameters,
-            Instant createdAt) {
+            String runId, String modelId, String modelVersion, String codeVersion,
+            String datasetSnapshotSha256, long seed, Map<String, String> parameters, Instant createdAt) {
         public RunManifest {
             requireSha256(runId, "runId");
             requireText(modelId, "modelId");
@@ -113,28 +96,16 @@ public final class ForecastLedgerCore {
                 requireText(entry.getValue(), "parameter value");
                 copy.put(entry.getKey(), entry.getValue());
             }
-            parameters = Map.copyOf(copy);
+            parameters = Collections.unmodifiableMap(copy);
             Objects.requireNonNull(createdAt, "createdAt");
         }
     }
 
-    /**
-     * An immutable forecast issued before its target window. A correction creates a new record;
-     * this record is never edited in place.
-     */
+    /** A forecast is immutable after issue; corrections must create a new record/version. */
     public record ForecastRecord(
-            String forecastId,
-            String targetId,
-            Instant issuedAt,
-            Instant dataCutoff,
-            Instant targetStart,
-            Instant targetEnd,
-            String baselineId,
-            double pointForecast,
-            Double lowerBound,
-            Double upperBound,
-            RunManifest runManifest,
-            String datasetSnapshotSha256) {
+            String forecastId, String targetId, Instant issuedAt, Instant dataCutoff,
+            Instant targetStart, Instant targetEnd, String baselineId, double pointForecast,
+            Double lowerBound, Double upperBound, RunManifest runManifest, String datasetSnapshotSha256) {
         public ForecastRecord {
             requireSha256(forecastId, "forecastId");
             requireText(targetId, "targetId");
@@ -154,11 +125,12 @@ public final class ForecastLedgerCore {
             }
             Objects.requireNonNull(runManifest, "runManifest");
             requireSha256(datasetSnapshotSha256, "datasetSnapshotSha256");
-            if (dataCutoff.isAfter(issuedAt)) {
-                throw new IllegalArgumentException("dataCutoff must not be after issuedAt");
-            }
+            if (dataCutoff.isAfter(issuedAt)) throw new IllegalArgumentException("dataCutoff must not be after issuedAt");
             if (!targetStart.isAfter(issuedAt) || !targetEnd.isAfter(targetStart)) {
                 throw new IllegalArgumentException("Target window must start after issue time and end after start");
+            }
+            if (runManifest.createdAt().isAfter(issuedAt)) {
+                throw new IllegalArgumentException("RunManifest cannot be created after the forecast is issued");
             }
             if (!datasetSnapshotSha256.equals(runManifest.datasetSnapshotSha256())) {
                 throw new IllegalArgumentException("Forecast and RunManifest dataset hashes differ");
@@ -168,15 +140,8 @@ public final class ForecastLedgerCore {
 
     /** Scores a forecast only after the outcome window has closed. */
     public record EvaluationRecord(
-            String evaluationId,
-            String forecastId,
-            Instant scoredAt,
-            double actualValue,
-            double forecastValue,
-            double absoluteError,
-            double squaredError,
-            Boolean insidePredictionInterval,
-            String outcomeSnapshotSha256) {
+            String evaluationId, String forecastId, Instant scoredAt, double actualValue, double forecastValue,
+            double absoluteError, double squaredError, Boolean insidePredictionInterval, String outcomeSnapshotSha256) {
         public EvaluationRecord {
             requireSha256(evaluationId, "evaluationId");
             requireSha256(forecastId, "forecastId");
@@ -185,6 +150,10 @@ public final class ForecastLedgerCore {
             requireFinite(forecastValue, "forecastValue");
             requireNonNegative(absoluteError, "absoluteError");
             requireNonNegative(squaredError, "squaredError");
+            double expectedError = Math.abs(forecastValue - actualValue);
+            if (!closeEnough(absoluteError, expectedError) || !closeEnough(squaredError, expectedError * expectedError)) {
+                throw new IllegalArgumentException("Evaluation metrics do not match forecast and actual values");
+            }
             requireSha256(outcomeSnapshotSha256, "outcomeSnapshotSha256");
         }
     }
@@ -214,8 +183,7 @@ public final class ForecastLedgerCore {
             Objects.requireNonNull(observation, "observation");
             if (!observation.usableAt().isAfter(cutoff)) usable.add(observation);
         }
-        usable.sort(Comparator.comparing(ObservationEnvelope::eventTime)
-                .thenComparing(ObservationEnvelope::id));
+        usable.sort(Comparator.comparing(ObservationEnvelope::eventTime).thenComparing(ObservationEnvelope::id));
         Set<String> ids = new HashSet<>();
         for (ObservationEnvelope observation : usable) {
             if (!ids.add(observation.id())) {
@@ -225,10 +193,10 @@ public final class ForecastLedgerCore {
         return new TemporalSnapshot(cutoff, usable, hash(snapshotCanonical(cutoff, usable)));
     }
 
-    /** Deterministic manifest factory; map insertion order does not affect the run ID. */
+    /** Deterministic manifest factory; parameter insertion order does not change run identity. */
     public static RunManifest createRunManifest(
-            String modelId, String modelVersion, String codeVersion,
-            String datasetSnapshotSha256, long seed, Map<String, String> parameters, Instant createdAt) {
+            String modelId, String modelVersion, String codeVersion, String datasetSnapshotSha256,
+            long seed, Map<String, String> parameters, Instant createdAt) {
         requireText(modelId, "modelId");
         requireText(modelVersion, "modelVersion");
         requireText(codeVersion, "codeVersion");
@@ -251,49 +219,38 @@ public final class ForecastLedgerCore {
 
     /** Deterministic forecast factory bound to one exact temporal snapshot and run manifest. */
     public static ForecastRecord issueForecast(
-            String targetId, Instant issuedAt, Instant targetStart, Instant targetEnd,
-            String baselineId, double pointForecast, Double lowerBound, Double upperBound,
-            RunManifest manifest, TemporalSnapshot snapshot) {
+            String targetId, Instant issuedAt, Instant targetStart, Instant targetEnd, String baselineId,
+            double pointForecast, Double lowerBound, Double upperBound, RunManifest manifest, TemporalSnapshot snapshot) {
         Objects.requireNonNull(manifest, "manifest");
         Objects.requireNonNull(snapshot, "snapshot");
         if (!manifest.datasetSnapshotSha256().equals(snapshot.sha256())) {
             throw new IllegalArgumentException("RunManifest does not refer to supplied snapshot");
         }
         String canonical = String.join("|", targetId, issuedAt.toString(), snapshot.cutoff().toString(),
-                targetStart.toString(), targetEnd.toString(), baselineId,
-                canonicalDouble(pointForecast), lowerBound == null ? "" : canonicalDouble(lowerBound),
+                targetStart.toString(), targetEnd.toString(), baselineId, canonicalDouble(pointForecast),
+                lowerBound == null ? "" : canonicalDouble(lowerBound),
                 upperBound == null ? "" : canonicalDouble(upperBound), manifest.runId());
-        return new ForecastRecord(hash(canonical), targetId, issuedAt, snapshot.cutoff(),
-                targetStart, targetEnd, baselineId, pointForecast, lowerBound, upperBound,
-                manifest, snapshot.sha256());
+        return new ForecastRecord(hash(canonical), targetId, issuedAt, snapshot.cutoff(), targetStart,
+                targetEnd, baselineId, pointForecast, lowerBound, upperBound, manifest, snapshot.sha256());
     }
 
-    /**
-     * Simple last-week baseline for daily, UTC-aligned observations. Each target day reuses
-     * the observation from the corresponding day one week earlier; the daily values are summed.
-     */
+    /** Last-week baseline for daily, UTC-aligned observations; sums corresponding prior-week days. */
     public static double lastWeekBaseline(TemporalSnapshot snapshot, Instant targetStart, int horizonDays) {
         if (horizonDays < 1) throw new IllegalArgumentException("horizonDays must be >= 1");
         Map<LocalDate, Double> daily = dailyObservedValues(snapshot, targetStart);
         LocalDate start = utcDate(targetStart);
         double total = 0.0;
-        for (int day = 0; day < horizonDays; day++) {
-            LocalDate priorWeek = start.plusDays(day).minusDays(7);
-            total += requireDailyValue(daily, priorWeek);
-        }
+        for (int day = 0; day < horizonDays; day++) total += requireDailyValue(daily, start.plusDays(day).minusDays(7));
         return total;
     }
 
-    /** Rolling mean of the last 28 complete daily observations, scaled to horizon length. */
-    public static double rollingFourWeekMeanBaseline(
-            TemporalSnapshot snapshot, Instant targetStart, int horizonDays) {
+    /** Mean of the last 28 complete UTC days scaled to the target horizon. */
+    public static double rollingFourWeekMeanBaseline(TemporalSnapshot snapshot, Instant targetStart, int horizonDays) {
         if (horizonDays < 1) throw new IllegalArgumentException("horizonDays must be >= 1");
         Map<LocalDate, Double> daily = dailyObservedValues(snapshot, targetStart);
         LocalDate start = utcDate(targetStart);
         double total = 0.0;
-        for (int day = 1; day <= 28; day++) {
-            total += requireDailyValue(daily, start.minusDays(day));
-        }
+        for (int day = 1; day <= 28; day++) total += requireDailyValue(daily, start.minusDays(day));
         return (total / 28.0) * horizonDays;
     }
 
@@ -311,8 +268,8 @@ public final class ForecastLedgerCore {
                 : actualValue >= forecast.lowerBound() && actualValue <= forecast.upperBound();
         String id = hash(forecast.forecastId() + "|" + scoredAt + "|" + canonicalDouble(actualValue)
                 + "|" + outcomeSnapshotSha256);
-        return new EvaluationRecord(id, forecast.forecastId(), scoredAt, actualValue,
-                forecast.pointForecast(), error, error * error, inside, outcomeSnapshotSha256);
+        return new EvaluationRecord(id, forecast.forecastId(), scoredAt, actualValue, forecast.pointForecast(),
+                error, error * error, inside, outcomeSnapshotSha256);
     }
 
     public static ScoreSummary summarize(List<ScoredPair> pairs, Double naiveScale) {
@@ -351,9 +308,7 @@ public final class ForecastLedgerCore {
         Map<LocalDate, Double> daily = new HashMap<>();
         String expectedUnit = null;
         for (ObservationEnvelope observation : snapshot.observations()) {
-            if (observation.missingness() != Missingness.OBSERVED || !observation.eventTime().isBefore(targetStart)) {
-                continue;
-            }
+            if (observation.missingness() != Missingness.OBSERVED || !observation.eventTime().isBefore(targetStart)) continue;
             LocalDate day = utcDate(observation.eventTime());
             if (!observation.eventTime().equals(day.atStartOfDay().toInstant(ZoneOffset.UTC))) {
                 throw new IllegalArgumentException("Daily baseline requires UTC-midnight eventTime: " + observation.id());
@@ -394,6 +349,11 @@ public final class ForecastLedgerCore {
 
     private static void append(StringBuilder target, String value) {
         target.append(value.length()).append(':').append(value).append(';');
+    }
+
+    private static boolean closeEnough(double actual, double expected) {
+        double tolerance = Math.max(1.0e-12, Math.abs(expected) * 1.0e-9);
+        return Math.abs(actual - expected) <= tolerance;
     }
 
     private static String canonicalDouble(double value) {
