@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:schema:immune-memory-catalog:0.1",
+  "title": "Matrixgame Adaptive Immune Memory Educational Catalog 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "catalogId",
+    "title",
+    "intendedUse",
+    "medicalUse",
+    "operationalBiosecurityUse",
+    "safetyBoundary",
+    "records"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "matrixgame.immune-memory-catalog/0.1"
+    },
+    "catalogId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intendedUse": {
+      "const": "educational immune-system explanation and simulation design"
+    },
+    "medicalUse": {
+      "const": false
+    },
+    "operationalBiosecurityUse": {
+      "const": false
+    },
+    "safetyBoundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entryId",
+          "title",
+          "recognitionLayer",
+          "summary",
+          "evidenceStatus",
+          "implementationStatus",
+          "context",
+          "uncertainty",
+          "limitations",
+          "sourceRefs",
+          "lastReviewed"
+        ],
+        "properties": {
+          "entryId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recognitionLayer": {
+            "enum": [
+              "INNATE_PATTERN_RECOGNITION",
+              "B_CELL_RECOGNITION",
+              "B_CELL_MEMORY",
+              "ANTIBODY_MEMORY",
+              "T_CELL_MHC_RECOGNITION",
+              "ANTIGEN_PRESENTATION",
+              "T_CELL_MEMORY",
+              "IMMUNE_REGULATION",
+              "TISSUE_REPAIR",
+              "EVIDENCE_QUALITY"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1600
+          },
+          "evidenceStatus": {
+            "enum": [
+              "FACT",
+              "MODEL",
+              "HYPOTHESIS",
+              "OPEN",
+              "FICTION"
+            ]
+          },
+          "implementationStatus": {
+            "enum": [
+              "PLANNED",
+              "PROTOTYPE",
+              "IMPLEMENTED",
+              "TESTED",
+              "VERIFIED"
+            ]
+          },
+          "context": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "uncertainty": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "sourceRefs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sourceId",
+                "title",
+                "publicationDate",
+                "url",
+                "relation"
+              ],
+              "properties": {
+                "sourceId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "publicationDate": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "relation": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "lastReviewed": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
