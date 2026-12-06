@@ -127,3 +127,16 @@ A browser tab being visible does not automatically mean it can be read or contro
 - Google announced notebook-level Gemini Custom Instructions and Learn Mode in Colab on 2026-04-08. Use Learn Mode for step-by-step explanation and Custom Instructions to keep the Matrixgame conventions visible in the notebook.
 - Save source URLs, schema versions, package hashes, environment details and results back to GitHub. Never store API keys or private/restricted health records in notebooks or outputs.
 
+
+
+## 9. Current product documentation links and caveats
+
+- **Mistral Vibe Code:** official docs describe read/write filesystem access, shell and configurable tools; it can work through the VS Code extension, local CLI or a managed GitHub sandbox and can prepare pull requests. Approval policies and permissions remain important: https://docs.mistral.ai/vibe/code
+- **Mistral Vibe in VS Code:** the extension uses the Vibe agent and adds editor context such as active file, selection, diffs and source control: https://docs.mistral.ai/vibe/code/vs-code-extension
+- **VS Code agent harnesses:** VS Code currently documents the Copilot, Claude and Codex harness workflows and built-in Ask / Plan / Agent roles where available. Which agents appear depends on harness and setup: https://code.visualstudio.com/docs/agents/run/agent-harnesses
+- **VS Code mixed-harness sessions:** using related Copilot and Claude sessions together is documented as experimental and may change or be removed. Do not make the project workflow depend on it: https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions
+- **VS Code diff review:** review all saved and unsaved agent edits, including terminal/script changes; do not rely only on the list shown by a particular agent: https://code.visualstudio.com/docs/agents/run/review-code-edits
+- **Colab runtime:** Google says VMs may be deleted after idle time and are subject to max lifetime and changing resource limits; free runtimes may run for up to 12 hours depending on availability and usage. Notebooks are downloadable as `.ipynb`: https://research.google.com/colaboratory/faq.html
+- **Gemini in Colab:** Google's 2026-04-08 announcement describes notebook-level Custom Instructions and Learn Mode for step-by-step coding guidance: https://blog.google/innovation-and-ai/technology/developers-tools/colab-updates/
+
+These capabilities and availability can change. Verify the actual installed harness, account permissions and connection state in the user's environment before assigning work. The project docs describe the intended workflow, not a claim that all tools are connected to one another.
