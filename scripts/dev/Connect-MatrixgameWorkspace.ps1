@@ -34,8 +34,7 @@ if ([string]::IsNullOrWhiteSpace([string]($origin | Select-Object -First 1))) {
     throw "No Git remote named 'origin' is configured."
 }
 
-Write-Host "Fetching remote branch references..." -ForegroundColor Cyan
-Invoke-Git -Arguments @("fetch", "--prune", "origin", "+refs/heads/*:refs/remotes/origin/*") | Out-Null
+Write-Host "Preparing the selected project branches..." -ForegroundColor Cyan
 
 $parentDirectory = Split-Path -Parent $repoRoot
 $worktreeRoot = Join-Path $parentDirectory "Matrixgame-Workspaces"
@@ -67,6 +66,11 @@ $targets = @(
         Branch = "feature/infinity-canvas-causal-graph-2026-12-03"
     }
 )
+
+$selectedRefspecs = foreach ($target in $targets) {
+    "+refs/heads/$($target.Branch):refs/remotes/origin/$($target.Branch)"
+}
+Invoke-Git -Arguments (@("fetch", "origin") + $selectedRefspecs) | Out-Null
 
 $workspaceFolders = [System.Collections.Generic.List[object]]::new()
 $workspaceFolders.Add(@{ path = "."; name = "00 Matrixgame Main" })
