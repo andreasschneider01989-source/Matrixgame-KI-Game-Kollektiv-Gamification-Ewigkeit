@@ -19,6 +19,11 @@ Advance Matrixgame from isolated grid and defense rules toward a validated, impo
 ## Compiler boundary
 The repository already has a tested LUMINI formula compiler 0.1 for a restricted scalar subset: lexer/parser, symbol resolution, SI dimensional checks, LUMINI Model IR 0.1 and the registered `formula.scalar` engine. It does not yet compile arbitrary agent worlds or grid games. The local `matrixgame.scenario/0.1` file is a separate declarative scenario contract with its own JSON Schema, not LUMINI Model IR. Future adapters must preserve this separation.
 
+## Current browser evidence
+- The readable Qwen page shows a sidebar entry named "KI-Spiel zur Pandemiebewältigung", but the selected conversation view did not expose that exact thread as a distinct, fully inspectable chat. Do not claim the entire game chat was reviewed.
+- Historical Qwen/Matrixgame material includes an `AdaptiveGuardian` / `receptor_hash` fragment-shuffling analogy and an infection-cycle sandbox. Treat these as historical MODEL/FICTION code, not validated immunology. The new immune-memory document corrects the distinction between V(D)J recombination, antigen-driven selection and memory formation.
+- Kurzgesagt video matches found: "Diese Zellen machen dich immun gegen ALLES" (12 Sep 2021) and "Das Immunsystem erklärt" (15 Aug 2021).
+
 ## Existing immune work — truth status
 - Historical Swing snippets `MatrixgameImmuneSystemv50` and `MatrixgameImmuneEvolutionV51` exist in large historical copy/paste documents; they are rudimentary and not maintained modules.
 - Typed immune-organism catalog, relation diagram and starter profile JSON exist on `feature/immune-patch-mvp-2026-11-12`.
@@ -27,6 +32,11 @@ The repository already has a tested LUMINI formula compiler 0.1 for a restricted
 ## Browser/model handoff
 - Mistral browser tab was readable and included the two-worlds / Aethel-Lumini bridge story, multi-layer immune model, healthspan plugin concepts and six-layer didactics. Treat story material as FICTION and scientific claims as requiring independent sources.
 - Qwen browser tab could not be read because the browser extension lacked permission for that host. Request a copy/paste or updated browser permission before relying on its contents.
+
+## New immune-memory design
+- Issue #197 tracks an evidence-calibrated educational memory catalog and a separate capability-level code safety registry.
+- Draft schemas and examples are stored under `docs/schemas/` and `docs/examples/`; JSON syntax and structural constraints were checked against the examples.
+- The IEDB/AIRR/OGRDB/VDJbase links are pointers to curated research resources, not authorization to mirror raw sequence-level records into Matrixgame.
 
 ## GitHub review status
 - PR #196 is an open draft parent PR to main. Its Python application Actions run succeeded, but this does not verify Java compilation. At branch comparison time, its head was 4 commits ahead and 9 behind main; review ancestry before merge.
