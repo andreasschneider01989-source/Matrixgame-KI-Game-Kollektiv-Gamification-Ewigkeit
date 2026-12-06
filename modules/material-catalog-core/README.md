@@ -1,6 +1,6 @@
 # Matrixgame Material Catalog Core v0.1
 
-Engine-neutral Java 17 module for reusable material definitions, SI-unit properties, composition and density estimates, contact-property combination, bounded impact-damage curves, declarative build recipes, and engine capability adapters.
+Engine-neutral Java 17 module for reusable material definitions, SI-unit properties, composition and density estimates, contact-property combination and direct material-to-contact mapping, explicit adapter loss reporting, bounded impact-damage curves, declarative build recipes, and engine capability adapters.
 
 ## Design principles
 
@@ -29,7 +29,7 @@ javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
 java -cp out matrixgame.materials.MaterialCatalogSelfTest
 ```
 
-Expected output: `36 assertions passed across 15 test groups.`
+Expected output: `40 assertions passed across 16 test groups.`
 
 ## Import into Eclipse
 
