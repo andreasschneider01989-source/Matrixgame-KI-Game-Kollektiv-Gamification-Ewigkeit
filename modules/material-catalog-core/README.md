@@ -29,7 +29,7 @@ javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
 java -cp out matrixgame.materials.MaterialCatalogSelfTest
 ```
 
-Expected output: `40 assertions passed across 16 test groups.`
+Expected output: `41 assertions passed across 16 test groups.`
 
 ## Import into Eclipse
 
