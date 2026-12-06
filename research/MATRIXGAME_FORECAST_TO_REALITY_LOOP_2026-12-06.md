@@ -340,6 +340,7 @@ Alle wissenschaftlichen Quellen begründen Methoden und Vorsichtsmaßnahmen. Sie
 Dieser Abschnitt ist ein GitHub-Status-Snapshot aus der aktuellen Sitzung. Er ersetzt keine spätere Live-Prüfung.
 
 ### Verifizierter Integrationsstand
+- **PR #216 — Forecast Ledger Core v0.1:** now implemented as a reusable Java 17 module in an open Draft PR. The current head passed Java 17 compilation with `-Xlint:all -Werror`, 33 assertions across 7 test groups, the synthetic temporal/schema validator, and GitHub Actions runs [#47692050246](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47692050246) and [#47692050396](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/47692050396). This verifies the software contract only; no live GDELT ingestion, database persistence, statistical model fit or Canvas integration exists yet. See [PR #216](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/216).
 - PR #212 enthält diesen Bericht, den Global-Research-Bericht und die maschinenlesbaren Metriken. Er ist weiterhin Draft und nicht gemergt. Der Python-Workflow am aktualisierten Head `dfa1fab037c40beec94add1cb66938a0bf0ce339` lief erfolgreich (Run #47688426565). Das ist kein Java-Compile und keine wissenschaftliche Validierung.
 - Issue #67 wurde um Phase 5 (Forecast Ledger & Temporal Replay Contract) ergänzt.
 - PR #174, #175 und #177 sind offene Drafts in einer gestapelten Abhängigkeitskette. Auf den geprüften Head-Commits waren die jeweiligen Formula-Contract-, Canvas-MVP- und Research-Artifact-Workflows erfolgreich. Keiner dieser PRs ist gemergt.
@@ -350,7 +351,7 @@ Dieser Abschnitt ist ein GitHub-Status-Snapshot aus der aktuellen Sitzung. Er er
 
 ### Empfohlene Reihenfolge
 1. **Integration vor Erweiterung:** die alte PR-Kette #169 → #170 → #171 → #172 → #173 → #174 → #175 → #177 und den Safe-Point-Zweig #180 topologisch prüfen. Base/Head, Commit-Ancestry, Review-Feedback und aktuelle CI gemeinsam kontrollieren. Nicht nach PR-Nummer allein mergen.
-2. **Kleinster vertikaler Forecast-Slice:** zuerst lokale synthetische Temporal-Replay-Verträge für #67 bauen: Cutoff, Forecast-Freeze, Run-Hash, zwei Baselines und ein EvaluationRecord.
+2. **Review des Forecast-Slices:** den bereits implementierten synthetischen Temporal-Replay-Kern in [PR #216](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/216) fachlich prüfen; danach die Verträge bei #67 um Rolling-Origin-Backtest und geeignete probabilistische Scores erweitern.
 3. **Weltzustand anbinden:** nach Prüfung/Integration des Snapshot-Vertrags #205 und der nötigen Engine-/Szenarioverträge auf denselben WorldSnapshot- und Model-IR-Vertrag aufsetzen.
 4. **Datenquelle anschließen:** #200 erst nach #194 mit einer kleinen, quellengerecht dokumentierten öffentlichen Zeitreihe starten. Für WORLD MEMORY 001 bleibt GDELT-Coding ein Medien-/Datenprodukt, nicht die vollständige Wirklichkeit.
 5. **Kollektive Arena und Canvas:** erst wenn derselbe Forecast-Lauf reproduzierbar ist, Modelle fair gegeneinander antreten lassen und Forecast-vs-Reality im Canvas darstellen.
