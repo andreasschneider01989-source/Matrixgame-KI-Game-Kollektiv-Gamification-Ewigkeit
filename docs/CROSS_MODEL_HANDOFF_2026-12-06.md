@@ -60,3 +60,15 @@ Last observed output: `MatrixgameDefenseSelfTest: 29 checks passed.` Clean compi
 
 ## Next smallest task
 Build a scenario/map editor and validate versioned Scenario IR import/export. After that, write an adapter that routes approved actions through the canonical Universal Grid Lab resolver. Keep immune-tissue modelling separate until its Java source is recovered or reimplemented and tested.
+
+## Cross-model review follow-up (Mistral tab, 2026-12-06)
+A review response surfaced in the connected Mistral conversation. Its useful suggestions were checked and incorporated into the multiscale architecture note:
+- Reject coupling port type/dimension mismatches; require explicitly registered converters for unit conversion.
+- Support legitimate many-to-many group membership while deduplicating repeated resource-flow contributions by a stable contribution key.
+- Treat `lastReviewed` freshness separately from evidence status; FACT records can also become stale.
+- Add semantic uniqueness validation for `policyId`; JSON Schema `uniqueItems` alone does not ensure uniqueness of one property.
+- Keep the first immune-memory viewer read-only.
+- Add deterministic replay, port-guard, capability, evidence-filter, privacy-preserving aggregation and read-only tests as future acceptance criteria.
+
+The review was visible in the Mistral tab but its attempted GitHub comment did not complete because an additional confirmation was required. The findings are captured in the project document; they should not be described as a completed Mistral GitHub write or formal independent review.
+
