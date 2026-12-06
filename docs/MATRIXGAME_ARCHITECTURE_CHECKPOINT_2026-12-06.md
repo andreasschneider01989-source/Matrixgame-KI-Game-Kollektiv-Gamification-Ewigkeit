@@ -131,6 +131,8 @@ These references guide adapter design; no actual engine integration has been com
 - Engine capability profile with visible unsupported properties.
 
 ### Q210 — Material / WorldSnapshot / Engine Bridge
+
+Supporting specifications are recorded in [Material Editor and Build Recipe UX](MATERIAL_EDITOR_AND_BUILD_RECIPE_UX_2026-12-06.md) and [Multi-Model Proposal Gateway](MULTI_MODEL_PROPOSAL_GATEWAY_2026-12-06.md).
 1. Add `materialId` to snapshot entities and grid cells, with geometry and unit descriptors.
 2. Bridge material friction/restitution into Q208 collision policies.
 3. Keep `UnitScaleProfile` required for legacy `Unit` conversion.
