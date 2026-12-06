@@ -263,3 +263,23 @@ Reviewed for this proposal on 2026-12-06:
 - Our World in Data reuse guidance: https://ourworldindata.org/faqs
 
 Provider interfaces, versions, access conditions and licences can change. Check the original source again at each ingestion and record the exact retrieval date.
+
+
+## 11. First low-risk API pilot: World Bank population series
+
+The first adapter can target one narrowly defined public series, without immediately binding it to the simulator:
+
+- Country: Germany, World Bank economy code `DEU`.
+- Indicator: `SP.POP.TOTL` (population, total).
+- Source: World Development Indicators, World Bank Indicators API v2.
+- Request shape: `https://api.worldbank.org/v2/country/DEU/indicator/SP.POP.TOTL?date=2000:2024&format=json`.
+- Preserve the API response metadata, indicator code/name/unit, country code, period, observation status and null values. The World Bank documents `format=json`, date ranges, pagination, indicator metadata and observation status in its V2 documentation.
+- This is a proposed request template, not a claim that the request has been executed or its values downloaded in this session.
+
+Official API references:
+- Indicators API v2: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
+- Basic call structure and date ranges: https://datahelpdesk.worldbank.org/knowledgebase/articles/898581
+- Indicator metadata and response fields: https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries
+- V2 response enhancements, including observation status: https://datahelpdesk.worldbank.org/knowledgebase/articles/1886674-new-features-and-enhancements-in-the-v2-api
+
+The current fixture in `docs/examples/dataset-package-synthetic-v0.1.json` is deliberately synthetic and is not a World Bank extract. It tests the contract only.
