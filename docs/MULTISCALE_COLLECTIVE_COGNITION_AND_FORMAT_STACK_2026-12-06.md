@@ -185,3 +185,43 @@ Only after that should the project consider organisation, region, planetary and 
 - Public model files must not contain private personal, health, financial or third-party conversation data.
 
 **Development principle:** Build each scale independently, connect only through explicit contracts, and let evidence—not narrative excitement—decide when the next layer is ready.
+
+
+## 10. Cross-model review: boundary rules to add before coupling
+
+A review response surfaced in the connected Mistral tab on 2026-12-06. The following points have been checked against this document and the existing draft schemas; they are design recommendations, not implemented validators.
+
+### A. Port type and unit compatibility
+
+Every `SignalPort` should declare a data type and, for quantities, a unit or dimension. A coupling adapter must reject a type or dimension mismatch. No silent conversion is allowed. A conversion is permitted only through a registered, versioned converter with explicit source unit, target unit, method and test coverage. Unit equality is stricter than dimensional compatibility; the contract should state which rule applies for each port.
+
+### B. Many-to-many membership and aggregation
+
+Agents may belong to multiple groups. That is valid and must not be erased by global deduplication. Instead, each aggregation declares its counting domain and identity key:
+
+- group-local member count: one agent may count once in each distinct group;
+- combined unique-population count: the same agent counts once across the union;
+- resource flow: each contribution has a stable `contributionId` / `dedupeKey`, so replay or overlapping imports cannot count the same transfer twice.
+
+Aggregates expose the method and missing-data handling. Private agent state is not exported by default; only the declared minimum aggregate crosses the boundary.
+
+### C. Evidence freshness
+
+`lastReviewed` is already required by the immune-memory catalog record. Freshness should be a separate derived status, not a rewrite of `evidenceStatus`. In the first viewer, a configurable review-age threshold (provisional default: 365 days) may flag entries for review. Apply the flag to FACT records too: facts can remain well established yet still need current source checking. Later, use source-specific review intervals where appropriate. A stale flag does not mean a claim is false.
+
+### D. Semantic validation beyond JSON Schema
+
+The safe-capability policy schema has `policyId` per item. JSON Schema's `uniqueItems` compares whole array items; it does not by itself guarantee uniqueness of one property across otherwise different objects. Add a semantic validator test that rejects duplicate `policyId` values. Keep `DENY_UNDECLARED_CAPABILITY` as the fail-closed default.
+
+The first immune-memory viewer remains READ_ONLY. It must not execute imported content, trigger network access from catalog records or turn records into medical guidance.
+
+## 11. Proposed acceptance tests for later implementation
+
+- **T-C1 deterministic replay:** for each fixed coupling mode, identical engine/model versions, inputs, seed and action trace reproduce the same state hash. Different coupling modes are compared, not expected to produce identical results.
+- **T-C2 port guard:** reject an incompatible type or dimension; accept a conversion only when a registered converter is declared and tested.
+- **T-C3 capability registry:** undeclared capability is denied; duplicate `policyId` values fail semantic validation.
+- **T-C4 evidence filter:** a query explicitly restricted to `FACT` excludes `FICTION`; a general query may still show FICTION with its visible label.
+- **T-C5 multiscale aggregation:** five individual agents and one group module produce a declared aggregate without exporting private state; overlapping group memberships do not double-count a contribution in a combined flow.
+- **T-C6 read-only catalog:** import and search do not execute content, perform network calls or mutate catalog records.
+
+These are future tests, not current CI results.
