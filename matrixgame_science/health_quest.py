@@ -117,21 +117,41 @@ class PluginManifest:
     pathogen_optimization: bool = False
 
     def __post_init__(self) -> None:
-        if not re.fullmatch(r"[a-z0-9]+(?:[._-][a-z0-9]+)*", self.plugin_id):
+        if not isinstance(self.plugin_id, str) or not re.fullmatch(
+            r"[a-z0-9]+(?:[._-][a-z0-9]+)*", self.plugin_id
+        ):
             raise ValueError("plugin_id must be a lowercase, stable identifier.")
-        if not re.fullmatch(r"\d+\.\d+\.\d+", self.version):
+        if not isinstance(self.version, str) or not re.fullmatch(
+            r"\d+\.\d+\.\d+", self.version
+        ):
             raise ValueError("version must use semantic version form X.Y.Z.")
         if self.schema_version != "matrixgame.health-quest.v1":
             raise ValueError("Unsupported health-quest schema version.")
-        if set(self.permitted_fields) != _ALLOWED_FIELDS:
+        if not isinstance(self.permitted_fields, (tuple, list)) or not all(
+            isinstance(item, str) for item in self.permitted_fields
+        ):
+            raise ValueError("permitted_fields must be a sequence of field names.")
+        if not isinstance(self.capabilities, (tuple, list)) or not all(
+            isinstance(item, str) for item in self.capabilities
+        ):
+            raise ValueError("capabilities must be a sequence of capability names.")
+        permitted_fields = tuple(self.permitted_fields)
+        capabilities = tuple(self.capabilities)
+        object.__setattr__(self, "permitted_fields", permitted_fields)
+        object.__setattr__(self, "capabilities", capabilities)
+        if set(permitted_fields) != _ALLOWED_FIELDS:
             raise ValueError("This v1 plugin has a fixed, minimal data allowlist.")
-        if len(set(self.capabilities)) != len(self.capabilities):
+        if len(set(capabilities)) != len(capabilities):
             raise ValueError("capabilities must be unique.")
-        if set(self.capabilities) & _BLOCKED_CAPABILITIES:
+        if set(capabilities) & _BLOCKED_CAPABILITIES:
             raise ValueError("Manifest requests a prohibited capability.")
-        if not set(self.capabilities).issubset(_ALLOWED_CAPABILITIES):
+        if not set(capabilities).issubset(_ALLOWED_CAPABILITIES):
             raise ValueError("Manifest requests an unknown capability.")
-        if self.external_health_data or self.clinical_actions or self.pathogen_optimization:
+        if (
+            self.external_health_data is not False
+            or self.clinical_actions is not False
+            or self.pathogen_optimization is not False
+        ):
             raise ValueError(
                 "This educational plugin cannot enable clinical, external-data, "
                 "or pathogen capabilities."
