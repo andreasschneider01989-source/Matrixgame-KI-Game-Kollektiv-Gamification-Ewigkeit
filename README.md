@@ -82,6 +82,7 @@ The weekly brief consolidates evidence-checked developments in AI, energy, clima
 
 - [Global Research & KIM Brief — 6 December 2026](research/MATRIXGAME_GLOBAL_RESEARCH_2026-12-06.md)
 - [Machine-readable progress metrics and knowledge graph — 6 December 2026](research/MATRIXGAME_GLOBAL_PROGRESS_METRICS_2026-12-06.json)
+- [Forecast Ledger Core v0.1 — Java 17 prototype (Draft PR #216)](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/216) — immutable temporal snapshots, reproducible run manifests, forecast freeze, post-horizon evaluation and synthetic replay.
 - [Vom Modell zur überprüften Zukunft — Forecast-to-Reality Loop](research/MATRIXGAME_FORECAST_TO_REALITY_LOOP_2026-12-06.md) — World Memory, reproduzierbares Replay, Prognosebewertung und kollektive Forecast-Quests.
 
 ## Social connection, wellbeing and safety — 6 November 2026
