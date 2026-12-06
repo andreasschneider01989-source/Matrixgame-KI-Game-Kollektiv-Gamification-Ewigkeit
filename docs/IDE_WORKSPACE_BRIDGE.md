@@ -1,0 +1,97 @@
+# Eclipse ↔ VS Code workspace bridge
+
+**Status:** setup tooling and repository map; the separate project branches remain independent Draft PRs.
+
+## Why this bridge exists
+
+The repository is a collection of related projects, not yet one fully integrated application. The active development work is split across feature branches:
+
+| Workspace folder | Remote branch | Existing review |
+|---|---|---|
+| BoulderDash WorldSnapshot | **feature/boulderdash-worldsnapshot-exporter-2026-12-01** | [PR #138](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/138) |
+| Infinity Canvas BoulderDash | **feature/infinity-canvas-boulderdash-grid-view-2026-12-01** | [PR #141](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/141) |
+| Forecast Ledger Backtest | **feature/rolling-origin-backtest-2026-12-06** | [PR #218](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/218), stacked on [#216](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/216) |
+| Causal Engine and Canvas | **feature/infinity-canvas-causal-graph-2026-12-03** | [PR #177](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177), stacked on #175/#174/#173/#172 |
+
+The main checkout also contains the Matrixgame Java core, Python formula package, and LUMINI compiler. The worktrees below let the IDE show those lines of work side by side without pretending they have already been merged or share one build.
+
+## 1. Requirements
+
+- Windows PowerShell 5.1 or newer.
+- Git with **git worktree** support.
+- JDK 17 or newer on PATH (**java -version** and **javac -version**).
+- Visual Studio Code with the **Extension Pack for Java**; Python extensions are recommended for the Python projects.
+
+The setup script uses the existing **origin** remote and fetches branch references. It does not require a paid plugin or a cloud service.
+
+## 2. Create the connected VS Code workspace
+
+From the root of your local Matrixgame clone, run:
+
+~~~powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\dev\Connect-MatrixgameWorkspace.ps1
+~~~
+
+The script creates a sibling folder named **Matrixgame-Workspaces** and adds separate Git worktrees for the four branches above. It then generates:
+
+**Matrixgame-Collective-Workspace.code-workspace**
+
+The script is deliberately non-destructive:
+
+- It never resets, cleans, deletes, or merges a branch.
+- An existing destination is kept unchanged if it is already a worktree of this repository.
+- If a destination exists but is not the expected worktree, the script stops rather than overwriting it.
+- Each worktree has its own branch and working tree; commits remain on that branch.
+
+Open the generated workspace from VS Code with **File → Open Workspace from File** if it did not open automatically. Accept the extension recommendations. The Java extension pack supports Maven, Eclipse and Gradle Java project models through the Java language server.
+
+## 3. Run the BoulderDash regression suites
+
+The current BoulderDash WorldSnapshot branch has a phase-specific Java 17 CI workflow. Its source layout is not fully covered by the repository-root Maven POM: the BoulderDash application, editor and tests are compiled explicitly by the workflow.
+
+A matching local PowerShell script is provided:
+
+~~~powershell
+.\scripts\dev\Test-BoulderDashWorldSnapshot.ps1
+~~~
+
+It compiles the BoulderDash source set with **javac --release 17** and runs the same five headless regression suites as the WorldSnapshot workflow. It requires the worktree created in step 2.
+
+This is a local headless regression check. It does not replace a manual Swing GUI check on Windows.
+
+## 4. Keep Eclipse as the Java authoring workspace
+
+The same worktree directories can be imported into the existing Eclipse workspace:
+
+1. Import the main checkout through **File → Import → Maven → Existing Maven Projects** and select the main repository root.
+2. Add the BoulderDash worktree as a separate Java project. Use its folder as the project location and set the JRE to Java 17 or newer. Add **src/boulderdash** and **tests/boulderdash** as source folders; the root-level **MatrixgameBoulderDash.java** is part of the CI compile set.
+3. Keep the Forecast Ledger and Causal Engine branches as separate projects until their build metadata and dependency boundaries are explicitly unified.
+4. The Infinity Canvas worktree is a JavaScript project; it can be edited in VS Code alongside the Java worktrees.
+
+Eclipse-generated **.project**, **.classpath**, and **.settings/** files are ignored by this repository's .gitignore so local workspace metadata is not accidentally committed. Do not copy one worktree's generated classpath into another branch.
+
+## 5. Important build boundary
+
+The root **pom.xml** currently configures Java source/target 11 for the root Maven module. It does not automatically compile the root-level BoulderDash entry point, **src/boulderdash**, or **tests/boulderdash**. Those files are covered by the dedicated BoulderDash Java 17 workflow and local script instead.
+
+Likewise, the Canvas adapter, Forecast Ledger, and Causal Engine are separate reviewed increments. A multi-root workspace makes them visible together; it does not make them one runtime or prove that their contracts are integrated. Keep the evidence labels explicit:
+
+- **IMPLEMENTED:** source exists on a branch.
+- **TESTED:** a specified automated workflow or local test passed.
+- **MANUALLY VERIFIED:** a person ran and inspected the desktop/browser application.
+- **INTEGRATED:** the change is merged and its consuming project actually uses it.
+
+## 6. Visual Studio versus Visual Studio Code
+
+For this Java/Python/JavaScript repository, use **Visual Studio Code** rather than assuming the full Visual Studio IDE has Eclipse-like Java project support. VS Code's Java support is supplied by its Java extensions, including language support, debugger, test runner, Maven support and project manager.
+
+Official Microsoft guidance:
+
+- [Java in Visual Studio Code](https://code.visualstudio.com/docs/languages/java)
+- [Managing Java Projects in VS Code](https://code.visualstudio.com/docs/java/java-project)
+- [Java build tools in VS Code](https://code.visualstudio.com/docs/java/java-build)
+
+## 7. Rollback
+
+Removing the multi-root workspace file does not affect source code. To remove an individual worktree later, first ensure it contains no uncommitted changes, then use **git worktree remove <path>**. Do not delete the worktree directory manually while Git still has it registered.
