@@ -22,7 +22,7 @@ javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
 java -cp out matrixgame.forecast.ForecastLedgerSelfTest
 ```
 
-Expected output: `31 assertions passed across 7 test groups.`
+Expected output: `33 assertions passed across 7 test groups.`
 
 ## Import into Eclipse
 
