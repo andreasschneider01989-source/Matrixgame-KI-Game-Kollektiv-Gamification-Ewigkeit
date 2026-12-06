@@ -41,9 +41,10 @@ public final class MaterialCatalogSelfTest {
         testCanonicalUnitsAndRanges(); testEvidenceGate(); testPbrSeparateFromPhysics();
         testCatalogLookupAndDensity(); testVolumeFractionMixture(); testMassFractionMixture();
         testPorosity(); testCompositionValidation(); testCompositionCycle(); testContactCombinationRules();
+        testMaterialToContactAdapter();
         testSoftCap(); testImpactResponse(); testBuildProcessor(); testBuildRejectsUnknownMaterial();
         testEngineAdapterReportsOmissions();
-        System.out.println(assertions + " assertions passed across 15 test groups.");
+        System.out.println(assertions + " assertions passed across 16 test groups.");
     }
     private static void testCanonicalUnitsAndRanges() {
         expectIllegal(() -> prop(PropertyKey.DENSITY_KG_M3, 1000, "g/cm^3"), "non-canonical units rejected");
@@ -125,6 +126,16 @@ public final class MaterialCatalogSelfTest {
         check(close(response.dynamicFriction(), .32), "geometric mean dynamic friction");
         check(close(response.restitution(), .8), "maximum restitution");
     }
+    private static void testMaterialToContactAdapter() {
+        ContactMaterial contact = MaterialCatalogCore.contactMaterialOf(base("demo.contact", 1200));
+        check(Math.abs(contact.staticFriction() - 0.7) < 1e-9, "material static friction maps into contact profile");
+        check(Math.abs(contact.dynamicFriction() - 0.5) < 1e-9, "material dynamic friction maps into contact profile");
+        check(Math.abs(contact.restitution() - 0.2) < 1e-9, "material restitution maps into contact profile");
+        MaterialDefinition incomplete = material("demo.incomplete", MaterialFamily.CUSTOM, Map.of(), null, null);
+        expectState(() -> MaterialCatalogCore.contactMaterialOf(incomplete),
+                "missing contact properties are not silently defaulted");
+    }
+
     private static void testSoftCap() {
         SoftCapCurve curve = new SoftCapCurve(100, 50);
         check(curve.apply(0) == 0, "zero input gives zero");
@@ -154,13 +165,18 @@ public final class MaterialCatalogSelfTest {
                 "unknown material cannot enter build plan");
     }
     private static void testEngineAdapterReportsOmissions() {
+        PbrAppearance appearance = new PbrAppearance(.4, .5, .6, 1.0, .8, .25, 0.0, null, null);
+        MaterialDefinition metal = material("demo.metal", MaterialFamily.METAL,
+                base("demo.metal", 7800).properties(), appearance, null);
         EngineAdapterProfile engine = new EngineAdapterProfile("godot-demo",
                 EnumSet.of(PropertyKey.DENSITY_KG_M3, PropertyKey.RESTITUTION),
-                Map.of("demo.metal", "res://materials/metal.tres"), true, true);
-        AdaptedMaterial adapted = MaterialCatalogCore.adapt(base("demo.metal", 7800), engine);
+                Map.of("demo.metal", "res://materials/metal.tres"), false, true);
+        AdaptedMaterial adapted = MaterialCatalogCore.adapt(metal, engine);
         check(adapted.engineMaterialId().equals("res://materials/metal.tres"), "engine alias is used");
         check(adapted.omittedProperties().contains(PropertyKey.STATIC_FRICTION), "unsupported properties reported");
         check(adapted.physicsProperties().containsKey(PropertyKey.DENSITY_KG_M3), "supported property mapped");
+        check(adapted.pbrOmitted() && adapted.pbrAppearance() == null,
+                "unsupported PBR appearance is explicitly reported");
     }
     private static MaterialDefinition base(String id, double density) {
         EnumMap<PropertyKey, MaterialProperty> p = new EnumMap<>(PropertyKey.class);
@@ -190,6 +206,10 @@ public final class MaterialCatalogSelfTest {
     }
     private static void expectIllegal(Runnable action, String message) {
         assertions++; try { action.run(); } catch (IllegalArgumentException expected) { return; }
+        throw new AssertionError(message);
+    }
+    private static void expectState(Runnable action, String message) {
+        assertions++; try { action.run(); } catch (IllegalStateException expected) { return; }
         throw new AssertionError(message);
     }
 }
