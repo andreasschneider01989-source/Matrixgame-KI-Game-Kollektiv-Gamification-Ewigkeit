@@ -1,0 +1,47 @@
+name: BoulderDash Agent Core
+
+on:
+  push:
+    branches: [feature/boulderdash-agent-core-2026-12-07]
+    paths:
+      - 'MatrixgameBoulderDash.java'
+      - 'src/boulderdash/**'
+      - 'tests/boulderdash/**'
+      - 'docs/BOULDERDASH_AGENT_CORE_PHASE_4A.md'
+      - '.github/workflows/boulderdash-agent-core.yml'
+  pull_request:
+    paths:
+      - 'MatrixgameBoulderDash.java'
+      - 'src/boulderdash/**'
+      - 'tests/boulderdash/**'
+      - 'docs/BOULDERDASH_AGENT_CORE_PHASE_4A.md'
+      - '.github/workflows/boulderdash-agent-core.yml'
+
+jobs:
+  agent-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /MatrixgameBoulderDash.java
+            /src/boulderdash/
+            /tests/boulderdash/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile game, editor and agent sources
+        run: |
+          mkdir -p build/boulderdash
+          javac --release 17 -encoding UTF-8 -d build/boulderdash             MatrixgameBoulderDash.java             src/boulderdash/*.java             tests/boulderdash/MatrixgameBoulderDashSelfTest.java             tests/boulderdash/LevelDefinitionSelfTest.java             tests/boulderdash/BoulderDashLevelIntegrationSelfTest.java             tests/boulderdash/BoulderDashMouseEditorSelfTest.java             tests/boulderdash/BoulderDashWorldSnapshotExporterSelfTest.java             tests/boulderdash/BoulderDashAgentSelfTest.java
+      - name: Run existing simulation and editor regressions
+        run: |
+          java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.MatrixgameBoulderDashSelfTest
+          java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.LevelDefinitionSelfTest
+          java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashLevelIntegrationSelfTest
+          java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashMouseEditorSelfTest
+          java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashWorldSnapshotExporterSelfTest
+      - name: Run new agent regressions
+        run: java -Djava.awt.headless=true -cp build/boulderdash matrixgame.boulderdash.BoulderDashAgentSelfTest
