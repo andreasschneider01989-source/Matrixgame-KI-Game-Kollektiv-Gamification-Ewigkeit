@@ -54,3 +54,26 @@ Use identical seed, world size, requested base ticks, focus chunk and temporal s
 - No world-level time-step skipping; all base ticks continue.
 - No claim of mathematical equivalence or real ecological validity.
 - Boundary synchronization and aggregate-state reconstruction are future model-specific work.
+
+## Initial CI sample — 7 December 2026
+
+**Configuration:** Java 17, seed `20261116`, world `320×200`, 30 completed base ticks, focus chunk `(0,0)`, temporal stride 2. One run per mode on the same hosted runner.
+
+| Mode | Population (Δ vs exact) | Births | Food collected | Decision contexts (Δ) | Perceived views (Δ) | Skipped decisions | Observed runtime |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| EXACT_REFERENCE | 32 (reference) | 8 | 52 | 1,519 (0) | 25,568 (0) | 0 | 1,699 ms |
+| SPATIAL_PERCEPTION_LOD | 33 (+1 / +3.1%) | 9 | 43 | 1,793 (+274) | 9,058 (-16,510 / -64.6%) | 0 | 573 ms |
+| TEMPORAL_DECISION_LOD | 31 (-1 / -3.1%) | 7 | 39 | 864 (-655 / -43.1%) | 15,090 (-10,478 / -41.0%) | 377 | 597 ms |
+| MODEL_LOD | 30 (-2 / -6.3%) | 6 | 42 | 1,529 (+10) | 26,551 (+983) | 0 | 673 ms |
+| COMBINED_APPROX | 30 (-2 / -6.3%) | 6 | 25 | 1,037 (-482 / -31.7%) | 7,768 (-17,800 / -69.6%) | 368 | 372 ms |
+
+All five runs completed 30 ticks, registered zero deaths and retained six buildings. The combined run used 56 full genetic-policy evaluations and 297 simplified-policy evaluations. The model-only run used 63 full and 405 simplified evaluations.
+
+### Interpretation
+
+- Spatial perception reduced the number of perceived object views by 64.6%, but decision contexts increased by 274. The changed perception altered agent activity and the population trajectory; fewer inputs per agent do not automatically mean fewer total decisions.
+- Temporal decision LOD reduced decision-context construction by 43.1% and skipped 377 peripheral decision slots, while every base world/lifecycle tick still ran.
+- Model LOD replaced many full genetic policy evaluations with the simpler policy, but did not reduce total contexts or perceived objects in this sample.
+- Combined approximation reduced perceived views by 69.6% and decision contexts by 31.7%. Population was two units below the exact run; food collection was 27 lower.
+
+The elapsed times are single-run observations, not a reproducible speedup benchmark. The result is a first within-model comparison, not evidence of equivalence or real-world ecological validity. Existing self-tests separately verify same-seed digest reproducibility for EXACT_REFERENCE and COMBINED_APPROX.
