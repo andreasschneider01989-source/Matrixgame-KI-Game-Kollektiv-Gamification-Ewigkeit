@@ -4284,7 +4284,9 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 "Every changed gene must be counted and recorded in the offspring lineage"); passed++;
         check(child.color.equals(parent.color) && child.value("team") == parent.value("team"),
                 "Team and colour are stable inherited identity traits"); passed++;
-        for (int i = 0; i < 7; i++) {
+        // The isolated parent and its offspring already count as two living team units.
+        // Add ten further lineage fixtures to reach the documented 12-unit objective.
+        for (int i = 0; i < 10; i++) {
             GameObject lineage = world.object("goal", "CREATURE", "Goal lineage", "●", Color.BLUE,
                     2 + i, 2, true, 40, new EvolutionController());
             lineage.set("team", 0);
