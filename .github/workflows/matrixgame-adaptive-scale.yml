@@ -40,3 +40,5 @@ jobs:
         run: java -Djava.awt.headless=true -cp out rhgr.MatrixgameUniversalGridLab_v13_0 --self-test
       - name: Run adaptive-fidelity regression suite
         run: java -Djava.awt.headless=true -cp out rhgr.AdaptiveEvolutionScaleSelfTest
+      - name: Run same-seed dynamic-zoom comparison
+        run: java -Djava.awt.headless=true -cp out rhgr.AdaptiveEvolutionScaleLab 320 200 30
