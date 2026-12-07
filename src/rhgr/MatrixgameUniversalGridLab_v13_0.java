@@ -1578,7 +1578,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                     addObject(cell);
                 }
             }
-            // Keep 300 initial food resources, but reserve one fair local starter patch per team.
+            // Spawn 960 shared starting resources, plus a fair 18-resource local starter patch per team.
             spawnFood(960);
             for (int team = 0; team < zones.length; team++) {
                 spawnFoodPatch(zones[team][0], zones[team][1], 18, 14, random);
@@ -4688,7 +4688,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         // Expanded world baseline: dimensions, resource field and camera-independent world bounds.
         world = GameWorld.createEvolutionScenario(20261116L, 160, 100);
         check(world.width == 160 && world.height == 100 && world.creatureCount() == 24
-                        && world.countType("FOOD") == 300,
+                        && world.countType("FOOD") == 1068,
                 "Expanded 160x100 evolution world must initialize six teams and a larger food field"); passed++;
         check(world.objects.stream().anyMatch(o -> o.type.equals("WALL") && o.x == 159)
                         && world.objects.stream().anyMatch(o -> o.type.equals("WALL") && o.y == 99),
