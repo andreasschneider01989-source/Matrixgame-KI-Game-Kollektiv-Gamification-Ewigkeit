@@ -1,6 +1,6 @@
 package rhgr;
 
-import java.util.Map;
+import java.util.Set;
 
 public final class AdaptiveEvolutionScaleSelfTest {
     private AdaptiveEvolutionScaleSelfTest() { }
