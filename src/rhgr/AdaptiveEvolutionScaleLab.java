@@ -370,6 +370,45 @@ public final class AdaptiveEvolutionScaleLab {
         }
     }
 
+    /** Run a deterministic same-seed comparison suite and print a compact metrics table. */
+    public static void main(String[] args) {
+        int width = args.length > 0 ? Integer.parseInt(args[0]) : 320;
+        int height = args.length > 1 ? Integer.parseInt(args[1]) : 200;
+        int ticks = args.length > 2 ? Integer.parseInt(args[2]) : 30;
+        ExperimentConfig config = new ExperimentConfig(20261116L, width, height, ticks, 0, 0, 2);
+
+        RunReport exact = run(FidelityMode.EXACT_REFERENCE, config);
+        printReport(exact, null);
+        for (FidelityMode mode : List.of(
+                FidelityMode.SPATIAL_PERCEPTION_LOD,
+                FidelityMode.TEMPORAL_DECISION_LOD,
+                FidelityMode.MODEL_LOD,
+                FidelityMode.COMBINED_APPROX)) {
+            RunReport candidate = run(mode, config);
+            printReport(candidate, compare(exact, candidate));
+        }
+    }
+
+    private static void printReport(RunReport report, Comparison comparison) {
+        OperationMetrics ops = report.operations();
+        String delta = comparison == null ? "reference"
+                : String.format(Locale.ROOT,
+                    "popΔ=%+d (%+.1f%%) ctxΔ=%+d perceivedΔ=%+d",
+                    comparison.populationDelta(), comparison.relativePopulationDelta() * 100.0,
+                    report.operations().decisionContextsBuilt(),
+                    report.operations().perceivedObjectViews());
+        System.out.printf(Locale.ROOT,
+                "%s | ticks=%d | pop=%d teams=%s | births=%d deaths=%d | food=%d | buildings=%d | "
+                + "energy=%.3f fitness=%.3f | contexts=%d perceived=%d | exactPolicy=%d simplePolicy=%d "
+                + "skipped=%d | runtime=%dms | digest=%s | %s%n",
+                report.mode(), report.completedTicks(), report.totalPopulation(), report.teamPopulation(),
+                report.births(), report.deaths(), report.foodCollected(), report.buildings(),
+                report.averageEnergy(), report.averageFitness(), ops.decisionContextsBuilt(),
+                ops.perceivedObjectViews(), ops.exactEvolutionPolicyEvaluations(),
+                ops.simplifiedEvolutionPolicyEvaluations(), ops.skippedDecisionSlots(),
+                report.elapsedMillis(), report.stateDigest().substring(0, 12), delta);
+    }
+
     private static final class MutableRegion {
         int objects;
         int creatures;
