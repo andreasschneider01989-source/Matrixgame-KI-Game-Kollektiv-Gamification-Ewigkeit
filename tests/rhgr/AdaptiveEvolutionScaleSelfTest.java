@@ -56,24 +56,23 @@ public final class AdaptiveEvolutionScaleSelfTest {
     private static void testRegionStates() {
         MatrixgameUniversalGridLab_v13_0.GameWorld world =
                 MatrixgameUniversalGridLab_v13_0.GameWorld.createEvolutionScenario(88L, 320, 200);
-        // Keep only one focus-chunk creature and resources in one empty outer chunk.
+        // Retain one exact focus zone and one remote active zone; make a distant chunk inactive.
+        Set<AdaptiveEvolutionScaleLab.RegionKey> activeZones = Set.of(
+                new AdaptiveEvolutionScaleLab.RegionKey(0, 0),
+                new AdaptiveEvolutionScaleLab.RegionKey(2, 0));
         world.objects.removeIf(object ->
-                ("CREATURE".equals(object.type) && !AdaptiveEvolutionScaleLab.regionKeyFor(object.x, object.y)
-                        .equals(new AdaptiveEvolutionScaleLab.RegionKey(0, 0)))
-                || ("BUILDING".equals(object.type) && !AdaptiveEvolutionScaleLab.regionKeyFor(object.x, object.y)
-                        .equals(new AdaptiveEvolutionScaleLab.RegionKey(0, 0))));
+                ("CREATURE".equals(object.type) || "BUILDING".equals(object.type))
+                        && !activeZones.contains(AdaptiveEvolutionScaleLab.regionKeyFor(object.x, object.y)));
         world.objects.removeIf(object -> "FOOD".equals(object.type)
                 && AdaptiveEvolutionScaleLab.regionKeyFor(object.x, object.y)
-                .equals(new AdaptiveEvolutionScaleLab.RegionKey(1, 1)));
+                .equals(new AdaptiveEvolutionScaleLab.RegionKey(4, 3)));
         AdaptiveEvolutionScaleLab.RegionPlan plan =
                 AdaptiveEvolutionScaleLab.planRegions(world, 0, 0);
         check(plan.regions().get(new AdaptiveEvolutionScaleLab.RegionKey(0, 0)).fidelity()
                 == AdaptiveEvolutionScaleLab.FidelityState.EXACT, "focus region must be exact");
-        check(plan.regions().get(new AdaptiveEvolutionScaleLab.RegionKey(1, 0)).fidelity()
-                == AdaptiveEvolutionScaleLab.FidelityState.LOW_ACTIVITY
-                || plan.regions().get(new AdaptiveEvolutionScaleLab.RegionKey(1, 0)).fidelity()
+        check(plan.regions().get(new AdaptiveEvolutionScaleLab.RegionKey(2, 0)).fidelity()
                 == AdaptiveEvolutionScaleLab.FidelityState.APPROXIMATE,
-                "active remote region receives an explicit fidelity state");
+                "remote region containing creatures must be approximate");
         check(plan.regions().get(new AdaptiveEvolutionScaleLab.RegionKey(4, 3)).fidelity()
                 == AdaptiveEvolutionScaleLab.FidelityState.LOW_ACTIVITY, "empty remote region is low activity");
     }
@@ -150,6 +149,13 @@ public final class AdaptiveEvolutionScaleSelfTest {
                 "relative population delta must be finite");
         check(comparison.sameDigest() == exact.stateDigest().equals(candidate.stateDigest()),
                 "comparison digest status must match the canonical state digests");
+        System.out.printf(java.util.Locale.ROOT,
+                "SAMPLE_COMPARE %s popDelta=%+d relativePopulationDelta=%+.4f birthsDelta=%+d "
+                + "deathsDelta=%+d foodDelta=%+d buildingsDelta=%+d energyDelta=%+.4f fitnessDelta=%+.4f%n",
+                comparison.approximateMode(), comparison.populationDelta(),
+                comparison.relativePopulationDelta(), comparison.birthsDelta(), comparison.deathsDelta(),
+                comparison.foodCollectedDelta(), comparison.buildingsDelta(),
+                comparison.averageEnergyDelta(), comparison.averageFitnessDelta());
     }
 
     private static void check(boolean condition, String message) {
