@@ -1027,6 +1027,9 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         int mutationEvents;
         String lastMutationSummary = "—";
         int lastPerceivedCount;
+        // Opt-in experiment flags. Both remain false during ordinary v0.13 operation.
+        boolean reducePerceptionForScaling;
+        boolean useSimplifiedEvolutionPolicy;
         int x;
         int y;
         boolean alive = true;
@@ -1296,6 +1299,12 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         boolean won;
         boolean randomEnemyDecision;
         double mutationPressure = 1.0;
+        // Read-only instrumentation for reproducible adaptive-fidelity experiments.
+        long snapshotViewsBuilt;
+        long decisionContextBuilds;
+        long perceivedObjectViews;
+        long exactEvolutionPolicyEvaluations;
+        long simplifiedEvolutionPolicyEvaluations;
         String message = "Wähle ein Objekt und sende pro Tick eine Aktion.";
 
         private GameWorld(long seed, int width, int height) {
@@ -1904,6 +1913,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         Collections.unmodifiableMap(new LinkedHashMap<>(object.learnedActionValues)),
                         object.genome, object.mutationEvents));
             }
+            snapshotViewsBuilt += views.size();
             return new WorldSnapshot(width, height, tick, views);
         }
 
@@ -1914,6 +1924,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         DecisionContext decisionContext(GameObject object, WorldSnapshot snapshot) {
+            decisionContextBuilds++;
             ObjectView self = snapshot.get(object.id);
             if (self == null) throw new IllegalArgumentException("Object is absent from snapshot: " + object.id);
             List<GameAction> all = GameAction.allActionOptions();
@@ -1946,6 +1957,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             int visionRadius = genome == null
                     ? (int) Math.max(1.0, Math.min(64.0, self.value("visionRange")))
                     : (int) Math.max(1.0, Math.min(64.0, Math.max(Math.max(genome.radiusRange(), genome.rowRange()), genome.columnRange())));
+            // SPATIAL_PERCEPTION_LOD caps the observation window without mutating inherited genes.
+            if (object.reducePerceptionForScaling) visionRadius = Math.min(visionRadius, 3);
             // Query only the cells covered by this genome's sensor geometry. This avoids
             // scanning every wall, terrain tile and resource for every living cell each tick.
             Map<String, ObjectView> candidates = new LinkedHashMap<>();
@@ -1958,18 +1971,21 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                     snapshot.addCell(self.x(), self.y(), candidates);
                 }
                 int rowRange = (int) Math.floor(genome.rowRange());
+                if (object.reducePerceptionForScaling) rowRange = Math.min(rowRange, 3);
                 if (rowRange >= 1) {
                     for (int x = Math.max(0, self.x() - rowRange);
                          x <= Math.min(snapshot.width - 1, self.x() + rowRange); x++)
                         snapshot.addCell(x, self.y(), candidates);
                 }
                 int columnRange = (int) Math.floor(genome.columnRange());
+                if (object.reducePerceptionForScaling) columnRange = Math.min(columnRange, 3);
                 if (columnRange >= 1) {
                     for (int y = Math.max(0, self.y() - columnRange);
                          y <= Math.min(snapshot.height - 1, self.y() + columnRange); y++)
                         snapshot.addCell(self.x(), y, candidates);
                 }
                 int radialRange = (int) Math.floor(genome.radiusRange());
+                if (object.reducePerceptionForScaling) radialRange = Math.min(radialRange, 3);
                 if (radialRange >= 1) snapshot.addManhattan(self.x(), self.y(), radialRange, candidates);
             }
             List<ObjectView> visible = new ArrayList<>();
@@ -1998,6 +2014,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 }
             }
             object.lastPerceivedCount = visible.size();
+            perceivedObjectViews += visible.size();
             Perception perception = new Perception(self, visible, snapshot.width, snapshot.height, visionRadius);
             return new DecisionContext(perception, self, all, legal);
         }
@@ -2120,9 +2137,17 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 if (action == null && object.controller instanceof IdleController) continue;
                 if (action == null) {
                     DecisionContext context = decisionContext(object, snapshot);
-                    ActionEvaluator evaluator = evolutionMode && object.type.equals("CREATURE")
-                            ? new EvolutionActionEvaluator(context)
-                            : new ControllerPreferenceEvaluator(object.controller, context);
+                    boolean evolvedCreature = evolutionMode && object.type.equals("CREATURE");
+                    ActionEvaluator evaluator;
+                    if (evolvedCreature && object.useSimplifiedEvolutionPolicy) {
+                        simplifiedEvolutionPolicyEvaluations++;
+                        evaluator = new ControllerPreferenceEvaluator(object.controller, context);
+                    } else if (evolvedCreature) {
+                        exactEvolutionPolicyEvaluations++;
+                        evaluator = new EvolutionActionEvaluator(context);
+                    } else {
+                        evaluator = new ControllerPreferenceEvaluator(object.controller, context);
+                    }
                     DecisionAlgorithm algorithm = object.decisionAlgorithm == null
                             ? new GreedyDecisionAlgorithm() : object.decisionAlgorithm;
                     action = algorithm.chooseAction(context, evaluator);
