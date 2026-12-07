@@ -378,25 +378,28 @@ public final class AdaptiveEvolutionScaleLab {
         ExperimentConfig config = new ExperimentConfig(20261116L, width, height, ticks, 0, 0, 2);
 
         RunReport exact = run(FidelityMode.EXACT_REFERENCE, config);
-        printReport(exact, null);
+        printReport(exact, null, null);
         for (FidelityMode mode : List.of(
                 FidelityMode.SPATIAL_PERCEPTION_LOD,
                 FidelityMode.TEMPORAL_DECISION_LOD,
                 FidelityMode.MODEL_LOD,
                 FidelityMode.COMBINED_APPROX)) {
             RunReport candidate = run(mode, config);
-            printReport(candidate, compare(exact, candidate));
+            printReport(candidate, compare(exact, candidate), exact);
         }
     }
 
-    private static void printReport(RunReport report, Comparison comparison) {
+    private static void printReport(RunReport report, Comparison comparison, RunReport exactReference) {
         OperationMetrics ops = report.operations();
         String delta = comparison == null ? "reference"
                 : String.format(Locale.ROOT,
-                    "popΔ=%+d (%+.1f%%) ctxΔ=%+d perceivedΔ=%+d",
+                    "popΔ=%+d (%+.1f%%) birthsΔ=%+d deathsΔ=%+d foodΔ=%+d buildingsΔ=%+d "
+                    + "ctxΔ=%+d perceivedΔ=%+d",
                     comparison.populationDelta(), comparison.relativePopulationDelta() * 100.0,
-                    report.operations().decisionContextsBuilt(),
-                    report.operations().perceivedObjectViews());
+                    comparison.birthsDelta(), comparison.deathsDelta(), comparison.foodCollectedDelta(),
+                    comparison.buildingsDelta(),
+                    ops.decisionContextsBuilt() - exactReference.operations().decisionContextsBuilt(),
+                    ops.perceivedObjectViews() - exactReference.operations().perceivedObjectViews());
         System.out.printf(Locale.ROOT,
                 "%s | ticks=%d | pop=%d teams=%s | births=%d deaths=%d | food=%d | buildings=%d | "
                 + "energy=%.3f fitness=%.3f | contexts=%d perceived=%d | exactPolicy=%d simplePolicy=%d "
