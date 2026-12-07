@@ -1,0 +1,42 @@
+name: Universal Grid Lab Adaptive Evolution Scale
+
+on:
+  push:
+    branches: [feature/evolution-dynamic-zoom-scale-lab-2026-12-07]
+    paths:
+      - 'src/rhgr/MatrixgameUniversalGridLab_v13_0.java'
+      - 'src/rhgr/AdaptiveEvolutionScaleLab.java'
+      - 'tests/rhgr/AdaptiveEvolutionScaleSelfTest.java'
+      - 'docs/ADAPTIVE_SIMULATION_SCALE_EXPERIMENT_2026-12-07.md'
+      - '.github/workflows/matrixgame-adaptive-scale.yml'
+  pull_request:
+    paths:
+      - 'src/rhgr/MatrixgameUniversalGridLab_v13_0.java'
+      - 'src/rhgr/AdaptiveEvolutionScaleLab.java'
+      - 'tests/rhgr/AdaptiveEvolutionScaleSelfTest.java'
+      - 'docs/ADAPTIVE_SIMULATION_SCALE_EXPERIMENT_2026-12-07.md'
+      - '.github/workflows/matrixgame-adaptive-scale.yml'
+
+jobs:
+  java17-adaptive-scale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/rhgr/
+            /tests/rhgr/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile v0.13 engine and adaptive-scale lab
+        run: |
+          mkdir -p out
+          javac --release 17 -encoding UTF-8 -d out             src/rhgr/MatrixgameUniversalGridLab_v13_0.java             src/rhgr/AdaptiveEvolutionScaleLab.java             tests/rhgr/AdaptiveEvolutionScaleSelfTest.java
+      - name: Run existing v0.13 regression suite
+        run: java -Djava.awt.headless=true -cp out rhgr.MatrixgameUniversalGridLab_v13_0 --self-test
+      - name: Run adaptive-fidelity regression suite
+        run: java -Djava.awt.headless=true -cp out rhgr.AdaptiveEvolutionScaleSelfTest
