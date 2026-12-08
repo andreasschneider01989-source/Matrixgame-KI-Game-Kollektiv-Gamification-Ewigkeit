@@ -227,6 +227,155 @@ if (-not (Test-Path -LiteralPath $worktreeRoot)) {
     New-Item -ItemType Directory -Force -Path $worktreeRoot | Out-Null
 }
 
+function Invoke-GitRawOutput {
+    param(
+        [Parameter(Mandatory = $true)][string]$WorkingDirectory,
+        [Parameter(Mandatory = $true)][string]$Arguments
+    )
+
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $startInfo.FileName = "git"
+    $startInfo.Arguments = '-C "' + $WorkingDirectory + '" ' + $Arguments
+    $startInfo.WorkingDirectory = $WorkingDirectory
+    $startInfo.UseShellExecute = $false
+    $startInfo.CreateNoWindow = $true
+    $startInfo.RedirectStandardOutput = $true
+    $startInfo.RedirectStandardError = $true
+    $startInfo.StandardOutputEncoding = New-Object System.Text.UTF8Encoding($false)
+    $startInfo.StandardErrorEncoding = New-Object System.Text.UTF8Encoding($false)
+
+    $process = New-Object System.Diagnostics.Process
+    $process.StartInfo = $startInfo
+    if (-not $process.Start()) {
+        throw "Could not start Git process: $Arguments"
+    }
+
+    $stdout = $process.StandardOutput.ReadToEnd()
+    $stderr = $process.StandardError.ReadToEnd()
+    $process.WaitForExit()
+
+    if ($process.ExitCode -ne 0) {
+        throw ("Git command failed in " + $WorkingDirectory + ": git " + $Arguments +
+            [Environment]::NewLine + $stderr)
+    }
+
+    return $stdout
+}
+
+function Invoke-GitTextInput {
+    param(
+        [Parameter(Mandatory = $true)][string]$WorkingDirectory,
+        [Parameter(Mandatory = $true)][string]$Arguments,
+        [Parameter(Mandatory = $true)][AllowEmptyString()][string]$TextInput
+    )
+
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $startInfo.FileName = "git"
+    $startInfo.Arguments = '-C "' + $WorkingDirectory + '" ' + $Arguments
+    $startInfo.WorkingDirectory = $WorkingDirectory
+    $startInfo.UseShellExecute = $false
+    $startInfo.CreateNoWindow = $true
+    $startInfo.RedirectStandardInput = $true
+    $startInfo.RedirectStandardError = $true
+    $startInfo.StandardInputEncoding = New-Object System.Text.UTF8Encoding($false)
+    $startInfo.StandardErrorEncoding = New-Object System.Text.UTF8Encoding($false)
+
+    $process = New-Object System.Diagnostics.Process
+    $process.StartInfo = $startInfo
+    if (-not $process.Start()) {
+        throw "Could not start Git process: $Arguments"
+    }
+
+    $process.StandardInput.Write($TextInput)
+    $process.StandardInput.Close()
+    $stderr = $process.StandardError.ReadToEnd()
+    $process.WaitForExit()
+
+    if ($process.ExitCode -ne 0) {
+        throw ("Git command failed in " + $WorkingDirectory + ": git " + $Arguments +
+            [Environment]::NewLine + $stderr)
+    }
+}
+
+function Test-SparsePathIncluded {
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [Parameter(Mandatory = $true)][string[]]$SparsePaths
+    )
+
+    foreach ($sparsePath in $SparsePaths) {
+        $normalized = ([string]$sparsePath).TrimStart("/")
+        if ($normalized.EndsWith("/", [System.StringComparison]::Ordinal)) {
+            if ($Path.StartsWith($normalized, [System.StringComparison]::Ordinal)) {
+                return $true
+            }
+        }
+        elseif ([string]::Equals($Path, $normalized, [System.StringComparison]::Ordinal)) {
+            return $true
+        }
+    }
+
+    return $false
+}
+
+function Set-SparseWorktreeIndex {
+    param(
+        [Parameter(Mandatory = $true)][string]$WorktreePath,
+        [Parameter(Mandatory = $true)][string]$LocalBranch,
+        [Parameter(Mandatory = $true)][string[]]$SparsePaths
+    )
+
+    # Do not use read-tree/checkout on Windows here: Git for Windows can reject
+    # a filename anywhere in the excluded archive, even when it is sparse.
+    # ls-tree -z provides NUL-safe paths; update-index --index-info records the
+    # full tree without touching the filesystem.
+    $treeOutput = Invoke-GitRawOutput -WorkingDirectory $WorktreePath -Arguments ("ls-tree -r -z --full-tree " + $LocalBranch)
+
+    $indexInfo = New-Object System.Text.StringBuilder
+    $excludedPaths = New-Object System.Text.StringBuilder
+    $entryCount = 0
+
+    foreach ($record in ($treeOutput -split [char]0)) {
+        if ([string]::IsNullOrEmpty($record)) {
+            continue
+        }
+
+        $tabIndex = $record.IndexOf([char]9)
+        if ($tabIndex -lt 0) {
+            throw "Unexpected git ls-tree record without a path separator."
+        }
+
+        $metadata = @($record.Substring(0, $tabIndex).Split(' ', [System.StringSplitOptions]::RemoveEmptyEntries))
+        if ($metadata.Count -ne 3) {
+            throw "Unexpected git ls-tree metadata record."
+        }
+
+        $mode = $metadata[0]
+        $objectId = $metadata[2]
+        $path = $record.Substring($tabIndex + 1)
+
+        [void]$indexInfo.Append($mode).Append(' ').Append($objectId).Append(" 0").Append([char]9).Append($path).Append([char]0)
+        $entryCount++
+
+        if (-not (Test-SparsePathIncluded -Path $path -SparsePaths $SparsePaths)) {
+            [void]$excludedPaths.Append($path).Append([char]0)
+        }
+    }
+
+    if ($entryCount -eq 0) {
+        throw "The selected branch returned an empty Git tree."
+    }
+
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("read-tree", "--empty") | Out-Null
+    Invoke-GitTextInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --index-info" -TextInput $indexInfo.ToString()
+
+    if ($excludedPaths.Length -gt 0) {
+        Invoke-GitTextInput -WorkingDirectory $WorktreePath -Arguments "update-index --skip-worktree --stdin -z" -TextInput $excludedPaths.ToString()
+    }
+
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("checkout-index", "--all", "--force") | Out-Null
+}
+
 function Assert-SparseCheckout {
     param(
         [Parameter(Mandatory = $true)][string]$WorktreePath,
@@ -265,13 +414,7 @@ function Initialize-SparseWorktree {
 
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("sparse-checkout", "init", "--no-cone") | Out-Null
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments (@("sparse-checkout", "set", "--no-cone") + [string[]]$Target.SparsePaths) | Out-Null
-
-    # On Windows, git checkout can reject invalid names from excluded historical
-    # paths. Populate the index without checking out the tree, reapply sparse
-    # skip-worktree bits, and materialize only the selected index entries.
-    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("read-tree", $LocalBranch) | Out-Null
-    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("sparse-checkout", "reapply") | Out-Null
-    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("checkout-index", "--all", "--force") | Out-Null
+    Set-SparseWorktreeIndex -WorktreePath $WorktreePath -LocalBranch $LocalBranch -SparsePaths ([string[]]$Target.SparsePaths)
 
     Assert-SparseCheckout -WorktreePath $WorktreePath -Target $Target
 }
