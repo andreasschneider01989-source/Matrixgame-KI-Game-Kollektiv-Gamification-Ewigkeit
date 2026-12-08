@@ -128,28 +128,50 @@ $targets = @(
         Folder = "BoulderDash-WorldSnapshot"
         DisplayName = "01 BoulderDash WorldSnapshot"
         Branch = "feature/boulderdash-worldsnapshot-exporter-2026-12-01"
+        SparsePaths = @(
+            "/MatrixgameBoulderDash.java",
+            "/src/boulderdash/",
+            "/tests/boulderdash/",
+            "/.github/workflows/boulderdash-worldsnapshot.yml"
+        )
     },
     [pscustomobject]@{
         Id = "infinity-canvas-boulderdash"
         Folder = "InfinityCanvas-BoulderDash"
         DisplayName = "02 Infinity Canvas BoulderDash"
         Branch = "feature/infinity-canvas-boulderdash-grid-view-2026-12-01"
+        SparsePaths = @(
+            "/apps/infinity-canvas-mvp/",
+            "/schemas/",
+            "/.github/workflows/infinity-canvas-worldsnapshot.yml"
+        )
     },
     [pscustomobject]@{
         Id = "forecast-ledger-backtest"
         Folder = "ForecastLedger-RollingOrigin"
         DisplayName = "03 Forecast Ledger Backtest"
         Branch = "feature/rolling-origin-backtest-2026-12-06"
+        SparsePaths = @(
+            "/modules/forecast-ledger-core/",
+            "/.github/workflows/forecast-ledger-core.yml"
+        )
     },
     [pscustomobject]@{
         Id = "causal-engine-canvas"
         Folder = "CausalEngine-Canvas"
         DisplayName = "04 Causal Engine and Canvas"
         Branch = "feature/infinity-canvas-causal-graph-2026-12-03"
+        SparsePaths = @(
+            "/apps/infinity-canvas-mvp/",
+            "/schemas/",
+            "/docs/CAUSAL_GRAPH_ADAPTER_v0.1.md",
+            "/docs/CAUSAL_GRAPH_VIEW_v0.1.md",
+            "/docs/CAUSAL_STATE_ENGINE_v0.1.md",
+            "/.github/workflows/formula-contract-validation.yml",
+            "/.github/workflows/infinity-canvas-mvp.yml"
+        )
     }
-)
-
-$parentDirectory = Split-Path -Parent $repoRoot
+)$parentDirectory = Split-Path -Parent $repoRoot
 $worktreeRoot = Join-Path $parentDirectory "Matrixgame-Workspaces"
 $publicReadUrl = "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit.git"
 
@@ -203,6 +225,48 @@ if (-not (Test-Path -LiteralPath $worktreeRoot)) {
     New-Item -ItemType Directory -Force -Path $worktreeRoot | Out-Null
 }
 
+function Assert-SparseCheckout {
+    param(
+        [Parameter(Mandatory = $true)][string]$WorktreePath,
+        [Parameter(Mandatory = $true)][object]$Target
+    )
+
+    try {
+        $actualSparsePaths = @(Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("sparse-checkout", "list") |
+            ForEach-Object { ([string]$_).Trim() } |
+            Where-Object { $_.Length -gt 0 })
+    }
+    catch {
+        throw "Existing worktree has no verified sparse-checkout configuration. It was left unchanged: $WorktreePath. Details: $($_.Exception.Message)"
+    }
+
+    $expectedSparsePaths = @($Target.SparsePaths | ForEach-Object { ([string]$_).Trim() })
+    $differences = Compare-Object -ReferenceObject @($expectedSparsePaths | Sort-Object) -DifferenceObject @($actualSparsePaths | Sort-Object)
+    if ($null -ne $differences) {
+        throw "Existing worktree has different sparse paths than this workspace definition. It was left unchanged: $WorktreePath"
+    }
+
+    $sparseEnabled = Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("config", "--bool", "--get", "core.sparseCheckout")
+    $coneEnabled = Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("config", "--bool", "--get", "core.sparseCheckoutCone")
+    if (([string]($sparseEnabled | Select-Object -First 1)).Trim() -ne "true" -or
+        ([string]($coneEnabled | Select-Object -First 1)).Trim() -ne "false") {
+        throw "Existing worktree must use non-cone sparse-checkout. It was left unchanged: $WorktreePath"
+    }
+}
+
+function Initialize-SparseWorktree {
+    param(
+        [Parameter(Mandatory = $true)][string]$WorktreePath,
+        [Parameter(Mandatory = $true)][string]$LocalBranch,
+        [Parameter(Mandatory = $true)][object]$Target
+    )
+
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("sparse-checkout", "init", "--no-cone") | Out-Null
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments (@("sparse-checkout", "set", "--no-cone") + [string[]]$Target.SparsePaths) | Out-Null
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("checkout", "--force", $LocalBranch) | Out-Null
+    Assert-SparseCheckout -WorktreePath $WorktreePath -Target $Target
+}
+
 $workspaceFolders = [System.Collections.Generic.List[object]]::new()
 $workspaceFolders.Add(@{ path = "."; name = "00 Matrixgame Main" })
 
@@ -235,7 +299,8 @@ foreach ($target in $targets) {
             throw "Existing worktree upstream is '$actualUpstream', expected '$expectedUpstream'. It was left unchanged: $destination"
         }
 
-        Write-Host "Keeping verified worktree: $($target.Folder)" -ForegroundColor Yellow
+        Assert-SparseCheckout -WorktreePath $destination -Target $target
+        Write-Host "Keeping verified sparse worktree: $($target.Folder)" -ForegroundColor Yellow
     }
     else {
         $localRef = "refs/heads/$localBranch"
@@ -249,19 +314,16 @@ foreach ($target in $targets) {
                 throw "Local branch '$localBranch' tracks '$existingUpstream', expected '$expectedUpstream'. No worktree was created."
             }
 
-            Write-Host "Adding existing local branch $localBranch..." -ForegroundColor Cyan
-            Invoke-Git -WorkingDirectory $repoRoot -Arguments @("worktree", "add", $destination, $localBranch) | Out-Null
+            Write-Host "Adding existing local branch $localBranch without checking out the full archive..." -ForegroundColor Cyan
+            Invoke-Git -WorkingDirectory $repoRoot -Arguments @("worktree", "add", "--no-checkout", $destination, $localBranch) | Out-Null
         }
         else {
-            Write-Host "Adding $($target.Branch) as $($target.Folder)..." -ForegroundColor Cyan
-            Invoke-Git -WorkingDirectory $repoRoot -Arguments @(
-                "worktree", "add", "-b", $localBranch, $destination, $remoteRef
-            ) | Out-Null
+            Write-Host "Adding sparse worktree for $($target.Branch)..." -ForegroundColor Cyan
+            Invoke-Git -WorkingDirectory $repoRoot -Arguments @("worktree", "add", "--no-checkout", "-b", $localBranch, $destination, $remoteRef) | Out-Null
         }
 
-        Invoke-Git -WorkingDirectory $repoRoot -Arguments @(
-            "branch", "--set-upstream-to=$expectedUpstream", $localBranch
-        ) | Out-Null
+        Invoke-Git -WorkingDirectory $repoRoot -Arguments @("branch", "--set-upstream-to=$expectedUpstream", $localBranch) | Out-Null
+        Initialize-SparseWorktree -WorktreePath $destination -LocalBranch $localBranch -Target $target
     }
 
     $workspaceFolders.Add(@{
