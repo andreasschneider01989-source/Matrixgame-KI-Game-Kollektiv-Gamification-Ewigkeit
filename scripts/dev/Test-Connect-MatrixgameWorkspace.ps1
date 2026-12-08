@@ -82,7 +82,9 @@ $targets = @(
             "/.github/workflows/infinity-canvas-mvp.yml"
         )
     }
-)function Assert-WorkspaceState {
+)
+
+function Assert-WorkspaceState {
     if (-not (Test-Path -LiteralPath $workspaceFile -PathType Leaf)) {
         throw "Expected workspace file was not created: $workspaceFile"
     }
