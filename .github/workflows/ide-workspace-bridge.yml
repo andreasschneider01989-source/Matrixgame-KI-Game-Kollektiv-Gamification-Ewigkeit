@@ -41,6 +41,24 @@ jobs:
           git remote add origin "https://github.com/$env:REPOSITORY.git"
           if ($LASTEXITCODE -ne 0) { throw "Adding the public origin failed." }
 
+          if ($env:EVENT_NAME -eq "pull_request") {
+            if ([string]::IsNullOrWhiteSpace($env:PR_NUMBER)) {
+              throw "Pull request number was not supplied."
+            }
+            $ref = "refs/pull/$env:PR_NUMBER/merge"
+          }
+          else {
+            $ref = $env:COMMIT_SHA
+          }
+
+          git fetch --no-tags --depth=1 origin $ref
+          if ($LASTEXITCODE -ne 0) { throw "Fetching the selected commit failed." }
+
+          git update-ref refs/heads/workspace/ci-bootstrap FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw "Creating the local CI bootstrap ref failed." }
+          git symbolic-ref HEAD refs/heads/workspace/ci-bootstrap
+          if ($LASTEXITCODE -ne 0) { throw "Setting the local CI bootstrap HEAD failed." }
+
           git sparse-checkout init --no-cone
           if ($LASTEXITCODE -ne 0) { throw "Initializing non-cone sparse-checkout failed." }
 
@@ -62,20 +80,7 @@ jobs:
           git sparse-checkout list
           if ($LASTEXITCODE -ne 0) { throw "Reading the sparse-checkout manifest failed." }
 
-          if ($env:EVENT_NAME -eq "pull_request") {
-            if ([string]::IsNullOrWhiteSpace($env:PR_NUMBER)) {
-              throw "Pull request number was not supplied."
-            }
-            $ref = "refs/pull/$env:PR_NUMBER/merge"
-          }
-          else {
-            $ref = $env:COMMIT_SHA
-          }
-
-          git fetch --no-tags --depth=1 origin $ref
-          if ($LASTEXITCODE -ne 0) { throw "Fetching the selected commit failed." }
-
-          git checkout --detach --force FETCH_HEAD
+          git checkout --force workspace/ci-bootstrap
           if ($LASTEXITCODE -ne 0) { throw "Sparse checkout of the selected commit failed." }
 
       - name: Parse PowerShell scripts
