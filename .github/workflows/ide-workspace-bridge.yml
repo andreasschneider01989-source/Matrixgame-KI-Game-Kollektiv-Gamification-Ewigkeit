@@ -41,10 +41,8 @@ jobs:
           git remote add origin "https://github.com/$env:REPOSITORY.git"
           if ($LASTEXITCODE -ne 0) { throw "Adding the public origin failed." }
 
-          git config core.sparseCheckout true
-          if ($LASTEXITCODE -ne 0) { throw "Enabling sparse-checkout failed." }
-          git config core.sparseCheckoutCone false
-          if ($LASTEXITCODE -ne 0) { throw "Disabling sparse-checkout cone mode failed." }
+          git sparse-checkout init --no-cone
+          if ($LASTEXITCODE -ne 0) { throw "Initializing non-cone sparse-checkout failed." }
 
           $patterns = @(
             "/.gitignore",
@@ -58,11 +56,11 @@ jobs:
             "/scripts/dev/Test-BoulderDashWorldSnapshot.ps1",
             "/scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
           )
-          $sparseDirectory = Join-Path $PWD ".git/info"
-          New-Item -ItemType Directory -Force -Path $sparseDirectory | Out-Null
-          $sparseFile = Join-Path $sparseDirectory "sparse-checkout"
-          $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-          [System.IO.File]::WriteAllLines($sparseFile, [string[]]$patterns, $utf8NoBom)
+          git sparse-checkout set --no-cone @patterns
+          if ($LASTEXITCODE -ne 0) { throw "Setting the Windows-compatible sparse paths failed." }
+          Write-Host "Effective sparse-checkout paths:"
+          git sparse-checkout list
+          if ($LASTEXITCODE -ne 0) { throw "Reading the sparse-checkout manifest failed." }
 
           if ($env:EVENT_NAME -eq "pull_request") {
             if ([string]::IsNullOrWhiteSpace($env:PR_NUMBER)) {
