@@ -143,6 +143,19 @@ function Assert-WorkspaceState {
             throw "Expected non-cone sparse-checkout in $($target.Folder)."
         }
 
+        foreach ($sparsePath in $target.SparsePaths) {
+            $relativeSparsePath = ([string]$sparsePath).TrimStart("/")
+            $localSparsePath = Join-Path $destination ($relativeSparsePath.Replace("/", [System.IO.Path]::DirectorySeparatorChar))
+            if (-not (Test-Path -LiteralPath $localSparsePath)) {
+                throw "Sparse path was not materialized in $($target.Folder): $sparsePath"
+            }
+        }
+
+        $trackedStatus = @(Invoke-GitCheck -WorkingDirectory $destination -Arguments @("status", "--porcelain", "--untracked-files=no"))
+        if ($trackedStatus.Count -gt 0) {
+            throw "Tracked files are not clean after sparse materialization in $($target.Folder): $($trackedStatus -join '; ')"
+        }
+
         $actualBranch = Invoke-GitCheck -WorkingDirectory $destination -Arguments @("branch", "--show-current")
         $actualBranch = ([string]($actualBranch | Select-Object -First 1)).Trim()
         $expectedBranch = "workspace/$($target.Id)"
@@ -190,5 +203,5 @@ Write-Host "Workspace bridge checks passed:" -ForegroundColor Green
 Write-Host "- Four project worktrees are registered on dedicated local branches with explicit sparse-checkout scopes."
 Write-Host "- Every worktree tracks its matching public feature branch without checking out the historical archive."
 Write-Host "- The generated multi-root workspace contains all five folders."
-Write-Host "- Non-cone sparse-checkout patterns match the project manifest; repository-local excludes are shared without duplicates."
+Write-Host "- Non-cone sparse-checkout paths are materialized from the index; the tracked worktrees stay clean and repository-local excludes are shared without duplicates."
 Write-Host "- A second bootstrap run preserves the expected state."
