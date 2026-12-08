@@ -9,15 +9,11 @@ on:
       - "scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
       - ".github/workflows/ide-workspace-bridge.yml"
       - "docs/IDE_WORKSPACE_BRIDGE.md"
-  pull_request:
-    branches:
-      - main
-    paths:
-      - "scripts/dev/Connect-MatrixgameWorkspace.ps1"
-      - "scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
-      - ".github/workflows/ide-workspace-bridge.yml"
-      - "docs/IDE_WORKSPACE_BRIDGE.md"
   workflow_dispatch:
+
+concurrency:
+  group: ide-workspace-bridge-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -25,6 +21,7 @@ permissions:
 jobs:
   windows-worktree-smoke-test:
     runs-on: windows-latest
+    timeout-minutes: 10
     steps:
       - name: Fetch only the Windows-compatible bootstrap paths
         shell: pwsh
