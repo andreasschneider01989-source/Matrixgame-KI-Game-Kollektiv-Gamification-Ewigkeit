@@ -445,7 +445,7 @@ function Set-SparseWorktreeIndex {
         for ($offset = 0; $offset -lt $excludedPaths.Count; $offset += $batchSize) {
             $take = [Math]::Min($batchSize, $excludedPaths.Count - $offset)
             $batch = [string[]]$excludedPaths.GetRange($offset, $take)
-            Invoke-Git -WorkingDirectory $WorktreePath -Arguments (@("update-index", "--skip-worktree", "--") + $batch) | Out-Null
+            Invoke-Git -WorkingDirectory $WorktreePath -Arguments (@("--literal-pathspecs", "update-index", "--skip-worktree", "--") + $batch) | Out-Null
         }
     }
 
