@@ -4,6 +4,11 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
+function Get-NormalizedPath {
+    param([Parameter(Mandatory = $true)][string]$Path)
+    return [System.IO.Path]::GetFullPath($Path).TrimEnd([char[]]@('\', '/'))
+}
+
 function Invoke-GitCheck {
     param(
         [Parameter(Mandatory = $true)][string]$WorkingDirectory,
@@ -66,7 +71,12 @@ function Assert-WorkspaceState {
     }
 
     $registered = Invoke-GitCheck -WorkingDirectory $repoRoot -Arguments @("worktree", "list", "--porcelain")
-    $registeredText = $registered -join [Environment]::NewLine
+    $registeredPaths = @()
+    foreach ($line in $registered) {
+        if ($line -match '^worktree (.+)$') {
+            $registeredPaths += $Matches[1]
+        }
+    }
 
     foreach ($target in $targets) {
         $destination = Join-Path $worktreeRoot $target.Folder
@@ -82,8 +92,14 @@ function Assert-WorkspaceState {
             throw "Workspace file is missing the expected folder entry: $expectedPath"
         }
 
-        $expectedRegistration = "worktree $destination"
-        if ($registeredText -notmatch [regex]::Escape($expectedRegistration)) {
+        $matchingPaths = @($registeredPaths | Where-Object {
+            [string]::Equals(
+                (Get-NormalizedPath -Path $_),
+                (Get-NormalizedPath -Path $destination),
+                [System.StringComparison]::OrdinalIgnoreCase
+            )
+        })
+        if ($matchingPaths.Count -eq 0) {
             throw "Git does not list this destination as a registered worktree: $destination"
         }
 
@@ -134,5 +150,5 @@ Write-Host "Workspace bridge checks passed:" -ForegroundColor Green
 Write-Host "- Four expected worktrees are registered on their dedicated local branches."
 Write-Host "- Every worktree tracks its matching public feature branch."
 Write-Host "- The generated multi-root workspace contains all five folders."
-Write-Host "- Local excludes exist in each linked worktree without duplicate entries."
+Write-Host "- One repository-local exclude list is shared by linked worktrees without duplicate entries."
 Write-Host "- A second bootstrap run preserves the expected state."
