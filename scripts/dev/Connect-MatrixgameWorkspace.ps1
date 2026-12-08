@@ -474,6 +474,7 @@ function Set-SparseWorktreeIndex {
     Write-Host "  Reading branch tree as raw Git bytes for $SourceRef ($sourceCommit)..." -ForegroundColor Cyan
     $treeBytes = Invoke-GitRawBytes -WorkingDirectory $WorktreePath -Arguments ("ls-tree -r -z --full-tree " + $SourceRef)
 
+    $excludedStream = New-Object System.IO.MemoryStream
     $entryCount = 0
     $includedCount = 0
     $includedExamples = New-Object System.Collections.Generic.List[string]
@@ -514,7 +515,10 @@ function Set-SparseWorktreeIndex {
                     $includedExamples.Add($path)
                 }
             }
-
+            else {
+                $excludedStream.Write($pathBytes, 0, $pathBytes.Length)
+                $excludedStream.WriteByte(0)
+            }
         }
 
         $recordStart = $cursor + 1
@@ -524,7 +528,11 @@ function Set-SparseWorktreeIndex {
         throw "The selected branch returned an empty Git tree."
     }
 
-    $excludedCount = $entryCount - $includedCount
+    $excludedBytes = $excludedStream.ToArray()
+    $excludedCount = 0
+    foreach ($value in $excludedBytes) {
+        if ($value -eq 0) { $excludedCount++ }
+    }
 
     Write-Host "  Prepared $entryCount index entries; $includedCount selected, $excludedCount excluded." -ForegroundColor Cyan
     Write-Host ("  Selected examples: " + ($includedExamples -join ", ")) -ForegroundColor DarkGray
@@ -536,11 +544,10 @@ function Set-SparseWorktreeIndex {
     Write-Host "  Loading the original NUL-safe Git tree into the index..." -ForegroundColor Cyan
     Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --index-info" -Bytes $treeBytes
 
-    # Let Git apply its own sparse-checkout rules to the complete index. This
-    # avoids a second hand-built path list and preserves raw path handling for
-    # historical archive entries that cannot be materialized on Windows.
-    Write-Host "  Reapplying Git's non-cone sparse-checkout rules..." -ForegroundColor Cyan
-    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("sparse-checkout", "reapply", "--no-cone") | Out-Null
+    if ($excludedCount -gt 0) {
+        Write-Host "  Marking excluded archive entries skip-worktree using raw path bytes..." -ForegroundColor Cyan
+        Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --skip-worktree --stdin" -Bytes $excludedBytes
+    }
 
     # Use -t rather than -v: -v lowercases assume-unchanged entries, which is
     # a different index bit. -t reports the skip-worktree tag directly.
