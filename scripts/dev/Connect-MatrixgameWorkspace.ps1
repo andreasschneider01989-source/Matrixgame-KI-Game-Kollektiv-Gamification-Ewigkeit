@@ -250,9 +250,15 @@ function Invoke-GitRawOutput {
         throw "Could not start Git process: $Arguments"
     }
 
-    $stdout = $process.StandardOutput.ReadToEnd()
-    $stderr = $process.StandardError.ReadToEnd()
+    $stdoutTask = $process.StandardOutput.ReadToEndAsync()
+    $stderrTask = $process.StandardError.ReadToEndAsync()
+    if (-not $process.WaitForExit(120000)) {
+        $process.Kill()
+        throw "Git command timed out after 120 seconds: $Arguments"
+    }
     $process.WaitForExit()
+    $stdout = $stdoutTask.Result
+    $stderr = $stderrTask.Result
 
     if ($process.ExitCode -ne 0) {
         throw ("Git command failed in " + $WorkingDirectory + ": git " + $Arguments +
@@ -286,10 +292,15 @@ function Invoke-GitTextInput {
         throw "Could not start Git process: $Arguments"
     }
 
+    $stderrTask = $process.StandardError.ReadToEndAsync()
     $process.StandardInput.Write($TextInput)
     $process.StandardInput.Close()
-    $stderr = $process.StandardError.ReadToEnd()
+    if (-not $process.WaitForExit(120000)) {
+        $process.Kill()
+        throw "Git command timed out after 120 seconds: $Arguments"
+    }
     $process.WaitForExit()
+    $stderr = $stderrTask.Result
 
     if ($process.ExitCode -ne 0) {
         throw ("Git command failed in " + $WorkingDirectory + ": git " + $Arguments +
@@ -329,6 +340,7 @@ function Set-SparseWorktreeIndex {
     # a filename anywhere in the excluded archive, even when it is sparse.
     # ls-tree -z provides NUL-safe paths; update-index --index-info records the
     # full tree without touching the filesystem.
+    Write-Host "  Reading branch tree for $LocalBranch..." -ForegroundColor Cyan
     $treeOutput = Invoke-GitRawOutput -WorkingDirectory $WorktreePath -Arguments ("ls-tree -r -z --full-tree " + $LocalBranch)
 
     $indexInfo = New-Object System.Text.StringBuilder
@@ -366,14 +378,21 @@ function Set-SparseWorktreeIndex {
         throw "The selected branch returned an empty Git tree."
     }
 
+    $excludedCount = @($excludedPaths.ToString() -split [char]0 | Where-Object { -not [string]::IsNullOrEmpty($_) }).Count
+    Write-Host "  Prepared $entryCount index entries; $excludedCount remain outside this worktree." -ForegroundColor Cyan
+
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("read-tree", "--empty") | Out-Null
+    Write-Host "  Loading the NUL-safe Git index..." -ForegroundColor Cyan
     Invoke-GitTextInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --index-info" -TextInput $indexInfo.ToString()
 
     if ($excludedPaths.Length -gt 0) {
+        Write-Host "  Marking excluded archive entries skip-worktree..." -ForegroundColor Cyan
         Invoke-GitTextInput -WorkingDirectory $WorktreePath -Arguments "update-index --skip-worktree --stdin -z" -TextInput $excludedPaths.ToString()
     }
 
+    Write-Host "  Materializing selected project files..." -ForegroundColor Cyan
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("checkout-index", "--all", "--force") | Out-Null
+    Write-Host "  Sparse worktree materialized." -ForegroundColor Green
 }
 
 function Assert-SparseCheckout {
