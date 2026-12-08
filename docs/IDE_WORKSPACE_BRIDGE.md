@@ -72,6 +72,19 @@ Official references:
 - [Mistral Vibe — configuration reference](https://docs.mistral.ai/vibe/code/cli/configuration-reference)
 - [VS Code — manage agent approvals](https://code.visualstudio.com/docs/agents/run/approvals)
 
+## 2.1 Verify the workspace bridge on Windows
+
+After the first setup, or after changing the setup scripts, run the repeatable smoke test from the repository root:
+
+~~~powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\dev\Test-Connect-MatrixgameWorkspace.ps1
+~~~
+
+The test runs the bootstrap twice with the SkipOpen option, then verifies the generated five-folder workspace, the four registered worktrees, their dedicated local branches, matching upstreams, and worktree-local Git excludes. It deliberately does not remove existing worktrees or inspect unrelated folders. The same test runs in the Windows GitHub Actions workflow ide-workspace-bridge.yml.
+
+A successful headless setup test does not prove that VS Code, Eclipse, Java extensions, or Mistral Vibe launch correctly on an individual desktop. Those remain manual GUI checks.
+
 ## 3. Run the BoulderDash regression suites
 
 The current BoulderDash WorldSnapshot branch has a phase-specific Java 17 CI workflow. Its source layout is not fully covered by the repository-root Maven POM: the BoulderDash application, editor and tests are compiled explicitly by the workflow.
