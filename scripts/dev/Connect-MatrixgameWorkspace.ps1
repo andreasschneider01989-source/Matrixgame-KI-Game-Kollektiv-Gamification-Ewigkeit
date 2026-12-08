@@ -65,17 +65,17 @@ function Get-NormalizedPath {
     return [System.IO.Path]::GetFullPath($Path).TrimEnd([char[]]@('\', '/'))
 }
 
-function Add-WorktreeLocalExcludes {
-    param([Parameter(Mandatory = $true)][string]$WorktreePath)
+function Add-RepositoryLocalExcludes {
+    param([Parameter(Mandatory = $true)][string]$RepositoryRoot)
 
-    $gitPathOutput = Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("rev-parse", "--git-path", "info/exclude")
+    $gitPathOutput = Invoke-Git -WorkingDirectory $RepositoryRoot -Arguments @("rev-parse", "--git-path", "info/exclude")
     $gitPath = ([string]($gitPathOutput | Select-Object -First 1)).Trim()
 
     if ([System.IO.Path]::IsPathRooted($gitPath)) {
         $excludePath = $gitPath
     }
     else {
-        $excludePath = Join-Path $WorktreePath $gitPath
+        $excludePath = Join-Path $RepositoryRoot $gitPath
     }
     $excludePath = [System.IO.Path]::GetFullPath($excludePath)
 
@@ -270,12 +270,9 @@ foreach ($target in $targets) {
     })
 }
 
-# Local excludes are per worktree. Apply them to the main checkout and all
-# four linked worktrees so IDE/build metadata do not appear as source changes.
-Add-WorktreeLocalExcludes -WorktreePath $repoRoot
-foreach ($target in $targets) {
-    Add-WorktreeLocalExcludes -WorktreePath (Join-Path $worktreeRoot $target.Folder)
-}
+# Git stores info/exclude in the repository's common Git directory. The
+# repository-local patterns are therefore shared by all linked worktrees.
+Add-RepositoryLocalExcludes -RepositoryRoot $repoRoot
 
 $workspace = [ordered]@{
     folders = $workspaceFolders
