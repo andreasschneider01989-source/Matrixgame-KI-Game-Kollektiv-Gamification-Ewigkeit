@@ -74,20 +74,58 @@ Official references:
 
 ## 1.1 First Windows clone
 
-The public repository intentionally retains historical research and chat-export material. At least 39 tracked paths contain characters that Windows cannot represent in filenames (for example *, :, ?, < or |). A full Windows checkout can therefore fail before the IDE setup starts.
+The public repository intentionally retains historical research and chat-export material. At least 39 tracked paths contain characters that Windows cannot represent in filenames (for example *, :, ?, < or |). A normal checkout can therefore fail before the IDE setup starts.
 
-Use a sparse initial clone rather than a full checkout. In PowerShell:
+Use a no-checkout clone and materialize only the small bootstrap set. In PowerShell:
 
 ~~~powershell
-git clone --filter=blob:none --no-checkout https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit.git Matrixgame
+$repositoryUrl = "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit.git"
+$bootstrapBranch = "feature/ide-workspace-bridge-2026-12-07"
+$localBootstrapBranch = "workspace/ide-workspace-bridge-bootstrap"
+
+git clone --filter=blob:none --no-checkout $repositoryUrl Matrixgame
+if ($LASTEXITCODE -ne 0) { throw "Git clone failed." }
 Set-Location Matrixgame
-git sparse-checkout init --no-cone
-git sparse-checkout set --no-cone '/.gitignore' '/.github/workflows/ide-workspace-bridge.yml' '/.vibe/' '/.vscode/' '/docs/IDE_WORKSPACE_BRIDGE.md' '/scripts/dev/Connect-MatrixgameWorkspace.ps1' '/scripts/dev/Test-BoulderDashWorldSnapshot.ps1' '/scripts/dev/Test-Connect-MatrixgameWorkspace.ps1'
-git fetch origin feature/ide-workspace-bridge-2026-12-07
-git switch -c workspace/ide-workspace-bridge-bootstrap --track origin/feature/ide-workspace-bridge-2026-12-07
+
+$refspec = "refs/heads/$bootstrapBranch" + ":refs/remotes/origin/$bootstrapBranch"
+git fetch --no-tags --depth=1 --filter=blob:none origin $refspec
+if ($LASTEXITCODE -ne 0) { throw "Fetching the workspace bootstrap branch failed." }
+
+$commit = (& git rev-parse "refs/remotes/origin/$bootstrapBranch").Trim()
+if ($LASTEXITCODE -ne 0) { throw "Resolving the bootstrap commit failed." }
+git update-ref "refs/heads/$localBootstrapBranch" $commit
+if ($LASTEXITCODE -ne 0) { throw "Creating the local bootstrap branch failed." }
+git symbolic-ref HEAD "refs/heads/$localBootstrapBranch"
+if ($LASTEXITCODE -ne 0) { throw "Setting the bootstrap HEAD failed." }
+
+$bootstrapFiles = @(
+    ".gitignore",
+    ".github/workflows/ide-workspace-bridge.yml",
+    ".vibe/README.md",
+    ".vibe/config.toml",
+    ".vscode/extensions.json",
+    ".vscode/tasks.json",
+    "docs/IDE_WORKSPACE_BRIDGE.md",
+    "scripts/dev/Connect-MatrixgameWorkspace.ps1",
+    "scripts/dev/Test-BoulderDashWorldSnapshot.ps1",
+    "scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
+)
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+foreach ($relativePath in $bootstrapFiles) {
+    $destination = Join-Path $PWD ($relativePath.Replace("/", [System.IO.Path]::DirectorySeparatorChar))
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+    $objectSpec = $commit + ":" + $relativePath
+    $lines = & git show $objectSpec
+    if ($LASTEXITCODE -ne 0) { throw "Could not read $relativePath from Git." }
+    $content = ($lines -join [Environment]::NewLine) + [Environment]::NewLine
+    [System.IO.File]::WriteAllText($destination, $content, $utf8NoBom)
+}
+
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\dev\Connect-MatrixgameWorkspace.ps1
 ~~~
 
-Then run the workspace connector from the repository root. This keeps the bootstrap checkout small and lets the four linked project worktrees fetch only their own source paths.
+Do not run git switch or a normal full-tree checkout in the bootstrap folder. The connector creates separate project worktrees and materializes only their listed paths. The original public archive remains unchanged.
 
 ## 1.2 Windows-compatible project worktrees
 
