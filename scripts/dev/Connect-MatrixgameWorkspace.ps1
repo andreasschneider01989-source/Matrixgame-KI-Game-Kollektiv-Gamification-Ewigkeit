@@ -330,9 +330,17 @@ function Test-SparsePathIncluded {
     )
 
     foreach ($sparsePath in $SparsePaths) {
-        $normalized = ([string]$sparsePath).TrimStart("/")
-        if ($normalized.EndsWith("/", [System.StringComparison]::Ordinal)) {
-            if ($Path.StartsWith($normalized, [System.StringComparison]::Ordinal)) {
+        $normalized = ([string]$sparsePath).TrimStart([char]"/")
+
+        if ($normalized.Length -eq 0) {
+            return $true
+        }
+
+        if ($normalized[$normalized.Length - 1] -eq [char]"/") {
+            $directoryPrefix = $normalized.TrimEnd([char]"/")
+            if ($Path.Length -gt $directoryPrefix.Length -and
+                $Path.Substring(0, $directoryPrefix.Length) -ceq $directoryPrefix -and
+                $Path[$directoryPrefix.Length] -eq [char]"/") {
                 return $true
             }
         }
@@ -361,6 +369,8 @@ function Set-SparseWorktreeIndex {
     $indexInfo = New-Object System.Text.StringBuilder
     $excludedPaths = New-Object System.Text.StringBuilder
     $entryCount = 0
+    $includedCount = 0
+    $includedExamples = New-Object System.Collections.Generic.List[string]
 
     foreach ($record in ($treeOutput -split [char]0)) {
         if ([string]::IsNullOrEmpty($record)) {
@@ -384,7 +394,13 @@ function Set-SparseWorktreeIndex {
         [void]$indexInfo.Append($mode).Append(' ').Append($objectId).Append(" 0").Append([char]9).Append($path).Append([char]0)
         $entryCount++
 
-        if (-not (Test-SparsePathIncluded -Path $path -SparsePaths $SparsePaths)) {
+        if (Test-SparsePathIncluded -Path $path -SparsePaths $SparsePaths) {
+            $includedCount++
+            if ($includedExamples.Count -lt 12) {
+                $includedExamples.Add($path)
+            }
+        }
+        else {
             [void]$excludedPaths.Append($path).Append([char]0)
         }
     }
@@ -394,7 +410,11 @@ function Set-SparseWorktreeIndex {
     }
 
     $excludedCount = @($excludedPaths.ToString() -split [char]0 | Where-Object { -not [string]::IsNullOrEmpty($_) }).Count
-    Write-Host "  Prepared $entryCount index entries; $excludedCount remain outside this worktree." -ForegroundColor Cyan
+    Write-Host "  Prepared $entryCount index entries; $includedCount selected, $excludedCount excluded." -ForegroundColor Cyan
+    Write-Host ("  Selected examples: " + ($includedExamples -join ", ")) -ForegroundColor DarkGray
+    if ($includedCount -eq 0) {
+        throw "The sparse manifest selected no files on branch $LocalBranch. Review its SparsePaths before creating this worktree."
+    }
 
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("read-tree", "--empty") | Out-Null
     Write-Host "  Loading the NUL-safe Git index..." -ForegroundColor Cyan
