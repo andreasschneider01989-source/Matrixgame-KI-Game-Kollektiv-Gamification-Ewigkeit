@@ -54,34 +54,45 @@ jobs:
           git fetch --no-tags --depth=1 origin $ref
           if ($LASTEXITCODE -ne 0) { throw "Fetching the selected commit failed." }
 
-          git update-ref refs/heads/workspace/ci-bootstrap FETCH_HEAD
+          $commit = (& git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Resolving the selected commit failed." }
+          git update-ref refs/heads/workspace/ci-bootstrap $commit
           if ($LASTEXITCODE -ne 0) { throw "Creating the local CI bootstrap ref failed." }
           git symbolic-ref HEAD refs/heads/workspace/ci-bootstrap
           if ($LASTEXITCODE -ne 0) { throw "Setting the local CI bootstrap HEAD failed." }
 
-          git sparse-checkout init --no-cone
-          if ($LASTEXITCODE -ne 0) { throw "Initializing non-cone sparse-checkout failed." }
-
-          $patterns = @(
-            "/.gitignore",
-            "/.github/workflows/ide-workspace-bridge.yml",
-            "/.vibe/README.md",
-            "/.vibe/config.toml",
-            "/.vscode/extensions.json",
-            "/.vscode/tasks.json",
-            "/docs/IDE_WORKSPACE_BRIDGE.md",
-            "/scripts/dev/Connect-MatrixgameWorkspace.ps1",
-            "/scripts/dev/Test-BoulderDashWorldSnapshot.ps1",
-            "/scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
+          # Do not ask Windows Git to check out the full historical tree. Read
+          # only the known-safe bootstrap text files from the Git object store.
+          $bootstrapFiles = @(
+            ".gitignore",
+            ".github/workflows/ide-workspace-bridge.yml",
+            ".vibe/README.md",
+            ".vibe/config.toml",
+            ".vscode/extensions.json",
+            ".vscode/tasks.json",
+            "docs/IDE_WORKSPACE_BRIDGE.md",
+            "scripts/dev/Connect-MatrixgameWorkspace.ps1",
+            "scripts/dev/Test-BoulderDashWorldSnapshot.ps1",
+            "scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
           )
-          git sparse-checkout set --no-cone @patterns
-          if ($LASTEXITCODE -ne 0) { throw "Setting the Windows-compatible sparse paths failed." }
-          Write-Host "Effective sparse-checkout paths:"
-          git sparse-checkout list
-          if ($LASTEXITCODE -ne 0) { throw "Reading the sparse-checkout manifest failed." }
+          $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+          foreach ($relativePath in $bootstrapFiles) {
+            $destination = Join-Path $PWD ($relativePath.Replace("/", [System.IO.Path]::DirectorySeparatorChar))
+            $destinationDirectory = Split-Path -Parent $destination
+            New-Item -ItemType Directory -Force -Path $destinationDirectory | Out-Null
 
-          git checkout --force workspace/ci-bootstrap
-          if ($LASTEXITCODE -ne 0) { throw "Sparse checkout of the selected commit failed." }
+            $objectSpec = "${commit}:$relativePath"
+            $fileLines = & git show $objectSpec 2>&1
+            if ($LASTEXITCODE -ne 0) {
+              throw "Could not read bootstrap file from Git object store: $relativePath"
+            }
+
+            $fileContent = ($fileLines -join [Environment]::NewLine) + [Environment]::NewLine
+            [System.IO.File]::WriteAllText($destination, $fileContent, $utf8NoBom)
+          }
+
+          Write-Host "Materialized $($bootstrapFiles.Count) bootstrap files without checking out the public archive."
+
 
       - name: Parse PowerShell scripts
         shell: pwsh
