@@ -26,22 +26,59 @@ jobs:
   windows-worktree-smoke-test:
     runs-on: windows-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /.gitignore
-            /.github/workflows/ide-workspace-bridge.yml
-            /.vibe/README.md
-            /.vibe/config.toml
-            /.vscode/extensions.json
-            /.vscode/tasks.json
-            /docs/IDE_WORKSPACE_BRIDGE.md
-            /scripts/dev/Connect-MatrixgameWorkspace.ps1
-            /scripts/dev/Test-BoulderDashWorldSnapshot.ps1
-            /scripts/dev/Test-Connect-MatrixgameWorkspace.ps1
+      - name: Fetch only the Windows-compatible bootstrap paths
+        shell: pwsh
+        env:
+          REPOSITORY: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git init .
+          if ($LASTEXITCODE -ne 0) { throw "git init failed." }
+
+          git remote add origin "https://github.com/$env:REPOSITORY.git"
+          if ($LASTEXITCODE -ne 0) { throw "Adding the public origin failed." }
+
+          git config core.sparseCheckout true
+          if ($LASTEXITCODE -ne 0) { throw "Enabling sparse-checkout failed." }
+          git config core.sparseCheckoutCone false
+          if ($LASTEXITCODE -ne 0) { throw "Disabling sparse-checkout cone mode failed." }
+
+          $patterns = @(
+            "/.gitignore",
+            "/.github/workflows/ide-workspace-bridge.yml",
+            "/.vibe/README.md",
+            "/.vibe/config.toml",
+            "/.vscode/extensions.json",
+            "/.vscode/tasks.json",
+            "/docs/IDE_WORKSPACE_BRIDGE.md",
+            "/scripts/dev/Connect-MatrixgameWorkspace.ps1",
+            "/scripts/dev/Test-BoulderDashWorldSnapshot.ps1",
+            "/scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
+          )
+          $sparseDirectory = Join-Path $PWD ".git/info"
+          New-Item -ItemType Directory -Force -Path $sparseDirectory | Out-Null
+          $sparseFile = Join-Path $sparseDirectory "sparse-checkout"
+          $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+          [System.IO.File]::WriteAllLines($sparseFile, [string[]]$patterns, $utf8NoBom)
+
+          if ($env:EVENT_NAME -eq "pull_request") {
+            if ([string]::IsNullOrWhiteSpace($env:PR_NUMBER)) {
+              throw "Pull request number was not supplied."
+            }
+            $ref = "refs/pull/$env:PR_NUMBER/merge"
+          }
+          else {
+            $ref = $env:COMMIT_SHA
+          }
+
+          git fetch --no-tags --depth=1 origin $ref
+          if ($LASTEXITCODE -ne 0) { throw "Fetching the selected commit failed." }
+
+          git checkout --detach --force FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw "Sparse checkout of the selected commit failed." }
 
       - name: Parse PowerShell scripts
         shell: pwsh
