@@ -72,6 +72,31 @@ Official references:
 - [Mistral Vibe — configuration reference](https://docs.mistral.ai/vibe/code/cli/configuration-reference)
 - [VS Code — manage agent approvals](https://code.visualstudio.com/docs/agents/run/approvals)
 
+## 1.1 First Windows clone
+
+The public repository intentionally retains historical research and chat-export material. At least 39 tracked paths contain characters that Windows cannot represent in filenames (for example *, :, ?, < or |). A full Windows checkout can therefore fail before the IDE setup starts.
+
+Use a sparse initial clone rather than a full checkout. In PowerShell:
+
+~~~powershell
+git clone --filter=blob:none --no-checkout https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit.git Matrixgame
+Set-Location Matrixgame
+git sparse-checkout init --no-cone
+git sparse-checkout set --no-cone '/.gitignore' '/.github/workflows/ide-workspace-bridge.yml' '/.vibe/' '/.vscode/' '/docs/IDE_WORKSPACE_BRIDGE.md' '/scripts/dev/Connect-MatrixgameWorkspace.ps1' '/scripts/dev/Test-BoulderDashWorldSnapshot.ps1' '/scripts/dev/Test-Connect-MatrixgameWorkspace.ps1'
+git fetch origin feature/ide-workspace-bridge-2026-12-07
+git switch -c workspace/ide-workspace-bridge-bootstrap --track origin/feature/ide-workspace-bridge-2026-12-07
+~~~
+
+Then run the workspace connector from the repository root. This keeps the bootstrap checkout small and lets the four linked project worktrees fetch only their own source paths.
+
+## 1.2 Windows-compatible project worktrees
+
+The connector uses **non-cone sparse-checkout** for the bootstrap checkout and each linked project. Only explicitly listed source, test, schema, documentation and workflow paths are checked out. The bootstrap checkout has its own small path list; each project worktree uses the corresponding manifest in the setup script.
+
+The historical archive remains public and unchanged in GitHub; it is simply not materialized inside unrelated local project worktrees. Cone mode is deliberately disabled because it may include unrelated files at the repository root.
+
+Existing worktrees with a different sparse-checkout configuration are not rewritten automatically. The script stops and reports the mismatch so local work is not silently discarded.
+
 ## 2.1 Verify the workspace bridge on Windows
 
 After the first setup, or after changing the setup scripts, run the repeatable smoke test from the repository root:
@@ -81,7 +106,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\dev\Test-Connect-MatrixgameWorkspace.ps1
 ~~~
 
-The test runs the bootstrap twice with the SkipOpen option, then verifies the generated five-folder workspace, the four registered worktrees, their dedicated local branches, matching upstreams, and repository-local Git excludes shared by the linked worktrees. It deliberately does not remove existing worktrees or inspect unrelated folders. The same test runs in the Windows GitHub Actions workflow ide-workspace-bridge.yml.
+The test runs the bootstrap twice with the SkipOpen option, then verifies the generated five-folder workspace, the four registered sparse worktrees, their dedicated local branches, matching upstreams, project-specific sparse paths, and repository-local Git excludes shared by the linked worktrees. It deliberately does not remove existing worktrees or inspect unrelated folders. The same test runs in the Windows GitHub Actions workflow ide-workspace-bridge.yml.
 
 A successful headless setup test does not prove that VS Code, Eclipse, Java extensions, or Mistral Vibe launch correctly on an individual desktop. Those remain manual GUI checks.
 
