@@ -542,13 +542,15 @@ function Set-SparseWorktreeIndex {
 
     # Populate the index without updating the working tree. Omitting -u is
     # essential here: Git can retain Windows-invalid historical path names in
-    # the index without trying to create those files on disk.
+    # the index without trying to create those files on disk. The one-command
+    # protectNTFS override is limited to index-only plumbing; it is not saved
+    # in repository/worktree config and is not used for checkout-index.
     Write-Host "  Loading the full branch tree into the index without checkout..." -ForegroundColor Cyan
-    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("read-tree", "HEAD") | Out-Null
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("-c", "core.protectNTFS=false", "read-tree", "HEAD") | Out-Null
 
     if ($excludedCount -gt 0) {
         Write-Host "  Marking excluded archive entries skip-worktree using raw path bytes..." -ForegroundColor Cyan
-        Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --skip-worktree --stdin" -Bytes $excludedBytes
+        Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "-c core.protectNTFS=false update-index -z --skip-worktree --stdin" -Bytes $excludedBytes
     }
 
     # Use -t rather than -v: -v lowercases assume-unchanged entries, which is
