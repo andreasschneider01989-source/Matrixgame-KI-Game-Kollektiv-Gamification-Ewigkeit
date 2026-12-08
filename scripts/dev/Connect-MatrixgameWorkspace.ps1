@@ -284,6 +284,99 @@ function Invoke-GitRawOutput {
     return $stdout
 }
 
+function Invoke-GitRawBytes {
+    param(
+        [Parameter(Mandatory = $true)][string]$WorkingDirectory,
+        [Parameter(Mandatory = $true)][string]$Arguments
+    )
+
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $startInfo.FileName = "git"
+    $startInfo.Arguments = '-C "' + $WorkingDirectory + '" ' + $Arguments
+    $startInfo.WorkingDirectory = $WorkingDirectory
+    $startInfo.UseShellExecute = $false
+    $startInfo.CreateNoWindow = $true
+    $startInfo.RedirectStandardOutput = $true
+    $startInfo.RedirectStandardError = $true
+
+    $process = New-Object System.Diagnostics.Process
+    $process.StartInfo = $startInfo
+    if (-not $process.Start()) {
+        throw "Could not start Git process: $Arguments"
+    }
+
+    $stderrTask = $process.StandardError.ReadToEndAsync()
+    $memory = New-Object System.IO.MemoryStream
+    $process.StandardOutput.BaseStream.CopyTo($memory)
+
+    if (-not $process.WaitForExit(120000)) {
+        $process.Kill()
+        throw "Git command timed out after 120 seconds: $Arguments"
+    }
+    $process.WaitForExit()
+    $stderr = $stderrTask.Result
+
+    if ($process.ExitCode -ne 0) {
+        throw ("Git command failed in " + $WorkingDirectory + ": git " + $Arguments +
+            [Environment]::NewLine + $stderr)
+    }
+
+    return ,($memory.ToArray())
+}
+
+function Invoke-GitBytesInput {
+    param(
+        [Parameter(Mandatory = $true)][string]$WorkingDirectory,
+        [Parameter(Mandatory = $true)][string]$Arguments,
+        [Parameter(Mandatory = $true)][AllowEmptyCollection()][byte[]]$Bytes
+    )
+
+    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+    $startInfo.FileName = "git"
+    $startInfo.Arguments = '-C "' + $WorkingDirectory + '" ' + $Arguments
+    $startInfo.WorkingDirectory = $WorkingDirectory
+    $startInfo.UseShellExecute = $false
+    $startInfo.CreateNoWindow = $true
+    $startInfo.RedirectStandardInput = $true
+    $startInfo.RedirectStandardError = $true
+
+    $process = New-Object System.Diagnostics.Process
+    $process.StartInfo = $startInfo
+    if (-not $process.Start()) {
+        throw "Could not start Git process: $Arguments"
+    }
+
+    $stderrTask = $process.StandardError.ReadToEndAsync()
+    $inputWriteError = $null
+    try {
+        $process.StandardInput.BaseStream.Write($Bytes, 0, $Bytes.Length)
+    }
+    catch {
+        $inputWriteError = $_.Exception.Message
+    }
+    finally {
+        try { $process.StandardInput.Close() } catch { }
+    }
+
+    if (-not $process.WaitForExit(120000)) {
+        $process.Kill()
+        throw "Git command timed out after 120 seconds: $Arguments"
+    }
+    $process.WaitForExit()
+    $stderr = $stderrTask.Result
+
+    if ($process.ExitCode -ne 0) {
+        throw ("Git command failed in " + $WorkingDirectory + ": git " + $Arguments +
+            [Environment]::NewLine + $stderr +
+            [Environment]::NewLine + "Standard input status: " + $inputWriteError)
+    }
+
+    if ($null -ne $inputWriteError) {
+        throw ("Could not send raw bytes to Git command: " + $Arguments +
+            [Environment]::NewLine + $inputWriteError)
+    }
+}
+
 function Invoke-GitTextInput {
     param(
         [Parameter(Mandatory = $true)][string]$WorkingDirectory,
@@ -372,63 +465,75 @@ function Set-SparseWorktreeIndex {
         [Parameter(Mandatory = $true)][string[]]$SparsePaths
     )
 
-    # Do not use read-tree/checkout on Windows here: Git for Windows can reject
-    # a filename anywhere in the excluded archive, even when it is sparse.
-    # ls-tree -z provides NUL-safe paths; update-index --index-info records the
-    # full tree without touching the filesystem.
     $localCommit = ([string](Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("rev-parse", $LocalBranch) | Select-Object -First 1)).Trim()
     $sourceCommit = ([string](Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("rev-parse", $SourceRef) | Select-Object -First 1)).Trim()
     if ($localCommit -ne $sourceCommit) {
         throw "Local branch $LocalBranch does not point to source ref $SourceRef. Local=$localCommit Source=$sourceCommit"
     }
 
-    Write-Host "  Reading branch tree for $SourceRef ($sourceCommit)..." -ForegroundColor Cyan
-    $treeOutput = Invoke-GitRawOutput -WorkingDirectory $WorktreePath -Arguments ("ls-tree -r -z --full-tree " + $SourceRef)
+    Write-Host "  Reading branch tree as raw Git bytes for $SourceRef ($sourceCommit)..." -ForegroundColor Cyan
+    $treeBytes = Invoke-GitRawBytes -WorkingDirectory $WorktreePath -Arguments ("ls-tree -r -z --full-tree " + $SourceRef)
 
-    $indexInfo = New-Object System.Text.StringBuilder
-    $excludedPaths = New-Object System.Collections.Generic.List[string]
+    $excludedStream = New-Object System.IO.MemoryStream
     $entryCount = 0
     $includedCount = 0
     $includedExamples = New-Object System.Collections.Generic.List[string]
+    $utf8 = New-Object System.Text.UTF8Encoding($false, $false)
 
-    foreach ($record in ($treeOutput -split [char]0)) {
-        if ([string]::IsNullOrEmpty($record)) {
+    # Parse NUL-delimited tree records by byte offset. Keep original path bytes:
+    # some historical Git names are not valid UTF-8 and cannot round-trip
+    # safely through a Windows PowerShell string.
+    $recordStart = 0
+    for ($cursor = 0; $cursor -le $treeBytes.Length; $cursor++) {
+        if ($cursor -lt $treeBytes.Length -and $treeBytes[$cursor] -ne 0) {
             continue
         }
 
-        $tabIndex = $record.IndexOf([char]9)
-        if ($tabIndex -lt 0) {
-            throw "Unexpected git ls-tree record without a path separator."
-        }
+        $recordLength = $cursor - $recordStart
+        if ($recordLength -gt 0) {
+            $tabOffset = -1
+            for ($offset = 0; $offset -lt $recordLength; $offset++) {
+                if ($treeBytes[$recordStart + $offset] -eq 9) {
+                    $tabOffset = $offset
+                    break
+                }
+            }
+            if ($tabOffset -lt 0) {
+                throw "Unexpected git ls-tree record without a path separator."
+            }
 
-        $metadata = @($record.Substring(0, $tabIndex).Split(' ', [System.StringSplitOptions]::RemoveEmptyEntries))
-        if ($metadata.Count -ne 3) {
-            throw "Unexpected git ls-tree metadata record."
-        }
+            $pathStart = $recordStart + $tabOffset + 1
+            $pathLength = $recordLength - $tabOffset - 1
+            $pathBytes = New-Object byte[] $pathLength
+            [Array]::Copy($treeBytes, $pathStart, $pathBytes, 0, $pathLength)
+            $path = $utf8.GetString($pathBytes)
 
-        $mode = $metadata[0]
-        $objectId = $metadata[2]
-        $path = $record.Substring($tabIndex + 1)
-
-        [void]$indexInfo.Append($mode).Append(' ').Append($objectId).Append(" 0").Append([char]9).Append($path).Append([char]0)
-        $entryCount++
-
-        if (Test-SparsePathIncluded -Path $path -SparsePaths $SparsePaths) {
-            $includedCount++
-            if ($includedExamples.Count -lt 12) {
-                $includedExamples.Add($path)
+            $entryCount++
+            if (Test-SparsePathIncluded -Path $path -SparsePaths $SparsePaths) {
+                $includedCount++
+                if ($includedExamples.Count -lt 12) {
+                    $includedExamples.Add($path)
+                }
+            }
+            else {
+                $excludedStream.Write($pathBytes, 0, $pathBytes.Length)
+                $excludedStream.WriteByte(0)
             }
         }
-        else {
-            $excludedPaths.Add($path)
-        }
+
+        $recordStart = $cursor + 1
     }
 
     if ($entryCount -eq 0) {
         throw "The selected branch returned an empty Git tree."
     }
 
-    $excludedCount = $excludedPaths.Count
+    $excludedBytes = $excludedStream.ToArray()
+    $excludedCount = 0
+    foreach ($value in $excludedBytes) {
+        if ($value -eq 0) { $excludedCount++ }
+    }
+
     Write-Host "  Prepared $entryCount index entries; $includedCount selected, $excludedCount excluded." -ForegroundColor Cyan
     Write-Host ("  Selected examples: " + ($includedExamples -join ", ")) -ForegroundColor DarkGray
     if ($includedCount -eq 0) {
@@ -436,26 +541,30 @@ function Set-SparseWorktreeIndex {
     }
 
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("read-tree", "--empty") | Out-Null
-    Write-Host "  Loading the NUL-safe Git index..." -ForegroundColor Cyan
-    Invoke-GitTextInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --index-info" -TextInput $indexInfo.ToString()
+    Write-Host "  Loading the original NUL-safe Git tree into the index..." -ForegroundColor Cyan
+    Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --index-info" -Bytes $treeBytes
 
-    if ($excludedPaths.Count -gt 0) {
-        Write-Host "  Marking excluded archive entries skip-worktree in safe argument batches..." -ForegroundColor Cyan
-        $batchSize = 32
-        for ($offset = 0; $offset -lt $excludedPaths.Count; $offset += $batchSize) {
-            $take = [Math]::Min($batchSize, $excludedPaths.Count - $offset)
-            $batch = [string[]]$excludedPaths.GetRange($offset, $take)
-            Invoke-Git -WorkingDirectory $WorktreePath -Arguments (@("--literal-pathspecs", "update-index", "--skip-worktree", "--") + $batch) | Out-Null
-        }
+    if ($excludedCount -gt 0) {
+        Write-Host "  Marking excluded archive entries skip-worktree using raw path bytes..." -ForegroundColor Cyan
+        Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --skip-worktree --stdin" -Bytes $excludedBytes
     }
 
-    $indexFlagOutput = Invoke-GitRawOutput -WorkingDirectory $WorktreePath -Arguments "ls-files -v -z"
+    $indexFlagBytes = Invoke-GitRawBytes -WorkingDirectory $WorktreePath -Arguments "ls-files -v -z"
     $skipWorktreeCount = 0
-    foreach ($record in ($indexFlagOutput -split [char]0)) {
-        if ($record.StartsWith("S ", [System.StringComparison]::Ordinal)) {
+    $flagRecordStart = 0
+    for ($cursor = 0; $cursor -le $indexFlagBytes.Length; $cursor++) {
+        if ($cursor -lt $indexFlagBytes.Length -and $indexFlagBytes[$cursor] -ne 0) {
+            continue
+        }
+
+        if (($cursor - $flagRecordStart) -ge 2 -and
+            $indexFlagBytes[$flagRecordStart] -eq 83 -and
+            $indexFlagBytes[$flagRecordStart + 1] -eq 32) {
             $skipWorktreeCount++
         }
+        $flagRecordStart = $cursor + 1
     }
+
     if ($skipWorktreeCount -ne $excludedCount) {
         throw "Expected $excludedCount skip-worktree entries, but Git reports $skipWorktreeCount. Refusing to materialize an incomplete sparse worktree."
     }
