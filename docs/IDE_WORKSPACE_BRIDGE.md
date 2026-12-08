@@ -91,7 +91,7 @@ Then run the workspace connector from the repository root. This keeps the bootst
 
 ## 1.2 Windows-compatible project worktrees
 
-The connector uses **non-cone sparse-checkout** for the bootstrap checkout and each linked project. It deliberately avoids a normal full-tree checkout on Windows: it populates the Git index, reapplies skip-worktree markers, and materializes only the selected index entries. This keeps each folder a real Git worktree while excluded historical paths remain in GitHub and are not written to the Windows filesystem. Only explicitly listed source, test, schema, documentation and workflow paths are checked out. The bootstrap checkout has its own small path list; each project worktree uses the corresponding manifest in the setup script.
+The connector uses **non-cone sparse-checkout** for the bootstrap checkout and each linked project. It deliberately avoids a normal full-tree checkout on Windows: it reads the branch tree with NUL-delimited Git plumbing, builds the index without checking out excluded names, marks paths outside the project manifest as `skip-worktree`, and runs `checkout-index` only for selected entries. This keeps each folder a real Git worktree while excluded historical paths remain in GitHub and are not written to the Windows filesystem. Only explicitly listed source, test, schema, documentation and workflow paths are checked out. The bootstrap checkout has its own small path list; each project worktree uses the corresponding manifest in the setup script.
 
 The historical archive remains public and unchanged in GitHub; it is simply not materialized inside unrelated local project worktrees. Cone mode is deliberately disabled because it may include unrelated files at the repository root.
 
