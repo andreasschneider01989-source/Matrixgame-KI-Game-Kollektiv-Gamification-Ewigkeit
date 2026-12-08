@@ -69,6 +69,32 @@ The PRs are stacked across several feature branches. **Do not assume the numeric
 
 The issues document intended sequencing. Where the GitHub connector cannot set native issue-blocking relationships, keep these links and dependency statements explicit; do not claim a native blocked-by relationship exists unless verified in GitHub.
 
+
+### Additional execution sequence — 2026-12-08
+
+The latest verified task order is updated in [Matrixgame Implementation Roadmap](MATRIXGAME_IMPLEMENTATION_ROADMAP_2026-12-08.md). The key live facts are:
+
+- **PR #222** remains open Draft and unmerged. Latest Windows smoke run [48030006129](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48030006129) parses both PowerShell scripts successfully but fails sparse-index verification: 601 tree entries, 11 selected, 590 excluded, 550 uppercase S skip-worktree entries reported. Diagnose the flag distribution and sample unmarked paths before changing the implementation or test expectation.
+- A separate Python workflow [48030017178](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48030017178) passed; it is not the Windows workspace test.
+- **PR #138** and **PR #141** are separate open Draft BoulderDash/Canvas increments. **PR #177** is an open Draft causal Canvas increment; its PR body reports 94/94 Node tests, but manual browser interaction remains unverified. Verify the base/head ancestry of every stacked PR before integrating.
+- The inspected BoulderDash WorldSnapshot branch implements vertical falling into an EMPTY tile; lateral rolling is not present in the inspected tickEnvironment implementation. Do not design an agent around a roll mechanic until the engine rule and regression fixture exist.
+
+New additive specifications on the 2026-12-08 roadmap branch:
+
+- [BoulderDash Rolling Rock Rules v0.1](BOULDERDASH_ROLLING_ROCK_RULES_SPEC_v0.1.md)
+- [BoulderDash Agent Benchmark v0.1](BOULDERDASH_AGENT_BENCHMARK_SPEC_v0.1.md)
+- [AI Collaboration Protocol v0.1](AI_COLLABORATION_PROTOCOL_v0.1.md)
+
+Recommended execution sequence:
+
+1. Diagnose and finish PR #222's Windows sparse-index test without weakening its safety check.
+2. Verify the causal Canvas and WorldSnapshot dependency stacks; keep views read-only and preserve the canonical game state.
+3. Implement and test the rolling-rock rule against the fixed dig-vacate-roll-collect fixture.
+4. Add the common Observation/Action/DecisionTrace/RunManifest contract and deterministic Random, Rule-Based and BFS/A* baselines.
+5. Add MCTS, evolutionary policy tuning and cooperative agent exchange only after replay and benchmark correctness are established.
+
+The next implementation session must re-check live PR, branch and CI status before changing code. No merge or main-branch change is implied by this roadmap.
+
 ## 5. Definition of done for every reusable module
 
 A module is ready for review only when all applicable items are complete:
