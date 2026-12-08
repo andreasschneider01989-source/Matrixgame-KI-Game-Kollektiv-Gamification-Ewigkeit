@@ -324,59 +324,6 @@ function Invoke-GitRawBytes {
     return ,($memory.ToArray())
 }
 
-function Invoke-GitBytesInput {
-    param(
-        [Parameter(Mandatory = $true)][string]$WorkingDirectory,
-        [Parameter(Mandatory = $true)][string]$Arguments,
-        [Parameter(Mandatory = $true)][AllowEmptyCollection()][byte[]]$Bytes
-    )
-
-    $startInfo = New-Object System.Diagnostics.ProcessStartInfo
-    $startInfo.FileName = "git"
-    $startInfo.Arguments = '-C "' + $WorkingDirectory + '" ' + $Arguments
-    $startInfo.WorkingDirectory = $WorkingDirectory
-    $startInfo.UseShellExecute = $false
-    $startInfo.CreateNoWindow = $true
-    $startInfo.RedirectStandardInput = $true
-    $startInfo.RedirectStandardError = $true
-
-    $process = New-Object System.Diagnostics.Process
-    $process.StartInfo = $startInfo
-    if (-not $process.Start()) {
-        throw "Could not start Git process: $Arguments"
-    }
-
-    $stderrTask = $process.StandardError.ReadToEndAsync()
-    $inputWriteError = $null
-    try {
-        $process.StandardInput.BaseStream.Write($Bytes, 0, $Bytes.Length)
-    }
-    catch {
-        $inputWriteError = $_.Exception.Message
-    }
-    finally {
-        try { $process.StandardInput.Close() } catch { }
-    }
-
-    if (-not $process.WaitForExit(120000)) {
-        $process.Kill()
-        throw "Git command timed out after 120 seconds: $Arguments"
-    }
-    $process.WaitForExit()
-    $stderr = $stderrTask.Result
-
-    if ($process.ExitCode -ne 0) {
-        throw ("Git command failed in " + $WorkingDirectory + ": git " + $Arguments +
-            [Environment]::NewLine + $stderr +
-            [Environment]::NewLine + "Standard input status: " + $inputWriteError)
-    }
-
-    if ($null -ne $inputWriteError) {
-        throw ("Could not send raw bytes to Git command: " + $Arguments +
-            [Environment]::NewLine + $inputWriteError)
-    }
-}
-
 function Invoke-GitTextInput {
     param(
         [Parameter(Mandatory = $true)][string]$WorkingDirectory,
@@ -540,14 +487,12 @@ function Set-SparseWorktreeIndex {
         throw "The sparse manifest selected no files on branch $LocalBranch. Review its SparsePaths before creating this worktree."
     }
 
-    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("read-tree", "--empty") | Out-Null
-    Write-Host "  Loading the original NUL-safe Git tree into the index..." -ForegroundColor Cyan
-    Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --index-info" -Bytes $treeBytes
-
-    if ($excludedCount -gt 0) {
-        Write-Host "  Marking excluded archive entries skip-worktree using raw path bytes..." -ForegroundColor Cyan
-        Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --skip-worktree --stdin" -Bytes $excludedBytes
-    }
+    # The sparse-checkout patterns were configured before this worktree's
+    # index was populated. read-tree -mu applies those patterns internally:
+    # Git retains every tree entry in the index, marks excluded entries
+    # skip-worktree, and writes only the selected files to the Windows tree.
+    Write-Host "  Applying the branch tree with sparse-aware git read-tree..." -ForegroundColor Cyan
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("read-tree", "-mu", "HEAD") | Out-Null
 
     # Use -t rather than -v: -v lowercases assume-unchanged entries, which is
     # a different index bit. -t reports the skip-worktree tag directly.
@@ -602,9 +547,7 @@ function Set-SparseWorktreeIndex {
     }
     Write-Host "  Verified $skipWorktreeCount skip-worktree flags." -ForegroundColor Cyan
 
-    Write-Host "  Materializing selected project files..." -ForegroundColor Cyan
-    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("checkout-index", "--all", "--force") | Out-Null
-    Write-Host "  Sparse worktree materialized." -ForegroundColor Green
+    Write-Host "  Sparse-aware read-tree materialized selected project files." -ForegroundColor Green
 }
 
 function Assert-SparseCheckout {
