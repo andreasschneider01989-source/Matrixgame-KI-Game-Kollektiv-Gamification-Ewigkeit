@@ -346,21 +346,17 @@ function Test-SparsePathIncluded {
     )
 
     foreach ($sparsePath in $SparsePaths) {
-        $normalized = ([string]$sparsePath).TrimStart([char]"/")
+        $pattern = ([string]$sparsePath).TrimStart([char]"/")
 
-        if ($normalized.Length -eq 0) {
+        if ($pattern.Length -eq 0) {
             return $true
         }
 
-        if ($normalized[$normalized.Length - 1] -eq [char]"/") {
-            $directoryPrefix = $normalized.TrimEnd([char]"/")
-            if ($Path.Length -gt $directoryPrefix.Length -and
-                $Path.Substring(0, $directoryPrefix.Length) -ceq $directoryPrefix -and
-                $Path[$directoryPrefix.Length] -eq [char]"/") {
-                return $true
-            }
+        if ($pattern.EndsWith("/", [System.StringComparison]::Ordinal)) {
+            $pattern = $pattern + "*"
         }
-        elseif ([string]::Equals($Path, $normalized, [System.StringComparison]::Ordinal)) {
+
+        if ($Path -clike $pattern) {
             return $true
         }
     }
