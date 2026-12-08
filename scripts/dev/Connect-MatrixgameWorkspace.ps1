@@ -474,7 +474,6 @@ function Set-SparseWorktreeIndex {
     Write-Host "  Reading branch tree as raw Git bytes for $SourceRef ($sourceCommit)..." -ForegroundColor Cyan
     $treeBytes = Invoke-GitRawBytes -WorkingDirectory $WorktreePath -Arguments ("ls-tree -r -z --full-tree " + $SourceRef)
 
-    $excludedStream = New-Object System.IO.MemoryStream
     $entryCount = 0
     $includedCount = 0
     $includedExamples = New-Object System.Collections.Generic.List[string]
@@ -515,10 +514,7 @@ function Set-SparseWorktreeIndex {
                     $includedExamples.Add($path)
                 }
             }
-            else {
-                $excludedStream.Write($pathBytes, 0, $pathBytes.Length)
-                $excludedStream.WriteByte(0)
-            }
+
         }
 
         $recordStart = $cursor + 1
@@ -528,11 +524,7 @@ function Set-SparseWorktreeIndex {
         throw "The selected branch returned an empty Git tree."
     }
 
-    $excludedBytes = $excludedStream.ToArray()
-    $excludedCount = 0
-    foreach ($value in $excludedBytes) {
-        if ($value -eq 0) { $excludedCount++ }
-    }
+    $excludedCount = $entryCount - $includedCount
 
     Write-Host "  Prepared $entryCount index entries; $includedCount selected, $excludedCount excluded." -ForegroundColor Cyan
     Write-Host ("  Selected examples: " + ($includedExamples -join ", ")) -ForegroundColor DarkGray
@@ -544,29 +536,62 @@ function Set-SparseWorktreeIndex {
     Write-Host "  Loading the original NUL-safe Git tree into the index..." -ForegroundColor Cyan
     Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --index-info" -Bytes $treeBytes
 
-    if ($excludedCount -gt 0) {
-        Write-Host "  Marking excluded archive entries skip-worktree using raw path bytes..." -ForegroundColor Cyan
-        Invoke-GitBytesInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --skip-worktree --stdin" -Bytes $excludedBytes
-    }
+    # Let Git apply its own sparse-checkout rules to the complete index. This
+    # avoids a second hand-built path list and preserves raw path handling for
+    # historical archive entries that cannot be materialized on Windows.
+    Write-Host "  Reapplying Git's non-cone sparse-checkout rules..." -ForegroundColor Cyan
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("sparse-checkout", "reapply", "--no-cone") | Out-Null
 
-    $indexFlagBytes = Invoke-GitRawBytes -WorkingDirectory $WorktreePath -Arguments "ls-files -v -z"
+    # Use -t rather than -v: -v lowercases assume-unchanged entries, which is
+    # a different index bit. -t reports the skip-worktree tag directly.
+    $indexFlagBytes = Invoke-GitRawBytes -WorkingDirectory $WorktreePath -Arguments "ls-files -t -z"
     $skipWorktreeCount = 0
+    $indexedEntryCount = 0
+    $flagCounts = @{}
+    $nonSkipExamples = New-Object System.Collections.Generic.List[string]
     $flagRecordStart = 0
     for ($cursor = 0; $cursor -le $indexFlagBytes.Length; $cursor++) {
         if ($cursor -lt $indexFlagBytes.Length -and $indexFlagBytes[$cursor] -ne 0) {
             continue
         }
 
-        if (($cursor - $flagRecordStart) -ge 2 -and
-            $indexFlagBytes[$flagRecordStart] -eq 83 -and
-            $indexFlagBytes[$flagRecordStart + 1] -eq 32) {
-            $skipWorktreeCount++
+        $recordLength = $cursor - $flagRecordStart
+        if ($recordLength -gt 0) {
+            if ($recordLength -lt 3 -or $indexFlagBytes[$flagRecordStart + 1] -ne 32) {
+                throw "Unexpected git ls-files -t record while verifying sparse index flags."
+            }
+
+            $tag = [string][char]$indexFlagBytes[$flagRecordStart]
+            if (-not $flagCounts.ContainsKey($tag)) { $flagCounts[$tag] = 0 }
+            $flagCounts[$tag]++
+            $indexedEntryCount++
+
+            if ($tag -eq "S") {
+                $skipWorktreeCount++
+            }
+            elseif ($nonSkipExamples.Count -lt 8) {
+                $pathLength = $recordLength - 2
+                $statusPathBytes = New-Object byte[] $pathLength
+                [Array]::Copy($indexFlagBytes, $flagRecordStart + 2, $statusPathBytes, 0, $pathLength)
+                $statusPath = $utf8.GetString($statusPathBytes)
+                $pathHex = [System.BitConverter]::ToString($statusPathBytes)
+                $nonSkipExamples.Add("$tag " + (ConvertTo-Json -InputObject $statusPath -Compress) + " [path-bytes=$pathHex]")
+            }
         }
+
         $flagRecordStart = $cursor + 1
     }
 
+    $flagSummary = @($flagCounts.Keys | Sort-Object | ForEach-Object { "$_=$($flagCounts[$_])" }) -join ", "
+    Write-Host "  Git index flags: $flagSummary" -ForegroundColor DarkGray
+
+    if ($indexedEntryCount -ne $entryCount) {
+        throw "Git reports $indexedEntryCount index entries after loading $entryCount tree entries. Refusing to materialize an incomplete sparse worktree."
+    }
+
     if ($skipWorktreeCount -ne $excludedCount) {
-        throw "Expected $excludedCount skip-worktree entries, but Git reports $skipWorktreeCount. Refusing to materialize an incomplete sparse worktree."
+        $sampleSummary = if ($nonSkipExamples.Count -gt 0) { $nonSkipExamples -join "; " } else { "<none>" }
+        throw "Expected $excludedCount skip-worktree entries, but Git reports $skipWorktreeCount. Index entries=$indexedEntryCount; flags=[$flagSummary]; non-skip samples=$sampleSummary. Refusing to materialize an incomplete sparse worktree."
     }
     Write-Host "  Verified $skipWorktreeCount skip-worktree flags." -ForegroundColor Cyan
 
