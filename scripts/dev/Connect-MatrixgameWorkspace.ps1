@@ -130,8 +130,15 @@ $targets = @(
         Branch = "feature/boulderdash-worldsnapshot-exporter-2026-12-01"
         SparsePaths = @(
             "/MatrixgameBoulderDash.java",
-            "/src/boulderdash/",
-            "/tests/boulderdash/",
+            "/src/boulderdash/BoulderDashWorldSnapshotExporter.java",
+            "/src/boulderdash/LevelDefinition.java",
+            "/src/boulderdash/LevelEditorPanel.java",
+            "/tests/boulderdash/BoulderDashLevelIntegrationSelfTest.java",
+            "/tests/boulderdash/BoulderDashMouseEditorSelfTest.java",
+            "/tests/boulderdash/BoulderDashWorldSnapshotExporterSelfTest.java",
+            "/tests/boulderdash/LevelDefinitionSelfTest.java",
+            "/tests/boulderdash/MatrixgameBoulderDashSelfTest.java",
+            "/docs/BOULDERDASH_LEVEL_JSON_V1.md",
             "/.github/workflows/boulderdash-worldsnapshot.yml"
         )
     },
@@ -152,7 +159,16 @@ $targets = @(
         DisplayName = "03 Forecast Ledger Backtest"
         Branch = "feature/rolling-origin-backtest-2026-12-06"
         SparsePaths = @(
-            "/modules/forecast-ledger-core/",
+            "/modules/forecast-ledger-core/README.md",
+            "/modules/forecast-ledger-core/docs/ARCHITECTURE.md",
+            "/modules/forecast-ledger-core/docs/ROLLING_ORIGIN_BACKTEST.md",
+            "/modules/forecast-ledger-core/examples/forecast-ledger-synthetic-v0.1.json",
+            "/modules/forecast-ledger-core/schemas/forecast-ledger-v0.1.schema.json",
+            "/modules/forecast-ledger-core/src/matrixgame/forecast/ForecastLedgerCore.java",
+            "/modules/forecast-ledger-core/src/matrixgame/forecast/RollingOriginBacktestRunner.java",
+            "/modules/forecast-ledger-core/tests/matrixgame/forecast/ForecastLedgerSelfTest.java",
+            "/modules/forecast-ledger-core/tests/matrixgame/forecast/RollingOriginBacktestSelfTest.java",
+            "/modules/forecast-ledger-core/tests/validate_fixture.py",
             "/.github/workflows/forecast-ledger-core.yml"
         )
     },
