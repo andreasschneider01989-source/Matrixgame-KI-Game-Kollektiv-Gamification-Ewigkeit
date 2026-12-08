@@ -91,7 +91,7 @@ Then run the workspace connector from the repository root. This keeps the bootst
 
 ## 1.2 Windows-compatible project worktrees
 
-The connector uses **non-cone sparse-checkout** for the bootstrap checkout and each linked project. Only explicitly listed source, test, schema, documentation and workflow paths are checked out. The bootstrap checkout has its own small path list; each project worktree uses the corresponding manifest in the setup script.
+The connector uses **non-cone sparse-checkout** for the bootstrap checkout and each linked project. It deliberately avoids a normal full-tree checkout on Windows: it populates the Git index, reapplies skip-worktree markers, and materializes only the selected index entries. This keeps each folder a real Git worktree while excluded historical paths remain in GitHub and are not written to the Windows filesystem. Only explicitly listed source, test, schema, documentation and workflow paths are checked out. The bootstrap checkout has its own small path list; each project worktree uses the corresponding manifest in the setup script.
 
 The historical archive remains public and unchanged in GitHub; it is simply not materialized inside unrelated local project worktrees. Cone mode is deliberately disabled because it may include unrelated files at the repository root.
 
@@ -106,7 +106,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\dev\Test-Connect-MatrixgameWorkspace.ps1
 ~~~
 
-The test runs the bootstrap twice with the SkipOpen option, then verifies the generated five-folder workspace, the four registered sparse worktrees, their dedicated local branches, matching upstreams, project-specific sparse paths, and repository-local Git excludes shared by the linked worktrees. It deliberately does not remove existing worktrees or inspect unrelated folders. The same test runs in the Windows GitHub Actions workflow ide-workspace-bridge.yml.
+The test runs the bootstrap twice with the SkipOpen option, then verifies the generated five-folder workspace, the four registered sparse worktrees, their dedicated local branches, matching upstreams, project-specific sparse paths, materialized files, clean tracked worktrees, and repository-local Git excludes shared by the linked worktrees. It deliberately does not remove existing worktrees or inspect unrelated folders. The same test runs in the Windows GitHub Actions workflow ide-workspace-bridge.yml.
 
 A successful headless setup test does not prove that VS Code, Eclipse, Java extensions, or Mistral Vibe launch correctly on an individual desktop. Those remain manual GUI checks.
 
