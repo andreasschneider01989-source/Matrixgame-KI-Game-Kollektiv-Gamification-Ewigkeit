@@ -171,7 +171,9 @@ $targets = @(
             "/.github/workflows/infinity-canvas-mvp.yml"
         )
     }
-)$parentDirectory = Split-Path -Parent $repoRoot
+)
+
+$parentDirectory = Split-Path -Parent $repoRoot
 $worktreeRoot = Join-Path $parentDirectory "Matrixgame-Workspaces"
 $publicReadUrl = "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit.git"
 
