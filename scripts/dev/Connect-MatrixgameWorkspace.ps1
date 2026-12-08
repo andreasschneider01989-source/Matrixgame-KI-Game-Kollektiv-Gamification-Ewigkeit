@@ -499,6 +499,7 @@ $workspaceFolders.Add(@{ path = "."; name = "00 Matrixgame Main" })
 foreach ($target in $targets) {
     $destination = Join-Path $worktreeRoot $target.Folder
     $localBranch = "workspace/$($target.Id)"
+    $remoteRef = "refs/remotes/origin/$($target.Branch)"
     $expectedUpstream = "origin/$($target.Branch)"
     $registeredWorktrees = Get-WorktreeEntries -WorkingDirectory $repoRoot
 
