@@ -81,7 +81,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\dev\Test-Connect-MatrixgameWorkspace.ps1
 ~~~
 
-The test runs the bootstrap twice with the SkipOpen option, then verifies the generated five-folder workspace, the four registered worktrees, their dedicated local branches, matching upstreams, and worktree-local Git excludes. It deliberately does not remove existing worktrees or inspect unrelated folders. The same test runs in the Windows GitHub Actions workflow ide-workspace-bridge.yml.
+The test runs the bootstrap twice with the SkipOpen option, then verifies the generated five-folder workspace, the four registered worktrees, their dedicated local branches, matching upstreams, and repository-local Git excludes shared by the linked worktrees. It deliberately does not remove existing worktrees or inspect unrelated folders. The same test runs in the Windows GitHub Actions workflow ide-workspace-bridge.yml.
 
 A successful headless setup test does not prove that VS Code, Eclipse, Java extensions, or Mistral Vibe launch correctly on an individual desktop. Those remain manual GUI checks.
 
