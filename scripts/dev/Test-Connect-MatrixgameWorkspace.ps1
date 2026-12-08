@@ -39,28 +39,50 @@ $targets = @(
         Folder = "BoulderDash-WorldSnapshot"
         DisplayName = "01 BoulderDash WorldSnapshot"
         Branch = "feature/boulderdash-worldsnapshot-exporter-2026-12-01"
+        SparsePaths = @(
+            "/MatrixgameBoulderDash.java",
+            "/src/boulderdash/",
+            "/tests/boulderdash/",
+            "/.github/workflows/boulderdash-worldsnapshot.yml"
+        )
     },
     [pscustomobject]@{
         Id = "infinity-canvas-boulderdash"
         Folder = "InfinityCanvas-BoulderDash"
         DisplayName = "02 Infinity Canvas BoulderDash"
         Branch = "feature/infinity-canvas-boulderdash-grid-view-2026-12-01"
+        SparsePaths = @(
+            "/apps/infinity-canvas-mvp/",
+            "/schemas/",
+            "/.github/workflows/infinity-canvas-worldsnapshot.yml"
+        )
     },
     [pscustomobject]@{
         Id = "forecast-ledger-backtest"
         Folder = "ForecastLedger-RollingOrigin"
         DisplayName = "03 Forecast Ledger Backtest"
         Branch = "feature/rolling-origin-backtest-2026-12-06"
+        SparsePaths = @(
+            "/modules/forecast-ledger-core/",
+            "/.github/workflows/forecast-ledger-core.yml"
+        )
     },
     [pscustomobject]@{
         Id = "causal-engine-canvas"
         Folder = "CausalEngine-Canvas"
         DisplayName = "04 Causal Engine and Canvas"
         Branch = "feature/infinity-canvas-causal-graph-2026-12-03"
+        SparsePaths = @(
+            "/apps/infinity-canvas-mvp/",
+            "/schemas/",
+            "/docs/CAUSAL_GRAPH_ADAPTER_v0.1.md",
+            "/docs/CAUSAL_GRAPH_VIEW_v0.1.md",
+            "/docs/CAUSAL_STATE_ENGINE_v0.1.md",
+            "/.github/workflows/formula-contract-validation.yml",
+            "/.github/workflows/infinity-canvas-mvp.yml"
+        )
     }
-)
-
-function Assert-WorkspaceState {
+)function Assert-WorkspaceState {
     if (-not (Test-Path -LiteralPath $workspaceFile -PathType Leaf)) {
         throw "Expected workspace file was not created: $workspaceFile"
     }
@@ -101,6 +123,22 @@ function Assert-WorkspaceState {
         })
         if ($matchingPaths.Count -eq 0) {
             throw "Git does not list this destination as a registered worktree: $destination"
+        }
+
+        $actualSparsePaths = @(Invoke-GitCheck -WorkingDirectory $destination -Arguments @("sparse-checkout", "list") |
+            ForEach-Object { ([string]$_).Trim() } |
+            Where-Object { $_.Length -gt 0 })
+        $expectedSparsePaths = @($target.SparsePaths | ForEach-Object { ([string]$_).Trim() })
+        $sparseDifferences = Compare-Object -ReferenceObject @($expectedSparsePaths | Sort-Object) -DifferenceObject @($actualSparsePaths | Sort-Object)
+        if ($null -ne $sparseDifferences) {
+            throw "Unexpected sparse-checkout paths in $($target.Folder)."
+        }
+
+        $sparseEnabled = Invoke-GitCheck -WorkingDirectory $destination -Arguments @("config", "--bool", "--get", "core.sparseCheckout")
+        $coneEnabled = Invoke-GitCheck -WorkingDirectory $destination -Arguments @("config", "--bool", "--get", "core.sparseCheckoutCone")
+        if (([string]($sparseEnabled | Select-Object -First 1)).Trim() -ne "true" -or
+            ([string]($coneEnabled | Select-Object -First 1)).Trim() -ne "false") {
+            throw "Expected non-cone sparse-checkout in $($target.Folder)."
         }
 
         $actualBranch = Invoke-GitCheck -WorkingDirectory $destination -Arguments @("branch", "--show-current")
@@ -147,8 +185,8 @@ Assert-WorkspaceState
 
 Write-Host ""
 Write-Host "Workspace bridge checks passed:" -ForegroundColor Green
-Write-Host "- Four expected worktrees are registered on their dedicated local branches."
-Write-Host "- Every worktree tracks its matching public feature branch."
+Write-Host "- Four project worktrees are registered on dedicated local branches with explicit sparse-checkout scopes."
+Write-Host "- Every worktree tracks its matching public feature branch without checking out the historical archive."
 Write-Host "- The generated multi-root workspace contains all five folders."
-Write-Host "- One repository-local exclude list is shared by linked worktrees without duplicate entries."
+Write-Host "- Non-cone sparse-checkout patterns match the project manifest; repository-local excludes are shared without duplicates."
 Write-Host "- A second bootstrap run preserves the expected state."
