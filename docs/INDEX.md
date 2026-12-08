@@ -12,6 +12,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Laufende Entwicklung und Kontinuität
 
 - [Development Orchestration & Continuity](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — lebender Arbeitsplan für menschliche und KI-Entwicklungssitzungen: Lesereihenfolge, Prioritäten, PR-Abhängigkeiten, Definition of Done und Fortschrittsprotokoll.
+- [Matrixgame Implementation Roadmap (2026-12-08)](MATRIXGAME_IMPLEMENTATION_ROADMAP_2026-12-08.md) — kuratierte Quellensynthese, Live-Status, Prioritäten und überprüfbare Meilensteine.
+- [BoulderDash Rolling Rock Rules v0.1](BOULDERDASH_ROLLING_ROCK_RULES_SPEC_v0.1.md) — vorgeschlagene Felsphysik und deterministisches Rätsel-Fixture.
+- [BoulderDash Agent Benchmark v0.1](BOULDERDASH_AGENT_BENCHMARK_SPEC_v0.1.md) — gemeinsamer Agentenvertrag und Vergleich von Such-/Lernstrategien.
+- [AI Collaboration Protocol v0.1](AI_COLLABORATION_PROTOCOL_v0.1.md) — Rollen, Evidenzstatus, Artefaktaustausch und Review-Gates.
 
 ## Architektur und Zusammenarbeit
 
