@@ -126,7 +126,7 @@ function Assert-WorkspaceState {
         }
         $excludePath = [System.IO.Path]::GetFullPath($excludePath)
         if (-not (Test-Path -LiteralPath $excludePath -PathType Leaf)) {
-            throw "Worktree-local Git exclude file is missing: $excludePath"
+            throw "Repository-local Git exclude file is missing: $excludePath"
         }
         $excludeLines = @(Get-Content -LiteralPath $excludePath)
         foreach ($pattern in @("**/.project", "**/.classpath", "**/.settings/", "**/build/", "**/target/", "**/__pycache__/", "**/node_modules/")) {
