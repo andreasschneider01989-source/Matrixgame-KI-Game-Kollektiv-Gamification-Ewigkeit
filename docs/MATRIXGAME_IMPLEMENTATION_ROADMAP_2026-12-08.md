@@ -122,22 +122,22 @@ The journal is a valuable historical source for the broad mission: fundamental c
 
 ### Workspace bridge: PR #222
 
-PR [#222 — Eclipse and VS Code workspace bridge](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/222) is open, Draft, not merged and based on main. Its latest verified head is `6eb6fdc4584224cade7c391aad08af3024ac5217`.
+PR [#222 — Eclipse and VS Code workspace bridge](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/222) remains open, Draft, not merged and based on main.
 
-The latest Windows smoke test failed in the sparse-index verification step:
+**Windows CI PASS:** [IDE Workspace Bridge — run #58](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48054646201).
 
-- 601 tracked entries were read.
-- 11 project files were selected.
-- 590 entries were expected to be excluded.
-- Git reported 550 uppercase `S` skip-worktree records.
-- The script stopped safely rather than materializing an incomplete worktree.
+| Worktree | Index entries | Selected | skip-worktree |
+|---|---:|---:|---:|
+| BoulderDash WorldSnapshot | 601 | 11 | 590 |
+| Infinity Canvas BoulderDash | 528 | 12 | 516 |
+| Forecast Ledger Backtest | 588 | 11 | 577 |
+| Causal Engine and Canvas | 587 | 63 | 524 |
 
-PowerShell syntax parsing passed. A separate Python workflow passed, but that is not evidence that the Windows workspace smoke test passed.
+PowerShell parsing, first bootstrap, all four index/materialization checks, clean tracked worktrees and the second idempotency bootstrap passed. The second pass kept all four verified worktrees unchanged. Manual Eclipse/VS Code GUI validation on the user's desktop remains pending.
 
-Next diagnostic: count and inspect every `git ls-files -v -z` status letter, including lowercase entries, and list representative paths that are not reported as uppercase `S`. Do not change the expected count or weaken the safety check before understanding the mismatch.
+The Windows-compatible index path uses git read-tree without worktree update, a one-command core.protectNTFS=false override for index-only operations, NUL-delimited raw-byte skip-worktree marking, full index/flag verification and normal NTFS-protected checkout of explicitly selected files. The override is not persisted in Git configuration.
 
-Windows run: [48030006129](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48030006129).  
-Separate Python workflow: [48030017178](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48030017178).
+Earlier failing diagnostic runs remain in Actions history. Run #58 is the verified green result for this state.
 
 ### Existing building blocks
 
