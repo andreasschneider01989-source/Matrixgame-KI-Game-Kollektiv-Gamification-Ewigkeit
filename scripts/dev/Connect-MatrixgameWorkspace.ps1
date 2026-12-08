@@ -265,7 +265,14 @@ function Initialize-SparseWorktree {
 
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("sparse-checkout", "init", "--no-cone") | Out-Null
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments (@("sparse-checkout", "set", "--no-cone") + [string[]]$Target.SparsePaths) | Out-Null
-    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("checkout", "--force", $LocalBranch) | Out-Null
+
+    # On Windows, git checkout can reject invalid names from excluded historical
+    # paths. Populate the index without checking out the tree, reapply sparse
+    # skip-worktree bits, and materialize only the selected index entries.
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("read-tree", $LocalBranch) | Out-Null
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("sparse-checkout", "reapply") | Out-Null
+    Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("checkout-index", "--all", "--force") | Out-Null
+
     Assert-SparseCheckout -WorktreePath $WorktreePath -Target $Target
 }
 
