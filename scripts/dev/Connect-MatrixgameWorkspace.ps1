@@ -293,8 +293,17 @@ function Invoke-GitTextInput {
     }
 
     $stderrTask = $process.StandardError.ReadToEndAsync()
-    $process.StandardInput.Write($TextInput)
-    $process.StandardInput.Close()
+    $inputWriteError = $null
+    try {
+        $process.StandardInput.Write($TextInput)
+    }
+    catch {
+        $inputWriteError = $_.Exception.Message
+    }
+    finally {
+        try { $process.StandardInput.Close() } catch { }
+    }
+
     if (-not $process.WaitForExit(120000)) {
         $process.Kill()
         throw "Git command timed out after 120 seconds: $Arguments"
@@ -304,7 +313,13 @@ function Invoke-GitTextInput {
 
     if ($process.ExitCode -ne 0) {
         throw ("Git command failed in " + $WorkingDirectory + ": git " + $Arguments +
-            [Environment]::NewLine + $stderr)
+            [Environment]::NewLine + $stderr +
+            [Environment]::NewLine + "Standard input status: " + $inputWriteError)
+    }
+
+    if ($null -ne $inputWriteError) {
+        throw ("Could not send input to Git command: " + $Arguments +
+            [Environment]::NewLine + $inputWriteError)
     }
 }
 
@@ -387,7 +402,7 @@ function Set-SparseWorktreeIndex {
 
     if ($excludedPaths.Length -gt 0) {
         Write-Host "  Marking excluded archive entries skip-worktree..." -ForegroundColor Cyan
-        Invoke-GitTextInput -WorkingDirectory $WorktreePath -Arguments "update-index --skip-worktree --stdin -z" -TextInput $excludedPaths.ToString()
+        Invoke-GitTextInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --skip-worktree --stdin" -TextInput $excludedPaths.ToString()
     }
 
     Write-Host "  Materializing selected project files..." -ForegroundColor Cyan
