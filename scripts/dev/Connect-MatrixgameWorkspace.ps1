@@ -386,7 +386,7 @@ function Set-SparseWorktreeIndex {
     $treeOutput = Invoke-GitRawOutput -WorkingDirectory $WorktreePath -Arguments ("ls-tree -r -z --full-tree " + $SourceRef)
 
     $indexInfo = New-Object System.Text.StringBuilder
-    $excludedPaths = New-Object System.Text.StringBuilder
+    $excludedPaths = New-Object System.Collections.Generic.List[string]
     $entryCount = 0
     $includedCount = 0
     $includedExamples = New-Object System.Collections.Generic.List[string]
@@ -420,7 +420,7 @@ function Set-SparseWorktreeIndex {
             }
         }
         else {
-            [void]$excludedPaths.Append($path).Append([char]0)
+            $excludedPaths.Add($path)
         }
     }
 
@@ -428,7 +428,7 @@ function Set-SparseWorktreeIndex {
         throw "The selected branch returned an empty Git tree."
     }
 
-    $excludedCount = @($excludedPaths.ToString() -split [char]0 | Where-Object { -not [string]::IsNullOrEmpty($_) }).Count
+    $excludedCount = $excludedPaths.Count
     Write-Host "  Prepared $entryCount index entries; $includedCount selected, $excludedCount excluded." -ForegroundColor Cyan
     Write-Host ("  Selected examples: " + ($includedExamples -join ", ")) -ForegroundColor DarkGray
     if ($includedCount -eq 0) {
@@ -439,10 +439,27 @@ function Set-SparseWorktreeIndex {
     Write-Host "  Loading the NUL-safe Git index..." -ForegroundColor Cyan
     Invoke-GitTextInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --index-info" -TextInput $indexInfo.ToString()
 
-    if ($excludedPaths.Length -gt 0) {
-        Write-Host "  Marking excluded archive entries skip-worktree..." -ForegroundColor Cyan
-        Invoke-GitTextInput -WorkingDirectory $WorktreePath -Arguments "update-index -z --skip-worktree --stdin" -TextInput $excludedPaths.ToString()
+    if ($excludedPaths.Count -gt 0) {
+        Write-Host "  Marking excluded archive entries skip-worktree in safe argument batches..." -ForegroundColor Cyan
+        $batchSize = 32
+        for ($offset = 0; $offset -lt $excludedPaths.Count; $offset += $batchSize) {
+            $take = [Math]::Min($batchSize, $excludedPaths.Count - $offset)
+            $batch = [string[]]$excludedPaths.GetRange($offset, $take)
+            Invoke-Git -WorkingDirectory $WorktreePath -Arguments (@("update-index", "--skip-worktree", "--") + $batch) | Out-Null
+        }
     }
+
+    $indexFlagOutput = Invoke-GitRawOutput -WorkingDirectory $WorktreePath -Arguments "ls-files -v -z"
+    $skipWorktreeCount = 0
+    foreach ($record in ($indexFlagOutput -split [char]0)) {
+        if ($record.StartsWith("S ", [System.StringComparison]::Ordinal)) {
+            $skipWorktreeCount++
+        }
+    }
+    if ($skipWorktreeCount -ne $excludedCount) {
+        throw "Expected $excludedCount skip-worktree entries, but Git reports $skipWorktreeCount. Refusing to materialize an incomplete sparse worktree."
+    }
+    Write-Host "  Verified $skipWorktreeCount skip-worktree flags." -ForegroundColor Cyan
 
     Write-Host "  Materializing selected project files..." -ForegroundColor Cyan
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("checkout-index", "--all", "--force") | Out-Null
