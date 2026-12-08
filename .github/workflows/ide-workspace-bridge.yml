@@ -30,6 +30,18 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/workflows/ide-workspace-bridge.yml
+            /.vibe/README.md
+            /.vibe/config.toml
+            /.vscode/extensions.json
+            /.vscode/tasks.json
+            /docs/IDE_WORKSPACE_BRIDGE.md
+            /scripts/dev/Connect-MatrixgameWorkspace.ps1
+            /scripts/dev/Test-BoulderDashWorldSnapshot.ps1
+            /scripts/dev/Test-Connect-MatrixgameWorkspace.ps1
 
       - name: Parse PowerShell scripts
         shell: pwsh
