@@ -13,6 +13,9 @@ This repository is an evolving collection of Matrixgame / Collective AI Game con
 ## Development continuity
 
 - [Development Orchestration & Continuity](docs/DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md): read this first when continuing implementation; it contains the session-start protocol, verified task sequence, dependency checks, and next-step policy.
+- [Implementation roadmap](docs/MATRIXGAME_IMPLEMENTATION_ROADMAP_2026-12-08.md): current evidence-aware priorities and milestones.
+- [BoulderDash rolling-rock rules](docs/BOULDERDASH_ROLLING_ROCK_RULES_SPEC_v0.1.md) and [agent benchmark](docs/BOULDERDASH_AGENT_BENCHMARK_SPEC_v0.1.md): the next game-engine and agent work.
+- [AI collaboration protocol](docs/AI_COLLABORATION_PROTOCOL_v0.1.md): a contribution path for humans and AI systems.
 
 ## Selected concrete artifacts
 
