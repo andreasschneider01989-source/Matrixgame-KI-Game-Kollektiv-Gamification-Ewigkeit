@@ -368,6 +368,7 @@ function Set-SparseWorktreeIndex {
     param(
         [Parameter(Mandatory = $true)][string]$WorktreePath,
         [Parameter(Mandatory = $true)][string]$LocalBranch,
+        [Parameter(Mandatory = $true)][string]$SourceRef,
         [Parameter(Mandatory = $true)][string[]]$SparsePaths
     )
 
@@ -375,8 +376,14 @@ function Set-SparseWorktreeIndex {
     # a filename anywhere in the excluded archive, even when it is sparse.
     # ls-tree -z provides NUL-safe paths; update-index --index-info records the
     # full tree without touching the filesystem.
-    Write-Host "  Reading branch tree for $LocalBranch..." -ForegroundColor Cyan
-    $treeOutput = Invoke-GitRawOutput -WorkingDirectory $WorktreePath -Arguments ("ls-tree -r -z --full-tree " + $LocalBranch)
+    $localCommit = ([string](Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("rev-parse", $LocalBranch) | Select-Object -First 1)).Trim()
+    $sourceCommit = ([string](Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("rev-parse", $SourceRef) | Select-Object -First 1)).Trim()
+    if ($localCommit -ne $sourceCommit) {
+        throw "Local branch $LocalBranch does not point to source ref $SourceRef. Local=$localCommit Source=$sourceCommit"
+    }
+
+    Write-Host "  Reading branch tree for $SourceRef ($sourceCommit)..." -ForegroundColor Cyan
+    $treeOutput = Invoke-GitRawOutput -WorkingDirectory $WorktreePath -Arguments ("ls-tree -r -z --full-tree " + $SourceRef)
 
     $indexInfo = New-Object System.Text.StringBuilder
     $excludedPaths = New-Object System.Text.StringBuilder
@@ -480,7 +487,8 @@ function Initialize-SparseWorktree {
 
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments @("sparse-checkout", "init", "--no-cone") | Out-Null
     Invoke-Git -WorkingDirectory $WorktreePath -Arguments (@("sparse-checkout", "set", "--no-cone") + [string[]]$Target.SparsePaths) | Out-Null
-    Set-SparseWorktreeIndex -WorktreePath $WorktreePath -LocalBranch $LocalBranch -SparsePaths ([string[]]$Target.SparsePaths)
+    $sourceRef = "origin/$($Target.Branch)"
+    Set-SparseWorktreeIndex -WorktreePath $WorktreePath -LocalBranch $LocalBranch -SourceRef $sourceRef -SparsePaths ([string[]]$Target.SparsePaths)
 
     Assert-SparseCheckout -WorktreePath $WorktreePath -Target $Target
 }
