@@ -147,6 +147,16 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 - Live dependency check on 2026-12-10: PRs #168 and #172–#175 remain open drafts in their stacked foundation chain; PR #177 remains an open draft stacked on #175. The latest #177 issue comment says the manual browser smoke test is still outstanding. Issues #176, #178 and #179 remain open. Reported CI results in PR descriptions are not a substitute for rechecking current workflow runs.
 - **Next sequence remains unchanged:** resolve/review the P0 dependency chain in topological order; complete the #177 browser smoke test and integration; then #178 (P2) and #179 (P3). Issue #233 remains P5 and should not jump ahead of those foundations.
 
+### 2026-12-10 — Human+ / neurotechnology research integrated
+
+- Added research note research/MATRIXGAME_HUMAN_PLUS_NEUROTECH_AND_GENOME_GOVERNANCE_2026-12-10.md to the existing Human Flourishing ohne Zwang track on branch docs/virome-research-quest-2026-12-10.
+- Registered [issue #235 — rights-preserving Human+ roadmap](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/235) and added Quest 8 to the existing Learning Quests catalogue.
+- Linked the note from README.md, docs/INDEX.md and the existing research/MATRIXGAME_PARADISE_WITHOUT_COERCION_2026-11-07.md umbrella document.
+- Source check: the supplied transcript documents a virtual-hand BCI training task and a future robotic-arm goal. TUM reports four intracortical arrays / 256 electrodes in a summer-2025 operation; this is a research case, not evidence of general thought-reading, restored walking/vision or population-ready enhancement.
+- Governance check: the Deutscher Ethikrat neurotechnology statement remains listed as “In Bearbeitung”; UNESCO's neurotechnology recommendation was adopted 2025-11-11; WHO genome-editing recommendations (2021) distinguish somatic and heritable governance questions.
+- First practical Human+ prototype remains software-only and non-invasive: accessible speech, captions, translation and user-controlled interfaces, with no neural data collection.
+- Issue #235 remains P5. Do not displace the P0 dependency chain, P1 causal Canvas browser test/integration, or P2/P3 UI sequence.
+
 ### Update template
 
 For each later session append:
