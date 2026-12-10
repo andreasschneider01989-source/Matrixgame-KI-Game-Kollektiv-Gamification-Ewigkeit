@@ -39,6 +39,7 @@ import java.nio.file.Files;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.List;
 import java.util.Queue;
 
@@ -63,6 +64,7 @@ public final class MatrixgameGridLab extends JFrame {
     private final JLabel hintLabel = new JLabel("Editor: Werkzeug wählen und Felder anklicken. Spiel: Pfeile/WASD.");
     private final JTextArea inspector = new JTextArea();
     private final Timer agentTimer;
+    private final transient GridHistory history = new GridHistory();
     private Tile brush = Tile.DIRT;
     private boolean editorMode = true;
     private int selectedX = -1;
@@ -100,6 +102,13 @@ public final class MatrixgameGridLab extends JFrame {
         load.addActionListener(e -> loadLevel());
         JMenuItem reset = new JMenuItem("Standardlevel zurücksetzen");
         reset.addActionListener(e -> resetLevel());
+        JMenu edit = new JMenu("Bearbeiten");
+        JMenuItem undo = new JMenuItem("Rückgängig");
+        undo.addActionListener(e -> undoEdit());
+        JMenuItem redo = new JMenuItem("Wiederholen");
+        redo.addActionListener(e -> redoEdit());
+        edit.add(undo);
+        edit.add(redo);
         JMenuItem exit = new JMenuItem("Beenden");
         exit.addActionListener(e -> dispose());
         file.add(save);
@@ -109,6 +118,7 @@ public final class MatrixgameGridLab extends JFrame {
         file.addSeparator();
         file.add(exit);
         bar.add(file);
+        bar.add(edit);
 
         JMenu help = new JMenu("Hilfe");
         JMenuItem controls = new JMenuItem("Steuerung und Spielregeln");
@@ -140,6 +150,8 @@ public final class MatrixgameGridLab extends JFrame {
         actions.add(button("Speichern", e -> saveLevel()));
         actions.add(button("Laden", e -> loadLevel()));
         actions.add(button("Reset", e -> resetLevel()));
+        actions.add(button("↶ Undo", e -> undoEdit()));
+        actions.add(button("↷ Redo", e -> redoEdit()));
         actions.add(button("Ziel −", e -> adjustGemTarget(-1)));
         actions.add(button("Ziel +", e -> adjustGemTarget(1)));
         actions.add(button("Agent: Schritt", e -> runAgentStep()));
@@ -200,6 +212,8 @@ public final class MatrixgameGridLab extends JFrame {
         bind("R", "restart", this::resetLevel);
         bind("E", "editor", () -> setEditorMode(!editorMode));
         bind("ESCAPE", "stop-agent", () -> agentTimer.stop());
+        bind("control Z", "undo-edit", this::undoEdit);
+        bind("control Y", "redo-edit", this::redoEdit);
     }
 
     private void bind(String key, String name, Runnable action) {
@@ -247,8 +261,41 @@ public final class MatrixgameGridLab extends JFrame {
 
     private void adjustGemTarget(int delta) {
         int next = Math.max(1, Math.min(model.width * model.height, model.gemTarget + delta));
+        if (next == model.gemTarget) return;
+        GridModel before = model.snapshot();
         model.gemTarget = next;
         model.message = "Kristallziel auf " + next + " gesetzt.";
+        history.commit(before, model);
+        refreshAll();
+    }
+
+    private void undoEdit() {
+        agentTimer.stop();
+        GridModel previous = history.undo(model);
+        if (previous == null) {
+            hintLabel.setText("Nichts zum Rückgängigmachen vorhanden.");
+            return;
+        }
+        model = previous;
+        selectedX = -1;
+        selectedY = -1;
+        model.message = "Letzte Editor-Aktion rückgängig gemacht.";
+        hintLabel.setText("Undo: Der vorherige Levelzustand wurde wiederhergestellt.");
+        refreshAll();
+    }
+
+    private void redoEdit() {
+        agentTimer.stop();
+        GridModel next = history.redo(model);
+        if (next == null) {
+            hintLabel.setText("Nichts zum Wiederholen vorhanden.");
+            return;
+        }
+        model = next;
+        selectedX = -1;
+        selectedY = -1;
+        model.message = "Editor-Aktion wiederhergestellt.";
+        hintLabel.setText("Redo: Die Änderung wurde erneut angewendet.");
         refreshAll();
     }
 
@@ -265,7 +312,9 @@ public final class MatrixgameGridLab extends JFrame {
 
     private void resetLevel() {
         agentTimer.stop();
+        GridModel before = model.snapshot();
         model = GridModel.createDefault();
+        history.commit(before, model);
         selectedX = -1;
         selectedY = -1;
         refreshAll();
@@ -299,7 +348,9 @@ public final class MatrixgameGridLab extends JFrame {
             String content = new String(Files.readAllBytes(chooser.getSelectedFile().toPath()), StandardCharsets.UTF_8);
             GridModel loaded = GridModel.decode(content);
             agentTimer.stop();
+            GridModel before = model.snapshot();
             model = loaded;
+            history.commit(before, model);
             setEditorMode(true);
             hintLabel.setText("Level geladen: " + chooser.getSelectedFile().getName());
             refreshAll();
@@ -323,6 +374,11 @@ public final class MatrixgameGridLab extends JFrame {
         private int dragX;
         private int dragY;
         private boolean dragging;
+        private boolean paintDragging;
+        private boolean strokeChanged;
+        private transient GridModel strokeSnapshot;
+        private int lastPaintX = -1;
+        private int lastPaintY = -1;
 
         BoardPanel() {
             setBackground(new Color(24, 29, 34));
@@ -336,15 +392,18 @@ public final class MatrixgameGridLab extends JFrame {
                         requestFocusInWindow();
                         Point cell = screenToCell(e.getX(), e.getY());
                         if (cell != null) {
-                            selectedX = cell.x; selectedY = cell.y;
                             if (editorMode) {
-                                if (model.setTile(cell.x, cell.y, brush)) {
-                                    model.message = "Werkzeug " + brush.label + " auf (" + cell.x + ", " + cell.y + ") gesetzt.";
-                                }
+                                paintDragging = true;
+                                strokeChanged = false;
+                                strokeSnapshot = model.snapshot();
+                                lastPaintX = -1;
+                                lastPaintY = -1;
+                                paintCell(cell);
                             } else {
+                                selectedX = cell.x; selectedY = cell.y;
                                 model.message = "Zelle (" + cell.x + ", " + cell.y + "): " + model.tileAt(cell.x, cell.y).label + ".";
+                                refreshAll();
                             }
-                            refreshAll();
                         }
                     }
                 }
@@ -353,9 +412,37 @@ public final class MatrixgameGridLab extends JFrame {
                         offsetX += e.getX() - dragX;
                         offsetY += e.getY() - dragY;
                         dragX = e.getX(); dragY = e.getY(); repaint();
+                    } else if (paintDragging && editorMode
+                            && (e.getModifiersEx() & MouseEvent.BUTTON1_DOWN_MASK) != 0) {
+                        Point cell = screenToCell(e.getX(), e.getY());
+                        if (cell != null) paintCell(cell);
                     }
                 }
-                @Override public void mouseReleased(MouseEvent e) { if (SwingUtilities.isRightMouseButton(e)) dragging = false; }
+                @Override public void mouseReleased(MouseEvent e) {
+                    if (SwingUtilities.isRightMouseButton(e)) dragging = false;
+                    if (SwingUtilities.isLeftMouseButton(e) && paintDragging) {
+                        paintDragging = false;
+                        if (strokeChanged && strokeSnapshot != null) history.commit(strokeSnapshot, model);
+                        strokeSnapshot = null;
+                        strokeChanged = false;
+                        refreshAll();
+                    }
+                }
+
+                private void paintCell(Point cell) {
+                    if (cell.x == lastPaintX && cell.y == lastPaintY) return;
+                    lastPaintX = cell.x;
+                    lastPaintY = cell.y;
+                    selectedX = cell.x;
+                    selectedY = cell.y;
+                    String before = model.encode();
+                    boolean applied = model.setTile(cell.x, cell.y, brush);
+                    if (applied && !before.equals(model.encode())) {
+                        strokeChanged = true;
+                        model.message = "Werkzeug " + brush.label + " auf (" + cell.x + ", " + cell.y + ") gesetzt.";
+                    }
+                    refreshAll();
+                }
                 @Override public void mouseWheelMoved(MouseWheelEvent e) {
                     zoom(e.getWheelRotation() < 0 ? 1.12 : 1.0 / 1.12);
                 }
@@ -796,6 +883,45 @@ public final class MatrixgameGridLab extends JFrame {
             m.message = "Level erfolgreich geladen.";
             return m;
         }
+
+        GridModel snapshot() {
+            GridModel copy = new GridModel(width, height);
+            for (int y = 0; y < height; y++) System.arraycopy(cells[y], 0, copy.cells[y], 0, width);
+            copy.playerX = playerX; copy.playerY = playerY;
+            copy.spawnX = spawnX; copy.spawnY = spawnY;
+            copy.exitX = exitX; copy.exitY = exitY;
+            copy.gemTarget = gemTarget; copy.gemsCollected = gemsCollected;
+            copy.moves = moves; copy.score = score; copy.finished = finished; copy.won = won;
+            copy.message = message;
+            return copy;
+        }
+    }
+
+    private static final class GridHistory {
+        private static final int LIMIT = 80;
+        private final Deque<GridModel> undo = new ArrayDeque<>();
+        private final Deque<GridModel> redo = new ArrayDeque<>();
+
+        void commit(GridModel before, GridModel after) {
+            if (before == null || after == null || before.encode().equals(after.encode())) return;
+            undo.push(before.snapshot());
+            while (undo.size() > LIMIT) undo.removeLast();
+            redo.clear();
+        }
+
+        GridModel undo(GridModel current) {
+            if (undo.isEmpty()) return null;
+            redo.push(current.snapshot());
+            while (redo.size() > LIMIT) redo.removeLast();
+            return undo.pop();
+        }
+
+        GridModel redo(GridModel current) {
+            if (redo.isEmpty()) return null;
+            undo.push(current.snapshot());
+            while (undo.size() > LIMIT) undo.removeLast();
+            return redo.pop();
+        }
     }
 
     private static int testsPassed;
@@ -832,6 +958,22 @@ public final class MatrixgameGridLab extends JFrame {
         check(editor.setTile(2, 2, Tile.GEM) && editor.tileAt(2, 2) == Tile.GEM, "editor places a gem");
         check(editor.setTile(3, 3, Tile.PLAYER) && editor.tileAt(1, 1) == Tile.EMPTY && editor.tileAt(3, 3) == Tile.PLAYER, "editor moves player without duplicating it");
         check(!editor.setTile(3, 3, Tile.ROCK), "editor protects player marker");
+
+        GridModel beforeStroke = tinyLevel();
+        GridModel afterStroke = beforeStroke.snapshot();
+        afterStroke.setTile(2, 2, Tile.ROCK);
+        afterStroke.setTile(3, 2, Tile.GEM);
+        GridHistory history = new GridHistory();
+        history.commit(beforeStroke, afterStroke);
+        GridModel undone = history.undo(afterStroke);
+        check(undone != null && undone.encode().equals(beforeStroke.encode()), "undo restores the complete pre-stroke level");
+        GridModel redone = history.redo(undone);
+        check(redone != null && redone.encode().equals(afterStroke.encode()), "redo reapplies the complete editor stroke");
+        GridModel branch = redone.snapshot();
+        branch.setTile(4, 2, Tile.DIRT);
+        history.commit(redone, branch);
+        check(history.redo(branch) == null, "new edit clears the redo branch");
+        check(history.undo(branch) != null, "undo history is available after a new edit");
 
         GridModel dig = tinyLevel();
         dig.setTile(2, 1, Tile.DIRT);
