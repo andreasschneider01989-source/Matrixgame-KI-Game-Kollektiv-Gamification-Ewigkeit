@@ -1,45 +1,42 @@
-# BoulderDashQuest — Java single-file starter
+# Runnable Java Grid Games
 
-A small, deterministic, dependency-free Swing grid game. It lives in the existing Matrixgame repository as an executable example, not as a second game project.
+These are small, dependency-free Swing examples in the existing Matrixgame repository. They are executable learning slices, not a claim that the full Matrixgame architecture is already integrated.
 
 ## Requirements
-
 - JDK 11 or newer
-- Desktop environment with Swing
+- Desktop environment with Swing/AWT
 - No external libraries and no Maven setup required
 
-## Run from the repository root
+## BoulderDashQuest
+A compact Boulder Dash baseline with a deterministic 20×13 level, dirt digging, gem collection, horizontal rock pushing, one-cell rock gravity, score, pause/restart and ten model self-tests.
 
-```bash
-javac --release 11 -encoding UTF-8 examples/java/BoulderDashQuest.java
-java -cp examples/java BoulderDashQuest
-```
+Compile and run from the repository root:
+    javac --release 11 -encoding UTF-8 examples/java/BoulderDashQuest.java
+    java -cp examples/java BoulderDashQuest
+    java -Djava.awt.headless=true -cp examples/java BoulderDashQuest --self-test
 
-Run the headless model checks:
+## MatrixgameGridLab
+A 24×16 2D editor and strategy sandbox with wall/earth/empty/rock/gem/player/exit brushes, editor/play modes, zoom, camera pan, level save/load (.mgrid), quest/status inspector, adjustable gem target, basic rock gravity and a deterministic BFS agent. The model tests cover the editor, physics rules, save/load validation, BFS hazard handling and a complete successful agent run.
 
-```bash
-java -cp examples/java BoulderDashQuest --self-test
-```
+Compile and run:
+    javac --release 11 -encoding UTF-8 -Xlint:all -Werror examples/java/MatrixgameGridLab.java
+    java -cp examples/java MatrixgameGridLab
+    java -Djava.awt.headless=true -cp examples/java MatrixgameGridLab --self-test
 
-Expected final line: `BoulderDashQuest self-test: 10/10 passed.`
+Expected final line: MatrixgameGridLab self-test: 22/22 passed.
+
+See the Grid Lab quickstart (MATRIXGAME_GRID_LAB_QUICKSTART.md) and design/build report (../../research/MATRIXGAME_GRID_LAB_DESIGN_AND_BUILD_REPORT_2026-12-10.md).
 
 ## Run in Eclipse
+Simplest route: create a normal Java Project, copy the desired .java file into the project's src folder (the examples use the default package for easy one-file import), then use Run As → Java Application.
 
-**Simplest route:** create a normal Java Project, copy `BoulderDashQuest.java` into the project's `src` folder (the default package is intentional for easy one-file import), then use **Run As → Java Application**.
+Alternatively, add examples/java as a source folder through Project Properties → Java Build Path → Source → Add Folder, then run either class as a Java Application. Both classes use only Java 11 language/API features and standard Swing/AWT.
 
-Alternatively, in the existing Matrixgame Eclipse project, add `examples/java` as a source folder through **Project Properties → Java Build Path → Source → Add Folder**, then run `BoulderDashQuest.java` as a Java Application.
-
-The source uses only Java 11 language/API features and standard Swing/AWT. It does not depend on the Matrixgame Maven artifact or any third-party library.
-
-## Controls and rules
-
-- Arrow keys or WASD: move one grid cell
-- Space: wait one turn; rocks still fall
-- P: pause input
-- R: restart the same level
-- Dig dirt, collect at least 6 of 8 gems, push rocks horizontally into empty cells, and reach the green exit.
-- Rocks fall at most one cell per turn. A falling rock that hits the player ends the run.
-
-## Current scope
-
-This first slice is deliberately small: one fixed reproducible level, one player, basic gravity, pushing, scoring, restart, and ten model self-tests. Level editing, save/load, AI agents, rolling rocks, multiple levels and the Infinity Canvas adapter are future increments; they are not claimed as implemented.
+## MatrixgameGridLab controls
+- Editor: choose a brush and click cells.
+- Play: arrow keys or WASD to move.
+- SPACE: wait one turn; rocks still update.
+- E: switch Editor/Play; R: reset.
+- P: start/pause BFS agent; ESC: stop agent.
+- Mouse wheel: zoom; right mouse drag: pan.
+- Save/Load: .mgrid level files.
