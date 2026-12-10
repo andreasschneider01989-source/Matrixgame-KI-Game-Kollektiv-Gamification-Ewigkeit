@@ -1,4 +1,4 @@
-name: Boulder Dash Quest — Java 11 smoke test
+name: Java Grid Games — Java 11 smoke tests
 
 on:
   push:
@@ -6,12 +6,14 @@ on:
       - "feature/boulder-dash-quest-mini-*"
     paths:
       - "examples/java/BoulderDashQuest.java"
+      - "examples/java/MatrixgameGridLab.java"
       - ".github/workflows/boulderdash-quest-java.yml"
   pull_request:
     branches:
       - main
     paths:
       - "examples/java/BoulderDashQuest.java"
+      - "examples/java/MatrixgameGridLab.java"
       - ".github/workflows/boulderdash-quest-java.yml"
   workflow_dispatch:
 
@@ -22,11 +24,12 @@ jobs:
   compile-and-self-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout candidate Java source only
+      - name: Checkout candidate Java sources only
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
             examples/java/BoulderDashQuest.java
+            examples/java/MatrixgameGridLab.java
           sparse-checkout-cone-mode: false
 
       - name: Set up Java 11
@@ -38,8 +41,10 @@ jobs:
       - name: Compile with warnings treated as errors
         run: |
           mkdir -p out
-          javac --release 11 -encoding UTF-8 -Xlint:all -Werror -d out examples/java/BoulderDashQuest.java
+          javac --release 11 -encoding UTF-8 -Xlint:all -Werror -d out examples/java/BoulderDashQuest.java examples/java/MatrixgameGridLab.java
 
-      - name: Run deterministic headless model checks
-        run: |
-          java -Djava.awt.headless=true -cp out BoulderDashQuest --self-test
+      - name: Run Boulder Dash headless model checks
+        run: java -Djava.awt.headless=true -cp out BoulderDashQuest --self-test
+
+      - name: Run Grid Lab headless model checks
+        run: java -Djava.awt.headless=true -cp out MatrixgameGridLab --self-test
