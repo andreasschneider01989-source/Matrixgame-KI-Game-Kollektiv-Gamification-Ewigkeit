@@ -120,6 +120,22 @@ Use the [Human Virome and CollectiveNode research note](../research/MATRIXGAME_H
 
 **Integration:** extend the existing Matrixgame Science biology layer after the current foundation/Canvas dependency sequence. Do not create a separate project or copy biology logic into each game. This quest is PLANNED; it is not an implemented simulator.
 
+### Quest 8 — Human+ without coercion
+
+**Stable ID:** quest.human-flourishing.human-plus.001  
+**Status:** PLANNED  
+**Research type:** human flourishing, assistive technology, neurotechnology governance and equitable access
+
+Use the [Human+ research note](../research/MATRIXGAME_HUMAN_PLUS_NEUROTECH_AND_GENOME_GOVERNANCE_2026-12-10.md) and implementation tracker [issue #235](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/235).
+
+**Objective:** compare assistive restoration, non-invasive support, invasive BCIs, somatic intervention and heritable interventions while protecting autonomy, safety, privacy, diversity and access.
+
+**Stages:** classify interventions; explain what current BCI demonstrations establish; map evidence, consent, data and reversibility; examine UNESCO, Deutscher Ethikrat and WHO governance; compare three transparent scenarios; test hard safeguards; propose one accessible non-invasive improvement.
+
+**Acceptance:** no human-worth score; no assumed consent; explicit refusal and fallback; evidence labels; unknowns remain unknown; no invented clinical outcomes; visible equity review.
+
+**Integration:** extend the existing Human Flourishing ohne Zwang and accessibility structures. The quest is PLANNED; it is not a BCI or genetic-intervention implementation.
+
 ## 5. Small first sprint
 
 **Theme:** Density and the physics knowledge graph.
