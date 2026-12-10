@@ -196,3 +196,19 @@ Quest stages:
 6. If a helium-like model is selected, compare an effective interaction curve with a cited He₂ reference dataset.
 
 **Acceptance criteria:** the model variants remain separate, the exchange effect is reproducible or falsified, numerical conservation errors are reported, and no classical toy-model result is presented as proof of quantum chemistry.
+
+
+## 12. Executable grid-game quest — Boulder Dash
+
+**Stable ID:** `quest.game.boulderdash.grid-baseline.001`  
+**Status:** PROTOTYPE / TESTED (starter slice)  
+**Runnable artifact:** [`examples/java/BoulderDashQuest.java`](../examples/java/BoulderDashQuest.java)
+
+**Objective:** use a small playable grid world to learn state, movement, collision, gravity, rewards, goals and later AI-agent behavior.
+
+**Implemented in the starter:** deterministic 20×13 level; digging; gem collection; horizontal rock pushing; one-cell-per-turn rock gravity; collision/game-over; locked exit; score; pause/restart; Swing rendering; ten headless model checks.
+
+**Run:** JDK 11+; compile with `javac --release 11 -encoding UTF-8 examples/java/BoulderDashQuest.java`; launch with `java -cp examples/java BoulderDashQuest`. See [the Eclipse quickstart](../examples/java/README.md).
+
+**Next increments:** level editor and save/load, separate model/view classes, rolling rocks and more level fixtures, then a small deterministic rule-based agent. Keep each increment runnable and tested. This prototype is a learning/gameplay artifact, not yet the canonical Matrixgame simulation engine.
+
