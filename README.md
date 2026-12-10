@@ -132,6 +132,15 @@ A concise synthesis of current energy, AI-for-science, restoration, health and c
 
 - [Matrixgame Infinity — From potential to progress](research/MATRIXGAME_POTENTIAL_TO_PROGRESS_2026-11-06.md)
 
+## Human virome and phage ecology — 10 December 2026
+
+A source-linked biology note translates the supplied Kurzgesagt/virome report into the existing Matrixgame Science and Learning Quests architecture. It distinguishes evidence from analogy, corrects unsupported percentages, and registers one follow-up modeling quest rather than creating another project.
+
+- [Human virome, phage ecology and CollectiveNode roles](research/MATRIXGAME_HUMAN_VIROME_AND_COLLECTIVE_NODES_2026-12-10.md)
+- [Implementation quest #233](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/233)
+
+The note is a research/design artifact; it does not claim that a virome simulator or a universal CollectiveNode class is implemented.
+
 ## Open implementation quests
 
 The initial work is tracked as separate, reviewable GitHub issues:
