@@ -104,6 +104,22 @@ Tasks: define local research nodes; queue contributions while offline; add times
 
 Success: a local node can continue working and synchronize safely after reconnection.
 
+### Quest 7 — Human virome and phage ecology
+
+**Stable ID:** quest.bio.virome.collective-node.001  
+**Status:** PLANNED  
+**Research type:** evidence-aware biology model and learning quest
+
+Use the [Human Virome and CollectiveNode research note](../research/MATRIXGAME_HUMAN_VIROME_AND_COLLECTIVE_NODES_2026-12-10.md) and implementation tracker [issue #233](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/233).
+
+**Objective:** distinguish phage host range, lytic and lysogenic interactions, context-dependent ecology, and the separate therapeutic use of oncolytic viruses.
+
+**Steps:** recognize the human virome; explain host specificity; map entities and typed interaction edges; compare lytic and lysogenic modes; model three reproducible scenarios; test bounds and repeatability; explain why oncolytic therapy is a separate domain.
+
+**Acceptance:** no unsupported universal “97% phages” claim; host range is separate from harmfulness; every parameter has provenance and a unit or explicit dimensionless meaning; identical inputs reproduce identical outputs; tests, uncertainty and limitations accompany the model.
+
+**Integration:** extend the existing Matrixgame Science biology layer after the current foundation/Canvas dependency sequence. Do not create a separate project or copy biology logic into each game. This quest is PLANNED; it is not an implemented simulator.
+
 ## 5. Small first sprint
 
 **Theme:** Density and the physics knowledge graph.
