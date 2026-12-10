@@ -1,6 +1,12 @@
 name: Boulder Dash Quest — Java 11 smoke test
 
 on:
+  push:
+    branches:
+      - "feature/boulder-dash-quest-mini-*"
+    paths:
+      - "examples/java/BoulderDashQuest.java"
+      - ".github/workflows/boulderdash-quest-java.yml"
   pull_request:
     branches:
       - main
