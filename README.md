@@ -33,7 +33,7 @@ From the repository root: `javac --release 11 -encoding UTF-8 examples/java/Boul
 
 ## Runnable Java 2D Grid Lab — Matrixgame Grid Lab
 
-The next executable slice adds a standalone Java 11+ Swing editor and strategy sandbox. It has a 24×16 sample world, editor/play modes, zoom and pan, .mgrid save/load, a didactic inspector, rock/gravity rules, and a deterministic BFS agent. Its model checks pass 22/22.
+The next executable slice adds a standalone Java 11+ Swing editor and strategy sandbox. It has a 24×16 sample world, editor/play modes, zoom and pan, .mgrid save/load, a didactic inspector, rock/gravity rules, and a deterministic BFS agent. Its model checks pass 26/26.
 
 - [MatrixgameGridLab.java](examples/java/MatrixgameGridLab.java)
 - [Grid Lab Eclipse/Windows quickstart](examples/java/MATRIXGAME_GRID_LAB_QUICKSTART.md)
@@ -42,6 +42,15 @@ The next executable slice adds a standalone Java 11+ Swing editor and strategy s
 Compile from the repository root with javac --release 11 -encoding UTF-8 -Xlint:all -Werror examples/java/MatrixgameGridLab.java; launch with java -cp examples/java MatrixgameGridLab. Run headless checks with java -Djava.awt.headless=true -cp examples/java MatrixgameGridLab --self-test.
 
 The Grid Lab currently has its own small grid model. Existing MatrixGameUI, CollectiveAgent, QuestSystem and DecisionTree are integration targets, not connected runtime dependencies.
+
+## Cosmic learning quest — From Seeds to Stars
+
+The user-provided Homo Deus video on Martin Rees' six numbers is integrated as an evidence-aware Matrixgame learning quest. It separates established cosmology, simplified analogies, open questions and speculative explanations.
+
+- [Six Numbers research quest](research/MATRIXGAME_SIX_NUMBERS_VIDEO_RESEARCH_QUEST_2026-12-10.md)
+- [Grid Lab editor update report](research/MATRIXGAME_GRID_LAB_EDITOR_UPDATE_2026-12-10.md)
+
+The optional micro-quest connects primordial fluctuations, gravity and structure formation to a small 2D grid analogy. The analogy is not presented as a quantitative cosmology solver.
 
 ## Development Vision
 
