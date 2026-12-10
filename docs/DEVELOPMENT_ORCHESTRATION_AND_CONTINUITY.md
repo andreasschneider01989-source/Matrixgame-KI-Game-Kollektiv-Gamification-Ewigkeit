@@ -46,6 +46,9 @@ Use this order when selecting work:
 
 Within a priority, prefer work with high reuse, low risk, clear acceptance criteria and an executable test. Do not create a new module if an existing module can be extended cleanly.
 
+**Runnable grid-game reference:** `examples/java/BoulderDashQuest.java` is a deterministic, dependency-free Java 11+ Swing example with a headless self-test mode. Use it as a low-friction interaction and AI-agent testbed, not as a second canonical simulation engine. Future extensions (editor, save/load, agents, Canvas adapter) remain incremental and must not displace P0/P1 foundation work.
+
+
 ## 4. Current tracked work — verify live before execution
 
 ### Foundation and causal graph
