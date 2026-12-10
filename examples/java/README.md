@@ -38,5 +38,5 @@ Alternatively, add examples/java as a source folder through Project Properties â
 - SPACE: wait one turn; rocks still update.
 - E: switch Editor/Play; R: reset.
 - P: start/pause BFS agent; ESC: stop agent.
-- Mouse wheel: zoom; right mouse drag: pan.
+- Mouse wheel: zoom; right mouse drag: pan; left mouse drag: paint. Ctrl+Z/Ctrl+Y: undo/redo.
 - Save/Load: .mgrid level files.
