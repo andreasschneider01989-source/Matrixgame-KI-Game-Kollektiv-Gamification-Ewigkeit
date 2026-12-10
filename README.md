@@ -124,6 +124,14 @@ A specification for one shared simulation snapshot with human-readable console o
 A research and design module connecting evidence-informed birth safety, sustainable wellbeing, the fictional drug Soma, and the autonomy lessons of Aldous Huxley's *Brave New World*. It separates facts, models, hypotheses and open questions; the module is a research concept, not a medical guide or an implemented feature.
 
 - [Human Flourishing ohne Zwang — research and design note](research/MATRIXGAME_PARADISE_WITHOUT_COERCION_2026-11-07.md)
+
+### Human+ ohne Zwang — Neurotechnology and human genome governance (10 December 2026)
+
+A second research extension turns the Terra X / Harald Lesch documentary into a rights-preserving Human+ roadmap. It prioritizes assistive capability, non-invasive accessibility and equitable participation while protecting mental privacy and consent. It is linked to the existing Human Flourishing work, not a separate project.
+
+- [Human+ without coercion — research note](research/MATRIXGAME_HUMAN_PLUS_NEUROTECH_AND_GENOME_GOVERNANCE_2026-12-10.md)
+- [Implementation / learning quest #235](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/235)
+
 - [Kanban-ready implementation and evidence-review issue #21](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/21)
 
 ## Potential to progress — inspiration and research brief (6 November 2026)
@@ -131,6 +139,15 @@ A research and design module connecting evidence-informed birth safety, sustaina
 A concise synthesis of current energy, AI-for-science, restoration, health and climate developments, translated into evidence-aware Matrixgame quests and a practical collaboration model.
 
 - [Matrixgame Infinity — From potential to progress](research/MATRIXGAME_POTENTIAL_TO_PROGRESS_2026-11-06.md)
+
+## Human virome and phage ecology — 10 December 2026
+
+A source-linked biology note translates the supplied Kurzgesagt/virome report into the existing Matrixgame Science and Learning Quests architecture. It distinguishes evidence from analogy, corrects unsupported percentages, and registers one follow-up modeling quest rather than creating another project.
+
+- [Human virome, phage ecology and CollectiveNode roles](research/MATRIXGAME_HUMAN_VIROME_AND_COLLECTIVE_NODES_2026-12-10.md)
+- [Implementation quest #233](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/233)
+
+The note is a research/design artifact; it does not claim that a virome simulator or a universal CollectiveNode class is implemented.
 
 ## Open implementation quests
 
