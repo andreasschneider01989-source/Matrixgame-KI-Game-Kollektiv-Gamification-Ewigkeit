@@ -212,3 +212,21 @@ Quest stages:
 
 **Next increments:** level editor and save/load, separate model/view classes, rolling rocks and more level fixtures, then a small deterministic rule-based agent. Keep each increment runnable and tested. This prototype is a learning/gameplay artifact, not yet the canonical Matrixgame simulation engine.
 
+
+
+## 13. Executable 2D Grid Lab — Editor, physics and pathfinding
+
+**Stable ID:** quest.game.matrixgame.grid-lab.001  
+**Status:** PROTOTYPE / TESTED (22/22 headless model checks)  
+**Runnable artifact:** [examples/java/MatrixgameGridLab.java](../examples/java/MatrixgameGridLab.java)  
+**Build report:** [Matrixgame Grid Lab design and build report](../research/MATRIXGAME_GRID_LAB_DESIGN_AND_BUILD_REPORT_2026-12-10.md)
+
+**Objective:** create and edit small 2D levels, then test movement, digging, rock pushing, gravity, gem collection, exit conditions and a transparent baseline agent.
+
+**Implemented:** Java 11+ Swing canvas; 24×16 starter level; editor/play modes; brushes for wall, dirt, empty, rock, gem, player and exit; zoom/pan; .mgrid save/load with validation and variable dimensions; status/inspector; adjustable gem target; BFS agent with rock-fall hazard avoidance; 22 headless model checks. The standard level is completed by the deterministic agent in the self-test.
+
+**Run:** from the repository root, compile with javac --release 11 -encoding UTF-8 -Xlint:all -Werror examples/java/MatrixgameGridLab.java, launch with java -cp examples/java MatrixgameGridLab, or run checks with java -Djava.awt.headless=true -cp examples/java MatrixgameGridLab --self-test.
+
+**Boundaries:** this is a standalone GridModel, not yet connected to MatrixGameCore, PhysicsEngine, CollectiveAgent, AgentGenome, DecisionTree or QuestSystem. The BFS agent does not learn and does not push rocks. The desktop GUI was compile-checked but not manually exercised in this headless build environment.
+
+**Next increments:** drag-paint and undo/redo; richer rock physics; agent interface/CollectiveAgent adapter; then quest/reward integration.
