@@ -45,7 +45,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
 - [Java Boulder Dash prototype](../MatrixgameBoulderDash.java) — Spielcode direkt prüfen, nicht aus Beschreibungen auf weitere Funktionen schließen.
-- [Runnable Java Boulder Dash Quest](../examples/java/README.md) — Java 11+ single-file Swing game, Eclipse quickstart, deterministic starter level and ten model self-tests.
+- [Runnable Java Grid Games](../examples/java/README.md) — Boulder Dash Quest and Matrixgame Grid Lab, both Java 11+ and dependency-free.
+- [Matrixgame Grid Lab build report](../research/MATRIXGAME_GRID_LAB_DESIGN_AND_BUILD_REPORT_2026-12-10.md) — repository code review, runnable 2D editor/agent slice, 22 model tests and known integration boundaries.
 - [Python consciousness model](../modellierung_des_kollektiven_bewusstseins.py) — notebook-abgeleitetes Beispielmodell, keine automatische empirische Validierung.
 - [Historical concept and conversation material](../Matrixgam%20und%20Kollektives%20Bewusstsein%20und%20KI-Game12.11.2026.md) — Primärmaterial zur Entstehungsgeschichte, keine kompakte Spezifikation.
 
