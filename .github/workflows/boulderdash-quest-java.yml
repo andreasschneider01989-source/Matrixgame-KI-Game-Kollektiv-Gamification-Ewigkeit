@@ -16,8 +16,12 @@ jobs:
   compile-and-self-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout candidate Java source only
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            examples/java/BoulderDashQuest.java
+          sparse-checkout-cone-mode: false
 
       - name: Set up Java 11
         uses: actions/setup-java@v4
