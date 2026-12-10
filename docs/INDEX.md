@@ -41,6 +41,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Forschung und konkrete Artefakte
 
+- [Six Numbers — Video-Analyse und Lernquest](../research/MATRIXGAME_SIX_NUMBERS_VIDEO_RESEARCH_QUEST_2026-12-10.md) — Rees' sechs Zahlen, aktuelle Begriffsabgrenzung, Feinabstimmungs-Debatte und „From Seeds to Stars“.
+- [Grid Lab — Editor-Update](../research/MATRIXGAME_GRID_LAB_EDITOR_UPDATE_2026-12-10.md) — Drag-Paint, Undo/Redo, 26 Modelltests und motivierende Mikro-Quests.
+
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
