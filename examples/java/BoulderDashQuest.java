@@ -39,7 +39,7 @@ public final class BoulderDashQuest extends JFrame {
     private static final long serialVersionUID = 1L;
     private static final int CELL_SIZE = 38;
 
-    private final GameModel model = new GameModel();
+    private final transient GameModel model = new GameModel();
     private final BoardPanel boardPanel = new BoardPanel(model);
     private final JLabel statusLabel = new JLabel();
     private final JLabel messageLabel = new JLabel();
@@ -415,7 +415,7 @@ public final class BoulderDashQuest extends JFrame {
 
     private static final class BoardPanel extends JPanel {
         private static final long serialVersionUID = 1L;
-        private final GameModel model;
+        private final transient GameModel model;
 
         BoardPanel(GameModel model) {
             this.model = model;
