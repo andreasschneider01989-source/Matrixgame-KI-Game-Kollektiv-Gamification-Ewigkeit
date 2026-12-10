@@ -1,6 +1,6 @@
 # Matrixgame Development Orchestration & Continuity
 
-**Living document · Version 1.0 · Updated 2026-12-03**  
+**Living document · Version 1.0 · Updated 2026-12-10**  
 **Purpose:** durable hand-off and execution map for human contributors and AI coding agents working on Matrixgame, Collective AI Games, Infinity Canvas and reusable simulation modules.
 
 This file is the repository's operational source of truth for the next development sequence. It is not a claim that planned modules are implemented. Always verify current GitHub issue, PR and CI state before acting.
@@ -149,3 +149,13 @@ For each later session append:
 - New risks or contradictions:
 - Next highest-priority unblocked task:
 - User decision needed (if any):
+
+### 2026-12-10 — human virome research and quest registered
+
+- Added the source-linked research note at research/MATRIXGAME_HUMAN_VIROME_AND_COLLECTIVE_NODES_2026-12-10.md on branch docs/virome-research-quest-2026-12-10; documentation-only slice, no simulation code changed.
+- Registered [issue #233 — evidence-aware human-virome model](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/233) as P5 in the existing biology / learning-quest roadmap.
+- Added Quest 7 to the existing Learning Quests catalogue and linked the research note from the README and documentation index.
+- Scientific boundary: approximately 10^13 viral particles per person is a published estimate with heterogeneity; the “97% bacteriophages” number was not retained as a universal fact. CTXφ is a bacteriophage carrying cholera-toxin genes; MRSA/SCCmec and oncolytic therapy are kept as distinct contexts.
+- Live dependency check on 2026-12-10: PRs #168 and #172–#175 remain open drafts in their stacked foundation chain; PR #177 remains an open draft stacked on #175. The latest #177 issue comment says the manual browser smoke test is still outstanding. Issues #176, #178 and #179 remain open. Reported CI results in PR descriptions are not a substitute for rechecking current workflow runs.
+- **Next sequence remains unchanged:** resolve/review the P0 dependency chain in topological order; complete the #177 browser smoke test and integration; then #178 (P2) and #179 (P3). Issue #233 remains P5 and should not jump ahead of those foundations.
+
