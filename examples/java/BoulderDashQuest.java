@@ -25,7 +25,7 @@ import java.awt.event.ActionEvent;
 /**
  * Matrixgame Boulder Dash Quest - a dependency-free, single-file Swing game.
  *
- * Java compatibility: Java 11+
+ * Java compatibility: Java 11+ (validated with --release 11)
  * Run:       javac -encoding UTF-8 BoulderDashQuest.java
  *            java BoulderDashQuest
  * Self-test: java BoulderDashQuest --self-test
