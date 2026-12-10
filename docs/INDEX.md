@@ -40,6 +40,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Consciousness simulator review and plan](CONSCIOUSNESS_SIMULATOR_V014_REVIEW_AND_V015_PLAN.md) — Review und Vorschläge, nicht automatisch implementiert.
 
 ## Forschung und konkrete Artefakte
+- [Human virome and phage ecology](../research/MATRIXGAME_HUMAN_VIROME_AND_COLLECTIVE_NODES_2026-12-10.md) — source audit, host-specific phage interactions, CTXφ, oncolytic therapy boundary and one linked Matrixgame learning quest.
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
