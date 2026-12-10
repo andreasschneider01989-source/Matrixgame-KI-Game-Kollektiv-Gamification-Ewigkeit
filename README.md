@@ -22,6 +22,15 @@ The operational roadmap for future human and AI-assisted development sessions is
 
 - [Development Orchestration & Continuity](docs/DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — session-start reading order, priority and dependency map, autonomous execution boundaries, definition of done, and progress log. Future AI contributors should read this document before selecting work and refresh it after each completed development slice.
 
+## Runnable Java grid game — Boulder Dash Quest
+
+A new single-file Swing starter makes the existing grid-game direction easy to try in Eclipse. It uses only standard Java/Swing, targets Java 11+, and includes ten model self-tests.
+
+- [BoulderDashQuest.java](examples/java/BoulderDashQuest.java)
+- [Eclipse and command-line quickstart](examples/java/README.md)
+
+From the repository root: `javac --release 11 -encoding UTF-8 examples/java/BoulderDashQuest.java`, then `java -cp examples/java BoulderDashQuest`. Add `--self-test` to run the ten headless checks.
+
 ## Development Vision
 
 The long-term goal is to transform the most useful existing Java implementations, prototypes, and ideas into a modular, extensible, and maintainable simulation framework.
