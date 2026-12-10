@@ -18,6 +18,7 @@ This repository is an evolving collection of Matrixgame / Collective AI Game con
 
 - [`MatrixgameBoulderDash.java`](MatrixgameBoulderDash.java): standalone Java Swing grid-game prototype.
 - [`BoulderDashQuest.java`](examples/java/BoulderDashQuest.java): standalone Java 11+ Swing grid game; Eclipse setup and self-test instructions are in [`examples/java/README.md`](examples/java/README.md).
+- [MatrixgameGridLab.java](examples/java/MatrixgameGridLab.java): 2D grid editor/play sandbox with save/load and a tested BFS agent. See the [quickstart](examples/java/MATRIXGAME_GRID_LAB_QUICKSTART.md) and [build report](research/MATRIXGAME_GRID_LAB_DESIGN_AND_BUILD_REPORT_2026-12-10.md).
 - [`modellierung_des_kollektiven_bewusstseins.py`](modellierung_des_kollektiven_bewusstseins.py): Python model derived from a notebook; its assumptions are not automatically empirically validated.
 
 Historical files may be repetitive and can include speculative claims or sensitive personal information. Verify claims against current code and reliable sources; do not copy private/contact/health details into summaries or indexes. See the [AI reading guide](docs/AI_READING_GUIDE.md).
