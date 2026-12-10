@@ -152,3 +152,14 @@ For each later session append:
 - New risks or contradictions:
 - Next highest-priority unblocked task:
 - User decision needed (if any):
+
+
+### 2026-12-10 — executable Java Grid Lab slice
+
+- Reviewed the existing MatrixGameUI, legacy MatrixgameLevel3 canvas, GameEnvironment, CollectiveAgent, AgentGenome, QuestSystem and DecisionTree as candidate reusable patterns.
+- Added examples/java/MatrixgameGridLab.java: editor/play modes, 2D grid canvas, zoom/pan, save/load, didactic inspector, basic rock gravity and a deterministic BFS agent.
+- Kept a deliberate architecture boundary: Grid Lab has its own testable GridModel; the existing 3D Unit/PhysicsEngine and collective-agent subsystems are not yet integrated.
+- Local verification: javac --release 11 -encoding UTF-8 -Xlint:all -Werror succeeded; 22/22 headless model checks passed; Java class-file major version 55.
+- Added Java CI to compile and self-test both BoulderDashQuest and MatrixgameGridLab.
+- GUI desktop interaction still requires manual user acceptance; do not treat successful headless tests as a visual usability review.
+- Next: editor drag-paint/undo, richer rock physics, a stable GridAgent adapter, and then controlled connection to CollectiveAgent/QuestSystem.
