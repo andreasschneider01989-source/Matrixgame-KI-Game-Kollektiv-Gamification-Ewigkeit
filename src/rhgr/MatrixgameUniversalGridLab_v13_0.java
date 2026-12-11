@@ -1848,8 +1848,14 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             for (GameObject object : new ArrayList<>(objects)) {
                 if (!object.alive) continue;
                 if (object.type.equals("SEED")) {
-                    if (hasAdjacentHabitatType(object, "WATER"))
-                        object.set("growth", Math.min(3.0, object.value("growth") + 1.0));
+                    if (hasAdjacentHabitatType(object, "WATER")) {
+                        double wetTicks = object.value("wetTicks") + 1.0;
+                        if (wetTicks >= 4.0) {
+                            object.set("growth", Math.min(3.0, object.value("growth") + 1.0));
+                            wetTicks = 0.0;
+                        }
+                        object.set("wetTicks", wetTicks);
+                    }
                     if (object.value("growth") >= 3.0) {
                         int x = object.x, y = object.y;
                         removeObject(object);
@@ -2783,28 +2789,6 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             Perception perception = context.perception();
             ObjectView self = context.self();
 
-            // HABITAT QUEST: existing agents actively care for visible seedlings.
-            for (Direction direction : Direction.values()) {
-                boolean seedHere = perception.at(self.x() + direction.dx, self.y() + direction.dy)
-                        .stream().anyMatch(object -> object.type().equals("SEED"));
-                GameAction care = GameAction.interact(direction, InteractionType.USE);
-                if (seedHere && context.legalOptions().contains(care)) return care;
-            }
-            ObjectView nearestSeed = perception.visibleObjects().stream()
-                    .filter(object -> object.type().equals("SEED"))
-                    .min(Comparator.comparingInt(object ->
-                            Math.abs(self.x() - object.x()) + Math.abs(self.y() - object.y())))
-                    .orElse(null);
-            if (nearestSeed != null) {
-                int before = Math.abs(self.x() - nearestSeed.x()) + Math.abs(self.y() - nearestSeed.y());
-                for (Direction direction : Direction.values()) {
-                    GameAction move = GameAction.move(direction);
-                    int after = Math.abs(self.x() + direction.dx - nearestSeed.x())
-                            + Math.abs(self.y() + direction.dy - nearestSeed.y());
-                    if (after > 0 && after < before && context.legalOptions().contains(move)) return move;
-                }
-            }
-
             // 1) Never walk past food on the current frontier.
             for (Direction direction : Direction.values()) {
                 boolean foodHere = perception.at(self.x() + direction.dx, self.y() + direction.dy)
@@ -2826,6 +2810,30 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 Direction step = HybridHunterController.findPathStep(perception, self, nearestFood);
                 GameAction move = step == null ? null : GameAction.move(step);
                 if (move != null && context.legalOptions().contains(move)) return move;
+            }
+
+            // HABITAT QUEST: seed care follows urgent food needs rather than replacing them.
+            for (Direction direction : Direction.values()) {
+                boolean seedHere = perception.at(self.x() + direction.dx, self.y() + direction.dy)
+                        .stream().anyMatch(object -> object.type().equals("SEED"));
+                GameAction care = GameAction.interact(direction, InteractionType.USE);
+                if (seedHere && context.legalOptions().contains(care) && energyRatio >= 0.55) return care;
+            }
+            if (energyRatio >= 0.90) {
+                ObjectView nearestSeed = perception.visibleObjects().stream()
+                        .filter(object -> object.type().equals("SEED"))
+                        .min(Comparator.comparingInt(object ->
+                                Math.abs(self.x() - object.x()) + Math.abs(self.y() - object.y())))
+                        .orElse(null);
+                if (nearestSeed != null) {
+                    int before = Math.abs(self.x() - nearestSeed.x()) + Math.abs(self.y() - nearestSeed.y());
+                    for (Direction direction : Direction.values()) {
+                        GameAction move = GameAction.move(direction);
+                        int after = Math.abs(self.x() + direction.dx - nearestSeed.x())
+                                + Math.abs(self.y() + direction.dy - nearestSeed.y());
+                        if (after > 0 && after < before && context.legalOptions().contains(move)) return move;
+                    }
+                }
             }
 
             // 3) Found a team citadel when none exists nearby and the cell can afford the
