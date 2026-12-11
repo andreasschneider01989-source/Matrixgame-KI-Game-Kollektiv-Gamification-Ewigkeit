@@ -256,3 +256,11 @@ The six-team Evolution Lab now has a playable habitat quest with water, seeds, p
 - Compile with Java 17: `javac --release 17 -encoding UTF-8 -d out src/rhgr/MatrixgameUniversalGridLab_v13_0.java`
 
 The active simulation remains finite (default 320×200); the procedural Infinity Frontier beyond it is still render-only. The Flourishing Index is an illustrative game metric, not a validated scientific measure.
+
+## Standalone Evolution Quest — Windows JAR
+
+The Evolution Quest is built as a standalone Java 17+ application. The Windows ZIP includes a launcher, a self-test script, version metadata and the deterministic HTML simulation report. The Unit Fight Arena adapts living Evolution units into an isolated tactical copy; the real population is not changed.
+
+- Guide: [Windows Quickstart](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md#standalone-windows-jar-v2)
+- Source and full model limits: [Evolution Quest — Live Habitat](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md)
+- CI tests the packaged JAR itself with its executable manifest and headless self-test mode.
