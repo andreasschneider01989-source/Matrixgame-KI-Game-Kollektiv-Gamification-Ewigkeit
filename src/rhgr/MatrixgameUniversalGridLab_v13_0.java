@@ -5117,15 +5117,17 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         for (int y = 8; y < agentHabitat.height - 8 && agentPosition == null; y++) {
             for (int x = 8; x < agentHabitat.width - 8 && agentPosition == null; x++) {
                 if (!agentHabitat.objectsAt(x, y).isEmpty()) continue;
+                boolean isolatedCross = true;
                 for (int[] direction : directions) {
-                    if (agentHabitat.objectsAt(x + direction[0], y + direction[1]).isEmpty()) {
-                        agentPosition = new int[]{x, y, direction[0], direction[1]};
+                    if (!agentHabitat.objectsAt(x + direction[0], y + direction[1]).isEmpty()) {
+                        isolatedCross = false;
                         break;
                     }
                 }
+                if (isolatedCross) agentPosition = new int[]{x, y};
             }
         }
-        check(agentPosition != null, "Agent-care test fixture must find two adjacent free cells"); passed++;
+        check(agentPosition != null, "Agent-care test fixture must find an isolated cross of five free cells"); passed++;
         GameObject questAgent = agentHabitat.object("quest-agent", "CREATURE", "Quest Agent", "●",
                 new Color(70, 165, 245), agentPosition[0], agentPosition[1], true, 40, new EvolutionController());
         questAgent.set("team", 0.0);
@@ -5134,12 +5136,10 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         questAgent.genome = new Genome(1.0, 6.0, 6.0, 8.0, 1.0, 0.0,
                 1.0, 0.8, 0.9, 1.0, 0.35, 0.10);
         agentHabitat.addObject(questAgent);
-        Direction seedDirection = agentPosition[2] == 1 ? Direction.RIGHT
-                : agentPosition[2] == -1 ? Direction.LEFT
-                : agentPosition[3] == 1 ? Direction.DOWN : Direction.UP;
+        Direction seedDirection = Direction.RIGHT;
         GameObject adjacentSeed = agentHabitat.object("quest-seed", "SEED", "Adjacent seed", "♧",
-                new Color(208, 168, 93), agentPosition[0] + agentPosition[2],
-                agentPosition[1] + agentPosition[3], false, 1, new IdleController());
+                new Color(208, 168, 93), agentPosition[0] + 1,
+                agentPosition[1], false, 1, new IdleController());
         adjacentSeed.set("growth", 0.0);
         agentHabitat.addObject(adjacentSeed);
         WorldSnapshot agentSnapshot = agentHabitat.snapshot();
