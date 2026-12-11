@@ -42,7 +42,7 @@ jobs:
           test -s dist/MatrixgameEvolutionQuest.jar
           jar tf dist/MatrixgameEvolutionQuest.jar | grep -q '^rhgr/MatrixgameUniversalGridLab_v13_0.class$'
           java -jar dist/MatrixgameEvolutionQuest.jar --help
-      - name: Test the final packaged JAR without external headless flags
+      - name: Test the final packaged JAR in explicit headless mode
         run: |
           java -Djava.awt.headless=true -jar dist/MatrixgameEvolutionQuest.jar --self-test
       - name: Run a reproducible 80-tick evolution quest from the JAR
@@ -132,6 +132,7 @@ jobs:
           Package: standalone executable JAR + Windows launch/test scripts
           EOF
           (cd dist && sha256sum MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt evolution-quest-report.html > SHA256SUMS.txt)
+          (cd dist && sha256sum -c SHA256SUMS.txt)
           (cd dist && zip -9 Matrixgame-Evolution-Quest-Windows.zip MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt SHA256SUMS.txt evolution-quest-report.html)
       - name: Upload the direct JAR and complete Windows package
         uses: actions/upload-artifact@v4
