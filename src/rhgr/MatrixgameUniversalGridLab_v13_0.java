@@ -3694,10 +3694,15 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                     } else if (SwingUtilities.isLeftMouseButton(e)) {
                         int worldX = (int) Math.floor(screenToWorldX(e.getX()));
                         int worldY = (int) Math.floor(screenToWorldY(e.getY()));
-                        if (habitatBrush != HabitatBrush.SELECT && world.evolutionMode
+                        Window window = SwingUtilities.getWindowAncestor(this);
+                        boolean placed = false;
+                        if (window instanceof MatrixgameUniversalGridLab_v13_0 lab
+                                && lab.habitatBrush != HabitatBrush.SELECT && world.evolutionMode
                                 && world.inside(worldX, worldY) && world.objectsAt(worldX, worldY).isEmpty()) {
-                            placeHabitatObject(worldX, worldY);
-                        } else {
+                            lab.placeHabitatObject(worldX, worldY);
+                            placed = true;
+                        }
+                        if (!placed) {
                             GameObject object = findObjectAtScreen(e.getX(), e.getY());
                             if (object != null) {
                                 selectedObjectId = object.id;
@@ -4167,6 +4172,13 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
     private static void runSelfTests() {
         int passed = 0;
+
+        MinimaxDemo minimaxFixture = minimaxDemo();
+        check(minimaxFixture.value() == 3 && minimaxFixture.value() == minimaxValueForTeachingTree(),
+                "Minimax and alpha-beta must preserve the best guaranteed branch value"); passed++;
+        check(minimaxFixture.prunedLeaves() > 0
+                        && minimaxFixture.evaluatedLeaves() < minimaxFixture.totalLeaves(),
+                "Alpha-beta must prune at least one teaching-tree leaf"); passed++;
 
         // Camera navigation must not mutate simulation coordinates or entity state.
         GameWorld cameraWorld = emptyWorld(10, 10);
@@ -5057,6 +5069,55 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 "Every living evolved cell must carry an inspectable genome and lineage mutation count"); passed++;
         check(world.genomePopulationSummary().contains("GENOME n="),
                 "Population-level genetic statistics must be available for live inspection"); passed++;
+
+        // Habitat ecology is connected to the same GameWorld tick and food resolver.
+        GameWorld habitatTest = GameWorld.createEvolutionScenario(9191L, 80, 60);
+        check(habitatTest.countType("WATER") == 1 && habitatTest.countType("SEED") == 1,
+                "Fresh Evolution Quest worlds must contain a real water source and seed"); passed++;
+        GameObject habitatSeed = habitatTest.objects.stream()
+                .filter(object -> object.type.equals("SEED")).findFirst().orElseThrow();
+        check(habitatTest.objects.stream().filter(object -> object.type.equals("WATER"))
+                        .anyMatch(water -> Math.abs(water.x - habitatSeed.x)
+                                + Math.abs(water.y - habitatSeed.y) == 1),
+                "Starter seed must be adjacent to water"); passed++;
+        for (int i = 0; i < 3; i++) habitatTest.tick();
+        check(habitatTest.countType("PLANT") + habitatTest.countType("TREE") >= 1,
+                "Watered seed must germinate through the shared world tick"); passed++;
+        for (int i = 0; i < 12; i++) habitatTest.tick();
+        check(habitatTest.countType("TREE") >= 1 && habitatTest.fruitsProduced >= 1,
+                "Mature plants must grow into trees and produce ordinary food objects"); passed++;
+        GameObject fruitCollector = habitatTest.objects.stream()
+                .filter(object -> object.alive && object.type.equals("CREATURE")).findFirst().orElseThrow();
+        GameObject testFruit = habitatTest.object("quest-test-fruit", "FOOD", "Quest fruit", "✿",
+                new Color(242, 170, 72), fruitCollector.x + 1, fruitCollector.y,
+                false, 1, new IdleController());
+        testFruit.set("foodValue", 5.0);
+        testFruit.set("plantFruit", 1.0);
+        habitatTest.addObject(testFruit);
+        int fruitsBeforeHarvest = habitatTest.fruitsHarvested;
+        habitatTest.collectFood(fruitCollector, testFruit);
+        check(habitatTest.fruitsHarvested == fruitsBeforeHarvest + 1
+                        && habitatTest.getObject(testFruit.id) == null,
+                "The established food-collection resolver must count and harvest tree fruit"); passed++;
+
+        // The existing agent strategy must choose the explicit seed-care action when adjacent.
+        GameWorld agentHabitat = GameWorld.createEvolutionScenario(9292L, 80, 60);
+        GameObject questAgent = agentHabitat.object("quest-agent", "CREATURE", "Quest Agent", "●",
+                new Color(70, 165, 245), 40, 30, true, 40, new EvolutionController());
+        questAgent.set("team", 0.0);
+        questAgent.set("energy", 40.0);
+        questAgent.set("reproductionThreshold", 12.0);
+        questAgent.genome = Genome.defaults();
+        agentHabitat.addObject(questAgent);
+        GameObject adjacentSeed = agentHabitat.object("quest-seed", "SEED", "Adjacent seed", "♧",
+                new Color(208, 168, 93), 41, 30, false, 1, new IdleController());
+        adjacentSeed.set("growth", 0.0);
+        agentHabitat.addObject(adjacentSeed);
+        WorldSnapshot agentSnapshot = agentHabitat.snapshot();
+        DecisionContext agentContext = agentHabitat.decisionContext(questAgent, agentSnapshot);
+        GameAction agentCare = agentHabitat.strategicEvolutionAction(agentContext, agentSnapshot);
+        check(GameAction.interact(Direction.RIGHT, InteractionType.USE).equals(agentCare),
+                "Evolution AI must select CARE for a directly adjacent seed"); passed++;
 
         // Regression for the enlarged 320x200 interactive seed and Tick-306 run.
         world = GameWorld.createEvolutionScenario(SEED, DEFAULT_WORLD_WIDTH, DEFAULT_WORLD_HEIGHT);
