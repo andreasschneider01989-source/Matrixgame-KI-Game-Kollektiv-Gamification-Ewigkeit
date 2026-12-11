@@ -5131,7 +5131,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         questAgent.set("team", 0.0);
         questAgent.set("energy", 40.0);
         questAgent.set("reproductionThreshold", 12.0);
-        questAgent.genome = Genome.defaults();
+        questAgent.genome = new Genome(1.0, 6.0, 6.0, 8.0, 1.0, 0.0,
+                1.0, 0.8, 0.9, 1.0, 0.35, 0.10);
         agentHabitat.addObject(questAgent);
         Direction seedDirection = agentPosition[2] == 1 ? Direction.RIGHT
                 : agentPosition[2] == -1 ? Direction.LEFT
