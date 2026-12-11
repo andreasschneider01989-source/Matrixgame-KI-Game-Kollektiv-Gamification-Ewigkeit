@@ -1,0 +1,66 @@
+{
+  "schema": "matrixgame.material-catalog/0.1",
+  "catalogVersion": "0.1-synthetic-fixture",
+  "materials": [
+    {
+      "id": "demo.stone",
+      "displayName": "Synthetic Stone",
+      "family": "ROCK",
+      "phase": "SOLID",
+      "properties": [
+        {"key": "density", "value": 2400.0, "unit": "kg/m^3", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative fixture value only; not a measured rock density."},
+        {"key": "staticFriction", "value": 0.72, "unit": "1", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative game parameter; surface and normal load are not modelled."},
+        {"key": "dynamicFriction", "value": 0.55, "unit": "1", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative game parameter."},
+        {"key": "restitution", "value": 0.18, "unit": "1", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative game parameter."}
+      ],
+      "appearance": {"baseColor": [0.42, 0.40, 0.37, 1.0], "metallic": 0.0, "roughness": 0.9, "emissiveStrength": 0.0},
+      "tags": ["fixture", "construction", "synthetic"],
+      "description": "Synthetic test material for schema and editor previews; not empirical reference data."
+    },
+    {
+      "id": "demo.metal",
+      "displayName": "Synthetic Metal",
+      "family": "METAL",
+      "phase": "SOLID",
+      "properties": [
+        {"key": "density", "value": 7800.0, "unit": "kg/m^3", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative fixture value only; not a specified alloy."},
+        {"key": "staticFriction", "value": 0.45, "unit": "1", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative game parameter."},
+        {"key": "dynamicFriction", "value": 0.32, "unit": "1", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative game parameter."},
+        {"key": "restitution", "value": 0.35, "unit": "1", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative game parameter."}
+      ],
+      "appearance": {"baseColor": [0.62, 0.66, 0.70, 1.0], "metallic": 0.92, "roughness": 0.28, "emissiveStrength": 0.0},
+      "tags": ["fixture", "construction", "synthetic"],
+      "description": "Synthetic test material for visual and physics adapter previews; not an empirical steel value."
+    },
+    {
+      "id": "demo.rubber",
+      "displayName": "Synthetic Rubber",
+      "family": "POLYMER",
+      "phase": "SOLID",
+      "properties": [
+        {"key": "density", "value": 1100.0, "unit": "kg/m^3", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative fixture value only; not a measured elastomer."},
+        {"key": "staticFriction", "value": 1.10, "unit": "1", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative game parameter; friction can depend strongly on surface pair and conditions."},
+        {"key": "dynamicFriction", "value": 0.92, "unit": "1", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative game parameter."},
+        {"key": "restitution", "value": 0.82, "unit": "1", "evidenceClass": "HYPOTHESIS", "dataOrigin": "SYNTHETIC_TEST", "validityNote": "Illustrative game parameter."}
+      ],
+      "appearance": {"baseColor": [0.12, 0.13, 0.15, 1.0], "metallic": 0.0, "roughness": 0.72, "emissiveStrength": 0.0},
+      "tags": ["fixture", "elastic", "synthetic"],
+      "description": "Synthetic test material for collision-response demonstrations; not empirical reference data."
+    },
+    {
+      "id": "demo.stone-composite",
+      "displayName": "Synthetic Porous Stone Composite",
+      "family": "COMPOSITE",
+      "phase": "SOLID",
+      "properties": [],
+      "composition": {"basis": "VOLUME_FRACTION", "constituents": [{"materialId": "demo.stone", "fraction": 0.7}, {"materialId": "demo.rubber", "fraction": 0.3}], "porosity": 0.08},
+      "tags": ["fixture", "composite", "synthetic"],
+      "description": "Illustrative ideal-mixture example with explicit porosity; effective density is a model estimate, not a measurement."
+    }
+  ],
+  "buildRecipes": [
+    {"recipeId": "demo.wall.v1", "label": "Preview wall: 4 synthetic stone blocks", "components": [
+      {"componentId": "wall.segment", "materialId": "demo.stone", "shape": "BLOCK", "dimensionsMeters": [1.0, 0.5, 0.5], "quantity": 4, "createCollider": true}
+    ]}
+  ]
+}
