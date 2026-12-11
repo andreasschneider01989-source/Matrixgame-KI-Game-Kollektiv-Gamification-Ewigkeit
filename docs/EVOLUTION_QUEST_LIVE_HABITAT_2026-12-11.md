@@ -106,6 +106,6 @@ The build now creates a direct executable MatrixgameEvolutionQuest.jar and a com
 - Test-Evolution-Quest.bat — runs the full deterministic self-test suite and keeps the output window open.
 - QUICKSTART.md, VERSION.txt, SHA256SUMS.txt and the generated HTML Canvas report.
 
-The self-test and batch simulation modes now activate Java's headless mode internally. The CI job tests the packaged JAR itself with java -jar ... --self-test, rather than testing only loose class files. This catches manifest and packaging errors that a compile-only test would miss.
+The Windows test launcher and CI invoke the packaged JAR with the explicit -Djava.awt.headless=true setting. This is important on machines where a display environment variable exists but no display server is reachable. The CI job tests the packaged JAR itself with java -jar ... --self-test, rather than testing only loose class files. This catches manifest and packaging errors that a compile-only test would miss.
 
 The interactive Swing GUI still requires a desktop environment. CI verifies compilation, the headless test path, the packaged JAR manifest and the reproducible batch simulation; manual acceptance on the user's Windows desktop remains pending.
