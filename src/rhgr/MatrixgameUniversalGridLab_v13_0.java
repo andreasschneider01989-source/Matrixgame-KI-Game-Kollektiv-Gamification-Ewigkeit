@@ -256,10 +256,6 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         reset.setToolTipText("Szenario vollständig neu starten (Taste R)");
         reset.addActionListener(e -> restart());
         adminRow.add(reset);
-        JButton overview = new JButton("Weltübersicht (0)");
-        overview.addActionListener(e -> { canvas.fitWorld(); canvas.requestFocusInWindow(); });
-        adminRow.add(overview);
-
         evolutionAutoButton = new JButton("Evolution AUTO: EIN (T)");
         evolutionAutoButton.addActionListener(e -> toggleEvolutionAuto(evolutionAutoButton));
         JButton scenario = new JButton("Modus wechseln: Evolution / Boulder Dash (V)");
@@ -292,6 +288,10 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         blueLineageChallengeButton.setToolTipText("Standard: offener Sechs-Völker-Sandboxmodus. Optionaler Sieg/Niederlage-Modus für die blaue Linie.");
         blueLineageChallengeButton.addActionListener(e -> {
             world.blueLineageChallengeEnabled = blueLineageChallengeButton.isSelected();
+            if (!world.blueLineageChallengeEnabled && world.gameOver) {
+                world.gameOver = false;
+                world.won = false;
+            }
             blueLineageChallengeButton.setText("Linien-Quest: "
                     + (world.blueLineageChallengeEnabled ? "EIN" : "AUS"));
             world.message = world.blueLineageChallengeEnabled
@@ -808,6 +808,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         canvas.setActionMode(actionMode);
         canvas.setPlayerMode(false);
         canvas.resetCamera();
+        if (world.evolutionMode) canvas.focusOnTeam(0);
         world.message = world.evolutionMode
                 ? "EVOLUTION: Nahrung sammeln, Zellteilung und Mutation beobachten. T = Auto an/aus."
                 : "BOULDER DASH: Sammle Edelsteine und erreiche den Ausgang.";
@@ -843,6 +844,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         playerModeButton.setSelected(playerMode);
         paused = false;
         canvas.resetCamera();
+        if (world.evolutionMode) canvas.focusOnTeam(0);
         refresh();
         canvas.requestFocusInWindow();
     }
@@ -864,6 +866,11 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     }
 
     private void refresh() {
+        if (blueLineageChallengeButton != null) {
+            blueLineageChallengeButton.setSelected(world.blueLineageChallengeEnabled);
+            blueLineageChallengeButton.setText("Linien-Quest: "
+                    + (world.blueLineageChallengeEnabled ? "EIN" : "AUS"));
+        }
         statusLabel.setText("<html><b>" + escapeHtml(world.message) + "</b>"
                 + (paused ? " &nbsp; | &nbsp; PAUSE" : "")
                 + (world.gameOver ? " &nbsp; | &nbsp; SPIEL BEENDET" : "") + "</html>");
@@ -5218,7 +5225,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 144, 9, 9);
             g2.setColor(new Color(100, 235, 190));
             g2.setFont(new Font(Font.MONOSPACED, Font.BOLD, 11));
-            g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.3 | EVOLUTION QUEST v4", 20, 21);
+            g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.3 | EVOLUTION QUEST v6", 20, 21);
             g2.setColor(Color.WHITE);
             g2.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 10));
             String modeStats = world.evolutionMode
@@ -5952,6 +5959,25 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         check(world.gameOver && !world.won && world.message.contains("NIEDERLAGE"),
                 "Optional Blue-lineage challenge must end on blue-line extinction"); passed++;
 
+        GameWorld openVictoryWorld = GameWorld.createEvolutionScenario(445567L, 48, 32);
+        for (GameObject creature : new ArrayList<>(openVictoryWorld.objects)) {
+            if (creature.type.equals("CREATURE") && (int) creature.value("team") == 0)
+                creature.set("generation", 8.0);
+        }
+        while (openVictoryWorld.teamPopulationCount(0) < 12) {
+            int x = 10 + openVictoryWorld.teamPopulationCount(0) * 2;
+            GameObject lineage = openVictoryWorld.object("sandbox-line", "CREATURE", "Sandbox lineage", "●",
+                    TEAM_PALETTE[0], x, 20, true, 40, new EvolutionController());
+            lineage.set("team", 0);
+            lineage.set("generation", 8);
+            lineage.set("energy", 40);
+            lineage.genome = Genome.defaults();
+            openVictoryWorld.addObject(lineage);
+        }
+        openVictoryWorld.evaluateBlueLevelOutcome();
+        check(!openVictoryWorld.gameOver,
+                "Reaching the blue lineage goal must not stop the default open six-team sandbox"); passed++;
+
         // Genome sensor modalities: same-row and same-column targets are detected even outside a small radial field.
         world = emptyWorld(28, 20);
         GameObject sensor = world.object("sensor", "CREATURE", "Sensorzelle", "●", Color.CYAN, 8, 8, true, 40, new EvolutionController());
@@ -6474,7 +6500,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 "The 306-tick run must balance starvation, all combat deaths, births and factory production"); passed++;
 
         System.out.println("Matrixgame Universal Grid Lab v0.13.3 / Evolution Quest v6 self-test: " + passed + " checks passed.");
-        System.out.println("PASS: open frontier, live habitat, six-team movement, food/biomass logistics, crystal/depot/heavy-unit economy, Level-2 production and high-zoom camera regression.");
+        System.out.println("PASS: open sandbox, optional blue-lineage quest, crystal brush, six-team camera follow, visible low-zoom life markers, biosphere and colony economy.");
     }
 
     private static GameWorld emptyWorld(int width, int height) {
