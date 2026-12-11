@@ -87,3 +87,25 @@ The workflow also packages a runnable Java 17 JAR, a Windows starter batch file 
 2. More plant and soil types with explicit water/energy/resource budgets.
 3. Unit-to-unit messages and task requests for watering, gathering and habitat restoration.
 4. A separate cooperative multi-agent evaluator alongside Minimax, Alpha-Beta, BFS and evolutionary policies.
+
+## Tactical Unit Fight adapter — 11 December 2026
+
+The new **Unit Fight Arena** button creates an isolated tactical copy from the existing Evolution GameObject model. It maps each selected living unit's team, current/max HP, attack damage, armor and energy into a UnitFightProfile. Up to three living units from team 0 and team 1 are copied into the test arena.
+
+- Both teams act in deterministic rounds; each living unit targets the opponent with the lowest remaining HP.
+- Attack strength is reduced as energy runs down and is mitigated by the target's armor.
+- The result reports the competitive winner, surviving units and remaining HP separately from a shared survival score.
+- The arena runs on copied values. It does not damage, remove, move or otherwise modify the units in the live Evolution world.
+
+**Important boundary:** this is the first adapter and a small tactical GAME/MODEL, not yet a full import of the historical Unit Fight source files. It does not yet use Minimax as its tactical controller. The existing Minimax / Alpha-Beta button remains a separate teaching micro-quest. A later adapter can compare Minimax, Alpha-Beta, MCTS and cooperative policies against the same UnitFightProfile interface.
+
+## Standalone Windows JAR v2
+
+The build now creates a direct executable MatrixgameEvolutionQuest.jar and a complete Windows ZIP with:
+- Start-Evolution-Quest.bat — launches the JAR from its own folder and reports startup errors.
+- Test-Evolution-Quest.bat — runs the full deterministic self-test suite and keeps the output window open.
+- QUICKSTART.md, VERSION.txt, SHA256SUMS.txt and the generated HTML Canvas report.
+
+The self-test and batch simulation modes now activate Java's headless mode internally. The CI job tests the packaged JAR itself with java -jar ... --self-test, rather than testing only loose class files. This catches manifest and packaging errors that a compile-only test would miss.
+
+The interactive Swing GUI still requires a desktop environment. CI verifies compilation, the headless test path, the packaged JAR manifest and the reproducible batch simulation; manual acceptance on the user's Windows desktop remains pending.
