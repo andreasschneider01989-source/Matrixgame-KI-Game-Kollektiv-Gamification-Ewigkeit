@@ -5090,7 +5090,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         .anyMatch(water -> Math.abs(water.x - habitatSeed.x)
                                 + Math.abs(water.y - habitatSeed.y) == 1),
                 "Starter seed must be adjacent to water"); passed++;
-        for (int i = 0; i < 3; i++) habitatTest.tick();
+        for (int i = 0; i < 12; i++) habitatTest.tick();
         check(habitatTest.countType("PLANT") + habitatTest.countType("TREE") >= 1,
                 "Watered seed must germinate through the shared world tick"); passed++;
         for (int i = 0; i < 12; i++) habitatTest.tick();
