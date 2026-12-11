@@ -280,7 +280,6 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         return controls;
     }
 
-    private JButton directionButton(String label, Direction direction) {
     private JButton habitatBrushButton(String label, HabitatBrush brush) {
         JButton button = new JButton(label);
         button.addActionListener(e -> {
@@ -324,7 +323,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         object.set("fruitTimer", 0.0);
         object.set("moisture", habitatBrush == HabitatBrush.WATER ? 10.0 : 0.0);
         world.addObject(object);
-        world.message = "HABITAT: " + object.name + " bei (" + x + "," + y + ") platziert.";
+        world.message = "HABITAT: " + object.name + " bei (" + x + ", " + y + ") platziert.";
         refresh();
         canvas.requestFocusInWindow();
     }
@@ -377,6 +376,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         return new MinimaxDemo(fullValue, evaluated, pruned, total);
     }
 
+    private JButton directionButton(String label, Direction direction) {
         JButton button = new JButton(label);
         button.addActionListener(e -> submitDirection(direction));
         return button;
