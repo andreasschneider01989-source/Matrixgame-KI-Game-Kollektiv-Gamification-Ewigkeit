@@ -351,6 +351,10 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         object.set("age", habitatBrush == HabitatBrush.TREE ? 8.0 : 0.0);
         object.set("fruitTimer", 0.0);
         object.set("moisture", habitatBrush == HabitatBrush.WATER ? 10.0 : 0.0);
+        object.set("species", 0.0);
+        object.set("biome", 0.0);
+        object.set("soilMoisture", habitatBrush == HabitatBrush.WATER ? 1.0 : BIOME_MOISTURE[0]);
+        object.set("soilNutrients", 0.85);
         world.addObject(object);
         world.message = "HABITAT: " + object.name + " bei (" + x + ", " + y + ") platziert.";
         refresh();
@@ -1911,6 +1915,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 GameObject water = object("chunk-water", "WATER", "Quellwasser", "≈",
                         new Color(65, 165, 235), position[0], position[1], false, 1, new IdleController());
                 water.set("moisture", 10.0 + random.nextInt(11));
+                water.set("soilMoisture", 1.0);
                 water.set("biome", biome);
                 addObject(water);
                 waterNodes.add(water);
@@ -1940,6 +1945,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 flora.set("biome", biome);
                 flora.set("age", mature ? HABITAT_MATURITY_TICKS[species] : random.nextInt(5));
                 flora.set("fruitTimer", mature ? random.nextInt(HABITAT_FRUIT_INTERVALS[species]) : 0.0);
+                flora.set("soilMoisture", BIOME_MOISTURE[biome]);
+                flora.set("soilNutrients", 0.75 + random.nextDouble() * 0.20);
                 addObject(flora);
             }
         }
@@ -1966,6 +1973,10 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             seedObject.set("growth", 0.0);
             seedObject.set("age", 0.0);
             seedObject.set("wetTicks", 0.0);
+            seedObject.set("soilMoisture", BIOME_MOISTURE[Math.floorMod(
+                    WorldCanvas.frontierBiomeIndex(seed, Math.floorDiv(x, INFINITY_CHUNK_SIZE),
+                            Math.floorDiv(y, INFINITY_CHUNK_SIZE)), BIOME_MOISTURE.length)]);
+            seedObject.set("soilNutrients", 0.75);
             addObject(seedObject);
             return seedObject;
         }
@@ -2285,6 +2296,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                                     new Color(208, 168, 93), sx, sy, false, 1, new IdleController());
                             seed.set("growth", 0.0);
                             seed.set("age", 0.0);
+                            seed.set("soilMoisture", 0.78);
+                            seed.set("soilNutrients", 0.85);
                             addObject(seed);
                             message = "EVOLUTION QUEST: Wasserquelle und Keimling sind in der Startregion. "
                                     + "E pflegt einen benachbarten Samen; AUTO lässt die KI mitspielen.";
@@ -2321,17 +2334,59 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 flora.set("biome", 0.0);
                 flora.set("age", mature ? HABITAT_MATURITY_TICKS[species] : random.nextInt(4));
                 flora.set("fruitTimer", mature ? random.nextInt(HABITAT_FRUIT_INTERVALS[species]) : 0.0);
+                flora.set("soilMoisture", BIOME_MOISTURE[0]);
+                flora.set("soilNutrients", 0.85);
                 addObject(flora);
             }
             message = "START-HABITAT: Sechs Pflanzenarten sind vorhanden. Erkunde weitere Biome und beobachte ihre Anpassung.";
+        }
+
+        private static int biomeIndex(GameObject object) {
+            return Math.max(0, Math.min(BIOME_MOISTURE.length - 1,
+                    (int) Math.round(object.value("biome"))));
+        }
+
+        private double moistureNeed(GameObject object) {
+            return SPECIES_MOISTURE_NEED[speciesIndex(object)];
+        }
+
+        private void updateSeasonalClimate() {
+            seasonIndex = Math.floorMod(tick / SEASON_LENGTH_TICKS, SEASON_NAMES.length);
+            if (tick % CLIMATE_UPDATE_INTERVAL != 0) return;
+            double moistureTotal = 0.0;
+            int moistureSamples = 0;
+            for (GameObject object : objects) {
+                if (!object.alive || !Set.of("SEED", "PLANT", "TREE").contains(object.type)) continue;
+                int biome = biomeIndex(object);
+                double baseline = BIOME_MOISTURE[biome];
+                double previous = object.value("soilMoisture");
+                if (previous <= 0.0) previous = baseline;
+                boolean nearWater = hasAdjacentHabitatType(object, "WATER");
+                double rainfall = baseline * SEASON_RAIN[seasonIndex] * 0.26;
+                double waterRecharge = nearWater ? 0.16 : 0.0;
+                double moisture = clamp(previous * 0.72 + rainfall + waterRecharge, 0.0, 1.0);
+                double nutrients = object.value("soilNutrients");
+                if (nutrients <= 0.0) nutrients = 0.75;
+                double nutrientUse = object.type.equals("TREE") ? 0.0022
+                        : object.type.equals("PLANT") ? 0.0012 : 0.0003;
+                nutrients = clamp(nutrients + 0.0010 - nutrientUse, 0.05, 1.0);
+                object.set("soilMoisture", moisture);
+                object.set("soilNutrients", nutrients);
+                moistureTotal += moisture;
+                moistureSamples++;
+            }
+            averageSoilMoisture = moistureSamples == 0 ? 0.0 : moistureTotal / moistureSamples;
         }
 
         private void updateHabitatLifeCycle() {
             for (GameObject object : new ArrayList<>(objects)) {
                 if (!object.alive) continue;
                 int species = speciesIndex(object);
+                double moisture = object.value("soilMoisture");
+                if (moisture <= 0.0) moisture = BIOME_MOISTURE[biomeIndex(object)];
+                double moistureFactor = clamp((moisture - 0.08) / 0.62, 0.20, 1.0);
                 if (object.type.equals("SEED")) {
-                    if (hasAdjacentHabitatType(object, "WATER")) {
+                    if (moisture >= moistureNeed(object)) {
                         double wetTicks = object.value("wetTicks") + 1.0;
                         if (wetTicks >= HABITAT_GERMINATION_TICKS[species]) {
                             object.set("growth", Math.min(3.0, object.value("growth") + 1.0));
@@ -2353,7 +2408,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         message = "HABITAT: " + HABITAT_SPECIES_NAMES[species] + " ist gekeimt!";
                     }
                 } else if (object.type.equals("PLANT")) {
-                    object.set("age", object.value("age") + 1.0);
+                    double growthRate = SEASON_GROWTH[seasonIndex] * moistureFactor;
+                    object.set("age", object.value("age") + growthRate);
                     if (object.value("age") >= HABITAT_MATURITY_TICKS[species]) {
                         int x = object.x, y = object.y;
                         removeObject(object);
@@ -2368,8 +2424,10 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         message = "HABITAT: " + HABITAT_SPECIES_NAMES[species] + " ist ausgewachsen.";
                     }
                 } else if (object.type.equals("TREE")) {
-                    object.set("age", object.value("age") + 1.0);
-                    object.set("fruitTimer", object.value("fruitTimer") + 1.0);
+                    double growthRate = SEASON_GROWTH[seasonIndex] * moistureFactor;
+                    object.set("age", object.value("age") + growthRate);
+                    object.set("fruitTimer", object.value("fruitTimer") + growthRate);
+                    if (object.value("soilNutrients") < 0.15) continue;
                     if (object.value("fruitTimer") >= HABITAT_FRUIT_INTERVALS[species]) {
                         object.set("fruitTimer", 0.0);
                         spawnTreeFruit(object);
@@ -2391,6 +2449,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 fruit.set("foodValue", HABITAT_FRUIT_VALUES[species]);
                 fruit.set("plantFruit", 1.0);
                 fruit.set("species", species);
+                fruit.set("soilNutrients", tree.value("soilNutrients"));
                 addObject(fruit);
                 fruitsProduced++;
                 return;
@@ -2902,6 +2961,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             }
             tick++;
             if (evolutionMode) {
+                updateSeasonalClimate();
                 updateEvolutionLifeCycle();
                 updateHabitatLifeCycle();
                 evaluateBlueLevelOutcome();
