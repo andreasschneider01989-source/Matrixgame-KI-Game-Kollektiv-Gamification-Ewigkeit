@@ -125,3 +125,42 @@ The build now creates a direct executable MatrixgameEvolutionQuest.jar and a com
 The Windows test launcher and CI invoke the packaged JAR with the explicit -Djava.awt.headless=true setting. This is important on machines where a display environment variable exists but no display server is reachable. The CI job tests the packaged JAR itself with java -jar ... --self-test, rather than testing only loose class files. This catches manifest and packaging errors that a compile-only test would miss.
 
 The interactive Swing GUI still requires a desktop environment. CI verifies compilation, the headless test path, the packaged JAR manifest and the reproducible batch simulation; manual acceptance on the user's Windows desktop remains pending.
+
+## Performance & seasonal ecology v4 — 11 December 2026
+
+### Hot-path indexes
+
+The active simulation now maintains:
+- a cell-to-objects index for collision and interaction queries;
+- a chunk-to-objects index for viewport rendering and chunk streaming;
+- an ID index for object resolution;
+- cached per-type counts for HUD, limits and ecosystem statistics.
+
+Object add/remove, movement, push and scenario reset update these indexes. Regression tests independently rebuild expected cell/chunk/ID/type membership and compare it with the live indexes. The renderer queries only visible chunks rather than sorting every object in the world on every repaint.
+
+### Chunk sleep / wake
+
+The Canvas streams visible chunks into the active simulation set. Chunks outside the camera window are parked when they contain no active mobile units or buildings. Their GameObject instances and changed habitat values are retained in a per-session dormant-chunk cache, outside the per-tick controller and perception loops. When the camera returns, the same instances are reactivated and spatial indexes rebuilt for those entities.
+
+Living creatures, buildings and interactive mobile units keep their chunks active, so agents are not silently frozen while travelling away from the camera. The parked cache is still in process memory; this is not yet a disk-backed persistence format. Unvisited chunks remain deterministic from the world seed.
+
+### Four seasons and soil climate
+
+- Seasonal cycle: spring, summer, autumn and winter, 120 ticks per season.
+- Climate updates every four ticks to avoid unnecessary per-tick work.
+- Five biome rainfall baselines and season-specific rainfall/growth coefficients influence soil moisture.
+- Adjacent water provides local moisture recharge.
+- Seed germination depends on species-specific moisture requirements.
+- Plant maturity and tree fruit timers depend on season and moisture; soil nutrients gradually replenish and are consumed by vegetation.
+- Species identity and soil/moisture values carry from seed to plant to tree.
+
+The seasonal and moisture rules are deterministic game-model parameters, not calibrated field ecology.
+
+### Benchmark mode
+
+The executable JAR supports:
+
+`java -Djava.awt.headless=true -jar MatrixgameEvolutionQuest.jar --benchmark 300 20261116 320 200`
+
+The run performs a short warm-up, then reports average, median (p50), p95 and maximum simulation tick time together with active object and chunk counts. Timings depend on the user's CPU, Java runtime, memory and background load; CI reports them as diagnostics rather than asserting a hardware-dependent pass/fail threshold.
+
