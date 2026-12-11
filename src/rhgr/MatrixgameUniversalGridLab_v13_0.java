@@ -925,13 +925,62 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
             runBatchSimulation(args);
             return;
         }
+        if (args.length > 0 && "--benchmark".equals(args[0])) {
+            runPerformanceBenchmark(args);
+            return;
+        }
         if (args.length > 0 && ("--help".equals(args[0]) || "-h".equals(args[0]))) {
             System.out.println("GUI: java -jar MatrixgameEvolutionQuest.jar");
             System.out.println("Tests: java -Djava.awt.headless=true -jar MatrixgameEvolutionQuest.jar --self-test");
             System.out.println("Simulation: java -Djava.awt.headless=true -jar MatrixgameEvolutionQuest.jar --simulate [ticks] [seed] [width] [height] [report.html]");
+            System.out.println("Benchmark: java -Djava.awt.headless=true -jar MatrixgameEvolutionQuest.jar --benchmark [ticks] [seed] [width] [height]");
             return;
         }
         SwingUtilities.invokeLater(() -> new MatrixgameUniversalGridLab_v13_0().setVisible(true));
+    }
+
+    /** Measures real simulation tick cost after a small warm-up; values are diagnostic, not CI thresholds. */
+    private static void runPerformanceBenchmark(String[] args) {
+        try {
+            int requestedTicks = args.length > 1 ? Integer.parseInt(args[1]) : 300;
+            long seed = args.length > 2 ? Long.parseLong(args[2]) : SEED;
+            int width = args.length > 3 ? Integer.parseInt(args[3]) : DEFAULT_WORLD_WIDTH;
+            int height = args.length > 4 ? Integer.parseInt(args[4]) : DEFAULT_WORLD_HEIGHT;
+            if (requestedTicks < 40 || requestedTicks > 20_000)
+                throw new IllegalArgumentException("benchmark ticks must be between 40 and 20000");
+            if (width < 24 || width > 800 || height < 18 || height > 800)
+                throw new IllegalArgumentException("world dimensions must be within 24..800 x 18..800");
+            GameWorld world = GameWorld.createEvolutionScenario(seed, width, height);
+            int warmup = Math.min(30, requestedTicks / 4);
+            long[] samples = new long[requestedTicks - warmup];
+            for (int i = 0; i < requestedTicks; i++) {
+                long start = System.nanoTime();
+                world.tick();
+                long elapsed = System.nanoTime() - start;
+                if (i >= warmup) samples[i - warmup] = elapsed;
+                if (world.gameOver) break;
+            }
+            int measured = 0;
+            while (measured < samples.length && samples[measured] > 0L) measured++;
+            if (measured == 0) throw new IllegalStateException("Benchmark finished before a measurable tick.");
+            long[] sorted = Arrays.copyOf(samples, measured);
+            Arrays.sort(sorted);
+            long total = 0L;
+            for (int i = 0; i < measured; i++) total += sorted[i];
+            double averageMs = total / (double) measured / 1_000_000.0;
+            double p50Ms = sorted[(measured - 1) / 2] / 1_000_000.0;
+            double p95Ms = sorted[Math.min(measured - 1, (int) Math.ceil(measured * 0.95) - 1)] / 1_000_000.0;
+            double maxMs = sorted[measured - 1] / 1_000_000.0;
+            System.out.printf(Locale.ROOT,
+                    "MATRIXGAME_BENCHMARK ticks=%d measured=%d warmup=%d avg=%.3fms p50=%.3fms p95=%.3fms max=%.3fms activeObjects=%d creatures=%d activeChunks=%d cachedChunks=%d%n",
+                    world.tick, measured, warmup, averageMs, p50Ms, p95Ms, maxMs,
+                    world.objects.size(), world.creatureCount(), world.activeChunkCount(), world.dormantChunkCount());
+            System.out.println("BENCHMARK_NOTE timings depend on CPU, JVM, memory and background load; compare runs on the same machine.");
+        } catch (Exception exception) {
+            System.err.println("MATRIXGAME_BENCHMARK_ERROR: " + exception.getMessage());
+            System.err.println("Usage: --benchmark [ticks>=40] [seed] [width] [height]");
+            System.exit(2);
+        }
     }
 
     /** Executes the simulation without Swing and creates an interactive HTML5 Canvas report. */
@@ -2471,6 +2520,9 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                                 HABITAT_SPECIES_COLORS[species], x, y, false, 1, new IdleController());
                         plant.set("species", species);
                         plant.set("biome", object.value("biome"));
+                        plant.set("soilMoisture", object.value("soilMoisture"));
+                        plant.set("soilNutrients", object.value("soilNutrients") > 0.0
+                                ? object.value("soilNutrients") : 0.75);
                         plant.set("age", 0.0);
                         plant.set("fruitTimer", 0.0);
                         addObject(plant);
@@ -2487,6 +2539,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                                 HABITAT_SPECIES_COLORS[species], x, y, false, 1, new IdleController());
                         tree.set("species", species);
                         tree.set("biome", object.value("biome"));
+                        tree.set("soilMoisture", object.value("soilMoisture"));
+                        tree.set("soilNutrients", object.value("soilNutrients"));
                         tree.set("age", 0.0);
                         tree.set("fruitTimer", 0.0);
                         addObject(tree);
@@ -4839,7 +4893,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         private void drawOverlay(Graphics2D g2) {
             // Keep the canvas HUD above the playfield so that it never hides GameObjects.
             g2.setColor(new Color(3, 8, 13, 225));
-            g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 94, 9, 9);
+            g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 112, 9, 9);
             g2.setColor(new Color(100, 235, 190));
             g2.setFont(new Font(Font.MONOSPACED, Font.BOLD, 11));
             g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.0 | INFINITY FRONTIER", 20, 21);
@@ -4872,6 +4926,11 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         + " | Früchte " + world.fruitsProduced + "/" + world.fruitsHarvested
                         + " | Flourishing-Modell " + String.format(Locale.ROOT, "%.1f", collectiveFlourishingIndex(world)),
                         20, 83);
+                g2.setColor(new Color(190, 218, 234));
+                g2.drawString("KLIMA: " + world.currentSeasonName()
+                        + " | Ø Bodenfeuchte " + String.format(Locale.ROOT, "%.2f", world.averageSoilMoisture)
+                        + " | aktive Chunks " + world.activeChunkCount()
+                        + " | ruhende Chunks " + world.dormantChunkCount(), 20, 98);
             }
         }
     }
@@ -4926,6 +4985,56 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
         check(foundChunkCrossing,
                 "A unit must cross the negative chunk seam without hitting an invisible map wall"); passed++;
+
+        // Performance indexes must stay coherent when adding, moving and removing GameObjects.
+        check(infiniteWorldA.spatialIndexesConsistent(),
+                "Spatial cell/chunk/ID/type indexes must match the initial world"); passed++;
+        GameObject indexedTraveller = infiniteWorldA.objects.stream()
+                .filter(object -> object.type.equals("CREATURE")).findFirst().orElseThrow();
+        int oldIndexedX = indexedTraveller.x, oldIndexedY = indexedTraveller.y;
+        check(infiniteWorldA.objectsAt(oldIndexedX, oldIndexedY).contains(indexedTraveller),
+                "Cell index must find the exact GameObject at its current position"); passed++;
+        infiniteWorldA.relocateObject(indexedTraveller, oldIndexedX - 1, oldIndexedY);
+        check(infiniteWorldA.spatialIndexesConsistent()
+                        && !infiniteWorldA.objectsAt(oldIndexedX, oldIndexedY).contains(indexedTraveller)
+                        && infiniteWorldA.objectsAt(oldIndexedX - 1, oldIndexedY).contains(indexedTraveller),
+                "Moving an object must update all spatial indexes atomically"); passed++;
+        GameObject parkedFlora = infiniteWorldA.objects.stream()
+                .filter(object -> object.x < -1 && object.y < -1
+                        && (object.type.equals("PLANT") || object.type.equals("TREE")))
+                .findFirst().orElseThrow();
+        parkedFlora.set("age", 42.0);
+        int parkedX = parkedFlora.x, parkedY = parkedFlora.y;
+        int parked = infiniteWorldA.trimInactiveChunks(0, 0, 79, 59);
+        check(parked > 0 && infiniteWorldA.dormantChunkCount() > 0
+                        && !infiniteWorldA.objects.contains(parkedFlora)
+                        && infiniteWorldA.objectsAt(parkedX, parkedY).contains(parkedFlora),
+                "Off-screen ecology without active agents must sleep while remaining addressable"); passed++;
+        check(infiniteWorldA.spatialIndexesConsistent(),
+                "ID and type indexes must include dormant objects while active spatial indexes exclude them"); passed++;
+        infiniteWorldA.ensureChunksAround(parkedX, parkedY, parkedX, parkedY);
+        check(infiniteWorldA.objects.contains(parkedFlora) && parkedFlora.value("age") == 42.0
+                        && infiniteWorldA.spatialIndexesConsistent(),
+                "Revisiting a chunk must wake the same entities and retain their modified state"); passed++;
+
+        // Seasonal climate modifies moisture; dry summer conditions should be measurably drier than spring.
+        GameWorld climateWorld = GameWorld.createEvolutionScenario(616161L, 80, 60);
+        GameObject climatePlant = climateWorld.objects.stream()
+                .filter(object -> object.type.equals("PLANT") || object.type.equals("TREE"))
+                .findFirst().orElseThrow();
+        climatePlant.set("biome", 2.0);
+        climatePlant.set("soilMoisture", 0.90);
+        climateWorld.tick = 0;
+        climateWorld.updateSeasonalClimate();
+        double springMoisture = climatePlant.value("soilMoisture");
+        climateWorld.tick = SEASON_LENGTH_TICKS;
+        climateWorld.updateSeasonalClimate();
+        double summerMoisture = climatePlant.value("soilMoisture");
+        check(climateWorld.seasonIndex == 1 && "Sommer".equals(climateWorld.currentSeasonName())
+                        && summerMoisture < springMoisture,
+                "Seasonal climate must shift to summer and lower soil moisture in the wetland fixture"); passed++;
+        check(climateWorld.averageSoilMoisture >= 0.0 && climateWorld.averageSoilMoisture <= 1.0,
+                "Climate HUD average moisture must remain normalized"); passed++;
 
         MinimaxDemo minimaxFixture = minimaxDemo();
         check(minimaxFixture.value() == 3,
