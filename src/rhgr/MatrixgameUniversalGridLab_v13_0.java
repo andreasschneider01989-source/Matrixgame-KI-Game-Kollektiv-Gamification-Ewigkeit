@@ -741,6 +741,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         }
         world.submitAction(selected.id, action);
         world.tick();
+        canvas.updateCameraFollow();
         refresh();
     }
 
@@ -754,6 +755,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         }
         world.submitAction(selected.id, GameAction.waitAction());
         world.tick();
+        canvas.updateCameraFollow();
         refresh();
     }
 
