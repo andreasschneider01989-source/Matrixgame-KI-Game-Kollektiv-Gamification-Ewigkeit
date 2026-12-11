@@ -18,8 +18,13 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out only the simulator build inputs
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows/living-biosphere.yml
+            biosphere/living-biosphere-0.1.0-source.tar.gz
+          sparse-checkout-cone-mode: false
       - name: Restore the versioned simulator source
         run: tar -xzf biosphere/living-biosphere-0.1.0-source.tar.gz -C .
       - name: Set up Java
