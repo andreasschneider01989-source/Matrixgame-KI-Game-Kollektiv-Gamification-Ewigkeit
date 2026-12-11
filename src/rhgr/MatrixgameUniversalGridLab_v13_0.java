@@ -114,6 +114,9 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     private static final int DEFAULT_TICK_DELAY_MS = 500;
     private final javax.swing.Timer evolutionTimer;
     private String selectedObjectId = "cell-0001";
+    private enum HabitatBrush { SELECT, WATER, SEED, PLANT, TREE }
+    private HabitatBrush habitatBrush = HabitatBrush.SELECT;
+    private final JLabel habitatQuestLabel = new JLabel();
 
     public MatrixgameUniversalGridLab_v13_0() {
         super("Matrixgame – Universal Grid Lab v0.13.0 | Evolution Objectives + Keyboard Camera");
@@ -130,6 +133,8 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         header.add(selectionLabel);
         genomeSummaryLabel.setBorder(BorderFactory.createEmptyBorder(1, 9, 5, 9));
         header.add(genomeSummaryLabel);
+        habitatQuestLabel.setBorder(BorderFactory.createEmptyBorder(1, 9, 5, 9));
+        header.add(habitatQuestLabel);
         add(header, BorderLayout.NORTH);
 
         add(canvas, BorderLayout.CENTER);
@@ -149,6 +154,9 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         }
         playerModeButton.setEnabled(true);
         canvas.resetCamera();
+        GameObject starterSeed = world.objects.stream()
+                .filter(object -> object.type.equals("SEED")).findFirst().orElse(null);
+        if (starterSeed != null) canvas.focusOnWorldPoint(starterSeed.x + 0.5, starterSeed.y + 0.5, 10.0);
         refresh();
         evolutionTimer = new javax.swing.Timer(DEFAULT_TICK_DELAY_MS, e -> {
             if (evolutionAuto && !paused && world.evolutionMode && !world.gameOver) {
@@ -161,7 +169,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     }
 
     private JPanel buildControls() {
-        JPanel controls = new JPanel(new GridLayout(4, 1, 0, 3));
+        JPanel controls = new JPanel(new GridLayout(5, 1, 0, 3));
         JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
         JPanel playRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
         JPanel adminRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
@@ -225,6 +233,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         adminRow.add(overview);
 
         JPanel evolutionRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
+        JPanel habitatRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
         evolutionAutoButton = new JButton("Evolution AUTO: EIN (T)");
         evolutionAutoButton.addActionListener(e -> toggleEvolutionAuto(evolutionAutoButton));
         JButton scenario = new JButton("Modus wechseln: Evolution / Boulder Dash (V)");
@@ -253,15 +262,121 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         evolutionRow.add(speedSlider);
         evolutionRow.add(speedLabel);
         evolutionRow.add(mutationPressureButton);
+        habitatRow.add(habitatBrushButton("Auswählen", HabitatBrush.SELECT));
+        habitatRow.add(habitatBrushButton("Wasser setzen", HabitatBrush.WATER));
+        habitatRow.add(habitatBrushButton("Samen setzen", HabitatBrush.SEED));
+        habitatRow.add(habitatBrushButton("Pflanze setzen", HabitatBrush.PLANT));
+        habitatRow.add(habitatBrushButton("Baum setzen", HabitatBrush.TREE));
+        JButton minimaxLesson = new JButton("Minimax / Alpha-Beta");
+        minimaxLesson.setToolTipText("Kleine interaktive Erklärung des Zwei-Spieler-Nullsummen-Minimax.");
+        minimaxLesson.addActionListener(e -> showMinimaxLesson());
+        habitatRow.add(minimaxLesson);
 
         controls.add(actionRow);
         controls.add(playRow);
         controls.add(adminRow);
         controls.add(evolutionRow);
+        controls.add(habitatRow);
         return controls;
     }
 
     private JButton directionButton(String label, Direction direction) {
+    private JButton habitatBrushButton(String label, HabitatBrush brush) {
+        JButton button = new JButton(label);
+        button.addActionListener(e -> {
+            habitatBrush = brush;
+            world.message = brush == HabitatBrush.SELECT
+                    ? "Auswahlwerkzeug aktiv."
+                    : "Habitat-Werkzeug " + brush + ": Klicke ein freies Feld innerhalb der aktiven Welt.";
+            refresh();
+            canvas.requestFocusInWindow();
+        });
+        return button;
+    }
+
+    private void placeHabitatObject(int x, int y) {
+        if (!world.evolutionMode) {
+            world.message = "Habitat-Werkzeuge sind im Evolutionsmodus aktiv (V).";
+            return;
+        }
+        if (!world.inside(x, y)) {
+            world.message = "Die Infinity-Frontier ist hier sichtbar; die aktive Simulation liegt innerhalb des gestrichelten Feldes.";
+            return;
+        }
+        if (!world.objectsAt(x, y).isEmpty()) {
+            world.message = "Feld belegt – für ein Habitat-Objekt bitte ein freies Feld anklicken.";
+            return;
+        }
+        GameObject object = switch (habitatBrush) {
+            case WATER -> world.object("water", "WATER", "Wasserquelle", "≈",
+                    new Color(65, 165, 235), x, y, false, 1, new IdleController());
+            case SEED -> world.object("seed", "SEED", "Samen", "♧",
+                    new Color(208, 168, 93), x, y, false, 1, new IdleController());
+            case PLANT -> world.object("plant", "PLANT", "Jungpflanze", "♣",
+                    new Color(74, 190, 96), x, y, false, 1, new IdleController());
+            case TREE -> world.object("tree", "TREE", "Fruchtbaum", "♠",
+                    new Color(46, 151, 77), x, y, false, 1, new IdleController());
+            case SELECT -> null;
+        };
+        if (object == null) return;
+        object.set("growth", 0.0);
+        object.set("age", habitatBrush == HabitatBrush.TREE ? 8.0 : 0.0);
+        object.set("fruitTimer", 0.0);
+        object.set("moisture", habitatBrush == HabitatBrush.WATER ? 10.0 : 0.0);
+        world.addObject(object);
+        world.message = "HABITAT: " + object.name + " bei (" + x + "," + y + ") platziert.";
+        refresh();
+        canvas.requestFocusInWindow();
+    }
+
+    private void showMinimaxLesson() {
+        MinimaxDemo demo = minimaxDemo();
+        String message = "MINIMAX · Zwei-Spieler-Nullsummenspiel\n\n"
+                + "MAX wählt den Zug mit dem höchsten garantierten Wert. MIN wählt danach jeweils das schlechteste Ergebnis für MAX.\n\n"
+                + "Beispiel-Zweige: [3, 5], [2, 9], [0, -1]\n"
+                + "Minimax-Wert: " + demo.value() + "\n"
+                + "Alpha-Beta: " + demo.evaluatedLeaves() + " von " + demo.totalLeaves()
+                + " Blättern geprüft; " + demo.prunedLeaves() + " abgeschnitten.\n\n"
+                + "Für sechs Ökosystem-Teams ist klassisches Minimax nicht automatisch passend: "
+                + "Es setzt ein klar definiertes adversariales Nullsummenspiel voraus. "
+                + "Hier vergleichen wir zusätzlich gemeinsame Ressourcen-, Habitat- und Überlebensziele.\n\n"
+                + "Referenz: MinMax.txt im Matrixgame-GitHub.";
+        JOptionPane.showMessageDialog(this, message, "Matrixgame · Minimax", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private record MinimaxDemo(int value, int evaluatedLeaves, int prunedLeaves, int totalLeaves) { }
+
+    private static MinimaxDemo minimaxDemo() {
+        int[][] branches = {{3, 5}, {2, 9}, {0, -1}};
+        int fullValue = Integer.MIN_VALUE;
+        for (int[] branch : branches) {
+            int worstForMax = Integer.MAX_VALUE;
+            for (int leaf : branch) worstForMax = Math.min(worstForMax, leaf);
+            fullValue = Math.max(fullValue, worstForMax);
+        }
+        int alpha = Integer.MIN_VALUE;
+        int best = Integer.MIN_VALUE;
+        int evaluated = 0;
+        int pruned = 0;
+        int total = 0;
+        for (int[] branch : branches) total += branch.length;
+        for (int[] branch : branches) {
+            int worstForMax = Integer.MAX_VALUE;
+            for (int i = 0; i < branch.length; i++) {
+                evaluated++;
+                worstForMax = Math.min(worstForMax, branch[i]);
+                if (worstForMax <= alpha) {
+                    pruned += branch.length - i - 1;
+                    break;
+                }
+            }
+            best = Math.max(best, worstForMax);
+            alpha = Math.max(alpha, best);
+        }
+        if (best != fullValue) throw new IllegalStateException("Alpha-beta changed the minimax value");
+        return new MinimaxDemo(fullValue, evaluated, pruned, total);
+    }
+
         JButton button = new JButton(label);
         button.addActionListener(e -> submitDirection(direction));
         return button;
@@ -578,6 +693,17 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
             genomeSummaryLabel.setText("INPUT → OPERATION → OUTPUT | Vererbbare Sensor- und Entscheidungsparameter im Evolutionsmodus");
         }
         playerMode = selected != null && world.isHumanControlled(selected.id);
+        if (world.evolutionMode) {
+            habitatQuestLabel.setText(String.format(Locale.ROOT,
+                    "<html><b>HABITAT QUEST</b> | Wasser %d · Samen %d · Pflanzen %d · Bäume %d"
+                            + " · Früchte %d erzeugt / %d geerntet · Pflegeaktionen %d"
+                            + " · Team-Flourishing %.1f/100 · Werkzeug %s</html>",
+                    world.countType("WATER"), world.countType("SEED"), world.countType("PLANT"),
+                    world.countType("TREE"), world.fruitsProduced, world.fruitsHarvested,
+                    world.habitatCareActions, collectiveFlourishingIndex(world), habitatBrush));
+        } else {
+            habitatQuestLabel.setText("Habitat-Quest: wechsle mit V in den Evolutionsmodus.");
+        }
         playerModeButton.setSelected(playerMode);
         playerModeButton.setText("Ausgewählte Unit: " + (playerMode ? "MENSCH" : "KI"));
         playerModeButton.setEnabled(isControllable(selected));
@@ -589,6 +715,22 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     }
 
     private static String escapeHtml(String text) {
+    private static double collectiveFlourishingIndex(GameWorld world) {
+        int population = world.creatureCount();
+        int habitat = world.countType("WATER") + world.countType("SEED")
+                + world.countType("PLANT") + world.countType("TREE");
+        int food = world.countType("FOOD");
+        long genomeDiversity = world.objects.stream()
+                .filter(o -> o.alive && o.type.equals("CREATURE") && o.genome != null)
+                .map(o -> o.genome).distinct().count();
+        double survival = Math.min(1.0, population / 72.0);
+        double habitatScore = Math.min(1.0, habitat / 16.0);
+        double foodScore = Math.min(1.0, food / 100.0);
+        double diversityScore = Math.min(1.0, genomeDiversity / 36.0);
+        return 100.0 * (0.35 * survival + 0.25 * habitatScore
+                + 0.25 * foodScore + 0.15 * diversityScore);
+    }
+
         return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
@@ -1287,6 +1429,9 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         int foodCollected;
         int foodSpawned;
         int predationKills;
+        int fruitsProduced;
+        int fruitsHarvested;
+        int habitatCareActions;
         int tick;
         int score;
         int gemsCollected;
@@ -1537,6 +1682,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             eventLog.clear();
             environmentRandom.setSeed(seed ^ 0x51A7E5L);
             tick = score = gemsCollected = births = level2UnitsProduced = deaths = starvationDeaths = foodCollected = foodSpawned = predationKills = 0;
+            fruitsProduced = fruitsHarvested = habitatCareActions = 0;
             gameOver = false;
             won = false;
             randomEnemyDecision = false;
@@ -1547,10 +1693,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             // Larger arena: walls are ordinary objects; open cells form the ecosystem.
             for (int y = 0; y < height; y++) {
                 for (int x = 0; x < width; x++) {
-                    if (x == 0 || y == 0 || x == width - 1 || y == height - 1) {
-                        addObject(object("wall", "WALL", "Grenze", "■", new Color(73, 91, 110),
-                                x, y, true, 0, new IdleController()));
-                    } else if (random.nextDouble() < 0.035) {
+                    if (x > 0 && y > 0 && x < width - 1 && y < height - 1
+                            && random.nextDouble() < 0.035) {
                         addObject(object("dirt", "DIRT", "Felsboden", "▪", new Color(91, 76, 63),
                                 x, y, true, 0, new IdleController()));
                     }
@@ -1583,6 +1727,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             for (int team = 0; team < zones.length; team++) {
                 spawnFoodPatch(zones[team][0], zones[team][1], 18, 14, random);
             }
+            spawnStarterHabitat();
             recordPopulationSample();
             message = "LEVEL 1 – BLAUE LINIE: 12 lebende blaue Units UND mindestens eine lebende blaue Gen-8-Unit. Blaue Auslöschung = Niederlage.";
         }
@@ -1657,6 +1802,100 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             for (int i = 0; i < 5; i++) {
                 if (environmentRandom.nextDouble() < 0.38) spawnFood(1);
                 if (countType("FOOD") >= MAX_FOOD) break;
+            }
+        }
+
+        private void spawnStarterHabitat() {
+            int centreX = width / 2;
+            int centreY = height / 2;
+            for (int radius = 0; radius <= 14; radius++) {
+                for (int dy = -radius; dy <= radius; dy++) {
+                    for (int dx = -radius; dx <= radius; dx++) {
+                        if (Math.abs(dx) + Math.abs(dy) != radius) continue;
+                        int wx = centreX + dx, wy = centreY + dy;
+                        if (!inside(wx, wy) || !objectsAt(wx, wy).isEmpty()) continue;
+                        for (Direction direction : Direction.values()) {
+                            int sx = wx + direction.dx, sy = wy + direction.dy;
+                            if (!inside(sx, sy) || !objectsAt(sx, sy).isEmpty()) continue;
+                            GameObject water = object("habitat-water", "WATER", "Wasserquelle", "≈",
+                                    new Color(65, 165, 235), wx, wy, false, 1, new IdleController());
+                            water.set("moisture", 10.0);
+                            addObject(water);
+                            GameObject seed = object("habitat-seed", "SEED", "Startkeimling", "♧",
+                                    new Color(208, 168, 93), sx, sy, false, 1, new IdleController());
+                            seed.set("growth", 0.0);
+                            seed.set("age", 0.0);
+                            addObject(seed);
+                            message = "EVOLUTION QUEST: Wasserquelle und Keimling sind in der Startregion. "
+                                    + "E pflegt einen benachbarten Samen; AUTO lässt die KI mitspielen.";
+                            return;
+                        }
+                    }
+                }
+            }
+            message = "EVOLUTION: Kein freies Feld für das Start-Habitat gefunden.";
+        }
+
+        private boolean hasAdjacentHabitatType(GameObject source, String type) {
+            for (Direction direction : Direction.values()) {
+                if (objectsAt(source.x + direction.dx, source.y + direction.dy).stream()
+                        .anyMatch(object -> object.type.equals(type))) return true;
+            }
+            return false;
+        }
+
+        private void updateHabitatLifeCycle() {
+            for (GameObject object : new ArrayList<>(objects)) {
+                if (!object.alive) continue;
+                if (object.type.equals("SEED")) {
+                    if (hasAdjacentHabitatType(object, "WATER"))
+                        object.set("growth", Math.min(3.0, object.value("growth") + 1.0));
+                    if (object.value("growth") >= 3.0) {
+                        int x = object.x, y = object.y;
+                        removeObject(object);
+                        GameObject plant = this.object("habitat-plant", "PLANT", "Jungpflanze", "♣",
+                                new Color(74, 190, 96), x, y, false, 1, new IdleController());
+                        plant.set("age", 0.0);
+                        plant.set("fruitTimer", 0.0);
+                        addObject(plant);
+                        message = "HABITAT: Der Samen ist gekeimt – eine Pflanze wächst!";
+                    }
+                } else if (object.type.equals("PLANT")) {
+                    object.set("age", object.value("age") + 1.0);
+                    if (object.value("age") >= 6.0) {
+                        int x = object.x, y = object.y;
+                        removeObject(object);
+                        GameObject tree = this.object("habitat-tree", "TREE", "Fruchtbaum", "♠",
+                                new Color(46, 151, 77), x, y, false, 1, new IdleController());
+                        tree.set("age", 0.0);
+                        tree.set("fruitTimer", 0.0);
+                        addObject(tree);
+                        message = "HABITAT: Die Jungpflanze ist zu einem Fruchtbaum herangewachsen.";
+                    }
+                } else if (object.type.equals("TREE")) {
+                    object.set("age", object.value("age") + 1.0);
+                    object.set("fruitTimer", object.value("fruitTimer") + 1.0);
+                    if (object.value("fruitTimer") >= 4.0) {
+                        object.set("fruitTimer", 0.0);
+                        spawnTreeFruit(object);
+                    }
+                }
+            }
+        }
+
+        private void spawnTreeFruit(GameObject tree) {
+            if (countType("FOOD") >= MAX_FOOD) return;
+            for (Direction direction : Direction.values()) {
+                int x = tree.x + direction.dx, y = tree.y + direction.dy;
+                if (!inside(x, y) || !objectsAt(x, y).isEmpty()) continue;
+                GameObject fruit = object("tree-fruit", "FOOD", "Baumfrucht", "✿",
+                        new Color(242, 170, 72), x, y, false, 1, new IdleController());
+                fruit.set("stack", 1.0);
+                fruit.set("foodValue", 5.0);
+                fruit.set("plantFruit", 1.0);
+                addObject(fruit);
+                fruitsProduced++;
+                return;
             }
         }
 
@@ -2153,6 +2392,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             tick++;
             if (evolutionMode) {
                 updateEvolutionLifeCycle();
+                updateHabitatLifeCycle();
                 evaluateBlueLevelOutcome();
                 recordPopulationSample();
             }
@@ -2543,6 +2783,28 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             Perception perception = context.perception();
             ObjectView self = context.self();
 
+            // HABITAT QUEST: existing agents actively care for visible seedlings.
+            for (Direction direction : Direction.values()) {
+                boolean seedHere = perception.at(self.x() + direction.dx, self.y() + direction.dy)
+                        .stream().anyMatch(object -> object.type().equals("SEED"));
+                GameAction care = GameAction.interact(direction, InteractionType.USE);
+                if (seedHere && context.legalOptions().contains(care)) return care;
+            }
+            ObjectView nearestSeed = perception.visibleObjects().stream()
+                    .filter(object -> object.type().equals("SEED"))
+                    .min(Comparator.comparingInt(object ->
+                            Math.abs(self.x() - object.x()) + Math.abs(self.y() - object.y())))
+                    .orElse(null);
+            if (nearestSeed != null) {
+                int before = Math.abs(self.x() - nearestSeed.x()) + Math.abs(self.y() - nearestSeed.y());
+                for (Direction direction : Direction.values()) {
+                    GameAction move = GameAction.move(direction);
+                    int after = Math.abs(self.x() + direction.dx - nearestSeed.x())
+                            + Math.abs(self.y() + direction.dy - nearestSeed.y());
+                    if (after > 0 && after < before && context.legalOptions().contains(move)) return move;
+                }
+            }
+
             // 1) Never walk past food on the current frontier.
             for (Direction direction : Direction.values()) {
                 boolean foodHere = perception.at(self.x() + direction.dx, self.y() + direction.dy)
@@ -2708,6 +2970,26 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             registerInteractionRule("PLAYER", "EXIT", InteractionType.USE, (w, actor, target, direction) -> w.checkExit(actor));
             registerInteractionRule("CREATURE", "EMPTY", InteractionType.REPRODUCE,
                     (w, actor, target, direction) -> w.divide(actor, direction));
+            registerInteractionRule("CREATURE", "SEED", InteractionType.USE, (w, actor, target, direction) -> {
+                target.set("growth", Math.min(3.0, target.value("growth") + 2.0));
+                w.habitatCareActions++;
+                actor.set("energy", Math.max(0.0, actor.value("energy") - 0.15));
+                return "HABITAT: " + actor.name + " pflegt " + target.name
+                        + " – Wachstum " + (int) target.value("growth") + "/3.";
+            });
+            registerInteractionRule("CREATURE", "WATER", InteractionType.USE, (w, actor, target, direction) -> {
+                target.set("moisture", Math.min(20.0, target.value("moisture") + 1.0));
+                int supported = 0;
+                for (GameObject seed : w.objects) {
+                    if (seed.alive && seed.type.equals("SEED")
+                            && Math.abs(seed.x - target.x) + Math.abs(seed.y - target.y) == 1) {
+                        seed.set("growth", Math.min(3.0, seed.value("growth") + 1.0));
+                        supported++;
+                    }
+                }
+                w.habitatCareActions++;
+                return "WASSER: " + supported + " benachbarte Keimlinge erhalten zusätzliche Feuchtigkeit.";
+            });
         }
 
         private double actionReward(GameAction action, boolean success, GameObject actor,
@@ -2816,6 +3098,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         private void collectFood(GameObject actor, GameObject food) {
+            if (food.value("plantFruit") > 0.0) fruitsHarvested++;
             double energy = Math.max(0.1, food.value("foodValue")) * Math.max(0.1, actor.value("foodEfficiency"));
             actor.set("plantIntake", actor.value("plantIntake") + energy);
             actor.set("energy", actor.value("energy") + energy);
@@ -3409,10 +3692,17 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         lastMouseY = e.getY();
                         setCursor(Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR));
                     } else if (SwingUtilities.isLeftMouseButton(e)) {
-                        GameObject object = findObjectAtScreen(e.getX(), e.getY());
-                        if (object != null) {
-                            selectedObjectId = object.id;
-                            thisSelectCallback(object.id);
+                        int worldX = (int) Math.floor(screenToWorldX(e.getX()));
+                        int worldY = (int) Math.floor(screenToWorldY(e.getY()));
+                        if (habitatBrush != HabitatBrush.SELECT && world.evolutionMode
+                                && world.inside(worldX, worldY) && world.objectsAt(worldX, worldY).isEmpty()) {
+                            placeHabitatObject(worldX, worldY);
+                        } else {
+                            GameObject object = findObjectAtScreen(e.getX(), e.getY());
+                            if (object != null) {
+                                selectedObjectId = object.id;
+                                thisSelectCallback(object.id);
+                            }
                         }
                     }
                 }
@@ -3474,6 +3764,14 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             double fitX = (viewportWidth - 48.0) / world.width;
             double fitY = (viewportHeight - 48.0) / world.height;
             zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Math.min(fitX, fitY)));
+            repaint();
+        }
+
+        void focusOnWorldPoint(double x, double y, double requestedZoom) {
+            if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(requestedZoom)) return;
+            cameraX = x;
+            cameraY = y;
+            zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, requestedZoom));
             repaint();
         }
 
@@ -3692,15 +3990,50 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                     g2.drawString(Integer.toString(stack), x + w - 12, y + 13);
                 }
             } else if (object.type.equals("FOOD")) {
-                g2.setColor(object.color);
-                int cx = x + w / 2, cy = y + h / 2;
-                int r = Math.max(2, Math.min(w, h) / 4);
-                int[] xs = {cx, cx + r, cx, cx - r};
-                int[] ys = {cy - r, cy, cy + r, cy};
-                g2.fillPolygon(xs, ys, 4);
-                if (w > 15 && h > 15) {
-                    g2.setColor(new Color(220, 255, 220));
-                    g2.drawOval(cx - 1, cy - 1, 2, 2);
+                if (object.value("plantFruit") > 0.0) {
+                    g2.setColor(new Color(242, 170, 72));
+                    g2.fillOval(ix, iy, iw, ih);
+                    g2.setColor(new Color(255, 232, 175));
+                    if (iw > 8) g2.drawOval(ix + iw / 4, iy + ih / 4, Math.max(2, iw / 2), Math.max(2, ih / 2));
+                } else {
+                    g2.setColor(object.color);
+                    int cx = x + w / 2, cy = y + h / 2;
+                    int r = Math.max(2, Math.min(w, h) / 4);
+                    int[] xs = {cx, cx + r, cx, cx - r};
+                    int[] ys = {cy - r, cy, cy + r, cy};
+                    g2.fillPolygon(xs, ys, 4);
+                    if (w > 15 && h > 15) {
+                        g2.setColor(new Color(220, 255, 220));
+                        g2.drawOval(cx - 1, cy - 1, 2, 2);
+                    }
+                }
+            } else if (object.type.equals("WATER")) {
+                g2.setColor(new Color(35, 122, 205, 235));
+                g2.fillOval(ix, iy, iw, ih);
+                g2.setColor(new Color(174, 231, 255));
+                if (iw > 10) g2.drawArc(ix + iw / 5, iy + ih / 3, Math.max(2, iw * 3 / 5), Math.max(2, ih / 3), 0, 180);
+            } else if (object.type.equals("SEED")) {
+                g2.setColor(new Color(190, 142, 78));
+                g2.fillOval(x + w / 3, y + h / 3, Math.max(3, w / 3), Math.max(3, h / 3));
+                g2.setColor(new Color(128, 202, 106));
+                g2.drawLine(x + w / 2, y + h / 2, x + w * 2 / 3, y + h / 4);
+            } else if (object.type.equals("PLANT")) {
+                int mid = x + w / 2;
+                g2.setColor(new Color(105, 78, 49));
+                g2.fillRect(mid - Math.max(1, w / 12), y + h / 2, Math.max(2, w / 6), Math.max(2, h / 2));
+                g2.setColor(new Color(84, 190, 91));
+                int leaf = Math.max(4, Math.min(w, h) / 2);
+                g2.fillOval(mid - leaf / 2, y + h / 8, leaf, leaf);
+            } else if (object.type.equals("TREE")) {
+                int mid = x + w / 2;
+                g2.setColor(new Color(105, 78, 49));
+                g2.fillRect(mid - Math.max(1, w / 10), y + h / 2, Math.max(2, w / 5), Math.max(2, h / 2));
+                g2.setColor(new Color(34, 126, 67));
+                int crown = Math.max(5, Math.min(w, h) * 3 / 4);
+                g2.fillOval(mid - crown / 2, y + h / 10, crown, crown);
+                if (w > 15) {
+                    g2.fillOval(mid - crown * 3 / 4, y + h / 3, crown / 2, crown / 2);
+                    g2.fillOval(mid + crown / 4, y + h / 4, crown / 2, crown / 2);
                 }
             } else if (object.type.equals("EXIT")) {
                 g2.setColor(object.color);
@@ -3796,7 +4129,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         private void drawOverlay(Graphics2D g2) {
             // Keep the canvas HUD above the playfield so that it never hides GameObjects.
             g2.setColor(new Color(3, 8, 13, 225));
-            g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 76, 9, 9);
+            g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 94, 9, 9);
             g2.setColor(new Color(100, 235, 190));
             g2.setFont(new Font(Font.MONOSPACED, Font.BOLD, 11));
             g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.0 | INFINITY FRONTIER", 20, 21);
@@ -3816,6 +4149,15 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             g2.setColor(new Color(155, 195, 220));
             g2.drawString("TEAMS: 1 AZUR  2 KORALLE  3 JADE  4 VIOLETT  5 AMBER  6 CYAN"
                     + " | Rollen: G Gatherer H Herbivore O Omnivore C Carnivore S Scout", 20, 68);
+            if (world.evolutionMode) {
+                g2.setColor(new Color(150, 225, 175));
+                g2.drawString("HABITAT: Wasser " + world.countType("WATER")
+                        + " | Samen " + world.countType("SEED") + " | Pflanzen " + world.countType("PLANT")
+                        + " | Bäume " + world.countType("TREE") + " | Früchte " + world.fruitsProduced
+                        + " produziert / " + world.fruitsHarvested + " geerntet"
+                        + " | Flourishing-Index (Modell) " + String.format(Locale.ROOT, "%.1f", collectiveFlourishingIndex(world)),
+                        20, 83);
+            }
         }
     }
 
@@ -4747,7 +5089,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 "The 306-tick run must balance initial cells, cell births, factory production and deaths"); passed++;
 
         System.out.println("Matrixgame Universal Grid Lab v0.13.0 self-test: " + passed + " checks passed.");
-        System.out.println("PASS: team RGB identity, observer-relative diplomacy, adaptive ecology roles, rivalry updates, procedural infinity frontier, survival logistics, citadels, Level-2 production, mutation and 306-tick regression.");
+        System.out.println("PASS: open-looking frontier, real water/seed/plant/tree/fruit lifecycle, agent habitat care, minimax/alpha-beta teaching, six-team evolution, citadels, Level-2 production and 306-tick regression.");
     }
 
     private static GameWorld emptyWorld(int width, int height) {
