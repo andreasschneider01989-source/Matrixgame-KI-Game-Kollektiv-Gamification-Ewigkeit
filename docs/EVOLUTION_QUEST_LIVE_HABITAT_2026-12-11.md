@@ -183,7 +183,24 @@ Benchmark numbers are specific to the CI machine and JVM. They are diagnostic, n
 
 **Date:** 11 December 2026  
 **Source:** `feature/evolution-quest-gameplay-camera-v5-2026-12-11`  
-**Status:** implementation committed; CI verification pending at the time of this note.
+**Status:** Java 17 CI passed on 11 December 2026 (PR workflow run #73).
+
+### Verified result — deterministic 306-tick regression
+
+```text
+tick=306 | population=48 | births=16 | deaths=3 (starvation=0, combat=3)
+food=375 | citadels=16 | teamsWithCitadel=6 | depots=6
+crystals=98 | storedGems=16 | heavyUnits=7
+level2Live=11 | level2Produced=11
+```
+
+All six teams established at least one citadel. The run collected food and crystals, built depots, stored crystals, produced heavy guardians, and produced Level-2 cells. The expanded death ledger distinguishes starvation from all combat deaths.
+
+- 142 deterministic self-tests passed in the packaged JAR.
+- Java 17 compilation and package checks passed.
+- CI benchmark (GitHub runner, not the user's desktop): average 6.433 ms, p50 5.968 ms, p95 11.830 ms, max 16.299 ms; 1,414 active objects, 47 creatures, 12 active chunks and 14 cached chunks.
+- Reproducible 80-tick simulation and package checksum validation passed.
+- Build run: `https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48692284163`.
 
 ### What changed after v4 feedback
 
