@@ -39,9 +39,47 @@ jobs:
         run: |
           java -Djava.awt.headless=true -cp out rhgr.MatrixgameUniversalGridLab_v13_0 --simulate 80 20261116 320 200 evolution-quest-report.html
           test -s evolution-quest-report.html
-      - name: Upload reproducible evolution report
+      - name: Package runnable Eclipse / Windows starter
+        run: |
+          mkdir -p dist
+          jar --create --file dist/MatrixgameEvolutionQuest.jar --main-class rhgr.MatrixgameUniversalGridLab_v13_0 -C out .
+          cp evolution-quest-report.html dist/
+          cat > dist/Start-Evolution-Quest.bat <<'EOF'
+          @echo off
+          setlocal
+          java -version >nul 2>&1
+          if errorlevel 1 (
+            echo Java 17 or newer was not found. Please install a JDK/JRE.
+            pause
+            exit /b 1
+          )
+          java -jar "%~dp0MatrixgameEvolutionQuest.jar"
+          EOF
+          cat > dist/QUICKSTART.md <<'EOF'
+          # Matrixgame Evolution Quest — Quickstart
+
+          Requires Java 17 or newer.
+
+          Windows: double-click Start-Evolution-Quest.bat.
+          Eclipse: import MatrixgameUniversalGridLab_v13_0.java from the repository into a Java 17 project and run rhgr.MatrixgameUniversalGridLab_v13_0.
+
+          Controls:
+          - T auto evolution on/off; P pause; speed slider adjusts tick cadence.
+          - V switches scenario; evolution is the default.
+          - Right/middle drag pans; mouse wheel zooms; 0 fits the active simulation.
+          - Choose a habitat brush (water, seed, plant, tree), then left-click a free active-world cell.
+          - Select a creature and toggle human control; Q/E cycles actions, choose USE, then use a direction key to care for an adjacent seed or water source.
+          - Minimax / Alpha-Beta opens the short decision-tree teaching demo.
+
+          The active simulation remains finite (default 320x200); the Infinity Frontier outside it is currently a procedural visual background, not an active infinite simulation.
+          EOF
+      - name: Upload runnable starter and evolution report
         uses: actions/upload-artifact@v4
         with:
-          name: evolution-quest-report
-          path: evolution-quest-report.html
+          name: matrixgame-evolution-quest-starter
+          path: |
+            dist/MatrixgameEvolutionQuest.jar
+            dist/Start-Evolution-Quest.bat
+            dist/QUICKSTART.md
+            dist/evolution-quest-report.html
           if-no-files-found: error
