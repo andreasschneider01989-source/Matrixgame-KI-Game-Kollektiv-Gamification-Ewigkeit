@@ -224,3 +224,35 @@ All six teams established at least one citadel. The run collected food and cryst
 
 The expanded 306-tick regression now additionally checks that autonomous teams collect crystals, create depots, store crystals and produce heavy guardians. The Java 17 GitHub Actions workflow packages the standalone JAR, Windows launch/test scripts, quickstart and HTML report. CI results and measured counts must be recorded only after the workflow completes. Manual GUI acceptance on the user's Windows desktop remains necessary for final mouse feel and display acceptance.
 
+---
+
+## Evolution Quest v6 — observability, crystals and persistent sandbox
+
+**Date:** 11 December 2026  
+**Source:** feature/evolution-quest-observability-v6-2026-12-11  
+**Status:** implementation committed; CI verification pending.
+
+### Gameplay and visibility
+
+- The opening camera focuses on the first living settlement at a readable scale rather than compressing the 320×200 starter world into a tiny overview.
+- Six team-focus buttons and keyboard shortcuts 1–6 centre the selected people and follow its living units/buildings. If that people becomes extinct, the camera automatically switches to another living people. Shortcut 0 / **Alle Völker** returns to the complete overview and releases auto-follow.
+- Team-follow zoom adapts to the settlement's occupied bounds, but manual wheel zoom keeps the user's chosen scale. Manual panning releases follow so the user can explore freely.
+- At wide zoom, screen-space markers retain visible silhouettes for creatures, heavy guards, crystals, food, water, seeds, plants, trees, citadels and depots.
+- The biosphere HUD now shows population roles and per-team population counts alongside habitat diversity, climate, storage, crystals and production.
+
+### Crystal brush
+
+- Added **Kristall setzen** to the habitat tools.
+- A click on a free cell creates a visible, collectable stack of eight gems. The GameWorld.placeCrystal helper validates the target, updates all spatial indexes and rejects occupied cells.
+- Crystal placement has deterministic headless regression checks.
+
+### Open biosphere versus lineage challenge
+
+- The default six-team sandbox no longer sets gameOver when the blue lineage meets its victory threshold or becomes extinct. This prevents a single team's objective from freezing the entire ecosystem.
+- The original blue-lineage win/loss rules remain available through an explicit **Linien-Quest** toggle. The challenge is opt-in; the open biosphere is the default.
+- Self-tests cover both blue-team extinction and victory-threshold cases in the default sandbox, plus the optional challenge's extinction outcome.
+
+### Verification
+
+Java 17 compilation, packaged JAR self-tests, benchmark, reproducible simulation and package checksum validation run in GitHub Actions. Manual GUI acceptance on the user's Windows desktop remains the final check for camera feel and rendering clarity.
+
