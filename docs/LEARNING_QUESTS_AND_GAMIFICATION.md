@@ -196,3 +196,22 @@ Quest stages:
 6. If a helium-like model is selected, compare an effective interaction curve with a cited He₂ reference dataset.
 
 **Acceptance criteria:** the model variants remain separate, the exchange effect is reproducible or falsified, numerical conservation errors are reported, and no classical toy-model result is presented as proof of quantum chemistry.
+
+
+## 12. Playable research quest — Live Habitat Evolution
+
+**Status:** IMPLEMENTED IN DRAFT BRANCH; GUI acceptance still required.  
+**Research type:** deterministic game-model evolution, ecology concepts and agent decision policies.
+
+See [Evolution Quest — Live Habitat](EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md).
+
+Quest stages:
+
+1. Inspect the starter water source and seed in the zoomed habitat view.
+2. Pause or advance the world and compare automatic seed growth with direct CARE interactions.
+3. Place another water source and seed using the habitat brushes; observe the plant-to-tree lifecycle.
+4. Observe how fruit becomes ordinary FOOD and enters the existing energy/biomass collection path.
+5. Select a creature, switch it to human control, and test the typed USE action beside a seed.
+6. Compare the Minimax / Alpha-Beta teaching tree with the separate multi-team ecosystem objective; explain why zero-sum minimax is not the default cooperative policy.
+
+**Acceptance criteria:** headless tests verify growth, fruit production, fruit harvesting and agent CARE selection; Java 17 CI compiles and executes the original v0.13 regression suite. Manual Windows/Eclipse GUI acceptance remains a separate check. This quest is an exploratory game model, not biological calibration.
