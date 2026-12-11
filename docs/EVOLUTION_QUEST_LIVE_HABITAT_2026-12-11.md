@@ -71,16 +71,15 @@ However, the active v0.13 simulation still has finite configured dimensions (the
 
 ## Tests and verification
 
-The branch adds headless checks for:
+**Verified GitHub Actions run:** [Evolution Quest Live Habitat — successful run](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48680735474).
 
-- Minimax value preservation and alpha-beta pruning.
-- Initial water/seed placement and adjacency.
-- Seed germination and plant-to-tree growth.
-- Tree fruit production and reuse of the existing food collection resolver.
-- The existing Evolution strategy choosing the typed seed-care action.
-- The existing v0.13 120-tick population accounting and 320×200 / Tick-306 regressions.
+- Java 17 compilation: successful.
+- Deterministic self-test suite: **122 checks passed**.
+- Existing 320×200 / Tick-306 regression preserved: population 56, births 44, deaths 18, all six teams retained a citadel, six Level-2 units produced and alive.
+- Reproducible 80-tick run, seed `20261116`, world 320×200: population 41, births 15, deaths 0, six citadels, two Level-2 units produced.
+- The workflow produced an HTML Canvas report and retains it as a GitHub Actions artifact.
 
-GitHub Actions compiles the Java 17 source, runs the full deterministic self-test suite, and produces an 80-tick HTML Canvas report from seed `20261116`.
+The workflow also packages a runnable Java 17 JAR, a Windows starter batch file and this quickstart as the `matrixgame-evolution-quest-starter` artifact. The GUI has not been manually acceptance-tested on the user's Windows/Eclipse desktop yet.
 
 ## Next coherent increments
 
