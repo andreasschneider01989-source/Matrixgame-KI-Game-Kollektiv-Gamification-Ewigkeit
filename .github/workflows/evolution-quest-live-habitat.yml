@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/evolution-quest-live-habitat-2026-12-11
+      - feature/evolution-quest-gameplay-camera-v5-2026-12-11
     paths:
       - 'src/rhgr/MatrixgameUniversalGridLab_v13_0.java'
       - 'docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md'
@@ -22,12 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /src/rhgr/MatrixgameUniversalGridLab_v13_0.java
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -102,7 +103,7 @@ jobs:
           ## Start
 
           1. Install Java 17 or newer.
-          2. Extract the complete Matrixgame-Evolution-Quest-Performance-Seasons-Windows-v4.zip into a normal folder.
+          2. Extract the complete Matrixgame-Evolution-Quest-Gameplay-Camera-Windows-v5.zip into a normal folder.
           3. Double-click Start-Evolution-Quest.bat.
           4. To check the installation, double-click Test-Evolution-Quest.bat.
 
@@ -113,7 +114,8 @@ jobs:
 
           - T: automatic evolution on/off; P: pause; speed slider: tick cadence.
           - V: switch Evolution / Boulder Dash; Evolution is the default.
-          - Pan with right/middle mouse drag; zoom with mouse wheel; 0 returns to the starter region. Moving the view activates visible 64x64 chunks; off-screen vegetation sleeps and wakes with its saved session state.
+          - Pan smoothly with right/middle mouse drag at any zoom; the mouse wheel zooms around the cursor. Press 0 to frame the starter world and all six teams. Moving the view activates visible 64x64 chunks; off-screen vegetation sleeps and wakes with its saved session state.
+          - Evolution teams autonomously gather food (biomass) and crystals. Biomass returns to team citadels for Level-2 units; crystals fund team depots, where 8 stored crystals produce a heavy guardian. The HUD shows collected crystals, stored resources, depots and production.
           - Select a habitat brush (water, seed, plant, tree), then left-click a free cell in the active world.
           - Select a creature and toggle human control. Q/E cycles actions; choose USE, then press a direction key to care for an adjacent seed or water source.
           - Minimax / Alpha-Beta: two-player decision-tree lesson.
@@ -131,21 +133,21 @@ jobs:
           EOF
           cat > dist/VERSION.txt <<'EOF'
           Matrixgame Evolution Quest
-          Build: 2026-12-11 / Infinity Canvas / Spatial indexes / Chunk streaming / Seasons / Soil moisture / Windows JAR v4
+          Build: 2026-12-11 / Infinity Canvas / Spatial indexes / Chunk streaming / Seasons / Soil moisture / Colony economy / High-zoom camera / Windows JAR v5
           Java target: 17
           Main class: rhgr.MatrixgameUniversalGridLab_v13_0
           Package: standalone executable JAR + Windows launch/test scripts
           EOF
           (cd dist && sha256sum MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt evolution-quest-report.html > SHA256SUMS.txt)
           (cd dist && sha256sum -c SHA256SUMS.txt)
-          (cd dist && zip -9 Matrixgame-Evolution-Quest-Performance-Seasons-Windows-v4.zip MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt SHA256SUMS.txt evolution-quest-report.html)
+          (cd dist && zip -9 Matrixgame-Evolution-Quest-Gameplay-Camera-Windows-v5.zip MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt SHA256SUMS.txt evolution-quest-report.html)
       - name: Upload the direct JAR and complete Windows package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
-          name: matrixgame-evolution-quest-windows-v4
+          name: matrixgame-evolution-quest-windows-v5
           path: |
             dist/MatrixgameEvolutionQuest.jar
-            dist/Matrixgame-Evolution-Quest-Performance-Seasons-Windows-v4.zip
+            dist/Matrixgame-Evolution-Quest-Gameplay-Camera-Windows-v5.zip
             dist/Start-Evolution-Quest.bat
             dist/Test-Evolution-Quest.bat
             dist/QUICKSTART.md
