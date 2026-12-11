@@ -142,7 +142,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     private final JLabel habitatQuestLabel = new JLabel();
 
     public MatrixgameUniversalGridLab_v13_0() {
-        super("Matrixgame – Universal Grid Lab v0.13.0 | Evolution Objectives + Keyboard Camera");
+        super("Matrixgame – Universal Grid Lab v0.13.1 | Evolution Quest v4 – Infinity Canvas");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(4, 4));
 
@@ -4899,7 +4899,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 112, 9, 9);
             g2.setColor(new Color(100, 235, 190));
             g2.setFont(new Font(Font.MONOSPACED, Font.BOLD, 11));
-            g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.0 | INFINITY FRONTIER", 20, 21);
+            g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.1 | EVOLUTION QUEST v4", 20, 21);
             g2.setColor(Color.WHITE);
             g2.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 10));
             String modeStats = world.evolutionMode
@@ -6068,7 +6068,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                                 == 24 + world.births + world.level2UnitsProduced,
                 "The 306-tick run must balance initial cells, cell births, factory production and deaths"); passed++;
 
-        System.out.println("Matrixgame Universal Grid Lab v0.13.0 self-test: " + passed + " checks passed.");
+        System.out.println("Matrixgame Universal Grid Lab v0.13.1 / Evolution Quest v4 self-test: " + passed + " checks passed.");
         System.out.println("PASS: open-looking frontier, live habitat lifecycle, agent care, minimax/alpha-beta, Unit Fight adapter and isolated tactical arena, six-team evolution, citadels, Level-2 production and 306-tick regression.");
     }
 
