@@ -115,7 +115,7 @@ The new **Unit Fight Arena** button creates an isolated tactical copy from the e
 
 **Important boundary:** this is the first adapter and a small tactical GAME/MODEL, not yet a full import of the historical Unit Fight source files. It does not yet use Minimax as its tactical controller. The existing Minimax / Alpha-Beta button remains a separate teaching micro-quest. A later adapter can compare Minimax, Alpha-Beta, MCTS and cooperative policies against the same UnitFightProfile interface.
 
-## Standalone Windows JAR v3 — Infinity Canvas
+## Standalone Windows JAR v4 — Performance & Seasons
 
 The build now creates a direct executable MatrixgameEvolutionQuest.jar and a complete Windows ZIP with:
 - Start-Evolution-Quest.bat — launches the JAR from its own folder and reports startup errors.
@@ -163,4 +163,17 @@ The executable JAR supports:
 `java -Djava.awt.headless=true -jar MatrixgameEvolutionQuest.jar --benchmark 300 20261116 320 200`
 
 The run performs a short warm-up, then reports average, median (p50), p95 and maximum simulation tick time together with active object and chunk counts. Timings depend on the user's CPU, Java runtime, memory and background load; CI reports them as diagnostics rather than asserting a hardware-dependent pass/fail threshold.
+
+
+### v4 build verification
+
+- Final push build: [workflow run #65](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48689598060) — success.
+- Final PR validation: [workflow run #66](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48689605412) — success.
+- **139 deterministic self-tests passed** from the packaged executable JAR.
+- Tick-306 regression: population 89, births 68, deaths 11, food collected 569, all six teams retained at least one citadel; 10 Level-2 units alive and 8 produced.
+- 80-tick run: population 42, births 15, deaths 0, food collected 110, all six teams with citadels and 3 Level-2 units alive/produced.
+- Benchmark after 30 warm-up ticks and 270 measured ticks on the GitHub runner: average 9.815 ms, p50 9.783 ms, p95 16.090 ms, max 22.817 ms; 1,666 active objects, 59 creatures, 16 active chunks and 16 parked chunks.
+- Every SHA-256 entry in the final Windows package verified successfully. The individual JAR was downloaded and run through the 139-check self-test in the build container.
+
+Benchmark numbers are specific to the CI machine and JVM. They are diagnostic, not a promise of the same timing on the user's desktop. GUI acceptance on the user's Windows machine remains a manual check.
 
