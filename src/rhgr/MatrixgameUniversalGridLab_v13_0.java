@@ -4429,7 +4429,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 g2.setColor(new Color(174, 231, 255));
                 if (iw > 10) g2.drawArc(ix + iw / 5, iy + ih / 3, Math.max(2, iw * 3 / 5), Math.max(2, ih / 3), 0, 180);
             } else if (object.type.equals("SEED")) {
-                g2.setColor(new Color(190, 142, 78));
+                g2.setColor(object.color);
                 g2.fillOval(x + w / 3, y + h / 3, Math.max(3, w / 3), Math.max(3, h / 3));
                 g2.setColor(new Color(128, 202, 106));
                 g2.drawLine(x + w / 2, y + h / 2, x + w * 2 / 3, y + h / 4);
@@ -4437,19 +4437,52 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 int mid = x + w / 2;
                 g2.setColor(new Color(105, 78, 49));
                 g2.fillRect(mid - Math.max(1, w / 12), y + h / 2, Math.max(2, w / 6), Math.max(2, h / 2));
-                g2.setColor(new Color(84, 190, 91));
+                g2.setColor(object.color);
                 int leaf = Math.max(4, Math.min(w, h) / 2);
-                g2.fillOval(mid - leaf / 2, y + h / 8, leaf, leaf);
+                int species = Math.max(0, Math.min(5, (int) object.value("species")));
+                if (species == 0) {
+                    for (int petal = 0; petal < 5; petal++) {
+                        double angle = petal * Math.PI * 2.0 / 5.0;
+                        int px = mid + (int) (Math.cos(angle) * leaf / 3.0);
+                        int py = y + h / 3 + (int) (Math.sin(angle) * leaf / 3.0);
+                        g2.fillOval(px - Math.max(2, leaf / 4), py - Math.max(2, leaf / 4),
+                                Math.max(4, leaf / 2), Math.max(4, leaf / 2));
+                    }
+                } else if (species == 4) {
+                    g2.fillRoundRect(mid - Math.max(2, leaf / 5), y + h / 5,
+                            Math.max(4, leaf * 2 / 5), Math.max(4, h * 2 / 3), 8, 8);
+                    g2.drawLine(mid - leaf / 4, y + h / 2, mid - leaf / 2, y + h / 3);
+                    g2.drawLine(mid + leaf / 4, y + h / 2, mid + leaf / 2, y + h / 3);
+                } else {
+                    g2.fillOval(mid - leaf / 2, y + h / 8, leaf, leaf);
+                    if (species == 1 || species == 5) {
+                        g2.drawLine(mid, y + h / 3, mid - leaf / 2, y + h / 10);
+                        g2.drawLine(mid, y + h / 3, mid + leaf / 2, y + h / 10);
+                    }
+                }
             } else if (object.type.equals("TREE")) {
                 int mid = x + w / 2;
                 g2.setColor(new Color(105, 78, 49));
                 g2.fillRect(mid - Math.max(1, w / 10), y + h / 2, Math.max(2, w / 5), Math.max(2, h / 2));
-                g2.setColor(new Color(34, 126, 67));
+                g2.setColor(object.color);
                 int crown = Math.max(5, Math.min(w, h) * 3 / 4);
-                g2.fillOval(mid - crown / 2, y + h / 10, crown, crown);
-                if (w > 15) {
-                    g2.fillOval(mid - crown * 3 / 4, y + h / 3, crown / 2, crown / 2);
-                    g2.fillOval(mid + crown / 4, y + h / 4, crown / 2, crown / 2);
+                int species = Math.max(0, Math.min(5, (int) object.value("species")));
+                if (species == 4) {
+                    g2.fillRoundRect(mid - Math.max(2, crown / 5), y + h / 8,
+                            Math.max(4, crown * 2 / 5), Math.max(5, h * 4 / 5), 10, 10);
+                    g2.drawLine(mid - crown / 5, y + h / 3, mid - crown / 2, y + h / 4);
+                    g2.drawLine(mid + crown / 5, y + h / 2, mid + crown / 2, y + h / 3);
+                } else {
+                    g2.fillOval(mid - crown / 2, y + h / 10, crown, crown);
+                    if (w > 15) {
+                        g2.fillOval(mid - crown * 3 / 4, y + h / 3, crown / 2, crown / 2);
+                        g2.fillOval(mid + crown / 4, y + h / 4, crown / 2, crown / 2);
+                    }
+                    if (species == 0) {
+                        g2.setColor(new Color(248, 215, 105));
+                        g2.fillOval(mid - crown / 8, y + h / 4,
+                                Math.max(3, crown / 4), Math.max(3, crown / 4));
+                    }
                 }
             } else if (object.type.equals("EXIT")) {
                 g2.setColor(object.color);
@@ -4552,26 +4585,31 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             g2.setColor(Color.WHITE);
             g2.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 10));
             String modeStats = world.evolutionMode
-                    ? String.format(Locale.ROOT, "Pop:%d Births:%d Deaths:%d", world.creatureCount(), world.births, world.deaths)
+                    ? String.format(Locale.ROOT, "Pop:%d +%d -%d | Chunks:%d (+%d)",
+                            world.creatureCount(), world.births, world.deaths,
+                            world.loadedChunkCount(), world.proceduralChunkCount())
                     : String.format(Locale.ROOT, "Objects:%d", world.objects.size());
+            int cameraChunkX = (int) Math.floor(cameraX / INFINITY_CHUNK_SIZE);
+            int cameraChunkY = (int) Math.floor(cameraY / INFINITY_CHUNK_SIZE);
+            int cameraBiome = frontierBiomeIndex(world.seed, cameraChunkX, cameraChunkY);
             g2.drawString(String.format(Locale.ROOT,
-                    "%s | Action:%s | Tick:%d | %s | %dx%d | Zoom:%.2fx | Cam:(%.1f,%.1f)%s",
+                    "%s | %s | Tick:%d | %s | Chunk:%d,%d %s | Zoom:%.2fx",
                     world.evolutionMode ? "EVOLUTION" : (playerMode ? "PLAYER" : "EDITOR"),
-                    actionMode.label, world.tick, modeStats, world.width, world.height, zoom, cameraX, cameraY,
-                    paused ? " | PAUSE" : ""), 20, 38);
+                    actionMode.label, world.tick, modeStats, cameraChunkX, cameraChunkY,
+                    BIOME_NAMES[cameraBiome], zoom), 20, 38);
             g2.setColor(new Color(190, 205, 218));
-            g2.drawString("Y BUILD | C BUILD_DEPOT | X DEPOSIT | Z PRODUCE | Chunk " + INFINITY_CHUNK_SIZE
-                    + " | gestrichelt = aktive Simulation", 20, 53);
+            g2.drawString("INFINITY CANVAS · keine Spielfeldgrenze · signierte Koordinaten · Rechtsziehen = reisen",
+                    20, 53);
             g2.setColor(new Color(155, 195, 220));
             g2.drawString("TEAMS: 1 AZUR  2 KORALLE  3 JADE  4 VIOLETT  5 AMBER  6 CYAN"
                     + " | Rollen: G Gatherer H Herbivore O Omnivore C Carnivore S Scout", 20, 68);
             if (world.evolutionMode) {
                 g2.setColor(new Color(150, 225, 175));
-                g2.drawString("HABITAT: Wasser " + world.countType("WATER")
-                        + " | Samen " + world.countType("SEED") + " | Pflanzen " + world.countType("PLANT")
-                        + " | Bäume " + world.countType("TREE") + " | Früchte " + world.fruitsProduced
-                        + " produziert / " + world.fruitsHarvested + " geerntet"
-                        + " | Flourishing-Index (Modell) " + String.format(Locale.ROOT, "%.1f", collectiveFlourishingIndex(world)),
+                g2.drawString("BIODIVERSITÄT: " + world.habitatSpeciesDiversity() + "/6 Arten | Wasser "
+                        + world.countType("WATER") + " | Samen " + world.countType("SEED")
+                        + " | Pflanzen " + world.countType("PLANT") + " | Bäume " + world.countType("TREE")
+                        + " | Früchte " + world.fruitsProduced + "/" + world.fruitsHarvested
+                        + " | Flourishing-Modell " + String.format(Locale.ROOT, "%.1f", collectiveFlourishingIndex(world)),
                         20, 83);
             }
         }
