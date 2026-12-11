@@ -149,3 +149,14 @@ For each later session append:
 - New risks or contradictions:
 - Next highest-priority unblocked task:
 - User decision needed (if any):
+
+
+### 2026-12-11 — Living Biosphere 0.1.0
+
+- Added an isolated Java 11-compatible Swing biosphere prototype; the earlier Matrixgame core and other open PR branches remain unchanged.
+- The model includes a seeded 96 × 60 map, seasonal water/biomass/nutrient processes, grazers, pollinators and predators, reproduction with parameter mutation, nutrient return and explicit species-shift events.
+- Added user controls for run/pause/step/reset, seed and speed, CSV snapshot export, map placement (plant/water/rock/crystal/erase/inspect), zoom/pan, a population trend and telemetry.
+- Local verification: 5/5 checks passed — deterministic replay, map interactions, 100,000 ticks for seed 42, 20,000 ticks each for seeds 7 and 20261211, and headless canvas rendering. The 100,000-tick seed-42 run ended with 240 organisms (120 grazers, 120 pollinators, no predators), biomass 0.447 and moisture 0.218; this is one model run, not ecological validation.
+- Added a reproducible Java 11 build script and a GitHub Actions workflow that tests and uploads the executable JAR artifact.
+- Limits: no complete world-state save/load, not calibrated for real ecosystems, and no integration with MatrixGameCore / Infinity Canvas yet.
+- Next: broaden seed-based balance tests, add world-state save/load, and define an adapter contract before integration.
