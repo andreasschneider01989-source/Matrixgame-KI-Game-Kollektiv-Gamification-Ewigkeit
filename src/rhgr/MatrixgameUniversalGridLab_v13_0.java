@@ -901,9 +901,9 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
             return;
         }
         if (args.length > 0 && ("--help".equals(args[0]) || "-h".equals(args[0]))) {
-            System.out.println("GUI: java -cp out rhgr.MatrixgameUniversalGridLab_v13_0");
-            System.out.println("Tests: java -Djava.awt.headless=true -cp out rhgr.MatrixgameUniversalGridLab_v13_0 --self-test");
-            System.out.println("Simulation: java -Djava.awt.headless=true -cp out rhgr.MatrixgameUniversalGridLab_v13_0 --simulate [ticks] [seed] [width] [height] [report.html]");
+            System.out.println("GUI: java -jar MatrixgameEvolutionQuest.jar");
+            System.out.println("Tests: java -Djava.awt.headless=true -jar MatrixgameEvolutionQuest.jar --self-test");
+            System.out.println("Simulation: java -Djava.awt.headless=true -jar MatrixgameEvolutionQuest.jar --simulate [ticks] [seed] [width] [height] [report.html]");
             return;
         }
         SwingUtilities.invokeLater(() -> new MatrixgameUniversalGridLab_v13_0().setVisible(true));
