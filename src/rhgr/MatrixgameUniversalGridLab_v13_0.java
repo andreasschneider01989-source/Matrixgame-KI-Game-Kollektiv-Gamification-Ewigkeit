@@ -715,6 +715,9 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     }
 
     private static String escapeHtml(String text) {
+        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+
     private static double collectiveFlourishingIndex(GameWorld world) {
         int population = world.creatureCount();
         int habitat = world.countType("WATER") + world.countType("SEED")
@@ -729,9 +732,6 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         double diversityScore = Math.min(1.0, genomeDiversity / 36.0);
         return 100.0 * (0.35 * survival + 0.25 * habitatScore
                 + 0.25 * foodScore + 0.15 * diversityScore);
-    }
-
-        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
     public static void main(String[] args) {
@@ -5102,21 +5102,39 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         // The existing agent strategy must choose the explicit seed-care action when adjacent.
         GameWorld agentHabitat = GameWorld.createEvolutionScenario(9292L, 80, 60);
+        int[] agentPosition = null;
+        int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int y = 8; y < agentHabitat.height - 8 && agentPosition == null; y++) {
+            for (int x = 8; x < agentHabitat.width - 8 && agentPosition == null; x++) {
+                if (!agentHabitat.objectsAt(x, y).isEmpty()) continue;
+                for (int[] direction : directions) {
+                    if (agentHabitat.objectsAt(x + direction[0], y + direction[1]).isEmpty()) {
+                        agentPosition = new int[]{x, y, direction[0], direction[1]};
+                        break;
+                    }
+                }
+            }
+        }
+        check(agentPosition != null, "Agent-care test fixture must find two adjacent free cells"); passed++;
         GameObject questAgent = agentHabitat.object("quest-agent", "CREATURE", "Quest Agent", "●",
-                new Color(70, 165, 245), 40, 30, true, 40, new EvolutionController());
+                new Color(70, 165, 245), agentPosition[0], agentPosition[1], true, 40, new EvolutionController());
         questAgent.set("team", 0.0);
         questAgent.set("energy", 40.0);
         questAgent.set("reproductionThreshold", 12.0);
         questAgent.genome = Genome.defaults();
         agentHabitat.addObject(questAgent);
+        Direction seedDirection = agentPosition[2] == 1 ? Direction.RIGHT
+                : agentPosition[2] == -1 ? Direction.LEFT
+                : agentPosition[3] == 1 ? Direction.DOWN : Direction.UP;
         GameObject adjacentSeed = agentHabitat.object("quest-seed", "SEED", "Adjacent seed", "♧",
-                new Color(208, 168, 93), 41, 30, false, 1, new IdleController());
+                new Color(208, 168, 93), agentPosition[0] + agentPosition[2],
+                agentPosition[1] + agentPosition[3], false, 1, new IdleController());
         adjacentSeed.set("growth", 0.0);
         agentHabitat.addObject(adjacentSeed);
         WorldSnapshot agentSnapshot = agentHabitat.snapshot();
         DecisionContext agentContext = agentHabitat.decisionContext(questAgent, agentSnapshot);
         GameAction agentCare = agentHabitat.strategicEvolutionAction(agentContext, agentSnapshot);
-        check(GameAction.interact(Direction.RIGHT, InteractionType.USE).equals(agentCare),
+        check(GameAction.interact(seedDirection, InteractionType.USE).equals(agentCare),
                 "Evolution AI must select CARE for a directly adjacent seed"); passed++;
 
         // Regression for the enlarged 320x200 interactive seed and Tick-306 run.
