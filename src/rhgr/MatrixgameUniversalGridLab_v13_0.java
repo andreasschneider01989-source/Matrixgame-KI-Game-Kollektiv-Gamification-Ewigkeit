@@ -169,10 +169,11 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     }
 
     private JPanel buildControls() {
-        JPanel controls = new JPanel(new GridLayout(5, 1, 0, 3));
+        JPanel controls = new JPanel(new GridLayout(6, 1, 0, 3));
         JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
         JPanel playRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
         JPanel adminRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
+        JPanel learningRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
 
         JButton previousAction = new JButton("Aktion ← (Q)");
         previousAction.addActionListener(e -> changeActionMode(-1));
@@ -270,13 +271,18 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         JButton minimaxLesson = new JButton("Minimax / Alpha-Beta");
         minimaxLesson.setToolTipText("Kleine interaktive Erklärung des Zwei-Spieler-Nullsummen-Minimax.");
         minimaxLesson.addActionListener(e -> showMinimaxLesson());
-        habitatRow.add(minimaxLesson);
+        learningRow.add(minimaxLesson);
+        JButton unitFightArena = new JButton("Unit Fight Arena");
+        unitFightArena.setToolTipText("Überträgt Werte lebender Evolutions-Units in eine isolierte taktische Testarena.");
+        unitFightArena.addActionListener(e -> showUnitFightArena());
+        learningRow.add(unitFightArena);
 
         controls.add(actionRow);
         controls.add(playRow);
         controls.add(adminRow);
         controls.add(evolutionRow);
         controls.add(habitatRow);
+        controls.add(learningRow);
         return controls;
     }
 
@@ -341,6 +347,155 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
                 + "Hier vergleichen wir zusätzlich gemeinsame Ressourcen-, Habitat- und Überlebensziele.\n\n"
                 + "Referenz: MinMax.txt im Matrixgame-GitHub.";
         JOptionPane.showMessageDialog(this, message, "Matrixgame · Minimax", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private void showUnitFightArena() {
+        if (!world.evolutionMode) {
+            JOptionPane.showMessageDialog(this,
+                    "Die Unit-Fight-Arena nutzt die Evolutions-Units. Wechsle zuerst mit V in den Evolutionsmodus.",
+                    "Matrixgame · Unit Fight", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        List<UnitFightProfile> roster = new ArrayList<>();
+        for (int team = 0; team <= 1; team++) {
+            final int teamId = team;
+            world.objects.stream()
+                    .filter(object -> object.alive && object.type.equals("CREATURE")
+                            && (int) Math.round(object.value("team")) == teamId)
+                    .sorted(Comparator.comparing(object -> object.id))
+                    .limit(3)
+                    .map(UnitFightProfile::from)
+                    .forEach(roster::add);
+        }
+        if (roster.stream().filter(unit -> unit.team() == 0).count() < 1
+                || roster.stream().filter(unit -> unit.team() == 1).count() < 1) {
+            JOptionPane.showMessageDialog(this,
+                    "Für die Arena werden mindestens eine lebende Unit aus Team 0 und Team 1 benötigt.",
+                    "Matrixgame · Unit Fight", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        UnitFightResult result = simulateUnitFightArena(roster, 12);
+        String outcome = result.winnerTeam() < 0 ? "Unentschieden" : "Team " + result.winnerTeam();
+        StringBuilder report = new StringBuilder();
+        report.append("UNIT FIGHT · Taktische Arena\n");
+        report.append("Adapter: GameObject → Tactical Unit Profile\n");
+        report.append("Die Arena simuliert eine Kopie. Die lebende Evolution wird NICHT verändert.\n\n");
+        report.append("ROSTER\n");
+        for (UnitFightProfile unit : roster) {
+            report.append(String.format(Locale.ROOT,
+                    "T%d  %-18s HP %.1f/%.1f | ATK %.2f | ARM %.2f | Energie %.1f%n",
+                    unit.team(), unit.id(), unit.hp(), unit.maxHp(), unit.attackDamage(),
+                    unit.armor(), unit.energy()));
+        }
+        report.append("\nERGEBNIS\n");
+        report.append("Runden: ").append(result.rounds()).append(" | Sieger: ").append(outcome).append("\n");
+        report.append(String.format(Locale.ROOT,
+                "Überlebende: T0 %d | T1 %d | Rest-HP: T0 %.2f | T1 %.2f%n",
+                result.survivorsTeam0(), result.survivorsTeam1(),
+                result.remainingHpTeam0(), result.remainingHpTeam1()));
+        report.append(String.format(Locale.ROOT,
+                "Gemeinsamer Überlebenswert (Modell): %.1f/100%n%n",
+                result.collectiveSurvivalScore()));
+        report.append("RUNDE FÜR RUNDE\n");
+        result.events().forEach(event -> report.append(event).append('\n'));
+        report.append("\nMODELLGRENZE: Dies ist ein reproduzierbarer taktischer Prototyp, ");
+        report.append("keine reale Kampfprognose. Der Siegerwert und der gemeinsame Überlebenswert ");
+        report.append("werden getrennt ausgewiesen.");
+        JTextArea area = new JTextArea(report.toString(), 22, 76);
+        area.setEditable(false);
+        area.setLineWrap(true);
+        area.setWrapStyleWord(true);
+        area.setCaretPosition(0);
+        JOptionPane.showMessageDialog(this, new JScrollPane(area),
+                "Matrixgame · Unit Fight Arena", JOptionPane.INFORMATION_MESSAGE);
+        world.message = "Unit Fight abgeschlossen: isolierte Arena-Kopie; Evolution unverändert.";
+        refresh();
+    }
+
+    private record UnitFightProfile(String id, int team, double hp, double maxHp,
+                                    double attackDamage, double armor, double energy) {
+        static UnitFightProfile from(GameObject object) {
+            double maxHp = Math.max(1.0, object.value("maxHp"));
+            double hp = Math.max(0.0, Math.min(maxHp, object.value("hp")));
+            return new UnitFightProfile(object.id, (int) Math.round(object.value("team")),
+                    hp, maxHp, Math.max(0.1, object.value("attackDamage")),
+                    Math.max(0.0, object.value("armor")), Math.max(0.0, object.value("energy")));
+        }
+    }
+
+    private static final class UnitFightState {
+        final UnitFightProfile profile;
+        double hp;
+        double energy;
+        UnitFightState(UnitFightProfile profile) {
+            this.profile = profile;
+            this.hp = profile.hp();
+            this.energy = profile.energy();
+        }
+    }
+
+    private record UnitFightResult(int winnerTeam, int rounds, int survivorsTeam0,
+                                   int survivorsTeam1, double remainingHpTeam0,
+                                   double remainingHpTeam1, double collectiveSurvivalScore,
+                                   List<String> events) { }
+
+    private static UnitFightResult simulateUnitFightArena(List<UnitFightProfile> roster, int maxRounds) {
+        if (roster == null || roster.size() < 2 || maxRounds < 1)
+            throw new IllegalArgumentException("Unit Fight requires at least two profiles and one round.");
+        if (roster.stream().noneMatch(unit -> unit.team() == 0)
+                || roster.stream().noneMatch(unit -> unit.team() == 1))
+            throw new IllegalArgumentException("Unit Fight requires team 0 and team 1.");
+        List<UnitFightState> states = roster.stream().map(UnitFightState::new).toList();
+        double initialHp = states.stream().mapToDouble(state -> state.profile.maxHp()).sum();
+        List<String> events = new ArrayList<>();
+        int rounds = 0;
+        for (int round = 1; round <= maxRounds; round++) {
+            List<UnitFightState> team0 = states.stream()
+                    .filter(state -> state.profile.team() == 0 && state.hp > 0.0).toList();
+            List<UnitFightState> team1 = states.stream()
+                    .filter(state -> state.profile.team() == 1 && state.hp > 0.0).toList();
+            if (team0.isEmpty() || team1.isEmpty()) break;
+            Map<UnitFightState, Double> incomingDamage = new IdentityHashMap<>();
+            double damageByTeam0 = 0.0;
+            double damageByTeam1 = 0.0;
+            for (UnitFightState attacker : states) {
+                if (attacker.hp <= 0.0 || (attacker.profile.team() != 0 && attacker.profile.team() != 1))
+                    continue;
+                List<UnitFightState> targets = attacker.profile.team() == 0 ? team1 : team0;
+                UnitFightState target = targets.stream()
+                        .min(Comparator.comparingDouble((UnitFightState state) -> state.hp)
+                                .thenComparing(state -> state.profile.id()))
+                        .orElseThrow();
+                double staminaFactor = 0.65 + 0.35 * Math.min(1.0, attacker.energy / 10.0);
+                double damage = Math.max(0.10,
+                        attacker.profile.attackDamage() * staminaFactor - target.profile.armor() * 0.35);
+                incomingDamage.merge(target, damage, Double::sum);
+                if (attacker.profile.team() == 0) damageByTeam0 += damage;
+                else damageByTeam1 += damage;
+                attacker.energy = Math.max(0.0, attacker.energy - 0.8);
+            }
+            incomingDamage.forEach((target, damage) -> target.hp = Math.max(0.0, target.hp - damage));
+            events.add(String.format(Locale.ROOT,
+                    "Runde %02d | T0 verursacht %.2f Schaden | T1 verursacht %.2f Schaden",
+                    round, damageByTeam0, damageByTeam1));
+            rounds = round;
+        }
+        int survivors0 = (int) states.stream().filter(state -> state.profile.team() == 0 && state.hp > 0.0).count();
+        int survivors1 = (int) states.stream().filter(state -> state.profile.team() == 1 && state.hp > 0.0).count();
+        double hp0 = states.stream().filter(state -> state.profile.team() == 0)
+                .mapToDouble(state -> state.hp).sum();
+        double hp1 = states.stream().filter(state -> state.profile.team() == 1)
+                .mapToDouble(state -> state.hp).sum();
+        int winner = survivors0 == 0 && survivors1 == 0 ? -1
+                : survivors0 == 0 ? 1 : survivors1 == 0 ? 0
+                : Math.abs(hp0 - hp1) < 1.0e-9 ? -1 : hp0 > hp1 ? 0 : 1;
+        double remainingHp = hp0 + hp1;
+        double survivalFraction = states.isEmpty() ? 0.0
+                : (double) (survivors0 + survivors1) / states.size();
+        double healthFraction = initialHp <= 0.0 ? 0.0 : remainingHp / initialHp;
+        double collectiveScore = 100.0 * (0.5 * survivalFraction + 0.5 * healthFraction);
+        return new UnitFightResult(winner, rounds, survivors0, survivors1, hp0, hp1,
+                Math.max(0.0, Math.min(100.0, collectiveScore)), List.copyOf(events));
     }
 
     private record MinimaxDemo(int value, int evaluatedLeaves, int prunedLeaves, int totalLeaves) { }
@@ -736,10 +891,12 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
 
     public static void main(String[] args) {
         if (args.length > 0 && "--self-test".equals(args[0])) {
+            System.setProperty("java.awt.headless", "true");
             runSelfTests();
             return;
         }
         if (args.length > 0 && "--simulate".equals(args[0])) {
+            System.setProperty("java.awt.headless", "true");
             runBatchSimulation(args);
             return;
         }
@@ -4188,6 +4345,33 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         && minimaxFixture.evaluatedLeaves() < minimaxFixture.totalLeaves(),
                 "Alpha-beta must prune at least one teaching-tree leaf"); passed++;
 
+        // Unit Fight adapter projects existing GameObjects into a separate tactical copy.
+        GameWorld adapterWorld = emptyWorld(8, 8);
+        GameObject adapterUnit = adapterWorld.getObject("player");
+        adapterUnit.set("team", 1.0);
+        adapterUnit.set("hp", 2.0);
+        adapterUnit.set("maxHp", 5.0);
+        adapterUnit.set("attackDamage", 3.0);
+        adapterUnit.set("armor", 0.5);
+        adapterUnit.set("energy", 7.0);
+        UnitFightProfile adapted = UnitFightProfile.from(adapterUnit);
+        check(adapted.team() == 1 && adapted.hp() == 2.0 && adapted.maxHp() == 5.0
+                        && adapted.attackDamage() == 3.0 && adapted.armor() == 0.5 && adapted.energy() == 7.0,
+                "Unit Fight adapter must preserve team, health, attack, armor and energy values"); passed++;
+        List<UnitFightProfile> tacticalFixture = List.of(
+                new UnitFightProfile("t0-a", 0, 6.0, 6.0, 2.2, 0.2, 10.0),
+                new UnitFightProfile("t0-b", 0, 5.0, 5.0, 1.8, 0.3, 8.0),
+                new UnitFightProfile("t1-a", 1, 5.5, 5.5, 2.0, 0.1, 9.0),
+                new UnitFightProfile("t1-b", 1, 5.0, 5.0, 1.7, 0.2, 8.0));
+        UnitFightResult tacticalResult = simulateUnitFightArena(tacticalFixture, 12);
+        check(tacticalResult.rounds() > 0 && tacticalResult.rounds() <= 12
+                        && tacticalResult.events().size() == tacticalResult.rounds(),
+                "Unit Fight arena must execute a bounded and fully logged tactical sequence"); passed++;
+        check(tacticalResult.survivorsTeam0() + tacticalResult.survivorsTeam1() <= tacticalFixture.size()
+                        && tacticalResult.collectiveSurvivalScore() >= 0.0
+                        && tacticalResult.collectiveSurvivalScore() <= 100.0,
+                "Unit Fight must report bounded survivors separately from shared survival quality"); passed++;
+
         // Camera navigation must not mutate simulation coordinates or entity state.
         GameWorld cameraWorld = emptyWorld(10, 10);
         GameObject cameraPlayer = cameraWorld.getObject("player");
@@ -5179,7 +5363,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 "The 306-tick run must balance initial cells, cell births, factory production and deaths"); passed++;
 
         System.out.println("Matrixgame Universal Grid Lab v0.13.0 self-test: " + passed + " checks passed.");
-        System.out.println("PASS: open-looking frontier, real water/seed/plant/tree/fruit lifecycle, agent habitat care, minimax/alpha-beta teaching, six-team evolution, citadels, Level-2 production and 306-tick regression.");
+        System.out.println("PASS: open-looking frontier, live habitat lifecycle, agent care, minimax/alpha-beta, Unit Fight adapter and isolated tactical arena, six-team evolution, citadels, Level-2 production and 306-tick regression.");
     }
 
     private static GameWorld emptyWorld(int width, int height) {
