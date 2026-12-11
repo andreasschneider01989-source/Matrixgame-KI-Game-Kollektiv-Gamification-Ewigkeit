@@ -820,7 +820,8 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
                     "EVOLUTION | Tick: %d | Pop: %d | Nahrung: %d | Births: %d | Deaths: %d | Gen: %d | Kills: %d | %s",
                     world.tick, world.creatureCount(), world.countType("FOOD"), world.births,
                     world.deaths, world.maxGeneration(), world.predationKills,
-                    world.teamPopulationSummary() + " | " + world.blueLineageObjective()));
+                    world.teamPopulationSummary() + " | " + world.economyHudSummary()
+                            + " | " + world.blueLineageObjective()));
         } else {
             stateLabel.setText(String.format(Locale.ROOT,
                     "BOULDER DASH | Tick: %d | GameObjects: %d | 49 Optionen/Objekt | Edelsteine: %d/%d | Inventar: %.0f | Punkte: %d | HP: %.0f | Energie: %.1f",
@@ -1772,6 +1773,28 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         int creatureCount() { return countType("CREATURE"); }
+
+        int totalStoredGems() {
+            return objects.stream().filter(object -> object.alive && object.type.equals("DEPOT"))
+                    .mapToInt(object -> (int) object.value("storedGems")).sum();
+        }
+
+        int totalStoredBiomass() {
+            return objects.stream().filter(object -> object.alive && object.type.equals("BUILDING"))
+                    .mapToInt(object -> (int) object.value("storedResources")).sum();
+        }
+
+        int level2LiveCount() {
+            return (int) objects.stream().filter(object -> object.alive && object.type.equals("CREATURE")
+                    && object.value("unitLevel") >= 2.0).count();
+        }
+
+        String economyHudSummary() {
+            return String.format(Locale.ROOT,
+                    "Kristalle:%d | Lager:%d | Depots:%d | Wächter:%d | Level-2:%d | Biomasse:%d",
+                    economyGemsCollected, totalStoredGems(), countType("DEPOT"), countType("BRUISER"),
+                    level2LiveCount(), totalStoredBiomass());
+        }
 
         String currentSeasonName() { return SEASON_NAMES[Math.floorMod(seasonIndex, SEASON_NAMES.length)]; }
 
@@ -2869,7 +2892,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         private boolean isTeamEntity(GameObject object) {
             return object.type.equals("CREATURE") || object.type.equals("BUILDING")
-                    || object.type.equals("HUNTER") || object.type.equals("WANDERER")
+                    || object.type.equals("DEPOT") || object.type.equals("HUNTER") || object.type.equals("WANDERER")
                     || object.type.equals("BRUISER") || object.type.equals("PLAYER");
         }
 
@@ -3454,28 +3477,91 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 GameAction ecological = strategicEvolutionAction(context, snapshot);
                 if (ecological != null) return ecological;
             }
-            // Evolution workers deliver biomass to an adjacent team citadel before optional actions.
+
+            // Biomass gathered as food returns to the team's living citadel.
             if (actor.type.equals("CREATURE") && actor.value("inventoryResources") >= 1.0) {
                 for (Direction d : Direction.values()) {
                     ObjectView target = context.perception().at(self.x() + d.dx, self.y() + d.dy)
                             .stream().filter(v -> v.type().equals("BUILDING")
-                                    && v.value("team") == self.value("team")).findFirst().orElse(null);
+                                    && actor.value("team") == v.value("team")).findFirst().orElse(null);
                     if (target != null && context.legalOptions().contains(
                             GameAction.interact(d, InteractionType.DEPOSIT)))
                         return GameAction.interact(d, InteractionType.DEPOSIT);
                 }
             }
-            // Existing Boulder Dash Depot logistics continue below.
+
+            // Production at a stocked friendly depot has priority over another delivery.
             for (Direction d : Direction.values()) {
                 ObjectView target = context.perception().at(self.x() + d.dx, self.y() + d.dy)
-                        .stream().filter(v -> v.type().equals("DEPOT")).findFirst().orElse(null);
+                        .stream().filter(v -> v.type().equals("DEPOT")
+                                && v.value("team") == self.value("team")).findFirst().orElse(null);
                 if (target != null && target.value("storedGems") >= 8.0
                         && context.legalOptions().contains(GameAction.interact(d, InteractionType.PRODUCE)))
                     return GameAction.interact(d, InteractionType.PRODUCE);
             }
+
+            // Gem couriers deliver to their nearest friendly depot, even outside the sensor radius.
+            if (actor.value("inventoryGems") >= 1.0) {
+                ObjectView nearestDepot = snapshot.objects.stream()
+                        .filter(v -> v.alive() && v.type().equals("DEPOT")
+                                && v.value("team") == self.value("team")
+                                && v.value("storedGems") < v.value("storageCapacity"))
+                        .min(Comparator.comparingInt(v -> Math.abs(self.x() - v.x())
+                                + Math.abs(self.y() - v.y()))).orElse(null);
+                if (nearestDepot != null) {
+                    for (Direction d : Direction.values()) {
+                        ObjectView adjacent = context.perception().at(self.x() + d.dx, self.y() + d.dy)
+                                .stream().filter(v -> v.id().equals(nearestDepot.id())).findFirst().orElse(null);
+                        if (adjacent != null && context.legalOptions().contains(
+                                GameAction.interact(d, InteractionType.DEPOSIT)))
+                            return GameAction.interact(d, InteractionType.DEPOSIT);
+                    }
+                    GameAction route = stepToward(context, nearestDepot);
+                    if (route != null) return route;
+                }
+            }
+
+            // Build the first outpost when the carrier has enough crystals and no team depot is available.
+            boolean hasAvailableTeamDepot = snapshot.objects.stream().anyMatch(v -> v.alive()
+                    && v.type().equals("DEPOT") && v.value("team") == self.value("team")
+                    && v.value("storedGems") < v.value("storageCapacity"));
+            if (actor.value("inventoryGems") >= 3.0 && actor.has(Capability.BUILD)
+                    && !hasAvailableTeamDepot) {
+                for (Direction d : Direction.values()) {
+                    GameAction build = GameAction.interact(d, InteractionType.BUILD_DEPOT);
+                    int tx = self.x() + d.dx, ty = self.y() + d.dy;
+                    if (context.legalOptions().contains(build) && snapshot.at(tx, ty).isEmpty()) return build;
+                }
+                for (Direction d : Direction.values()) {
+                    GameAction build = GameAction.interact(d, InteractionType.BUILD_DEPOT);
+                    if (context.legalOptions().contains(build)) return build;
+                }
+            }
+
+            // Resource seekers travel toward a crystal vein instead of waiting for adjacency.
+            if (actor.value("inventoryGems") < 3.0) {
+                ObjectView nearestGem = snapshot.objects.stream()
+                        .filter(v -> v.alive() && v.type().equals("GEM") && v.value("stack") > 0.0)
+                        .min(Comparator.comparingInt(v -> Math.abs(self.x() - v.x())
+                                + Math.abs(self.y() - v.y()))).orElse(null);
+                if (nearestGem != null) {
+                    for (Direction d : Direction.values()) {
+                        ObjectView adjacent = context.perception().at(self.x() + d.dx, self.y() + d.dy)
+                                .stream().filter(v -> v.id().equals(nearestGem.id())).findFirst().orElse(null);
+                        if (adjacent != null && context.legalOptions().contains(
+                                GameAction.interact(d, InteractionType.COLLECT)))
+                            return GameAction.interact(d, InteractionType.COLLECT);
+                    }
+                    GameAction route = stepToward(context, nearestGem);
+                    if (route != null) return route;
+                }
+            }
+
+            // Existing Boulder Dash Depot interactions remain available in the non-evolution scenario too.
             for (Direction d : Direction.values()) {
                 ObjectView target = context.perception().at(self.x() + d.dx, self.y() + d.dy)
-                        .stream().filter(v -> v.type().equals("DEPOT")).findFirst().orElse(null);
+                        .stream().filter(v -> v.type().equals("DEPOT")
+                                && v.value("team") == self.value("team")).findFirst().orElse(null);
                 if (target != null && context.legalOptions().contains(GameAction.interact(d, InteractionType.DEPOSIT)))
                     return GameAction.interact(d, InteractionType.DEPOSIT);
             }
@@ -3485,28 +3571,36 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 if (target != null && context.legalOptions().contains(GameAction.interact(d, InteractionType.COLLECT)))
                     return GameAction.interact(d, InteractionType.COLLECT);
             }
-            if (actor.value("inventoryGems") >= 3.0 && actor.has(Capability.BUILD)) {
-                for (Direction d : Direction.values()) {
-                    int tx = self.x() + d.dx, ty = self.y() + d.dy;
-                    if (context.legalOptions().contains(GameAction.interact(d, InteractionType.BUILD_DEPOT))
-                            && snapshot.at(tx, ty).isEmpty())
-                        return GameAction.interact(d, InteractionType.BUILD_DEPOT);
-                }
-                for (Direction d : Direction.values()) {
-                    if (context.legalOptions().contains(GameAction.interact(d, InteractionType.BUILD_DEPOT)))
-                        return GameAction.interact(d, InteractionType.BUILD_DEPOT);
-                }
-            }
-            // Non-evolution agents may build one simple structure after preserving depot priority.
             if (!actor.type.equals("CREATURE") && actor.value("structuresBuilt") < 1.0
                     && actor.has(Capability.BUILD)
                     && actor.value("inventoryGems") >= STANDARD_BUILD_GEM_COST) {
                 for (Direction d : Direction.values()) {
-                    int tx = self.x() + d.dx, ty = self.y() + d.dy;
-                    if (context.legalOptions().contains(GameAction.interact(d, InteractionType.BUILD))
-                            && snapshot.at(tx, ty).isEmpty())
-                        return GameAction.interact(d, InteractionType.BUILD);
+                    GameAction build = GameAction.interact(d, InteractionType.BUILD);
+                    if (context.legalOptions().contains(build)) return build;
                 }
+            }
+            return null;
+        }
+
+        /** Legal Manhattan routing: use local pathfinding when visible, then a safe greedy fallback. */
+        private GameAction stepToward(DecisionContext context, ObjectView goal) {
+            if (goal == null) return null;
+            ObjectView self = context.self();
+            int before = Math.abs(self.x() - goal.x()) + Math.abs(self.y() - goal.y());
+            if (before <= 1) return null;
+            if (context.perception().visibleObjects().stream().anyMatch(v -> v.id().equals(goal.id()))) {
+                Direction path = HybridHunterController.findPathStep(context.perception(), self, goal);
+                GameAction move = path == null ? null : GameAction.move(path);
+                if (move != null && context.legalOptions().contains(move)) return move;
+            }
+            List<Direction> candidates = new ArrayList<>(List.of(Direction.values()));
+            candidates.sort(Comparator.comparingInt(direction -> Math.abs(self.x() + direction.dx - goal.x())
+                    + Math.abs(self.y() + direction.dy - goal.y())));
+            for (Direction direction : candidates) {
+                GameAction move = GameAction.move(direction);
+                int after = Math.abs(self.x() + direction.dx - goal.x())
+                        + Math.abs(self.y() + direction.dy - goal.y());
+                if (after < before && context.legalOptions().contains(move)) return move;
             }
             return null;
         }
@@ -3545,23 +3639,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 GameAction care = GameAction.interact(direction, InteractionType.USE);
                 if (seedHere && context.legalOptions().contains(care) && energyRatio >= 0.55) return care;
             }
-            if (energyRatio >= 0.90) {
-                ObjectView nearestSeed = perception.visibleObjects().stream()
-                        .filter(object -> object.type().equals("SEED"))
-                        .min(Comparator.comparingInt(object ->
-                                Math.abs(self.x() - object.x()) + Math.abs(self.y() - object.y())))
-                        .orElse(null);
-                if (nearestSeed != null) {
-                    int before = Math.abs(self.x() - nearestSeed.x()) + Math.abs(self.y() - nearestSeed.y());
-                    for (Direction direction : Direction.values()) {
-                        GameAction move = GameAction.move(direction);
-                        int after = Math.abs(self.x() + direction.dx - nearestSeed.x())
-                                + Math.abs(self.y() + direction.dy - nearestSeed.y());
-                        if (after > 0 && after < before && context.legalOptions().contains(move)) return move;
-                    }
-                }
-            }
-
+            // Long-distance habitat errands must not replace the primary gather -> store -> produce loop.
             // 3) Found a team citadel when none exists nearby and the cell can afford the
             // build cost plus both reproduction and safety reserves. The resolver rechecks
             // the live world, so simultaneous founders cannot all place duplicate nearby sites.
@@ -3884,9 +3962,16 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         private int[] findSpawnNear(int centerX, int centerY) {
-            for (int radius = 0; radius < Math.max(width, height); radius++) {
-                for (int y = Math.max(1, centerY - radius); y <= Math.min(height - 2, centerY + radius); y++) {
-                    for (int x = Math.max(1, centerX - radius); x <= Math.min(width - 2, centerX + radius); x++) {
+            int maxRadius = evolutionMode ? 12 : Math.max(width, height);
+            for (int radius = 0; radius <= maxRadius; radius++) {
+                for (int dy = -radius; dy <= radius; dy++) {
+                    int dxAbs = radius - Math.abs(dy);
+                    int[] dxValues = dxAbs == 0 ? new int[]{0} : new int[]{-dxAbs, dxAbs};
+                    for (int dx : dxValues) {
+                        long lx = (long) centerX + dx, ly = (long) centerY + dy;
+                        if (lx < Integer.MIN_VALUE || lx > Integer.MAX_VALUE
+                                || ly < Integer.MIN_VALUE || ly > Integer.MAX_VALUE) continue;
+                        int x = (int) lx, y = (int) ly;
                         if (isCompletelyEmpty(x, y, "")) return new int[]{x, y};
                     }
                 }
@@ -4456,7 +4541,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                     }
                 }
                 @Override public void mouseReleased(MouseEvent e) {
-                    if (SwingUtilities.isRightMouseButton(e) || SwingUtilities.isMiddleMouseButton(e)) {
+                    // Swing may expose a different button mask on release; end any active drag.
+                    if (panning) {
                         panning = false;
                         setCursor(Cursor.getPredefinedCursor(Cursor.CROSSHAIR_CURSOR));
                     }
@@ -4465,11 +4551,9 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             addMouseMotionListener(new MouseMotionAdapter() {
                 @Override public void mouseDragged(MouseEvent e) {
                     if (!panning) return;
-                    cameraX -= (e.getX() - lastMouseX) / zoom;
-                    cameraY -= (e.getY() - lastMouseY) / zoom;
+                    panByPixels(e.getX() - lastMouseX, e.getY() - lastMouseY);
                     lastMouseX = e.getX();
                     lastMouseY = e.getY();
-                    repaint();
                 }
             });
             addMouseWheelListener(this::zoomAtCursor);
@@ -4494,6 +4578,14 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             if (!Double.isFinite(dx) || !Double.isFinite(dy)) return;
             cameraX += dx;
             cameraY += dy;
+            repaint();
+        }
+
+        /** Pixel-accurate drag navigation at every zoom level. */
+        void panByPixels(double dx, double dy) {
+            if (!Double.isFinite(dx) || !Double.isFinite(dy) || !Double.isFinite(zoom) || zoom <= 0.0) return;
+            cameraX -= dx / zoom;
+            cameraY -= dy / zoom;
             repaint();
         }
 
@@ -4525,12 +4617,17 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         private void zoomAtCursor(MouseWheelEvent e) {
-            double beforeX = screenToWorldX(e.getX());
-            double beforeY = screenToWorldY(e.getY());
-            double factor = Math.pow(1.12, -e.getPreciseWheelRotation());
+            zoomAtScreenPoint(e.getX(), e.getY(), Math.pow(1.12, -e.getPreciseWheelRotation()));
+        }
+
+        /** Cursor-anchored zoom: the world point beneath the mouse remains stationary. */
+        void zoomAtScreenPoint(int screenX, int screenY, double factor) {
+            if (!Double.isFinite(factor) || factor <= 0.0) return;
+            double beforeX = screenToWorldX(screenX);
+            double beforeY = screenToWorldY(screenY);
             zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom * factor));
-            cameraX = beforeX - (e.getX() - getWidth() / 2.0) / zoom;
-            cameraY = beforeY - (e.getY() - getHeight() / 2.0) / zoom;
+            cameraX = beforeX - (screenX - getWidth() / 2.0) / zoom;
+            cameraY = beforeY - (screenY - getHeight() / 2.0) / zoom;
             repaint();
         }
 
@@ -4928,7 +5025,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         private void drawOverlay(Graphics2D g2) {
             // Keep the canvas HUD above the playfield so that it never hides GameObjects.
             g2.setColor(new Color(3, 8, 13, 225));
-            g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 112, 9, 9);
+            g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 128, 9, 9);
             g2.setColor(new Color(100, 235, 190));
             g2.setFont(new Font(Font.MONOSPACED, Font.BOLD, 11));
             g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.2 | EVOLUTION QUEST v4", 20, 21);
@@ -4966,6 +5063,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         + " | Ø aktive Bodenfeuchte " + String.format(Locale.ROOT, "%.2f", world.averageSoilMoisture)
                         + " | aktive Chunks " + world.activeChunkCount()
                         + " | ruhende Chunks " + world.dormantChunkCount(), 20, 98);
+                g2.setColor(new Color(245, 210, 135));
+                g2.drawString("ÖKONOMIE: " + world.economyHudSummary(), 20, 113);
             }
         }
     }
@@ -5124,6 +5223,28 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         cameraProbe.zoomBy(1.12);
         check(Math.abs(cameraProbe.zoom - zoomBefore * 1.12) < 1.0e-9,
                 "Keyboard zoom must apply its requested positive factor"); passed++;
+
+        cameraProbe.setSize(800, 600);
+        double anchorWorldX = cameraProbe.screenToWorldX(180);
+        double anchorWorldY = cameraProbe.screenToWorldY(220);
+        cameraProbe.zoomAtScreenPoint(180, 220, 2.0);
+        check(Math.abs(cameraProbe.screenToWorldX(180) - anchorWorldX) < 1.0e-9
+                        && Math.abs(cameraProbe.screenToWorldY(220) - anchorWorldY) < 1.0e-9,
+                "Cursor-anchored zoom must keep the pointed world position under the mouse"); passed++;
+
+        cameraProbe.zoom = 120.0;
+        double highZoomCameraX = cameraProbe.cameraX;
+        double highZoomCameraY = cameraProbe.cameraY;
+        int highZoomScreenX = cameraProbe.worldToScreenX(cameraPlayer.x);
+        int highZoomScreenY = cameraProbe.worldToScreenY(cameraPlayer.y);
+        cameraProbe.panByPixels(240.0, -120.0);
+        check(Math.abs(cameraProbe.cameraX - (highZoomCameraX - 2.0)) < 1.0e-9
+                        && Math.abs(cameraProbe.cameraY - (highZoomCameraY + 1.0)) < 1.0e-9
+                        && cameraProbe.worldToScreenX(cameraPlayer.x) == highZoomScreenX + 240
+                        && cameraProbe.worldToScreenY(cameraPlayer.y) == highZoomScreenY - 120
+                        && cameraPlayer.x == entityXBeforeCameraMove
+                        && cameraPlayer.y == entityYBeforeCameraMove,
+                "Right-drag pixel navigation must remain exact at 120x zoom without moving entities"); passed++;
 
         double zoomAfterValidChange = cameraProbe.zoom;
         double cameraXAfterValidMove = cameraProbe.cameraX;
@@ -6095,13 +6216,16 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         && world.births > 0 && world.foodCollected > 0
                         && teamsWithCitadel == TEAM_COUNT && world.level2UnitsProduced > 0,
                 "The default 320x200 seed must retain the blue lineage, collect food and reproduce through Tick 306"); passed++;
+        check(world.economyGemsCollected > 0 && world.countType("DEPOT") > 0
+                        && world.totalStoredGems() > 0 && world.countType("BRUISER") > 0,
+                "Autonomous teams must collect crystals, build depots, store gems and produce heavy units"); passed++;
         check(world.deaths == world.starvationDeaths + world.predationKills
                         && world.creatureCount() + world.deaths
                                 == 24 + world.births + world.level2UnitsProduced,
                 "The 306-tick run must balance initial cells, cell births, factory production and deaths"); passed++;
 
         System.out.println("Matrixgame Universal Grid Lab v0.13.2 / Evolution Quest v5 self-test: " + passed + " checks passed.");
-        System.out.println("PASS: open-looking frontier, live habitat lifecycle, agent care, minimax/alpha-beta, Unit Fight adapter and isolated tactical arena, six-team evolution, citadels, Level-2 production and 306-tick regression.");
+        System.out.println("PASS: open frontier, live habitat, six-team movement, food/biomass logistics, crystal/depot/heavy-unit economy, Level-2 production and high-zoom camera regression.");
     }
 
     private static GameWorld emptyWorld(int width, int height) {
