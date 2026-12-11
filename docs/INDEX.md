@@ -39,3 +39,5 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Bei Forschungsfragen Beobachtungen, Messwerte, Modelle, Hypothesen, Analogien und Fiktion trennen.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
+
+- [Evolution Quest — Live Habitat (2026-12-11)](EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md) — Wasser, Samen, Pflanzen, Bäume, Fruchtproduktion, Agentenpflege, Minimax-Mikroquest und dokumentierte Infinity-Grenze.

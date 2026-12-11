@@ -244,3 +244,47 @@ mvn clean package
 # Ausführen
 java -jar target/matrixgame-simulator-1.0.0.jar
 ```
+
+
+## Live Habitat Evolution Quest (Java 17)
+
+The six-team Evolution Lab now has a playable habitat quest with water, seeds, plant growth, fruit trees and fruit collection. The existing genetic agents can seek and care for visible seedlings while preserving urgent food-seeking and survival priorities. The player can also place habitat objects and directly control a selected creature.
+
+- Source: `src/rhgr/MatrixgameUniversalGridLab_v13_0.java`
+- Guide: [Evolution Quest — Live Habitat](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md)
+- Tests: run `java -Djava.awt.headless=true -cp out rhgr.MatrixgameUniversalGridLab_v13_0 --self-test`
+- Compile with Java 17: `javac --release 17 -encoding UTF-8 -d out src/rhgr/MatrixgameUniversalGridLab_v13_0.java`
+
+The active simulation remains finite (default 320×200); the procedural Infinity Frontier beyond it is still render-only. The Flourishing Index is an illustrative game metric, not a validated scientific measure.
+
+## Standalone Evolution Quest — Windows JAR
+
+The Evolution Quest is built as a standalone Java 17+ application. The Windows ZIP includes a launcher, a self-test script, version metadata and the deterministic HTML simulation report. The Unit Fight Arena adapts living Evolution units into an isolated tactical copy; the real population is not changed.
+
+- Guide: [Windows Quickstart](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md#standalone-windows-jar-v2)
+- Source and full model limits: [Evolution Quest — Live Habitat](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md)
+- CI tests the packaged JAR itself with its executable manifest and headless self-test mode.
+
+## Infinity Canvas — active world evolution v3
+
+The Evolution Quest is being extended from the old finite starter arena into an active signed-coordinate chunk world. The 320×200 starter region is no longer an outer wall. The camera streams deterministic 64×64 chunks as the player explores; Evolution agents can also activate chunks when they migrate beyond the starter region.
+
+- No outer map rectangle or field boundary in Evolution mode.
+- Five biomes: meadow, forest, wetland, highland and dry steppe.
+- Six plant species with different growth and fruit intervals: meadow flower, fern, berry bush, apple tree, cactus and moss.
+- Generated chunks contain active water, seeds, plants and trees in the shared GameWorld; collision, perception and ticks operate on the new coordinates.
+- Loaded chunks remain in memory during the session. Unvisited chunks regenerate from the world seed after restart; edited-world save/load is a future increment.
+- Practical coordinate range is ±1,000,000,000 cells to stay within safe Java integer arithmetic.
+
+The HUD shows biome, signed chunk coordinates, loaded chunk counts and habitat species diversity. For detailed boundaries and verification, see [Evolution Quest — Live Habitat](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md).
+
+## Performance and seasons — Evolution Quest v4
+
+The active Infinity Canvas now uses spatial indexes for cell collisions, chunk rendering, object IDs and type counts. Off-screen chunks without living mobile units or buildings are parked outside the simulation tick loop and reactivate with their edited state when revisited. Agent-containing chunks remain active.
+
+Ecology now has spring, summer, autumn and winter cycles. Biome rainfall, local water recharge, soil moisture and nutrients affect species-specific germination, growth and fruiting.
+
+To measure tick cost on a local machine:
+`java -Djava.awt.headless=true -jar MatrixgameEvolutionQuest.jar --benchmark 300 20261116 320 200`
+
+The benchmark reports average, p50, p95 and maximum tick time after a warm-up. It is a diagnostic measurement, not a cross-machine performance guarantee. See the [Evolution Quest documentation](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md) for model limits and tests.
