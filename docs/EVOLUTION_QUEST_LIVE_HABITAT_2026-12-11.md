@@ -230,7 +230,18 @@ The expanded 306-tick regression now additionally checks that autonomous teams c
 
 **Date:** 11 December 2026  
 **Source:** feature/evolution-quest-observability-v6-2026-12-11  
-**Status:** implementation committed; CI verification pending.
+**Status:** Java 17 CI passed on 11 December 2026 (PR workflow run #82).
+
+### Verified result
+
+- **149 deterministic self-tests passed** in the packaged JAR.
+- Java 17 compilation, packaged-JAR launch checks, 80-tick simulation and all SHA-256 package checks passed.
+- The 306-tick economy regression produced: 98 collected crystals, 6 team depots, 16 stored crystals, 7 heavy guardians, 16 citadels across all six teams, and 11 Level-2 units produced/live.
+- GitHub CI benchmark: average 6.136 ms, p50 5.069 ms, p95 12.147 ms, max 17.493 ms; 1,414 active objects, 47 creatures, 12 active chunks and 14 cached chunks. These measurements are specific to the GitHub runner, not the user's desktop.
+- The downloaded final JAR independently passed the same 149-check self-test; all archive checksums verified.
+- Manual mouse/rendering acceptance on the user's Windows desktop remains pending.
+
+Build: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48694629714
 
 ### Gameplay and visibility
 
