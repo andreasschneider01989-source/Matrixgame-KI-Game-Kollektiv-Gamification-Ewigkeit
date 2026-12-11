@@ -956,6 +956,8 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
             for (int i = 0; i < requestedTicks; i++) {
                 long start = System.nanoTime();
                 world.tick();
+                world.trimInactiveChunks(width / 2 - 22, height / 2 - 15,
+                        width / 2 + 22, height / 2 + 15);
                 long elapsed = System.nanoTime() - start;
                 if (i >= warmup) samples[i - warmup] = elapsed;
                 if (world.gameOver) break;
@@ -2569,7 +2571,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         "Frucht: " + HABITAT_SPECIES_NAMES[species], "✿",
                         HABITAT_SPECIES_COLORS[species], x, y, false, 1, new IdleController());
                 fruit.set("stack", 1.0);
-                fruit.set("foodValue", HABITAT_FRUIT_VALUES[species]);
+                fruit.set("foodValue", HABITAT_FRUIT_VALUES[species]
+                        * (0.70 + 0.30 * clamp(tree.value("soilNutrients"), 0.0, 1.0)));
                 fruit.set("plantFruit", 1.0);
                 fruit.set("species", species);
                 fruit.set("soilNutrients", tree.value("soilNutrients"));
@@ -4928,7 +4931,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         20, 83);
                 g2.setColor(new Color(190, 218, 234));
                 g2.drawString("KLIMA: " + world.currentSeasonName()
-                        + " | Ø Bodenfeuchte " + String.format(Locale.ROOT, "%.2f", world.averageSoilMoisture)
+                        + " | Ø aktive Bodenfeuchte " + String.format(Locale.ROOT, "%.2f", world.averageSoilMoisture)
                         + " | aktive Chunks " + world.activeChunkCount()
                         + " | ruhende Chunks " + world.dormantChunkCount(), 20, 98);
             }
