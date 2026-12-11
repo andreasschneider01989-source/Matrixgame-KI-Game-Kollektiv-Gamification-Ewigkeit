@@ -1666,6 +1666,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         int level2UnitsProduced;
         int deaths;
         int starvationDeaths;
+        int combatDeaths;
         int foodCollected;
         int foodSpawned;
         int predationKills;
@@ -2235,7 +2236,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             populationHistory.clear();
             eventLog.clear();
             environmentRandom.setSeed(seed ^ 0x51A7E5L);
-            births = level2UnitsProduced = deaths = starvationDeaths = foodCollected = foodSpawned = predationKills = 0;
+            births = level2UnitsProduced = deaths = starvationDeaths = combatDeaths = foodCollected = foodSpawned = predationKills = 0;
             tick = 0;
             score = 0;
             gemsCollected = 0;
@@ -2303,7 +2304,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             populationHistory.clear();
             eventLog.clear();
             environmentRandom.setSeed(seed ^ 0x51A7E5L);
-            tick = score = gemsCollected = economyGemsCollected = births = level2UnitsProduced = deaths = starvationDeaths = foodCollected = foodSpawned = predationKills = 0;
+            tick = score = gemsCollected = economyGemsCollected = births = level2UnitsProduced = deaths = starvationDeaths = combatDeaths = foodCollected = foodSpawned = predationKills = 0;
             fruitsProduced = fruitsHarvested = habitatCareActions = 0;
             seasonIndex = 0;
             averageSoilMoisture = 0.0;
@@ -3840,6 +3841,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         + " entfernt; Position (" + target.x + "," + target.y + ")");
                 if (evolutionMode && target.type.equals("CREATURE")) {
                     deaths++;
+                    combatDeaths++;
                     if (actor.type.equals("CREATURE")) {
                         actor.set("preyIntake", actor.value("preyIntake")
                                 + 1.0 + Math.max(0.0, target.value("energy")) * 0.10);
@@ -6208,9 +6210,11 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             citadelsByTeam.add("T" + (team + 1) + ":" + count);
         }
         System.out.printf(Locale.ROOT,
-                "REGRESSION 306: tick=%d | %s | population=%d | births=%d | deaths=%d | food=%d | buildings=%d | teamsWithCitadel=%d | %s | level2Live=%d | level2Produced=%d%n",
+                "REGRESSION 306: tick=%d | %s | population=%d | births=%d | deaths=%d (starvation=%d, combat=%d) | food=%d | citadels=%d | teamsWithCitadel=%d | depots=%d | crystals=%d | storedGems=%d | heavyUnits=%d | %s | level2Live=%d | level2Produced=%d%n",
                 world.tick, world.teamPopulationSummary(), world.creatureCount(), world.births,
-                world.deaths, world.foodCollected, regressionBuildings, teamsWithCitadel,
+                world.deaths, world.starvationDeaths, world.combatDeaths, world.foodCollected,
+                regressionBuildings, teamsWithCitadel, world.countType("DEPOT"),
+                world.economyGemsCollected, world.totalStoredGems(), world.countType("BRUISER"),
                 String.join(" ", citadelsByTeam), regressionLevel2, world.level2UnitsProduced);
         check(world.teamPopulationCount(0) > 0 && world.creatureCount() > 0
                         && world.births > 0 && world.foodCollected > 0
@@ -6219,10 +6223,11 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         check(world.economyGemsCollected > 0 && world.countType("DEPOT") > 0
                         && world.totalStoredGems() > 0 && world.countType("BRUISER") > 0,
                 "Autonomous teams must collect crystals, build depots, store gems and produce heavy units"); passed++;
-        check(world.deaths == world.starvationDeaths + world.predationKills
+        check(world.deaths == world.starvationDeaths + world.combatDeaths
+                        && world.combatDeaths >= world.predationKills
                         && world.creatureCount() + world.deaths
                                 == 24 + world.births + world.level2UnitsProduced,
-                "The 306-tick run must balance initial cells, cell births, factory production and deaths"); passed++;
+                "The 306-tick run must balance starvation, all combat deaths, births and factory production"); passed++;
 
         System.out.println("Matrixgame Universal Grid Lab v0.13.2 / Evolution Quest v5 self-test: " + passed + " checks passed.");
         System.out.println("PASS: open frontier, live habitat, six-team movement, food/biomass logistics, crystal/depot/heavy-unit economy, Level-2 production and high-zoom camera regression.");
