@@ -891,12 +891,10 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
 
     public static void main(String[] args) {
         if (args.length > 0 && "--self-test".equals(args[0])) {
-            System.setProperty("java.awt.headless", "true");
             runSelfTests();
             return;
         }
         if (args.length > 0 && "--simulate".equals(args[0])) {
-            System.setProperty("java.awt.headless", "true");
             runBatchSimulation(args);
             return;
         }
