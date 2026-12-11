@@ -264,3 +264,16 @@ The Evolution Quest is built as a standalone Java 17+ application. The Windows Z
 - Guide: [Windows Quickstart](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md#standalone-windows-jar-v2)
 - Source and full model limits: [Evolution Quest — Live Habitat](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md)
 - CI tests the packaged JAR itself with its executable manifest and headless self-test mode.
+
+## Infinity Canvas — active world evolution v3
+
+The Evolution Quest is being extended from the old finite starter arena into an active signed-coordinate chunk world. The 320×200 starter region is no longer an outer wall. The camera streams deterministic 64×64 chunks as the player explores; Evolution agents can also activate chunks when they migrate beyond the starter region.
+
+- No outer map rectangle or field boundary in Evolution mode.
+- Five biomes: meadow, forest, wetland, highland and dry steppe.
+- Six plant species with different growth and fruit intervals: meadow flower, fern, berry bush, apple tree, cactus and moss.
+- Generated chunks contain active water, seeds, plants and trees in the shared GameWorld; collision, perception and ticks operate on the new coordinates.
+- Loaded chunks remain in memory during the session. Unvisited chunks regenerate from the world seed after restart; edited-world save/load is a future increment.
+- Practical coordinate range is ±1,000,000,000 cells to stay within safe Java integer arithmetic.
+
+The HUD shows biome, signed chunk coordinates, loaded chunk counts and habitat species diversity. For detailed boundaries and verification, see [Evolution Quest — Live Habitat](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md).
