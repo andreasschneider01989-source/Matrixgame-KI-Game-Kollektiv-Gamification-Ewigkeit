@@ -137,12 +137,13 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     private static final int DEFAULT_TICK_DELAY_MS = 500;
     private final javax.swing.Timer evolutionTimer;
     private String selectedObjectId = "cell-0001";
-    private enum HabitatBrush { SELECT, WATER, SEED, PLANT, TREE }
+    private enum HabitatBrush { SELECT, WATER, SEED, PLANT, TREE, CRYSTAL }
     private HabitatBrush habitatBrush = HabitatBrush.SELECT;
     private final JLabel habitatQuestLabel = new JLabel();
+    private JToggleButton blueLineageChallengeButton;
 
     public MatrixgameUniversalGridLab_v13_0() {
-        super("Matrixgame – Universal Grid Lab v0.13.2 | Evolution Quest v5 – Infinity Canvas");
+        super("Matrixgame – Universal Grid Lab v0.13.3 | Evolution Quest v6 – Infinity Canvas");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(4, 4));
 
@@ -177,13 +178,13 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         }
         playerModeButton.setEnabled(true);
         canvas.resetCamera();
-        // Keep all six distributed team starts visible together at startup.
-        // Focusing the central habitat seed at 10x hid most of the active simulation.
-        canvas.fitWorld();
+        // Begin with a readable close-up of team one instead of tiny units in a distant full-world view.
+        canvas.focusOnTeam(0);
         refresh();
         evolutionTimer = new javax.swing.Timer(DEFAULT_TICK_DELAY_MS, e -> {
             if (evolutionAuto && !paused && world.evolutionMode && !world.gameOver) {
                 world.tick();
+                canvas.updateCameraFollow();
                 refresh();
             }
         });
@@ -192,10 +193,13 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     }
 
     private JPanel buildControls() {
-        JPanel controls = new JPanel(new GridLayout(6, 1, 0, 3));
+        JPanel controls = new JPanel(new GridLayout(7, 1, 0, 3));
         JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
         JPanel playRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
         JPanel adminRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
+        JPanel evolutionRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
+        JPanel habitatRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
+        JPanel cameraRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
         JPanel learningRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
 
         JButton previousAction = new JButton("Aktion ← (Q)");
@@ -252,12 +256,6 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         reset.setToolTipText("Szenario vollständig neu starten (Taste R)");
         reset.addActionListener(e -> restart());
         adminRow.add(reset);
-        JButton overview = new JButton("Weltübersicht (0)");
-        overview.addActionListener(e -> { canvas.fitWorld(); canvas.requestFocusInWindow(); });
-        adminRow.add(overview);
-
-        JPanel evolutionRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
-        JPanel habitatRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 3));
         evolutionAutoButton = new JButton("Evolution AUTO: EIN (T)");
         evolutionAutoButton.addActionListener(e -> toggleEvolutionAuto(evolutionAutoButton));
         JButton scenario = new JButton("Modus wechseln: Evolution / Boulder Dash (V)");
@@ -286,11 +284,51 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         evolutionRow.add(speedSlider);
         evolutionRow.add(speedLabel);
         evolutionRow.add(mutationPressureButton);
+        blueLineageChallengeButton = new JToggleButton("Linien-Quest: AUS");
+        blueLineageChallengeButton.setToolTipText("Standard: offener Sechs-Völker-Sandboxmodus. Optionaler Sieg/Niederlage-Modus für die blaue Linie.");
+        blueLineageChallengeButton.addActionListener(e -> {
+            world.blueLineageChallengeEnabled = blueLineageChallengeButton.isSelected();
+            if (!world.blueLineageChallengeEnabled && world.gameOver) {
+                world.gameOver = false;
+                world.won = false;
+            }
+            blueLineageChallengeButton.setText("Linien-Quest: "
+                    + (world.blueLineageChallengeEnabled ? "EIN" : "AUS"));
+            world.message = world.blueLineageChallengeEnabled
+                    ? "BLAUE LINIEN-QUEST aktiv: Ziel 12 lebende Units und Generation 8; Auslöschung beendet die Quest."
+                    : "OFFENE BIOSPHÄRE: Kein einzelnes Volk kann die gesamte Simulation durch Sieg oder Auslöschung stoppen.";
+            refresh();
+            canvas.requestFocusInWindow();
+        });
+        evolutionRow.add(blueLineageChallengeButton);
         habitatRow.add(habitatBrushButton("Auswählen", HabitatBrush.SELECT));
         habitatRow.add(habitatBrushButton("Wasser setzen", HabitatBrush.WATER));
         habitatRow.add(habitatBrushButton("Samen setzen", HabitatBrush.SEED));
         habitatRow.add(habitatBrushButton("Pflanze setzen", HabitatBrush.PLANT));
         habitatRow.add(habitatBrushButton("Baum setzen", HabitatBrush.TREE));
+        habitatRow.add(habitatBrushButton("Kristall setzen", HabitatBrush.CRYSTAL));
+
+        for (int team = 0; team < TEAM_COUNT; team++) {
+            final int teamId = team;
+            JButton focusTeam = new JButton("Volk " + (team + 1));
+            focusTeam.setToolTipText("Kamera auf Volk " + (team + 1) + " fokussieren und dessen Siedlung verfolgen.");
+            focusTeam.addActionListener(e -> {
+                canvas.focusOnTeam(teamId);
+                world.message = "Kamerafokus: Volk " + (teamId + 1) + " – die Ansicht folgt seiner Siedlung.";
+                refresh();
+                canvas.requestFocusInWindow();
+            });
+            cameraRow.add(focusTeam);
+        }
+        JButton overview = new JButton("Alle Völker (0)");
+        overview.setToolTipText("Gesamtübersicht – beendet die automatische Teamverfolgung.");
+        overview.addActionListener(e -> {
+            canvas.fitWorld();
+            world.message = "Gesamtübersicht: alle sechs Völker und die Biosphäre.";
+            refresh();
+            canvas.requestFocusInWindow();
+        });
+        cameraRow.add(overview);
         JButton minimaxLesson = new JButton("Minimax / Alpha-Beta");
         minimaxLesson.setToolTipText("Kleine interaktive Erklärung des Zwei-Spieler-Nullsummen-Minimax.");
         minimaxLesson.addActionListener(e -> showMinimaxLesson());
@@ -304,6 +342,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         controls.add(playRow);
         controls.add(adminRow);
         controls.add(evolutionRow);
+        controls.add(cameraRow);
         controls.add(habitatRow);
         controls.add(learningRow);
         return controls;
@@ -315,7 +354,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
             habitatBrush = brush;
             world.message = brush == HabitatBrush.SELECT
                     ? "Auswahlwerkzeug aktiv."
-                    : "Habitat-Werkzeug " + brush + ": Klicke ein freies Feld innerhalb der aktiven Welt.";
+                    : "Werkzeug " + brush + ": Klicke ein freies Feld in der sichtbaren Welt.";
             refresh();
             canvas.requestFocusInWindow();
         });
@@ -328,7 +367,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
             return;
         }
         if (!world.inside(x, y)) {
-            world.message = "Die Infinity-Frontier ist hier sichtbar; die aktive Simulation liegt innerhalb des gestrichelten Feldes.";
+            world.message = "Diese Position liegt außerhalb des sicheren Koordinatenbereichs.";
             return;
         }
         if (!world.objectsAt(x, y).isEmpty()) {
@@ -344,8 +383,19 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
                     new Color(74, 190, 96), x, y, false, 1, new IdleController());
             case TREE -> world.object("tree", "TREE", "Fruchtbaum", "♠",
                     new Color(46, 151, 77), x, y, false, 1, new IdleController());
-            case SELECT -> null;
+            case CRYSTAL, SELECT -> null;
         };
+        if (habitatBrush == HabitatBrush.CRYSTAL) {
+            GameObject crystal = world.placeCrystal(x, y, 8);
+            if (crystal == null) {
+                world.message = "Kristall konnte nicht platziert werden – Zielzelle ist nicht verfügbar.";
+                return;
+            }
+            world.message = "KRISTALL: 8 Edelsteine bei (" + x + ", " + y + ") platziert.";
+            refresh();
+            canvas.requestFocusInWindow();
+            return;
+        }
         if (object == null) return;
         object.set("growth", 0.0);
         object.set("age", habitatBrush == HabitatBrush.TREE ? 8.0 : 0.0);
@@ -634,6 +684,11 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         bind(input, actions, "X", "actionDeposit", () -> selectActionMode(ActionMode.DEPOSIT));
         bind(input, actions, "Z", "actionProduce", () -> selectActionMode(ActionMode.PRODUCE));
         bind(input, actions, "0", "worldOverview", () -> canvas.fitWorld());
+        for (int team = 0; team < TEAM_COUNT; team++) {
+            final int teamId = team;
+            bind(input, actions, Integer.toString(team + 1), "focusTeam" + (team + 1),
+                    () -> canvas.focusOnTeam(teamId));
+        }
         // Camera shortcuts use CTRL, preserving the existing unit movement keys.
         bind(input, actions, "ctrl UP", "cameraPanUp", () -> canvas.panByCells(0, -3));
         bind(input, actions, "ctrl DOWN", "cameraPanDown", () -> canvas.panByCells(0, 3));
@@ -686,6 +741,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         }
         world.submitAction(selected.id, action);
         world.tick();
+        canvas.updateCameraFollow();
         refresh();
     }
 
@@ -699,6 +755,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         }
         world.submitAction(selected.id, GameAction.waitAction());
         world.tick();
+        canvas.updateCameraFollow();
         refresh();
     }
 
@@ -753,6 +810,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         canvas.setActionMode(actionMode);
         canvas.setPlayerMode(false);
         canvas.resetCamera();
+        if (world.evolutionMode) canvas.focusOnTeam(0);
         world.message = world.evolutionMode
                 ? "EVOLUTION: Nahrung sammeln, Zellteilung und Mutation beobachten. T = Auto an/aus."
                 : "BOULDER DASH: Sammle Edelsteine und erreiche den Ausgang.";
@@ -788,6 +846,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         playerModeButton.setSelected(playerMode);
         paused = false;
         canvas.resetCamera();
+        if (world.evolutionMode) canvas.focusOnTeam(0);
         refresh();
         canvas.requestFocusInWindow();
     }
@@ -809,6 +868,11 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     }
 
     private void refresh() {
+        if (blueLineageChallengeButton != null) {
+            blueLineageChallengeButton.setSelected(world.blueLineageChallengeEnabled);
+            blueLineageChallengeButton.setText("Linien-Quest: "
+                    + (world.blueLineageChallengeEnabled ? "EIN" : "AUS"));
+        }
         statusLabel.setText("<html><b>" + escapeHtml(world.message) + "</b>"
                 + (paused ? " &nbsp; | &nbsp; PAUSE" : "")
                 + (world.gameOver ? " &nbsp; | &nbsp; SPIEL BEENDET" : "") + "</html>");
@@ -878,12 +942,13 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         playerMode = selected != null && world.isHumanControlled(selected.id);
         if (world.evolutionMode) {
             habitatQuestLabel.setText(String.format(Locale.ROOT,
-                    "<html><b>HABITAT QUEST</b> | Wasser %d · Samen %d · Pflanzen %d · Bäume %d"
-                            + " · Früchte %d erzeugt / %d geerntet · Pflegeaktionen %d"
-                            + " · Team-Flourishing %.1f/100 · Werkzeug %s</html>",
+                    "<html><b>BIOSPHÄRE</b> | Wasser %d · Samen %d · Pflanzen %d · Bäume %d · Kristalle %d"
+                            + " · Früchte %d erzeugt / %d geerntet · Pflege %d"
+                            + " · Flourishing %.1f/100 · Werkzeug %s · Fokus Volk %d</html>",
                     world.countType("WATER"), world.countType("SEED"), world.countType("PLANT"),
-                    world.countType("TREE"), world.fruitsProduced, world.fruitsHarvested,
-                    world.habitatCareActions, collectiveFlourishingIndex(world), habitatBrush));
+                    world.countType("TREE"), world.countType("GEM"), world.fruitsProduced, world.fruitsHarvested,
+                    world.habitatCareActions, collectiveFlourishingIndex(world), habitatBrush,
+                    canvas.followTeam < 0 ? 0 : canvas.followTeam + 1));
         } else {
             habitatQuestLabel.setText("Habitat-Quest: wechsle mit V in den Evolutionsmodus.");
         }
@@ -1683,6 +1748,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         int nextId = 1;
         boolean gameOver;
         boolean won;
+        boolean blueLineageChallengeEnabled;
         boolean randomEnemyDecision;
         double mutationPressure = 1.0;
         String message = "Wähle ein Objekt und sende pro Tick eine Aktion.";
@@ -1788,6 +1854,16 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         int level2LiveCount() {
             return (int) objects.stream().filter(object -> object.alive && object.type.equals("CREATURE")
                     && object.value("unitLevel") >= 2.0).count();
+        }
+
+        GameObject placeCrystal(int x, int y, int stack) {
+            if (!evolutionMode || !inside(x, y) || !objectsAt(x, y).isEmpty()) return null;
+            GameObject crystal = object("placed-crystal", "GEM", "Edelsteinkristall", "◆",
+                    new Color(45, 220, 245), x, y, false, 5, new IdleController());
+            crystal.set("stack", Math.max(1, Math.min(9, stack)));
+            crystal.set("resourceKind", 1.0);
+            addObject(crystal);
+            return crystal;
         }
 
         String economyHudSummary() {
@@ -2310,9 +2386,10 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             averageSoilMoisture = 0.0;
             gameOver = false;
             won = false;
+            blueLineageChallengeEnabled = false;
             randomEnemyDecision = false;
             nextId = 1;
-            message = "EVOLUTION LAB: Sechs Teams sammeln Nahrung, liefern Biomasse an Zitadellen und erzeugen Level-2-Units.";
+            message = "OFFENE BIOSPHÄRE: Sechs Völker bauen ihre Siedlungen, sammeln Nahrung und Kristalle, liefern Ressourcen und entwickeln sich weiter.";
             Random random = new Random(seed);
 
             // Larger arena: walls are ordinary objects; open cells form the ecosystem.
@@ -2678,7 +2755,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         private void evaluateBlueLevelOutcome() {
-            if (!evolutionMode || gameOver) return;
+            if (!evolutionMode || gameOver || !blueLineageChallengeEnabled) return;
             int bluePopulation = teamPopulationCount(0);
             int blueGeneration = teamMaxGeneration(0);
             if (bluePopulation >= 12 && blueGeneration >= 8) {
@@ -4506,6 +4583,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         private String selectedObjectId = "player";
         private ActionMode actionMode = ActionMode.MOVE;
         private boolean playerMode;
+        private int followTeam = -1;
+        private boolean adaptiveTeamZoom = true;
 
         WorldCanvas(GameWorld world) {
             this.world = world;
@@ -4578,28 +4657,93 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         /** Moves only the camera in world-cell units; simulation entities remain untouched. */
         void panByCells(double dx, double dy) {
             if (!Double.isFinite(dx) || !Double.isFinite(dy)) return;
+            followTeam = -1;
             cameraX += dx;
             cameraY += dy;
             repaint();
         }
 
-        /** Pixel-accurate drag navigation at every zoom level. */
+        /** Pixel-accurate drag navigation at every zoom level; manual drag releases auto-follow. */
         void panByPixels(double dx, double dy) {
             if (!Double.isFinite(dx) || !Double.isFinite(dy) || !Double.isFinite(zoom) || zoom <= 0.0) return;
+            followTeam = -1;
             cameraX -= dx / zoom;
             cameraY -= dy / zoom;
+            repaint();
+        }
+
+        void focusOnTeam(int team) {
+            if (!world.evolutionMode || team < 0 || team >= TEAM_COUNT) return;
+            followTeam = team;
+            adaptiveTeamZoom = true;
+            updateCameraFollow(true);
+        }
+
+        void updateCameraFollow() {
+            updateCameraFollow(false);
+        }
+
+        private void updateCameraFollow(boolean immediate) {
+            if (followTeam < 0 || !world.evolutionMode) return;
+            int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE;
+            int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
+            int seen = 0;
+            for (GameObject object : world.objects) {
+                if (!object.alive || (int) object.value("team") != followTeam
+                        || !Set.of("CREATURE", "BUILDING", "DEPOT", "BRUISER").contains(object.type)) continue;
+                minX = Math.min(minX, object.x);
+                minY = Math.min(minY, object.y);
+                maxX = Math.max(maxX, object.x);
+                maxY = Math.max(maxY, object.y);
+                seen++;
+            }
+            if (seen == 0) {
+                for (int offset = 1; offset <= TEAM_COUNT; offset++) {
+                    int candidate = Math.floorMod(followTeam + offset, TEAM_COUNT);
+                    boolean alive = world.objects.stream().anyMatch(object -> object.alive
+                            && (int) object.value("team") == candidate
+                            && Set.of("CREATURE", "BUILDING", "DEPOT", "BRUISER").contains(object.type));
+                    if (alive) {
+                        followTeam = candidate;
+                        updateCameraFollow(true);
+                        return;
+                    }
+                }
+                followTeam = -1;
+                return;
+            }
+            double targetX = (minX + (double) maxX) / 2.0 + 0.5;
+            double targetY = (minY + (double) maxY) / 2.0 + 0.5;
+            double padding = 28.0;
+            int viewportWidth = getWidth() > 0 ? getWidth() : getPreferredSize().width;
+            int viewportHeight = getHeight() > 0 ? getHeight() : getPreferredSize().height;
+            double targetZoom = Math.min((viewportWidth - 80.0) / (maxX - (double) minX + padding),
+                    (viewportHeight - 80.0) / (maxY - (double) minY + padding));
+            targetZoom = Math.max(3.8, Math.min(11.5, targetZoom));
+            if (immediate) {
+                cameraX = targetX;
+                cameraY = targetY;
+                zoom = targetZoom;
+            } else {
+                cameraX += (targetX - cameraX) * 0.22;
+                cameraY += (targetY - cameraY) * 0.22;
+                if (adaptiveTeamZoom) zoom += (targetZoom - zoom) * 0.10;
+            }
             repaint();
         }
 
         /** Zooms around the viewport centre while respecting the established zoom limits. */
         void zoomBy(double factor) {
             if (!Double.isFinite(factor) || factor <= 0.0) return;
+            adaptiveTeamZoom = false;
             zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom * factor));
             repaint();
         }
 
         /** Fits the complete finite simulation region into the viewport. The camera never changes world coordinates. */
         void fitWorld() {
+            followTeam = -1;
+            adaptiveTeamZoom = false;
             cameraX = world.width / 2.0;
             cameraY = world.height / 2.0;
             int viewportWidth = getWidth() > 0 ? getWidth() : getPreferredSize().width;
@@ -4612,6 +4756,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         void focusOnWorldPoint(double x, double y, double requestedZoom) {
             if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(requestedZoom)) return;
+            followTeam = -1;
+            adaptiveTeamZoom = false;
             cameraX = x;
             cameraY = y;
             zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, requestedZoom));
@@ -4625,6 +4771,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         /** Cursor-anchored zoom: the world point beneath the mouse remains stationary. */
         void zoomAtScreenPoint(int screenX, int screenY, double factor) {
             if (!Double.isFinite(factor) || factor <= 0.0) return;
+            adaptiveTeamZoom = false;
             double beforeX = screenToWorldX(screenX);
             double beforeY = screenToWorldY(screenY);
             zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom * factor));
@@ -4825,6 +4972,56 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         private void drawObject(Graphics2D g2, GameObject object, int x, int y, int w, int h) {
+            if (zoom < 5.2) {
+                int markerSize = Math.max(3, Math.min(7, (int) Math.ceil(zoom * 1.15)));
+                int cx = x + w / 2, cy = y + h / 2;
+                if (object.type.equals("CREATURE") || object.type.equals("HUNTER")
+                        || object.type.equals("WANDERER") || object.type.equals("BRUISER")) {
+                    g2.setColor(object.color);
+                    if (object.type.equals("BRUISER")) {
+                        g2.fillRect(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                    } else {
+                        g2.fillOval(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                    }
+                    g2.setColor(new Color(8, 18, 24, 220));
+                    g2.drawOval(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                    if (object.value("unitLevel") >= 2.0) {
+                        g2.setColor(new Color(255, 238, 150));
+                        g2.drawOval(cx - markerSize / 2 - 1, cy - markerSize / 2 - 1,
+                                markerSize + 2, markerSize + 2);
+                    }
+                } else if (object.type.equals("GEM")) {
+                    g2.setColor(new Color(100, 242, 255));
+                    int r = markerSize / 2 + 1;
+                    g2.fillPolygon(new int[]{cx, cx + r, cx, cx - r},
+                            new int[]{cy - r, cy, cy + r, cy}, 4);
+                } else if (object.type.equals("WATER")) {
+                    g2.setColor(new Color(75, 190, 255));
+                    g2.fillOval(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                } else if (object.type.equals("FOOD")) {
+                    g2.setColor(new Color(155, 245, 105));
+                    g2.fillOval(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                } else if (object.type.equals("SEED")) {
+                    g2.setColor(new Color(238, 197, 105));
+                    g2.fillOval(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                } else if (object.type.equals("PLANT") || object.type.equals("TREE")) {
+                    g2.setColor(object.color);
+                    g2.fillOval(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                    g2.setColor(new Color(35, 75, 43));
+                    g2.drawOval(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                } else if (object.type.equals("BUILDING") || object.type.equals("DEPOT")) {
+                    g2.setColor(object.color);
+                    g2.fillRect(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                    g2.setColor(Color.WHITE);
+                    g2.drawRect(cx - markerSize / 2, cy - markerSize / 2, markerSize, markerSize);
+                }
+                if (object.id.equals(selectedObjectId)) {
+                    g2.setColor(Color.WHITE);
+                    g2.drawOval(cx - markerSize / 2 - 2, cy - markerSize / 2 - 2,
+                            markerSize + 4, markerSize + 4);
+                }
+                return;
+            }
             int inset = Math.max(1, (int) Math.round(zoom * 0.07));
             int ix = x + inset, iy = y + inset;
             int iw = Math.max(1, w - inset * 2), ih = Math.max(1, h - inset * 2);
@@ -5027,10 +5224,10 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         private void drawOverlay(Graphics2D g2) {
             // Keep the canvas HUD above the playfield so that it never hides GameObjects.
             g2.setColor(new Color(3, 8, 13, 225));
-            g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 128, 9, 9);
+            g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 144, 9, 9);
             g2.setColor(new Color(100, 235, 190));
             g2.setFont(new Font(Font.MONOSPACED, Font.BOLD, 11));
-            g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.2 | EVOLUTION QUEST v4", 20, 21);
+            g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.3 | EVOLUTION QUEST v6", 20, 21);
             g2.setColor(Color.WHITE);
             g2.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 10));
             String modeStats = world.evolutionMode
@@ -5067,6 +5264,10 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         + " | ruhende Chunks " + world.dormantChunkCount(), 20, 98);
                 g2.setColor(new Color(245, 210, 135));
                 g2.drawString("ÖKONOMIE: " + world.economyHudSummary(), 20, 113);
+                g2.setColor(new Color(185, 218, 245));
+                g2.drawString("LEBEN: " + world.ecologyRoleSummary()
+                        + " | Teams: " + world.teamPopulationSummary()
+                        + (world.blueLineageChallengeEnabled ? " | BLAUE QUEST AKTIV" : " | OFFENE BIOSPHÄRE"), 20, 128);
             }
         }
     }
@@ -5121,6 +5322,28 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
         check(foundChunkCrossing,
                 "A unit must cross the negative chunk seam without hitting an invisible map wall"); passed++;
+
+        // Crystal brush backing: place an eight-crystal stack into the active GameWorld.
+        GameWorld crystalWorld = emptyWorld(40, 28);
+        crystalWorld.evolutionMode = true;
+        int[] crystalCell = null;
+        for (int y = 2; y < crystalWorld.height - 2 && crystalCell == null; y++) {
+            for (int x = 2; x < crystalWorld.width - 2; x++) {
+                if (crystalWorld.objectsAt(x, y).isEmpty()) {
+                    crystalCell = new int[]{x, y};
+                    break;
+                }
+            }
+        }
+        check(crystalCell != null, "Crystal brush test must find a free world cell"); passed++;
+        GameObject placedCrystal = crystalWorld.placeCrystal(crystalCell[0], crystalCell[1], 8);
+        check(placedCrystal != null && placedCrystal.type.equals("GEM")
+                        && placedCrystal.value("stack") == 8.0
+                        && crystalWorld.objectsAt(crystalCell[0], crystalCell[1]).contains(placedCrystal)
+                        && crystalWorld.countType("GEM") > 0,
+                "Crystal placement must create a visible, collectable eight-unit GEM stack"); passed++;
+        check(crystalWorld.placeCrystal(crystalCell[0], crystalCell[1], 8) == null,
+                "Crystal placement must reject occupied cells without duplicating resources"); passed++;
 
         // Performance indexes must stay coherent when adding, moving and removing GameObjects.
         check(infiniteWorldA.spatialIndexesConsistent(),
@@ -5261,6 +5484,33 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         cameraProbe.zoomBy(1.0e-9);
         check(cameraProbe.zoom == WorldCanvas.MIN_ZOOM,
                 "Camera zoom must respect the established minimum"); passed++;
+
+        GameWorld followWorld = emptyWorld(80, 60);
+        GameObject followA = followWorld.object("follow-a", "CREATURE", "Team 3 A", "●",
+                Color.GREEN, 10, 12, true, 40, new EvolutionController());
+        followA.set("team", 2.0);
+        GameObject followB = followWorld.object("follow-b", "CREATURE", "Team 3 B", "●",
+                Color.GREEN, 14, 16, true, 40, new EvolutionController());
+        followB.set("team", 2.0);
+        followWorld.evolutionMode = true;
+        followWorld.addObject(followA);
+        followWorld.addObject(followB);
+        WorldCanvas followProbe = new WorldCanvas(followWorld);
+        followProbe.setSize(800, 600);
+        followProbe.focusOnTeam(2);
+        check(followProbe.followTeam == 2 && Math.abs(followProbe.cameraX - 12.5) < 1.0e-9
+                        && Math.abs(followProbe.cameraY - 14.5) < 1.0e-9
+                        && followProbe.zoom >= 3.8 && followProbe.zoom <= 11.5,
+                "Team focus must centre the camera on that team's active units at a readable zoom"); passed++;
+        followWorld.relocateObject(followA, 25, 30);
+        followWorld.relocateObject(followB, 29, 34);
+        double previousFollowX = followProbe.cameraX;
+        followProbe.updateCameraFollow();
+        check(followProbe.cameraX > previousFollowX && followProbe.followTeam == 2,
+                "Team follow must keep the active settlement in view after its units move"); passed++;
+        followProbe.fitWorld();
+        check(followProbe.followTeam == -1,
+                "World overview must release team follow so the user can freely explore"); passed++;
 
         List<GameAction> catalog = GameAction.allActionOptions();
         check(catalog.size() == 49, "Action catalog must contain 1 WAIT + 4 MOVE + 44 typed interactions"); passed++;
@@ -5705,8 +5955,31 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         for (GameObject creature : new ArrayList<>(world.objects))
             if (creature.type.equals("CREATURE") && (int) creature.value("team") == 0) world.removeObject(creature);
         world.evaluateBlueLevelOutcome();
+        check(!world.gameOver,
+                "The default six-team sandbox must continue when one lineage becomes extinct");
+        world.blueLineageChallengeEnabled = true;
+        world.evaluateBlueLevelOutcome();
         check(world.gameOver && !world.won && world.message.contains("NIEDERLAGE"),
-                "Blue-line extinction must end the level as a defeat"); passed++;
+                "Optional Blue-lineage challenge must end on blue-line extinction"); passed++;
+
+        GameWorld openVictoryWorld = GameWorld.createEvolutionScenario(445567L, 48, 32);
+        for (GameObject creature : new ArrayList<>(openVictoryWorld.objects)) {
+            if (creature.type.equals("CREATURE") && (int) creature.value("team") == 0)
+                creature.set("generation", 8.0);
+        }
+        while (openVictoryWorld.teamPopulationCount(0) < 12) {
+            int x = 10 + openVictoryWorld.teamPopulationCount(0) * 2;
+            GameObject lineage = openVictoryWorld.object("sandbox-line", "CREATURE", "Sandbox lineage", "●",
+                    TEAM_PALETTE[0], x, 20, true, 40, new EvolutionController());
+            lineage.set("team", 0);
+            lineage.set("generation", 8);
+            lineage.set("energy", 40);
+            lineage.genome = Genome.defaults();
+            openVictoryWorld.addObject(lineage);
+        }
+        openVictoryWorld.evaluateBlueLevelOutcome();
+        check(!openVictoryWorld.gameOver,
+                "Reaching the blue lineage goal must not stop the default open six-team sandbox"); passed++;
 
         // Genome sensor modalities: same-row and same-column targets are detected even outside a small radial field.
         world = emptyWorld(28, 20);
@@ -6229,8 +6502,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                                 == 24 + world.births + world.level2UnitsProduced,
                 "The 306-tick run must balance starvation, all combat deaths, births and factory production"); passed++;
 
-        System.out.println("Matrixgame Universal Grid Lab v0.13.2 / Evolution Quest v5 self-test: " + passed + " checks passed.");
-        System.out.println("PASS: open frontier, live habitat, six-team movement, food/biomass logistics, crystal/depot/heavy-unit economy, Level-2 production and high-zoom camera regression.");
+        System.out.println("Matrixgame Universal Grid Lab v0.13.3 / Evolution Quest v6 self-test: " + passed + " checks passed.");
+        System.out.println("PASS: open sandbox, optional blue-lineage quest, crystal brush, six-team camera follow, visible low-zoom life markers, biosphere and colony economy.");
     }
 
     private static GameWorld emptyWorld(int width, int height) {
