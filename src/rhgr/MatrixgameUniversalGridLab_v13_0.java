@@ -4622,6 +4622,50 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
     private static void runSelfTests() {
         int passed = 0;
 
+        // The Evolution world is an active signed-coordinate chunk world.
+        GameWorld infiniteWorldA = GameWorld.createEvolutionScenario(515151L, 80, 60);
+        int chunksBefore = infiniteWorldA.loadedChunkCount();
+        check(infiniteWorldA.inside(-1, -1) && infiniteWorldA.inside(80, 60)
+                        && infiniteWorldA.inside(250_000, -300_000),
+                "Evolution coordinates must remain valid beyond every side of the starter area"); passed++;
+        int generatedA = infiniteWorldA.ensureChunksAround(-130, -70, -65, -1);
+        check(generatedA > 0 && infiniteWorldA.proceduralChunkCount() > 0
+                        && infiniteWorldA.loadedChunkCount() > chunksBefore,
+                "Exploring negative coordinates must load real procedural chunks"); passed++;
+        check(infiniteWorldA.objects.stream().anyMatch(object -> object.alive
+                        && object.x < 0 && object.y < 0
+                        && Set.of("WATER", "SEED", "PLANT", "TREE").contains(object.type)),
+                "Generated signed chunks must contain active habitat entities, not only painted scenery"); passed++;
+        GameWorld infiniteWorldB = GameWorld.createEvolutionScenario(515151L, 80, 60);
+        infiniteWorldB.ensureChunksAround(-130, -70, -65, -1);
+        List<String> chunkSignatureA = infiniteWorldA.objects.stream()
+                .filter(object -> object.alive && object.x < 0 && object.y < 0)
+                .map(object -> object.type + ":" + object.x + ":" + object.y + ":"
+                        + (int) object.value("species") + ":" + object.name).sorted().toList();
+        List<String> chunkSignatureB = infiniteWorldB.objects.stream()
+                .filter(object -> object.alive && object.x < 0 && object.y < 0)
+                .map(object -> object.type + ":" + object.x + ":" + object.y + ":"
+                        + (int) object.value("species") + ":" + object.name).sorted().toList();
+        check(chunkSignatureA.equals(chunkSignatureB),
+                "The same world seed must recreate the same unexplored chunk ecology deterministically"); passed++;
+        check(infiniteWorldA.habitatSpeciesDiversity() == HABITAT_SPECIES_NAMES.length,
+                "The starter habitat must expose all six distinct plant species"); passed++;
+        boolean foundChunkCrossing = false;
+        for (int y = -120; y < -1 && !foundChunkCrossing; y++) {
+            int x = -65;
+            if (infiniteWorldA.objectsAt(x, y).isEmpty()
+                    && infiniteWorldA.objectsAt(x + 1, y).isEmpty()) {
+                GameObject traveller = infiniteWorldA.object("chunk-traveller", "PLAYER",
+                        "Chunk-Reisender", "●", Color.YELLOW, x, y, true, 100, new IdleController());
+                infiniteWorldA.addObject(traveller);
+                foundChunkCrossing = infiniteWorldA.move(traveller, Direction.RIGHT)
+                        && traveller.x == -64 && traveller.y == y;
+                break;
+            }
+        }
+        check(foundChunkCrossing,
+                "A unit must cross the negative chunk seam without hitting an invisible map wall"); passed++;
+
         MinimaxDemo minimaxFixture = minimaxDemo();
         check(minimaxFixture.value() == 3,
                 "Minimax and alpha-beta must preserve the best guaranteed branch value"); passed++;
@@ -5554,16 +5598,19 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 "Fresh Evolution Quest worlds must contain a real water source and seed"); passed++;
         GameObject habitatSeed = habitatTest.objects.stream()
                 .filter(object -> object.type.equals("SEED")).findFirst().orElseThrow();
+        int starterSeedX = habitatSeed.x, starterSeedY = habitatSeed.y;
         check(habitatTest.objects.stream().filter(object -> object.type.equals("WATER"))
                         .anyMatch(water -> Math.abs(water.x - habitatSeed.x)
                                 + Math.abs(water.y - habitatSeed.y) == 1),
                 "Starter seed must be adjacent to water"); passed++;
         for (int i = 0; i < 12; i++) habitatTest.tick();
-        check(habitatTest.countType("PLANT") + habitatTest.countType("TREE") >= 1,
-                "Watered seed must germinate through the shared world tick"); passed++;
+        check(habitatTest.objectsAt(starterSeedX, starterSeedY).stream()
+                        .anyMatch(object -> object.type.equals("PLANT") || object.type.equals("TREE")),
+                "Watered starter seed must germinate at its original cell through the shared tick"); passed++;
         for (int i = 0; i < 12; i++) habitatTest.tick();
-        check(habitatTest.countType("TREE") >= 1 && habitatTest.fruitsProduced >= 1,
-                "Mature plants must grow into trees and produce ordinary food objects"); passed++;
+        check(habitatTest.objectsAt(starterSeedX, starterSeedY).stream()
+                        .anyMatch(object -> object.type.equals("TREE")) && habitatTest.fruitsProduced >= 1,
+                "The same species plant must mature into a fruiting tree in the shared world"); passed++;
         GameObject fruitCollector = habitatTest.objects.stream()
                 .filter(object -> object.alive && object.type.equals("CREATURE")).findFirst().orElseThrow();
         GameObject testFruit = habitatTest.object("quest-test-fruit", "FOOD", "Quest fruit", "✿",
