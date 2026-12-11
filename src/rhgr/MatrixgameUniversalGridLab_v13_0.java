@@ -1599,6 +1599,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         private final Map<Long, List<GameObject>> objectsByChunk = new HashMap<>();
         private final Map<String, GameObject> objectsById = new HashMap<>();
         private final Map<String, Integer> typeCounts = new HashMap<>();
+        private final Map<Long, List<GameObject>> dormantChunkObjects = new HashMap<>();
         final Set<Long> loadedChunkKeys = new HashSet<>();
         final Set<Long> proceduralChunkKeys = new HashSet<>();
         final Map<String, GameAction> queuedActions = new LinkedHashMap<>();
@@ -1758,6 +1759,12 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 typeCounts.merge(object.type, 1, Integer::sum);
                 addActiveSpatialIndexes(object);
             }
+            for (List<GameObject> dormant : dormantChunkObjects.values()) {
+                for (GameObject object : dormant) if (object.alive) {
+                    objectsById.put(object.id, object);
+                    typeCounts.merge(object.type, 1, Integer::sum);
+                }
+            }
         }
 
         boolean spatialIndexesConsistent() {
@@ -1771,6 +1778,12 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 expectedChunks.computeIfAbsent(chunkKey(Math.floorDiv(object.x, INFINITY_CHUNK_SIZE),
                         Math.floorDiv(object.y, INFINITY_CHUNK_SIZE)), ignored -> new HashSet<>()).add(object.id);
                 if (objectsById.get(object.id) != object) return false;
+            }
+            for (List<GameObject> dormant : dormantChunkObjects.values()) {
+                for (GameObject object : dormant) if (object.alive) {
+                    expectedTypes.merge(object.type, 1, Integer::sum);
+                    if (objectsById.get(object.id) != object) return false;
+                }
             }
             if (!expectedTypes.equals(typeCounts)
                     || objectsById.size() != expectedTypes.values().stream().mapToInt(Integer::intValue).sum())
@@ -1824,6 +1837,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         int loadedChunkCount() { return loadedChunkKeys.size(); }
         int proceduralChunkCount() { return proceduralChunkKeys.size(); }
+        int activeChunkCount() { return objectsByChunk.size(); }
+        int dormantChunkCount() { return dormantChunkObjects.size(); }
 
         int habitatSpeciesDiversity() {
             Set<Integer> species = new HashSet<>();
@@ -1871,9 +1886,61 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 firstY = centerY - radius; lastY = centerY + radius;
             }
             int before = proceduralChunkKeys.size();
-            for (int cy = firstY; cy <= lastY; cy++)
-                for (int cx = firstX; cx <= lastX; cx++) generateProceduralChunk(cx, cy);
+            for (int cy = firstY; cy <= lastY; cy++) {
+                for (int cx = firstX; cx <= lastX; cx++) {
+                    long key = chunkKey(cx, cy);
+                    loadedChunkKeys.add(key);
+                    List<GameObject> sleeping = dormantChunkObjects.remove(key);
+                    if (sleeping != null) {
+                        for (GameObject object : sleeping) {
+                            if (!object.alive) continue;
+                            objects.add(object);
+                            addActiveSpatialIndexes(object);
+                        }
+                    } else {
+                        generateProceduralChunk(cx, cy);
+                    }
+                }
+            }
             return proceduralChunkKeys.size() - before;
+        }
+
+        int trimInactiveChunks(int minX, int minY, int maxX, int maxY) {
+            if (!evolutionMode) return 0;
+            int firstX = Math.floorDiv(Math.min(minX, maxX), INFINITY_CHUNK_SIZE);
+            int lastX = Math.floorDiv(Math.max(minX, maxX), INFINITY_CHUNK_SIZE);
+            int firstY = Math.floorDiv(Math.min(minY, maxY), INFINITY_CHUNK_SIZE);
+            int lastY = Math.floorDiv(Math.max(minY, maxY), INFINITY_CHUNK_SIZE);
+            if ((long) (lastX - firstX + 1) * (lastY - firstY + 1) > MAX_CHUNKS_PER_VIEW) {
+                int centerX = Math.floorDiv((minX + maxX) / 2, INFINITY_CHUNK_SIZE);
+                int centerY = Math.floorDiv((minY + maxY) / 2, INFINITY_CHUNK_SIZE);
+                firstX = centerX - 4; lastX = centerX + 4;
+                firstY = centerY - 4; lastY = centerY + 4;
+            }
+            Set<Long> keep = new HashSet<>();
+            for (int cy = firstY; cy <= lastY; cy++)
+                for (int cx = firstX; cx <= lastX; cx++) keep.add(chunkKey(cx, cy));
+            for (GameObject object : objects) {
+                if (object.alive && Set.of("CREATURE", "BUILDING", "HUNTER", "WANDERER", "BRUISER", "PLAYER")
+                        .contains(object.type)) {
+                    keep.add(chunkKey(Math.floorDiv(object.x, INFINITY_CHUNK_SIZE),
+                            Math.floorDiv(object.y, INFINITY_CHUNK_SIZE)));
+                }
+            }
+            int trimmed = 0;
+            for (long key : new HashSet<>(objectsByChunk.keySet())) {
+                if (keep.contains(key)) continue;
+                List<GameObject> bucket = objectsByChunk.get(key);
+                if (bucket == null || bucket.isEmpty()) continue;
+                List<GameObject> sleeping = new ArrayList<>(bucket);
+                for (GameObject object : sleeping) {
+                    objects.remove(object);
+                    removeActiveSpatialIndexes(object);
+                }
+                dormantChunkObjects.put(key, sleeping);
+                trimmed++;
+            }
+            return trimmed;
         }
 
         private int[] randomFreeCellInChunk(Random random, int chunkX, int chunkY) {
@@ -2075,6 +2142,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             objectsByChunk.clear();
             objectsById.clear();
             typeCounts.clear();
+            dormantChunkObjects.clear();
             loadedChunkKeys.clear();
             proceduralChunkKeys.clear();
             queuedActions.clear();
@@ -2141,6 +2209,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             objectsByChunk.clear();
             objectsById.clear();
             typeCounts.clear();
+            dormantChunkObjects.clear();
             loadedChunkKeys.clear();
             proceduralChunkKeys.clear();
             queuedActions.clear();
@@ -2644,12 +2713,18 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         List<GameObject> objectsAt(int x, int y) {
-            return new ArrayList<>(objectsByCell.getOrDefault(spatialCellKey(x, y), List.of()));
+            List<GameObject> found = new ArrayList<>(objectsByCell.getOrDefault(spatialCellKey(x, y), List.of()));
+            long chunk = chunkKey(Math.floorDiv(x, INFINITY_CHUNK_SIZE),
+                    Math.floorDiv(y, INFINITY_CHUNK_SIZE));
+            for (GameObject object : dormantChunkObjects.getOrDefault(chunk, List.of())) {
+                if (object.alive && object.x == x && object.y == y) found.add(object);
+            }
+            return found;
         }
 
         boolean isBlocked(int x, int y, String ignoreId) {
             if (!inside(x, y)) return true;
-            for (GameObject object : objectsByCell.getOrDefault(spatialCellKey(x, y), List.of())) {
+            for (GameObject object : objectsAt(x, y)) {
                 if (object.alive && object.blocksMovement && !object.id.equals(ignoreId)) return true;
             }
             return false;
@@ -2657,7 +2732,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         boolean isCompletelyEmpty(int x, int y, String ignoreId) {
             if (!inside(x, y)) return false;
-            for (GameObject object : objectsByCell.getOrDefault(spatialCellKey(x, y), List.of())) {
+            for (GameObject object : objectsAt(x, y)) {
                 if (object.alive && !object.id.equals(ignoreId)) return false;
             }
             return true;
@@ -3679,7 +3754,17 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         private void removeObject(GameObject object) {
             if (!object.alive) return;
             object.alive = false;
-            if (objects.remove(object)) removeActiveSpatialIndexes(object);
+            if (objects.remove(object)) {
+                removeActiveSpatialIndexes(object);
+            } else {
+                long chunk = chunkKey(Math.floorDiv(object.x, INFINITY_CHUNK_SIZE),
+                        Math.floorDiv(object.y, INFINITY_CHUNK_SIZE));
+                List<GameObject> sleeping = dormantChunkObjects.get(chunk);
+                if (sleeping != null) {
+                    sleeping.remove(object);
+                    if (sleeping.isEmpty()) dormantChunkObjects.remove(chunk);
+                }
+            }
             objectsById.remove(object.id);
             typeCounts.computeIfPresent(object.type, (type, count) -> count <= 1 ? null : count - 1);
             queuedActions.remove(object.id);
@@ -4430,6 +4515,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             int top = safeWorldCell(screenToWorldY(0));
             int bottom = safeWorldCell(screenToWorldY(getHeight()));
             world.ensureChunksAround(left, top, right, bottom);
+            world.trimInactiveChunks(left, top, right, bottom);
         }
 
         private void drawInfiniteFrontier(Graphics2D g2) {
@@ -4760,9 +4846,9 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             g2.setColor(Color.WHITE);
             g2.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 10));
             String modeStats = world.evolutionMode
-                    ? String.format(Locale.ROOT, "Pop:%d +%d -%d | Chunks:%d (+%d)",
+                    ? String.format(Locale.ROOT, "Pop:%d +%d -%d | Chunks:%d active/%d parked",
                             world.creatureCount(), world.births, world.deaths,
-                            world.loadedChunkCount(), world.proceduralChunkCount())
+                            world.activeChunkCount(), world.dormantChunkCount())
                     : String.format(Locale.ROOT, "Objects:%d", world.objects.size());
             int cameraChunkX = (int) Math.floor(cameraX / INFINITY_CHUNK_SIZE);
             int cameraChunkY = (int) Math.floor(cameraY / INFINITY_CHUNK_SIZE);
