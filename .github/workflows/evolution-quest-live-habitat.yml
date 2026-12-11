@@ -1,4 +1,4 @@
-name: Evolution Quest Live Habitat
+name: Evolution Quest Live Habitat + Unit Fight Package
 
 on:
   push:
@@ -13,6 +13,9 @@ on:
       - 'src/rhgr/MatrixgameUniversalGridLab_v13_0.java'
       - 'docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md'
       - '.github/workflows/evolution-quest-live-habitat.yml'
+
+permissions:
+  contents: read
 
 jobs:
   java17-evolution-quest:
@@ -32,54 +35,115 @@ jobs:
         run: |
           mkdir -p out
           javac --release 17 -encoding UTF-8 -d out src/rhgr/MatrixgameUniversalGridLab_v13_0.java
-      - name: Run deterministic self-tests
-        run: |
-          java -Djava.awt.headless=true -cp out rhgr.MatrixgameUniversalGridLab_v13_0 --self-test
-      - name: Run a reproducible 80-tick evolution quest
-        run: |
-          java -Djava.awt.headless=true -cp out rhgr.MatrixgameUniversalGridLab_v13_0 --simulate 80 20261116 320 200 evolution-quest-report.html
-          test -s evolution-quest-report.html
-      - name: Package runnable Eclipse / Windows starter
+      - name: Package the standalone Java application
         run: |
           mkdir -p dist
           jar --create --file dist/MatrixgameEvolutionQuest.jar --main-class rhgr.MatrixgameUniversalGridLab_v13_0 -C out .
-          cp evolution-quest-report.html dist/
+          test -s dist/MatrixgameEvolutionQuest.jar
+          jar tf dist/MatrixgameEvolutionQuest.jar | grep -q '^rhgr/MatrixgameUniversalGridLab_v13_0.class$'
+          java -jar dist/MatrixgameEvolutionQuest.jar --help
+      - name: Test the final packaged JAR without external headless flags
+        run: |
+          java -jar dist/MatrixgameEvolutionQuest.jar --self-test
+      - name: Run a reproducible 80-tick evolution quest from the JAR
+        run: |
+          java -jar dist/MatrixgameEvolutionQuest.jar --simulate 80 20261116 320 200 dist/evolution-quest-report.html
+          test -s dist/evolution-quest-report.html
+      - name: Create reliable Windows launchers and package metadata
+        run: |
           cat > dist/Start-Evolution-Quest.bat <<'EOF'
           @echo off
           setlocal
-          java -version >nul 2>&1
+          cd /d "%~dp0"
+          where java >nul 2>nul
           if errorlevel 1 (
-            echo Java 17 or newer was not found. Please install a JDK/JRE.
+            echo Java 17 or newer was not found.
+            echo Install a Java 17+ runtime, then run this file again.
+            echo The application JAR is MatrixgameEvolutionQuest.jar in this folder.
             pause
             exit /b 1
           )
           java -jar "%~dp0MatrixgameEvolutionQuest.jar"
+          set "EXIT_CODE=%ERRORLEVEL%"
+          if not "%EXIT_CODE%"=="0" (
+            echo.
+            echo Evolution Quest stopped with error code %EXIT_CODE%.
+            pause
+          )
+          exit /b %EXIT_CODE%
+          EOF
+          cat > dist/Test-Evolution-Quest.bat <<'EOF'
+          @echo off
+          setlocal
+          cd /d "%~dp0"
+          where java >nul 2>nul
+          if errorlevel 1 (
+            echo Java 17 or newer was not found.
+            pause
+            exit /b 1
+          )
+          java -jar "%~dp0MatrixgameEvolutionQuest.jar" --self-test
+          if errorlevel 1 (
+            echo.
+            echo The self-test failed. Please keep this window open and share the output.
+            pause
+            exit /b 1
+          )
+          echo.
+          echo All Evolution Quest checks passed.
+          pause
           EOF
           cat > dist/QUICKSTART.md <<'EOF'
-          # Matrixgame Evolution Quest — Quickstart
+          # Matrixgame Evolution Quest — Windows Quickstart
 
-          Requires Java 17 or newer.
+          ## Start
 
-          Windows: double-click Start-Evolution-Quest.bat.
-          Eclipse: import MatrixgameUniversalGridLab_v13_0.java from the repository into a Java 17 project and run rhgr.MatrixgameUniversalGridLab_v13_0.
+          1. Install Java 17 or newer.
+          2. Extract the complete Matrixgame-Evolution-Quest-Windows.zip into a normal folder.
+          3. Double-click Start-Evolution-Quest.bat.
+          4. To check the installation, double-click Test-Evolution-Quest.bat.
 
-          Controls:
-          - T auto evolution on/off; P pause; speed slider adjusts tick cadence.
-          - V switches scenario; evolution is the default.
-          - Right/middle drag pans; mouse wheel zooms; 0 fits the active simulation.
-          - Choose a habitat brush (water, seed, plant, tree), then left-click a free active-world cell.
-          - Select a creature and toggle human control; Q/E cycles actions, choose USE, then use a direction key to care for an adjacent seed or water source.
-          - Minimax / Alpha-Beta opens the short decision-tree teaching demo.
+          The standalone file MatrixgameEvolutionQuest.jar can also be started from a terminal with:
+          java -jar MatrixgameEvolutionQuest.jar
 
-          The active simulation remains finite (default 320x200); the Infinity Frontier outside it is currently a procedural visual background, not an active infinite simulation.
+          ## Controls
+
+          - T: automatic evolution on/off; P: pause; speed slider: tick cadence.
+          - V: switch Evolution / Boulder Dash; Evolution is the default.
+          - Pan with right/middle mouse drag; zoom with mouse wheel; 0 fits the active simulation.
+          - Select a habitat brush (water, seed, plant, tree), then left-click a free cell in the active world.
+          - Select a creature and toggle human control. Q/E cycles actions; choose USE, then press a direction key to care for an adjacent seed or water source.
+          - Minimax / Alpha-Beta: two-player decision-tree lesson.
+          - Unit Fight Arena: creates a separate tactical copy of up to three living units from team 0 and team 1. The test fight does not modify the real evolution world.
+
+          ## Model limits
+
+          Habitat growth is a deterministic game model, not biological calibration. Unit Fight is a tactical prototype, not a real-world combat forecast. Its shared survival score is separate from the competitive winner score. The active simulation remains finite (default 320x200); the visible Infinity Frontier outside it is not yet a persistent, active infinite chunk world.
+
+          ## Eclipse
+
+          Import src/rhgr/MatrixgameUniversalGridLab_v13_0.java from the repository into a Java 17+ project and run rhgr.MatrixgameUniversalGridLab_v13_0.
           EOF
-      - name: Upload runnable starter and evolution report
+          cat > dist/VERSION.txt <<'EOF'
+          Matrixgame Evolution Quest
+          Build: 2026-12-11 / Unit Fight Arena / Windows JAR v2
+          Java target: 17
+          Main class: rhgr.MatrixgameUniversalGridLab_v13_0
+          Package: standalone executable JAR + Windows launch/test scripts
+          EOF
+          sha256sum dist/MatrixgameEvolutionQuest.jar dist/Start-Evolution-Quest.bat dist/Test-Evolution-Quest.bat dist/QUICKSTART.md dist/VERSION.txt dist/evolution-quest-report.html > dist/SHA256SUMS.txt
+          (cd dist && zip -9 Matrixgame-Evolution-Quest-Windows.zip MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt SHA256SUMS.txt evolution-quest-report.html)
+      - name: Upload the direct JAR and complete Windows package
         uses: actions/upload-artifact@v4
         with:
-          name: matrixgame-evolution-quest-starter
+          name: matrixgame-evolution-quest-windows-v2
           path: |
             dist/MatrixgameEvolutionQuest.jar
+            dist/Matrixgame-Evolution-Quest-Windows.zip
             dist/Start-Evolution-Quest.bat
+            dist/Test-Evolution-Quest.bat
             dist/QUICKSTART.md
+            dist/VERSION.txt
+            dist/SHA256SUMS.txt
             dist/evolution-quest-report.html
           if-no-files-found: error
