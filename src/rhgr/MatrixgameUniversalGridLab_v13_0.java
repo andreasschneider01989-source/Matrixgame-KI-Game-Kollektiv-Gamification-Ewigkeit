@@ -56,6 +56,22 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     private static final int TEAM_COUNT = 6;
     private static final int START_UNITS_PER_TEAM = 4;
     private static final int INFINITY_CHUNK_SIZE = 64;
+    private static final int MAX_WORLD_COORDINATE = 1_000_000_000;
+    private static final int MAX_CHUNKS_PER_VIEW = 81;
+    private static final String[] HABITAT_SPECIES_NAMES = {
+            "Wiesenblume", "Farn", "Beerenstrauch", "Apfelbaum", "Kaktus", "Moos"
+    };
+    private static final String[] HABITAT_SPECIES_GLYPHS = {"✿", "♧", "❧", "♠", "♨", "∿"};
+    private static final Color[] HABITAT_SPECIES_COLORS = {
+            new Color(120, 196, 84), new Color(77, 165, 111),
+            new Color(87, 145, 73), new Color(65, 152, 85),
+            new Color(143, 177, 91), new Color(128, 164, 103)
+    };
+    private static final int[] HABITAT_GERMINATION_TICKS = {3, 4, 4, 5, 6, 2};
+    private static final int[] HABITAT_MATURITY_TICKS = {8, 10, 8, 12, 16, 6};
+    private static final int[] HABITAT_FRUIT_INTERVALS = {5, 6, 3, 4, 8, 7};
+    private static final double[] HABITAT_FRUIT_VALUES = {2.5, 2.0, 4.0, 5.0, 3.0, 1.5};
+    private static final String[] BIOME_NAMES = {"Wiese", "Wald", "Feuchtgebiet", "Hochland", "Trockensteppe"};
     private static final String[] TEAM_NAMES = {"AZUR", "KORALLE", "JADE", "VIOLETT", "AMBER", "CYAN"};
     private static final Color[] TEAM_PALETTE = {
             new Color(70, 165, 245), new Color(238, 94, 102),
@@ -1485,10 +1501,10 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         void addManhattan(int centerX, int centerY, int radius, Map<String, ObjectView> destination) {
             if (radius < 0) return;
-            int minX = Math.max(0, centerX - radius);
-            int maxX = Math.min(width - 1, centerX + radius);
-            int minY = Math.max(0, centerY - radius);
-            int maxY = Math.min(height - 1, centerY + radius);
+            int minX = Math.max(-MAX_WORLD_COORDINATE, centerX - radius);
+            int maxX = Math.min(MAX_WORLD_COORDINATE, centerX + radius);
+            int minY = Math.max(-MAX_WORLD_COORDINATE, centerY - radius);
+            int maxY = Math.min(MAX_WORLD_COORDINATE, centerY + radius);
             for (int y = minY; y <= maxY; y++) {
                 int remaining = radius - Math.abs(y - centerY);
                 for (int x = Math.max(minX, centerX - remaining);
@@ -1499,7 +1515,6 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         boolean isBlocked(int x, int y, String ignoreId) {
-            if (x < 0 || y < 0 || x >= width || y >= height) return true;
             for (ObjectView object : at(x, y)) {
                 if (object.blocksMovement() && !object.id().equals(ignoreId)) return true;
             }
@@ -1522,8 +1537,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             return visibleObjects.stream().filter(o -> o.alive() && o.x() == x && o.y() == y).toList();
         }
         boolean isVisible(int x, int y) {
-            return x >= 0 && y >= 0 && x < worldWidth && y < worldHeight
-                    && Math.abs(x - self.x()) + Math.abs(y - self.y()) <= visionRadius;
+            long distance = Math.abs((long) x - self.x()) + Math.abs((long) y - self.y());
+            return distance <= visionRadius;
         }
         boolean isBlocked(int x, int y, String ignoreId) {
             if (!isVisible(x, y)) return true;
@@ -1569,6 +1584,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         final int height;
         final long seed;
         final List<GameObject> objects = new ArrayList<>();
+        final Set<Long> loadedChunkKeys = new HashSet<>();
+        final Set<Long> proceduralChunkKeys = new HashSet<>();
         final Map<String, GameAction> queuedActions = new LinkedHashMap<>();
         final Set<String> humanControlledIds = new HashSet<>();
         final Map<InteractionKey, InteractionRule> interactionRules = new LinkedHashMap<>();
@@ -1688,6 +1705,165 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         int creatureCount() { return countType("CREATURE"); }
 
+        int loadedChunkCount() { return loadedChunkKeys.size(); }
+        int proceduralChunkCount() { return proceduralChunkKeys.size(); }
+
+        int habitatSpeciesDiversity() {
+            Set<Integer> species = new HashSet<>();
+            for (GameObject object : objects) {
+                if (object.alive && Set.of("SEED", "PLANT", "TREE").contains(object.type))
+                    species.add((int) Math.round(object.value("species")));
+            }
+            return species.size();
+        }
+
+        private boolean isStarterRegion(int x, int y) {
+            return x >= 0 && y >= 0 && x < width && y < height;
+        }
+
+        private static long chunkKey(int chunkX, int chunkY) {
+            return (((long) chunkX) << 32) ^ (chunkY & 0xffffffffL);
+        }
+
+        private static long chunkSeed(long worldSeed, int chunkX, int chunkY) {
+            long z = worldSeed ^ ((long) chunkX * 0x9E3779B97F4A7C15L)
+                    ^ ((long) chunkY * 0xC2B2AE3D27D4EB4FL);
+            z ^= z >>> 30; z *= 0xBF58476D1CE4E5B9L;
+            z ^= z >>> 27; z *= 0x94D049BB133111EBL;
+            z ^= z >>> 31;
+            return z;
+        }
+
+        private static int speciesIndex(GameObject object) {
+            return Math.max(0, Math.min(HABITAT_SPECIES_NAMES.length - 1,
+                    (int) Math.round(object.value("species"))));
+        }
+
+        int ensureChunksAround(int minX, int minY, int maxX, int maxY) {
+            if (!evolutionMode) return 0;
+            int firstX = Math.floorDiv(Math.min(minX, maxX), INFINITY_CHUNK_SIZE);
+            int lastX = Math.floorDiv(Math.max(minX, maxX), INFINITY_CHUNK_SIZE);
+            int firstY = Math.floorDiv(Math.min(minY, maxY), INFINITY_CHUNK_SIZE);
+            int lastY = Math.floorDiv(Math.max(minY, maxY), INFINITY_CHUNK_SIZE);
+            long requested = (long) (lastX - firstX + 1) * (lastY - firstY + 1);
+            if (requested > MAX_CHUNKS_PER_VIEW) {
+                int centerX = Math.floorDiv((minX + maxX) / 2, INFINITY_CHUNK_SIZE);
+                int centerY = Math.floorDiv((minY + maxY) / 2, INFINITY_CHUNK_SIZE);
+                int radius = 4;
+                firstX = centerX - radius; lastX = centerX + radius;
+                firstY = centerY - radius; lastY = centerY + radius;
+            }
+            int before = proceduralChunkKeys.size();
+            for (int cy = firstY; cy <= lastY; cy++)
+                for (int cx = firstX; cx <= lastX; cx++) generateProceduralChunk(cx, cy);
+            return proceduralChunkKeys.size() - before;
+        }
+
+        private int[] randomFreeCellInChunk(Random random, int chunkX, int chunkY) {
+            long originX = (long) chunkX * INFINITY_CHUNK_SIZE;
+            long originY = (long) chunkY * INFINITY_CHUNK_SIZE;
+            for (int attempt = 0; attempt < 160; attempt++) {
+                long candidateX = originX + random.nextInt(INFINITY_CHUNK_SIZE);
+                long candidateY = originY + random.nextInt(INFINITY_CHUNK_SIZE);
+                if (candidateX < -MAX_WORLD_COORDINATE || candidateX > MAX_WORLD_COORDINATE
+                        || candidateY < -MAX_WORLD_COORDINATE || candidateY > MAX_WORLD_COORDINATE) continue;
+                int x = (int) candidateX, y = (int) candidateY;
+                if (isStarterRegion(x, y) || !objectsAt(x, y).isEmpty()) continue;
+                return new int[]{x, y};
+            }
+            return null;
+        }
+
+        private void generateProceduralChunk(int chunkX, int chunkY) {
+            if (Math.abs((long) chunkX) > MAX_WORLD_COORDINATE / INFINITY_CHUNK_SIZE
+                    || Math.abs((long) chunkY) > MAX_WORLD_COORDINATE / INFINITY_CHUNK_SIZE) return;
+            long key = chunkKey(chunkX, chunkY);
+            loadedChunkKeys.add(key);
+            if (!proceduralChunkKeys.add(key)) return;
+
+            Random random = new Random(chunkSeed(seed, chunkX, chunkY));
+            int biome = WorldCanvas.frontierBiomeIndex(seed, chunkX, chunkY);
+            int speciesBase = switch (biome) {
+                case 0 -> 0;
+                case 1 -> 1;
+                case 2 -> 5;
+                case 3 -> 2;
+                default -> 4;
+            };
+            int waterSources = biome == 2 ? 3 : biome == 4 ? 1 : 2;
+            List<GameObject> waterNodes = new ArrayList<>();
+            for (int i = 0; i < waterSources; i++) {
+                int[] position = randomFreeCellInChunk(random, chunkX, chunkY);
+                if (position == null) continue;
+                GameObject water = object("chunk-water", "WATER", "Quellwasser", "≈",
+                        new Color(65, 165, 235), position[0], position[1], false, 1, new IdleController());
+                water.set("moisture", 10.0 + random.nextInt(11));
+                water.set("biome", biome);
+                addObject(water);
+                waterNodes.add(water);
+            }
+            int seedOrdinal = 0;
+            for (GameObject water : waterNodes) {
+                int[] position = freeNeighborInChunk(random, chunkX, chunkY, water.x, water.y);
+                if (position != null) addHabitatSeed(position[0], position[1],
+                        Math.floorMod(speciesBase + seedOrdinal++, 6), "chunk-seed");
+            }
+            for (int i = 0; i < 3; i++) {
+                int[] position = randomFreeCellInChunk(random, chunkX, chunkY);
+                if (position != null) addHabitatSeed(position[0], position[1],
+                        Math.floorMod(speciesBase + i + 2, 6), "chunk-seed");
+            }
+            for (int i = 0; i < 6; i++) {
+                int[] position = randomFreeCellInChunk(random, chunkX, chunkY);
+                if (position == null) continue;
+                int species = Math.floorMod(speciesBase + i, HABITAT_SPECIES_NAMES.length);
+                boolean mature = i >= 3;
+                String type = mature ? "TREE" : "PLANT";
+                GameObject flora = object("chunk-flora", type,
+                        HABITAT_SPECIES_NAMES[species], HABITAT_SPECIES_GLYPHS[species],
+                        HABITAT_SPECIES_COLORS[species], position[0], position[1],
+                        false, 1, new IdleController());
+                flora.set("species", species);
+                flora.set("biome", biome);
+                flora.set("age", mature ? HABITAT_MATURITY_TICKS[species] : random.nextInt(5));
+                flora.set("fruitTimer", mature ? random.nextInt(HABITAT_FRUIT_INTERVALS[species]) : 0.0);
+                addObject(flora);
+            }
+        }
+
+        private int[] freeNeighborInChunk(Random random, int chunkX, int chunkY, int x, int y) {
+            int start = random.nextInt(Direction.values().length);
+            for (int i = 0; i < Direction.values().length; i++) {
+                Direction direction = Direction.values()[(start + i) % Direction.values().length];
+                int nx = x + direction.dx, ny = y + direction.dy;
+                if (Math.floorDiv(nx, INFINITY_CHUNK_SIZE) != chunkX
+                        || Math.floorDiv(ny, INFINITY_CHUNK_SIZE) != chunkY
+                        || !inside(nx, ny) || isStarterRegion(nx, ny) || !objectsAt(nx, ny).isEmpty()) continue;
+                return new int[]{nx, ny};
+            }
+            return null;
+        }
+
+        private GameObject addHabitatSeed(int x, int y, int species, String prefix) {
+            int index = Math.floorMod(species, HABITAT_SPECIES_NAMES.length);
+            GameObject seedObject = object(prefix, "SEED", HABITAT_SPECIES_NAMES[index] + " – Samen",
+                    HABITAT_SPECIES_GLYPHS[index], HABITAT_SPECIES_COLORS[index],
+                    x, y, false, 1, new IdleController());
+            seedObject.set("species", index);
+            seedObject.set("growth", 0.0);
+            seedObject.set("age", 0.0);
+            seedObject.set("wetTicks", 0.0);
+            addObject(seedObject);
+            return seedObject;
+        }
+
+        private void markStarterChunks() {
+            int lastX = Math.floorDiv(width - 1, INFINITY_CHUNK_SIZE);
+            int lastY = Math.floorDiv(height - 1, INFINITY_CHUNK_SIZE);
+            for (int cy = 0; cy <= lastY; cy++)
+                for (int cx = 0; cx <= lastX; cx++) loadedChunkKeys.add(chunkKey(cx, cy));
+        }
+
         int maxGeneration() {
             int max = 0;
             for (GameObject object : objects) if (object.alive && object.type.equals("CREATURE"))
@@ -1771,6 +1947,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         private void resetBoulder() {
             objects.clear();
+            loadedChunkKeys.clear();
+            proceduralChunkKeys.clear();
             queuedActions.clear();
             humanControlledIds.clear();
             populationHistory.clear();
@@ -1831,6 +2009,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         private void resetEvolution() {
             objects.clear();
+            loadedChunkKeys.clear();
+            proceduralChunkKeys.clear();
             queuedActions.clear();
             humanControlledIds.clear();
             populationHistory.clear();
@@ -1883,6 +2063,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 spawnFoodPatch(zones[team][0], zones[team][1], 18, 14, random);
             }
             spawnStarterHabitat();
+            spawnDiverseStarterEcology(random);
+            markStarterChunks();
             recordPopulationSample();
             message = "LEVEL 1 – BLAUE LINIE: 12 lebende blaue Units UND mindestens eine lebende blaue Gen-8-Unit. Blaue Auslöschung = Niederlage.";
         }
@@ -1999,13 +2181,36 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             return false;
         }
 
+        private void spawnDiverseStarterEcology(Random random) {
+            int centreX = width / 2;
+            int centreY = height / 2;
+            for (int species = 0; species < HABITAT_SPECIES_NAMES.length; species++) {
+                int[] position = randomFreeCell(random,
+                        Math.max(2, centreX - 24), Math.min(width - 3, centreX + 24),
+                        Math.max(2, centreY - 18), Math.min(height - 3, centreY + 18));
+                if (position == null) continue;
+                boolean mature = species >= 2;
+                GameObject flora = object("starter-flora", mature ? "TREE" : "PLANT",
+                        HABITAT_SPECIES_NAMES[species], HABITAT_SPECIES_GLYPHS[species],
+                        HABITAT_SPECIES_COLORS[species], position[0], position[1],
+                        false, 1, new IdleController());
+                flora.set("species", species);
+                flora.set("biome", 0.0);
+                flora.set("age", mature ? HABITAT_MATURITY_TICKS[species] : random.nextInt(4));
+                flora.set("fruitTimer", mature ? random.nextInt(HABITAT_FRUIT_INTERVALS[species]) : 0.0);
+                addObject(flora);
+            }
+            message = "START-HABITAT: Sechs Pflanzenarten sind vorhanden. Erkunde weitere Biome und beobachte ihre Anpassung.";
+        }
+
         private void updateHabitatLifeCycle() {
             for (GameObject object : new ArrayList<>(objects)) {
                 if (!object.alive) continue;
+                int species = speciesIndex(object);
                 if (object.type.equals("SEED")) {
                     if (hasAdjacentHabitatType(object, "WATER")) {
                         double wetTicks = object.value("wetTicks") + 1.0;
-                        if (wetTicks >= 4.0) {
+                        if (wetTicks >= HABITAT_GERMINATION_TICKS[species]) {
                             object.set("growth", Math.min(3.0, object.value("growth") + 1.0));
                             wetTicks = 0.0;
                         }
@@ -2014,29 +2219,35 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                     if (object.value("growth") >= 3.0) {
                         int x = object.x, y = object.y;
                         removeObject(object);
-                        GameObject plant = this.object("habitat-plant", "PLANT", "Jungpflanze", "♣",
-                                new Color(74, 190, 96), x, y, false, 1, new IdleController());
+                        GameObject plant = this.object("habitat-plant", "PLANT",
+                                HABITAT_SPECIES_NAMES[species], HABITAT_SPECIES_GLYPHS[species],
+                                HABITAT_SPECIES_COLORS[species], x, y, false, 1, new IdleController());
+                        plant.set("species", species);
+                        plant.set("biome", object.value("biome"));
                         plant.set("age", 0.0);
                         plant.set("fruitTimer", 0.0);
                         addObject(plant);
-                        message = "HABITAT: Der Samen ist gekeimt – eine Pflanze wächst!";
+                        message = "HABITAT: " + HABITAT_SPECIES_NAMES[species] + " ist gekeimt!";
                     }
                 } else if (object.type.equals("PLANT")) {
                     object.set("age", object.value("age") + 1.0);
-                    if (object.value("age") >= 6.0) {
+                    if (object.value("age") >= HABITAT_MATURITY_TICKS[species]) {
                         int x = object.x, y = object.y;
                         removeObject(object);
-                        GameObject tree = this.object("habitat-tree", "TREE", "Fruchtbaum", "♠",
-                                new Color(46, 151, 77), x, y, false, 1, new IdleController());
+                        GameObject tree = this.object("habitat-tree", "TREE",
+                                HABITAT_SPECIES_NAMES[species], HABITAT_SPECIES_GLYPHS[species],
+                                HABITAT_SPECIES_COLORS[species], x, y, false, 1, new IdleController());
+                        tree.set("species", species);
+                        tree.set("biome", object.value("biome"));
                         tree.set("age", 0.0);
                         tree.set("fruitTimer", 0.0);
                         addObject(tree);
-                        message = "HABITAT: Die Jungpflanze ist zu einem Fruchtbaum herangewachsen.";
+                        message = "HABITAT: " + HABITAT_SPECIES_NAMES[species] + " ist ausgewachsen.";
                     }
                 } else if (object.type.equals("TREE")) {
                     object.set("age", object.value("age") + 1.0);
                     object.set("fruitTimer", object.value("fruitTimer") + 1.0);
-                    if (object.value("fruitTimer") >= 4.0) {
+                    if (object.value("fruitTimer") >= HABITAT_FRUIT_INTERVALS[species]) {
                         object.set("fruitTimer", 0.0);
                         spawnTreeFruit(object);
                     }
@@ -2046,14 +2257,17 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         private void spawnTreeFruit(GameObject tree) {
             if (countType("FOOD") >= MAX_FOOD) return;
+            int species = speciesIndex(tree);
             for (Direction direction : Direction.values()) {
                 int x = tree.x + direction.dx, y = tree.y + direction.dy;
                 if (!inside(x, y) || !objectsAt(x, y).isEmpty()) continue;
-                GameObject fruit = object("tree-fruit", "FOOD", "Baumfrucht", "✿",
-                        new Color(242, 170, 72), x, y, false, 1, new IdleController());
+                GameObject fruit = object("tree-fruit", "FOOD",
+                        "Frucht: " + HABITAT_SPECIES_NAMES[species], "✿",
+                        HABITAT_SPECIES_COLORS[species], x, y, false, 1, new IdleController());
                 fruit.set("stack", 1.0);
-                fruit.set("foodValue", 5.0);
+                fruit.set("foodValue", HABITAT_FRUIT_VALUES[species]);
                 fruit.set("plantFruit", 1.0);
+                fruit.set("species", species);
                 addObject(fruit);
                 fruitsProduced++;
                 return;
@@ -2267,7 +2481,11 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             return true;
         }
 
-        boolean inside(int x, int y) { return x >= 0 && y >= 0 && x < width && y < height; }
+        boolean inside(int x, int y) {
+            if (!evolutionMode) return x >= 0 && y >= 0 && x < width && y < height;
+            return Math.abs((long) x) <= MAX_WORLD_COORDINATE
+                    && Math.abs((long) y) <= MAX_WORLD_COORDINATE;
+        }
 
         void submitAction(String objectId, GameAction action) {
             if (getObject(objectId) == null) return;
@@ -2359,14 +2577,14 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 }
                 int rowRange = (int) Math.floor(genome.rowRange());
                 if (rowRange >= 1) {
-                    for (int x = Math.max(0, self.x() - rowRange);
-                         x <= Math.min(snapshot.width - 1, self.x() + rowRange); x++)
+                    for (int x = Math.max(-MAX_WORLD_COORDINATE, self.x() - rowRange);
+                         x <= Math.min(MAX_WORLD_COORDINATE, self.x() + rowRange); x++)
                         snapshot.addCell(x, self.y(), candidates);
                 }
                 int columnRange = (int) Math.floor(genome.columnRange());
                 if (columnRange >= 1) {
-                    for (int y = Math.max(0, self.y() - columnRange);
-                         y <= Math.min(snapshot.height - 1, self.y() + columnRange); y++)
+                    for (int y = Math.max(-MAX_WORLD_COORDINATE, self.y() - columnRange);
+                         y <= Math.min(MAX_WORLD_COORDINATE, self.y() + columnRange); y++)
                         snapshot.addCell(self.x(), y, candidates);
                 }
                 int radialRange = (int) Math.floor(genome.radiusRange());
@@ -2434,7 +2652,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         private boolean isInteractionAvailable(WorldSnapshot snapshot, ObjectView actor, ObjectView target,
                                                int tx, int ty, Direction direction, InteractionType type) {
-            if (tx < 0 || ty < 0 || tx >= snapshot.width || ty >= snapshot.height) return false;
+            if (!inside(tx, ty)) return false;
             String targetType = target == null ? "EMPTY" : target.type();
             return switch (type) {
                 case DIG -> actor.has(Capability.DIG) && target != null && target.has(Capability.DIGGABLE);
@@ -2500,7 +2718,16 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         void tick() {
             if (gameOver) return;
-            if (evolutionMode) regenerateFood();
+            if (evolutionMode) {
+                for (GameObject creature : new ArrayList<>(objects)) {
+                    if (creature.alive && creature.type.equals("CREATURE")
+                            && !isStarterRegion(creature.x, creature.y)) {
+                        ensureChunksAround(creature.x - 8, creature.y - 8,
+                                creature.x + 8, creature.y + 8);
+                    }
+                }
+                regenerateFood();
+            }
             WorldSnapshot snapshot = snapshot();
             Map<String, GameAction> manual = new LinkedHashMap<>(queuedActions);
             queuedActions.clear();
