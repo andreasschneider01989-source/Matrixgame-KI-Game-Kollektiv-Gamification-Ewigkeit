@@ -5052,9 +5052,11 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         check(world.width == 160 && world.height == 100 && world.creatureCount() == 24
                         && world.countType("FOOD") == 1068,
                 "Expanded 160x100 evolution world must initialize six teams and a larger food field"); passed++;
-        check(world.objects.stream().anyMatch(o -> o.type.equals("WALL") && o.x == 159)
-                        && world.objects.stream().anyMatch(o -> o.type.equals("WALL") && o.y == 99),
-                "Expanded simulation boundary must cover the full 160x100 area"); passed++;
+        check(world.objects.stream().noneMatch(o -> o.type.equals("WALL")
+                        && (o.x == 0 || o.y == 0 || o.x == 159 || o.y == 99)),
+                "Expanded Evolution view must not show a solid stone perimeter"); passed++;
+        check(world.countType("WATER") == 1 && world.countType("SEED") == 1,
+                "Expanded Evolution world must initialize its live starter habitat"); passed++;
         WorldSnapshot indexed = world.snapshot();
         GameObject foodProbe = world.objects.stream().filter(o -> o.type.equals("FOOD")).findFirst().orElseThrow();
         check(indexed.at(foodProbe.x, foodProbe.y).stream().anyMatch(v -> v.id().equals(foodProbe.id))
