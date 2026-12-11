@@ -99,7 +99,7 @@ jobs:
           ## Start
 
           1. Install Java 17 or newer.
-          2. Extract the complete Matrixgame-Evolution-Quest-Windows.zip into a normal folder.
+          2. Extract the complete Matrixgame-Evolution-Quest-Infinity-Windows-v3.zip into a normal folder.
           3. Double-click Start-Evolution-Quest.bat.
           4. To check the installation, double-click Test-Evolution-Quest.bat.
 
@@ -110,7 +110,7 @@ jobs:
 
           - T: automatic evolution on/off; P: pause; speed slider: tick cadence.
           - V: switch Evolution / Boulder Dash; Evolution is the default.
-          - Pan with right/middle mouse drag; zoom with mouse wheel; 0 fits the active simulation.
+          - Pan with right/middle mouse drag; zoom with mouse wheel; 0 returns to the starter region. Moving the view automatically activates visible 64x64 chunks with biome habitats.
           - Select a habitat brush (water, seed, plant, tree), then left-click a free cell in the active world.
           - Select a creature and toggle human control. Q/E cycles actions; choose USE, then press a direction key to care for an adjacent seed or water source.
           - Minimax / Alpha-Beta: two-player decision-tree lesson.
@@ -118,7 +118,7 @@ jobs:
 
           ## Model limits
 
-          Habitat growth is a deterministic game model, not biological calibration. Unit Fight is a tactical prototype, not a real-world combat forecast. Its shared survival score is separate from the competitive winner score. The active simulation remains finite (default 320x200); the visible Infinity Frontier outside it is not yet a persistent, active infinite chunk world.
+          Habitat growth is a deterministic game model, not biological calibration. Unit Fight is a tactical prototype, not a real-world combat forecast. Its shared survival score is separate from the competitive winner score. Evolution uses signed coordinates and lazily generated 64x64 active chunks. The visible Infinity Canvas has no outer field boundary. Loaded chunks and their entities remain in memory for the current session; unvisited chunks regenerate deterministically from the world seed after a restart. Coordinates are practically unbounded within the Java integer safety range (±1,000,000,000).
 
           ## Eclipse
 
@@ -126,21 +126,21 @@ jobs:
           EOF
           cat > dist/VERSION.txt <<'EOF'
           Matrixgame Evolution Quest
-          Build: 2026-12-11 / Unit Fight Arena / Windows JAR v2
+          Build: 2026-12-11 / Infinity Canvas / Biome chunks / 6 plant species / Windows JAR v3
           Java target: 17
           Main class: rhgr.MatrixgameUniversalGridLab_v13_0
           Package: standalone executable JAR + Windows launch/test scripts
           EOF
           (cd dist && sha256sum MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt evolution-quest-report.html > SHA256SUMS.txt)
           (cd dist && sha256sum -c SHA256SUMS.txt)
-          (cd dist && zip -9 Matrixgame-Evolution-Quest-Windows.zip MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt SHA256SUMS.txt evolution-quest-report.html)
+          (cd dist && zip -9 Matrixgame-Evolution-Quest-Infinity-Windows-v3.zip MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt SHA256SUMS.txt evolution-quest-report.html)
       - name: Upload the direct JAR and complete Windows package
         uses: actions/upload-artifact@v4
         with:
-          name: matrixgame-evolution-quest-windows-v2
+          name: matrixgame-evolution-quest-windows-v3
           path: |
             dist/MatrixgameEvolutionQuest.jar
-            dist/Matrixgame-Evolution-Quest-Windows.zip
+            dist/Matrixgame-Evolution-Quest-Infinity-Windows-v3.zip
             dist/Start-Evolution-Quest.bat
             dist/Test-Evolution-Quest.bat
             dist/QUICKSTART.md
