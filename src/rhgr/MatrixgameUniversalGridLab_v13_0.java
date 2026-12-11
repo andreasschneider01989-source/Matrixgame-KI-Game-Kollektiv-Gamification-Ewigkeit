@@ -142,7 +142,7 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
     private final JLabel habitatQuestLabel = new JLabel();
 
     public MatrixgameUniversalGridLab_v13_0() {
-        super("Matrixgame – Universal Grid Lab v0.13.1 | Evolution Quest v4 – Infinity Canvas");
+        super("Matrixgame – Universal Grid Lab v0.13.2 | Evolution Quest v5 – Infinity Canvas");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(4, 4));
 
@@ -177,9 +177,9 @@ public final class MatrixgameUniversalGridLab_v13_0 extends JFrame {
         }
         playerModeButton.setEnabled(true);
         canvas.resetCamera();
-        GameObject starterSeed = world.objects.stream()
-                .filter(object -> object.type.equals("SEED")).findFirst().orElse(null);
-        if (starterSeed != null) canvas.focusOnWorldPoint(starterSeed.x + 0.5, starterSeed.y + 0.5, 10.0);
+        // Keep all six distributed team starts visible together at startup.
+        // Focusing the central habitat seed at 10x hid most of the active simulation.
+        canvas.fitWorld();
         refresh();
         evolutionTimer = new javax.swing.Timer(DEFAULT_TICK_DELAY_MS, e -> {
             if (evolutionAuto && !paused && world.evolutionMode && !world.gameOver) {
@@ -1676,6 +1676,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         double averageSoilMoisture;
         int score;
         int gemsCollected;
+        int economyGemsCollected;
         int gemsRequired = 5;
         int nextId = 1;
         boolean gameOver;
@@ -1972,7 +1973,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             for (int cy = firstY; cy <= lastY; cy++)
                 for (int cx = firstX; cx <= lastX; cx++) keep.add(chunkKey(cx, cy));
             for (GameObject object : objects) {
-                if (object.alive && Set.of("CREATURE", "BUILDING", "HUNTER", "WANDERER", "BRUISER", "PLAYER")
+                if (object.alive && Set.of("CREATURE", "BUILDING", "DEPOT", "HUNTER", "WANDERER", "BRUISER", "PLAYER")
                         .contains(object.type)) {
                     keep.add(chunkKey(Math.floorDiv(object.x, INFINITY_CHUNK_SIZE),
                             Math.floorDiv(object.y, INFINITY_CHUNK_SIZE)));
@@ -2066,6 +2067,16 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 flora.set("soilMoisture", BIOME_MOISTURE[biome]);
                 flora.set("soilNutrients", 0.75 + random.nextDouble() * 0.20);
                 addObject(flora);
+            }
+            // Explored chunks contain useful crystals as well as a living habitat.
+            for (int i = 0, nodes = 2 + random.nextInt(3); i < nodes; i++) {
+                int[] position = randomFreeCellInChunk(random, chunkX, chunkY);
+                if (position == null) continue;
+                GameObject gem = object("chunk-gem", "GEM", "Edelsteinkristall", "◆",
+                        new Color(48, 210, 232), position[0], position[1], false, 5, new IdleController());
+                gem.set("stack", 1.0 + random.nextInt(3));
+                gem.set("resourceKind", 1.0);
+                addObject(gem);
             }
         }
 
@@ -2205,6 +2216,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             tick = 0;
             score = 0;
             gemsCollected = 0;
+            economyGemsCollected = 0;
             gameOver = false;
             won = false;
             randomEnemyDecision = false;
@@ -2268,7 +2280,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             populationHistory.clear();
             eventLog.clear();
             environmentRandom.setSeed(seed ^ 0x51A7E5L);
-            tick = score = gemsCollected = births = level2UnitsProduced = deaths = starvationDeaths = foodCollected = foodSpawned = predationKills = 0;
+            tick = score = gemsCollected = economyGemsCollected = births = level2UnitsProduced = deaths = starvationDeaths = foodCollected = foodSpawned = predationKills = 0;
             fruitsProduced = fruitsHarvested = habitatCareActions = 0;
             seasonIndex = 0;
             averageSoilMoisture = 0.0;
@@ -2315,6 +2327,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             spawnFood(960);
             for (int team = 0; team < zones.length; team++) {
                 spawnFoodPatch(zones[team][0], zones[team][1], 18, 14, random);
+                spawnGemPatch(zones[team][0], zones[team][1], 14, 18, random);
             }
             spawnStarterHabitat();
             spawnDiverseStarterEcology(random);
@@ -2384,6 +2397,21 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 food.set("foodValue", 3.5);
                 addObject(food);
                 foodSpawned++;
+            }
+        }
+
+        /** Each team receives a nearby crystal vein so settlement logistics can start immediately. */
+        private void spawnGemPatch(int centerX, int centerY, int amount, int radius, Random random) {
+            for (int i = 0; i < amount; i++) {
+                int[] pos = randomFreeCell(random,
+                        Math.max(1, centerX - radius), Math.min(width - 2, centerX + radius),
+                        Math.max(1, centerY - radius), Math.min(height - 2, centerY + radius));
+                if (pos == null) break;
+                GameObject gem = object("gem-vein", "GEM", "Edelsteinkristall", "◆",
+                        new Color(48, 210, 232), pos[0], pos[1], false, 5, new IdleController());
+                gem.set("stack", 1.0);
+                gem.set("resourceKind", 1.0);
+                addObject(gem);
             }
         }
 
@@ -3002,6 +3030,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                                 && actor.value("inventoryResources") >= 1.0
                                 && target.value("storedResources") < target.value("resourceCapacity"))
                             || (target.type().equals("DEPOT")
+                                && actor.value("team") == target.value("team")
                                 && actor.value("inventoryGems") >= 1.0
                                 && target.value("storedGems") < target.value("storageCapacity")));
                 case PRODUCE -> actor.has(Capability.PRODUCE)
@@ -3009,6 +3038,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                                 && actor.value("storedResources") >= LEVEL2_PRODUCTION_COST
                                 && snapshot.at(tx, ty).isEmpty())
                             || (target != null && target.type().equals("DEPOT")
+                                && actor.value("team") == target.value("team")
                                 && target.value("storedGems") >= 8.0));
                 case USE -> interactionRules.containsKey(new InteractionKey(actor.type(), targetType, type));
                 case REPRODUCE -> actor.has(Capability.REPRODUCE)
@@ -3320,6 +3350,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                         (int) depot.value("storedResources"), depot.value("resourceCapacity"));
             }
             if (!depot.type.equals("DEPOT")) return "DEPOSIT: Ziel ist kein Lager.";
+            if (actor.value("team") != depot.value("team")) return "DEPOSIT: Fremdes Teamlager – Zugriff verweigert.";
             if (actor.value("inventoryGems") < 1.0) return "DEPOSIT: Kein Edelstein im Inventar.";
             if (depot.value("storedGems") >= depot.value("storageCapacity"))
                 return "DEPOSIT: Lager ist voll.";
@@ -3790,6 +3821,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             else removeObject(gem);
             int inventory = (int) actor.value("inventoryGems") + 1;
             actor.set("inventoryGems", inventory);
+            economyGemsCollected++;
             if ("PLAYER".equals(actor.type)) gemsCollected++;
             score += 10;
             actor.set("score", actor.value("score") + 10);
@@ -4899,7 +4931,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
             g2.fillRoundRect(10, 5, Math.min(getWidth() - 20, 1100), 112, 9, 9);
             g2.setColor(new Color(100, 235, 190));
             g2.setFont(new Font(Font.MONOSPACED, Font.BOLD, 11));
-            g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.1 | EVOLUTION QUEST v4", 20, 21);
+            g2.drawString("MATRIXGAME UNIVERSAL GRID LAB v0.13.2 | EVOLUTION QUEST v4", 20, 21);
             g2.setColor(Color.WHITE);
             g2.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 10));
             String modeStats = world.evolutionMode
@@ -6068,7 +6100,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                                 == 24 + world.births + world.level2UnitsProduced,
                 "The 306-tick run must balance initial cells, cell births, factory production and deaths"); passed++;
 
-        System.out.println("Matrixgame Universal Grid Lab v0.13.1 / Evolution Quest v4 self-test: " + passed + " checks passed.");
+        System.out.println("Matrixgame Universal Grid Lab v0.13.2 / Evolution Quest v5 self-test: " + passed + " checks passed.");
         System.out.println("PASS: open-looking frontier, live habitat lifecycle, agent care, minimax/alpha-beta, Unit Fight adapter and isolated tactical arena, six-team evolution, citadels, Level-2 production and 306-tick regression.");
     }
 
