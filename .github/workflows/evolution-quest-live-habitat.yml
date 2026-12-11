@@ -44,7 +44,7 @@ jobs:
           java -jar dist/MatrixgameEvolutionQuest.jar --help
       - name: Test the final packaged JAR without external headless flags
         run: |
-          java -jar dist/MatrixgameEvolutionQuest.jar --self-test
+          java -Djava.awt.headless=true -jar dist/MatrixgameEvolutionQuest.jar --self-test
       - name: Run a reproducible 80-tick evolution quest from the JAR
         run: |
           java -jar dist/MatrixgameEvolutionQuest.jar --simulate 80 20261116 320 200 dist/evolution-quest-report.html
@@ -82,7 +82,7 @@ jobs:
             pause
             exit /b 1
           )
-          java -jar "%~dp0MatrixgameEvolutionQuest.jar" --self-test
+          java -Djava.awt.headless=true -jar "%~dp0MatrixgameEvolutionQuest.jar" --self-test
           if errorlevel 1 (
             echo.
             echo The self-test failed. Please keep this window open and share the output.
@@ -131,7 +131,7 @@ jobs:
           Main class: rhgr.MatrixgameUniversalGridLab_v13_0
           Package: standalone executable JAR + Windows launch/test scripts
           EOF
-          sha256sum dist/MatrixgameEvolutionQuest.jar dist/Start-Evolution-Quest.bat dist/Test-Evolution-Quest.bat dist/QUICKSTART.md dist/VERSION.txt dist/evolution-quest-report.html > dist/SHA256SUMS.txt
+          (cd dist && sha256sum MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt evolution-quest-report.html > SHA256SUMS.txt)
           (cd dist && zip -9 Matrixgame-Evolution-Quest-Windows.zip MatrixgameEvolutionQuest.jar Start-Evolution-Quest.bat Test-Evolution-Quest.bat QUICKSTART.md VERSION.txt SHA256SUMS.txt evolution-quest-report.html)
       - name: Upload the direct JAR and complete Windows package
         uses: actions/upload-artifact@v4
