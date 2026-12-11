@@ -5322,7 +5322,8 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 "A unit must cross the negative chunk seam without hitting an invisible map wall"); passed++;
 
         // Crystal brush backing: place an eight-crystal stack into the active GameWorld.
-        GameWorld crystalWorld = GameWorld.createEvolutionScenario(616161L, 40, 28);
+        GameWorld crystalWorld = emptyWorld(40, 28);
+        crystalWorld.evolutionMode = true;
         int[] crystalCell = null;
         for (int y = 2; y < crystalWorld.height - 2 && crystalCell == null; y++) {
             for (int x = 2; x < crystalWorld.width - 2; x++) {
