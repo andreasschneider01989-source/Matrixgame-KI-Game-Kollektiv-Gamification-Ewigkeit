@@ -244,3 +244,15 @@ mvn clean package
 # Ausführen
 java -jar target/matrixgame-simulator-1.0.0.jar
 ```
+
+
+## Live Habitat Evolution Quest (Java 17)
+
+The six-team Evolution Lab now has a playable habitat quest with water, seeds, plant growth, fruit trees and fruit collection. The existing genetic agents can seek and care for visible seedlings while preserving urgent food-seeking and survival priorities. The player can also place habitat objects and directly control a selected creature.
+
+- Source: `src/rhgr/MatrixgameUniversalGridLab_v13_0.java`
+- Guide: [Evolution Quest — Live Habitat](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md)
+- Tests: run `java -Djava.awt.headless=true -cp out rhgr.MatrixgameUniversalGridLab_v13_0 --self-test`
+- Compile with Java 17: `javac --release 17 -encoding UTF-8 -d out src/rhgr/MatrixgameUniversalGridLab_v13_0.java`
+
+The active simulation remains finite (default 320×200); the procedural Infinity Frontier beyond it is still render-only. The Flourishing Index is an illustrative game metric, not a validated scientific measure.
