@@ -277,3 +277,14 @@ The Evolution Quest is being extended from the old finite starter arena into an 
 - Practical coordinate range is ±1,000,000,000 cells to stay within safe Java integer arithmetic.
 
 The HUD shows biome, signed chunk coordinates, loaded chunk counts and habitat species diversity. For detailed boundaries and verification, see [Evolution Quest — Live Habitat](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md).
+
+## Performance and seasons — Evolution Quest v4
+
+The active Infinity Canvas now uses spatial indexes for cell collisions, chunk rendering, object IDs and type counts. Off-screen chunks without living mobile units or buildings are parked outside the simulation tick loop and reactivate with their edited state when revisited. Agent-containing chunks remain active.
+
+Ecology now has spring, summer, autumn and winter cycles. Biome rainfall, local water recharge, soil moisture and nutrients affect species-specific germination, growth and fruiting.
+
+To measure tick cost on a local machine:
+`java -Djava.awt.headless=true -jar MatrixgameEvolutionQuest.jar --benchmark 300 20261116 320 200`
+
+The benchmark reports average, p50, p95 and maximum tick time after a warm-up. It is a diagnostic measurement, not a cross-machine performance guarantee. See the [Evolution Quest documentation](docs/EVOLUTION_QUEST_LIVE_HABITAT_2026-12-11.md) for model limits and tests.
