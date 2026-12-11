@@ -177,3 +177,50 @@ The run performs a short warm-up, then reports average, median (p50), p95 and ma
 
 Benchmark numbers are specific to the CI machine and JVM. They are diagnostic, not a promise of the same timing on the user's desktop. GUI acceptance on the user's Windows machine remains a manual check.
 
+---
+
+## Evolution Quest v5 — gameplay visibility, colony economy and camera
+
+**Date:** 11 December 2026  
+**Source:** `feature/evolution-quest-gameplay-camera-v5-2026-12-11`  
+**Status:** Java 17 CI passed on 11 December 2026 (PR workflow run #73).
+
+### Verified result — deterministic 306-tick regression
+
+```text
+tick=306 | population=48 | births=16 | deaths=3 (starvation=0, combat=3)
+food=375 | citadels=16 | teamsWithCitadel=6 | depots=6
+crystals=98 | storedGems=16 | heavyUnits=7
+level2Live=11 | level2Produced=11
+```
+
+All six teams established at least one citadel. The run collected food and crystals, built depots, stored crystals, produced heavy guardians, and produced Level-2 cells. The expanded death ledger distinguishes starvation from all combat deaths.
+
+- 142 deterministic self-tests passed in the packaged JAR.
+- Java 17 compilation and package checks passed.
+- CI benchmark (GitHub runner, not the user's desktop): average 6.433 ms, p50 5.968 ms, p95 11.830 ms, max 16.299 ms; 1,414 active objects, 47 creatures, 12 active chunks and 14 cached chunks.
+- Reproducible 80-tick simulation and package checksum validation passed.
+- Build run: `https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/48692284163`.
+
+### What changed after v4 feedback
+
+- Startup now frames the whole starter world rather than focusing on a single central habitat seed at 10× zoom. The six team starting areas are visible together, so autonomous movement, gathering and construction can be observed.
+- Each team start receives a nearby crystal patch. Procedurally generated 64×64 chunks also contain deterministic crystal nodes.
+- The six-team HUD shows crystal collection, stored depot crystals, depot count, heavy guardians, live Level-2 population and stored biomass.
+- The existing food → biomass → team citadel → Level-2 production loop is retained.
+- The crystal logistics loop is extended: units can route toward crystals, build a team depot, bring crystals back to their own depot and produce a 60-HP heavy guardian after eight stored crystals. Depot storage and production are team-locked.
+- Depots are kept active during chunk streaming and heavy guardians can spawn around depots in signed-world coordinates.
+- Long-distance seed-care detours no longer take priority over the core colony economy; adjacent habitat care remains active.
+
+### Camera navigation
+
+- Right/middle drag uses one pixel-based camera pan helper and scales correctly with the current zoom.
+- Drag release always ends an active pan, even when Swing reports a different mouse-button mask on release.
+- Mouse-wheel zoom has a testable cursor-anchor helper: the world coordinate beneath the cursor remains fixed while zooming.
+- Added deterministic checks for cursor-anchored zoom and 120×-zoom pixel-accurate panning without changing entity coordinates.
+- The initial 0 key / overview button frames the starter world and six teams together.
+
+### Verification still required
+
+The expanded 306-tick regression now additionally checks that autonomous teams collect crystals, create depots, store crystals and produce heavy guardians. The Java 17 GitHub Actions workflow packages the standalone JAR, Windows launch/test scripts, quickstart and HTML report. CI results and measured counts must be recorded only after the workflow completes. Manual GUI acceptance on the user's Windows desktop remains necessary for final mouse feel and display acceptance.
+
