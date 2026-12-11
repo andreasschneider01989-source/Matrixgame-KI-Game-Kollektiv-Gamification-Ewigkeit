@@ -23,7 +23,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) — ausführbarer Formel-Compiler 0.1 mit AST, SI-Dimensionsanalyse, Model IR, CLI, Tests und klaren Grenzen.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
-- [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
+- [Two Worlds, Lumini Bridge and Stochastic Quests](TWO_WORLDS_LUMINI_BRIDGE_AND_STOCHASTIC_QUESTS.md) — Quellenintegration der Zwei-Welten-Vision, wissenschaftliche Abgrenzung der Lumini-Metaphern und ausführbare Stochastik-Quests.
+- [Python package: Matrixgame Science](../matrixgame_science/README.md) — getestete Modellbausteine für Physik, Gittertopologie und reproduzierbare Stochastik.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
 - [Transparent Assistance Protocol](TRANSPARENT_ASSISTANCE_PROTOCOL.md) — Status, Gründe und sichere Alternativen bei vollständiger, teilweiser oder blockierter KI-Hilfe.
 
@@ -46,6 +47,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
 - [Java Boulder Dash prototype](../MatrixgameBoulderDash.java) — Spielcode direkt prüfen, nicht aus Beschreibungen auf weitere Funktionen schließen.
 - [Python consciousness model](../modellierung_des_kollektiven_bewusstseins.py) — notebook-abgeleitetes Beispielmodell, keine automatische empirische Validierung.
+- [3D grid topology](../matrixgame_science/spatial.py) — sechs orthogonale Nachbarn als explizite Graphkonvention.
+- [Two-world bridge demo](../examples/two_worlds_bridge_demo.py) — paired Latin-hypercube scenario experiment, GAME model only.
 - [Historical concept and conversation material](../Matrixgam%20und%20Kollektives%20Bewusstsein%20und%20KI-Game12.11.2026.md) — Primärmaterial zur Entstehungsgeschichte, keine kompakte Spezifikation.
 
 ## Such- und Prüfhinweise
