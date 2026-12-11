@@ -4208,6 +4208,7 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
 
         @Override protected void paintComponent(Graphics g) {
             super.paintComponent(g);
+            ensureVisibleChunks();
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             drawInfiniteFrontier(g2);
@@ -4236,33 +4237,49 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
         }
 
         /** Infinite visual frontier: chunks are generated on demand; entity simulation remains bounded. */
+        private int safeWorldCell(double coordinate) {
+            if (!Double.isFinite(coordinate)) return 0;
+            return (int) Math.max(-MAX_WORLD_COORDINATE,
+                    Math.min(MAX_WORLD_COORDINATE, Math.floor(coordinate)));
+        }
+
+        private void ensureVisibleChunks() {
+            if (!world.evolutionMode) return;
+            int left = safeWorldCell(screenToWorldX(0));
+            int right = safeWorldCell(screenToWorldX(getWidth()));
+            int top = safeWorldCell(screenToWorldY(0));
+            int bottom = safeWorldCell(screenToWorldY(getHeight()));
+            world.ensureChunksAround(left, top, right, bottom);
+        }
+
         private void drawInfiniteFrontier(Graphics2D g2) {
-            int left = (int) Math.floor(screenToWorldX(0));
-            int right = (int) Math.ceil(screenToWorldX(getWidth()));
-            int top = (int) Math.floor(screenToWorldY(0));
-            int bottom = (int) Math.ceil(screenToWorldY(getHeight()));
-            int firstX = Math.floorDiv(left, INFINITY_CHUNK_SIZE), lastX = Math.floorDiv(right, INFINITY_CHUNK_SIZE);
-            int firstY = Math.floorDiv(top, INFINITY_CHUNK_SIZE), lastY = Math.floorDiv(bottom, INFINITY_CHUNK_SIZE);
-            Color[] biomes = {new Color(9,25,34), new Color(13,30,27), new Color(34,27,20),
-                    new Color(24,26,39), new Color(17,27,42)};
+            int left = safeWorldCell(screenToWorldX(0));
+            int right = safeWorldCell(screenToWorldX(getWidth()));
+            int top = safeWorldCell(screenToWorldY(0));
+            int bottom = safeWorldCell(screenToWorldY(getHeight()));
+            int firstX = Math.floorDiv(Math.min(left, right), INFINITY_CHUNK_SIZE);
+            int lastX = Math.floorDiv(Math.max(left, right), INFINITY_CHUNK_SIZE);
+            int firstY = Math.floorDiv(Math.min(top, bottom), INFINITY_CHUNK_SIZE);
+            int lastY = Math.floorDiv(Math.max(top, bottom), INFINITY_CHUNK_SIZE);
+            Color[] biomes = {new Color(18, 45, 54), new Color(20, 50, 37),
+                    new Color(27, 55, 55), new Color(53, 48, 36), new Color(55, 45, 33)};
             for (int cy = firstY; cy <= lastY; cy++) for (int cx = firstX; cx <= lastX; cx++) {
                 int x0 = cx * INFINITY_CHUNK_SIZE, y0 = cy * INFINITY_CHUNK_SIZE;
                 int x1 = x0 + INFINITY_CHUNK_SIZE, y1 = y0 + INFINITY_CHUNK_SIZE;
-                Color biome = biomes[frontierBiomeIndex(world.seed, cx, cy)];
-                int ix0 = Math.max(x0, 0), ix1 = Math.min(x1, world.width);
-                int iy0 = Math.max(y0, 0), iy1 = Math.min(y1, world.height);
-                if (ix0 >= ix1 || iy0 >= iy1) fillFrontierRect(g2, x0, y0, x1, y1, biome);
-                else {
-                    fillFrontierRect(g2, x0, y0, x1, iy0, biome);
-                    fillFrontierRect(g2, x0, iy1, x1, y1, biome);
-                    fillFrontierRect(g2, x0, iy0, ix0, iy1, biome);
-                    fillFrontierRect(g2, ix1, iy0, x1, iy1, biome);
-                }
+                int biomeIndex = frontierBiomeIndex(world.seed, cx, cy);
+                fillFrontierRect(g2, x0, y0, x1, y1, biomes[biomeIndex]);
                 if (zoom >= 2.0) {
-                    g2.setColor(new Color(120,160,185,45));
-                    g2.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 9));
-                    g2.drawString("CHUNK " + cx + ":" + cy,
-                            worldToScreenX(x0) + 4, worldToScreenY(y0) + 12);
+                    g2.setColor(new Color(180, 215, 205, 55));
+                    g2.setStroke(new BasicStroke(1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
+                            10.0f, new float[]{3.0f, 5.0f}, 0.0f));
+                    g2.drawRect(worldToScreenX(x0), worldToScreenY(y0),
+                            Math.max(1, worldToScreenX(x1) - worldToScreenX(x0)),
+                            Math.max(1, worldToScreenY(y1) - worldToScreenY(y0)));
+                    if (zoom >= 4.0) {
+                        g2.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 9));
+                        g2.drawString(BIOME_NAMES[biomeIndex] + "  " + cx + ":" + cy,
+                                worldToScreenX(x0) + 4, worldToScreenY(y0) + 12);
+                    }
                 }
             }
         }
@@ -4283,17 +4300,21 @@ document.getElementById('teamLegend').innerHTML=colors.map((c,i)=>'<span><i clas
                 int sy = worldToScreenY(y);
                 g2.drawLine(0, sy, getWidth(), sy);
             }
-            g2.setColor(new Color(68, 95, 118));
-            g2.setStroke(new BasicStroke(1.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
-                    10.0f, new float[]{8.0f, 5.0f}, 0.0f));
-            int ax = worldToScreenX(0), ay = worldToScreenY(0);
-            int ar = worldToScreenX(world.width), ab = worldToScreenY(world.height);
-            g2.drawRect(Math.min(ax, ar), Math.min(ay, ab), Math.abs(ar - ax), Math.abs(ab - ay));
+            // No outer playfield rectangle: signed chunks continue in every direction.
         }
 
         private void drawWorldObjects(Graphics2D g2) {
-            List<GameObject> drawOrder = new ArrayList<>(world.objects);
-            drawOrder.sort(Comparator.comparingInt((GameObject o) -> o.y).thenComparingInt(o -> o.x));
+            int minX = safeWorldCell(screenToWorldX(0)) - 2;
+            int maxX = safeWorldCell(screenToWorldX(getWidth())) + 2;
+            int minY = safeWorldCell(screenToWorldY(0)) - 2;
+            int maxY = safeWorldCell(screenToWorldY(getHeight())) + 2;
+            List<GameObject> drawOrder = world.objects.stream()
+                    .filter(object -> object.alive && object.x >= Math.min(minX, maxX)
+                            && object.x <= Math.max(minX, maxX)
+                            && object.y >= Math.min(minY, maxY)
+                            && object.y <= Math.max(minY, maxY))
+                    .sorted(Comparator.comparingInt((GameObject o) -> o.y).thenComparingInt(o -> o.x))
+                    .toList();
             for (GameObject object : drawOrder) {
                 if (!object.alive) continue;
                 int sx = worldToScreenX(object.x);
