@@ -63,11 +63,21 @@ The HUD includes a transparent illustrative score:
 
 The value is a game-design feedback signal, not a validated scientific, psychological or biological metric. It does not rank the worth of organisms or teams.
 
-## Infinity boundary — accurate scope
+## Infinity Canvas — active chunk world v3
 
-The Evolution scenario no longer renders a solid wall perimeter around its active area. The existing procedural Infinity Frontier remains visible outside that area, and the camera can zoom and pan freely.
+The Evolution world now uses signed world coordinates rather than treating 320×200 as a hard wall. Units may move into negative and positive coordinates beyond the starter region. The old dashed starter-area rectangle is removed from the Canvas.
 
-However, the active v0.13 simulation still has finite configured dimensions (the default interactive world is 320×200). The frontier beyond it is currently a procedural visual background, not yet a persistent, agent-simulated infinite chunk world. Movement and active ticks remain bounded by the current world model. This distinction is kept explicit in the HUD and interaction feedback.
+- Chunk size: 64×64 world cells.
+- Chunks are generated deterministically from the world seed and signed chunk coordinates when they enter the visible view or when an Evolution unit crosses into unexplored territory.
+- Every generated chunk receives a biome identity and active habitat entities: water, seeds, multiple plant species and mature trees.
+- The five biomes are meadow, forest, wetland, highland and dry steppe. Their species distributions and water density differ.
+- Chunks and their entities remain loaded in memory during the current session. Unvisited chunks regenerate from the seed after a restart; player modifications are not yet saved to disk.
+- To keep rendering responsive when zoomed far out, visible chunk generation is capped to an 9×9 window around the camera. Panning farther continues streaming new regions.
+- Coordinates are practically unbounded within a safety range of ±1,000,000,000 cells. This is a finite integer representation, not a mathematical infinity.
+
+The live habitat now has six species: meadow flower, fern, berry bush, apple tree, cactus and moss. Their germination, maturity and fruit intervals differ. Species identity carries from seed to plant to tree; fruits use the ordinary FOOD collection path with species-specific energy values. The HUD shows current biome, signed chunk position, loaded/procedural chunk counts and observed species diversity.
+
+The Canvas is not merely painted scenery beyond the map: generated chunks contain GameWorld objects and participate in the same perception, collision, movement and habitat-tick systems. The initial starter region remains 320×200 only as the original spawn/evolution setup area, not as the outer world boundary.
 
 ## Tests and verification
 
@@ -83,10 +93,16 @@ The workflow also packages a runnable Java 17 JAR, a Windows starter batch file 
 
 ## Next coherent increments
 
-1. Persistent, loadable signed-coordinate chunks so the procedural frontier can become a real evolving world.
-2. More plant and soil types with explicit water/energy/resource budgets.
-3. Unit-to-unit messages and task requests for watering, gathering and habitat restoration.
-4. A separate cooperative multi-agent evaluator alongside Minimax, Alpha-Beta, BFS and evolutionary policies.
+1. Save/load of modified chunks and player-created habitats across JAR restarts.
+2. Seasonal cycles, soil moisture diffusion, nutrient budgets and species-specific spread.
+3. Unit-to-unit messages and task requests for watering, gathering, exploration and habitat restoration.
+4. Compare Minimax, Alpha-Beta, MCTS, evolutionary policies and cooperative multi-agent strategies on shared tactical and ecological benchmarks.
+
+
+
+## Infinity Canvas v3 — verification scope
+
+New deterministic tests verify that negative coordinates and coordinates beyond the starter rectangle are valid, procedural signed chunks contain active habitat entities, revisiting the same seed/chunk recreates the same ecology, all six species exist in the starter region, and a unit can cross the negative chunk seam without an invisible map wall.
 
 ## Tactical Unit Fight adapter — 11 December 2026
 
@@ -99,7 +115,7 @@ The new **Unit Fight Arena** button creates an isolated tactical copy from the e
 
 **Important boundary:** this is the first adapter and a small tactical GAME/MODEL, not yet a full import of the historical Unit Fight source files. It does not yet use Minimax as its tactical controller. The existing Minimax / Alpha-Beta button remains a separate teaching micro-quest. A later adapter can compare Minimax, Alpha-Beta, MCTS and cooperative policies against the same UnitFightProfile interface.
 
-## Standalone Windows JAR v2
+## Standalone Windows JAR v3 — Infinity Canvas
 
 The build now creates a direct executable MatrixgameEvolutionQuest.jar and a complete Windows ZIP with:
 - Start-Evolution-Quest.bat — launches the JAR from its own folder and reports startup errors.
