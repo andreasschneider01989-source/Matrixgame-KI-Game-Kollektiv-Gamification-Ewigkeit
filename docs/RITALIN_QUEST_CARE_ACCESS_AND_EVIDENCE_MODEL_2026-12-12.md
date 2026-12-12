@@ -178,7 +178,7 @@ Die Quellenlage ist nicht für jede Frage gleich stark. Ein Entwurf, eine Empfeh
 - [Self-determination, mental safety and ADHD/SUD care](SELF_DETERMINATION_MENTAL_SAFETY_AND_ADHD_SUD_CARE.md)
 - [Matrixgame: Flusswiderstand reduzieren und Entwicklungspfade öffnen](Matrixgame_Flusswiderstand_Entwicklungspfade.md)
 - [Fragment 6 – Gesamtsynthese und Zukunftsarchitektur](FRAGMENT_6_SYNTHESIS_AND_FUTURE_ARCHITECTURE_2026-11-23.md)
-- [Decision Quality & Human Autonomy Guardrails](DECISION_QUALITY_AND_HUMAN_AUTONOMY_GUARDRAILS_2026-12-11.md) – aktuell in einem separaten Draft-PR, noch nicht in main integriert.
+- [Decision Quality & Human Autonomy Guardrails](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/241) – separater Draft-PR, noch nicht in main integriert.
 
 ## 12. Leitsatz
 
