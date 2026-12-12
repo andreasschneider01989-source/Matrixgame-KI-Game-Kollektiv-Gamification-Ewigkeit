@@ -22,6 +22,36 @@ The operational roadmap for future human and AI-assisted development sessions is
 
 - [Development Orchestration & Continuity](docs/DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — session-start reading order, priority and dependency map, autonomous execution boundaries, definition of done, and progress log. Future AI contributors should read this document before selecting work and refresh it after each completed development slice.
 
+## Runnable Java grid game — Boulder Dash Quest
+
+A new single-file Swing starter makes the existing grid-game direction easy to try in Eclipse. It uses only standard Java/Swing, targets Java 11+, and includes ten model self-tests.
+
+- [BoulderDashQuest.java](examples/java/BoulderDashQuest.java)
+- [Eclipse and command-line quickstart](examples/java/README.md)
+
+From the repository root: `javac --release 11 -encoding UTF-8 examples/java/BoulderDashQuest.java`, then `java -cp examples/java BoulderDashQuest`. Add `--self-test` to run the ten headless checks.
+
+## Runnable Java 2D Grid Lab — Matrixgame Grid Lab
+
+The next executable slice adds a standalone Java 11+ Swing editor and strategy sandbox. It has a 24×16 sample world, editor/play modes, zoom and pan, .mgrid save/load, a didactic inspector, rock/gravity rules, and a deterministic BFS agent. Its model checks pass 26/26.
+
+- [MatrixgameGridLab.java](examples/java/MatrixgameGridLab.java)
+- [Grid Lab Eclipse/Windows quickstart](examples/java/MATRIXGAME_GRID_LAB_QUICKSTART.md)
+- [Grid Lab design and build report](research/MATRIXGAME_GRID_LAB_DESIGN_AND_BUILD_REPORT_2026-12-10.md)
+
+Compile from the repository root with javac --release 11 -encoding UTF-8 -Xlint:all -Werror examples/java/MatrixgameGridLab.java; launch with java -cp examples/java MatrixgameGridLab. Run headless checks with java -Djava.awt.headless=true -cp examples/java MatrixgameGridLab --self-test.
+
+The Grid Lab currently has its own small grid model. Existing MatrixGameUI, CollectiveAgent, QuestSystem and DecisionTree are integration targets, not connected runtime dependencies.
+
+## Cosmic learning quest — From Seeds to Stars
+
+The user-provided Homo Deus video on Martin Rees' six numbers is integrated as an evidence-aware Matrixgame learning quest. It separates established cosmology, simplified analogies, open questions and speculative explanations.
+
+- [Six Numbers research quest](research/MATRIXGAME_SIX_NUMBERS_VIDEO_RESEARCH_QUEST_2026-12-10.md)
+- [Grid Lab editor update report](research/MATRIXGAME_GRID_LAB_EDITOR_UPDATE_2026-12-10.md)
+
+The optional micro-quest connects primordial fluctuations, gravity and structure formation to a small 2D grid analogy. The analogy is not presented as a quantitative cosmology solver.
+
 ## Development Vision
 
 The long-term goal is to transform the most useful existing Java implementations, prototypes, and ideas into a modular, extensible, and maintainable simulation framework.
