@@ -14,6 +14,7 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -128,15 +129,28 @@ public final class OpenAiCompatibleChatClient {
     private static URI validateEndpoint(URI endpoint) {
         Objects.requireNonNull(endpoint, "endpoint");
         String scheme = endpoint.getScheme();
+        String host = endpoint.getHost();
         if (!endpoint.isAbsolute()
-                || endpoint.getHost() == null
+                || host == null
                 || !("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme))
                 || endpoint.getUserInfo() != null
                 || endpoint.getFragment() != null) {
             throw new IllegalArgumentException(
                     "Endpoint must be an absolute HTTP(S) URI without user-info or fragment.");
         }
+        if ("http".equalsIgnoreCase(scheme) && !isLoopbackHost(host)) {
+            throw new IllegalArgumentException(
+                    "Plain HTTP is allowed only for a loopback endpoint; use HTTPS remotely.");
+        }
         return endpoint;
+    }
+
+    private static boolean isLoopbackHost(String host) {
+        String normalized = host.toLowerCase(Locale.ROOT);
+        return normalized.equals("localhost")
+                || normalized.equals("127.0.0.1")
+                || normalized.equals("::1")
+                || normalized.equals("[::1]");
     }
 
     private static Duration validateTimeout(Duration timeout) {
