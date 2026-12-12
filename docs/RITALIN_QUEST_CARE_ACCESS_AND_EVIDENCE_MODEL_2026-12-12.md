@@ -77,7 +77,7 @@ Eine systematische Evidenzübersicht des US-amerikanischen VA Evidence Synthesis
 
 Eine deutsche fachgesellschaftliche Empfehlung von 2025 für Jugendliche mit ADHS und substanzbezogenen Störungen hält eine sorgfältige, integrierte Behandlung einschließlich möglicher ADHS-Medikation grundsätzlich für vertretbar; langwirksame Präparate und Nicht-Stimulanzien werden zur Risikoreduktion mitberücksichtigt. Diese Empfehlung für Jugendliche darf nicht unbesehen auf jeden Erwachsenen übertragen werden.
 
-Ein 2026 veröffentlichter bzw. konsultierter Entwurf der deutschen S3-ADHS-Leitlinie Version 2.0 enthält ebenfalls ein Kapitel zu ADHS und komorbiden substanzbezogenen Störungen. Die konsultierte Fassung ist **nicht mit einer endgültig gültigen Leitlinie gleichzusetzen**. Vor jeder Anwendung muss der aktuelle Status im AWMF-Register geprüft werden.
+Die 2026 konsultierte Fassung Version 2.0 der deutschen S3-ADHS-Leitlinie enthält dazu eine weitergehende Empfehlung: Wenn ADHS-Medikation fachlich indiziert ist, soll sie nach dem Wortlaut des Entwurfs auch bei gleichzeitig bestehender substanzbezogener Störung angeboten werden, möglichst zusammen mit psychosozialer Behandlung und durch entsprechend qualifizierte Fachpersonen. Bei akuter Intoxikation oder schwerem Entzug kann zunächst deren Behandlung Vorrang haben. Das ist eine Aussage über den **Konsultationsentwurf**, nicht über eine endgültig verabschiedete Leitlinie und nicht über die Eignung für eine einzelne Person. Vor einer fachlichen Anwendung muss der aktuelle Status im AWMF-Register geprüft werden.
 
 **Kernaussage:** Die Suchtvorgeschichte ist ein medizinisch bedeutsamer Risikofaktor, aber nicht automatisch ein Urteil, dass jede ADHS-Behandlung ausgeschlossen ist. Eine qualifizierte Fachperson muss die aktuelle Situation individuell beurteilen. Offenheit über Substanzgebrauch ist dafür ein Sicherheitsbaustein, kein moralisches Schuldeingeständnis.
 
@@ -85,7 +85,7 @@ Ein 2026 veröffentlichter bzw. konsultierter Entwurf der deutschen S3-ADHS-Leit
 
 Vergleiche können Fragen anstoßen, dürfen aber pharmakologische Unterschiede nicht verwischen:
 
-- **Methylphenidat** hemmt vor allem die Wiederaufnahme von Dopamin und Noradrenalin über entsprechende Transporter. Seine Wirkung und Risiken hängen von Indikation, Darreichungsform, Person und medizinischer Überwachung ab.
+- **Ritalin** ist ein Handelsname für ein Methylphenidat-Präparat. **Methylphenidat** hemmt vor allem die Wiederaufnahme von Dopamin und Noradrenalin über entsprechende Transporter. Seine Wirkung und Risiken hängen von Indikation, Darreichungsform, Person und medizinischer Überwachung ab.
 - **Amphetamin/Speed** wirkt pharmakologisch anders und beeinflusst zusätzlich Freisetzungs- und Transportprozesse. Illegale Produkte haben zudem unklare Zusammensetzung und Dosierung. Methylphenidat ist daher nicht einfach „sauberes Speed“ und keine eigenständig einzuleitende Substitution.
 - **Heroin und Opioide** wirken primär über Opioidrezeptoren. Das ist eine andere Wirkstoffklasse und ein anderer Behandlungsbereich.
 - **Sputnik** ist ohne genaue Stoffbezeichnung mehrdeutig. Falls der Sputnik-V-Impfstoff gemeint ist, handelt es sich um eine Impfung gegen eine Infektionskrankheit und nicht um eine ADHS-Medikation.
@@ -173,6 +173,9 @@ Keine Gruppe sollte zur Beschaffung verschreibungspflichtiger Medikamente außer
 4. **European Medicines Agency:** Methylphenidat – kardiovaskuläre und psychiatrische Sicherheitsüberwachung. https://www.ema.europa.eu/en/medicines/human/referrals/methylphenidate
 5. **BGB § 630d:** Einwilligung in medizinische Maßnahmen. https://www.gesetze-im-internet.de/bgb/__630d.html
 6. **BGB § 630e:** Verständliche Aufklärung und alters-/entwicklungsangemessene Erläuterung. https://www.gesetze-im-internet.de/bgb/__630e.html
+7. **NCBI Bookshelf, StatPearls – Methylphenidate:** pharmakologischer Überblick zu DAT/NET und Wiederaufnahmehemmung. https://www.ncbi.nlm.nih.gov/books/NBK482451/
+8. **Faraone (2018):** Review zu Unterschieden der Pharmakologie von Amphetamin und Methylphenidat. https://pubmed.ncbi.nlm.nih.gov/29428394/
+9. **NCBI Bookshelf, StatPearls – Opioids, Opioid Antagonists:** Überblick zur eigenständigen Opioid-Rezeptorklasse. https://www.ncbi.nlm.nih.gov/books/NBK547864/
 
 Die Quellenlage ist nicht für jede Frage gleich stark. Ein Entwurf, eine Empfehlung für Jugendliche, eine systematische Übersichtsarbeit und eine Arzneimittelsicherheitsinformation beantworten unterschiedliche Fragen. Population, Studiendesign und Veröffentlichungsstatus müssen beim Zitieren sichtbar bleiben.
 
