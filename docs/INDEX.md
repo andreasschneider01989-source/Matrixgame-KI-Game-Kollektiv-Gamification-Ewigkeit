@@ -32,6 +32,13 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Fragment 6 – Gesamtsynthese und Zukunftsarchitektur](FRAGMENT_6_SYNTHESIS_AND_FUTURE_ARCHITECTURE_2026-11-23.md) — kuratierte Auswertung des historischen Journals, wissenschaftliche Korrekturen, Governance und Realisierungsplan.
 - [Fragment 6 – kuratiertes Linkregister](FRAGMENT_6_CURATED_LINK_REGISTER_2026-11-23.md) — ausgewählte Primärlinks und Anschlussstellen; keine pauschale Inhaltsbestätigung der externen Ziele.
 
+## Gesundheit, Selbstbestimmung und Versorgung
+
+- [Ritalin Quest — Zugang zu ADHS-Versorgung, Evidenz und Selbstbestimmung](RITALIN_QUEST_CARE_ACCESS_AND_EVIDENCE_MODEL_2026-12-12.md) — Prozessmodell, Nutzen-Risiko-Abwägung, ADHS und Substanzgebrauch, Kinderrechte, datenschutzfreundliche Gamification und nächste Entwicklungs-Slices.
+- [Patient-led psychiatric care, reward learning and coercion reduction](PATIENT_LED_PSYCHIATRIC_CARE_REWARD_LEARNING_AND_COERCION_REDUCTION.md) — patientengeleitete Versorgung, Selbstregulation und Sicherheitsprinzipien.
+- [Self-determination, mental safety and ADHD/SUD care](SELF_DETERMINATION_MENTAL_SAFETY_AND_ADHD_SUD_CARE.md) — Einordnung von ADHS, Substanzgebrauchsstörung, Selbstbestimmung und fachärztlicher Abwägung.
+- [Matrixgame: Flusswiderstand reduzieren und Entwicklungspfade öffnen](Matrixgame_Flusswiderstand_Entwicklungspfade.md) — praktischer Rahmen für kleine überprüfbare nächste Schritte.
+
 ## Lernen und soziale Gestaltung
 
 - [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md) — Vorschläge für freiwillige Lernmechaniken.
