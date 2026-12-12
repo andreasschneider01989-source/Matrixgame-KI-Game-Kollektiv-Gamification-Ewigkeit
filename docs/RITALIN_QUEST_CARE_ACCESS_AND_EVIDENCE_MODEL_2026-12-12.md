@@ -55,6 +55,10 @@ Ein anonymes Quest-Objekt könnte enthalten:
 
 Gesundheitsdaten gehören nicht in öffentliche Repositories. Eine reale persönliche Umsetzung müsste lokal oder in einem ausdrücklich geschützten, vom Nutzer kontrollierten Bereich liegen.
 
+Maschinenlesbarer Ausgangspunkt (Designartefakte, noch keine Laufzeitfunktion):
+- [JSON Schema für den Quest-Datensatz](../matrixgame-protocol/adhd-care-access-quest.schema.json)
+- [Synthetischer Beispieldatensatz](../examples/adhd-care-access-quest-synthetic.json)
+
 ## 3. Pro und Contra: Was spricht für eine medikamentöse ADHS-Behandlung?
 
 Es gibt keinen vernünftigen Grund, ADHS-Medikamente pauschal zu verteufeln – ebenso wenig, sie pauschal als Heilmittel für jede Belastung darzustellen.
