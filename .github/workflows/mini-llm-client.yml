@@ -1,0 +1,36 @@
+name: Mini LLM Client
+
+on:
+  push:
+    paths:
+      - "examples/java/mini-llm-client/**"
+      - ".github/workflows/mini-llm-client.yml"
+  pull_request:
+    paths:
+      - "examples/java/mini-llm-client/**"
+      - ".github/workflows/mini-llm-client.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Java 21 tests (mock endpoint only)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out only the isolated module
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /examples/java/mini-llm-client/
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Verify isolated module
+        run: mvn --batch-mode --no-transfer-progress -f examples/java/mini-llm-client/pom.xml clean verify
