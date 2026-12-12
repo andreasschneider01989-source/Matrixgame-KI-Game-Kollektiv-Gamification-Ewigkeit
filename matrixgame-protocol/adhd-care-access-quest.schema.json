@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:adhd-care-access-quest:1.0",
+  "title": "Matrixgame ADHD Care Access Quest",
+  "description": "An anonymized process model for tracking access to assessment and care. Not a clinical decision system, prescription system, or medical record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "quest_id",
+    "data_mode",
+    "status",
+    "current_stage",
+    "stage_records",
+    "next_action",
+    "milestones"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "quest_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "data_mode": {
+      "enum": [
+        "SYNTHETIC_DEMO",
+        "PRIVATE_LOCAL"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PLANNED",
+        "ACTIVE",
+        "WAITING",
+        "PAUSED",
+        "REVIEW",
+        "COMPLETED"
+      ]
+    },
+    "current_stage": {
+      "enum": [
+        "INTAKE",
+        "ACCESS",
+        "DIAGNOSTIC_REVIEW",
+        "CONTEXT_REVIEW",
+        "OPTIONS",
+        "SHARED_DECISION",
+        "TREATMENT_START",
+        "FOLLOW_UP"
+      ]
+    },
+    "stage_records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "state"
+        ],
+        "properties": {
+          "stage": {
+            "enum": [
+              "INTAKE",
+              "ACCESS",
+              "DIAGNOSTIC_REVIEW",
+              "CONTEXT_REVIEW",
+              "OPTIONS",
+              "SHARED_DECISION",
+              "TREATMENT_START",
+              "FOLLOW_UP"
+            ]
+          },
+          "state": {
+            "enum": [
+              "NOT_STARTED",
+              "OPEN",
+              "WAITING",
+              "CONFIRMED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "closed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "blocker": {
+            "enum": [
+              "NONE",
+              "DOCUMENT",
+              "APPOINTMENT",
+              "RESPONSE",
+              "RESPONSIBILITY",
+              "DIAGNOSTIC_UNCERTAINTY",
+              "RISK_REVIEW",
+              "OPTIONS_NOT_EXPLAINED",
+              "PRESCRIPTION_OR_DISPENSING",
+              "OTHER"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "patient_reported_goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "goal_id",
+          "description",
+          "measure_type"
+        ],
+        "properties": {
+          "goal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "measure_type": {
+            "enum": [
+              "SELF_REPORTED_FUNCTION",
+              "SELF_REPORTED_DISTRESS",
+              "SELF_REPORTED_AUTONOMY",
+              "TASK_COMPLETION",
+              "OTHER_USER_DEFINED"
+            ]
+          },
+          "baseline_0_to_10": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "review_0_to_10": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      }
+    },
+    "options_discussed": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "METHYLPHENIDATE",
+          "OTHER_STIMULANT",
+          "NON_STIMULANT_MEDICATION",
+          "PSYCHOTHERAPY_OR_COACHING",
+          "SLEEP_OR_DAILY_ROUTINE_SUPPORT",
+          "ADDICTION_SUPPORT",
+          "COMBINED_PLAN",
+          "OTHER"
+        ]
+      }
+    },
+    "decision_status": {
+      "enum": [
+        "NOT_YET_DISCUSSED",
+        "PENDING",
+        "TREATMENT_PLAN_AGREED",
+        "ALTERNATIVE_PLAN_AGREED",
+        "DEFERRED_FOR_REVIEW",
+        "NO_MEDICATION_RECOMMENDED",
+        "NOT_DOCUMENTED"
+      ]
+    },
+    "next_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_type",
+        "owner",
+        "human_approval_required"
+      ],
+      "properties": {
+        "action_type": {
+          "enum": [
+            "COLLECT_DOCUMENT",
+            "REQUEST_APPOINTMENT",
+            "PREPARE_QUESTIONS",
+            "ASK_CLINICIAN",
+            "CLARIFY_PROCESS",
+            "REVIEW_CARE_PLAN",
+            "PAUSE_AND_REASSESS",
+            "OTHER"
+          ]
+        },
+        "owner": {
+          "enum": [
+            "USER",
+            "CLINICIAN",
+            "PRACTICE",
+            "SUPPORT_PERSON",
+            "OTHER"
+          ]
+        },
+        "due_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "human_approval_required": {
+          "const": true
+        }
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "milestone_id",
+          "state"
+        ],
+        "properties": {
+          "milestone_id": {
+            "enum": [
+              "QUESTION_LIST_PREPARED",
+              "DOCUMENTS_ORGANIZED",
+              "APPOINTMENT_CONFIRMED",
+              "OPTIONS_EXPLAINED",
+              "CARE_PLAN_RECORDED",
+              "FOLLOW_UP_SCHEDULED",
+              "PROCESS_BLOCKER_CLARIFIED"
+            ]
+          },
+          "state": {
+            "enum": [
+              "NOT_STARTED",
+              "DONE",
+              "NOT_APPLICABLE"
+            ]
+          }
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref_id",
+          "url",
+          "source_type",
+          "checked_on"
+        ],
+        "properties": {
+          "ref_id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_type": {
+            "enum": [
+              "GUIDELINE",
+              "SYSTEMATIC_REVIEW",
+              "OFFICIAL_INFORMATION",
+              "LAW",
+              "CLINICAL_STUDY",
+              "OTHER"
+            ]
+          },
+          "status": {
+            "enum": [
+              "FINAL",
+              "CONSULTATION_DRAFT",
+              "PUBLISHED_STUDY",
+              "UNDER_REVIEW",
+              "UNKNOWN"
+            ]
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "privacy_note": {
+      "type": "string",
+      "maxLength": 300
+    }
+  }
+}
