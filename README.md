@@ -82,6 +82,12 @@ A new research note integrates social connection, respectful dating and communic
 
 - [Social connection, wellbeing and safe self-regulation — research and design note](research/MATRIXGAME_CONNECTION_WELLBEING_SAFETY_2026-11-06.md)
 
+## ADHD treatment access and the Ritalin Quest — 12 December 2026
+
+A public, evidence-aware model for understanding treatment-access barriers, distinguishing experienced loss from verified process failures, comparing medication benefits and risks, and designing patient-led, privacy-preserving Matrixgame quests. This is a research/design note, not individual medical advice or an implemented clinical tool.
+
+- [Ritalin Quest — care access, evidence and self-determination](docs/RITALIN_QUEST_CARE_ACCESS_AND_EVIDENCE_MODEL_2026-12-12.md)
+
 ## Fragment 6 — historical synthesis and future architecture (23 November 2026)
 
 The long-running Matrixgame Journal / Fragment 6 has been analyzed as a historical source. Its scientific ideas, software sketches, personal notes, links and speculative narratives are separated into a traceable architecture. Sensitive personal material and harmful calls to violence are intentionally excluded from public implementation. The synthesis connects the Genesis registry, evidence provenance, LUMINI compiler, engine registry, reproducible experiments, collective review, Infinity Canvas, learning and Earth systems research.
