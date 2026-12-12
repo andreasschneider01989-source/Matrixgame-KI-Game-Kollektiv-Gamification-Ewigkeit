@@ -12,6 +12,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Laufende Entwicklung und Kontinuität
 
 - [Development Orchestration & Continuity](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — lebender Arbeitsplan für menschliche und KI-Entwicklungssitzungen: Lesereihenfolge, Prioritäten, PR-Abhängigkeiten, Definition of Done und Fortschrittsprotokoll.
+- [Decision Quality & Human Autonomy Guardrails](DECISION_QUALITY_AND_HUMAN_AUTONOMY_GUARDRAILS_2026-12-11.md) — evidenzbewusste Entscheidungsabläufe, Schutz persönlicher Daten, menschliche Freigaben und reversible Schritte.
 
 ## Architektur und Zusammenarbeit
 
