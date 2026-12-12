@@ -268,3 +268,8 @@ mvn clean package
 # Ausführen
 java -jar target/matrixgame-simulator-1.0.0.jar
 ```
+
+
+## Living Biosphere Simulator 0.1.0 — 11 December 2026
+
+A standalone Java/Swing ecosystem prototype now lives in `biosphere/living-biosphere-0.1.0-source.tar.gz`, with build instructions and test results in [the simulator note](docs/BIOSPHERE_SIMULATOR_0_1.md). It models seasonal water and plant growth, grazers, pollinators, predators, reproduction, mutation, nutrient return and interactive map tools. The dedicated GitHub Actions workflow tests it and uploads an executable JAR artifact. This is a game model, not an empirically calibrated ecological forecast.
