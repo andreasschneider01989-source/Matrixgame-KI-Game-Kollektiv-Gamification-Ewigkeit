@@ -87,6 +87,14 @@ class OpenAiCompatibleChatClientTest {
     }
 
     @Test
+    void refusesPlainHttpForNonLoopbackEndpoints() {
+        URI remoteHttp = URI.create("http://api.example.test/v1/chat/completions");
+
+        assertThrows(IllegalArgumentException.class, () -> new OpenAiCompatibleChatClient(
+                remoteHttp, "remote-model", Duration.ofSeconds(3), Optional.of("token")));
+    }
+
+    @Test
     void reportsHttpErrorsWithoutEchoingTheResponseBody() {
         responseStatus.set(503);
         responseBody.set("provider error with possibly sensitive prompt text");
