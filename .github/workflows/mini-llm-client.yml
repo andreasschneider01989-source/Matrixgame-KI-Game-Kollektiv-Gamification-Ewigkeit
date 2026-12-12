@@ -18,8 +18,12 @@ jobs:
     name: Java 21 tests (mock endpoint only)
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out only the isolated module
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /examples/java/mini-llm-client/
+          sparse-checkout-cone-mode: false
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
