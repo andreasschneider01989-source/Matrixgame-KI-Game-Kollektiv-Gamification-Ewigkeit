@@ -84,7 +84,7 @@ A new research note integrates social connection, respectful dating and communic
 
 ## ADHD treatment access and the Ritalin Quest — 12 December 2026
 
-A public, evidence-aware model for understanding treatment-access barriers, distinguishing experienced loss from verified process failures, comparing medication benefits and risks, and designing patient-led, privacy-preserving Matrixgame quests. This is a research/design note, not individual medical advice or an implemented clinical tool.
+A public, evidence-aware model for understanding treatment-access barriers, distinguishing experienced loss from verified process failures, comparing medication benefits and risks, and designing patient-led, privacy-preserving Matrixgame quests. Includes a machine-readable JSON Schema and synthetic example for later interactive development. This is a research/design note, not individual medical advice or an implemented clinical tool.
 
 - [Ritalin Quest — care access, evidence and self-determination](docs/RITALIN_QUEST_CARE_ACCESS_AND_EVIDENCE_MODEL_2026-12-12.md)
 
