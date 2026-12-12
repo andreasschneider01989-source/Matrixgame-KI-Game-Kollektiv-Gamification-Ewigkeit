@@ -1,0 +1,120 @@
+name: IDE Workspace Bridge
+
+on:
+  push:
+    branches:
+      - feature/ide-workspace-bridge-2026-12-07
+    paths:
+      - "scripts/dev/Connect-MatrixgameWorkspace.ps1"
+      - "scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
+      - ".github/workflows/ide-workspace-bridge.yml"
+      - "docs/IDE_WORKSPACE_BRIDGE.md"
+  workflow_dispatch:
+
+concurrency:
+  group: ide-workspace-bridge-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  windows-worktree-smoke-test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch only the Windows-compatible bootstrap paths
+        shell: pwsh
+        env:
+          REPOSITORY: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git init .
+          if ($LASTEXITCODE -ne 0) { throw "git init failed." }
+
+          git remote add origin "https://github.com/$env:REPOSITORY.git"
+          if ($LASTEXITCODE -ne 0) { throw "Adding the public origin failed." }
+
+          if ($env:EVENT_NAME -eq "pull_request") {
+            if ([string]::IsNullOrWhiteSpace($env:PR_NUMBER)) {
+              throw "Pull request number was not supplied."
+            }
+            $ref = "refs/pull/$env:PR_NUMBER/merge"
+          }
+          else {
+            $ref = $env:COMMIT_SHA
+          }
+
+          git fetch --no-tags --depth=1 origin $ref
+          if ($LASTEXITCODE -ne 0) { throw "Fetching the selected commit failed." }
+
+          $commit = (& git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Resolving the selected commit failed." }
+          git update-ref refs/heads/workspace/ci-bootstrap $commit
+          if ($LASTEXITCODE -ne 0) { throw "Creating the local CI bootstrap ref failed." }
+          git symbolic-ref HEAD refs/heads/workspace/ci-bootstrap
+          if ($LASTEXITCODE -ne 0) { throw "Setting the local CI bootstrap HEAD failed." }
+
+          # Do not ask Windows Git to check out the full historical tree. Read
+          # only the known-safe bootstrap text files from the Git object store.
+          $bootstrapFiles = @(
+            ".gitignore",
+            ".github/workflows/ide-workspace-bridge.yml",
+            ".vibe/README.md",
+            ".vibe/config.toml",
+            ".vscode/extensions.json",
+            ".vscode/tasks.json",
+            "docs/IDE_WORKSPACE_BRIDGE.md",
+            "scripts/dev/Connect-MatrixgameWorkspace.ps1",
+            "scripts/dev/Test-BoulderDashWorldSnapshot.ps1",
+            "scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
+          )
+          $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+          foreach ($relativePath in $bootstrapFiles) {
+            $destination = Join-Path $PWD ($relativePath.Replace("/", [System.IO.Path]::DirectorySeparatorChar))
+            $destinationDirectory = Split-Path -Parent $destination
+            New-Item -ItemType Directory -Force -Path $destinationDirectory | Out-Null
+
+            $objectSpec = "${commit}:$relativePath"
+            $fileLines = & git show $objectSpec 2>&1
+            if ($LASTEXITCODE -ne 0) {
+              throw "Could not read bootstrap file from Git object store: $relativePath"
+            }
+
+            $fileContent = ($fileLines -join [Environment]::NewLine) + [Environment]::NewLine
+            [System.IO.File]::WriteAllText($destination, $fileContent, $utf8NoBom)
+          }
+
+          Write-Host "Materialized $($bootstrapFiles.Count) bootstrap files without checking out the public archive."
+
+
+      - name: Parse PowerShell scripts
+        shell: pwsh
+        run: |
+          $files = @(
+            "scripts/dev/Connect-MatrixgameWorkspace.ps1",
+            "scripts/dev/Test-Connect-MatrixgameWorkspace.ps1"
+          )
+          foreach ($file in $files) {
+            $tokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Join-Path $PWD $file),
+              [ref]$tokens,
+              [ref]$parseErrors
+            ) | Out-Null
+            if ($parseErrors.Count -gt 0) {
+              $parseErrors | ForEach-Object { Write-Error $_.Message }
+              throw "PowerShell parsing failed: $file"
+            }
+            Write-Host "PowerShell syntax OK: $file"
+          }
+
+      - name: Run bootstrap and idempotency checks
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy -Scope Process Bypass -Force
+          .\scripts\dev\Test-Connect-MatrixgameWorkspace.ps1
