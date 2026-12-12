@@ -177,7 +177,7 @@
     },
     "decision_status": {
       "enum": [
-        "NOT_YET_DISCussed",
+        "NOT_YET_DISCUSSED",
         "PENDING",
         "TREATMENT_PLAN_AGREED",
         "ALTERNATIVE_PLAN_AGREED",
