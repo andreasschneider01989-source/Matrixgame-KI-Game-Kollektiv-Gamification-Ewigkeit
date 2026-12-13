@@ -114,7 +114,6 @@
           "title": "The Extended Kardashev Scale",
           "url": "https://doi.org/10.3847/1538-3881/ab792b",
           "publisher": "The Astronomical Journal",
-          "publication_date": "2020-04-01",
           "accessed_date": "2026-12-14",
           "source_type": "peer_reviewed",
           "notes": "Erweiterte Darstellung und Interpolation der Kardashev-Skala."
@@ -134,7 +133,7 @@
     {
       "id": "fact-muscle-testing-review",
       "type": "FACT",
-      "statement": "Eine systematische Übersichtsarbeit zu angewandter Kinesiologie berichtet je nach Testtyp stark unterschiedliche Zuverlässigkeit; für nicht-muskuloskelettale Challenge-Tests fand sie keine ausreichende Zuverlässigkeit. Das prüft nicht automatisch jede einzelne Behauptung der Hawkins-Skala.",
+      "statement": "Die systematische Übersichtsarbeit „Reliability of Manual Muscle Testing in Applied Kinesiology“ berichtet je nach Testtyp stark unterschiedliche Zuverlässigkeit; Muskeltests mit nicht-muskuloskelettalen Challenge-Verfahren zeigten keine ausreichende Zuverlässigkeit und werden für klinische Anwendung nicht empfohlen. Die Review prüft nicht direkt die gesamte Hawkins-Skala.",
       "interpretation": "Die Evidenzlage erlaubt es nicht, Hawkins-Zahlen als universell validierte objektive Bewusstseinsmessung zu behandeln.",
       "scope": "Evidenzkritik zu angewandter Kinesiologie; keine direkte Vollprüfung jedes Hawkins-Claims",
       "testability": "empirical",
@@ -142,13 +141,13 @@
       "uncertainty_notes": "Die Aussage ist auf Umfang und Testarten der Review begrenzt.",
       "source_refs": [
         {
-          "title": "Systematic review of the reliability of applied kinesiology assessment methods",
+          "title": "Reliability of Manual Muscle Testing in Applied Kinesiology: A Systematic Review",
           "url": "https://doi.org/10.1016/j.jmpt.2025.10.007",
           "publisher": "Journal of Manipulative and Physiological Therapeutics",
-          "publication_date": "2025-01-01",
+          "publication_date": "2025-11-14",
           "accessed_date": "2026-12-14",
           "source_type": "peer_reviewed",
-          "notes": "Die präzise bibliografische Datumsangabe ist im DOI-Datensatz zu prüfen; Inhalt nur für die dort untersuchten Testmethoden heranziehen."
+          "notes": "Soares et al., J Manipulative Physiol Ther. 2025;48(6-9):862-870. Die Untersuchung bewertet sieben Studien zu angewandter Kinesiologie und ist keine direkte Validierungsstudie der gesamten Hawkins Map of Consciousness."
         }
       ],
       "tags": [
@@ -176,7 +175,6 @@
           "title": "Sacred Monuments and Stone Circles in Palestine: A Historical, Ethnographic and Mythological Inquiry",
           "url": "https://doi.org/10.3366/hlps.2023.0316",
           "publisher": "Journal of Holy Land and Palestine Studies",
-          "publication_date": "2023-01-01",
           "accessed_date": "2026-12-14",
           "source_type": "peer_reviewed",
           "notes": "Die Studie verbindet historische, ethnografische und mythologische Untersuchung; einzelne Datums-/Seitenangaben siehe Originalartikel."
@@ -269,6 +267,36 @@
       "privacy": "public",
       "created_at": "2026-12-14T00:00:00+01:00",
       "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "model-hawkins-map",
+      "type": "MODEL",
+      "statement": "David R. Hawkins präsentiert eine „Map of Consciousness“ mit einer numerischen Skala und emotional-spirituellen Kategorien wie Angst, Mut, Liebe und Frieden.",
+      "interpretation": "Das Modell kann als Selbstreflexions- oder spirituelle Sprache betrachtet werden. Die Zahlen sind nicht als universell validierte objektive Messung von Bewusstsein oder menschlichem Wert zu verwenden.",
+      "scope": "Spiritualität und Selbstreflexion",
+      "testability": "interpretive",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Die eigene Darstellung des Urhebers dokumentiert, was das Modell behauptet; sie validiert nicht die Messmethode oder die numerische Ordnung.",
+      "source_refs": [
+        {
+          "title": "Map of Consciousness",
+          "url": "https://veritaspub.com/map-of-consciousness/",
+          "publisher": "Veritas Publishing",
+          "source_type": "primary",
+          "accessed_date": "2026-12-14",
+          "notes": "Primärquelle des Modellurhebers, keine unabhängige Validierungsstudie."
+        }
+      ],
+      "tags": [
+        "hawkins",
+        "consciousness-map",
+        "spirituality",
+        "reflection"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
     }
   ],
   "relations": [
@@ -294,13 +322,6 @@
       "rationale": "Die Energieskala benötigt eine definierte Leistungsgröße und Systemgrenze."
     },
     {
-      "id": "rel-fact-qualifies-hawkins",
-      "from": "fact-muscle-testing-review",
-      "to": "belief-pantheist-immanence",
-      "relation_type": "qualifies",
-      "rationale": "Die Evidenzkritik begrenzt keine spirituelle Überzeugung; sie verhindert nur, Hawkins-Zahlen als Messbeweis dafür zu verwenden."
-    },
-    {
       "id": "rel-legend-not-prophecy",
       "from": "legend-palestine-sacred-stones",
       "to": "open-palestin-prophecies-reference",
@@ -313,6 +334,13 @@
       "to": "prophecy-recording-rule",
       "relation_type": "qualifies",
       "rationale": "Vor inhaltlicher Interpretation muss die Quelle identifiziert werden."
+    },
+    {
+      "id": "rel-muscle-review-qualifies-hawkins-method",
+      "from": "fact-muscle-testing-review",
+      "to": "model-hawkins-map",
+      "relation_type": "qualifies",
+      "rationale": "Die Review liefert eine relevante methodische Evidenzgrenze für angewandte Muskeltests; sie ist ausdrücklich keine direkte Validierungs- oder Widerlegungsstudie der gesamten Hawkins-Skala."
     }
   ]
 }
