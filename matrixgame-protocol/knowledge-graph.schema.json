@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/knowledge-graph.schema.json",
+  "title": "Matrixgame Knowledge Graph",
+  "description": "Versioned, provenance-aware claims and relations. Spiritual beliefs, values, empirical claims, models and fiction remain distinct.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "graph_id",
+    "title",
+    "updated_at",
+    "cards",
+    "relations"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "graph_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    }
+  },
+  "$defs": {
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "statement",
+        "testability",
+        "assessment",
+        "status",
+        "privacy",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,120}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "BELIEF",
+            "VALUE",
+            "WELTSATZ",
+            "FACT",
+            "MODEL",
+            "HYPOTHESIS",
+            "FORECAST",
+            "LEGEND",
+            "PROPHECY",
+            "FICTION",
+            "OPEN"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "interpretation": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "scope": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "testability": {
+          "type": "string",
+          "enum": [
+            "empirical",
+            "normative",
+            "interpretive",
+            "fictional",
+            "forecast",
+            "undetermined"
+          ]
+        },
+        "assessment": {
+          "type": "string",
+          "enum": [
+            "not_assessed",
+            "not_applicable",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "uncertainty_notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 30
+        },
+        "counterevidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 30
+        },
+        "test_plan": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "falsification_criteria": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "time_horizon": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "source_refs": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "url",
+              "source_type"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "maxLength": 2000
+              },
+              "publisher": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "publication_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "accessed_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "source_type": {
+                "type": "string",
+                "enum": [
+                  "primary",
+                  "peer_reviewed",
+                  "official",
+                  "reference_work",
+                  "community",
+                  "other"
+                ]
+              },
+              "notes": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            }
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "maxItems": 30,
+          "uniqueItems": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "in_review",
+            "accepted",
+            "rejected",
+            "superseded"
+          ]
+        },
+        "privacy": {
+          "type": "string",
+          "enum": [
+            "public",
+            "private",
+            "restricted"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "maxItems": 20
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "BELIEF",
+                  "VALUE",
+                  "LEGEND",
+                  "PROPHECY",
+                  "FICTION"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "assessment": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "FICTION"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "testability": {
+                "const": "fictional"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "FORECAST"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "testability": {
+                "const": "forecast"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "to",
+        "relation_type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,120}$"
+        },
+        "from": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "relation_type": {
+          "type": "string",
+          "enum": [
+            "supports",
+            "contradicts",
+            "qualifies",
+            "derives_from",
+            "inspires",
+            "implements",
+            "measured_by",
+            "supersedes"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "maxItems": 30
+        }
+      }
+    }
+  }
+}
