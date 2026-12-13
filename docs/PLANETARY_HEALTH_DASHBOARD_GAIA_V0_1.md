@@ -2,9 +2,9 @@
 
 **Status:** DESIGN SPECIFICATION / RESEARCH BASELINE / POLYGLOT + MICROBIAL ECOLOGY EXTENSION  
 **Created:** 2026-12-13  
-**Related work:** [Planet Earth — Habitability and Evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md), [LIFE Quest 020 — Vision Portability, Human Collaboration & Resource Coordination](../issues/162), [Collective Improvement Protocol](../docs/COLLECTIVE_IMPROVEMENT_PROTOCOL_v0.1.md)  
+**Related work:** [Planet Earth — Habitability and Evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md), [LIFE Quest 020 — Vision Portability, Human Collaboration & Resource Coordination](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/162), [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md)  
 **Evidence labels:** FACT / MODEL / HYPOTHESIS / OPEN / FICTION  
-**Implementation status:** PLANNED — this document is not yet a working dashboard, live data feed, cross-language runtime or validated ecological model.
+**Implementation status:** PARTIAL PROTOTYPE — this branch now includes a Python dryland-biocrust micro-model, a shared JSON run schema, an allow-listed LUMINI parameter bridge, and a standalone read-only HTML Canvas viewer. It is not a live Java/Python runtime, calibrated ecological forecast, field-validated model or operational planetary dashboard.
 
 > **Guiding idea:** Observe the living Earth carefully, understand its feedbacks, and help people and tools cooperate to protect the conditions that allow life to thrive.
 
@@ -366,6 +366,24 @@ Colab is useful for Python notebooks, data science, model training and GPU exper
 6. **Optional Colab notebook:** run the Python experiment in a notebook and export the same result format.
 
 This sequence creates useful standalone pieces before introducing a complex live bridge.
+
+### 12.7 Implemented prototype slice — 13 December 2026
+
+The current PR branch contains the first runnable vertical slice:
+
+- `gaia_microcosm`: pure-Python daily microcosm model for a dryland biocrust, with seeded rainfall variation and explicit water / carbon pools.
+- `examples/gaia/biocrust_parameters.lumini`: two dimensionless parameters compiled through the existing safe LUMINI `formula.scalar` engine. Only named, bounded outputs are accepted by the Python adapter; arbitrary Python or shell code is not executed.
+- `matrixgame-protocol/gaia-microcosm-run.schema.json`: versioned JSON output contract for run metadata, units, snapshots and balance checks.
+- `tests/test_gaia_microcosm.py`: reproducibility, mass-balance, water-capacity, LUMINI-parameter and input-boundary checks.
+- `web/gaia-canvas/index.html`: standalone browser viewer with JSON file import, pan, zoom, timeline playback, snapshot inspector and carbon / water history. The canvas is read-only and contains no external JavaScript dependency.
+- `examples/gaia/README.md`: local and optional Colab quick start.
+
+**Current verification boundary:** the local six-test run used a temporary test double for the LUMINI module because the repository compiler was not installed in the local scratch workspace. The real LUMINI API has been inspected in the repository; the branch CI must verify the end-to-end import and runtime integration. The code has also been checked with Python bytecode compilation. Do not treat either check as scientific validation.
+
+**Not yet implemented:** Java snapshot export/import, live JSONL or HTTP/WebSocket communication, field-data ingestion, browser editing, Colab notebook, nitrogen/phosphorus/oxygen-pore models, species-level biodiversity and parameter calibration. The existing Java simulator and build configuration remain unchanged. The Java adapter should be designed against the real Living Biosphere implementation after PR #240 is reviewed or integrated.
+
+The HTML viewer's embedded preview is illustrative. For model output, run the Python CLI and load the resulting JSON file. The viewer does not update or control the simulation.
+
 
 ## 13. Microbial ecology: a living surface beneath and alongside forests
 
