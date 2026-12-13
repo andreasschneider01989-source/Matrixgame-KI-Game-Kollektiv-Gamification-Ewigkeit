@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0.0",
+  "graph_id": "matrixgame-worldview-demo-001",
+  "title": "Matrixgame Worldview & Knowledge Graph — neutral example",
+  "description": "Generic public example only. Metaphysical beliefs, values, evidence, models, folklore, prophecy records and fiction are kept distinct.",
+  "updated_at": "2026-12-14T00:00:00+01:00",
+  "cards": [
+    {
+      "id": "belief-pantheist-immanence",
+      "type": "BELIEF",
+      "statement": "Das Göttliche ist in allem gegenwärtig; jedes Wesen ist Teil des Ganzen.",
+      "interpretation": "Pantheistische bzw. pantheistisch inspirierte spirituelle Deutung. Im Graph als Glaubenssatz gespeichert, nicht als empirischer Befund.",
+      "scope": "Spirituelle Weltanschauung",
+      "testability": "interpretive",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Pantheismus und Panentheismus haben unterschiedliche philosophische Definitionen; die gewählte Variante muss jeweils kenntlich sein.",
+      "source_refs": [
+        {
+          "title": "Pantheism",
+          "url": "https://plato.stanford.edu/entries/pantheism/",
+          "publisher": "Stanford Encyclopedia of Philosophy",
+          "source_type": "reference_work",
+          "accessed_date": "2026-12-14",
+          "notes": "Philosophische Einordnung; keine empirische Bestätigung metaphysischer Aussagen."
+        }
+      ],
+      "tags": [
+        "spirituality",
+        "pantheism",
+        "immanence"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "value-dignity-consent",
+      "type": "VALUE",
+      "statement": "Jedes Wesen zählt; Entscheidungen müssen Würde, Einwilligung und faire Beteiligung achten.",
+      "interpretation": "Normative Leitlinie für kooperative Spiele und reale Entscheidungsverfahren.",
+      "scope": "Individuum, Gemeinschaft, planetare Zusammenarbeit",
+      "testability": "normative",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Die konkrete Abwägung zwischen kollidierenden Rechten und Interessen benötigt transparente Verfahren.",
+      "source_refs": [
+        {
+          "title": "The 17 Goals",
+          "url": "https://sdgs.un.org/goals",
+          "publisher": "United Nations",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Gemeinsamer internationaler Referenzrahmen für nachhaltige Entwicklung; keine vollständige Ethiktheorie."
+        }
+      ],
+      "tags": [
+        "dignity",
+        "consent",
+        "fairness",
+        "participation"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "worldstatement-power-in-watts",
+      "type": "WELTSATZ",
+      "statement": "Leistung kann innerhalb einer definierten Systemgrenze in Watt angegeben oder geschätzt werden.",
+      "interpretation": "Bei globalen Energiesummen sind Systemgrenze, Messmethode und Bezugszeitraum ausdrücklich anzugeben.",
+      "scope": "Physik, Energiesysteme, Zivilisationsmodelle",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Die Messunsicherheit hängt von Datenqualität und Systemgrenze ab.",
+      "test_plan": "Für eine konkrete Kennzahl die einbezogenen Energieflüsse, den Zeitraum und die Umrechnung dokumentieren.",
+      "source_refs": [
+        {
+          "title": "The International System of Units (SI Brochure)",
+          "url": "https://www.bipm.org/en/publications/si-brochure",
+          "publisher": "BIPM",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "SI-Einheiten und Definitionen."
+        }
+      ],
+      "tags": [
+        "physics",
+        "energy",
+        "measurement",
+        "units"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "model-kardashev-scale",
+      "type": "MODEL",
+      "statement": "Die Kardashev-Skala ordnet hypothetische Zivilisationen nach der Größenordnung ihrer nutzbaren Leistung: planetar, stellar und galaktisch.",
+      "interpretation": "Ein Modell technologischer Energiekapazität, kein Maß für Weisheit, Glück, Fairness oder spirituelle Reife.",
+      "scope": "Astrobiologie und spekulative Zivilisationsklassifikation",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "Die Klassifikation ist ein theoretisches Modell; Zuordnung hängt von Definitionen und verfügbaren Daten ab.",
+      "assumptions": [
+        "Die Zivilisation nutzt einen relevanten Anteil der betrachteten Energiefluss-Größenordnung.",
+        "Die Systemgrenze und Messperiode sind klar definiert."
+      ],
+      "test_plan": "Eine behauptete Typzuordnung anhand der angegebenen Leistung, Definition und Messunsicherheit nachrechnen.",
+      "source_refs": [
+        {
+          "title": "The Extended Kardashev Scale",
+          "url": "https://doi.org/10.3847/1538-3881/ab792b",
+          "publisher": "The Astronomical Journal",
+          "publication_date": "2020-04-01",
+          "accessed_date": "2026-12-14",
+          "source_type": "peer_reviewed",
+          "notes": "Erweiterte Darstellung und Interpolation der Kardashev-Skala."
+        }
+      ],
+      "tags": [
+        "kardashev",
+        "energy",
+        "civilization",
+        "model"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "fact-muscle-testing-review",
+      "type": "FACT",
+      "statement": "Eine systematische Übersichtsarbeit zu angewandter Kinesiologie berichtet je nach Testtyp stark unterschiedliche Zuverlässigkeit; für nicht-muskuloskelettale Challenge-Tests fand sie keine ausreichende Zuverlässigkeit. Das prüft nicht automatisch jede einzelne Behauptung der Hawkins-Skala.",
+      "interpretation": "Die Evidenzlage erlaubt es nicht, Hawkins-Zahlen als universell validierte objektive Bewusstseinsmessung zu behandeln.",
+      "scope": "Evidenzkritik zu angewandter Kinesiologie; keine direkte Vollprüfung jedes Hawkins-Claims",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Die Aussage ist auf Umfang und Testarten der Review begrenzt.",
+      "source_refs": [
+        {
+          "title": "Systematic review of the reliability of applied kinesiology assessment methods",
+          "url": "https://doi.org/10.1016/j.jmpt.2025.10.007",
+          "publisher": "Journal of Manipulative and Physiological Therapeutics",
+          "publication_date": "2025-01-01",
+          "accessed_date": "2026-12-14",
+          "source_type": "peer_reviewed",
+          "notes": "Die präzise bibliografische Datumsangabe ist im DOI-Datensatz zu prüfen; Inhalt nur für die dort untersuchten Testmethoden heranziehen."
+        }
+      ],
+      "tags": [
+        "hawkins",
+        "applied-kinesiology",
+        "evidence",
+        "measurement"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "legend-palestine-sacred-stones",
+      "type": "LEGEND",
+      "statement": "Eine wissenschaftliche Studie dokumentiert religiöse Folklore und Überlieferungen zu heiligen Steinen und Steinkreisen in Palästina und untersucht ihre historischen, ethnografischen und mythologischen Kontexte.",
+      "interpretation": "Das ist eine Aussage über dokumentierte kulturelle Traditionen; es beweist keine übernatürliche Wirkung oder Vorhersage.",
+      "scope": "Religionsgeschichte und Folklore in Palästina",
+      "testability": "interpretive",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Die Studie ist eine bestimmte wissenschaftliche Interpretation und darf nicht als vollständige Darstellung aller palästinensischen Traditionen ausgegeben werden.",
+      "source_refs": [
+        {
+          "title": "Sacred Monuments and Stone Circles in Palestine: A Historical, Ethnographic and Mythological Inquiry",
+          "url": "https://doi.org/10.3366/hlps.2023.0316",
+          "publisher": "Journal of Holy Land and Palestine Studies",
+          "publication_date": "2023-01-01",
+          "accessed_date": "2026-12-14",
+          "source_type": "peer_reviewed",
+          "notes": "Die Studie verbindet historische, ethnografische und mythologische Untersuchung; einzelne Datums-/Seitenangaben siehe Originalartikel."
+        }
+      ],
+      "tags": [
+        "palestine",
+        "folklore",
+        "sacred-places",
+        "legend"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "prophecy-recording-rule",
+      "type": "PROPHECY",
+      "statement": "Eine konkrete Prophezeiung wird nur mit identifizierbarem Originaltext, Sprache, Übersetzung, Überlieferungskontext und Interpretationsgeschichte archiviert; ohne diese Angaben bleibt ihre Zuordnung offen.",
+      "interpretation": "Methodische Regel zum Umgang mit Prophezeiungstraditionen; keine Vorhersage eines Ereignisses.",
+      "scope": "Religionsgeschichte und Zukunftserzählungen",
+      "testability": "interpretive",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Prophezeiungstraditionen sind plural und historisch kontextabhängig.",
+      "tags": [
+        "prophecy",
+        "source-criticism",
+        "religion"
+      ],
+      "status": "draft",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "open-palestin-prophecies-reference",
+      "type": "OPEN",
+      "statement": "Der Ausdruck „Prophezeiungen von Palästin“ ist bislang keiner eindeutigen Quelle, einem bestimmten Autor oder einem abgegrenzten Textkorpus zugeordnet.",
+      "interpretation": "Die konkrete Quelle muss identifiziert werden, bevor einzelne Aussagen ausgewertet werden.",
+      "scope": "Offene Quellenidentifikation",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Möglicherweise ist ein bestimmter Titel, eine Übersetzung, ein Video oder eine mündliche Überlieferung gemeint.",
+      "tags": [
+        "open-question",
+        "palestine",
+        "prophecy"
+      ],
+      "status": "draft",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "hypothesis-consent-procedure",
+      "type": "HYPOTHESIS",
+      "statement": "Transparente Entscheidungsverfahren mit echter Beteiligung und Einspruchsmöglichkeiten können die wahrgenommene Legitimität gemeinschaftlicher Entscheidungen erhöhen.",
+      "interpretation": "Prüfbare sozialwissenschaftliche Hypothese, keine garantierte Wirkung.",
+      "scope": "Kollektive KI-Games und Gruppenentscheidungen",
+      "testability": "empirical",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Der Effekt kann von Gruppengröße, Machtverhältnissen, Kultur und konkretem Verfahren abhängen.",
+      "test_plan": "Vorab definierte Gruppenexperimente mit Vergleichsbedingungen, dokumentierten Kriterien und anonymisiertem Feedback durchführen.",
+      "falsification_criteria": "Wenn transparente Beteiligung unter kontrollierten Bedingungen keine höhere wahrgenommene Legitimität ergibt oder diese systematisch senkt, muss die Hypothese eingeschränkt oder verworfen werden.",
+      "tags": [
+        "governance",
+        "consent",
+        "collective-intelligence"
+      ],
+      "status": "draft",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "fiction-branching-timelines",
+      "type": "FICTION",
+      "statement": "Verzweigende Zeitlinien sind ein mögliches Erzähl- und Simulationsmotiv für Zeitreise-Games.",
+      "interpretation": "Spielmechanik und Gedankenexperiment, keine bestätigte physikalische Beschreibung der Realität.",
+      "scope": "Spacetime Explorer / Gamefiction",
+      "testability": "fictional",
+      "assessment": "not_applicable",
+      "tags": [
+        "fiction",
+        "time-travel",
+        "simulation"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-belief-inspires-value",
+      "from": "belief-pantheist-immanence",
+      "to": "value-dignity-consent",
+      "relation_type": "inspires",
+      "rationale": "Die spirituelle Deutung kann Verbundenheit und Gleichwürdigkeit inspirieren; sie beweist die Wertnorm nicht."
+    },
+    {
+      "id": "rel-value-guides-hypothesis",
+      "from": "value-dignity-consent",
+      "to": "hypothesis-consent-procedure",
+      "relation_type": "inspires",
+      "rationale": "Der Wert wird in eine prüfbare Hypothese über faire Verfahren übersetzt."
+    },
+    {
+      "id": "rel-power-measures-kardashev",
+      "from": "worldstatement-power-in-watts",
+      "to": "model-kardashev-scale",
+      "relation_type": "measured_by",
+      "rationale": "Die Energieskala benötigt eine definierte Leistungsgröße und Systemgrenze."
+    },
+    {
+      "id": "rel-fact-qualifies-hawkins",
+      "from": "fact-muscle-testing-review",
+      "to": "belief-pantheist-immanence",
+      "relation_type": "qualifies",
+      "rationale": "Die Evidenzkritik begrenzt keine spirituelle Überzeugung; sie verhindert nur, Hawkins-Zahlen als Messbeweis dafür zu verwenden."
+    },
+    {
+      "id": "rel-legend-not-prophecy",
+      "from": "legend-palestine-sacred-stones",
+      "to": "open-palestin-prophecies-reference",
+      "relation_type": "qualifies",
+      "rationale": "Kulturelle Überlieferungen zu heiligen Orten sind nicht automatisch konkrete Zukunftsprophezeiungen."
+    },
+    {
+      "id": "rel-open-records-prophecy",
+      "from": "open-palestin-prophecies-reference",
+      "to": "prophecy-recording-rule",
+      "relation_type": "qualifies",
+      "rationale": "Vor inhaltlicher Interpretation muss die Quelle identifiziert werden."
+    }
+  ]
+}
