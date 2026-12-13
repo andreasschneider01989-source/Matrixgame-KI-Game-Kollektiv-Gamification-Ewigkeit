@@ -6,6 +6,8 @@ This folder contains the first portable interface for Matrixgame and Collective 
 
 - `UNIVERSAL_COLLECTIVE_GAME_PROMPT.md` – reusable prompt for starting a new game session.
 - `game-state.schema.json` – JSON Schema contract for shared game state.
+- `knowledge-graph.schema.json` – versioned JSON Schema for claims, source provenance and semantic relations; separates belief, value, world statement, fact, model, hypothesis, forecast, legend, prophecy, fiction and open questions.
+- `knowledge-graph.example.json` – generic public example showing a small evidence-aware worldview graph; no personal data.
 - `game-state.example.json` – example state that clients and AI agents can load.
 - `engine.js` – deterministic JavaScript functions for validating state, calculating a transparent game indicator, and applying basic state changes.
 
