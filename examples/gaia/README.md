@@ -16,6 +16,8 @@ pytest -q tests/test_gaia_microcosm.py
 
 Open `web/gaia-canvas/index.html` in a browser. Use **JSON-Lauf laden** and select `build/gaia/biocrust_run.json`. The viewer is read-only: it does not change model state.
 
+A four-day sample output is included at `examples/gaia/biocrust_run_demo.json`; it can be loaded directly without running Python first.
+
 ## Colab
 
 The same code can run in Google Colab after cloning the public repository and running the commands above. Colab is an optional notebook environment; GitHub remains the canonical source and a Colab session is not a permanent server.
