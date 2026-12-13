@@ -4,7 +4,7 @@
 **Created:** 2026-12-13  
 **Related work:** [Planet Earth — Habitability and Evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md), [LIFE Quest 020 — Vision Portability, Human Collaboration & Resource Coordination](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/162), [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md)  
 **Evidence labels:** FACT / MODEL / HYPOTHESIS / OPEN / FICTION  
-**Implementation status:** PARTIAL PROTOTYPE — this branch now includes a Python dryland-biocrust micro-model, a shared JSON run schema, an allow-listed LUMINI parameter bridge, and a standalone read-only HTML Canvas viewer. It is not a live Java/Python runtime, calibrated ecological forecast, field-validated model or operational planetary dashboard.
+**Implementation status:** PARTIAL PROTOTYPE — this branch now includes a Python dryland-biocrust micro-model, a spatial 2D ecosystem model, versioned JSON contracts, an allow-listed LUMINI parameter bridge, and a browser Canvas viewer with spatial layers, scenario comparisons and separate satellite/photo references. It is not a live Java/Python runtime, calibrated ecological forecast, field-validated model or operational planetary dashboard.
 
 > **Guiding idea:** Observe the living Earth carefully, understand its feedbacks, and help people and tools cooperate to protect the conditions that allow life to thrive.
 
@@ -383,6 +383,22 @@ The current PR branch contains the first runnable vertical slice:
 **Not yet implemented:** Java snapshot export/import, live JSONL or HTTP/WebSocket communication, field-data ingestion, browser editing, Colab notebook, nitrogen/phosphorus/oxygen-pore models, species-level biodiversity and parameter calibration. The existing Java simulator and build configuration remain unchanged. The Java adapter should be designed against the real Living Biosphere implementation after PR #240 is reviewed or integrated.
 
 The HTML viewer's embedded preview is illustrative. For model output, run the Python CLI and load the resulting JSON file. The viewer does not update or control the simulation.
+
+### 12.8 Spatial World Lab v0.1 — 13 December 2026
+
+A second, spatial vertical slice now complements the scalar biocrust microcosm:
+
+- Grid: seeded synthetic savanna–woodland–wetland mosaic with fixed habitat classes, relative elevation and a meandering water channel.
+- Hydrology: rainfall input, soil-water storage, surface water, downhill neighbour routing, infiltration, surface/soil evaporation, transpiration and boundary runoff.
+- Carbon: grass, shrub, tree, fungal, litter and soil-carbon pools, with photosynthesis, respiration, mortality and decomposition transfers.
+- Evolution: local frequency of two simplified plant strategies (drought-adapted vs. faster growth under moist conditions), with selection, low mutation and weak neighbour mixing.
+- Other overlays: fungal biomass/connectivity proxy, a dimensionless nutrient availability proxy, elevation and habitat types.
+- Scenarios: baseline, drought and wetter variants from the same initial grid/seed.
+- Browser: timeline playback, pan/zoom, layer selector, flow arrows/particles, cell inspector, separate metric trajectories, scenario comparisons, local photo import and NASA GIBS/MODIS reference imagery.
+- Tests: deterministic repeatability, water and carbon conservation, habitat mix, field completeness and scenario separation; Node tests validate the browser data contract and its core helpers.
+
+**Interpretation boundaries:** water and carbon are conserved within the model's declared compartments and outputs. The nutrient index is a heuristic proxy, not a nitrogen/phosphorus budget. The evolution field is an explicitly simplified two-strategy selection model, not genome-resolved evolution. The map is synthetic and not georeferenced. Satellite images and user-added photos are displayed separately and are not assumed to be observations of the modelled grid. Scientific and field validation remain NOT_PERFORMED.
+
 
 
 ## 13. Microbial ecology: a living surface beneath and alongside forests
