@@ -347,6 +347,118 @@ Naloxon kehrt die opioidbedingte Atemdepression vorübergehend um. Da die Wirkun
 
 ---
 
+### 7.9 Amphetamin („Speed“): Streckmittel, Syntheseverunreinigungen und Gesundheitsrisiken
+
+Amphetamin muss von Methamphetamin (Crystal Meth) und von anderen synthetischen Stimulanzien unterschieden werden. Die Markt- und Laborberichte führen diese Stoffe getrennt. „Speed“ ist auf dem illegalen Markt meist ein Pulver oder eine Paste; Zusammensetzung und Wirkstoffgehalt können stark schwanken.
+
+#### Was wurde in Deutschland 2024 gefunden?
+
+Der deutsche REITOX-Bericht 2025 (Datenjahr 2024) nennt:
+- 3.737 Datensätze zu pulverförmigem Amphetamin.
+- Mittlerer Wirkstoffgehalt: 11,8 % Amphetamin-Base; der Median für die übliche Salzform Amphetamin-Sulfat wird mit 16,1 % angegeben.
+- Mehr als 77 % der untersuchten Pulverproben lagen unter 20 % Amphetamin-Base.
+- Für die Streckmittelauswertung wurden 3.494 Datensätze herangezogen.
+- Als pharmakologisch aktiver Zusatzstoff dominierte Koffein mit rund 99 % Häufigkeit.
+- Als Verschnittstoffe wurden Lactose mit 5 % und Phenethylamin mit 6 % am häufigsten genannt.
+
+**Methodische Vorsicht:** Diese Prozentwerte beziehen sich auf die Datensätze, für die Streckmittel gemeldet wurden. Der Bericht weist nur Stoffe ab einer Häufigkeit von 1 % aus. Mehrere Stoffe können in derselben Probe vorkommen. Es handelt sich vor allem um forensisch untersuchte Sicherstellungen, nicht um eine repräsentative Zufallsstichprobe aller auf der Straße gehandelten Portionen. Die Werte sagen daher nicht voraus, was in einer konkreten Probe enthalten ist.
+
+#### Was können diese Beigaben sein?
+
+**Koffein – häufigster pharmakologisch aktiver Zusatz**
+- Koffein ist kein neutraler Füllstoff, sondern ein eigenständig wirksames Stimulans.
+- Es kann hinzugefügt werden, um Pulver zu strecken und zugleich eine stimulierende Wirkung zu erzeugen oder den subjektiven Eindruck der Ware zu verändern.
+- Zusammen mit Amphetamin kann es die gesamte stimulierende Belastung verstärken: Herzrasen, Blutdruckanstieg, innere Unruhe, Angst, Schlaflosigkeit und Überhitzung werden wahrscheinlicher.
+- Bei hoher Gesamtbelastung können Herzrhythmusstörungen, Krampfanfälle oder schwere psychische Symptome auftreten.
+- Koffein hebt die Amphetaminwirkung nicht zuverlässig auf und ist kein Gegenmittel.
+
+**Lactose, Zucker und andere Füllstoffe**
+- Lactose und verschiedene Zucker können als preisgünstige, pharmakologisch weitgehend inaktive Masse beigemischt werden, um das Volumen und damit die verkaufte Menge zu erhöhen.
+- Lactose ist bei den meisten Menschen kein akutes systemisches Gift. Bei entsprechender Unverträglichkeit kann sie Magen-Darm-Beschwerden verursachen.
+- Pulverförmige Fremdstoffe können bei Kontakt mit Nasen- und Atemwegsschleimhäuten reizen. Unbekannte unlösliche Partikel sind nicht allein deshalb harmlos, weil sie keine psychoaktive Wirkung haben.
+- Die analytische Erfassung solcher Stoffe ist methodenabhängig; ein nicht nachgewiesener Füllstoff ist nicht automatisch ausgeschlossen.
+
+**Kreatin**
+- Die EUDA nennt Kreatin als gelegentlich nachgewiesenen Füllstoff in europäischen Amphetaminproben.
+- Kreatin ist aus Nahrungsergänzungsprodukten bekannt und bei üblicher Verwendung nicht mit Amphetamin vergleichbar. In einer illegalen Mischung sind Identität, Reinheit und Menge jedoch nicht verlässlich kontrolliert.
+- Der Nachweis von Kreatin bedeutet nicht, dass die Probe frei von anderen Verunreinigungen ist.
+
+**Phenethylamin**
+- Phenethylamin wurde im deutschen REITOX-Datensatz mit 6 % unter den Verschnittstoffen aufgeführt. Der Bericht ordnet Stoffe, deren pharmakologische Aktivität nicht bekannt ist, dieser Gruppe zu.
+- Phenethylamin ist eine körpereigene biogene Spurenamin-Verbindung und zugleich eine chemische Verwandtschaftsgruppe vieler psychoaktiver Substanzen. Der bloße Nachweis macht es nicht automatisch zu einem hochtoxischen Gift.
+- In einer illegalen Zubereitung sind Konzentration, Reinheit und Begleitstoffe aber unbekannt. Die Daten erlauben keine verlässliche Risikoberechnung für eine einzelne Probe.
+- Wichtig ist außerdem die Unterscheidung zwischen Phenethylamin und DPIA: Das sind verschiedene Substanzen.
+
+**DPIA – eine beschriebene Syntheseverunreinigung**
+- Berliner Drug-Checking-Warnungen dokumentierten 2026 Amphetaminproben mit DPIA. In einer Probe vom 29. September 2026 wurde DPIA ohne Mengenbestimmung gemeldet; am 12. Oktober 2026 wurde eine andere Probe mit 10,0 % Amphetamin-Sulfat, 57,9 % Koffein und unlöslichen Bestandteilen veröffentlicht.
+- DPIA wird vom Berliner Drug-Checking-Projekt als mögliches Nebenprodukt bestimmter illegaler Herstellungswege beschrieben, das bei unzureichender Reinigung in einer Zubereitung verbleiben kann. Hier wird bewusst keine Herstellungsanleitung wiedergegeben.
+- Die toxikologischen Daten zu DPIA sind begrenzt. Hinweise auf zentralnervöse Wirkungen stammen teilweise aus Tier- und Laboruntersuchungen. Eine sichere gesundheitliche Bewertung für Menschen ist daraus nicht möglich.
+- DPIA ist deshalb als **unbekannte bzw. unzureichend charakterisierte Syntheseverunreinigung** zu klassifizieren, nicht als etabliertes, gut untersuchtes Streckmittel.
+
+**Weitere psychoaktive Beimengungen und Verwechslungen**
+- Bei europäischen Drug-Checking-Diensten enthielten im ersten Halbjahr 2024 etwa 60 % der untersuchten Amphetaminproben einen psychoaktiven Zusatzstoff. Koffein wurde in 57 % der Proben gefunden. In rund 5 % wurden andere Stimulanzien – darunter MDMA, Kokain oder Cathinone – nachgewiesen; Halluzinogene lagen unter 1 %.
+- Diese Drug-Checking-Daten sind ausdrücklich nicht repräsentativ für alle nationalen Märkte. Sie zeigen aber, dass falsch deklarierte oder gemischte Produkte vorkommen.
+- Ein anderes Stimulans kann eine andere Wirkungsdauer und ein anderes Nebenwirkungsprofil haben. Ein solcher Befund ist nicht bloß eine Frage der Reinheit, sondern kann die Art der Exposition verändern.
+
+**Nicht näher identifizierte Syntheserückstände**
+- Illegale chemische Herstellung kann neben dem gewünschten Wirkstoff Nebenprodukte, Zwischenprodukte und Rückstände von Ausgangs- oder Hilfsstoffen hinterlassen. Welche davon vorkommen, hängt von der jeweiligen Herstellung und Reinigung ab.
+- Forensische Fachliteratur beschreibt, dass Verunreinigungsprofile aus Nebenprodukten und Zwischenprodukten bestehen können. Das ist ein analytischer Hinweis auf die konkrete Probe, aber keine Grundlage, für jede Amphetaminprobe dieselben Rückstände zu behaupten.
+- Rückstände von Lösungsmitteln, Reagenzien oder anderen Prozesschemikalien sind daher als mögliche, chargenabhängige Kontaminationsklasse zu führen. Ihre Anwesenheit muss analytisch nachgewiesen werden; sie darf nicht aus dem bloßen Vorliegen von Amphetamin abgeleitet werden.
+
+#### Warum wird etwas beigemischt?
+
+Vier unterschiedliche Ursachen sollten im Datenmodell getrennt werden:
+
+1. **Ökonomisches Strecken:** preisgünstige Masse erhöht das Volumen und kann die Gewinnspanne erhöhen.
+2. **Wirkungsmanipulation:** ein aktiver Zusatzstoff wie Koffein verändert den stimulierenden Eindruck, ohne dass der Käufer seine genaue Dosis kennt.
+3. **Fehlende oder unzureichende Reinigung:** Nebenprodukte und Prozessrückstände bleiben unbeabsichtigt im Endprodukt.
+4. **Verwechslung, Kreuzkontamination oder falsche Deklaration:** andere Wirkstoffe gelangen durch gemeinsame Lieferketten, Verarbeitung oder irreführende Kennzeichnung in die Probe.
+
+Diese Ursachen sind keine Rechtfertigung und keine Garantie für eine bestimmte Zusammensetzung. Sie erklären nur, warum ein Schwarzmarktprodukt von einer kontrollierten Arzneimittelqualität abweichen kann.
+
+#### Gesundheitsrisiken – Wirkstoff und Mischung getrennt bewerten
+
+**Amphetamin selbst** kann Puls und Blutdruck erhöhen, Müdigkeit und Appetit unterdrücken und Schlaf verhindern. Akute Überdosierung kann zu starker Unruhe, Verwirrung, Paranoia, Psychose, Herz-Kreislauf-Komplikationen und Krampfanfällen führen. Wiederholter oder hoch dosierter Konsum ist unter anderem mit Schlafmangel, Gewichtsverlust, Erschöpfung, Angst, Depression und Abhängigkeit verbunden.
+
+**Die Mischung** kann zusätzliche oder verstärkte Risiken bringen:
+- Koffein plus Amphetamin: zusätzliche Stimulation und Belastung des Herz-Kreislauf-Systems.
+- Mehrere Stimulanzien: unvorhersehbare Gesamtwirkung, stärkere Unruhe, Überhitzung und mögliche Herzrhythmusstörungen.
+- Unbekannte Syntheseverunreinigungen: toxikologische Wirkung und Dosis können unbekannt sein.
+- Unlösliche Partikel: Reizung und mögliche lokale Schädigung von Schleimhäuten und Atemwegen.
+- Unbekannter Wirkstoffgehalt: die aufgenommene Amphetaminmenge lässt sich nicht zuverlässig aus Aussehen, Preis oder einer früheren Erfahrung ableiten.
+
+Mischkonsum mit weiteren Stimulanzien, bestimmten Medikamenten oder anderen psychoaktiven Stoffen kann Risiken zusätzlich verändern. Besonders riskant sind längere Schlaflosigkeit, Überhitzung, starke körperliche Belastung und fehlende medizinische Hilfe.
+
+#### Akute Warnzeichen
+
+Bei Brustschmerz, Atemnot, Krampfanfällen, Kollaps, starker Überhitzung, schwerer Verwirrtheit, extremer Agitation oder Bewusstseinsstörung ist sofort der Rettungsdienst unter 112 zu alarmieren. Eine solche Situation ist kein Fall für Abwarten oder Selbstbehandlung.
+
+#### Einordnung für das Gaia-Guardian-Datenmodell
+
+Amphetaminproben sollen nicht nur als Wirkstoff plus Füllstoff dargestellt werden. Ein Datensatz benötigt getrennte Felder für:
+
+- identifizierter Hauptwirkstoff und gemessene Konzentration;
+- pharmakologisch aktive Zusatzstoffe;
+- pharmakologisch inaktive oder unklare Verschnittstoffe;
+- bekannte Syntheseverunreinigungen;
+- unbekannte / nicht identifizierte Peaks oder Partikel;
+- analytische Methode, Nachweisgrenze und Messunsicherheit;
+- Herkunft des Datensatzes (Drug Checking, Sicherstellung, klinischer Fallbericht);
+- Datum, Region und Stichprobenart;
+- toxikologische Evidenzklasse;
+- bekannte, vermutete oder nicht bewertbare Gesundheitswirkung.
+
+**Wichtig:** Ein nicht untersuchter Stoff darf nicht als „nicht vorhanden“ codiert werden. Ein unbekannter Peak erhält den Zustand UNKNOWN, bis eine geeignete Analyse vorliegt.
+
+#### Quellen
+- Deutscher REITOX-Bericht 2025, Datenjahr 2024, Workbook Drogenmärkte & Kriminalität, S. 12–13: https://www.dhs.de/fileadmin/user_upload/pdf/Unsere_Arbeit/REITOX_BERICHT_2025_DE_WB_08_Drogenmaerkte_Kriminalitaet.pdf
+- EUDA, EU Drug Market: Amphetamine – Prices and purities / Adulterants: https://www.euda.europa.eu/publications/eu-drug-markets/amphetamine/prices-and-purities_en
+- EUDA, European Drug Report 2025 – Synthetic stimulants: https://www.euda.europa.eu/publications/european-drug-report/2025/synthetic-stimulants_en
+- EUDA, Amphetamine – Effects, risks and harms of use: https://www.euda.europa.eu/publications/eu-drug-markets/amphetamine/effects-risks-harms-of-use_en
+- Drug Checking Berlin, aktuelle Warnungen (Beispiele von 2026, darunter DPIA und eine Probe mit unlöslichen Bestandteilen): https://drugchecking.berlin/aktuelle-warnungen
+- Noggle et al. (1985), Contaminants in clandestine preparation of amphetamine and methamphetamine: https://pubmed.ncbi.nlm.nih.gov/4086445/
+- Stojanovska et al. (2013), Review of impurity profiling and synthetic routes of amphetamine-type substances: https://doi.org/10.1016/j.forsciint.2012.10.040
+
 ## 8. Verbindung zur Gaia-Simulation
 
 ### 8.1 Neue Architektur: Guardian Layer
