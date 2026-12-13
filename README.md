@@ -107,6 +107,28 @@ A working, deliberately limited compiler is now available in `lumini_compiler/`.
 
 Quick start: `python -m pip install -e .`, then `lumini check examples/lumini/earth_surface_gravity.lumini` and `lumini run examples/lumini/earth_surface_gravity.lumini`.
 
+
+## Gaia Commons — first executable ecological micro-model
+
+A small Python prototype now connects the existing LUMINI formula compiler to a versioned JSON result and a standalone browser canvas. It is a dryland-biocrust learning model, not a calibrated forecast or complete biosphere simulator.
+
+- [Gaia Commons specification, ecology research and architecture](docs/PLANETARY_HEALTH_DASHBOARD_GAIA_V0_1.md)
+- [Python model package](gaia_microcosm/README.md)
+- [Run instructions](examples/gaia/README.md)
+- [Versioned run schema](matrixgame-protocol/gaia-microcosm-run.schema.json)
+- [Browser Infinite Canvas viewer](web/gaia-canvas/index.html)
+
+Quick start:
+```bash
+python -m pip install -e .
+python -m lumini_compiler check examples/gaia/biocrust_parameters.lumini
+python -m gaia_microcosm --days 28 --seed 42 --lumini-parameters examples/gaia/biocrust_parameters.lumini --output build/gaia/biocrust_run.json
+pytest -q tests/test_gaia_microcosm.py
+```
+
+Open `web/gaia-canvas/index.html`, choose **JSON-Lauf laden**, and load the generated run file. Google Colab is optional; the same source remains in GitHub.
+
+
 ## LUMINI Idea Inbox, compiler filters and multilingual interoperability — 11 November 2026
 
 A specification for preserving raw ideas, tracing transparent compiler filters, separating evidence from models and hypotheses, proposing causal graphs, routing ideas into quests or code modules, and translating a shared semantic model into multiple natural languages and programming targets. Includes multi-LLM proposal/review roles, privacy and provenance rules, and a staged Java MVP. This is a design, not an implemented compiler.
