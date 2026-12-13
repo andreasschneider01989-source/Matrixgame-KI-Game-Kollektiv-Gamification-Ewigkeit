@@ -459,6 +459,84 @@ Amphetaminproben sollen nicht nur als Wirkstoff plus Füllstoff dargestellt werd
 - Noggle et al. (1985), Contaminants in clandestine preparation of amphetamine and methamphetamine: https://pubmed.ncbi.nlm.nih.gov/4086445/
 - Stojanovska et al. (2013), Review of impurity profiling and synthetic routes of amphetamine-type substances: https://doi.org/10.1016/j.forsciint.2012.10.040
 
+### 7.10 Lösungsmittel in feuchtem Amphetamin („Paste“): Was ist belegt?
+
+Die Erinnerung an einen Hinweis, Amphetamin-Paste könne ein giftiges Lösungsmittel enthalten, ist durch Drug-Checking-Quellen nachvollziehbar. Wichtig ist jedoch die Unterscheidung zwischen einer dokumentierten Möglichkeit, einer konkreten positiven Laborprobe und der Häufigkeit im gesamten Straßenmarkt.
+
+#### Was die Quellen beschreiben
+
+**Zürcher Drug-Checking-Auswertung 2020**
+- Das Drug Information Center (DIZ) Zürich untersuchte 164 als Amphetamin deklarierte Proben; die veröffentlichten Ergebnisse sind ausdrücklich nicht repräsentativ für den gesamten Markt.
+- Die Auswertung beschreibt, dass vermeintliche Amphetamin-Pasten häufig keine besonders reine, hochkonzentrierte Amphetaminform sind, sondern angefeuchtete Mischungen aus Amphetaminsalz und Koffein sein können.
+- Als mögliche Flüssigkeiten nennt der Bericht Phenylaceton und Isopropylalkohol; außerdem wird Phenylacetonitril im Zusammenhang mit Lösungsmittel-Beispielen erwähnt.
+- Die Quelle weist auf mögliche Reizung und längerfristige Schädigung der Nasenschleimhaut bei nasalem Kontakt mit solchen verunreinigten Pasten hin.
+- Sie schreibt historisch, solche Pasten sollten vor dem Konsum gut getrocknet werden. Diese Aussage darf nicht als verlässliche Freigabe- oder Sicherheitsmethode verstanden werden: Sie beschreibt weder eine validierte Entfernung noch einen Test auf verbleibende Rückstände.
+
+**Saferparty – aktuelle Substanzinformation**
+- Die heutige Amphetamin-Informationsseite erklärt, dass die konkret verwendeten Flüssigkeiten bislang nicht sicher bestimmt seien.
+- Als mögliche Flüssigkeiten werden Wasser, Ethanol, Aceton und potenziell gesundheitsschädliches Methanol genannt; außerdem nennt sie Phenylaceton und Isopropylalkohol im Kontext des Anfeuchtens.
+- Sie warnt ausdrücklich, dass auch nach einem Trocknen potenziell gesundheitsschädliche Lösungsmittelrückstände verbleiben können.
+- Daraus folgt: Erscheinungsbild, Geruch oder subjektiv empfundene Trockenheit können eine chemische Analyse nicht ersetzen.
+
+**Drug Checking Berlin**
+- Die Berliner Informationsseite warnt vor feuchten Pulver- bzw. Paste-Produkten, die über Lösungsmittel ein frisches Produkt vortäuschen können.
+- Sie verweist auf ausländische Drug-Checking-Ergebnisse, in denen vermeintliche Amphetamin-Pasten als mit Lösungsmitteln versetzte Pulver beschrieben wurden.
+- Die Seite nennt keinen repräsentativen deutschen Häufigkeitswert und keinen Nachweis, dass jede Paste Lösungsmittel enthält.
+
+**DIZ Zürich 2022**
+- Die städtische Jahresauswertung bewertet Amphetamin mit toxischen Lösungsmitteln als zusätzliches Gesundheitsrisiko und nennt mögliche Schäden der Nasenschleimhaut.
+- Auch diese Proben sind eine Drug-Checking-Stichprobe aus Zürich und nicht repräsentativ für den deutschen Markt.
+
+#### Welche Stoffe muss die Datenstruktur unterscheiden?
+
+| Stoff / Stoffgruppe | Einordnung | Sicherheitsbedeutung |
+|---|---|---|
+| Isopropylalkohol (Isopropanol, IPA) | Flüchtiges, leicht entzündliches Lösungsmittel; in Drug-Checking-Informationen als mögliche Flüssigkeit bei Paste genannt | Dämpfe können Augen, Nase und Atemwege reizen; größere oder längere Exposition kann unter anderem Kopfschmerz, Schwindel, Übelkeit, Benommenheit und Koordinationsstörungen verursachen. |
+| Phenylaceton (P2P) | In der Drug-Checking-Literatur als mögliche Flüssigkeit bzw. im Zusammenhang mit Ausgangsstoffen der illegalen Amphetaminherstellung genannt | Ein Nachweis ist als chemische Verunreinigung ernst zu nehmen; die genaue Dosis und gesundheitliche Wirkung einer konkreten Straßenprobe sind nicht aus Aussehen oder Geruch ableitbar. |
+| Phenylacetonitril (Benzylcyanid) | In älteren Drug-Checking-Hinweisen als mögliche Lösungsmittel-/Verunreinigungskomponente genannt | Nicht mit Isopropanol gleichsetzen; genaue Konzentration, chemischer Kontext und Gefährdung müssen analytisch bestimmt werden. |
+| Aceton / Ethanol | In der aktuellen Saferparty-Information als mögliche Flüssigkeiten genannt | Die bloße Nennung beweist nicht, dass sie in einer konkreten Probe vorhanden sind. |
+| Methanol (Methylalkohol) | In der Saferparty-Information als potenziell gesundheitsschädliche mögliche Flüssigkeit erwähnt | Bei relevanter Aufnahme besonders gefährlich; kann schwere metabolische Azidose, Sehstörungen bis zur Erblindung und lebensbedrohliche Organschäden verursachen. Eine konkrete Probe darf nicht ohne Analyse als methanolfrei gelten. |
+| Unbekannte flüchtige Rückstände | Nicht identifizierte oder nicht quantifizierte Bestandteile | Zustand UNKNOWN; weder Unbedenklichkeit noch Entfernung durch bloßes Verdunsten annehmen. |
+
+Die Quellen legen nicht nahe, dass alle diese Stoffe gleichzeitig vorkommen. Es handelt sich um mögliche, je nach Probe unterschiedliche Flüssigkeiten oder Verunreinigungen.
+
+#### Warum „verdunsten lassen“ keine sichere Schutzmaßnahme ist
+
+Die ältere Zürcher Empfehlung zum Trocknen ist als historischer Harm-Reduction-Hinweis dokumentiert. Sie liefert aber keine wissenschaftlich validierte Methode, eine illegale Probe von Lösungsmitteln zu befreien.
+
+- Flüchtigkeit bedeutet nicht, dass ein Stoff in einer unbekannten Mischung vollständig verschwindet.
+- Unterschiedliche Flüssigkeiten und Verunreinigungen verhalten sich chemisch unterschiedlich.
+- Ein Teil kann zurückbleiben oder in der Mischung gebunden sein.
+- Geruch, Konsistenz und sichtbare Trockenheit sind keine analytischen Nachweise.
+- Das absichtliche Verdunsten kann Menschen den Dämpfen aussetzen. Bei leicht entzündlichen Flüssigkeiten besteht außerdem Brand- und Explosionsgefahr.
+- Selbst wenn ein Lösungsmittel teilweise entfernt wäre, blieben Amphetamin, Koffein, Syntheseverunreinigungen und unbekannte Bestandteile weiterhin vorhanden.
+
+**Sicherheitsfolgerung:** Ich gebe keine Anleitung zum Verdunsten, Erhitzen, Ausbreiten oder anderweitigen Aufbereiten von Amphetamin. Eine feuchte, klebrige oder auffällig nach Lösungsmitteln riechende Probe sollte nicht selbst bearbeitet und nicht als sicher zum Konsum eingestuft werden. Eine qualifizierte Drug-Checking-Stelle kann eine Probe nur im Rahmen ihres Angebots und ihrer rechtlichen Möglichkeiten analysieren. Bis zur Klärung ist Nichtkonsum die sicherste Option.
+
+Bei vermuteter Lösungsmittel-Exposition: Exposition beenden und an die frische Luft gehen. Bei Atemnot, Bewusstseinsstörung, Krampfanfällen, ausgeprägter Benommenheit oder sonstigen schweren Symptomen in Deutschland 112 anrufen. Bei möglicher Methanolaufnahme ist sofort medizinische bzw. toxikologische Hilfe erforderlich – nicht auf Symptome warten.
+
+#### Bedeutung für Gaia Guardian
+
+Die neue Kategorie lautet:
+
+- VOLATILE_SOLVENT_POSSIBLE
+- SOLVENT_CONFIRMED
+- SOLVENT_NOT_DETECTED_WITH_METHOD_LIMIT
+- RESIDUAL_SOLVENT_UNKNOWN
+- UNSAFE_TO_PROCESS
+- DRUG_CHECKING_REQUIRED
+
+Zu jedem Befund müssen Probe, Datum, Region, Analysemethode, Nachweisgrenze, Messunsicherheit und Probenherkunft gespeichert werden. Ein nicht nachgewiesener Stoff darf nicht als absolut ausgeschlossen gelten. Ein Produkt darf nicht allein aufgrund von Trocknung, Geruch oder Aussehen in einen sicheren Zustand hochgestuft werden.
+
+#### Quellen
+- Saferparty / DIZ Zürich, Amphetamine Evaluation 2020 (164 als Amphetamin deklarierte Proben; nicht repräsentativ): https://en.saferparty.ch/blog/amphetamin-auswertung-2020
+- Saferparty, aktuelle Substanzinformation Amphetamin – Speed, Abschnitt „Erscheinungsform“: https://www.saferparty.ch/substanzen/amphetamin-speed
+- Stadt Zürich, Drug Information Center, Amphetamine Evaluation 2022 (261 Proben; nicht repräsentativ): https://assets-global.website-files.com/610d1cd6f18c817c8ccc47f4/646df66cd2863c525673dcc0_Amphetamine_Evaluation_2022.pdf
+- Drug Checking Berlin, Amphetamin (Speed): https://drugchecking.berlin/substanzen/amphetamin-speed
+- UK Health Security Agency, Isopropanol, veröffentlicht 4. Dezember 2026: https://www.gov.uk/chemical-risks-to-human-health/isopropanol
+- NOAA CAMEO Chemicals, Isopropanol – Brand- und Gesundheitsgefahren: https://cameochemicals.noaa.gov/chemical/946
+- NIOSH Pocket Guide, Isopropyl alcohol: https://www.cdc.gov/niosh/npg/npgd0359.html
+
 ## 8. Verbindung zur Gaia-Simulation
 
 ### 8.1 Neue Architektur: Guardian Layer
