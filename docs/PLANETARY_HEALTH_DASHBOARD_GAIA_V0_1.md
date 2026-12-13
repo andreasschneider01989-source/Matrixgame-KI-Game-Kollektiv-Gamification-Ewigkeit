@@ -1,10 +1,10 @@
-# Planetary Health Dashboard — Gaia Commons v0.1
+# Planetary Health Dashboard & Gaia Simulator — Gaia Commons v0.2
 
-**Status:** DESIGN SPECIFICATION / RESEARCH BASELINE  
+**Status:** DESIGN SPECIFICATION / RESEARCH BASELINE / POLYGLOT + MICROBIAL ECOLOGY EXTENSION  
 **Created:** 2026-12-13  
 **Related work:** [Planet Earth — Habitability and Evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md), [LIFE Quest 020 — Vision Portability, Human Collaboration & Resource Coordination](../issues/162), [Collective Improvement Protocol](../docs/COLLECTIVE_IMPROVEMENT_PROTOCOL_v0.1.md)  
 **Evidence labels:** FACT / MODEL / HYPOTHESIS / OPEN / FICTION  
-**Implementation status:** PLANNED — this document is not yet a working dashboard or a live data feed.
+**Implementation status:** PLANNED — this document is not yet a working dashboard, live data feed, cross-language runtime or validated ecological model.
 
 > **Guiding idea:** Observe the living Earth carefully, understand its feedbacks, and help people and tools cooperate to protect the conditions that allow life to thrive.
 
@@ -278,4 +278,264 @@ The first dashboard slice is acceptable only if:
 
 ---
 
-**Next decision:** agree the first four regional cards and 8–12 indicators before coding the visual interface. Keep this as an additive, reviewable vertical slice; do not replace the existing biosphere simulator or alter unrelated Java build configurations.
+**Next decision:** establish the shared JSON contract and the first small Python experiment before connecting a browser canvas. Keep each vertical slice independently testable; do not replace the existing biosphere simulator or alter unrelated Java build configurations.
+
+
+## 12. Polyglot architecture: Java + Python + browser
+
+The simulator should be a **polyglot system with explicit boundaries**, not one enormous application or an automatic translation of every component into every language.
+
+### 12.1 Responsibilities
+
+| Layer | Primary responsibility | Initial implementation |
+|---|---|---|
+| Java core | Existing Matrixgame rules, deterministic world state, agents, game loop and mature simulator modules | Keep the current Java/Swing implementation working; expose snapshots and events through the shared contract |
+| Python research runtime | Ecological submodels, microbial metabolism, parameter sweeps, evolutionary experiments, statistics and ML | Small independent package with reproducible seeds and tests |
+| HTML / JavaScript | Browser-based Infinity Canvas, maps, layers, timelines, inspection and editing | Standalone HTML viewer that imports and exports versioned JSON |
+| Shared contract | World snapshots, events, model parameters, observations and results | JSON Schema + documented SI units + versioned fixtures |
+| Colab / Jupyter | Optional notebook workspace for Python experiments and ML | Exportable `.ipynb` notebooks; GitHub remains the durable source of truth |
+
+The first version should use **file-based JSON exchange**. It is easier to debug, inspect, archive and reproduce than a live multi-process connection. Later, a local adapter may exchange JSON Lines over standard input/output or use a local HTTP/WebSocket service. A remote notebook must not silently become the authoritative game server.
+
+### 12.2 Shared contract
+
+Every simulation run should identify at least:
+
+- `schema_version`, `world_id`, `run_id`, `seed`, `step`, `timestamp`;
+- `engine_id`, `engine_version`, `model_id`, `model_version`;
+- spatial grid or geometry, coordinate reference and spatial resolution;
+- time step and time unit;
+- entity IDs, species / functional guild, traits and state variables;
+- resource pools and fluxes with units;
+- actions, events, observations and output provenance;
+- `evidence_class`: OBSERVED, DERIVED, MODEL, ESTIMATE, HYPOTHESIS, SCENARIO or FICTION.
+
+The data contract must distinguish **stocks** from **flows**: for example, soil carbon stock (kg C m⁻²) is not an annual carbon flux (kg C m⁻² yr⁻¹). Water content is not rainfall, and gross photosynthesis is not net ecosystem carbon storage. Units and time bases are mandatory for quantitative fields.
+
+Only one engine owns the evolving state of a given run at a time. A Python experiment may consume a Java snapshot and return a proposed result, but it may not quietly overwrite the Java world. The run manifest records which engine made each state transition.
+
+### 12.3 Python code generation, compilation and execution
+
+A language model may propose Python modules, notebooks and adapters. Generated code is not trusted merely because it looks plausible.
+
+Recommended pipeline:
+
+1. Generate source code plus a short description, dependencies, expected inputs/outputs and tests.
+2. Parse and compile-check the source using Python's compiler interface, for example `python -m py_compile`.
+3. Run formatting, static checks and type checks when those tools are included in the environment.
+4. Execute unit tests with deterministic fixtures and fixed random seeds.
+5. Run the module in a restricted process with CPU, memory, wall-clock and file-access limits; network access is off by default.
+6. Compare outputs with known fixtures and, where a Java equivalent exists, run differential tests against the same inputs.
+7. Save the source, tests, environment/dependency manifest, logs and output metadata in GitHub.
+
+**Terminology:** Python source is compiled to Python bytecode (for example `.pyc`) and executed by a Python runtime. A successful bytecode compilation checks syntax; it does not prove scientific correctness or make the program a standalone native executable. Optional ahead-of-time packaging can be evaluated later, but it is not the first milestone.
+
+Cross-language "translation" should mean **porting a defined model or adapter while preserving its tests and data contract**. An LLM-generated Java-to-Python or Python-to-Java translation must pass the same fixtures and differential tests before it is treated as equivalent.
+
+Never execute newly generated code automatically with unrestricted access to the user's files, credentials, network or machine. Human review remains required before enabling additional permissions.
+
+### 12.4 Browser Infinity Canvas
+
+The browser layer should visualise, not secretly redefine, the simulation:
+
+- canvas layers for terrain, vegetation, microbial mats, roots / hyphae, water, temperature and agent activity;
+- zoom, pan, time scrubber, region selection and inspect mode;
+- overlays for biomass, moisture, carbon, nutrients, species richness and uncertainty;
+- click-to-inspect provenance: model, version, assumptions, source data and evidence label;
+- JSON import/export as the first integration path.
+
+For the first browser prototype, a single local HTML file can load a selected JSON file through a file picker. A later local service can enable live play and bidirectional editing. This avoids fragile assumptions about browser permissions for reading local files.
+
+### 12.5 Google Colab as an optional research workstation
+
+Colab is useful for Python notebooks, data science, model training and GPU experiments. It is not a permanent backend: its hosted virtual machines may be deleted after idle time and have a maximum lifetime; free resources and accelerators are not guaranteed. Therefore:
+
+- keep canonical source, tests and data contracts in GitHub;
+- export notebooks and reusable logic as `.ipynb` and `.py`;
+- store experiment metadata, package versions, seeds and results;
+- copy results back into the repository only after review;
+- do not require Colab to be online for the Java game or browser viewer to work.
+
+### 12.6 First integration milestones
+
+1. **Contract first:** add a small JSON Schema and two sample world snapshots.
+2. **Python micro-model:** one seeded model with unit tests and a reproducible JSON result.
+3. **Browser viewer:** load that result and render it on a zoomable canvas.
+4. **Java adapter:** export the same contract from the existing Java simulator.
+5. **Differential tests:** verify shared units, IDs, event meanings and deterministic fixtures.
+6. **Optional Colab notebook:** run the Python experiment in a notebook and export the same result format.
+
+This sequence creates useful standalone pieces before introducing a complex live bridge.
+
+## 13. Microbial ecology: a living surface beneath and alongside forests
+
+The proposed fungal–cyanobacterial layer is scientifically interesting, but it should be modelled as **several related ecological systems**, not as one universal super-organism.
+
+### 13.1 Distinguish the biological structures
+
+- **Biological soil crusts (biocrusts):** surface communities that may include cyanobacteria, algae, fungi, lichens, mosses, bacteria and archaea embedded among soil particles. They can stabilise soil, influence water infiltration/retention, erosion, carbon and nutrient cycling. They are especially important in arid and semi-arid environments.
+- **Lichens:** stable symbioses in which a fungus hosts a photosynthetic partner, usually a green alga and/or cyanobacterium. This is not identical to a free-living fungal mycelium growing beside cyanobacteria.
+- **Mycorrhizae:** fungal associations with plant roots. Fungi can help acquire phosphorus, nitrogen and water while receiving carbon compounds from the plant. Benefits depend on partners, resource availability and environmental context; the relationship is not guaranteed to be mutually beneficial in every circumstance.
+- **Saprotrophic fungi:** decomposers that release enzymes and break down dead organic matter, returning nutrients to circulation.
+- **Pathogenic / parasitic fungi:** some fungi exploit living hosts and reduce their performance. The simulation must represent costs and antagonism as well as cooperation.
+- **Microbial mats and biofilms:** spatially structured communities attached to surfaces or minerals. Their extracellular polymeric substances (EPS) can create protective microenvironments and help retain water or bind particles.
+
+A deep tropical rainforest is not simply a giant cyanobacterial carpet. Its defining architecture includes vascular plants, canopy and understory layers, roots, mycorrhizal fungi, decomposers and highly diverse microbial communities. Cyanobacteria and microbial biofilms can occupy specialised wet, shaded, exposed or mineral-associated niches, but a continuous cyanobacteria–mycelium layer should be treated as a specific hypothesis or habitat, not assumed to be the default rainforest state.
+
+### 13.2 What the current evidence supports
+
+**FACT — controlled experiments:** A 2024 experiment co-inoculated a desert cyanobacterium (`Phormidium tenue`) with a high-EPS-producing fungus on sand. The two partners had distinguishable associations with soil carbon/nitrogen pools, enzyme activities and dissolved organic matter. The experiment ran for 35 days; it is not proof of a universal field-scale restoration effect.
+
+**FACT — controlled experiment, 2026:** A 60-day microcosm study of cyanobacterial crusts with and without a fungal partner found higher chlorophyll a, photosynthetic performance, soil carbon and nitrogen, several enzyme activities and tightly bound EPS in the composite crusts, especially under strong water limitation. Important limitations: the experiment used one cyanobacterium–fungus pairing and controlled moisture treatments; it did not include a fungus-only treatment; and water-retention benefits were proposed as a mechanism but were not directly measured. Long-term field validation remains necessary.
+
+**FACT — astrobiology review:** Microbial biofilms and EPS are relevant Earth analogues for survival in dry, cold, saline, high-radiation or mineral-associated environments. Biofilms may create local microhabitats and leave mineral-associated signatures. They are useful analogues for asking what life could do in extreme environments; they do not demonstrate life on an exoplanet.
+
+### 13.3 Rainforest connection and mycorrhizal uncertainty
+
+Mycorrhizal fungi are important for nutrient acquisition and carbon exchange in forests. But popular descriptions of a forest-wide, altruistic "Wood Wide Web" often go beyond evidence.
+
+The research contains competing interpretations:
+- Some researchers argue that mycoheterotrophic plants and shared fungal partners provide evidence for real resource transfers through common mycorrhizal networks.
+- Critical reviews argue that the frequency, ecological benefit and forest-wide generality of such transfers are still poorly established; the popular "mother tree" narrative and claims of intentional assistance are not demonstrated.
+
+The simulator must therefore model measurable exchange pathways and their costs, not assume altruism, intentional communication or universal network benefits.
+
+### 13.4 A useful set of habitat scenarios
+
+| Scenario ID | Habitat concept | Core question | Evidence status |
+|---|---|---|---|
+| `DRYLAND_BIOCRUST` | Cyanobacteria–fungus–EPS crust on mineral soil | Can a surface community stabilise soil and remain active through drying/rewetting? | Earth analogue; lab and field evidence, context dependent |
+| `LICHEN_ROCK` | Fungus + photobiont on exposed rock | How do symbiosis, mineral contact and microclimate support colonisation? | Natural Earth system |
+| `RAINFOREST_RHIZOSPHERE` | Roots, mycorrhiza, decomposers and soil microbes | How do plant carbon inputs and fungal nutrient acquisition shape forest soil? | Natural Earth system |
+| `RAINFOREST_MICROBIAL_NICHE` | Local biofilms / cyanobacteria in suitable light, moisture and substrate niches | Where can phototrophic microbial layers coexist with forest structure? | Natural Earth system; spatially specific |
+| `HYPERARID_MINERAL_BIOFILM` | Sparse, stress-tolerant microbial communities on/within rock | What microhabitats can persist with rare water pulses? | Earth analogue for astrobiology |
+| `EXOPLANET_MICROBIAL_BIOSPHERE` | Hypothetical phototroph / heterotroph / mineral ecosystem under specified stellar and atmospheric conditions | What energy and chemistry could sustain a modelled biosphere? | HYPOTHESIS / SCENARIO, not a prediction |
+| `DOGSCAPE_INSPIRED` | Continuous organic-surface world as a speculative visual concept | What changes if most of the visible substrate is living or biofilm-like? | FICTION only; not an established biological biome |
+
+Do not merge these into one "higher" biome. Evolution does not have a universal ladder from savanna to forest to mycelial world. Different systems are adapted to different energy, water, nutrient, temperature, disturbance and substrate regimes.
+
+## 14. Metabolism and evolution model
+
+The first microbial model should be a transparent **resource-and-flux model** before it attempts to simulate detailed genomes or cell-level biochemistry.
+
+### 14.1 Compartments and pools
+
+Minimum state variables:
+
+- water in substrate and biofilm;
+- light availability, temperature, pH and salinity;
+- inorganic carbon / dissolved CO₂ and organic carbon pools;
+- oxygen in the local water or pore space (not global atmospheric oxygen);
+- nitrogen pools: N₂, ammonium, nitrite/nitrate and organic nitrogen;
+- phosphorus and available mineral nutrients;
+- living biomass by functional guild;
+- dead organic matter / detritus;
+- extracellular polymeric substances (EPS);
+- mineral / soil particle cohesion and erosion susceptibility.
+
+Mass balance should be explicit: a reaction may move material between pools, but must not create carbon, nitrogen, phosphorus or water without an identified input. Photosynthesis, respiration, decomposition, nitrogen fixation, mineralisation, uptake and leaching must be separate fluxes.
+
+### 14.2 Functional guilds and interactions
+
+| Guild | Modelled function | Main resources / costs | Possible interactions |
+|---|---|---|---|
+| Cyanobacteria / algae | Photosynthesis; selected strains may fix nitrogen | Light, water, inorganic carbon, nutrients; energy cost for N fixation | EPS production, competition, facilitation |
+| Lichen photobiont | Photosynthetic partner in a lichen symbiosis | Light, water, CO₂, nutrients | Carbon supply to fungal partner |
+| Lichen-forming fungus | Structure, attachment and protection in lichen | Carbon from photobiont; mineral nutrients and water | Protection, competition and environmental filtering |
+| Mycorrhizal fungi | Root-associated nutrient acquisition | Plant-derived carbon; soil nutrients and water | Context-dependent mutualism / parasitism |
+| Saprotrophic fungi | Organic-matter decomposition | Dead biomass and oxygen / suitable electron acceptors | Nutrient mineralisation; competition |
+| Heterotrophic bacteria / archaea | Decomposition and selected redox / nutrient transformations | Organic or inorganic substrates, electron donors/acceptors | Cross-feeding, competition and inhibition |
+| Plants / mosses | Photosynthesis, roots, canopy and habitat structure | Light, water, CO₂, nutrients | Shading, litter, root exudates, mycorrhiza |
+| Grazers / detritivores | Consumption and nutrient recycling | Biomass and detritus | Top-down regulation and disturbance |
+
+Do not assign nitrogen fixation to every cyanobacterium. It is a strain- and condition-dependent trait. Likewise, not every fungus is mycorrhizal, decomposer or beneficial.
+
+### 14.3 Core fluxes and feedback loops
+
+- Photosynthesis: light + inorganic carbon + water → biomass / organic carbon + oxygen.
+- Respiration: organic carbon + oxygen → CO₂ + water + usable energy.
+- Decomposition: detritus → dissolved and mineral nutrient pools + CO₂, with rates depending on temperature, moisture, oxygen and substrate quality.
+- Nitrogen fixation: atmospheric N₂ → biologically available nitrogen, with an energetic cost and strain-specific constraints.
+- Mineralisation / uptake: organic nutrient pools → inorganic nutrients → organism biomass.
+- EPS formation: allocation of fixed carbon and energy to extracellular polymers; may improve attachment, aggregation and protection, but reduces carbon available for growth and reproduction.
+- Fungal nutrient acquisition: fungal biomass and hyphae invest resources to mobilise / acquire nutrients; exchange with plant partners is conditional, not free.
+- Water stress: moisture affects photosynthesis, growth, enzyme activity, diffusion and recovery after rewetting.
+
+### 14.4 Evolution without a fake "progress score"
+
+Organisms can carry heritable traits such as:
+- drought and temperature tolerance;
+- photosynthetic efficiency under light / shade;
+- EPS investment;
+- nitrogen-fixation capability and energetic cost;
+- nutrient-acquisition capacity;
+- decomposition strategy;
+- growth and reproduction rate;
+- symbiosis preference and compatibility;
+- dispersal, dormancy and recovery traits.
+
+Mutation and selection should operate under explicit trade-offs. For example, more EPS may improve survival during desiccation but consume carbon; rapid growth may win in wet periods but lose under prolonged drought; broad tolerance may reduce peak performance in a specialised habitat.
+
+Do not use a single "evolution level". Report survival, reproduction, resource efficiency, diversity, ecosystem function and resilience as separate outcomes. Compare scenarios using Pareto trade-offs rather than maximising biomass alone.
+
+## 15. Contradiction lab: compare perspectives, mechanisms and tests
+
+The simulator should not simply average conflicting opinions. It should turn disagreements into falsifiable questions.
+
+For each conflict, record:
+1. claim and counterclaim;
+2. evidence class and source;
+3. ecological context and spatial / temporal scale;
+4. proposed mechanism;
+5. missing observations and uncertainty;
+6. model variants and parameter ranges;
+7. a test that could distinguish the variants;
+8. who would review the result and whether the test is safe and ethical.
+
+### Initial contradiction set
+
+| Claim A | Claim B / counter-perspective | Discriminating test |
+|---|---|---|
+| More tree cover increases ecosystem health | Afforestation can damage native savannas and old-growth grasslands | Compare biome-appropriate restoration against tree planting using native biodiversity, water, fire and livelihood outcomes |
+| Fungal partners always improve cyanobacterial crusts | Effects may depend on strain, moisture, substrate, community and time | Factorial experiments across strains, fungus-only controls, moisture cycles and field plots |
+| Mycorrhizal networks create forest-wide cooperation | Transfer and benefits vary; some popular claims remain unsupported | Track labelled carbon/nutrients and plant performance under controlled network access and alternative-pathway controls |
+| Higher photosynthesis always means better carbon storage | Respiration, decomposition, disturbance and export can offset fixation | Measure GPP, respiration, net ecosystem exchange and long-term carbon stocks separately |
+| A dense microbial layer is always more advanced | A dense mat may outcompete other organisms or alter water / oxygen / nutrient conditions | Compare diversity, net ecosystem function and local water / oxygen profiles across succession stages |
+| Faster evolutionary change is always better | Specialisation can increase performance in one regime but reduce resilience to change | Compare fitness across multiple environmental regimes and after disturbance |
+
+An AI reviewer should be able to return ACCEPT, REJECT, UNCERTAIN, ABSTAIN or PROPOSE TEST — with a short reason and the evidence it relied on. Different model outputs must remain distinguishable from measured ecological data.
+
+## 16. Updated implementation roadmap
+
+1. **Specification and evidence registry:** this document, source register, biome guardrails and explicit unresolved questions.
+2. **Shared data contract:** JSON Schema, unit definitions and seeded example fixtures; no live service yet.
+3. **Python micro-model v0.1:** one biocrust or lichen microcosm with carbon, nitrogen, water and EPS pools; pure-Python baseline before optional numerical or ML dependencies.
+4. **Automated validation:** syntax compilation, unit tests, mass-balance tests, deterministic seed tests and bounded execution.
+5. **HTML Infinity Canvas v0.1:** import the Python-produced JSON and inspect the state, layers and time series in a browser.
+6. **Java interoperability:** export / import the same fixtures from the existing Java simulator; keep Java's current game build intact.
+7. **Colab notebook:** optional experiment and ML playground with reproducible environment metadata.
+8. **Model comparison:** compare alternative guild assumptions and parameters; label simulated outcomes as MODEL, not FACT.
+9. **Field-data validation:** only after data licensing, local context, ecological review and suitable field evidence are established.
+
+### Acceptance criteria for the polyglot slice
+
+- Java, Python and browser layers use the same documented, versioned data contract.
+- A Python model can be compiled, tested and run without relying on Colab.
+- Every run records model version, seed, units and parameter values.
+- Mass-balance checks detect unexplained creation or loss of key elements.
+- The HTML viewer displays model outputs and uncertainty without presenting them as observations.
+- Colab is optional; GitHub contains the durable source and experiment record.
+- No generated code receives unrestricted system access by default.
+- No biome is considered more evolved simply because it has more trees, more biomass or a denser microbial mat.
+
+## 17. Additional research references
+
+- Zhou et al. (2026), *Fungal co-inoculation enhances drought tolerance and soil functioning during cyanobacterial biological soil crust development*, Frontiers in Microbiology: https://doi.org/10.3389/fmicb.2026.1947519
+- Zhou et al. (2024), *Co-inoculation of fungi and desert cyanobacteria facilitates biological soil crust formation and soil fertility*, Frontiers in Microbiology: https://doi.org/10.3389/fmicb.2024.1377732
+- Gonzalez-Henao & Schrenk (2025), *An astrobiological perspective on microbial biofilms: their importance for habitability and production of detectable and lasting biosignatures*, Applied and Environmental Microbiology: https://doi.org/10.1128/aem.01778-24
+- Pena & Tibbett (2024), *Mycorrhizal symbiosis and the nitrogen nutrition of forest trees*, Applied Microbiology and Biotechnology: https://doi.org/10.1007/s00253-024-13298-w
+- Merckx et al. (2024), *Mycoheterotrophy in the wood-wide web*, Nature Plants: https://doi.org/10.1038/s41477-024-01677-0
+- Robinson et al. (2024), *Mother trees, altruistic fungi, and the perils of plant personification*, Trends in Plant Science: https://doi.org/10.1016/j.tplants.2023.08.010
+- Karst et al. (2023), *Positive citation bias and overinterpreted results lead to misinformation on common mycorrhizal networks in forests*, Nature Ecology & Evolution: https://doi.org/10.1038/s41559-023-01986-1
+- Python documentation, `py_compile`: https://docs.python.org/3/library/py_compile.html
+- Google Colab FAQ — runtime lifecycle and resource limits: https://research.google.com/colaboratory/faq.html
