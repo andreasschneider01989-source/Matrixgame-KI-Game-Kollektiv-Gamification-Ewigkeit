@@ -1,0 +1,25 @@
+# Local Research Desk records may contain private or restricted material.
+.matrixgame/
+
+# Secrets and local environment configuration.
+.env
+.env.*
+!.env.example
+
+# Python local environments and generated files.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Editor and operating-system noise.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
