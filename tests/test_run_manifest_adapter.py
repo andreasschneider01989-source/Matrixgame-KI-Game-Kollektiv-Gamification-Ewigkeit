@@ -92,6 +92,20 @@ def test_boolean_is_not_accepted_as_random_seed(source_manifest: dict) -> None:
         adapt_lumini_run_manifest(source_manifest)
 
 
+def test_non_string_output_kind_is_rejected(source_manifest: dict) -> None:
+    source_manifest["outputs"]["surface_gravity"]["kind"] = {"kind": "formula"}
+    with pytest.raises(RunManifestAdapterError, match="kind must be one of"):
+        adapt_lumini_run_manifest(source_manifest)
+
+
+def test_missing_metadata_is_not_fabricated(source_manifest: dict) -> None:
+    adapted = adapt_lumini_run_manifest(source_manifest)
+    assert "started_at" not in adapted["execution"]
+    assert "finished_at" not in adapted["execution"]
+    assert "source_commit" not in adapted["provenance"]
+    assert "inputs" not in adapted
+
+
 def test_portable_json_schema_is_versioned_and_explicit() -> None:
     schema_path = Path(__file__).parents[1] / "matrixgame-protocol" / "run-manifest.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
