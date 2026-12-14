@@ -51,7 +51,7 @@
   },
   "validation": {
     "testCommand": "python -m pytest tests/test_run_manifest_adapter.py",
-    "tested": false
+    "tested": true
   },
   "dependencies": [],
   "license": "MIT"
