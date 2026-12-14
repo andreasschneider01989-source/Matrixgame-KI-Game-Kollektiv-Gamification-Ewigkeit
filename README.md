@@ -112,7 +112,8 @@ Quick start: `python -m pip install -e .`, then `lumini check examples/lumini/ea
 The first engine-neutral run contract is now defined as `matrixgame.run-manifest` 1.0.0. A small adapter converts completed LUMINI 0.1.0 manifests into this portable format while preserving run identity, SI outputs, hashes and validation status. Missing timestamps, solver details, dataset hashes and Git commit information are not fabricated. The adapter does not execute simulations or claim scientific validation.
 
 - [Adapter specification and quick start](docs/RUN_MANIFEST_ADAPTER_MVP_2026-12-14.md)
-- [Run Manifest JSON Schema](matrixgame-protocol/run-manifest.schema.json)
+- [LUMINI source Run Manifest schema](matrixgame-protocol/lumini-run-manifest.schema.json)
+- [Normalized Run Manifest schema](matrixgame-protocol/run-manifest.schema.json)
 - [Runnable adapter example](examples/run_manifest_adapter_demo.py)
 
 ## LUMINI Idea Inbox, compiler filters and multilingual interoperability — 11 November 2026
