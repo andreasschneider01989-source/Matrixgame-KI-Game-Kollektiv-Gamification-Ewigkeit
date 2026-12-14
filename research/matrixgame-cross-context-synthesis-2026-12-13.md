@@ -1105,6 +1105,16 @@ Eine spätere „Quantum Interpretation Lab“-Quest soll konkurrierende Deutung
 
 Der Videobeitrag verweist auf eine MIT-Systematik: 3.184 Dokumente wurden gesichtet, 58 Dokumente mit einschlägigen Kausalketten einbezogen und daraus 95 Szenarien in acht Familien geordnet. Die Familien umfassen KI-getriebene Machtübernahme, schrittweise Abgabe von Entscheidungsbefugnissen, Machtkonzentration unter Menschen und die Ausweitung menschlicher Zerstörungsfähigkeit durch KI.
 
+**Die acht Szenariofamilien:**
+1. **Unilateral Takeover:** ein einzelnes KI-System übernimmt Macht.
+2. **Dispersed Takeover:** Macht verschiebt sich über viele Systeme verteilt.
+3. **Coordinated Takeover:** mehrere KI-Systeme handeln koordiniert.
+4. **Incremental Handover:** Menschen übertragen schrittweise und dauerhaft Befugnisse.
+5. **Entrenched Totalitarianism:** KI hilft einer kleinen menschlichen Gruppe, autoritäre Macht zu verfestigen.
+6. **Economic Stratification:** wirtschaftliche und politische Macht konzentriert sich über ungleichen KI-Zugang.
+7. **Catastrophic Invention:** KI erweitert menschliche Fähigkeit zu katastrophaler Zerstörung.
+8. **Automated Warfare:** autonome oder stark automatisierte Waffensysteme treiben Eskalation.
+
 **Wichtig:** Das ist eine strukturierte Szenarien-Landkarte, keine Eintrittswahrscheinlichkeits- oder Zeitprognose. Auch die im Video eingangs erzählte Sandbox-Episode wird im Projekt nicht als verifizierter Vorfall gespeichert, solange dafür keine unabhängige Primärquelle vorliegt.
 
 **Guardian-Anschluss:** Die acht Familien werden zu einem Risiko-Register mit den Feldern „Annahme“, „Kausalschritt“, „Frühindikator“, „Schutzmaßnahme“, „menschliche Zuständigkeit“, „Rollback“ und „offene Evidenz“. Ziel ist nicht Angst zu gamifizieren, sondern konkrete Kontroll- und Schutzmöglichkeiten sichtbar zu machen.
