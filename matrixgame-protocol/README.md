@@ -7,7 +7,8 @@ This folder contains the first portable interface for Matrixgame and Collective 
 - `UNIVERSAL_COLLECTIVE_GAME_PROMPT.md` – reusable prompt for starting a new game session.
 - `game-state.schema.json` – JSON Schema contract for shared game state.
 - `knowledge-graph.schema.json` – versioned JSON Schema for claims, source provenance and semantic relations; separates belief, value, world statement, fact, model, hypothesis, forecast, legend, prophecy, fiction and open questions.
-- `knowledge-graph.example.json` – generic public example showing a small evidence-aware worldview graph; no personal data.
+- `knowledge-graph.example.json` – generic public example showing an evidence-aware worldview graph; no personal data.
+- `AGENT_PLAYBOOK.md` – shared working rules for AI agents and contributors: evidence labels, bounded quests, testing, communication, privacy and human-flourishing principles.
 - `game-state.example.json` – example state that clients and AI agents can load.
 - `engine.js` – deterministic JavaScript functions for validating state, calculating a transparent game indicator, and applying basic state changes.
 
@@ -49,3 +50,7 @@ Build a small HTTP API around the deterministic engine, then connect:
 4. a shared event log with human-confirmed consequential actions.
 
 The protocol should remain versioned and backward-compatible where practical.
+
+## Agent and contributor playbook
+
+See [AGENT_PLAYBOOK.md](./AGENT_PLAYBOOK.md) for a compact, reusable protocol that can be supplied to ChatGPT, GitHub Copilot and other contributors. It contains project-wide rules only; personal health, family and legal-case information must remain private.
