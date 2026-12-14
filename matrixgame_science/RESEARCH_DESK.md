@@ -82,3 +82,35 @@ Mistral can fill any of these roles; roles should not be hard-coded to a particu
 This is a local research ledger, not a hosted collaboration service. It has no authentication, sync, multi-user concurrency, background jobs or automatic provider integration.
 
 The next safe extension is a read-only adapter from approved Research Desk cards into LUMINI Model IR and Gaia simulation fixtures. It should preserve provenance, units, seeds and assumptions, and should never interpret a simulated dependency as proof of real-world causation.
+
+
+## Existing repository integration points — snapshot 14 December 2026
+
+The repository already contains several useful engines. They should be connected by versioned adapters, not copied into a single monolith.
+
+| Component | Verified implementation / location | Current boundary |
+|---|---|---|
+| Matrix Core | [Java 21 core](../matrixgame-core/matrixgame-core/README.md) | Commons simulation, agents, experiment/result records and PAL-style claims; its findings apply to its tested model and parameters. |
+| Gaia Earth Lab | [Water-cycle branch](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/tree/feature/gaia-water-cycle-mvp-2026-11-08/matrixgame-earth-lab) | Java 21 single-bucket and canopy/root-zone water models, dated forcing series, and a provenance manifest. This branch has no matching PR in the current pull-request list. |
+| Living Biosphere | [PR #240](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/240) | Standalone seeded Java/Swing ecosystem prototype; its workflow passed. It is a game model, not a calibrated climate or biodiversity model. |
+| Evolution Quest habitat | [PR #239](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/239) | Adds water, seeds, plants, trees and fruit to an existing multi-team agent world; its workflow passed. These are explicit game rules, not biological forecasts. |
+| Infinity Canvas causal graph | [PR #177](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177) | Read-only visualization and inspection of time-indexed causal traces; it depends on its existing causal-engine and axis-mapping PR stack. |
+| LUMINI + Matrixgame Science | `lumini_compiler/` and `matrixgame_science/` | Restricted formula compilation / Model IR and selected tested domain primitives. Compilation checks syntax and dimensions, not empirical truth. |
+| Mistral and other LLMs | Historical project archives; this guide's provider-neutral roles | Propose, critique and help implement. No provider is an evidence authority and no live Mistral adapter is implemented here. |
+
+**Proposed adapter flow:**
+
+    Research question
+      -> knowledge graph cards (sources, scope, assumptions)
+      -> LUMINI Model IR (symbols, units, formula contract)
+      -> domain adapter (Gaia / Biosphere / Matrix Core / Evolution)
+      -> deterministic engine run
+      -> RunManifest + typed metrics + invariant checks
+      -> Research Desk review (supporting and contradicting evidence)
+      -> read-only Infinity Canvas view
+
+A shared run contract should preserve, at minimum: model ID/version, code revision, run timestamp, random seed when used, dataset ID/URL/licence, spatial scope, temporal resolution, missing-data policy, parameter values with units, initial state, output metrics with units, and validation findings. The current GaiaRunManifest already records many provenance fields, but a cross-engine contract should also standardize random-seed metadata, output metrics and check results. Do not silently turn a model output into a FACT card.
+
+The Gaia water models use millimetres of water equivalent per model step and check bookkeeping residuals. A small balance residual is a necessary accounting invariant, not proof that the model accurately predicts a real forest or catchment. The Living Biosphere's reported seed/tick tests and the Matrix Core's multi-seed experiments are software-model evidence within their respective scopes, not external ecological validation.
+
+As of this snapshot, PR #239, #240, #247 and #177 remain open drafts. Their successful workflows do not mean the branches have been merged or the engines integrated. Human review and the documented dependency order still apply.
