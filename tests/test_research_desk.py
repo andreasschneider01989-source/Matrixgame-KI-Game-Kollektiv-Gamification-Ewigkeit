@@ -157,3 +157,25 @@ def test_cli_refuses_overwrite_without_explicit_flag(tmp_path):
     path = tmp_path / "existing.json"
     path.write_text("{}", encoding="utf-8")
     assert main(["init", "--path", str(path), "--title", "No overwrite"]) == 1
+
+
+def test_research_desk_contract_constants_match_protocol_schema():
+    from pathlib import Path
+    from matrixgame_science import research_desk
+
+    root = Path(__file__).resolve().parents[1]
+    schema = json.loads((root / "matrixgame-protocol" / "knowledge-graph.schema.json").read_text(encoding="utf-8"))
+    card = schema["$defs"]["card"]
+    relation = schema["$defs"]["relation"]
+    source = card["properties"]["source_refs"]["items"]["properties"]
+
+    assert set(research_desk.CARD_TYPES) == set(card["properties"]["type"]["enum"])
+    assert set(research_desk.TESTABILITY) == set(card["properties"]["testability"]["enum"])
+    assert set(research_desk.ASSESSMENTS) == set(card["properties"]["assessment"]["enum"])
+    assert set(research_desk.STATUSES) == set(card["properties"]["status"]["enum"])
+    assert set(research_desk.PRIVACY) == set(card["properties"]["privacy"]["enum"])
+    assert set(research_desk.CARD_FIELDS) == set(card["properties"])
+    assert set(research_desk.SOURCE_TYPES) == set(source["source_type"]["enum"])
+    assert set(research_desk.SOURCE_FIELDS) == set(source)
+    assert set(research_desk.RELATION_TYPES) == set(relation["properties"]["relation_type"]["enum"])
+    assert set(research_desk.RELATION_FIELDS) == set(relation["properties"])
