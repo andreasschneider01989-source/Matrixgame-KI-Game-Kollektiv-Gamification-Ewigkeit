@@ -242,7 +242,7 @@ def _check_string_list(
         errors.append(f"{path}: too many items (maximum {max_items})")
     for index, item in enumerate(value):
         _check_string(item, f"{path}[{index}]", errors, max_length=max_length)
-    if unique and len(value) != len(set(value)):
+    if unique and all(isinstance(item, str) for item in value) and len(value) != len(set(value)):
         errors.append(f"{path}: duplicate values are not allowed")
 
 
