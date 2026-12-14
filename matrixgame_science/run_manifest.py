@@ -78,7 +78,7 @@ def _normalize_outputs(value: Any) -> dict[str, dict[str, Any]]:
                 f"manifest.outputs.{name}.dimension must contain exactly seven integer SI exponents"
             )
         kind = output.get("kind")
-        if kind not in _ALLOWED_OUTPUT_KINDS:
+        if not isinstance(kind, str) or kind not in _ALLOWED_OUTPUT_KINDS:
             raise RunManifestAdapterError(
                 f"manifest.outputs.{name}.kind must be one of {sorted(_ALLOWED_OUTPUT_KINDS)}"
             )
