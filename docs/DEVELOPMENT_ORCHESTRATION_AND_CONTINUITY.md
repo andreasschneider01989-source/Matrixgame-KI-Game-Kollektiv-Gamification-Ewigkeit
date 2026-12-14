@@ -143,8 +143,9 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 - Started an independent feature branch from `main` for the first engine-neutral run-manifest contract.
 - Added `matrixgame.run-manifest` 1.0.0 JSON Schema and the LUMINI 0.1.0 adapter in `matrixgame_science.run_manifest`.
 - Added validation tests, a runnable example, and focused documentation. The adapter preserves source hashes, run identity, SI outputs and scientific-validation status; it does not invent timestamps, seeds, dataset hashes or source commits.
-- GitHub Actions validation is pending the pull request. Local `git clone` was unavailable in the current execution environment, so no local full-suite result is claimed.
-- Next: verify CI, review the contract for downstream Java/Python use, then add a native Python simulation adapter as a separate slice.
+- GitHub Actions run [#49215835295](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/49215835295) passed on the then-current adapter implementation: flake8, full pytest suite (**49 passed**), cross-layer demo, LUMINI CLI check/run and the new adapter demo. A later metadata-only update marks the module manifest as tested; the CI run for that final metadata commit is tracked separately.
+- Draft PR: [#248 — engine-neutral Matrixgame Run Manifest adapter v1.0](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/248). It remains unmerged; `main` is unchanged.
+- Next: verify CI for the final commit, review the contract for downstream Java/Python use, then add a native Python simulation adapter as a separate slice.
 
 ### Update template
 
