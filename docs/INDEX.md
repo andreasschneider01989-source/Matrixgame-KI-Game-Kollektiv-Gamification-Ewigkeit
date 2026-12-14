@@ -12,6 +12,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Laufende Entwicklung und Kontinuität
 
 - [Development Orchestration & Continuity](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — lebender Arbeitsplan für menschliche und KI-Entwicklungssitzungen: Lesereihenfolge, Prioritäten, PR-Abhängigkeiten, Definition of Done und Fortschrittsprotokoll.
+- [Matrixgame Collaboration Preferences](MATRIXGAME_COLLABORATION_PREFERENCES.md) — aktuelle, überprüfbare Arbeitspräferenzen für KI- und menschliche Beiträge; Leitfaden, keine Projektfunktion oder automatische Erinnerung.
 
 ## Architektur und Zusammenarbeit
 
