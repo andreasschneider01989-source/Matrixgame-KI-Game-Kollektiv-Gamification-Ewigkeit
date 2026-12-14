@@ -15,6 +15,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Architektur und Zusammenarbeit
 
+- [Matrixgame – gemeinsamer Kontext und Infinity-Canvas-Roadmap (3. Dezember 2026)](MATRIXGAME_COLLECTIVE_CONTEXT_AND_INFINITY_CANVAS_ROADMAP_2026-12-03.md) — aktueller Projektkontext, vorhandene Architektur, Kausalitäts- und Zeitmodell, Infinity Canvas, Agenten, freiwillige Zusammenarbeit und additive Sprintplanung.
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
