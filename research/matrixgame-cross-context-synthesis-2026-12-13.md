@@ -1067,3 +1067,220 @@ Nächste öffentliche Matrixgame-Quest:
 4. Eine Beispielquest durch den vollständigen Guardian-Loop führen und die Ergebnisse gegenprüfen.
 
 **Definition of Done:** Jede Karte ist typisiert und quellen- oder wertbezogen gekennzeichnet; jede Vision besitzt überprüfbare Zwischenziele; keine spirituelle Zahl wird als Naturmesswert ausgegeben; kein aggregierter Nutzen darf Grundrechte und Zustimmung aufheben; und der erste Quest-Durchlauf ist reproduzierbar dokumentiert.
+
+
+---
+
+## 23. Video-Research II: Physik, Quantenfragen, KI-Risiken und Neurobiologie
+
+**Arbeitsregel:** Ein Videotitel ist eine Fundstelle, kein Beleg. Aussagen werden mit Originalquellen abgeglichen; Science-Fiction bleibt als Gedankenexperiment sichtbar.
+
+### 23.1 „Die großen Ideen der Physik, die dir nie richtig erklärt wurden“
+
+Das am 07.12.2026 veröffentlichte Erklärvideo ist als Einstieg für eine Grundlagen-Quest interessant. Es behandelt Archimedes und Hebel, das Quadrat-Kubik-Gesetz, Elastizität nach Hooke, Materialermüdung und Spannungskonzentrationen, Resonanz und aeroelastisches Flattern, Wärmekraftmaschinen, Entropie, Rückkopplung, elektromagnetische Induktion, Flug und Fehlerkorrektur.
+
+**Matrixgame-Nutzen:** Diese Themen bilden Bausteine für robuste Simulationen:
+- Mechanik: Kraft, Weg, Arbeit, Drehmoment und Wirkungsgrad;
+- Materialwissenschaft: Belastung, Ermüdung, Versagensgrenzen und Sicherheitsfaktoren;
+- Thermodynamik: Energieflüsse, Verluste und Entropie;
+- Systemtechnik: Rückkopplung, Stabilität, Resonanz und Fehlerkorrektur.
+
+Der didaktisch besonders wertvolle Gedanke ist, nicht nur Formeln zu präsentieren, sondern die Kausalkette, die Geschichte und die Grenzen eines Modells zu erklären. Historische Anekdoten – etwa die Archimedes zugeschriebene Schiffsdemonstration – müssen von den physikalisch gesicherten Hebelprinzipien getrennt werden.
+
+### 23.2 „Quantenunsterblichkeit“
+
+Das Video führt vom Doppelspalt und der Superposition über Messung und Schrödinger-Gleichung zu Everetts Viele-Welten-Interpretation und schließlich zur Quantenunsterblichkeit.
+
+**Korrektur:** Quantenunsterblichkeit ist ein spekulatives Gedankenexperiment, das mit bestimmten Deutungen der Quantenmechanik verknüpft wird. Sie ist keine empirisch bestätigte Vorhersage, dass ein Mensch niemals sterben könne. Das Vorhandensein eines Messgeräts oder einer Wechselwirkung darf außerdem nicht mit einem menschlichen Bewusstsein verwechselt werden, das die Wirklichkeit durch bloßes Beobachten auswählt.
+
+Matrixgame-Karten müssen deshalb unterscheiden:
+- experimentell beobachtetes Phänomen;
+- mathematischer Formalismus;
+- Interpretation der Theorie;
+- metaphysische oder philosophische Extrapolation.
+
+Eine spätere „Quantum Interpretation Lab“-Quest soll konkurrierende Deutungen vergleichen und für jede angeben, welche Befunde sie erklärt, welche offenen Fragen bleiben und was nicht aus ihr folgt. Es wird keine Sicherheits-, Gesundheits- oder Lebensentscheidung auf die Annahme der Quantenunsterblichkeit gestützt.
+
+### 23.3 „Forscher haben jedes KI-Untergangsszenario gelesen. Es gibt nur 8 Wege“
+
+Der Videobeitrag verweist auf eine MIT-Systematik: 3.184 Dokumente wurden gesichtet, 58 Dokumente mit einschlägigen Kausalketten einbezogen und daraus 95 Szenarien in acht Familien geordnet. Die Familien umfassen KI-getriebene Machtübernahme, schrittweise Abgabe von Entscheidungsbefugnissen, Machtkonzentration unter Menschen und die Ausweitung menschlicher Zerstörungsfähigkeit durch KI.
+
+**Wichtig:** Das ist eine strukturierte Szenarien-Landkarte, keine Eintrittswahrscheinlichkeits- oder Zeitprognose. Auch die im Video eingangs erzählte Sandbox-Episode wird im Projekt nicht als verifizierter Vorfall gespeichert, solange dafür keine unabhängige Primärquelle vorliegt.
+
+**Guardian-Anschluss:** Die acht Familien werden zu einem Risiko-Register mit den Feldern „Annahme“, „Kausalschritt“, „Frühindikator“, „Schutzmaßnahme“, „menschliche Zuständigkeit“, „Rollback“ und „offene Evidenz“. Ziel ist nicht Angst zu gamifizieren, sondern konkrete Kontroll- und Schutzmöglichkeiten sichtbar zu machen.
+
+Quelle: MIT AI Risk Initiative, *Existential Risk Scenarios from AI* — https://airisk.mit.edu/existential-risks
+
+### 23.4 „Das Internet quält jetzt ein Fliegenhirn“
+
+Der Browser-Tab ließ sich in dieser Sitzung nicht vollständig auslesen. Die wissenschaftliche Anschlussrecherche konnte jedoch den zentralen offenen Forschungsdatensatz verifizieren: Das adulte Fruchtfliegen-Connectom umfasst 139.255 Neuronen und 54,5 Millionen Synapsen; die annotierte Ressource ist interaktiv und programmatisch zugänglich.
+
+Ein Connectom ist ein anatomischer Verschaltungsplan. Es ist **nicht** automatisch eine vollständige dynamische Gehirnsimulation und kein Nachweis von Bewusstsein. Das ist eine ideale Matrixgame-Forschungsquest: reale offene Daten visualisieren, Zelltypen und Verbindungen erkunden, Hypothesen formulieren und Ergebnisse reproduzierbar dokumentieren.
+
+Quellen:
+- Nature: https://www.nature.com/articles/s41586-024-07558-y
+- NIH: https://www.nih.gov/news-events/news-releases/researchers-fully-map-neural-connections-fruit-fly-brain
+- FlyWire Data Explorer: https://codex.flywire.ai/
+
+### 23.5 Science-Fiction als Ethik-Simulator: „Multiverse“ und „OtherLife“
+
+Die Filme „Multiverse – Parallele Dimensionen“ und „OtherLife“ werden als **FICTION** gespeichert. Sie sind keine Physik- oder Technikbelege.
+
+- „Multiverse“ bietet Gedankenexperimente zu Identität, Verzweigungen und kontrafaktischen Entscheidungen.
+- „OtherLife“ bietet Gedankenexperimente zu mentaler Privatsphäre, Einwilligung, subjektiver Zeit und missbräuchlicher Nutzung neurotechnologischer Systeme.
+
+Die wichtigste spielbare Frage lautet: Welche Technologien wären mit menschlicher Würde, Einwilligung, mentaler Selbstbestimmung und wirksamer Ausstiegsmöglichkeit vereinbar?
+
+---
+
+## 24. Bildung als offenes Forschungssystem: Alle Altersgruppen können Forscher sein
+
+### 24.1 Anschluss an aktuelle Bildungsrahmen
+
+Die Bildungsministerkonferenz hat am 16.10.2026 den KMK-Kompetenzrahmen „Bildung in der digitalen Welt“ um KI-Kompetenzen erweitert. Schülerinnen und Schüler sollen KI verstehen, gezielt und kreativ nutzen, Ergebnisse kritisch prüfen und Chancen sowie Risiken selbstbestimmt beurteilen.
+
+Das UNESCO-Rahmenwerk für Lernende beschreibt zwölf Kompetenzblöcke in vier Dimensionen: menschenzentrierte Haltung, KI-Ethik, KI-Techniken und Anwendungen sowie KI-Systemdesign. Die drei Entwicklungsstufen lauten Verstehen, Anwenden und Gestalten.
+
+Quellen:
+- KMK, Beschluss vom 16.10.2026: https://www.kmk.org/aktuelles/pressearchiv/mitteilung/was-schuelerinnen-und-schueler-im-umgang-mit-ki-koennen-sollen.html
+- UNESCO, *AI competency framework for students*: https://www.unesco.org/en/articles/ai-competency-framework-students
+- UNESCO, *AI competency framework for teachers*: https://www.unesco.org/en/articles/ai-competency-framework-teachers
+
+### 24.2 Die Matrixgame-Forschungsroutine
+
+Eine altersgerechte Forschungsquest kann in sieben wiederholbaren Schritten ablaufen:
+
+1. **Frage:** Welche Beobachtung oder welches Problem möchten wir verstehen?
+2. **Hypothese:** Welche Erklärung vermuten wir – und woran könnte sie scheitern?
+3. **Quellen:** Welche Primärquellen, Daten und Gegenpositionen gibt es?
+4. **KI-Kritik:** Mehrere Modelle vergleichen, Halluzinationen und Unsicherheiten sichtbar machen.
+5. **Test:** Experiment, Datenanalyse, Simulation oder strukturierter Quellenvergleich.
+6. **Peer-Review:** Ergebnisse von anderen Lernenden und Lehrkräften hinterfragen lassen.
+7. **Veröffentlichung:** Methode, Daten, Code, Grenzen und offene Fragen dokumentieren.
+
+Lehrkräfte bleiben pädagogische Fachpersonen und menschliche Verantwortliche. KI soll ihre Arbeit unterstützen, nicht ihre Rolle oder die eigene Denkarbeit der Lernenden ersetzen.
+
+### 24.3 Bildungsgerechtigkeit als Ressourcenschicht
+
+Eine Forschungsbildung für alle braucht mehr als Software-Lizenzen. Notwendig sind Zeit, Geräte, zuverlässiger Internetzugang, barrierearme Werkzeuge, qualifizierte Lehrkräfte, sichere Datenumgebungen, Bibliotheken, Labore und offene Lernressourcen. Auch Erwachsene und Menschen mit unterbrochenen Bildungswegen brauchen zugängliche Angebote.
+
+Die gesellschaftliche Frage nach Lebensunterhalt und Grundsicherung gehört in denselben Zielrahmen: Menschen benötigen ein Mindestmaß an materieller Sicherheit, damit Lernen, Gesundheit und gesellschaftliche Teilhabe tatsächlich möglich sind. Konkrete Finanzierungsmodelle – von Bildungsbudgets bis zu Transferleistungen – müssen transparent nach Wirksamkeit, Verteilung, Kosten und Nebenwirkungen verglichen werden.
+
+---
+
+## 25. Gen Z regelt und Civic-Tech: von der Mobilisierung zur wirksamen Mitgestaltung
+
+### 25.1 Was am Organisationsmodell wertvoll ist
+
+Die Website bietet ein webbasiertes Organisations-Toolkit mit Stadtkarte, lokalen Gruppen, Veranstaltungs- und Treffpunktinformationen, freiwilligen Zusagen, Positionspapier, Petition, Spenden-/Förderpool und Kommunikationskanälen. Die Initiative beschreibt lokale Veranstaltungen als dezentral organisiert und sich selbst als unterstützend. Ticket- oder Zusagezahlen sind ausdrücklich nicht mit tatsächlicher Teilnahme gleichzusetzen.
+
+Die geprüften Seitenstände sind nicht konsistent: Ein sichtbarer Seitenstand bewirbt den 12.12.2026, ein anderer den 31.12.2026; für den 31.12. sind Treffpunkte und Uhrzeiten noch nicht ausgewiesen. Für konkrete Terminplanung ist eine direkte Bestätigung bei der Initiative oder einer lokalen Gruppe notwendig. Eine eigenständige native Mobil-App konnte in dieser Recherche nicht verifiziert werden; die Website bietet jedoch eine App-ähnliche digitale Organisationsoberfläche.
+
+Quellen:
+- https://genz-regelt.de/
+- https://genzregelt.com/
+
+### 25.2 Welche Prinzipien in das Matrixgame gehören
+
+- **Dezentralität:** lokale Gruppen organisieren vor Ort und behalten Kontextwissen.
+- **Freiwilligkeit:** Zusagen, Mitwirkung und Kommunikation bleiben opt-in.
+- **Transparenz:** Forderungen, Mittelverwendung, Zuständigkeiten und Aktualitätsstand werden sichtbar.
+- **Inklusion:** Barrierefreiheit, Minderheitenschutz und respektvolle Moderation sind Teil des Designs.
+- **Friedlichkeit:** Deeskalation, Schutz von Teilnehmenden und ein klarer Verhaltenskodex gehören zum Werkzeugkasten.
+- **Rückkopplung:** Nach einer Aktion werden Ergebnisse, politische Reaktionen und offene Aufgaben dokumentiert.
+
+Berichte zu den Aktionen vom 12. und 13.12.2026 zeigen unterschiedliche lokale Verläufe. Deshalb weder alle Veranstaltungen pauschal als störungsfrei noch die Bewegung pauschal als konfliktträchtig beschreiben. Die faire Auswertung erfolgt nach Ort, Quelle und konkretem Sachverhalt.
+
+### 25.3 Der Matrixgame Civic Loop
+
+**THEMA → LOKALE GRUPPE → GEMEINSAME FORDERUNG → FRIEDLICHE AKTION → DIALOG → POLITISCHE ANTWORT → UMSETZUNGSPRÜFUNG → ÖFFENTLICHE RÜCKMELDUNG**
+
+Mögliche Kennzahlen sind nicht nur Reichweite oder Zusagen, sondern tatsächliche Beteiligung, Zugänglichkeit, Vielfalt der Mitwirkenden, Sicherheit, Transparenz, Gespräche mit Entscheidungsträgern und nachweisbare Umsetzungsschritte.
+
+Das Matrixgame entwickelt hierzu ein eigenständiges, generisches Civic-Tech-Konzept. Es stellt sich nicht als offizielle App oder Partner von Gen Z regelt dar und übernimmt keine geschützten Inhalte oder personenbezogenen Daten.
+
+---
+
+## 26. Gesundheit, ADHS-Behandlung und Selbstbestimmung
+
+### 26.1 Zugang zu ADHS-Diagnostik und Behandlung
+
+Die offizielle AWMF-Seite weist für 2026 eine ADHS-Konsultationsfassung aus, veröffentlicht am 22.05.2026 mit einer Kommentierungsfrist bis 23.06.2026. Aus den hier geprüften offiziellen Quellen lässt sich der endgültige Status einer neuen vollständigen S3-Fassung nicht eindeutig bestätigen; die DGPPN-Leitlinienübersicht führt weiterhin die ältere, bis 2022 gültige Vorgängerfassung auf.
+
+Daher sollen im Projekt keine überholten Leitlinien als aktuelle Therapieempfehlung ausgegeben werden. Ein möglicher Einsatz von Methylphenidat oder anderen Behandlungsoptionen gehört in eine individuelle fachärztliche Diagnostik und gemeinsame Behandlungsentscheidung. Insbesondere ist eine ADHS-Behandlung kein allgemeines oder eigenständiges Ersatzprogramm für die Behandlung einer Stimulanzienabhängigkeit. Forschung zu beiden Bereichen muss differenziert, aktuell und ohne Selbstmedikation erfolgen.
+
+Quellen:
+- AWMF-Konsultationsfassung: https://www.awmf.org/aktuelles/awmf-aktuell/konsultationsfassung-aufmerksamkeitsdefizit-/-hyperaktivitaetsstoerung-adhs-im-kindes-jugend-und-erwachsenenalter
+- DGPPN-Leitlinienübersicht: https://www.dgppn.de/publikationen/leitlinien.html
+
+### 26.2 Zwang vermeiden und Krisenhilfe verbessern
+
+Die S3-Leitlinie „Verhinderung von Zwang – Prävention und Therapie aggressiven Verhaltens bei Erwachsenen“, Version 3.0, wurde am 25.06.2026 veröffentlicht und ist bis 01.03.2031 gültig. Ihr Ziel ist, Zwangsmaßnahmen und Zwangsunterbringungen zu vermeiden oder zu reduzieren. Falls Eingriffe unvermeidbar sind, sollen Würde und Rechtssicherheit gewahrt, Maßnahmen so kurz und so wenig eingreifend wie möglich gehalten und Traumata vermieden werden.
+
+Das Bundesverfassungsgericht hat klargestellt, dass eine nicht nur kurzfristige 5- oder 7-Punkt-Fixierung eine eigenständige Freiheitsentziehung ist und nicht automatisch durch eine Unterbringungsanordnung gedeckt wird. Die ungefähre halbe Stunde ist keine pauschale Erlaubnis, sondern dient der Einordnung einer kurzfristigen Maßnahme; bei längerer, absehbarer Fixierung sind richterliche Sicherungen maßgeblich.
+
+Quellen:
+- AWMF S3-Leitlinie: https://www.awmf.org/aktuelles/awmf-aktuell/verhinderung-von-zwang-praevention-und-therapie-aggressiven-verhaltens-bei-erwachsenen-1
+- BVerfG, 2 BvR 309/15 und 2 BvR 502/16: https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2018/07/rs20180724_2bvr030915.html
+
+### 26.3 Die Forschungsfrage zu Alkohol, Amphetaminen und Fixierungen
+
+Die Vermutung, dass Menschen nach Amphetamin- oder anderem Upper-Konsum häufiger in psychiatrischen Fixierungen landen als Menschen nach Alkoholkonsum in Ausnüchterungseinrichtungen, wird hier **nicht als erwiesene allgemeine Tatsache** gespeichert. Akute medizinische Risiken, Verhalten, psychischer Zustand, rechtlicher Kontext und Versorgungsort können die Entscheidung beeinflussen; der Stoffname allein erklärt eine konkrete Maßnahme nicht.
+
+Daraus lässt sich jedoch eine wichtige, faire Forschungsfrage entwickeln: Werden Menschen mit vergleichbarer Gefährdungslage, medizinischem Zustand und rechtlichem Status je nach Substanz unterschiedlich behandelt? Dafür müssten anonymisierte Daten nach Substanzgruppe, Situation, Rechtsgrundlage, Art und Dauer der Maßnahme, geprüften milderen Alternativen, gerichtlicher Kontrolle, Folgeschäden und Patientenerfahrungen ausgewertet werden. Nur so lassen sich unbegründete Unterschiede erkennen, ohne einzelne Menschen zu stigmatisieren.
+
+### 26.4 Hessen: unabhängige Beschwerde- und Aufsichtsmöglichkeiten
+
+Hessen benennt das zuständige Ministerium als Fachaufsicht für schwerwiegende Eingriffe im Anwendungsbereich des PsychKHG, darunter öffentlich-rechtliche Unterbringungen, Zwangsbehandlungen und Fixierungen. Kontakt: **psychkhg@hsm.hessen.de**. Für alltägliche Fragen der Behandlung oder Medikamentenvergabe sind dagegen die Patientenfürsprecherinnen und Patientenfürsprecher der jeweiligen Klinik erste Anlaufstellen. Zusätzlich gibt es regionale unabhängige Beschwerdestellen.
+
+Quelle: https://familie.hessen.de/gesundheit-und-pflege/psychiatrische-versorgung/rechtliche-grundlagen
+
+Rechtliche Betreuung, öffentlich-rechtliche Unterbringung, Zwangsbehandlung und Fixierung sind verschiedene Rechtsfragen. Eine Verbesserung muss jede einzeln, mit klaren Voraussetzungen, Anhörung, unabhängiger Kontrolle und wirksamen Rechtsmitteln behandeln.
+
+---
+
+## 27. „Nicht verbieten, sondern überbieten“: Alternativen mit besserem Gesamtnutzen
+
+Die Bundestagsdrucksache 21/9566 vom 30.11.2026 berichtet, dass sich Bund und Länder noch nicht einig sind, ob die kommunalen Möglichkeiten zur Regulierung privaten Silvesterfeuerwerks erweitert werden sollen. Die politische Entscheidung ist zum Recherchezeitpunkt nicht abgeschlossen.
+
+Matrixgame kann daraus ein neutrales Policy-Sandbox-Modell ableiten: private Nutzung, zeitlich und räumlich begrenzte Bereiche, kommunale Veranstaltungen, lärmärmere Licht- und Drohnenshows oder andere sichere Alternativen werden anhand von Freude, Zugänglichkeit, Kosten, Lärm, Feinstaub, Tierwohl, Brandschutz und Freiheit verglichen.
+
+Der Ausdruck „Crimson Signals“ ließ sich nicht als etablierte Produkt- oder Rechtskategorie verifizieren und wird daher zunächst als **OPEN** behandelt. Für pyrotechnische Experimente werden keine Eigenbauanleitungen abgeleitet.
+
+Quelle: Bundestag, Drucksache 21/9566, Antwort vom 30.11.2026: https://dserver.bundestag.de/btd/21/095/2109566.pdf
+
+---
+
+## 28. Playlist- und Kulturquest: „Heiliges Hirn — Gen Z“
+
+**Vorschlag für den Titel:**  
+# Heiliges Hirn — Gen Z: Wissen, Würde, Zukunft
+
+Die Playlist kann sechs thematische Kapitel verbinden:
+1. **Heiliges Hirn – Erkenntnis:** Physik, Mathematik, Biologie und wissenschaftliche Grundlagen.
+2. **Heiliges Hirn – KI & Forschung:** KI-Kompetenz, offene Wissenschaft, KI-Sicherheit und gemeinschaftliche Forschung.
+3. **Heiliges Hirn – Gehirn & Bewusstsein:** Neurobiologie, Connectome, Lernen und Bewusstseinsfragen.
+4. **Heiliges Hirn – Freiheit & Würde:** Selbstbestimmung, Menschenrechte, faire Verfahren und nicht-gewaltsame Krisenhilfe.
+5. **Heiliges Hirn – Gen Z & Gesellschaft:** Civic-Tech, Demokratie, Bildungsgerechtigkeit und konkrete Verbesserungsprojekte.
+6. **Heiliges Hirn – Zukunft:** Human flourishing, Gaia, Kardashev-Perspektiven und Science-Fiction als gekennzeichnete Gedankenexperimente.
+
+Der Titel ist ein kreativer kultureller Rahmen, keine Behauptung über eine religiöse Bewegung. Das Motiv verbindet Denken, Mitgefühl und gesellschaftliche Gestaltung.
+
+---
+
+## 29. Neue Hauptquest: Fifth-Generation Collective Research
+
+„Fünfte Generation“ wird als **projektinterne Vision** definiert, nicht als etablierte wissenschaftliche Generationenkategorie:
+
+**Menschen jeden Alters + KI-Werkzeuge + offene Daten + überprüfbare Methoden + demokratische Governance + geteilte Ressourcen = kollektive Forschungsfähigkeit.**
+
+Erste Definition of Done:
+- Der Knowledge Graph enthält Fakten, Modelle, Hypothesen, offene Fragen und Fiktion mit sauber getrennten Statusangaben.
+- Ein KI-Forschungslernmodul kann aus einer Frage einen reproduzierbaren Mini-Forschungsbericht erzeugen.
+- Ein Civic-Tech-Dashboard kann Anliegen, lokale Initiativen und Rückmeldungen transparent strukturieren.
+- Ein Guardian-Dashboard kann Prävention, Autonomie, Zugänglichkeit und Schutz vor Zwang getrennt messen.
+- Keine einzelne Kennzahl darf Würde, Einwilligung oder Grundrechte aufwiegen.
+- Öffentliche Beispiele enthalten keine personenbezogenen Gesundheits-, Familien- oder Verfahrensdaten.
+
+**Neuer Leitsatz:**  
+*Jeder Mensch kann Forscher sein. Jede Generation kann Wissen weitergeben. Jede KI muss überprüfbar bleiben. Und jede Zukunftsvision muss daran gemessen werden, ob sie Leben, Freiheit und Würde tatsächlich verbessert.*
