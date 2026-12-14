@@ -3,7 +3,7 @@
   "graph_id": "matrixgame-worldview-demo-001",
   "title": "Matrixgame Worldview & Knowledge Graph — neutral example",
   "description": "Generic public example only. Metaphysical beliefs, values, evidence, models, folklore, prophecy records and fiction are kept distinct.",
-  "updated_at": "2026-12-14T01:45:00+01:00",
+  "updated_at": "2026-12-14T02:05:00+01:00",
   "cards": [
     {
       "id": "belief-pantheist-immanence",
@@ -828,6 +828,329 @@
       "privacy": "public",
       "created_at": "2026-12-14T01:45:00+01:00",
       "updated_at": "2026-12-14T01:45:00+01:00"
+    },
+    {
+      "id": "model-hoffman-interface-theory",
+      "type": "MODEL",
+      "statement": "Donald Hoffman's Interface Theory of Perception models perception as an evolved interface for adaptive action rather than a transparent picture of objective reality.",
+      "interpretation": "The proposal is developed using evolutionary games and mathematical models in a peer-reviewed 2015 article. Published critiques challenge parts of its assumptions and conclusions. It does not prove that the universe is a computer interface, that consciousness can edit physical reality, or that time travel is possible.",
+      "scope": "Perception, evolutionary theory, cognitive science and philosophy of mind",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "The formal model is a research proposal, not scientific consensus. The interview's dramatic claims about time travel and nuclear weapons are not established by the cited perception research.",
+      "source_refs": [
+        {
+          "title": "The Interface Theory of Perception",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26384988/",
+          "publisher": "Psychonomic Bulletin & Review / PubMed",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Hoffman, Singh and Prakash, 2015; evolutionary-game model."
+        },
+        {
+          "title": "Where does fitness fit in theories of perception?",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26384986/",
+          "publisher": "Psychonomic Bulletin & Review / PubMed",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Barton L. Anderson's peer-reviewed critique, 2015."
+        },
+        {
+          "title": "Debunking interface theory: why Hoffman's skepticism is self-defeating",
+          "url": "https://link.springer.com/article/10.1007/s11229-022-04021-1",
+          "publisher": "Synthese / Springer",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Further peer-reviewed philosophical critique, 2023."
+        }
+      ],
+      "tags": [
+        "perception",
+        "cognitive-science",
+        "model",
+        "scientific-debate"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-pistis-sophia-text-history",
+      "type": "FACT",
+      "statement": "Pistis Sophia is a late compilation of Christian Gnostic teaching commonly dated to the third–fourth centuries CE; its surviving Coptic Askew Codex is a fifth-century manuscript.",
+      "interpretation": "The work is a historical religious text preserved in Coptic, not a universal Christian doctrine or an empirical account of what happens after death.",
+      "scope": "History of religion, Gnostic literature and Coptic manuscripts",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Dating the compilation and dating the surviving manuscript are distinct questions. Individual layers may have different histories.",
+      "source_refs": [
+        {
+          "title": "Pistis Sophia",
+          "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781444338386.wbeah05152",
+          "publisher": "Wiley / Encyclopedia of Ancient History",
+          "source_type": "reference_work",
+          "accessed_date": "2026-12-14",
+          "notes": "Zlatko Plese: compilation dated third–fourth centuries; fifth-century Coptic codex."
+        },
+        {
+          "title": "Add MS 5114 – Pistis Sophia (The Askew Codex)",
+          "url": "https://searcharchives.bl.uk/?q=Add%20MS%205114",
+          "publisher": "British Library Archives and Manuscripts",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Coptic manuscript catalogue record."
+        }
+      ],
+      "tags": [
+        "pistis-sophia",
+        "gnosticism",
+        "coptic",
+        "history-of-religion"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "legend-pistis-sophia-cup-of-forgetfulness",
+      "type": "LEGEND",
+      "statement": "Pistis Sophia contains a narrative motif in which a soul is given a cup of forgetfulness before entering another embodied life; it also describes a contrasting cup of wisdom or sobriety.",
+      "interpretation": "The motif is textually attested in the Gnostic narrative. It is a religious account of the soul, memory and moral transformation, not evidence that reincarnation or a literal post-mortem cup exists.",
+      "scope": "Gnostic cosmology and afterlife imagery",
+      "testability": "interpretive",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Translations differ in wording and chapter numbering. The account should be described as a claim within the text.",
+      "source_refs": [
+        {
+          "title": "Pistis Sophia, Chapter 131 – Of the cup of forgetfulness",
+          "url": "https://original.sacred-texts.com/chr/ps/ps136.htm",
+          "publisher": "Internet Sacred Text Archive",
+          "source_type": "translation",
+          "accessed_date": "2026-12-14",
+          "notes": "English translation of a chapter describing the cup."
+        },
+        {
+          "title": "Pistis Sophia, Book IV, Chapter 148",
+          "url": "https://gnosis.study/library/%D0%93%D0%BD%D0%BE%D0%B7%D0%B8%D1%81/%D0%98%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F/ENG/Pistis%20Sophia.pdf#page=787",
+          "publisher": "Gnosis Study",
+          "source_type": "translation",
+          "accessed_date": "2026-12-14",
+          "notes": "Text contrasts the cup of forgetfulness with a cup of understanding and wisdom."
+        }
+      ],
+      "tags": [
+        "legend",
+        "afterlife",
+        "memory",
+        "gnostic-text"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-ss-ahnenerbe-ideological-pseudoscience",
+      "type": "FACT",
+      "statement": "The SS Ahnenerbe used ideologically motivated historical and pseudo-scientific research to support Nazi claims of alleged Aryan racial and cultural superiority.",
+      "interpretation": "The organization pursued selected historical, ethnographic and mythic narratives as political legitimation. This does not validate Atlantis-as-Aryan-origin claims or occult conspiracy stories.",
+      "scope": "History of National Socialism, pseudoscience and propaganda",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Nazi attitudes toward occult movements were not uniform: some officials rejected popular occultism while the regime selectively tolerated or sponsored ideologically acceptable 'border science'.",
+      "source_refs": [
+        {
+          "title": "Das Ahnenerbe der SS",
+          "url": "https://www.dhm.de/lemo/kapitel/ns-regime/innenpolitik/das-ahnenerbe-der-ss",
+          "publisher": "Deutsches Historisches Museum – LeMO",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Historical account of the Ahnenerbe's ideological research and SS integration."
+        },
+        {
+          "title": "The Nazi Magicians’ Controversy: Enlightenment, 'Border Science,' and Occultism in the Third Reich",
+          "url": "https://www.cambridge.org/core/journals/central-european-history/article/abs/nazi-magicians-controversy-enlightenment-border-science-and-occultism-in-the-third-reich/B3BE167EE68DF206E856B97514A9242A",
+          "publisher": "Central European History / Cambridge University Press",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Eric Kurlander, 2015; nuanced history of regime policy toward occultism."
+        }
+      ],
+      "tags": [
+        "history",
+        "nazi-germany",
+        "pseudoscience",
+        "propaganda",
+        "ahnenerbe"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-genz-leipzig-police-outcome-2026-12-12",
+      "type": "FACT",
+      "statement": "The Leipzig police report for 12 December 2026 recorded about 2,300 participants in the GenZ regelt march; it ended at 20:05 and was described as peaceful overall, with isolated violations involving pyrotechnics and concealment and one reported offence against a streamer.",
+      "interpretation": "This is a city-specific official operational report. It supports a differentiated account: largely peaceful assembly with specific reported incidents, not a blanket claim that nothing happened or that the whole movement was violent.",
+      "scope": "Leipzig demonstration, 12 December 2026",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Police reports are primary sources for police-recorded operations but do not by themselves establish every participant's experience or settle contested accounts of police conduct.",
+      "source_refs": [
+        {
+          "title": "Einsatz anlässlich zweier Versammlungen in Leipzig",
+          "url": "https://medienservice.sachsen.de/medien/news/1101845",
+          "publisher": "Polizeidirektion Leipzig / Medienservice Sachsen",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Final operational report published 12.12.2026 at 21:59."
+        },
+        {
+          "title": "Einsatz anlässlich des Versammlungsgeschehens am 12. Dezember 2026",
+          "url": "https://www.polizei.sachsen.de/de/einsatz-anlaesslich-des-versammlungsgeschehens-am-12-dezember-2026-44795.html",
+          "publisher": "Polizeidirektion Leipzig",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Live operational ticker; 2,300 at peak, event ended 20:05."
+        }
+      ],
+      "tags": [
+        "genz-regelt",
+        "leipzig",
+        "civic-tech",
+        "peaceful-assembly",
+        "primary-source"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-genz-hamburg-reports-2026-12-12",
+      "type": "FACT",
+      "statement": "Coverage of the GenZ regelt march in Hamburg on 12 December 2026 differs in emphasis: NDR described it as ending without major incidents, while taz reported the police dissolution of the march and a prolonged kettle involving about 100 young participants.",
+      "interpretation": "The reports can describe different dimensions of the same event. A fair synthesis keeps participant safety, police decisions, public-order incidents and the march's political demands distinct.",
+      "scope": "Hamburg demonstration, 12 December 2026",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "The sources differ in emphasis and definitions; precise reconciliation would require fuller chronologies and statements from police, organisers and participants.",
+      "source_refs": [
+        {
+          "title": "Rund 25.000 Menschen bei Demo gegen AfD in Hamburger Innenstadt",
+          "url": "https://www.ndr.de/nachrichten/hamburg/mehr-als-20000-menschen-bei-demo-gegen-afd-in-hamburger-innenstadt,anti-afd-demo-126.html",
+          "publisher": "NDR",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "13.12.2026 report; says GenZ regelt demo in Altona ended without major incidents."
+        },
+        {
+          "title": "Gen Z regelt Hamburg: Jugendliche gekesselt",
+          "url": "https://taz.de/Gen-Z-regelt-Hamburg/%216238222/",
+          "publisher": "taz",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "13.12.2026 report; details police dissolution and kettle."
+        }
+      ],
+      "tags": [
+        "genz-regelt",
+        "hamburg",
+        "media-comparison",
+        "policing",
+        "civic-tech"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-ulrich-siegmund-elected-2026-12-08",
+      "type": "FACT",
+      "statement": "The Landtag of Saxony-Anhalt elected Ulrich Siegmund (AfD) Minister-President on 8 December 2026 in the second ballot.",
+      "interpretation": "The YouTube interview opened in the browser was published on 15 August 2026, before the election. Its provocative title is an editorial framing; the video is an extended political interview, not an independent fact-check.",
+      "scope": "Current political leadership of Saxony-Anhalt and media analysis",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Claims and promises made by the interviewee must be checked separately against official records, party programmes, legislation and later decisions.",
+      "source_refs": [
+        {
+          "title": "Ulrich Siegmund (AfD) ist Ministerpräsident",
+          "url": "https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident",
+          "publisher": "Landtag von Sachsen-Anhalt",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Official record of election on 08.12.2026."
+        },
+        {
+          "title": "Der gefährlichste Mann Deutschlands: Ulrich Siegmund",
+          "url": "https://www.youtube.com/watch?v=9J-oOOLwba4",
+          "publisher": "ungeskriptet",
+          "source_type": "media",
+          "accessed_date": "2026-12-14",
+          "notes": "Interview published 15.08.2026; title is editorial framing, host discusses lack of journalistic neutrality."
+        }
+      ],
+      "tags": [
+        "politics",
+        "saxony-anhalt",
+        "media-literacy",
+        "source-check"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "model-media-source-triangulation",
+      "type": "MODEL",
+      "statement": "A reliable media review separates source identity, format, date, title framing, direct statements, independently verified facts, counterevidence and unknowns.",
+      "interpretation": "Live streams, political interviews, documentary summaries, eyewitness comments, police records and independent journalism have different evidentiary value. Triangulation does not mean every source is equally reliable; it means claims are matched to sources suited to verify them.",
+      "scope": "Matrixgame research, civic-tech and current-affairs review",
+      "testability": "normative",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Source quality is claim-specific and can change over time; corrections and newer records may supersede earlier reporting.",
+      "source_refs": [
+        {
+          "title": "Media and Information Literacy",
+          "url": "https://www.unesco.org/en/media-information-literacy",
+          "publisher": "UNESCO",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "General literacy context."
+        },
+        {
+          "title": "Einsatz anlässlich zweier Versammlungen in Leipzig",
+          "url": "https://medienservice.sachsen.de/medien/news/1101845",
+          "publisher": "Polizeidirektion Leipzig",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Illustrates value and limits of a primary operational source."
+        },
+        {
+          "title": "Rund 25.000 Menschen bei Demo gegen AfD in Hamburger Innenstadt",
+          "url": "https://www.ndr.de/nachrichten/hamburg/mehr-als-20000-menschen-bei-demo-gegen-afd-in-hamburger-innenstadt,anti-afd-demo-126.html",
+          "publisher": "NDR",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "Illustrates comparison with independent reporting."
+        }
+      ],
+      "tags": [
+        "media-literacy",
+        "triangulation",
+        "evidence",
+        "critical-thinking"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
     }
   ],
   "relations": [
@@ -935,6 +1258,55 @@
       "to": "model-genz-regelt-civic-toolkit",
       "relation_type": "qualifies",
       "rationale": "Unterschiedliche lokale Verläufe zeigen, warum ein Civic-Tech-Modell lokale Kontextdaten, deeskalierende Leitlinien und differenzierte Nachberichte braucht."
+    },
+    {
+      "id": "rel-pistis-history-supports-legend",
+      "from": "fact-pistis-sophia-text-history",
+      "to": "legend-pistis-sophia-cup-of-forgetfulness",
+      "relation_type": "supports",
+      "rationale": "Die Textgeschichte belegt, dass das Motiv im erhaltenen Gnostikertext vorkommt; sie bestätigt nicht die behauptete Nachwelt."
+    },
+    {
+      "id": "rel-ahnenerbe-qualifies-myth-history",
+      "from": "fact-ss-ahnenerbe-ideological-pseudoscience",
+      "to": "legend-palestine-sacred-stones",
+      "relation_type": "qualifies",
+      "rationale": "Historische Mythendeutung muss darauf achten, wie spätere politische Ideologien Überlieferungen instrumentalisieren können."
+    },
+    {
+      "id": "rel-leipzig-report-supports-triangulation",
+      "from": "fact-genz-leipzig-police-outcome-2026-12-12",
+      "to": "model-media-source-triangulation",
+      "relation_type": "supports",
+      "rationale": "Ein zeitnaher offizieller Einsatzbericht erlaubt präzise Angaben zu Ablauf und dokumentierten Vorfällen, bleibt aber eine Perspektive."
+    },
+    {
+      "id": "rel-hamburg-reports-qualify-triangulation",
+      "from": "fact-genz-hamburg-reports-2026-12-12",
+      "to": "model-media-source-triangulation",
+      "relation_type": "supports",
+      "rationale": "Die unterschiedlichen Schwerpunkte von NDR und taz zeigen, warum mehrere Quellen und getrennte Ereignisdimensionen nötig sind."
+    },
+    {
+      "id": "rel-siegmund-election-supports-triangulation",
+      "from": "fact-ulrich-siegmund-elected-2026-12-08",
+      "to": "model-media-source-triangulation",
+      "relation_type": "supports",
+      "rationale": "Ein offizieller Landtagsnachweis trennt die bestätigte Wahl von der wertenden Videotitel- und Interviewrahmung."
+    },
+    {
+      "id": "rel-hoffman-model-qualifies-triangulation",
+      "from": "model-hoffman-interface-theory",
+      "to": "model-media-source-triangulation",
+      "relation_type": "qualifies",
+      "rationale": "Eine peer-reviewed Theorie und ihre Kritik müssen getrennt von einer zugespitzten Interviewaussage bewertet werden."
+    },
+    {
+      "id": "rel-hawkins-map-qualifies-triangulation",
+      "from": "model-hawkins-map",
+      "to": "model-media-source-triangulation",
+      "relation_type": "qualifies",
+      "rationale": "Ein numerischer Bewusstseinsanspruch benötigt stärkere Evidenz als eine subjektive Reflexionssprache."
     }
   ]
 }
