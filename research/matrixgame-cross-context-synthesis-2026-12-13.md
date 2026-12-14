@@ -1189,7 +1189,7 @@ Quellen:
 - **Friedlichkeit:** Deeskalation, Schutz von Teilnehmenden und ein klarer Verhaltenskodex gehören zum Werkzeugkasten.
 - **Rückkopplung:** Nach einer Aktion werden Ergebnisse, politische Reaktionen und offene Aufgaben dokumentiert.
 
-Berichte zu den Aktionen vom 12. und 13.12.2026 zeigen unterschiedliche lokale Verläufe. Deshalb weder alle Veranstaltungen pauschal als störungsfrei noch die Bewegung pauschal als konfliktträchtig beschreiben. Die faire Auswertung erfolgt nach Ort, Quelle und konkretem Sachverhalt.
+Berichte zeigen unterschiedliche lokale Verläufe: Die Kölnische Rundschau beschrieb die Kölner Aktionen mit rund 400 Teilnehmenden als weitgehend friedlich; die taz berichtete für Hamburg von einer aufgelösten Demonstration und einem längeren Polizeikessel; die hessenschau berichtete für Frankfurt von einer zeitweiligen Unterbrechung nach gezündeter Pyrotechnik. Auch frühere Aktionstage hatten lokale Vorfälle nach zunächst überwiegend friedlichem Verlauf. Diese Berichte erlauben weder die pauschale Aussage, alle Veranstaltungen seien störungsfrei gewesen, noch die pauschale Stigmatisierung der Bewegung. Die faire Auswertung trennt Ort, Zeitpunkt, Veranstalter, Teilnehmende, Dritte und Polizeimaßnahmen.
 
 ### 25.3 Der Matrixgame Civic Loop
 
@@ -1284,3 +1284,17 @@ Erste Definition of Done:
 
 **Neuer Leitsatz:**  
 *Jeder Mensch kann Forscher sein. Jede Generation kann Wissen weitergeben. Jede KI muss überprüfbar bleiben. Und jede Zukunftsvision muss daran gemessen werden, ob sie Leben, Freiheit und Würde tatsächlich verbessert.*
+
+
+### 23.6 Zusätzlicher Recherchefund: ARTE-Dokumentation zur KI-Zukunft
+
+Unter den empfohlenen Videos wurde außerdem die 2026 produzierte ARTE-Dokumentation „KI – Die letzte Erfindung der Menschheit?“ gefunden. Die offizielle Beschreibung nennt Geoffrey Hinton, Yoshua Bengio und Yann LeCun, deren Bewertungen der KI-Risiken unterschiedlich ausfallen, sowie Berichte ehemaliger Mitarbeitender und betroffener Familien. Die Dokumentation ist rund 89 Minuten lang und laut ARTE bis zum 17.11.2027 verfügbar.
+
+**Einordnung:** Das ist eine wertvolle nächste Sichtung, aber noch keine von uns vollständig analysierte Sendung. Wir sollten Aussagen und Beispiele des Films später anhand von Primärforschung, Evaluationsberichten und Gegenpositionen verifizieren.
+
+Quelle: https://www.arte.tv/de/videos/128061-000-A/ki-die-letzte-erfindung-der-menschheit/
+
+Für die Quanten-Quest dienen die laufend aktualisierten Einträge der *Stanford Encyclopedia of Philosophy* als Hintergrund: Die Viele-Welten-Interpretation ist eine Interpretation der Quantenmechanik; Dekohärenz beschreibt die Unterdrückung von Interferenz durch Wechselwirkungen eines Systems mit seiner Umgebung. Daraus folgt keine experimentelle Bestätigung der Quantenunsterblichkeit.
+
+- https://plato.stanford.edu/entries/qm-manyworlds/
+- https://plato.stanford.edu/entries/qm-decoherence/
