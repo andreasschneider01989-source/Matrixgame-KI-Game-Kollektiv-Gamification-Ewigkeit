@@ -45,3 +45,10 @@ Every future formula should include symbolic form, variable definitions, units, 
 ## LUMINI formula compiler
 
 The `lumini_compiler` package uses this library's SI dimensional algebra to compile a restricted, safe formula language into versioned Model IR. See [the compiler guide](../docs/LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md). The compiler verifies syntax, symbol dependencies and dimensional consistency; it does not establish empirical validity.
+
+
+## Local Research Desk MVP
+
+The local CLI creates evidence-aware knowledge graphs, adds private-by-default draft cards, connects claims and checks core integrity constraints. It has no network calls or automatic LLM execution.
+
+See [Research Desk guide](RESEARCH_DESK.md). Install with `python -m pip install -e .`, then use `matrixgame-research --help`.
