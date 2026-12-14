@@ -45,6 +45,8 @@ The example URL above is deliberately illustrative; replace it with a real sourc
 
 The command's integrity checks cover the project's core invariants; they are not a full general-purpose JSON Schema 2020-12 validator. The protocol JSON Schema remains the contract authority.
 
+The recommended `.matrixgame/` folder is included in the repository root `.gitignore`. This reduces accidental commits of local private graphs; it is not an access-control system. Keep private or restricted records outside public branches and review any explicitly chosen export path before committing.
+
 ## Research discipline
 
 The workflow is:
