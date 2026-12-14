@@ -3,7 +3,7 @@
   "graph_id": "matrixgame-worldview-demo-001",
   "title": "Matrixgame Worldview & Knowledge Graph — neutral example",
   "description": "Generic public example only. Metaphysical beliefs, values, evidence, models, folklore, prophecy records and fiction are kept distinct.",
-  "updated_at": "2026-12-14T00:00:00+01:00",
+  "updated_at": "2026-12-14T01:35:00+01:00",
   "cards": [
     {
       "id": "belief-pantheist-immanence",
@@ -297,6 +297,431 @@
       "privacy": "public",
       "created_at": "2026-12-14T00:00:00+01:00",
       "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "fact-kmk-ai-competency-2026",
+      "type": "FACT",
+      "statement": "Die Bildungsministerkonferenz der KMK beschloss am 16.10.2026 eine Aktualisierung des Kompetenzrahmens „Bildung in der digitalen Welt“ mit KI-bezogenen Kompetenzen.",
+      "interpretation": "Schülerinnen und Schüler sollen KI verstehen, kreativ und gezielt einsetzen, Ergebnisse kritisch bewerten und Chancen, Risiken sowie gesellschaftliche Auswirkungen reflektieren.",
+      "scope": "Deutsche schulische Bildung, Beschluss der Bildungsministerkonferenz",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Ein Beschlussrahmen ist noch keine flächendeckend umgesetzte Unterrichtspraxis.",
+      "source_refs": [
+        {
+          "title": "Was Schülerinnen und Schüler im Umgang mit KI können sollen",
+          "url": "https://www.kmk.org/aktuelles/pressearchiv/mitteilung/was-schuelerinnen-und-schueler-im-umgang-mit-ki-koennen-sollen.html",
+          "publisher": "Kultusministerkonferenz",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Beschluss vom 16.10.2026."
+        }
+      ],
+      "tags": [
+        "education",
+        "AI-literacy",
+        "school",
+        "Germany"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-unesco-ai-student-framework",
+      "type": "FACT",
+      "statement": "Das UNESCO-Rahmenwerk für KI-Kompetenzen von Schülerinnen und Schülern beschreibt zwölf Kompetenzblöcke in vier Dimensionen und drei Lernstufen.",
+      "interpretation": "Dimensionen: menschenzentrierte Haltung, KI-Ethik, KI-Techniken und Anwendungen sowie KI-Systemdesign. Stufen: Verstehen, Anwenden und Gestalten.",
+      "scope": "Internationaler pädagogischer Referenzrahmen",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Ein normativer Kompetenzrahmen belegt nicht automatisch, dass einzelne Unterrichtsmodelle wirksam sind; deren Wirkung muss evaluiert werden.",
+      "source_refs": [
+        {
+          "title": "AI competency framework for students",
+          "url": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+          "publisher": "UNESCO",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Framework published 2024, page updated 2026."
+        }
+      ],
+      "tags": [
+        "UNESCO",
+        "education",
+        "AI-literacy",
+        "student-agency"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-mit-ai-risk-scenario-review",
+      "type": "FACT",
+      "statement": "Eine systematische MIT-Übersicht sichtete 3.184 Dokumente, behielt 58 Dokumente mit Szenarien und ordnete 95 Szenarien acht Familien existenzieller KI-Risiken zu.",
+      "interpretation": "Die acht Familien strukturieren mögliche Kausalketten; die Übersicht ist eine Szenarien-Landkarte und keine Wahrscheinlichkeitsprognose.",
+      "scope": "KI-Risikoforschung und Governance",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Die Zahl der beschriebenen Szenarien ist keine Eintrittswahrscheinlichkeit und kein Beleg dafür, dass ein Szenario eintreten wird.",
+      "source_refs": [
+        {
+          "title": "Existential Risk Scenarios from AI",
+          "url": "https://airisk.mit.edu/existential-risks",
+          "publisher": "MIT AI Risk Initiative",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Systematic review; 3,184 screened documents, 58 included, 95 scenarios, eight families."
+        }
+      ],
+      "tags": [
+        "AI-safety",
+        "risk-register",
+        "scenario-analysis",
+        "governance"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-flywire-connectome-2024",
+      "type": "FACT",
+      "statement": "Der adulte Fruchtfliegen-Connectom-Datensatz bildet 139.255 Neuronen und 54,5 Millionen Synapsen ab.",
+      "interpretation": "Es ist ein hochauflösender anatomischer Verschaltungsplan, der interaktiv erkundet und programmatisch ausgewertet werden kann; er ist kein vollständiges Modell von Verhalten oder Bewusstsein.",
+      "scope": "Neurobiologie, Connectomics, Open Science",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Ein Connectom beschreibt synaptische Verbindungen, aber nicht allein alle dynamischen Zustände, Lernprozesse oder subjektives Erleben.",
+      "source_refs": [
+        {
+          "title": "Neuronal wiring diagram of an adult brain",
+          "url": "https://www.nature.com/articles/s41586-024-07558-y",
+          "publisher": "Nature",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "FlyWire adult fruit fly brain reconstruction."
+        },
+        {
+          "title": "Researchers fully map neural connections of the fruit fly brain",
+          "url": "https://www.nih.gov/news-events/news-releases/researchers-fully-map-neural-connections-fruit-fly-brain",
+          "publisher": "National Institutes of Health",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "NIH summary of the research."
+        }
+      ],
+      "tags": [
+        "neuroscience",
+        "connectome",
+        "flywire",
+        "open-science"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "hypothesis-ai-assisted-research-learning",
+      "type": "HYPOTHESIS",
+      "statement": "Wenn Lernende KI als transparentes Forschungswerkzeug einsetzen und Behauptungen systematisch mit Quellen, Experimenten und Peer-Review prüfen, kann das wissenschaftliche Kompetenz und Selbstwirksamkeit stärken.",
+      "interpretation": "Die KI ist Lernpartner und Werkzeug; Lehrkräfte bleiben fachliche Mentoren und menschliche Verantwortungsträger. Lernende müssen auch ohne KI begründen und überprüfen können.",
+      "scope": "Schule, berufliche Bildung, Hochschule und lebenslanges Lernen",
+      "testability": "empirical",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Wirkung hängt von Unterrichtsdesign, Vorwissen, Lehrkräftefortbildung, Zugänglichkeit, Datenschutz und der Qualität der KI-Nutzung ab.",
+      "test_plan": "Vergleich von Unterrichtsgruppen mit klarer KI-Forschungsroutine und geeigneten Kontrollbedingungen; Vorher-Nachher-Messung von Quellenkompetenz, Transfer, Verständnis und Selbstwirksamkeit.",
+      "falsification_criteria": "Kein belastbarer Kompetenzzuwachs oder schlechtere Quellenkritik gegenüber geeigneten Vergleichsgruppen.",
+      "source_refs": [
+        {
+          "title": "KMK AI competency update",
+          "url": "https://www.kmk.org/aktuelles/pressearchiv/mitteilung/was-schuelerinnen-und-schueler-im-umgang-mit-ki-koennen-sollen.html",
+          "publisher": "KMK",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Policy alignment; does not itself establish intervention effect."
+        },
+        {
+          "title": "AI competency framework for students",
+          "url": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+          "publisher": "UNESCO",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Curricular framework."
+        }
+      ],
+      "tags": [
+        "research-learning",
+        "AI-education",
+        "hypothesis",
+        "evaluation"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "model-genz-regelt-civic-toolkit",
+      "type": "MODEL",
+      "statement": "Ein digitales Bewegungs-Toolkit verbindet lokale Gruppen, eine Stadtkarte, Veranstaltungsinformationen, freiwillige Zusagen, Positionspapiere, Petitionen, Unterstützung und Verhaltensleitlinien.",
+      "interpretation": "Das aktuelle Gen-Z-regelt-Angebot ist eine webbasierte Organisationsplattform mit lokalen, dezentral organisierten Aktionen. Eine eigenständige native Mobil-App wurde in dieser Prüfung nicht verifiziert.",
+      "scope": "Digitale Demokratie, zivilgesellschaftliche Selbstorganisation",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "Webseitenstände und Veranstaltungsdaten können sich unterscheiden; Zusagen sind nicht gleich tatsächliche Teilnahmen oder politische Wirkung.",
+      "source_refs": [
+        {
+          "title": "Gen Z regelt – offizielle Website",
+          "url": "https://genz-regelt.de/",
+          "publisher": "Gen Z regelt",
+          "source_type": "primary",
+          "accessed_date": "2026-12-14",
+          "notes": "Stadtkarte, lokale Organisierung, Positionspapier und freiwillige Zusagen; unterschiedliche Seitenstände gefunden."
+        }
+      ],
+      "tags": [
+        "civic-tech",
+        "youth-participation",
+        "distributed-governance",
+        "privacy"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "open-genz-regelt-event-version",
+      "type": "OPEN",
+      "statement": "Die öffentlich auffindbaren Seitenstände von Gen Z regelt zeigen unterschiedliche Aktionsdaten: ein Stand nennt den 12.12.2026, ein anderer den 31.12.2026; beim 31.12. sind Treffpunkte und Uhrzeiten noch nicht festgelegt.",
+      "interpretation": "Vor einer Terminplanung ist eine direkte Bestätigung durch die Initiative oder die zuständige lokale Gruppe erforderlich.",
+      "scope": "Aktuelle Veranstaltungskommunikation, Stand 14.12.2026",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Suchindex, zwischengespeicherte Seiten und Domains können unterschiedliche Aktualisierungsstände wiedergeben.",
+      "source_refs": [
+        {
+          "title": "Gen Z regelt – page showing 31.12.2026",
+          "url": "https://genz-regelt.de/",
+          "publisher": "Gen Z regelt",
+          "source_type": "primary",
+          "accessed_date": "2026-12-14",
+          "notes": "Stadttermine und Uhrzeiten zum Stichtag noch nicht sichtbar."
+        },
+        {
+          "title": "Gen Z regelt – page showing 12.12.2026",
+          "url": "https://genzregelt.com/",
+          "publisher": "Gen Z regelt",
+          "source_type": "primary",
+          "accessed_date": "2026-12-14",
+          "notes": "Offenbar älterer Seitenstand."
+        }
+      ],
+      "tags": [
+        "open-question",
+        "event-verification",
+        "civic-tech"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-awmf-coercion-prevention-2026",
+      "type": "FACT",
+      "statement": "Die S3-Leitlinie „Verhinderung von Zwang – Prävention und Therapie aggressiven Verhaltens bei Erwachsenen“, Version 3.0, wurde am 25.06.2026 veröffentlicht und ist bis 01.03.2031 gültig.",
+      "interpretation": "Ziel ist, Zwangsmaßnahmen und Zwangsunterbringungen zu reduzieren oder zu vermeiden; falls unvermeidbar, müssen Würde und Rechtssicherheit gewahrt sowie Eingriffe so kurz und wenig eingreifend wie möglich gehalten und Traumata vermieden werden.",
+      "scope": "Erwachsenenpsychiatrie und gemeindepsychiatrische Versorgung in Deutschland",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Eine Leitlinie ist ein fachlicher Standard, aber ihre Existenz beweist noch nicht ihre flächendeckende Umsetzung.",
+      "source_refs": [
+        {
+          "title": "Verhinderung von Zwang – Prävention und Therapie aggressiven Verhaltens bei Erwachsenen",
+          "url": "https://www.awmf.org/aktuelles/awmf-aktuell/verhinderung-von-zwang-praevention-und-therapie-aggressiven-verhaltens-bei-erwachsenen-1",
+          "publisher": "AWMF",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Version 3.0; published 25.06.2026; valid through 01.03.2031."
+        }
+      ],
+      "tags": [
+        "patient-rights",
+        "psychiatry",
+        "coercion-prevention",
+        "dignity"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-bverfg-fixation-standards-2018",
+      "type": "FACT",
+      "statement": "Das Bundesverfassungsgericht ordnete nicht nur kurzfristige 5- oder 7-Punkt-Fixierungen als eigenständige Freiheitsentziehung ein, die nicht automatisch von einer bereits bestehenden Unterbringungsanordnung gedeckt ist.",
+      "interpretation": "Bei absehbar mehr als ungefähr einer halben Stunde ist grundsätzlich eine richterliche Entscheidung einzuholen; die ungefähre halbe Stunde ist keine pauschale Erlaubnis zur Fixierung. Es gelten Verhältnismäßigkeit und die Prüfung milderer Mittel.",
+      "scope": "Verfassungsrechtliche Anforderungen an Fixierungen in öffentlich-rechtlicher psychiatrischer Unterbringung",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Konkrete Rechtsanwendung hängt vom Landesrecht, Sachverhalt und aktuellen Verfahrensstand ab.",
+      "source_refs": [
+        {
+          "title": "Urteil vom 24. Juli 2018 – 2 BvR 309/15 und 2 BvR 502/16",
+          "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2018/07/rs20180724_2bvr030915.html",
+          "publisher": "Bundesverfassungsgericht",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Grundrecht auf Freiheit der Person und Richtervorbehalt bei länger dauernden 5-/7-Punkt-Fixierungen."
+        }
+      ],
+      "tags": [
+        "constitutional-rights",
+        "restraint",
+        "judicial-review",
+        "proportionality"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "hypothesis-trauma-informed-crisis-care",
+      "type": "HYPOTHESIS",
+      "statement": "Frühe freiwillige Krisenhilfe, Deeskalation, Behandlungsvereinbarungen, Peer-Unterstützung und unabhängige Nachbesprechung können Zwangsmaßnahmen und Folgeschäden reduzieren.",
+      "interpretation": "Die Umsetzung sollte gemeinsam mit Betroffenen, Angehörigen und Fachkräften gestaltet und mit transparenten Daten evaluiert werden.",
+      "scope": "Psychiatrische und psychosoziale Krisenversorgung",
+      "testability": "empirical",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Wirksamkeit kann sich je nach Einrichtung, Personengruppe und Krisenkontext unterscheiden.",
+      "test_plan": "Vorher-Nachher-Vergleich von Häufigkeit, Dauer und Wiederholung freiheitsentziehender Maßnahmen, patientenberichteter Sicherheit und Würde sowie Zugang zu freiwilligen Alternativen.",
+      "falsification_criteria": "Keine Verbesserung oder Zunahme von Schaden bzw. unerwünschten Ereignissen trotz Umsetzung.",
+      "source_refs": [
+        {
+          "title": "S3-Leitlinie Verhinderung von Zwang",
+          "url": "https://www.awmf.org/aktuelles/awmf-aktuell/verhinderung-von-zwang-praevention-und-therapie-aggressiven-verhaltens-bei-erwachsenen-1",
+          "publisher": "AWMF",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Rationale für die Forschungsfrage; nicht als bereits nachgewiesene Wirkung formuliert."
+        }
+      ],
+      "tags": [
+        "trauma-informed-care",
+        "crisis-response",
+        "de-escalation",
+        "hypothesis"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "open-adhd-guideline-status-2026",
+      "type": "OPEN",
+      "statement": "Eine ADHS-S3-Konsultationsfassung wurde am 22.05.2026 veröffentlicht; die Kommentierungsfrist endete am 23.06.2026. Der endgültige Publikationsstatus einer neuen vollständigen Leitlinienfassung ist anhand der hier geprüften offiziellen Seiten nicht eindeutig bestätigt.",
+      "interpretation": "Medizinische Entscheidungen zu Diagnostik und Behandlung, einschließlich möglicher Medikamente, müssen mit qualifizierten Behandelnden und nach dem aktuellen Leitlinienstand getroffen werden.",
+      "scope": "ADHS bei Kindern, Jugendlichen und Erwachsenen in Deutschland",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Nicht die abgelaufene Vorgängerleitlinie als aktuelle Empfehlung ausgeben; offiziellen Status vor medizinischen Entscheidungen erneut prüfen.",
+      "source_refs": [
+        {
+          "title": "Konsultationsfassung ADHS im Kindes-, Jugend- und Erwachsenenalter",
+          "url": "https://www.awmf.org/aktuelles/awmf-aktuell/konsultationsfassung-aufmerksamkeitsdefizit-/-hyperaktivitaetsstoerung-adhs-im-kindes-jugend-und-erwachsenenalter",
+          "publisher": "AWMF",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Veröffentlichung 22.05.2026; Konsultationszeitraum bis 23.06.2026."
+        },
+        {
+          "title": "Leitlinien – Publikationen",
+          "url": "https://www.dgppn.de/publikationen/leitlinien.html",
+          "publisher": "DGPPN",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Die Seite weist weiterhin die Vorgängerleitlinie mit Gültigkeit bis 01.05.2022 aus."
+        }
+      ],
+      "tags": [
+        "ADHD",
+        "clinical-guideline",
+        "evidence-status",
+        "open-question"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fiction-otherlife-neurotechnology",
+      "type": "FICTION",
+      "statement": "Der Science-Fiction-Film OtherLife entwirft ein Szenario, in dem künstliche Erinnerungs- und Erlebniswelten zur Gefängnisstrafe missbraucht werden.",
+      "interpretation": "Als Ethik-Gedankenexperiment eignet sich die Handlung für Fragen nach Einwilligung, mentaler Privatsphäre, subjektiver Zeit, digitaler Identität und Schutz vor psychischer Zwangsausübung.",
+      "scope": "Science-Fiction und Technikethik",
+      "testability": "fictional",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Die Handlung ist keine Beschreibung einer verfügbaren Technologie und keine Prognose.",
+      "source_refs": [
+        {
+          "title": "OtherLife (2017) – YouTube licensed film",
+          "url": "https://www.youtube.com/watch?v=-Nk0VCUh7qU",
+          "publisher": "Utopja – Sci-Fi Filme / PLAION Pictures",
+          "source_type": "media",
+          "accessed_date": "2026-12-14",
+          "notes": "Fiktionaler Film; verwendbar als ethisches Gedankenexperiment."
+        }
+      ],
+      "tags": [
+        "fiction",
+        "neurotechnology-ethics",
+        "consent",
+        "mental-privacy"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fiction-multiverse-parallel-identities",
+      "type": "FICTION",
+      "statement": "Der Film Multiverse – Parallele Dimensionen erzählt von Quantenphysik-Studierenden, Parallelrealitäten und alternativen Versionen derselben Personen.",
+      "interpretation": "Nutzbar als Gedankenexperiment zu Identität, Verzweigungen und kontrafaktischen Entscheidungen; kein Nachweis realer Parallelwelten.",
+      "scope": "Science-Fiction und Wissenschaftskommunikation",
+      "testability": "fictional",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Die Handlung folgt dramatischen Konventionen und darf nicht als Erklärung der Quantenmechanik verwendet werden.",
+      "source_refs": [
+        {
+          "title": "Multiverse – Parallele Dimensionen (2019)",
+          "url": "https://www.youtube.com/watch?v=Txt7ot-8lFk",
+          "publisher": "Utopja – Sci-Fi Filme / PLAION Pictures",
+          "source_type": "media",
+          "accessed_date": "2026-12-14",
+          "notes": "Lizensierter Spielfilm."
+        }
+      ],
+      "tags": [
+        "fiction",
+        "multiverse",
+        "identity",
+        "counterfactual"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
     }
   ],
   "relations": [
@@ -341,6 +766,62 @@
       "to": "model-hawkins-map",
       "relation_type": "qualifies",
       "rationale": "Die Review liefert eine relevante methodische Evidenzgrenze für angewandte Muskeltests; sie ist ausdrücklich keine direkte Validierungs- oder Widerlegungsstudie der gesamten Hawkins-Skala."
+    },
+    {
+      "id": "rel-kmk-supports-ai-research-learning",
+      "from": "fact-kmk-ai-competency-2026",
+      "to": "hypothesis-ai-assisted-research-learning",
+      "relation_type": "supports",
+      "rationale": "Der Kompetenzrahmen schafft einen offiziellen curricularen Anschluss; die tatsächliche Lernwirkung bleibt empirisch zu prüfen."
+    },
+    {
+      "id": "rel-unesco-supports-ai-research-learning",
+      "from": "fact-unesco-ai-student-framework",
+      "to": "hypothesis-ai-assisted-research-learning",
+      "relation_type": "supports",
+      "rationale": "UNESCO beschreibt die Stufen Verstehen, Anwenden und Gestalten sowie menschenzentrierte KI-Kompetenz."
+    },
+    {
+      "id": "rel-flywire-inspires-open-science",
+      "from": "fact-flywire-connectome-2024",
+      "to": "hypothesis-ai-assisted-research-learning",
+      "relation_type": "inspires",
+      "rationale": "Der offene, interaktive Connectom-Datensatz ist ein Beispiel für forschendes Lernen mit realen Daten; seine didaktische Wirkung muss gesondert geprüft werden."
+    },
+    {
+      "id": "rel-mit-risk-qualifies-ai-governance",
+      "from": "fact-mit-ai-risk-scenario-review",
+      "to": "model-genz-regelt-civic-toolkit",
+      "relation_type": "qualifies",
+      "rationale": "Risikoanalyse erinnert daran, dass digitale Organisationswerkzeuge ebenfalls Transparenz, Sicherheit und Machtkonzentration berücksichtigen müssen."
+    },
+    {
+      "id": "rel-civic-model-inspires-value",
+      "from": "model-genz-regelt-civic-toolkit",
+      "to": "value-dignity-consent",
+      "relation_type": "inspires",
+      "rationale": "Freiwillige Beteiligung und dezentrale Organisation können Beteiligung praktisch unterstützen, ersetzen aber keine Prüfung von Zugänglichkeit und Datenschutz."
+    },
+    {
+      "id": "rel-awmf-supports-crisis-hypothesis",
+      "from": "fact-awmf-coercion-prevention-2026",
+      "to": "hypothesis-trauma-informed-crisis-care",
+      "relation_type": "supports",
+      "rationale": "Die Leitlinie begründet die Bedeutung von Prävention und Verringerung von Zwang; die Wirksamkeit einzelner Maßnahmen wird evaluiert."
+    },
+    {
+      "id": "rel-bverfg-qualifies-crisis-hypothesis",
+      "from": "fact-bverfg-fixation-standards-2018",
+      "to": "hypothesis-trauma-informed-crisis-care",
+      "relation_type": "qualifies",
+      "rationale": "Grundrechtliche und verfahrensrechtliche Anforderungen begrenzen jede Krisenmaßnahme; konkrete Landes- und Einzelfallregeln bleiben zu prüfen."
+    },
+    {
+      "id": "rel-otherlife-inspires-autonomy",
+      "from": "fiction-otherlife-neurotechnology",
+      "to": "value-dignity-consent",
+      "relation_type": "inspires",
+      "rationale": "Die Fiktion veranschaulicht Fragen zu mentaler Selbstbestimmung; sie ist keine empirische Risikobeschreibung."
     }
   ]
 }
