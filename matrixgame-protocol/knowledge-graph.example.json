@@ -3,7 +3,7 @@
   "graph_id": "matrixgame-worldview-demo-001",
   "title": "Matrixgame Worldview & Knowledge Graph — neutral example",
   "description": "Generic public example only. Metaphysical beliefs, values, evidence, models, folklore, prophecy records and fiction are kept distinct.",
-  "updated_at": "2026-12-14T01:35:00+01:00",
+  "updated_at": "2026-12-14T01:45:00+01:00",
   "cards": [
     {
       "id": "belief-pantheist-immanence",
@@ -722,6 +722,112 @@
       "created_at": "2026-12-14T01:35:00+01:00",
       "updated_at": "2026-12-14T01:35:00+01:00",
       "privacy": "public"
+    },
+    {
+      "id": "fact-genz-local-event-reports-2026-12-12",
+      "type": "FACT",
+      "statement": "Die Medienberichte zu lokalen Gen-Z-regelt-Aktionen am 12.12.2026 beschreiben unterschiedliche Verläufe: unter anderem einen weitgehend friedlichen Verlauf in Köln, eine in Hamburg aufgelöste Demonstration mit Polizeikessel sowie lokale Unterbrechungen in Frankfurt.",
+      "interpretation": "Bewertungen müssen Ort, Zeitpunkt und Akteursgruppen getrennt betrachten; ein einzelner lokaler Bericht belegt weder den Gesamtverlauf der Bewegung noch die Ursache jedes Konflikts.",
+      "scope": "Lokale Berichterstattung zu Demonstrationen am 12.12.2026",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "Presseberichte können in Perspektive und Detailtiefe variieren; für eine vollständige Auswertung sind zusätzliche Primärinformationen und Stellungnahmen erforderlich.",
+      "source_refs": [
+        {
+          "title": "Köln: Demos von Gen Z regelt verlaufen weitgehend friedlich",
+          "url": "https://www.rundschau-online.de/koeln/koeln-innenstadt/koeln-demos-von-gen-z-regelt-verlaufen-weitgehend-friedlich-1438840",
+          "publisher": "Kölnische Rundschau",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "Bericht vom 13.12.2026."
+        },
+        {
+          "title": "Gen Z regelt Hamburg: Jugendliche gekesselt",
+          "url": "https://taz.de/Gen-Z-regelt-Hamburg/%216238222/",
+          "publisher": "taz",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "Bericht vom 13.12.2026; beschreibt Polizeikessel und Auflösung."
+        },
+        {
+          "title": "Demos in Wiesbaden und Frankfurt",
+          "url": "https://www.hessenschau.de/gesellschaft/demos-in-wiesbaden-und-frankfurt-1000-menschen-bei-pruef-demo-hunderte-bei-gen-z-regelt-v1,gen-z-demos-100.html",
+          "publisher": "hessenschau",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "Bericht vom 12.12.2026; beschreibt auch lokale Unterbrechung durch gezündete Pyrotechnik."
+        }
+      ],
+      "tags": [
+        "civic-tech",
+        "event-reporting",
+        "local-context",
+        "peaceful-assembly"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T01:45:00+01:00",
+      "updated_at": "2026-12-14T01:45:00+01:00"
+    },
+    {
+      "id": "open-arte-ai-documentary-review",
+      "type": "OPEN",
+      "statement": "Die ARTE-Dokumentation „KI – Die letzte Erfindung der Menschheit?“ (2026, rund 89 Minuten) behandelt KI-Risiken und lässt Geoffrey Hinton, Yoshua Bengio und Yann LeCun mit unterschiedlichen Einschätzungen zu Wort kommen; eine inhaltliche Vollprüfung des Films steht noch aus.",
+      "interpretation": "Geeignet als nächster Recherchefilm für den Vergleich unterschiedlicher KI-Risikopositionen; dokumentarische Darstellung und Interviews müssen von unabhängig geprüfter Forschung unterschieden werden.",
+      "scope": "Dokumentarfilm, KI-Sicherheit und Governance",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Die Inhaltsbeschreibung und Mitwirkenden sind durch ARTE belegt; die einzelnen Sachbehauptungen des Films wurden noch nicht vollständig geprüft.",
+      "source_refs": [
+        {
+          "title": "KI – Die letzte Erfindung der Menschheit?",
+          "url": "https://www.arte.tv/de/videos/128061-000-A/ki-die-letzte-erfindung-der-menschheit",
+          "publisher": "ARTE",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Dokumentarfilm von Philipp Grüll, 2026; verfügbar bis 17.11.2027."
+        }
+      ],
+      "tags": [
+        "AI-safety",
+        "documentary",
+        "open-review",
+        "research-queue"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T01:45:00+01:00",
+      "updated_at": "2026-12-14T01:45:00+01:00"
+    },
+    {
+      "id": "open-flybrain-video-content-review",
+      "type": "OPEN",
+      "statement": "Der YouTube-Tab „Das Internet quält jetzt ein Fliegenhirn“ konnte in der aktuellen Browser-Sitzung nicht inhaltlich ausgelesen werden; ein Bezug des konkreten Videos zum FlyWire-Connectom ist daher noch nicht bestätigt.",
+      "interpretation": "Die FlyWire-Forschung ist unabhängig belegt, darf aber nicht ohne Prüfung als Inhalt oder Aussage des Videos ausgegeben werden.",
+      "scope": "Medienprüfung und Neurobiologie",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Die wissenschaftliche Faktenprüfung des Connectoms ersetzt keine Analyse des konkreten Videos.",
+      "source_refs": [
+        {
+          "title": "YouTube video tab",
+          "url": "https://www.youtube.com/watch?v=lKp73Qubmog",
+          "publisher": "YouTube",
+          "source_type": "media",
+          "accessed_date": "2026-12-14",
+          "notes": "Videoinhalt in dieser Sitzung nicht vollständig abrufbar."
+        }
+      ],
+      "tags": [
+        "open-question",
+        "video-review",
+        "neuroscience",
+        "source-separation"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T01:45:00+01:00",
+      "updated_at": "2026-12-14T01:45:00+01:00"
     }
   ],
   "relations": [
@@ -822,6 +928,13 @@
       "to": "value-dignity-consent",
       "relation_type": "inspires",
       "rationale": "Die Fiktion veranschaulicht Fragen zu mentaler Selbstbestimmung; sie ist keine empirische Risikobeschreibung."
+    },
+    {
+      "id": "rel-local-genz-reports-qualify-civic-model",
+      "from": "fact-genz-local-event-reports-2026-12-12",
+      "to": "model-genz-regelt-civic-toolkit",
+      "relation_type": "qualifies",
+      "rationale": "Unterschiedliche lokale Verläufe zeigen, warum ein Civic-Tech-Modell lokale Kontextdaten, deeskalierende Leitlinien und differenzierte Nachberichte braucht."
     }
   ]
 }
