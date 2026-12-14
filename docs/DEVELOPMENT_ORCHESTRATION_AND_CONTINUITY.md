@@ -138,6 +138,14 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 - Web research confirmed that GitHub supports issue dependencies and recommends smaller reviewable work, clear blockers and a single source of truth. This repository plan follows those principles; live native dependency links must still be checked in GitHub.
 - Next recommended action: inspect and browser-test PR #177 while resolving the actual dependency ancestry of #168/#174/#175; then continue to #178.
 
+### 2026-12-14 — Run Manifest Adapter MVP
+
+- Started an independent feature branch from `main` for the first engine-neutral run-manifest contract.
+- Added `matrixgame.run-manifest` 1.0.0 JSON Schema and the LUMINI 0.1.0 adapter in `matrixgame_science.run_manifest`.
+- Added validation tests, a runnable example, and focused documentation. The adapter preserves source hashes, run identity, SI outputs and scientific-validation status; it does not invent timestamps, seeds, dataset hashes or source commits.
+- GitHub Actions validation is pending the pull request. Local `git clone` was unavailable in the current execution environment, so no local full-suite result is claimed.
+- Next: verify CI, review the contract for downstream Java/Python use, then add a native Python simulation adapter as a separate slice.
+
 ### Update template
 
 For each later session append:
