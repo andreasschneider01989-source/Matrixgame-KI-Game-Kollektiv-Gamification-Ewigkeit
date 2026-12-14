@@ -116,8 +116,7 @@ def adapt_lumini_run_manifest(manifest: Mapping[str, Any]) -> dict[str, Any]:
     ):
         raise RunManifestAdapterError("manifest.random_seed must be an integer or null")
 
-    provenance = _mapping(source.get("provenance"), "manifest.provenance")
-    source_hash = _required_sha256(provenance, "source_sha256", "manifest.provenance")
+    source_hash = _required_sha256(source, "source_sha256", "manifest")
     ir_hash = _required_sha256(source, "model_ir_sha256", "manifest")
 
     raw_checks = _mapping(source.get("checks"), "manifest.checks")
