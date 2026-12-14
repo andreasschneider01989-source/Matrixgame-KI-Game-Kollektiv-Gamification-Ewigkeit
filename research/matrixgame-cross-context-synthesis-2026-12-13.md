@@ -1308,3 +1308,102 @@ Für die Quanten-Quest dienen die laufend aktualisierten Einträge der *Stanford
 
 - https://plato.stanford.edu/entries/qm-manyworlds/
 - https://plato.stanford.edu/entries/qm-decoherence/
+
+
+---
+
+## 30. Neue Browser-Recherche: Wahrnehmung, Gnosis, Geschichte und politische Medien
+
+### 30.1 Donald Hoffman: Wahrnehmung als Interface
+
+Das Interview vom 31.07.2025 enthält eine zugespitzte These: Unsere Sinne könnten eher ein evolutionär nützliches Interface als ein getreues Abbild der Wirklichkeit liefern. Dahinter steht Hoffmans 2015 veröffentlichte *Interface Theory of Perception*, die mit evolutionären Spielmodellen argumentiert. Es gibt auch peer-reviewte Kritik an den Voraussetzungen und Schlussfolgerungen.
+
+**Matrixgame-Nutzen:** Jede Simulation und jedes KI-Modell ist eine Benutzeroberfläche mit blinden Flecken. Wir müssen deshalb Sensoren, Daten, Annahmen und Unsicherheiten kenntlich machen. Die Interviewaussagen zu Zeitreisen und „nuklearen Bomben wie Feuerwerkskörpern“ sind durch diese Wahrnehmungstheorie nicht belegt.
+
+Quellen:
+- https://pubmed.ncbi.nlm.nih.gov/26384988/
+- https://pubmed.ncbi.nlm.nih.gov/26384986/
+- https://link.springer.com/article/10.1007/s11229-022-04021-1
+
+### 30.2 Pistis Sophia: historische Schrift, religiöse Erzählung
+
+Die *Pistis Sophia* ist eine spät zusammengestellte Schrift christlich-gnostischer Lehren, meist in das 3.–4. Jahrhundert datiert; der erhaltene koptische Askew-Codex ist ein Manuskript des 5. Jahrhunderts. Das Video behandelt tatsächlich das Motiv des Bechers des Vergessens, das im Text vorkommt, und kontrastiert es mit einem Becher der Weisheit.
+
+**Einordnung:** Das ist ein belegbares Motiv innerhalb einer alten religiösen Schrift – kein Beweis für Reinkarnation oder einen tatsächlichen Vorgang nach dem Tod. Besonders gut ist, dass der Erzähler selbst am Anfang zwischen dem Inhalt des Buches und der Frage nach seiner realen Wahrheit unterscheidet.
+
+Quellen:
+- https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781444338386.wbeah05152
+- https://searcharchives.bl.uk/?q=Add%20MS%205114
+- https://original.sacred-texts.com/chr/ps/ps136.htm
+
+### 30.3 NS-Okkultismus: Mythos als politisches Instrument
+
+Das Video über Atlantis, Hexen und den Heiligen Gral ist ein Anlass, historische Überlieferungen sorgfältig zu prüfen. Das SS-Ahnenerbe nutzte ideologisch motivierte Forschung und pseudowissenschaftliche Erzählungen, um angebliche „arische“ Überlegenheit zu legitimieren. Historiker weisen zugleich darauf hin, dass NS-Funktionäre gegenüber populärem Okkultismus nicht einheitlich eingestellt waren.
+
+**Matrixgame-Regel:** Mythen und Symbole dürfen erforscht werden; ihre spätere politische Instrumentalisierung muss sichtbar bleiben. Atlantis- oder Gralserzählungen sind keine Belege für eine rassische Urgeschichte.
+
+Quellen:
+- https://www.dhm.de/lemo/kapitel/ns-regime/innenpolitik/das-ahnenerbe-der-ss
+- https://www.cambridge.org/core/journals/central-european-history/article/abs/nazi-magicians-controversy-enlightenment-border-science-and-occultism-in-the-third-reich/B3BE167EE68DF206E856B97514A9242A
+
+### 30.4 Gen Z regelt: lokale Verläufe statt pauschaler Schlagzeilen
+
+Das Leipziger Interviewvideo vom 02.11.2026 zeigt junge Menschen, die über kaputte Schulen, Wehrpflicht, Sozialausgaben, Rassismus und Selbstbestimmung sprechen. Der Einstieg fragt zugleich zugespitzt nach möglichen Plünderungen und Vandalismus. Das ist eine journalistische Rahmung – kein Beleg, dass solche Taten stattgefunden haben.
+
+Für den Leipziger Aktionstag am 12.12.2026 meldete die Polizei rund 2.300 Teilnehmende bei Gen Z regelt, einen Abschluss um 20:05 Uhr und einen insgesamt friedlichen Verlauf mit einzelnen Verstößen, unter anderem durch Pyrotechnik und Vermummung. In Hamburg beschrieb der NDR die Gen-Z-Demonstration in Altona als ohne größere Zwischenfälle beendet; die taz berichtete zugleich von einer Auflösung und einem längeren Polizeikessel. Diese Berichte beleuchten verschiedene Aspekte und sollten gemeinsam ausgewertet werden.
+
+Quellen:
+- https://medienservice.sachsen.de/medien/news/1101845
+- https://www.polizei.sachsen.de/de/einsatz-anlaesslich-des-versammlungsgeschehens-am-12-dezember-2026-44795.html
+- https://www.ndr.de/nachrichten/hamburg/mehr-als-20000-menschen-bei-demo-gegen-afd-in-hamburger-innenstadt,anti-afd-demo-126.html
+- https://taz.de/Gen-Z-regelt-Hamburg/%216238222/
+
+### 30.5 Ulrich Siegmund: Interviewtitel von überprüfbaren Fakten trennen
+
+Das im Browser geöffnete Interview „Der gefährlichste Mann Deutschlands“ wurde am 15.08.2026 veröffentlicht. Es ist ein langes, ungeschnittenes politisches Gespräch; der Moderator weist selbst darauf hin, dass er kein Journalist sei und nicht mit journalistischer Einordnung beginnen werde. Der Titel ist eine wertende Zuspitzung, keine überprüfte Eigenschaft.
+
+Ein inzwischen wichtiger neuer Fakt: Der Landtag Sachsen-Anhalt wählte Ulrich Siegmund am 08.12.2026 zum Ministerpräsidenten. Für die Analyse politischer Aussagen trennen wir künftig: direkte Aussage, Wahlversprechen, überprüfbare Maßnahme, offizielle Entscheidung und unabhängige Einordnung.
+
+Quelle: https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident
+
+---
+
+## 31. Arbeitsgedächtnis, Hawkins-Reflexion und bessere Zusammenarbeit
+
+### 31.1 Das geöffnete Personalisierungsdokument
+
+Das Google-Dokument fasst ein sinnvolles Arbeitsprofil zusammen: kurze und gut vorlesbare Antworten, klare Trennung von Fakten und Hypothesen, kleine umsetzbare Schritte, Weiterentwicklung vorhandener Projekte sowie sichtbare Fortschritte in Java, Simulationen und Lernroutinen. Der GitHub-Copilot-Tab zeigt jedoch, dass der Import des Dokuments wegen eines fehlgeschlagenen Zugriffs nicht abgeschlossen wurde.
+
+Die offizielle OpenAI-Hilfe beschreibt Memory als dynamische, hochrangige Zusammenfassung und nicht als vollständiges Archiv. Korrekturen und Aktualisierungen sind möglich; welche Quellen einfließen, hängt von den verfügbaren Einstellungen und Funktionen ab.
+
+Quelle: https://help.openai.com/en/articles/8590148-memory-in-chatgpt
+
+**Projektentscheidung:** Die wiederverwendbaren, nicht personenbezogenen Arbeitsregeln werden in `matrixgame-protocol/AGENT_PLAYBOOK.md` festgehalten. Persönliche Gesundheits-, Familien- und Verfahrensdaten bleiben außerhalb des öffentlichen Repositorys.
+
+### 31.2 Hawkins-Skala als Reflexionssprache, nicht als Messlatte
+
+Die Hawkins-Map kann als persönliche Metapher für Mut, Akzeptanz, Mitgefühl oder innere Ruhe dienen. Ihre numerischen Bewusstseinswerte sind jedoch keine wissenschaftlich validierte Messskala. Die Forschung zu angewandten Muskeltests liefert wechselhafte Ergebnisse; eine neuere systematische Übersicht fand je nach Test und Auswertung sehr unterschiedliche Zuverlässigkeit.
+
+Für Matrixgame messen wir deshalb beobachtbare und subjektiv berichtete Fortschritte getrennt:
+- Selbstbestimmung und Handlungsspielraum;
+- Wohlbefinden, Sicherheit und Zugang zu Unterstützung;
+- Neugier, Lernen und Kreativität;
+- Verbundenheit und Vertrauen;
+- ökologische Verantwortung und Resilienz.
+
+Eine Reflexionsskala kann die persönliche Stimmung beschreiben, aber keine Menschen einordnen, keine Diagnose stellen und keinen Wert eines Menschen bestimmen.
+
+Quelle: https://www.sciencedirect.com/science/article/pii/S0161475425000375
+
+### 31.3 Die neue Arbeitsroutine
+
+**Eine Hauptquest, ein sichtbares Ergebnis, ein nächster Schritt.**
+
+Jede neue Aufgabe bekommt:
+1. ein klares Ziel;
+2. eine Quelle oder eine gekennzeichnete Annahme;
+3. eine kleinste sinnvolle Umsetzung;
+4. ein überprüfbares Done-Kriterium;
+5. einen ehrlichen Teststatus.
+
+So fördern wir Motivation durch echte Fortschritte – nicht durch künstlich hohe Punktzahlen oder endlose Aufgabenlisten.
