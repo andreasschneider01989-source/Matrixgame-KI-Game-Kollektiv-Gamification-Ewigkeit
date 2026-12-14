@@ -117,3 +117,9 @@ def test_portable_json_schema_is_versioned_and_explicit() -> None:
         "compiler", "execution", "provenance", "results", "validation",
         "limitations", "adaptation",
     }
+
+    source_schema_path = Path(__file__).parents[1] / "matrixgame-protocol" / "lumini-run-manifest.schema.json"
+    source_schema = json.loads(source_schema_path.read_text(encoding="utf-8"))
+    assert source_schema["properties"]["run_manifest_version"]["const"] == "0.1.0"
+    assert "model_ir_sha256" in source_schema["required"]
+    assert "source_sha256" in source_schema["required"]
