@@ -4,14 +4,16 @@ Use this guide when language models or other automated tools read this repositor
 
 ## Mandatory continuation protocol for development sessions
 
-Before implementing or planning the next task, read [`DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md`](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md). Treat it as the durable operational hand-off. Then verify live issue, PR, branch ancestry and CI status; the roadmap is a dated snapshot, not live state. Choose the highest-priority unblocked task, make a small additive change, test it, and update the roadmap and relevant issue/PR. Do not claim continuous background execution: work resumes only when a session or explicitly configured automation runs. Human approval is required for merges, destructive changes, deployments, external publication or material architecture decisions.
+Before implementing or planning the next task, read [`MATRIXGAME_COLLABORATION_PREFERENCES.md`](MATRIXGAME_COLLABORATION_PREFERENCES.md) for the owner's current collaboration preferences and [`DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md`](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) for the durable operational hand-off. Then verify live issue, PR, branch ancestry and CI status; the roadmap is a dated snapshot, not live state. Choose the highest-priority unblocked task, make a small additive change, test it, and update the roadmap and relevant issue/PR. Do not claim continuous background execution: work resumes only when a session or explicitly configured automation runs. Human approval is required for merges, destructive changes, deployments, external publication or material architecture decisions.
 
 ## Suggested reading order
 
-1. [`../README.md`](../README.md) for status and development direction.
-2. [`INDEX.md`](INDEX.md) for topic navigation.
-3. Source code, schemas, tests, and cited primary sources for verification.
-4. Historical transcripts only when provenance or project history matters; they are not canonical specifications.
+1. [`MATRIXGAME_COLLABORATION_PREFERENCES.md`](MATRIXGAME_COLLABORATION_PREFERENCES.md) for current working preferences and values.
+2. [`DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md`](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) for priorities and session hand-off.
+3. [`../README.md`](../README.md) for status and development direction.
+4. [`INDEX.md`](INDEX.md) for topic navigation.
+5. Source code, schemas, tests, and cited primary sources for verification.
+6. Historical transcripts only when provenance or project history matters; they are not canonical specifications.
 
 ## Label claims
 
