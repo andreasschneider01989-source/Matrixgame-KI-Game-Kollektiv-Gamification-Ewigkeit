@@ -33,7 +33,7 @@ LUMINI compiler -> Model IR -> formula.scalar runner
              engines           engines         / reports
 ```
 
-Der erste Adapter ist in `matrixgame_science.run_manifest` implementiert. Der portable Vertrag liegt in `matrixgame-protocol/run-manifest.schema.json`; sein Modul-Steckbrief steht in `matrixgame_science/run-manifest-adapter.module.json`.
+Der erste Adapter ist in `matrixgame_science.run_manifest` implementiert. Der Quellvertrag liegt in `matrixgame-protocol/lumini-run-manifest.schema.json`, der portable Zielvertrag in `matrixgame-protocol/run-manifest.schema.json`; der Modul-Steckbrief steht in `matrixgame_science/run-manifest-adapter.module.json`.
 
 ## Mapping LUMINI 0.1.0 -> Matrixgame 1.0.0
 
