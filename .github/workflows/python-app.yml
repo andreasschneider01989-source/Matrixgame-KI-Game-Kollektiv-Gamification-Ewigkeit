@@ -52,3 +52,11 @@ jobs:
       run: |
         lumini check examples/lumini/earth_surface_gravity.lumini
         lumini run examples/lumini/earth_surface_gravity.lumini --output /tmp/lumini-run.json
+
+    - name: Smoke-test Matrixgame Research Desk CLI
+      run: |
+        matrixgame-research --help
+        matrixgame-research init --path /tmp/matrixgame-research-ci.json --title "Research Desk CI"
+        matrixgame-research add --path /tmp/matrixgame-research-ci.json --id ci-hypothesis --type HYPOTHESIS --statement "The local CLI creates a valid draft card." --test-plan "Run the command and validate the output."
+        matrixgame-research validate --path /tmp/matrixgame-research-ci.json
+        matrixgame-research summary --path /tmp/matrixgame-research-ci.json
