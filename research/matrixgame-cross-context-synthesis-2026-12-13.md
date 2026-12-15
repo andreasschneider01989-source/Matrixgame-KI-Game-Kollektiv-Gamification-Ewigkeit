@@ -1407,3 +1407,58 @@ Jede neue Aufgabe bekommt:
 5. einen ehrlichen Teststatus.
 
 So fördern wir Motivation durch echte Fortschritte – nicht durch künstlich hohe Punktzahlen oder endlose Aufgabenlisten.
+
+
+---
+
+## 32. Verification update 2026-12-15: browser snapshot, civic participation, AI risk, connectome and energy transition
+
+**Scope and evidence boundary.** This is a dated follow-up to the earlier cross-context synthesis. The browser inventory contained roughly forty open tabs. Some pages were readable, while access to several Google Docs, Qwen and social tabs was blocked by the browser host permissions. YouTube titles and descriptions were visible for some items, but their full video content was not reviewed. Therefore, a title is treated as a research lead, not as evidence for the video's claims. Private messages, personal accounts and identifying health/legal details are not transferred into this public research document.
+
+### 32.1 Gen Z regelt: verify the event status before treating dates as fixed
+
+The initiative's current homepage and press page both display **“Nächster Protest: Datum folgt”**; specific national date, local meeting point and time are therefore not confirmed by these live pages at this snapshot. Earlier search snippets or browser titles referring to 31 December 2026 may be stale. The site describes local groups as independently organising events with central support and lists six broad subject areas: education/health, cost of living, distributional fairness, conscription, fundamental rights/surveillance and climate. The site's figure of 210,000 is a self-reported number of previous website pledges, not a verified count of physical attendance.
+
+**Matrixgame implication:** keep an event object in states such as `ANNOUNCED`, `DATE_UNCONFIRMED`, `LOCAL_DETAILS_PENDING`, `CONFIRMED`, `COMPLETED` and `CANCELLED`. Separate pledges, registrations, estimated attendance and verified attendance. The Civic Loop remains: issue → local group → accessible participation → peaceful action/dialogue → official response → implementation check → public feedback. Matrixgame is an independent generic Civic-Tech concept, not an official partner or app of the initiative.
+
+Sources: [Gen Z regelt homepage](https://genz-regelt.de/) · [Gen Z regelt press portal](https://genz-regelt.de/presse/).
+
+### 32.2 AI existential-risk headlines: scenario taxonomy is not a probability forecast
+
+The MIT AI Risk Initiative reports screening 3,184 documents and identifying 95 scenarios from 58 documents, grouped into eight scenario families. The families describe different causal routes involving AI power-seeking, distributed or coordinated takeover, incremental human delegation, concentrated human power, catastrophic invention and automated warfare. This is a map of published scenarios and assumptions; it does **not** establish a 99.9% probability, a specific deadline, or that any scenario will occur.
+
+**Matrixgame implication:** represent each risk pathway as a chain of explicit assumptions and intermediate events. Attach possible indicators, prevention/mitigation options, accountable human decision-makers, counter-evidence and residual uncertainty. Never convert a provocative video headline into a numerical probability without a transparent model, calibrated data and an independently reviewable method.
+
+Source: [MIT AI Risk Initiative — Existential Risk Scenarios from AI](https://airisk.mit.edu/existential-risks).
+
+### 32.3 FlyWire: a connectome is a wiring map, not a complete brain simulation
+
+The FlyWire whole-brain reconstruction of an adult female fruit fly reports 139,255 neurons and approximately 54.5 million chemical synapses. This provides a valuable open research object for graph exploration, motif analysis, pathway tracing and reproducible network experiments. The Nature paper itself distinguishes a whole-brain connectivity reconstruction from the broader challenge of understanding brain function.
+
+**MODEL / OPEN:** connectivity alone does not specify all neural dynamics, sensory conditions, body feedback, motor output or behavioural validity. A visualization or laptop demonstration should therefore be described as a connectome explorer or a bounded neural model, not as a validated simulation of a complete living brain.
+
+**Matrixgame implication:** build a read-only Neural Connectome Explorer around published data and provenance first; add dynamical models only as separately versioned hypotheses with stated assumptions and validation tasks.
+
+Sources: [Nature — Neuronal wiring diagram of an adult brain](https://www.nature.com/articles/s41586-024-07558-y) · [Nature — Network statistics of the whole-brain connectome](https://www.nature.com/articles/s41586-024-07968-y) · [FlyWire Codex](https://codex.flywire.ai/).
+
+### 32.4 Technology futures: connect the “Chinese technologies” lead to measured energy-system data
+
+The open YouTube tab titled “CHINESISCHE TECHNOLOGIEN | Wunder der Zukunft” was visible by title, but its claims were not reviewed. A more dependable shared basis is the IEA's *Global Energy Review 2026*, which reports whole-year 2025 data: global energy-demand growth of 1.3%; solar PV meeting more than a quarter of the increase in demand; low-emissions sources contributing nearly 60% of demand growth; record renewable-capacity additions of 800 GW, with solar contributing 75%; and battery-storage additions rising by about 40% to nearly 110 GW.
+
+**Matrixgame implication:** the Gaia / Second Earth / technology-transition layers can compare energy mixes, storage, grid flexibility, material demand, land use, emissions and lifecycle trade-offs. Use actual annual data with units and provenance as reference inputs; keep future build-outs and technology-learning curves labelled as scenarios rather than forecasts.
+
+Source: [IEA — Global Energy Review 2026](https://www.iea.org/reports/global-energy-review-2026).
+
+### 32.5 Education: turn AI literacy into an age-inclusive research progression
+
+The UNESCO AI Competency Framework for Students describes 12 competencies across human-centred mindset, AI ethics, AI techniques and applications, and AI system design. Its progression levels are **Understand → Apply → Create**. This offers an external structure for the existing Matrixgame learning quest and its idea that learners of different ages can become careful co-researchers.
+
+**Matrixgame implication:** map each quest to one or more competence dimensions, an age-appropriate task, a source-checking step, an observable artefact and a reflection on responsible use. The project should help people question and evaluate AI output, not merely consume generated answers.
+
+Source: [UNESCO — AI Competency Framework for Students](https://www.unesco.org/en/articles/ai-competency-framework-students).
+
+### 32.6 Consolidated engineering decision
+
+No new repository is required. These additions fit the existing strands: PR #247 for evidence-aware synthesis and knowledge provenance; PR #248 for versioned, engine-neutral run records; PR #244 for Gaia's spatial/environmental scenarios; PR #243 for a bounded Java LLM interface; and PRs #241/#242 for general autonomy safeguards and a privacy-preserving care-access workflow.
+
+Keep the next implementation slice small: add a source-backed, versioned **Research Evidence Card** (claim, source, publication date, access date, evidence class, uncertainty, applicable model/quest, review status), validate it with tests, and link it to the existing knowledge graph. Do not copy private browser contents into public data. A successful CI run verifies software checks, not scientific truth or real-world impact.
