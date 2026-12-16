@@ -1,41 +1,61 @@
-# Matrixgame Go — Configurable Board + Minimax / Alpha-Beta
+# Matrixgame Go — Evaluation Lab, Minimax / Alpha-Beta
 
-Java 17+, standard library only. Swing GUI. The current downloadable Eclipse archive contains the complete Java source and executable JAR.
+Java 17+, standard library only. Swing GUI. The current downloadable Eclipse archive contains the full Java source, executable JAR and default evaluation profile.
 
 ## Board and rules
-- Rectangular dimensions from 2×2 through 19×19; configurable Komi (0–1000, increment 0.5).
+- Rectangular dimensions 2×2 through 19×19; configurable Komi (0–1000, increment 0.5).
 - Human Black vs AI White, AI Black vs Human White, Human vs Human, AI vs AI.
-- Black starts; groups are orthogonally connected; opponent groups without liberties are captured before own-suicide is checked.
+- Black begins; opponent groups without liberties are captured before own-suicide is checked.
 - Suicide is illegal; positional superko prevents recreating any previously seen board position.
-- A pass is always available; two consecutive passes end the game.
-- Scoring: stones plus empty connected regions bordered exclusively by one color; mixed or unbordered areas are neutral. White receives the selected Komi.
+- Pass is always available; two consecutive passes end the game.
+- Scoring: stones plus empty regions bordered exclusively by one color. Mixed/unbordered regions are neutral; White receives Komi.
 
-The scoring is the project's simplified area-control rule, not a complete implementation of every tournament Go rule (dead-stone agreement after passing is not implemented).
+This remains the project's simplified Matrixgame area-control ruleset, not a complete implementation of all tournament Go rules.
 
 ## Search
-The same Engine is used by human and AI players. Select:
-1. Minimax without pruning (reference mode).
-2. Minimax with Alpha-Beta-Pruning.
+Select plain Minimax (reference mode) or Alpha-Beta-Pruning. Both use iterative deepening, depth 1–200, time budget 50–60,000 ms and background execution.
 
-Both use iterative deepening, depth 1–200 and a time budget 50–60,000 ms. Search runs in a background worker so the UI remains responsive. The analysis panel reports the recommended move, current-player perspective, algorithm, completed depth, cumulative nodes, elapsed time, terminal/horizon leaves and the top 20 root moves.
+The analysis panel displays:
+- recommended move and minimax search value;
+- immediate one-ply heuristic for every listed root candidate;
+- feature breakdown after the best candidate move;
+- completed depth, nodes, elapsed time, terminal/horizon leaves and active algorithm.
 
-At non-terminal leaves:
-`value = area-score margin × 100 + liberty-signal difference × 2.5 + capture difference × 1.5`.
-Terminal wins/losses dominate. This is a transparent educational baseline, not a proof of strong Go play. Alpha-beta scores for inferior root candidates can be bound estimates rather than exact values.
+Alpha-beta values for inferior root candidates can be bound estimates rather than exact values.
 
-"Fully solved at completed depth" means that completed iteration had no heuristic horizon leaves. It does not claim larger boards are solved.
+## Tunable evaluation function
 
-## Validation
-27 self-test assertions passed locally, including rectangular boards, configurable Komi, turns, pass termination, occupied points, group liberties, single-stone capture, suicide rejection, state-copy preservation, and same-depth Minimax/Alpha-Beta value agreement.
+`V = area + liberties + captures + centrality + connectivity + atariRisk + isolationRisk`
 
-Observed in one local environment with a 1.5-second budget and depth cap 5 (timings vary): 2×2 depth 5 / 341 cumulative nodes; 2×3 depth 5 / 2,118; 3×3 depth 5 / 7,954; 4×4 depth 5 / 56,870; 9×9 depth 2 / 14,970; 19×19 depth 1 / 6,613.
+| Feature | Meaning | Default coefficient |
+|---|---|---:|
+| Area | Matrixgame area-score margin | 100.00 |
+| Liberties | Difference in capped group-liberty signal | 2.50 |
+| Captures | Difference in captured-stone count | 1.50 |
+| Centrality | Bonus for occupying one or two safe inward layers from the board edge | 1.25 |
+| Connectivity | Stones minus number of separate groups | 0.45 |
+| Atari risk | Penalty for groups with one/two liberties; enemy contact increases risk | 2.80 |
+| Isolation risk | Extra penalty for singleton groups in direct enemy contact | 1.00 |
 
-A deeper 15-second run fully resolved 2×2 at depth 58 with zero horizon leaves. 2×3 reached depth 18 but remained unresolved. With a 10-second budget, 3×3 reached depth 9 (about 1.16 million cumulative nodes) and 4×4 reached depth 6 (about 754,000 cumulative nodes); neither was fully resolved.
+Centrality preference is an **experimental Matrixgame hypothesis**, not a universal Go principle. Connectedness and isolation coefficients are likewise hypotheses to test. No rule legality is changed by the evaluation function.
+
+Click **Gewichtung / Zufall** to edit coefficients, restore defaults, create a seeded reproducible random profile, load a .properties file or save a profile. Area weight varies only ±10% during random generation; other weights vary from 0.25× to 2× their defaults. Saving to `matrixgame-go-evaluation.properties` in the program's working directory makes the profile load automatically on the next launch. Other profiles are loaded manually.
+
+Random weights are candidates, not trained parameters. A fixed-position tournament with alternating colors and multiple seeds is the next step before accepting any new default.
+
+## Verification
+**35 self-test assertions passed** locally. New checks cover centre-vs-corner ordering, connected formation signal, atari exposure, isolated-stone danger, seed reproducibility, profile save/load and evaluation breakdown consistency, alongside the underlying Go rules and Minimax/Alpha-Beta agreement.
+
+## Known search limits
+A 15-second deep search completed 2×2 at depth 58 with zero horizon leaves; 2×3 reached depth 18 but remained unresolved. With a 10-second budget, 3×3 reached depth 9 and 4×4 depth 6; neither was fully resolved. On a separate 1.5-second/depth-5 run, depths reached were 5 on 2×2, 2×3, 3×3 and 4×4; 2 on 9×9; 1 on 19×19. These are local observations, not universal performance guarantees.
 
 ## Next steps
-1. More exhaustive tests: ko/superko fixtures, multi-group capture, territory edge cases, undo.
-2. Better move ordering and transposition table that respects superko history.
-3. Improve evaluation: eyes, group safety, influence, connections/cuts.
-4. MCTS, self-play, policy/value learning and AlphaZero-style didactics.
+1. Deterministic evaluation tournament: candidate profile vs baseline, alternate colors, fixed positions/seeds.
+2. Record wins/draws, score margins, move quality and search costs; retain only reproducible improvements.
+3. Add transposition tables and move ordering, taking superko history into account.
+4. Improve life-and-death, influence and connection features.
+5. MCTS, self-play, policy/value learning and AlphaZero-style didactics.
 
-**Artifact status:** Complete source and executable archive are provided as `MatrixgameGo_Eclipse.zip` in the current ChatGPT delivery. The Java source file has not yet been committed into this GitHub branch; this README records the verified implementation and roadmap without implying that the source upload has happened.
+Principle: **Preserve → Recover → Verify → Improve → Evolve.**
+
+**Source status:** The updated Java source and executable are in the delivered Eclipse ZIP; README and quest documents are in this GitHub branch. The Java source itself is not yet committed here.
