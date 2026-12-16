@@ -14,7 +14,7 @@
 | Boolean Trace / Logic Lab | Zuweisungsfolge, Variablenzustände und Vergleiche | 68/90 richtig (75,6 %); Runde 3: 86,7 % |
 | Aussagen-Quest / P-Values | geprüfte Aussagen, Begründungen, Quellen, Bedingungen und adaptive Schwierigkeit | nächster Architektur-Schritt |
 | LUMINI Bridge | eigene Zeichen- und Zahlenregeln anschließen | wartet auf Sichtung des aktuellen Original-Quelltexts |
-| Matrixgame Go | Gruppen/Freiheiten, Gefangennahme, Flächenwertung, Minimax und Alpha-Beta | 2×2 bis 19×19 parametrisierbar; 27 Tests; Suchanalyse; 2×2 tief vollständig lösbar im 15-s-Test |
+| Matrixgame Go | Gruppen/Freiheiten, Gefangennahme, Flächenwertung, Minimax und Alpha-Beta | 2×2 bis 19×19 parametrisierbar; 35 Tests; Minimax/Alpha-Beta; editierbare Evaluierungsprofile; 2×2 tief vollständig lösbar im 15-s-Test |
 
 ## XP-Protokoll
 
@@ -62,15 +62,19 @@ Die Module bleiben eigenständig und werden über gemeinsame Datenformate und Qu
 **Minimax and Alpha-Beta**
 - Two selectable search modes: plain Minimax and Minimax with Alpha-Beta-Pruning.
 - Iterative deepening, configurable depth/time limits, background execution and per-position move-analysis panel.
-- Heuristic baseline: area-score margin, group-liberty signal and captures. Terminal wins/losses dominate.
-- 27 assertions passed, including suicide rejection and same-depth agreement between Minimax and Alpha-Beta root values on 3×3.
+- Seven-part evaluation: area, liberties, captures, centrality/safe layers, connected formations, atari exposure and isolated-stone danger. Each term has an editable coefficient; seeded random profiles can be saved and loaded.
+- Candidate move table displays Minimax search values plus one-ply heuristic values and the leading move's feature breakdown.
+- 35 assertions passed, including centre-vs-corner ordering, connectivity/risk signals, seeded profile repeatability, save/load round trip, and same-depth agreement between Minimax and Alpha-Beta root values.
 - 2×2: completed depth 58 with zero heuristic horizon leaves in a 15-second deep-search run. 2×3: reached depth 18 but remained unresolved in the same budget. In 10 seconds, 3×3 reached depth 9 and 4×4 reached depth 6; neither was fully resolved.
 - At a 1.5-second budget/depth cap 5 in one environment: 2×2 depth 5; 2×3 depth 5; 3×3 depth 5; 4×4 depth 5; 9×9 depth 2; 19×19 depth 1. These are local observations, not hardware-independent guarantees.
 
 **Known limits**
 - The Matrixgame area-control scoring remains a simplified variant, not a full tournament Go ruleset.
-- No dead-stone agreement, undo/history UI, superko fixture suite, transposition table or MCTS yet.
+- No dead-stone agreement, undo/history UI, exhaustive superko fixture suite, transposition table, fixed-position evaluation tournament or MCTS yet.
 - “Fully solved at completed depth” is limited to the tested position and completed iteration; it does not imply larger boards are solved.
-- Full Java source and executable are delivered in the current Eclipse ZIP; the source itself has not yet been committed into this branch. README and quest documentation are tracked here.
+- Updated Java source, executable JAR and default weight profile are delivered in the current Eclipse ZIP; README and quest documentation are tracked here. The Java source itself has not yet been committed into this branch.
 
 **XP:** The documented total remains 361 XP until a separate, explicitly scored learning challenge is completed.
+
+
+**Evaluation Lab (16.12.2026):** The centre preference and connection/isolation ideas are implemented as adjustable hypotheses, not claimed universal Go strategy. Random profiles are reproducible by seed but not trained; the next validation step is a fixed-position head-to-head tournament with alternating colors.
