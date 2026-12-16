@@ -24,11 +24,11 @@ The AI is deterministic and uses full Minimax. It does not rely on random moves.
 
 ## Verification
 
-The self-test checks:
+The 20 self-test assertions check:
 - X has no forced loss from the empty board.
 - O has no forced loss from the empty board.
 - An immediate winning move is taken.
-- An opponent's immediate winning threat is blocked.
+- An opponent's immediate winning threat is blocked for both X and O.
 - All legal terminal game sequences are enumerated.
 
 Reference enumeration:
