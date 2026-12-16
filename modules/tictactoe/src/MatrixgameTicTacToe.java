@@ -417,6 +417,33 @@ public final class MatrixgameTicTacToe extends JFrame {
         }
     }
 
+    /** Explore every legal human reply while the AI always selects a Minimax-optimal move. */
+    private static boolean cannotBeBeaten(char[] position, char turn, char aiPlayer, long[] visited) {
+        visited[0]++;
+        char won = winner(position);
+        if (won != EMPTY) return won == aiPlayer;
+        if (isFull(position)) return true;
+
+        if (turn == aiPlayer) {
+            MinimaxAnalysis analysis = Minimax.analyze(position, aiPlayer);
+            for (int move : analysis.bestMoves) {
+                char[] next = position.clone();
+                next[move] = aiPlayer;
+                if (!cannotBeBeaten(next, opponent(aiPlayer), aiPlayer, visited)) return false;
+            }
+            return true;
+        }
+
+        // The human may choose any currently empty square.
+        for (int move = 0; move < position.length; move++) {
+            if (position[move] != EMPTY) continue;
+            char[] next = position.clone();
+            next[move] = turn;
+            if (!cannotBeBeaten(next, opponent(turn), aiPlayer, visited)) return false;
+        }
+        return true;
+    }
+
     private static void runSelfTests() {
         selfTestCount = 0;
         char[] empty = new char[9];
@@ -439,6 +466,13 @@ public final class MatrixgameTicTacToe extends JFrame {
         char[] emptyO = new char[9];
         Arrays.fill(emptyO, EMPTY);
         require(Minimax.analyze(emptyO, O).bestScore == 0, "perfect O from empty board should draw");
+
+        long[] xPolicyNodes = {0};
+        require(cannotBeBeaten(empty.clone(), X, X, xPolicyNodes),
+                "no human strategy can beat perfect AI as X");
+        long[] oPolicyNodes = {0};
+        require(cannotBeBeaten(empty.clone(), X, O, oPolicyNodes),
+                "no human strategy can beat perfect AI as O");
 
         char[] oWinNow = {O, O, EMPTY, X, X, EMPTY, EMPTY, EMPTY, EMPTY};
         MinimaxAnalysis oWinningPosition = Minimax.analyze(oWinNow, O);
@@ -463,6 +497,8 @@ public final class MatrixgameTicTacToe extends JFrame {
         System.out.println("  O-Siege: " + counts.oWins);
         System.out.println("  Remis:   " + counts.draws);
         System.out.println("  Optimale Startzüge X: " + firstX.bestMoves.size());
+        System.out.println("  Geprüfte Antwortpfade AI=X: " + xPolicyNodes[0]);
+        System.out.println("  Geprüfte Antwortpfade AI=O: " + oPolicyNodes[0]);
     }
 
     private static void require(boolean condition, String message) {
