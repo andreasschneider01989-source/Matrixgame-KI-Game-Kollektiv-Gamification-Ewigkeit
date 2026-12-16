@@ -14,7 +14,7 @@
 | Boolean Trace / Logic Lab | Zuweisungsfolge, Variablenzustände und Vergleiche | 68/90 richtig (75,6 %); Runde 3: 86,7 % |
 | Aussagen-Quest / P-Values | geprüfte Aussagen, Begründungen, Quellen, Bedingungen und adaptive Schwierigkeit | nächster Architektur-Schritt |
 | LUMINI Bridge | eigene Zeichen- und Zahlenregeln anschließen | wartet auf Sichtung des aktuellen Original-Quelltexts |
-| Matrixgame Go | Gruppen/Freiheiten, Gefangennahme, Flächenwertung, Minimax und Alpha-Beta | 2×2 bis 19×19 parametrisierbar; 35 Tests; Minimax/Alpha-Beta; editierbare Evaluierungsprofile; 2×2 tief vollständig lösbar im 15-s-Test |
+| Matrixgame Go | Gruppen/Freiheiten, Gefangennahme, Flächenwertung, Minimax und Alpha-Beta | 2×2 bis 19×19 parametrisierbar; 42 Tests; Minimax/Alpha-Beta; getrennte Schwarz-/Weiß-Profile; Hin-/Rückrunden-Turnier; 2×2 tief vollständig lösbar im 15-s-Test |
 
 ## XP-Protokoll
 
@@ -62,15 +62,17 @@ Die Module bleiben eigenständig und werden über gemeinsame Datenformate und Qu
 **Minimax and Alpha-Beta**
 - Two selectable search modes: plain Minimax and Minimax with Alpha-Beta-Pruning.
 - Iterative deepening, configurable depth/time limits, background execution and per-position move-analysis panel.
-- Seven-part evaluation: area, liberties, captures, centrality/safe layers, connected formations, atari exposure and isolated-stone danger. Each term has an editable coefficient; seeded random profiles can be saved and loaded.
+- Nine-part evaluation: area, liberties, captures, centrality, connectivity, atari exposure, isolation risk, central opening and diagonal opening spacing. Black and White use independently editable/saveable profiles; sample profiles include center/spacing, connected-defensive and capture-focused strategies.
 - Candidate move table displays Minimax search values plus one-ply heuristic values and the leading move's feature breakdown.
+- 4×4 depth-1 opening test: first agent chooses within the central 2×2; the second chooses the diagonally opposite central point.
+- Paired tournament runs A as Black / B as White, then swaps colours; per-agent wins, draws, score margin, nodes and search time are recorded.
 - 35 assertions passed, including centre-vs-corner ordering, connectivity/risk signals, seeded profile repeatability, save/load round trip, and same-depth agreement between Minimax and Alpha-Beta root values.
 - 2×2: completed depth 58 with zero heuristic horizon leaves in a 15-second deep-search run. 2×3: reached depth 18 but remained unresolved in the same budget. In 10 seconds, 3×3 reached depth 9 and 4×4 reached depth 6; neither was fully resolved.
 - At a 1.5-second budget/depth cap 5 in one environment: 2×2 depth 5; 2×3 depth 5; 3×3 depth 5; 4×4 depth 5; 9×9 depth 2; 19×19 depth 1. These are local observations, not hardware-independent guarantees.
 
 **Known limits**
 - The Matrixgame area-control scoring remains a simplified variant, not a full tournament Go ruleset.
-- No dead-stone agreement, undo/history UI, exhaustive superko fixture suite, transposition table, fixed-position evaluation tournament or MCTS yet.
+- No dead-stone agreement, undo/history UI, exhaustive superko fixture suite, transposition table, fixed-position multi-seed tournament harness or MCTS yet. The initial paired tournament starts each game from an empty board.
 - “Fully solved at completed depth” is limited to the tested position and completed iteration; it does not imply larger boards are solved.
 - Updated Java source, executable JAR and default weight profile are delivered in the current Eclipse ZIP; README and quest documentation are tracked here. The Java source itself has not yet been committed into this branch.
 
@@ -78,3 +80,6 @@ Die Module bleiben eigenständig und werden über gemeinsame Datenformate und Qu
 
 
 **Evaluation Lab (16.12.2026):** The centre preference and connection/isolation ideas are implemented as adjustable hypotheses, not claimed universal Go strategy. Random profiles are reproducible by seed but not trained; the next validation step is a fixed-position head-to-head tournament with alternating colors.
+
+
+**Independent agent tournament:** Because Black and White can have different utility functions, the overall contest is not a single zero-sum game. At each actual turn, the agent to move runs its own adversarial Minimax/Alpha-Beta search from its own profile. The paired tournament is an empirical policy comparison, not a Nash-equilibrium proof. Maxⁿ/vector-utility search is planned as a separate research mode.
