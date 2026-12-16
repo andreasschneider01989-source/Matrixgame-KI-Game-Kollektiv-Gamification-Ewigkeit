@@ -1,7 +1,8 @@
 # Matrixgame Learning Engine – Quest Index
 
 **Stand:** 2026-12-16  
-**Aktiver Entwicklungszweig:** `feature/matrixgame-go-engine-3x3-2026-12-16`  
+**Aktiver Savepoint:** `savepoint/strategic-grid-games-2026-12-16`  
+**Arbeitszweig:** `feature/matrixgame-go-engine-3x3-2026-12-16`  
 **Prinzip:** Preserve → Recover → Verify → Improve → Evolve
 
 ## Verbundene Module
@@ -68,15 +69,15 @@ Die Module bleiben eigenständig und werden über gemeinsame Datenformate und Qu
 - 4×4 depth-3 test: first agent chooses within the central 2×2; the second chooses the diagonally opposite central point, for Alpha-Beta and MaxN.
 - MaxN carries separate Black/White utility values and lets the side to move maximize its own profile. AI-vs-AI defaults to MaxN; scalar Alpha-Beta/Minimax remain available for comparison.
 - Paired tournament runs A as Black / B as White, then swaps colours; per-agent wins, draws, score margin, nodes and search time are recorded. CSV export includes profiles and individual games.
-- 35 assertions passed, including centre-vs-corner ordering, connectivity/risk signals, seeded profile repeatability, save/load round trip, and same-depth agreement between Minimax and Alpha-Beta root values.
+- 54 self-test assertions passed, including centre/diagonal opening policy, independent profiles, MaxN, tournament result accounting and CSV export.
 - 2×2: completed depth 58 with zero heuristic horizon leaves in a 15-second deep-search run. 2×3: reached depth 18 but remained unresolved in the same budget. In 10 seconds, 3×3 reached depth 9 and 4×4 reached depth 6; neither was fully resolved.
 - At a 1.5-second budget/depth cap 5 in one environment: 2×2 depth 5; 2×3 depth 5; 3×3 depth 5; 4×4 depth 5; 9×9 depth 2; 19×19 depth 1. These are local observations, not hardware-independent guarantees.
 
 **Known limits**
 - The Matrixgame area-control scoring remains a simplified variant, not a full tournament Go ruleset.
-- No dead-stone agreement, undo/history UI, exhaustive superko fixture suite, transposition table, fixed-position multi-seed tournament analysis or MCTS yet. Current paired tournament starts each game from an empty board. The initial paired tournament starts each game from an empty board.
+- No dead-stone agreement, undo/history UI, exhaustive superko fixture suite, transposition table, fixed-position multi-seed tournament analysis or MCTS yet. The initial paired tournament starts each game from an empty board.
 - “Fully solved at completed depth” is limited to the tested position and completed iteration; it does not imply larger boards are solved.
-- Updated Java source, executable JAR and default weight profile are delivered in the current Eclipse ZIP; README and quest documentation are tracked here. The Java source itself has not yet been committed into this branch.
+- Java source is committed at `modules/matrixgame-go/src/MatrixgameGo.java`; Eclipse descriptors, build/test scripts, README and profiles are tracked in the Go branch. Executable JAR and Eclipse ZIP remain in the conversation delivery.
 
 **XP:** The documented total remains 361 XP until a separate, explicitly scored learning challenge is completed.
 
@@ -84,7 +85,17 @@ Die Module bleiben eigenständig und werden über gemeinsame Datenformate und Qu
 **Evaluation Lab (16.12.2026):** The centre preference and connection/isolation ideas are implemented as adjustable hypotheses, not claimed universal Go strategy. Random profiles are reproducible by seed but not trained; the next validation step is a fixed-position head-to-head tournament with alternating colors.
 
 
-**Independent agent tournament:** Because Black and White can have different utility functions, the overall contest is not a single zero-sum game. At each actual turn, the agent to move runs its own adversarial Minimax/Alpha-Beta search from its own profile. The paired tournament is an empirical policy comparison, not a Nash-equilibrium proof. Maxⁿ/vector-utility search is planned as a separate research mode.
+**Independent agent tournament:** Because Black and White can have different utility functions, the overall contest is not a single zero-sum game. MaxN is implemented: it propagates `(U_black, U_white)` and lets the player at the current node maximize their own component. MaxN does not use ordinary scalar Alpha-Beta bounds. The paired tournament is an empirical policy comparison, not a Nash-equilibrium proof.
 
 
 **MaxN and asymmetric agents:** MaxN propagates `(U_black, U_white)` and chooses the child preferred by the player at the current node. It directly models distinct evaluators, but lacks general classical alpha-beta pruning bounds. The paired CSV tournament is an empirical policy comparison, not a Nash-equilibrium proof.
+
+
+## 9. Strategic Game Core / Infinity Layer Savepoint (16.12.2026)
+
+- Savepoint snapshot: `docs/savepoints/MATRIXGAME_STRATEGIC_GRID_GAMES_SAVEPOINT_2026-12-16.md`.
+- Graph-based game interface specification: `docs/architecture/STRATEGIC_GAME_CORE_GRAPH_SPEC_V0_1.md`.
+- Infinity Layer Editor integration roadmap: `docs/roadmaps/INFINITY_LAYER_EDITOR_INTEGRATION_2026-12-16.md`.
+- AlphaZero learning path: `docs/quests/ALPHAZERO_DIDACTIC_PATH_2026-12-16.md`.
+- Generalization target: board topology as graph `G=(V,E)`, optional 2D coordinates, 2×2 chunk-based expandable grid, explicit action budgets, arbitrary shapes and future player counts above two.
+- These graph/multi-player/infinity-grid interfaces are specified, not yet implemented. The next active quest is Strategic Game Core v0.1 and a playable irregular two-player test topology.
