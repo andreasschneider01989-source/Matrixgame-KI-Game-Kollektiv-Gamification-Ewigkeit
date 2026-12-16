@@ -35,3 +35,21 @@ Die Module bleiben eigenständig und werden über gemeinsame Datenformate und Qu
 4. Jede Aussage mit Evidenztyp, Quelle, Gültigkeitsbedingung und Begründung annotieren.
 5. Schwierigkeit adaptiv über ein transparentes Elo-/Mastery-Modell anpassen.
 6. Erst nach überprüfter Spezifikation LUMINI an den Sprach- und Encoding-Loop anbinden.
+
+
+## 7. Strategy and equation modules (16.12.2026)
+
+**Equation-to-Truth Bridge**
+- Demonstrates rearrangements of Newton's equation, uniform motion, kinetic energy and Pythagoras.
+- Separates algebraic derivation, numerical sample checks, dimensional consistency and model conditions.
+- 24/24 sample and dimensional/domain checks passed locally with OpenJDK 21.
+- It is a curated verifier, not a general symbolic theorem prover.
+
+**Tic-Tac-Toe / Minimax**
+- Swing GUI supports human as X, human as O, AI vs AI and two humans.
+- Perfect deterministic Minimax searches the complete standard 3x3 game tree.
+- Position analysis lists legal moves, scores and all optimal squares.
+- 10 self-tests passed locally. The complete game-tree enumeration returns 255,168 terminal game sequences: 131,184 X wins, 77,904 O wins and 46,080 draws.
+- Result under optimal play: draw.
+
+**XP:** The documented total remains 361 XP until the new Tic-Tac-Toe module is actually played. Module creation and successful technical verification are recorded as project milestones, not retroactively converted into player performance XP.
