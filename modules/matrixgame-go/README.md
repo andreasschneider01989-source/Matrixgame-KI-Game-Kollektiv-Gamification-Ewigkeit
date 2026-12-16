@@ -30,7 +30,7 @@ Terminal wins/losses dominate. This is a transparent educational baseline, not a
 
 Observed in one local environment with a 1.5-second budget and depth cap 5 (timings vary): 2×2 depth 5 / 341 cumulative nodes; 2×3 depth 5 / 2,118; 3×3 depth 5 / 7,954; 4×4 depth 5 / 56,870; 9×9 depth 2 / 14,970; 19×19 depth 1 / 6,613.
 
-A deeper 15-second run fully resolved 2×2 at depth 58 with zero horizon leaves. 2×3 reached depth 18 but remained unresolved.
+A deeper 15-second run fully resolved 2×2 at depth 58 with zero horizon leaves. 2×3 reached depth 18 but remained unresolved. With a 10-second budget, 3×3 reached depth 9 (about 1.16 million cumulative nodes) and 4×4 reached depth 6 (about 754,000 cumulative nodes); neither was fully resolved.
 
 ## Next steps
 1. More exhaustive tests: ko/superko fixtures, multi-group capture, territory edge cases, undo.
