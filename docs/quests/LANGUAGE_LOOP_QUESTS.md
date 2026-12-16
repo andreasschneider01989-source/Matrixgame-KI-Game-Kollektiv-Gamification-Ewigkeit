@@ -74,3 +74,26 @@ ASCII ist nicht identisch mit UTF-8: ASCII bezeichnet ein 7-Bit-Zeichenset; UTF-
 3. Eine Mini-Aufgabe ASCII vs. UTF-8 lösen.
 4. Den persönlichen Morse-/LUMINI-Quelltext als Datei bereitstellen oder in einer Form exportieren, die den eigentlichen Quelltext sichtbar macht.
 5. Danach einen separaten Adapter entwickeln; bestehende Klassen nicht ersetzen.
+
+
+## 7. Erweiterung: Boolean Trace / Logic Lab (16.12.2026)
+
+Drei zusätzliche Trainingsrunden im Java-Aussagen-Spiel:
+
+| Runde | Richtig | Fehler | Trefferquote | Spielpunkte inkl. Zeitbonus |
+|---|---:|---:|---:|---:|
+| 1 | 21/30 | 9 | 70,0 % | 315/735 |
+| 2 | 21/30 | 9 | 70,0 % | 305/735 |
+| 3 | 26/30 | 4 | 86,7 % | 500/735 |
+| Gesamt | 68/90 | 22 | 75,6 % | — |
+
+**Neue XP:** +95 (68 korrekte Antworten, +15 für drei vollständige Runden, +12 für den sichtbaren Fortschritt in Runde 3).  
+**Projektkonto:** 266 + 95 = **361 XP**.
+
+Didaktischer Anschluss:
+- Morse trainiert Symbolabruf und reversible Zeichen-Zuordnung.
+- Englisch trainiert Bedeutung und grammatische Struktur.
+- Boolean Trace trainiert Variablenzustände, sequentielle Zuweisung und Vergleichsoperatoren.
+- Das nächste Modul kann formale Aussagenlogik und das bereits dokumentierte Vier-Aussagen-Spiel (genau eine korrekte Aussage, Elo-Schwierigkeit) erschließen.
+
+Die genaue Quelltextdatei aus Google Drive war in der Browser-Textansicht nicht lesbar. Das neue Logic Lab ist daher ein ergänzendes, eigenständiges Modul und keine behauptete Änderung am Originalspiel.
