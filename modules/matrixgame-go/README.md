@@ -68,3 +68,15 @@ Windows: `run-matrixgame-go.bat`; tests: `run-self-tests.bat`; rebuild: `build.b
 4. Transposition tables, then MCTS, self-play and policy/value learning.
 
 **Source status:** The verified Java source is now committed at `src/MatrixgameGo.java`; Eclipse descriptors, Windows build/test scripts and profile presets are also tracked in this module. The executable JAR and complete Eclipse ZIP remain available as downloadable release artifacts from the conversation.
+
+
+## Strategic Game Core / Infinity Layer Savepoint
+
+The stable architecture snapshot for further work is tracked in:
+- [Strategic Grid Games Savepoint](../../docs/savepoints/MATRIXGAME_STRATEGIC_GRID_GAMES_SAVEPOINT_2026-12-16.md)
+- [Graph-based Strategic Game Core v0.1](../../docs/architecture/STRATEGIC_GAME_CORE_GRAPH_SPEC_V0_1.md)
+- [Infinity Layer Editor Roadmap](../../docs/roadmaps/INFINITY_LAYER_EDITOR_INTEGRATION_2026-12-16.md)
+- [AlphaZero Didactic Path](../../docs/quests/ALPHAZERO_DIDACTIC_PATH_2026-12-16.md)
+- [Next Quest: Irregular Topology](../../docs/quests/STRATEGIC_GAME_CORE_V0_1_QUEST.md)
+
+The current Go implementation still uses rectangular boards. Arbitrary graph topology, an expandable 2×2 chunk grid and more than two players are future milestones specified in the documents above, not current runtime features.
