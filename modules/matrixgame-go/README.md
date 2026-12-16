@@ -1,49 +1,70 @@
-# Matrixgame Go — Side-specific AI profiles and paired strategy tournament
+# Matrixgame Go — Separate AI Profiles, MaxN and Paired Tournament
 
 Java 17+, standard library only, Swing. Configurable rectangular boards from 2×2 through 19×19; configurable Komi.
 
 ## Current functionality
 - Human Black vs AI White, AI Black vs Human White, Human vs Human, AI vs AI.
-- Independent evaluators for Black and White. Each side can edit, randomize, load and save its own nine-weight profile.
-- Profile files: `matrixgame-go-black.properties`, `matrixgame-go-white.properties`. Example profiles are stored in `profiles/`.
-- **Paired tournament:** each pair plays A(Black) vs B(White), then swaps colors. Reports wins, draws, score margin, plies, searched nodes and elapsed search time separately for each profile.
-- Iterative Minimax or Alpha-Beta with selectable depth and per-move time budget.
+- Independent profiles for Black and White. Each profile carries nine numeric weights and two opening-policy switches.
+- Three search modes: Alpha-Beta-Pruning, plain Minimax and MaxN with separate utility values.
+- AI-vs-AI defaults to MaxN, which models the other player's distinct profile at their decision nodes.
+- Paired tournament: A as Black vs B as White, then swap colours. Reports score, winner, plies, nodes and search time per profile.
+- CSV export records full tournament configuration, profile weights and game rows.
+
+## Opening policy
+Two independent per-profile switches:
+- `centralOpeningPolicy`: first AI placement is restricted to the central band if a central legal move exists.
+- `diagonalSpacingPolicy`: the second opening placement is restricted to a diagonal neighbour of the first stone that is at least two grid lines from the edge, if such legal candidates exist.
+
+On 4×4 this yields exactly the desired opening: a first stone in the central 2×2, followed by the diagonally opposite central point. If a board is too small to provide a safe diagonal field (e.g. 2×2 or 3×3), the candidate generator falls back to all legal moves. These are **AI policy filters, not Go rules**; human players can still play any legal move. Each colour can enable/disable its own switches.
+
+Numeric opening bonuses remain in the evaluation function, separate from the optional filters. The 4×4 opening has been verified at search depth 3 for both Alpha-Beta and MaxN.
 
 ## Evaluation features
-Area, liberties, captures, general centrality, connectivity, atari risk, isolated-stone risk, opening-centre bonus and diagonal-opening-spacing bonus.
+Area, liberties, captures, general centrality, connectivity, atari risk, isolated-stone risk, opening-centre bonus and diagonal-opening-spacing bonus. When a numeric coefficient is zero, the corresponding feature computation is skipped. Liberty, atari and isolation signals share one group traversal to avoid repeating the same work.
 
-During the first two plies, the 4×4 central 2×2 is preferred. The second player gets a bonus for the diagonally opposite central point and a penalty for orthogonal contact with the first stone. This is a soft, editable Matrixgame opening policy, not a legality rule or universal Go theorem.
+## Search semantics
+**Alpha-Beta / plain Minimax:** one scalar utility from the current root agent's perspective. The root maximizes that value; hypothetical opponent nodes minimize it. In AI-vs-AI the acting side uses its own profile on its real turn, but this scalar search assumes the opponent minimizes the acting agent's utility.
 
-A 4×4 smoke test confirms: Black opens inside the central 2×2; White chooses a diagonally opposite central point at depth 1 with the default profile.
+**MaxN:** carries `(U_black, U_white)`. At each node the side to move selects the child that maximizes its own component, using that side's own profile and opening policy. This is the more direct model for asymmetric agents. MaxN uses iterative deepening and a time limit but **does not use ordinary Alpha-Beta pruning**; vector-utility MaxN does not generally provide the scalar bounds needed for classical pruning.
 
-## Search semantics for different agent profiles
-In AI-vs-AI, the side to move uses its own profile when choosing its actual move. For each such decision, that agent runs its own adversarial Minimax/Alpha-Beta search from its perspective. The opponent is treated as trying to minimize that agent's current utility during that single search. The opponent's actual next move is then independently computed with the opponent's own profile.
+When switching to AI-vs-AI, the UI selects MaxN by default. Alpha-Beta and plain Minimax remain selectable for comparison.
 
-Therefore this is an empirical contest between two independent agent policies. Different heuristic utility functions do not form one shared zero-sum payoff; ordinary Alpha-Beta does not establish a Nash equilibrium for the overall profile contest. Maxⁿ / vector-utility search is a planned alternative research mode.
+## Paired tournament protocol
+Each pair contains:
+1. Profile A Black vs Profile B White.
+2. Profile B Black vs Profile A White.
 
-## Tournament protocol
-Each pair contains exactly two games with swapped colours, using the same board, Komi, search depth, time budget and algorithm. This helps control first-player colour bias while preserving equal Komi. Metrics are aggregated by profile, not by board colour.
+Both games use the same board, Komi, algorithm, maximum depth and per-move time budget. In the return leg, complete MaxN profiles—including opening switches—are exchanged with the colours. This reduces first-colour bias while keeping Komi fixed. Reports include wins, draws, score margin, plies, nodes and time per profile. Use **Turnier-CSV** after a tournament to save all match data and profile weights.
+
+This is an empirical policy contest, not a proof of Nash equilibrium.
+
+## Profiles
+Example presets:
+- `evaluation/center-and-spacing.properties`
+- `evaluation/connected-defensive.properties`
+- `evaluation/aggressive-capture.properties`
+
+The delivered Eclipse ZIP also contains separate working files for Black and White plus sample profiles. Profiles can be edited, randomized reproducibly by seed, loaded and saved independently.
 
 ## Verification
-**42 self-test assertions passed** locally:
-- rules, liberty/capture/suicide/superko-related baseline tests;
-- evaluation and persistence tests;
-- 4×4 central opening and diagonal second move;
-- two-leg tournament colour swap and result accounting.
+**54 self-test assertions passed** locally, including:
+- existing Go-rule/search tests;
+- central-first and diagonal-second 4×4 policy candidates;
+- depth-3 opening choice for Alpha-Beta and MaxN;
+- independent opening-policy toggles and save/load persistence;
+- MaxN return-leg profile swapping;
+- paired result accounting and CSV export;
+- disabled-weight fast path.
 
-The Swing app launches under a virtual display without startup errors. The test runner is `java -jar MatrixgameGo.jar --self-test`.
+The Swing GUI launches under a virtual display without startup errors.
 
 ## Start
-- Windows: `run-matrixgame-go.bat`
-- Tests: `run-self-tests.bat`
-- Rebuild: `build.bat`
-- Eclipse: unzip, then File → Import → Existing Projects into Workspace.
+Windows: `run-matrixgame-go.bat`; tests: `run-self-tests.bat`; rebuild: `build.bat`. Eclipse: unzip, then File → Import → Existing Projects into Workspace.
 
 ## Next experiments
-1. Fixed position suites and 10–100 paired games across 2×2, 2×3, 3×3 and 4×4.
-2. CSV exports and win-rate / score-margin statistics.
-3. Per-agent search budgets and algorithms.
-4. Maxⁿ utility-vector search for genuinely asymmetric utilities.
-5. Transposition table, move ordering, MCTS and self-play.
+1. 10–100 paired games on 2×2, 2×3, 3×3 and 4×4 using fixed position suites and several seeds.
+2. CSV analysis of win rate, score margin, variance, nodes/sec and depth.
+3. Per-agent search budgets and depths.
+4. Transposition tables, then MCTS, self-play and policy/value learning.
 
-**Source-delivery note:** Updated Java source and executable are in the current Eclipse ZIP. The Java source file has not yet been committed into this GitHub branch; this README and the experiment profiles are tracked here.
+**Source-delivery note:** Updated Java source and executable are in the current Eclipse ZIP. The Java source file has not yet been committed into this GitHub branch; README, quest documents and profiles are tracked here.
