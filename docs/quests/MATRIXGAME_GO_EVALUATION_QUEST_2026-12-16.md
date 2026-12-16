@@ -1,0 +1,63 @@
+# Matrixgame Go — Evaluation Lab Quest
+
+**Datum:** 16.12.2026  
+**Branch:** `feature/matrixgame-go-engine-3x3-2026-12-16`  
+**Status:** sieben Evaluierungsmerkmale, editierbare Gewichtungen, reproduzierbare Zufallsprofile; 35 Selbsttest-Assertions bestanden.
+
+## Neue Hypothesen und Merkmale
+
+1. **Zentrum / sichere Innenlagen:** Steine erhalten einen kleinen Positionsbonus, wenn sie sich ein oder zwei Linien von der Brettkante nach innen befinden. Das Signal ist dimensionsabhängig und auf zwei Innenlagen begrenzt.
+2. **Verbundene Formationen:** `Steine − Anzahl Gruppen` misst, wie viel der eigenen Steine bereits zu zusammenhängenden Gruppen verbunden ist.
+3. **Atari-/Fangrisiko:** Gruppen mit einer oder zwei Freiheiten erhalten eine Risikobelastung; zusätzliche gegnerische Kontaktkanten erhöhen sie.
+4. **Isolationsrisiko:** Einzelstein-Gruppen werden zusätzlich belastet, wenn sie bereits direkten gegnerischen Kontakt haben; bei höchstens zwei Freiheiten steigt die Belastung.
+
+Diese Regeln ändern **nicht** die Zuglegalität. Sie sind strategische Hypothesen für die Matrixgame-Variante. Besonders die Zentralitätspräferenz muss auf größeren Brettern experimentell geprüft werden; sie ist keine allgemeingültige Go-Regel.
+
+## Evaluierungsformel
+
+`V = A·wA + L·wL + C·wC + M·wM + G·wG + (Rgegner−Reigen)·wR + (Igegner−Ieigen)·wI`
+
+- A: Flächenvorsprung
+- L: Freiheits-Signal
+- C: Gefangenen-Differenz
+- M: Zentralitäts-/Innenlagen-Signal
+- G: Verbindungs-Signal
+- R: Ataririsiko der Gruppen
+- I: Isolationsrisiko
+
+Standardgewichte: Fläche 100.0; Freiheiten 2.5; Gefangene 1.5; Zentrum 1.25; Verbindung 0.45; Atari 2.8; Isolation 1.0.
+
+Die sieben Beiträge werden separat angezeigt. Die Analyse listet für Kandidaten den Minimax-Suchwert und die unmittelbare Ein-Zug-Heuristik nebeneinander; dadurch bleibt sichtbar, dass ein tiefer Suchwert nicht dasselbe wie die lokale Heuristik ist.
+
+## Gewichtungs- und Speicherfunktionen
+
+- Werte manuell editieren.
+- Standardprofil wiederherstellen.
+- Zufallsprofil mit ganzzahligem Seed erzeugen; gleicher Seed führt zum gleichen Profil.
+- `.properties`-Profile laden und speichern.
+- Das Profil `matrixgame-go-evaluation.properties` im Programm-Arbeitsverzeichnis wird beim nächsten Programmstart automatisch geladen.
+- Zufallsgewichte sind ungetestete Kandidaten und werden nicht als trainierte oder optimierte Parameter bezeichnet.
+
+## Verifikation
+
+35 Assertions bestanden. Neue Tests prüfen:
+- Innenlage vor Ecke beim Zentralitätssignal.
+- Verbindungs-Signal benachbarter eigener Steine.
+- Ataririsiko bei gegnerischem Kontakt und wenigen Freiheiten.
+- Isolationsrisiko einzelner bedrängter Steine.
+- reproduzierbare Zufallsprofile.
+- Speichern und Laden eines Profils.
+- Übereinstimmung der Summe der Evaluierungsbeiträge mit dem gesamten Evaluierungswert.
+
+## Nächste Schritte: reproduzierbares Gewichtungs-Tuning
+
+1. Einen festen Korpus aus 2×2, 2×3, 3×3 und 4×4 Start-/Zwischenpositionen festlegen.
+2. Kandidatenprofil gegen Basisprofil spielen lassen, Farben abwechseln und mehrere feste Seeds nutzen.
+3. Siege, Remis, Punktedifferenz, Knoten und Zeit erfassen.
+4. Nur reproduzierbare Verbesserungen übernehmen; Profile mit Seed und Testkorpus versionieren.
+5. Danach Transposition Table und bessere Zugordnung ergänzen.
+6. Erst anschließend MCTS, Self-Play und Policy-/Value-Lernen anschließen.
+
+**Methodische Leitlinie:** Zufällige Variation erzeugt Hypothesen. Ein reproduzierbarer Vergleich liefert Evidenz. Erst wiederholte Verbesserung rechtfertigt eine neue Standardgewichtung.
+
+**Artefaktstatus:** Das aktualisierte Java-Programm liegt im aktuellen Eclipse-ZIP; die Dokumentation wird in diesem Branch geführt. Die Java-Quelldatei ist noch nicht separat in GitHub übertragen.
