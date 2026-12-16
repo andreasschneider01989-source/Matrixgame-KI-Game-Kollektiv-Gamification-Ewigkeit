@@ -125,7 +125,7 @@ public final class MatrixgameLogicLab {
         System.out.println("\nNach e = d - d:");
         state.print();
 
-        System.out.println("\nBeobachtung: d und f waren Kopien von a bzw. b; c ist eine Kopie des neuen b.");
+        System.out.println("\nBeobachtung: d ist eine Kopie von b und f eine Kopie von a; c ist eine Kopie des neuen b.");
         System.out.println("Eine Zuweisung speichert den berechneten Wert. Spätere Änderungen an b ändern c nicht rückwirkend.");
     }
 
