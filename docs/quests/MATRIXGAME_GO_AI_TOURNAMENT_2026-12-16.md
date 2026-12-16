@@ -1,87 +1,57 @@
-# Matrixgame Go — Independent AI Profiles & Paired Strategy Tournament
+# Matrixgame Go — Separate AI Profiles, MaxN & Paired Strategy Tournament
 
 **Datum:** 16.12.2026  
 **Branch:** `feature/matrixgame-go-engine-3x3-2026-12-16`  
-**Status:** zwei getrennte KI-Profile, 4×4-Eröffnungspräferenz und Hin-/Rückrunden-Turnier; 42 Selbsttest-Assertions bestanden.
+**Status:** getrennte Profile, konfigurierbare Eröffnungsfilter, MaxN, Hin-/Rückrunden-Turnier und CSV-Export; 54 Selbsttest-Assertions bestanden.
 
-## 1. Eröffnungshypothese
+## 1. Eröffnungshypothese als Agentenpolitik
+- Bei aktivem Zentrumsschalter betrachtet die KI beim ersten Platzieren nur das zentrale Band, sofern dort legale Züge vorhanden sind.
+- Bei aktivem Diagonalschalter betrachtet die KI beim zweiten Stein nur diagonal benachbarte sichere Innenfelder mit mindestens zwei Gitterlinien Randabstand, sofern solche Züge vorhanden sind.
+- Auf 4×4 ergibt das: erster Stein im zentralen 2×2, zweiter Stein diagonal gegenüber im zentralen 2×2.
+- Auf 2×2 und 3×3 wird mangels eines sicheren diagonalen Innenfelds auf alle legalen Züge zurückgefallen.
+- Die Filter sind keine Spielregeln; menschliche Spieler dürfen weiterhin alle legalen Züge setzen. Jeder KI-Spieler kann seine Filter unabhängig aktivieren oder deaktivieren.
 
-Die ersten beiden Züge werden als besondere Eröffnungsphase betrachtet:
-- Auf einem 4×4-Brett erhalten die vier Punkte des zentralen 2×2-Bereichs einen kräftigen Bonus.
-- Der zweite Spieler erhält einen Bonus für den diagonal gegenüberliegenden zentralen Punkt.
-- Orthogonaler Kontakt mit dem gegnerischen Eröffnungsstein erhält einen Malus.
-- Die Merkmale sind weich gewichtet und verändern niemals die Zuglegalität.
+Tiefen-3-Tests bestätigen die Eröffnung für Alpha-Beta und MaxN.
 
-Automatischer Tiefen-1-Test mit Standardprofil:
-- Schwarz wählt ein Feld im zentralen 2×2.
-- Weiß antwortet auf dem diagonal gegenüberliegenden zentralen Feld.
-
-Dies ist eine Matrixgame-Eröffnungshypothese, keine allgemeingültige Go-Regel. Für 3×3 und größere Bretter müssen die Öffnungsvorteile gesondert geprüft werden.
-
-## 2. Getrennte KI-Profile
-
-Schwarz und Weiß besitzen unabhängige `EvaluationWeights`. Die Nutzeroberfläche kann jedes Profil getrennt editieren, randomisieren, laden und speichern.
-
-Neun Merkmale:
-1. Flächenwertung
-2. Freiheiten
-3. Gefangene Steine
-4. allgemeine Zentralität
-5. Verbindung
-6. Atari-Risiko
-7. Isolationsrisiko
-8. Zentrumseröffnung
-9. diagonaler Eröffnungsabstand
-
-Beispielprofile:
+## 2. Zwei getrennte Profile
+Schwarz und Weiß besitzen unabhängige neun numerische Gewichtungen sowie zwei boolesche Eröffnungs-Schalter. Die Beispielprofile:
 - `center-and-spacing.properties`
 - `connected-defensive.properties`
 - `aggressive-capture.properties`
 
-## 3. Hin-/Rückrunden-Turnier
+Zufallsvariation behält die beiden aktuellen Eröffnungsschalter und bleibt über Seeds reproduzierbar.
 
-Jedes Paar besteht aus zwei Partien:
-- Profil A Schwarz gegen Profil B Weiß.
-- Profil B Schwarz gegen Profil A Weiß.
+## 3. Warum MaxN ergänzt wurde
+Klassisches Minimax verwendet im Suchbaum eine gemeinsame skalare Nutzenfunktion: Der Wurzelspieler maximiert sie, der Gegner minimiert sie. Bei tatsächlich verschiedenen KI-Profilen modelliert das das Verhalten des Gegners nur näherungsweise.
 
-Innerhalb eines Turniers sind Brett, Komi, Suchalgorithmus, Suchtiefe und Zeitbudget identisch. Ergebnisse und Ressourcen werden pro Profil ausgewertet:
-- Siege, Niederlagen, Remis
-- Sieger und Punktestand jeder Partie
-- Anzahl Züge
-- Minimax-Knoten
-- kumulierte Suchzeit
+**MaxN** führt einen Nutzenvektor `(U_black, U_white)`. An jedem Knoten wählt der Spieler am Zug den Nachfolger, der seinen eigenen Profilwert maximiert. So kann die Suche zwei verschiedene Evaluierungsfunktionen und Eröffnungspolitiken direkt berücksichtigen.
 
-Farbtausch gleicht den systematischen Vorteil aus, der durch die Startfarbe entstehen kann. Da Komi in beiden Partien gleich bleibt, erhält jedes Profil in einem Paar einmal Schwarz und einmal Weiß.
+MaxN verwendet iterative Tiefensuche und ein Zeitlimit, aber kein klassisches Alpha-Beta-Pruning. Die üblichen skalaren Alpha-Beta-Schranken sind für allgemeine Mehrnutzen-Suche nicht gültig. Alpha-Beta und Minimax ohne Pruning bleiben als Vergleichsverfahren bestehen. Beim Wechsel in KI-vs-KI wird MaxN standardmäßig gewählt.
 
-## 4. Wichtige algorithmische Einordnung
+## 4. Hin-/Rückrunden-Turnier
+Jedes Paar:
+1. A Schwarz gegen B Weiß.
+2. B Schwarz gegen A Weiß.
 
-Bei unterschiedlichen Gewichtungen gibt es kein gemeinsames Nullsummen-Nutzenmodell. Deshalb verwendet dieses Prototyp-Design eine unabhängige Agenten-Policy:
-- Wenn Schwarz am Zug ist, sucht Schwarz mit dem Schwarz-Profil adversarial nach seinem besten Zug.
-- Wenn Weiß am Zug ist, sucht Weiß mit dem Weiß-Profil adversarial nach seinem besten Zug.
+Bei MaxN werden die kompletten Profile einschließlich Eröffnungsschaltern in der Rückrunde mit den Farben getauscht. Brettgröße, Komi, Suchverfahren, Suchtiefe und Zeitbudget bleiben gleich. Gemessen werden Siege, Niederlagen, Remis, Punktedifferenz, Zugzahl, Knoten und Zeit pro Profil.
 
-Alpha-Beta ist jeweils für die einzelne Suche gültig, in der ein Agent seinen eigenen Bewertungswert maximiert und annimmt, dass der Gegenspieler diesen Wert minimieren möchte. Die Partie ist danach die abwechselnde Interaktion zweier solcher Policies. Das ist ein empirischer Strategie-Wettbewerb, kein Nachweis eines Nash-Gleichgewichts.
+Das Turnierergebnis ist ein empirischer Vergleich von Agenten-Policies, kein mathematischer Nash-Gleichgewichtsnachweis.
 
-Als weiterführendes Forschungsmodul bietet sich Maxⁿ beziehungsweise eine Nutzenvektor-Suche an, bei der beide Agentennutzen an jedem Knoten separat berücksichtigt werden. Klassisches Alpha-Beta ist dafür im Allgemeinen nicht direkt anwendbar.
+## 5. CSV und Rechenkosten
+CSV-Export enthält Turnierkonfiguration, vollständige Profilgewichte und jede Partie. Die Evaluierung überspringt Merkmale mit Gewicht null; Gruppenmetriken für Freiheiten, Atari und Isolation werden in einem gemeinsamen Gruppenlauf berechnet.
 
-## 5. Verifikation
+## 6. Validierung
+54 Selbsttest-Assertions bestanden:
+- zentrale 4×4-Eröffnung und diagonaler Antwortzug bei Suchtiefe 3;
+- unabhängige Eröffnungsfilter je KI-Profil, inklusive Abschalten;
+- Speichern/Laden der booleschen Profil-Schalter;
+- MaxN-Nutzenvektoren und korrektes Profiltauschen in der Rückrunde;
+- gepaarte Turnierresultate und CSV-Export;
+- Nullgewichtetes Evaluierungsprofil überspringt Heuristikberechnungen.
 
-42 Selbsttest-Assertions bestanden, einschließlich:
-- zentraler 4×4-Eröffnungszug;
-- diagonaler zweiter Zug im gegenüberliegenden Zentrum;
-- reproduzierbare und speicherbare Gewichtungsprofile;
-- Minimax-/Alpha-Beta-Wurzelwertvergleich;
-- zwei Turnierpartien mit vertauschten Farben;
-- vollständige Ergebniszuordnung und getrennte Rechenkosten.
-
-Die Swing-Anwendung wurde zusätzlich unter einer virtuellen Anzeige gestartet; der Prozess blieb ohne Startfehler aktiv.
-
-## 6. Nächste Schritte
-
-1. 10–100 gepaarte Spiele auf 2×2, 2×3, 3×3 und 4×4.
-2. Feste Zwischenpositionen und mehrere Seeds.
-3. CSV-Export, Siegquote und mittlere Punktedifferenz.
-4. Unterschiedliche Suchzeit und Suchtiefe pro Profil.
-5. Maxⁿ als alternative asymmetrische Sucharchitektur.
-6. Danach Transposition Table, MCTS, Self-Play und Policy-/Value-Lernen.
-
-**Methodik:** Hypothese → Profil → gepaartes Experiment → Messung → reproduzierbare Verbesserung.
+## 7. Nächste Schritte
+1. 10–100 gepaarte Turniere mit festen Zwischenpositionen und mehreren Seeds.
+2. CSV-Auswertung: Siegquote, Punktedifferenz, Streuung und Knoten pro Sekunde.
+3. Individuelle Suchbudgets und Tiefen pro Profil.
+4. Transposition Table und bessere Zugordnung.
+5. MCTS, Self-Play und Policy-/Value-Lernen.
