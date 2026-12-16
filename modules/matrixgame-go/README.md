@@ -1,61 +1,49 @@
-# Matrixgame Go — Evaluation Lab, Minimax / Alpha-Beta
+# Matrixgame Go — Side-specific AI profiles and paired strategy tournament
 
-Java 17+, standard library only. Swing GUI. The current downloadable Eclipse archive contains the full Java source, executable JAR and default evaluation profile.
+Java 17+, standard library only, Swing. Configurable rectangular boards from 2×2 through 19×19; configurable Komi.
 
-## Board and rules
-- Rectangular dimensions 2×2 through 19×19; configurable Komi (0–1000, increment 0.5).
+## Current functionality
 - Human Black vs AI White, AI Black vs Human White, Human vs Human, AI vs AI.
-- Black begins; opponent groups without liberties are captured before own-suicide is checked.
-- Suicide is illegal; positional superko prevents recreating any previously seen board position.
-- Pass is always available; two consecutive passes end the game.
-- Scoring: stones plus empty regions bordered exclusively by one color. Mixed/unbordered regions are neutral; White receives Komi.
+- Independent evaluators for Black and White. Each side can edit, randomize, load and save its own nine-weight profile.
+- Profile files: `matrixgame-go-black.properties`, `matrixgame-go-white.properties`. Example profiles are stored in `profiles/`.
+- **Paired tournament:** each pair plays A(Black) vs B(White), then swaps colors. Reports wins, draws, score margin, plies, searched nodes and elapsed search time separately for each profile.
+- Iterative Minimax or Alpha-Beta with selectable depth and per-move time budget.
 
-This remains the project's simplified Matrixgame area-control ruleset, not a complete implementation of all tournament Go rules.
+## Evaluation features
+Area, liberties, captures, general centrality, connectivity, atari risk, isolated-stone risk, opening-centre bonus and diagonal-opening-spacing bonus.
 
-## Search
-Select plain Minimax (reference mode) or Alpha-Beta-Pruning. Both use iterative deepening, depth 1–200, time budget 50–60,000 ms and background execution.
+During the first two plies, the 4×4 central 2×2 is preferred. The second player gets a bonus for the diagonally opposite central point and a penalty for orthogonal contact with the first stone. This is a soft, editable Matrixgame opening policy, not a legality rule or universal Go theorem.
 
-The analysis panel displays:
-- recommended move and minimax search value;
-- immediate one-ply heuristic for every listed root candidate;
-- feature breakdown after the best candidate move;
-- completed depth, nodes, elapsed time, terminal/horizon leaves and active algorithm.
+A 4×4 smoke test confirms: Black opens inside the central 2×2; White chooses a diagonally opposite central point at depth 1 with the default profile.
 
-Alpha-beta values for inferior root candidates can be bound estimates rather than exact values.
+## Search semantics for different agent profiles
+In AI-vs-AI, the side to move uses its own profile when choosing its actual move. For each such decision, that agent runs its own adversarial Minimax/Alpha-Beta search from its perspective. The opponent is treated as trying to minimize that agent's current utility during that single search. The opponent's actual next move is then independently computed with the opponent's own profile.
 
-## Tunable evaluation function
+Therefore this is an empirical contest between two independent agent policies. Different heuristic utility functions do not form one shared zero-sum payoff; ordinary Alpha-Beta does not establish a Nash equilibrium for the overall profile contest. Maxⁿ / vector-utility search is a planned alternative research mode.
 
-`V = area + liberties + captures + centrality + connectivity + atariRisk + isolationRisk`
-
-| Feature | Meaning | Default coefficient |
-|---|---|---:|
-| Area | Matrixgame area-score margin | 100.00 |
-| Liberties | Difference in capped group-liberty signal | 2.50 |
-| Captures | Difference in captured-stone count | 1.50 |
-| Centrality | Bonus for occupying one or two safe inward layers from the board edge | 1.25 |
-| Connectivity | Stones minus number of separate groups | 0.45 |
-| Atari risk | Penalty for groups with one/two liberties; enemy contact increases risk | 2.80 |
-| Isolation risk | Extra penalty for singleton groups in direct enemy contact | 1.00 |
-
-Centrality preference is an **experimental Matrixgame hypothesis**, not a universal Go principle. Connectedness and isolation coefficients are likewise hypotheses to test. No rule legality is changed by the evaluation function.
-
-Click **Gewichtung / Zufall** to edit coefficients, restore defaults, create a seeded reproducible random profile, load a .properties file or save a profile. Area weight varies only ±10% during random generation; other weights vary from 0.25× to 2× their defaults. Saving to `matrixgame-go-evaluation.properties` in the program's working directory makes the profile load automatically on the next launch. Other profiles are loaded manually.
-
-Random weights are candidates, not trained parameters. A fixed-position tournament with alternating colors and multiple seeds is the next step before accepting any new default.
+## Tournament protocol
+Each pair contains exactly two games with swapped colours, using the same board, Komi, search depth, time budget and algorithm. This helps control first-player colour bias while preserving equal Komi. Metrics are aggregated by profile, not by board colour.
 
 ## Verification
-**35 self-test assertions passed** locally. New checks cover centre-vs-corner ordering, connected formation signal, atari exposure, isolated-stone danger, seed reproducibility, profile save/load and evaluation breakdown consistency, alongside the underlying Go rules and Minimax/Alpha-Beta agreement.
+**42 self-test assertions passed** locally:
+- rules, liberty/capture/suicide/superko-related baseline tests;
+- evaluation and persistence tests;
+- 4×4 central opening and diagonal second move;
+- two-leg tournament colour swap and result accounting.
 
-## Known search limits
-A 15-second deep search completed 2×2 at depth 58 with zero horizon leaves; 2×3 reached depth 18 but remained unresolved. With a 10-second budget, 3×3 reached depth 9 and 4×4 depth 6; neither was fully resolved. On a separate 1.5-second/depth-5 run, depths reached were 5 on 2×2, 2×3, 3×3 and 4×4; 2 on 9×9; 1 on 19×19. These are local observations, not universal performance guarantees.
+The Swing app launches under a virtual display without startup errors. The test runner is `java -jar MatrixgameGo.jar --self-test`.
 
-## Next steps
-1. Deterministic evaluation tournament: candidate profile vs baseline, alternate colors, fixed positions/seeds.
-2. Record wins/draws, score margins, move quality and search costs; retain only reproducible improvements.
-3. Add transposition tables and move ordering, taking superko history into account.
-4. Improve life-and-death, influence and connection features.
-5. MCTS, self-play, policy/value learning and AlphaZero-style didactics.
+## Start
+- Windows: `run-matrixgame-go.bat`
+- Tests: `run-self-tests.bat`
+- Rebuild: `build.bat`
+- Eclipse: unzip, then File → Import → Existing Projects into Workspace.
 
-Principle: **Preserve → Recover → Verify → Improve → Evolve.**
+## Next experiments
+1. Fixed position suites and 10–100 paired games across 2×2, 2×3, 3×3 and 4×4.
+2. CSV exports and win-rate / score-margin statistics.
+3. Per-agent search budgets and algorithms.
+4. Maxⁿ utility-vector search for genuinely asymmetric utilities.
+5. Transposition table, move ordering, MCTS and self-play.
 
-**Source status:** The updated Java source and executable are in the delivered Eclipse ZIP; README and quest documents are in this GitHub branch. The default weight profile is versioned at `modules/matrixgame-go/evaluation/default.properties`. The Java source itself is not yet committed here.
+**Source-delivery note:** Updated Java source and executable are in the current Eclipse ZIP. The Java source file has not yet been committed into this GitHub branch; this README and the experiment profiles are tracked here.
