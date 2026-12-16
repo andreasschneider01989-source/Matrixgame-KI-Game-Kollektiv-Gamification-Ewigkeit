@@ -36,6 +36,7 @@ public final class MatrixgameTicTacToe extends JFrame {
         {0, 4, 8}, {2, 4, 6}
     };
     private static final int[] MOVE_ORDER = {4, 0, 2, 6, 8, 1, 3, 5, 7};
+    private static int selfTestCount;
 
     private enum Mode {
         HUMAN_X("Du spielst X (KI = O)"),
@@ -219,7 +220,7 @@ public final class MatrixgameTicTacToe extends JFrame {
             if (mode() == Mode.TWO_HUMANS) humanWins++;
             else if ((mode() == Mode.HUMAN_X && won == X)
                     || (mode() == Mode.HUMAN_O && won == O)) humanWins++;
-            else if (mode() != Mode.AI_VS_AI) aiWins++;
+            else aiWins++;
             analysisArea.setText(analysisArea.getText() + "\n\nSpiel beendet: " + won + " gewinnt.");
         } else if (isFull(board)) {
             gameOver = true;
@@ -357,7 +358,9 @@ public final class MatrixgameTicTacToe extends JFrame {
             MinimaxAnalysis result = new MinimaxAnalysis();
             if (isTerminal(position)) return result;
 
-            int best = player == X ? Integer.MIN_VALUE : Integer.MAX_VALUE;
+            // Scores are always from the perspective of the player who is about to move.
+            // Therefore that player maximizes, whether the symbol is X or O.
+            int best = Integer.MIN_VALUE;
             for (int index : MOVE_ORDER) {
                 if (position[index] != EMPTY) continue;
                 char[] next = position.clone();
@@ -366,8 +369,7 @@ public final class MatrixgameTicTacToe extends JFrame {
                 int score = search(next, opponent(player), player, 1, nodes);
                 result.moves.add(new MoveEvaluation(index, score));
                 result.visitedNodes += nodes[0];
-                if (player == X) best = Math.max(best, score);
-                else best = Math.min(best, score);
+                best = Math.max(best, score);
             }
             result.bestScore = best;
             for (MoveEvaluation move : result.moves) {
@@ -416,6 +418,7 @@ public final class MatrixgameTicTacToe extends JFrame {
     }
 
     private static void runSelfTests() {
+        selfTestCount = 0;
         char[] empty = new char[9];
         Arrays.fill(empty, EMPTY);
         MinimaxAnalysis firstX = Minimax.analyze(empty, X);
@@ -437,6 +440,14 @@ public final class MatrixgameTicTacToe extends JFrame {
         Arrays.fill(emptyO, EMPTY);
         require(Minimax.analyze(emptyO, O).bestScore == 0, "perfect O from empty board should draw");
 
+        char[] oWinNow = {O, O, EMPTY, X, X, EMPTY, EMPTY, EMPTY, EMPTY};
+        MinimaxAnalysis oWinningPosition = Minimax.analyze(oWinNow, O);
+        require(oWinningPosition.bestMoves.contains(2), "AI as O takes immediate win at square 3");
+
+        char[] oMustBlock = {X, X, EMPTY, O, EMPTY, EMPTY, O, EMPTY, EMPTY};
+        MinimaxAnalysis oBlockingPosition = Minimax.analyze(oMustBlock, O);
+        require(oBlockingPosition.bestMoves.contains(2), "AI as O blocks immediate X win at square 3");
+
         TerminalCounts counts = new TerminalCounts();
         enumerateTerminalGames(empty.clone(), X, counts);
         require(counts.games() == 255168, "all 255168 legal game sequences enumerated");
@@ -444,7 +455,7 @@ public final class MatrixgameTicTacToe extends JFrame {
         require(counts.oWins == 77904, "O win sequence count");
         require(counts.draws == 46080, "draw sequence count");
 
-        System.out.println("Alle 10 Selbsttests bestanden.");
+        System.out.println("Alle " + selfTestCount + " Selbsttests bestanden.");
         System.out.println("Optimale Partie von X gegen optimales O: Remis.");
         System.out.println("Vollständige Spielbaum-Auswertung:");
         System.out.println("  Spiele: " + counts.games());
@@ -455,6 +466,7 @@ public final class MatrixgameTicTacToe extends JFrame {
     }
 
     private static void require(boolean condition, String message) {
+        selfTestCount++;
         if (!condition) throw new IllegalStateException("Selbsttest fehlgeschlagen: " + message);
     }
 
