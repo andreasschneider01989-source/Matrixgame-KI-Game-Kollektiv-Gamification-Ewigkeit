@@ -49,7 +49,7 @@ Die Module bleiben eigenständig und werden über gemeinsame Datenformate und Qu
 - Swing GUI supports human as X, human as O, AI vs AI and two humans.
 - Perfect deterministic Minimax searches the complete standard 3x3 game tree.
 - Position analysis lists legal moves, scores and all optimal squares.
-- 10 self-tests passed locally. The complete game-tree enumeration returns 255,168 terminal game sequences: 131,184 X wins, 77,904 O wins and 46,080 draws.
+- 20 self-tests passed locally, including symmetric tactical tests for X and O. The complete game-tree enumeration returns 255,168 terminal game sequences: 131,184 X wins, 77,904 O wins and 46,080 draws.
 - Result under optimal play: draw.
 
 **XP:** The documented total remains 361 XP until the new Tic-Tac-Toe module is actually played. Module creation and successful technical verification are recorded as project milestones, not retroactively converted into player performance XP.
