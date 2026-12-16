@@ -64,7 +64,7 @@ Die Module bleiben eigenständig und werden über gemeinsame Datenformate und Qu
 - Iterative deepening, configurable depth/time limits, background execution and per-position move-analysis panel.
 - Heuristic baseline: area-score margin, group-liberty signal and captures. Terminal wins/losses dominate.
 - 27 assertions passed, including suicide rejection and same-depth agreement between Minimax and Alpha-Beta root values on 3×3.
-- 2×2: completed depth 58 with zero heuristic horizon leaves in a 15-second deep-search run. 2×3: reached depth 18 but remained unresolved in the same budget.
+- 2×2: completed depth 58 with zero heuristic horizon leaves in a 15-second deep-search run. 2×3: reached depth 18 but remained unresolved in the same budget. In 10 seconds, 3×3 reached depth 9 and 4×4 reached depth 6; neither was fully resolved.
 - At a 1.5-second budget/depth cap 5 in one environment: 2×2 depth 5; 2×3 depth 5; 3×3 depth 5; 4×4 depth 5; 9×9 depth 2; 19×19 depth 1. These are local observations, not hardware-independent guarantees.
 
 **Known limits**
