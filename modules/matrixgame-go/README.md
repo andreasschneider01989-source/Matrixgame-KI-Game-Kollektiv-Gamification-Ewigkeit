@@ -1,30 +1,41 @@
-# Matrixgame Go — Regel- und Visualisierungsprototyp
+# Matrixgame Go — Configurable Board + Minimax / Alpha-Beta
 
-Java 17+, keine externen Bibliotheken. Swing-Oberfläche, zwei menschliche Spieler, Brettgrößen 3×3 und 4×4.
+Java 17+, standard library only. Swing GUI. The current downloadable Eclipse archive contains the complete Java source and executable JAR.
 
-## Regeln
-- Schwarz beginnt; danach wechseln Schwarz und Weiß nach jedem legalen Zug.
-- Nach dem Setzen werden benachbarte gegnerische Gruppen ohne Freiheiten entfernt.
-- Selbstmordzüge sind illegal.
-- Positions-Superko verhindert das erneute Erreichen einer bereits gesehenen Brettposition.
-- Passen ist jederzeit möglich; zwei aufeinanderfolgende Pässe beenden die Partie.
-- Wertung: Steine plus leere Gebiete, die ausschließlich an eine Farbe grenzen. Neutrale Gebiete zählen nicht. Weiß erhält 0,5 Komi.
+## Board and rules
+- Rectangular dimensions from 2×2 through 19×19; configurable Komi (0–1000, increment 0.5).
+- Human Black vs AI White, AI Black vs Human White, Human vs Human, AI vs AI.
+- Black starts; groups are orthogonally connected; opponent groups without liberties are captured before own-suicide is checked.
+- Suicide is illegal; positional superko prevents recreating any previously seen board position.
+- A pass is always available; two consecutive passes end the game.
+- Scoring: stones plus empty connected regions bordered exclusively by one color; mixed or unbordered areas are neutral. White receives the selected Komi.
 
-## Grenzen dieser ersten Version
-Noch keine Markierung/Entfernung vereinbarter toter Steine nach zwei Pässen, keine vollständige Turnierregel-Implementierung, kein Bot. Die Wertung ist eine vereinfachte Area-Scoring-Variante. Komi ist zentral konfiguriert.
+The scoring is the project's simplified area-control rule, not a complete implementation of every tournament Go rule (dead-stone agreement after passing is not implemented).
 
-## Start und Tests
-Windows: `run-matrixgame-go.bat`
-Tests: `java -jar MatrixgameGo.jar --self-test`
+## Search
+The same Engine is used by human and AI players. Select:
+1. Minimax without pruning (reference mode).
+2. Minimax with Alpha-Beta-Pruning.
 
-Die Engine ist unabhängig von Swing und als Grundlage für Suchagenten angelegt. Aktuell bestehen 11 Selbsttest-Assertions einschließlich eines realen Ein-Steine-Fangs. Die Tests sind ein erster Regeltest, kein Beweis vollständiger Go-Korrektheit.
+Both use iterative deepening, depth 1–200 and a time budget 50–60,000 ms. Search runs in a background worker so the UI remains responsive. The analysis panel reports the recommended move, current-player perspective, algorithm, completed depth, cumulative nodes, elapsed time, terminal/horizon leaves and the top 20 root moves.
 
-## Roadmap
-1. Regeltests: Suizid, Mehrstein-Gruppen, Mehrfachfang, Superko und Gebietswertung.
-2. Zugliste und Rücknahme.
-3. Vollständiger Legal-Move-Generator und Zustandskopie.
-4. 3×3 Minimax mit vollständiger Suche und Knotenanzeige.
-5. 4×4 Alpha-Beta mit Tiefenlimit, Zugordnung und Transposition Table.
-6. MCTS / AlphaZero-Didaktik: Policy, Value, Self-Play und Trainingsdaten.
+At non-terminal leaves:
+`value = area-score margin × 100 + liberty-signal difference × 2.5 + capture difference × 1.5`.
+Terminal wins/losses dominate. This is a transparent educational baseline, not a proof of strong Go play. Alpha-beta scores for inferior root candidates can be bound estimates rather than exact values.
 
-Prinzip: Preserve → Recover → Verify → Improve → Evolve.
+"Fully solved at completed depth" means that completed iteration had no heuristic horizon leaves. It does not claim larger boards are solved.
+
+## Validation
+27 self-test assertions passed locally, including rectangular boards, configurable Komi, turns, pass termination, occupied points, group liberties, single-stone capture, suicide rejection, state-copy preservation, and same-depth Minimax/Alpha-Beta value agreement.
+
+Observed in one local environment with a 1.5-second budget and depth cap 5 (timings vary): 2×2 depth 5 / 341 cumulative nodes; 2×3 depth 5 / 2,118; 3×3 depth 5 / 7,954; 4×4 depth 5 / 56,870; 9×9 depth 2 / 14,970; 19×19 depth 1 / 6,613.
+
+A deeper 15-second run fully resolved 2×2 at depth 58 with zero horizon leaves. 2×3 reached depth 18 but remained unresolved.
+
+## Next steps
+1. More exhaustive tests: ko/superko fixtures, multi-group capture, territory edge cases, undo.
+2. Better move ordering and transposition table that respects superko history.
+3. Improve evaluation: eyes, group safety, influence, connections/cuts.
+4. MCTS, self-play, policy/value learning and AlphaZero-style didactics.
+
+**Artifact status:** Complete source and executable archive are provided as `MatrixgameGo_Eclipse.zip` in the current ChatGPT delivery. The Java source file has not yet been committed into this GitHub branch; this README records the verified implementation and roadmap without implying that the source upload has happened.
