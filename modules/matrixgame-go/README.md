@@ -58,4 +58,4 @@ A 15-second deep search completed 2×2 at depth 58 with zero horizon leaves; 2×
 
 Principle: **Preserve → Recover → Verify → Improve → Evolve.**
 
-**Source status:** The updated Java source and executable are in the delivered Eclipse ZIP; README and quest documents are in this GitHub branch. The Java source itself is not yet committed here.
+**Source status:** The updated Java source and executable are in the delivered Eclipse ZIP; README and quest documents are in this GitHub branch. The default weight profile is versioned at `modules/matrixgame-go/evaluation/default.properties`. The Java source itself is not yet committed here.
