@@ -2,7 +2,7 @@
 
 **Datum:** 16.12.2026  
 **Branch:** `feature/matrixgame-go-engine-3x3-2026-12-16`  
-**Status:** sieben Evaluierungsmerkmale, editierbare Gewichtungen, reproduzierbare Zufallsprofile; 35 Selbsttest-Assertions bestanden.
+**Status:** neun Evaluierungsmerkmale, getrennte Schwarz-/Weiß-Profile, Hin-/Rückrunden-Turnier; 42 Selbsttest-Assertions bestanden.
 
 ## Neue Hypothesen und Merkmale
 
@@ -61,3 +61,13 @@ Die sieben Beiträge werden separat angezeigt. Die Analyse listet für Kandidate
 **Methodische Leitlinie:** Zufällige Variation erzeugt Hypothesen. Ein reproduzierbarer Vergleich liefert Evidenz. Erst wiederholte Verbesserung rechtfertigt eine neue Standardgewichtung.
 
 **Artefaktstatus:** Das aktualisierte Java-Programm liegt im aktuellen Eclipse-ZIP; die Dokumentation wird in diesem Branch geführt. Die Java-Quelldatei ist noch nicht separat in GitHub übertragen.
+
+
+## Aktualisierung: Eröffnung und unabhängige Agenten (16.12.2026)
+
+- Zentrumseröffnung und Diagonalabstand ergänzen die sieben bisherigen Evaluierungsmerkmale.
+- Schwarz und Weiß können eigene Gewichte laden, speichern und zur Laufzeit verwenden.
+- Der Turniermodus spielt Hin- und Rückspiel mit vertauschten Farben und erfasst je Profil Siege, Remis, Punktedifferenz, Knoten und Zeit.
+- 4×4-Tiefen-1-Test: erste KI wählt eine zentrale Position, zweite KI wählt die diagonal gegenüberliegende zentrale Position.
+- 42 Selbsttest-Assertions bestanden.
+- Methodischer Vorbehalt: unterschiedliche Spielerutility ist kein gemeinsames Nullsummenspiel. Aktuelle Turnierbasis ist die abwechselnde Interaktion zweier eigenständiger adversarialer Minimax-Policies; Maxⁿ wird als alternative Architektur vorgemerkt.
