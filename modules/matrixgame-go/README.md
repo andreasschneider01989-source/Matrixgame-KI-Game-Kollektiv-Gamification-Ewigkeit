@@ -44,7 +44,7 @@ Example presets:
 - `evaluation/connected-defensive.properties`
 - `evaluation/aggressive-capture.properties`
 
-The delivered Eclipse ZIP also contains separate working files for Black and White plus sample profiles. Profiles can be edited, randomized reproducibly by seed, loaded and saved independently.
+The module repository contains example presets plus separate default profiles for Black and White. The delivered Eclipse ZIP contains the ready-to-run copies. Profiles can be edited, randomized reproducibly by seed, loaded and saved independently.
 
 ## Verification
 **54 self-test assertions passed** locally, including:
@@ -67,4 +67,4 @@ Windows: `run-matrixgame-go.bat`; tests: `run-self-tests.bat`; rebuild: `build.b
 3. Per-agent search budgets and depths.
 4. Transposition tables, then MCTS, self-play and policy/value learning.
 
-**Source-delivery note:** Updated Java source and executable are in the current Eclipse ZIP. The Java source file has not yet been committed into this GitHub branch; README, quest documents and profiles are tracked here.
+**Source status:** The verified Java source is now committed at `src/MatrixgameGo.java`; Eclipse descriptors, Windows build/test scripts and profile presets are also tracked in this module. The executable JAR and complete Eclipse ZIP remain available as downloadable release artifacts from the conversation.
