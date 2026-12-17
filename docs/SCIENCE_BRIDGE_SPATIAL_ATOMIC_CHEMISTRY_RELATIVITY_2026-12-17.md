@@ -81,7 +81,7 @@ It stores:
 
 A standard atomic weight is not the same quantity as an isotope mass number. A density value is meaningful only with physical state, temperature, pressure, purity and measurement method. The PubChem summary listing does not expose all such conditions uniformly; the seed dataset is therefore a source-linked start, not a precision metrology database.
 
-Osmium and iridium illustrate why provenance matters: PubChem's tabulated values rank osmium slightly denser, while some crystal-lattice calculations rank iridium slightly denser. Keep each source's value and method rather than forcing one universal winner.
+Osmium and iridium illustrate why measurement conditions matter. PubChem's table lists about 22.57 g/cm³ for osmium and 22.42 g/cm³ for iridium. A specialist review concludes that osmium is denser at room temperature and ambient pressure, but iridium becomes denser above about 2.98 GPa. Historical discrepancies also arose from crystallographic and atomic-weight updates. Store the pressure, temperature and calculation/measurement method with each value rather than treating density as a context-free constant.
 
 ## 6. Alkali-metal water reactions
 
@@ -203,6 +203,7 @@ The highest-value first milestone is not a grand unified theory. It is a set of 
 
 - CIAAW, Standard Atomic Weights 2024: https://ciaaw.org/atomic-weights.htm
 - PubChem, Periodic Table — Density: https://pubchem.ncbi.nlm.nih.gov/ptable/density/
+- Arblaster (2014), Is Osmium Always the Densest Metal?, Johnson Matthey Technology Review: https://doi.org/10.1595/147106714X682337
 - Royal Society of Chemistry, Group 1 reaction observations: https://edu.rsc.org/download?ac=538306
 - Royal Society of Chemistry, halogen oxidizing power: https://edu.rsc.org/experiments/reactions-of-chlorine-with-water-or-halide-ions/530.article
 - NOAA CAMEO, Fluorine chemical datasheet: https://cameochemicals.noaa.gov/chemical/764
