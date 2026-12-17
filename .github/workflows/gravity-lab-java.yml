@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "feat/gravity-lab-infinity-canvas-2026-12-17"
+      - "feat/kepler-elliptic-orbit-2026-12-17"
     paths:
       - ".github/workflows/gravity-lab-java.yml"
       - "src/main/java/de/matrixgame/gravity/**"
