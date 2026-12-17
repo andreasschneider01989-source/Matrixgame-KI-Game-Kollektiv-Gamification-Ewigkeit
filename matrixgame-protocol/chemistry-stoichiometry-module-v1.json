@@ -1,0 +1,50 @@
+{
+  "module_id": "matrixgame.science.chemistry.stoichiometry",
+  "module_version": "0.1.0",
+  "manifest_format_version": 1,
+  "title": "Exact formula parser and stoichiometric balancer",
+  "implementation_status": "PROTOTYPE",
+  "epistemic_status": "MODEL",
+  "language": "python",
+  "runtime": {
+    "minimum_python": "3.10",
+    "external_runtime_dependencies": []
+  },
+  "entrypoints": {
+    "module": "matrixgame_science.stoichiometry",
+    "functions": [
+      "parse_formula",
+      "balance_reaction",
+      "balance_equation"
+    ],
+    "types": [
+      "BalancedReaction",
+      "StoichiometryError",
+      "UnderdeterminedReactionError"
+    ]
+  },
+  "inputs": {
+    "formula_grammar": "neutral-formula-v1",
+    "reaction_arrows": ["->", "→"],
+    "species_separator": "+",
+    "supported_group_delimiters": ["(", ")"],
+    "element_symbol_vocabulary": "IUPAC-H-through-Og"
+  },
+  "outputs": {
+    "stoichiometric_coefficients": "positive-integers",
+    "atom_conservation_residuals": "integer-count-per-element",
+    "arithmetic": "exact-rational"
+  },
+  "limitations": [
+    "Does not predict reaction products or reaction feasibility.",
+    "Does not calculate kinetics, equilibrium, activation energy, or reaction enthalpy.",
+    "Does not support ionic charges, half-reactions, isotope prefixes, hydrates, square brackets, or coordination complexes.",
+    "A multidimensional solution space is rejected as underdetermined."
+  ],
+  "validation": {
+    "test_file": "tests/test_stoichiometry.py",
+    "example": "examples/stoichiometry_demo.py",
+    "empirical_validation": "NOT_PERFORMED"
+  },
+  "documentation": "docs/CHEMISTRY_STOICHIOMETRY_ENGINE_2026-12-17.md"
+}
