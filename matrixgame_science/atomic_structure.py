@@ -2,7 +2,9 @@
 """Small, evidence-aware atomic and nuclear structure helpers."""
 from __future__ import annotations
 
-MAGIC_NUMBERS = (2, 8, 20, 28, 50, 82, 126)
+PROTON_MAGIC_NUMBERS = (2, 8, 20, 28, 50, 82)
+NEUTRON_MAGIC_NUMBERS = (2, 8, 20, 28, 50, 82, 126)
+MAGIC_NUMBERS = NEUTRON_MAGIC_NUMBERS  # Backward-compatible union/superset for display.
 
 
 def electron_count(atomic_number: int, charge: int = 0) -> int:
@@ -41,4 +43,5 @@ def is_traditional_magic_number(nucleon_count: int, nucleon_type: str) -> bool:
     normalized = str(nucleon_type).upper()
     if normalized not in {"Z", "N"}:
         raise ValueError("nucleon_type must be 'Z' or 'N', not mass number A.")
-    return nucleon_count in MAGIC_NUMBERS
+    allowed = PROTON_MAGIC_NUMBERS if normalized == "Z" else NEUTRON_MAGIC_NUMBERS
+    return nucleon_count in allowed
