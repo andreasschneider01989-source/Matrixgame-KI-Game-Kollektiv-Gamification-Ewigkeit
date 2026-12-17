@@ -1,0 +1,1312 @@
+{
+  "schema_version": "1.0.0",
+  "graph_id": "matrixgame-worldview-demo-001",
+  "title": "Matrixgame Worldview & Knowledge Graph — neutral example",
+  "description": "Generic public example only. Metaphysical beliefs, values, evidence, models, folklore, prophecy records and fiction are kept distinct.",
+  "updated_at": "2026-12-14T02:05:00+01:00",
+  "cards": [
+    {
+      "id": "belief-pantheist-immanence",
+      "type": "BELIEF",
+      "statement": "Das Göttliche ist in allem gegenwärtig; jedes Wesen ist Teil des Ganzen.",
+      "interpretation": "Pantheistische bzw. pantheistisch inspirierte spirituelle Deutung. Im Graph als Glaubenssatz gespeichert, nicht als empirischer Befund.",
+      "scope": "Spirituelle Weltanschauung",
+      "testability": "interpretive",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Pantheismus und Panentheismus haben unterschiedliche philosophische Definitionen; die gewählte Variante muss jeweils kenntlich sein.",
+      "source_refs": [
+        {
+          "title": "Pantheism",
+          "url": "https://plato.stanford.edu/entries/pantheism/",
+          "publisher": "Stanford Encyclopedia of Philosophy",
+          "source_type": "reference_work",
+          "accessed_date": "2026-12-14",
+          "notes": "Philosophische Einordnung; keine empirische Bestätigung metaphysischer Aussagen."
+        }
+      ],
+      "tags": [
+        "spirituality",
+        "pantheism",
+        "immanence"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "value-dignity-consent",
+      "type": "VALUE",
+      "statement": "Jedes Wesen zählt; Entscheidungen müssen Würde, Einwilligung und faire Beteiligung achten.",
+      "interpretation": "Normative Leitlinie für kooperative Spiele und reale Entscheidungsverfahren.",
+      "scope": "Individuum, Gemeinschaft, planetare Zusammenarbeit",
+      "testability": "normative",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Die konkrete Abwägung zwischen kollidierenden Rechten und Interessen benötigt transparente Verfahren.",
+      "source_refs": [
+        {
+          "title": "The 17 Goals",
+          "url": "https://sdgs.un.org/goals",
+          "publisher": "United Nations",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Gemeinsamer internationaler Referenzrahmen für nachhaltige Entwicklung; keine vollständige Ethiktheorie."
+        }
+      ],
+      "tags": [
+        "dignity",
+        "consent",
+        "fairness",
+        "participation"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "worldstatement-power-in-watts",
+      "type": "WELTSATZ",
+      "statement": "Leistung kann innerhalb einer definierten Systemgrenze in Watt angegeben oder geschätzt werden.",
+      "interpretation": "Bei globalen Energiesummen sind Systemgrenze, Messmethode und Bezugszeitraum ausdrücklich anzugeben.",
+      "scope": "Physik, Energiesysteme, Zivilisationsmodelle",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Die Messunsicherheit hängt von Datenqualität und Systemgrenze ab.",
+      "test_plan": "Für eine konkrete Kennzahl die einbezogenen Energieflüsse, den Zeitraum und die Umrechnung dokumentieren.",
+      "source_refs": [
+        {
+          "title": "The International System of Units (SI Brochure)",
+          "url": "https://www.bipm.org/en/publications/si-brochure",
+          "publisher": "BIPM",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "SI-Einheiten und Definitionen."
+        }
+      ],
+      "tags": [
+        "physics",
+        "energy",
+        "measurement",
+        "units"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "model-kardashev-scale",
+      "type": "MODEL",
+      "statement": "Die Kardashev-Skala ordnet hypothetische Zivilisationen nach der Größenordnung ihrer nutzbaren Leistung: planetar, stellar und galaktisch.",
+      "interpretation": "Ein Modell technologischer Energiekapazität, kein Maß für Weisheit, Glück, Fairness oder spirituelle Reife.",
+      "scope": "Astrobiologie und spekulative Zivilisationsklassifikation",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "Die Klassifikation ist ein theoretisches Modell; Zuordnung hängt von Definitionen und verfügbaren Daten ab.",
+      "assumptions": [
+        "Die Zivilisation nutzt einen relevanten Anteil der betrachteten Energiefluss-Größenordnung.",
+        "Die Systemgrenze und Messperiode sind klar definiert."
+      ],
+      "test_plan": "Eine behauptete Typzuordnung anhand der angegebenen Leistung, Definition und Messunsicherheit nachrechnen.",
+      "source_refs": [
+        {
+          "title": "The Extended Kardashev Scale",
+          "url": "https://doi.org/10.3847/1538-3881/ab792b",
+          "publisher": "The Astronomical Journal",
+          "accessed_date": "2026-12-14",
+          "source_type": "peer_reviewed",
+          "notes": "Erweiterte Darstellung und Interpolation der Kardashev-Skala."
+        }
+      ],
+      "tags": [
+        "kardashev",
+        "energy",
+        "civilization",
+        "model"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "fact-muscle-testing-review",
+      "type": "FACT",
+      "statement": "Die systematische Übersichtsarbeit „Reliability of Manual Muscle Testing in Applied Kinesiology“ berichtet je nach Testtyp stark unterschiedliche Zuverlässigkeit; Muskeltests mit nicht-muskuloskelettalen Challenge-Verfahren zeigten keine ausreichende Zuverlässigkeit und werden für klinische Anwendung nicht empfohlen. Die Review prüft nicht direkt die gesamte Hawkins-Skala.",
+      "interpretation": "Die Evidenzlage erlaubt es nicht, Hawkins-Zahlen als universell validierte objektive Bewusstseinsmessung zu behandeln.",
+      "scope": "Evidenzkritik zu angewandter Kinesiologie; keine direkte Vollprüfung jedes Hawkins-Claims",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Die Aussage ist auf Umfang und Testarten der Review begrenzt.",
+      "source_refs": [
+        {
+          "title": "Reliability of Manual Muscle Testing in Applied Kinesiology: A Systematic Review",
+          "url": "https://doi.org/10.1016/j.jmpt.2025.10.007",
+          "publisher": "Journal of Manipulative and Physiological Therapeutics",
+          "publication_date": "2025-11-14",
+          "accessed_date": "2026-12-14",
+          "source_type": "peer_reviewed",
+          "notes": "Soares et al., J Manipulative Physiol Ther. 2025;48(6-9):862-870. Die Untersuchung bewertet sieben Studien zu angewandter Kinesiologie und ist keine direkte Validierungsstudie der gesamten Hawkins Map of Consciousness."
+        }
+      ],
+      "tags": [
+        "hawkins",
+        "applied-kinesiology",
+        "evidence",
+        "measurement"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "legend-palestine-sacred-stones",
+      "type": "LEGEND",
+      "statement": "Eine wissenschaftliche Studie dokumentiert religiöse Folklore und Überlieferungen zu heiligen Steinen und Steinkreisen in Palästina und untersucht ihre historischen, ethnografischen und mythologischen Kontexte.",
+      "interpretation": "Das ist eine Aussage über dokumentierte kulturelle Traditionen; es beweist keine übernatürliche Wirkung oder Vorhersage.",
+      "scope": "Religionsgeschichte und Folklore in Palästina",
+      "testability": "interpretive",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Die Studie ist eine bestimmte wissenschaftliche Interpretation und darf nicht als vollständige Darstellung aller palästinensischen Traditionen ausgegeben werden.",
+      "source_refs": [
+        {
+          "title": "Sacred Monuments and Stone Circles in Palestine: A Historical, Ethnographic and Mythological Inquiry",
+          "url": "https://doi.org/10.3366/hlps.2023.0316",
+          "publisher": "Journal of Holy Land and Palestine Studies",
+          "accessed_date": "2026-12-14",
+          "source_type": "peer_reviewed",
+          "notes": "Die Studie verbindet historische, ethnografische und mythologische Untersuchung; einzelne Datums-/Seitenangaben siehe Originalartikel."
+        }
+      ],
+      "tags": [
+        "palestine",
+        "folklore",
+        "sacred-places",
+        "legend"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "prophecy-recording-rule",
+      "type": "PROPHECY",
+      "statement": "Eine konkrete Prophezeiung wird nur mit identifizierbarem Originaltext, Sprache, Übersetzung, Überlieferungskontext und Interpretationsgeschichte archiviert; ohne diese Angaben bleibt ihre Zuordnung offen.",
+      "interpretation": "Methodische Regel zum Umgang mit Prophezeiungstraditionen; keine Vorhersage eines Ereignisses.",
+      "scope": "Religionsgeschichte und Zukunftserzählungen",
+      "testability": "interpretive",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Prophezeiungstraditionen sind plural und historisch kontextabhängig.",
+      "tags": [
+        "prophecy",
+        "source-criticism",
+        "religion"
+      ],
+      "status": "draft",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "open-palestin-prophecies-reference",
+      "type": "OPEN",
+      "statement": "Der Ausdruck „Prophezeiungen von Palästin“ ist bislang keiner eindeutigen Quelle, einem bestimmten Autor oder einem abgegrenzten Textkorpus zugeordnet.",
+      "interpretation": "Die konkrete Quelle muss identifiziert werden, bevor einzelne Aussagen ausgewertet werden.",
+      "scope": "Offene Quellenidentifikation",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Möglicherweise ist ein bestimmter Titel, eine Übersetzung, ein Video oder eine mündliche Überlieferung gemeint.",
+      "tags": [
+        "open-question",
+        "palestine",
+        "prophecy"
+      ],
+      "status": "draft",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "hypothesis-consent-procedure",
+      "type": "HYPOTHESIS",
+      "statement": "Transparente Entscheidungsverfahren mit echter Beteiligung und Einspruchsmöglichkeiten können die wahrgenommene Legitimität gemeinschaftlicher Entscheidungen erhöhen.",
+      "interpretation": "Prüfbare sozialwissenschaftliche Hypothese, keine garantierte Wirkung.",
+      "scope": "Kollektive KI-Games und Gruppenentscheidungen",
+      "testability": "empirical",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Der Effekt kann von Gruppengröße, Machtverhältnissen, Kultur und konkretem Verfahren abhängen.",
+      "test_plan": "Vorab definierte Gruppenexperimente mit Vergleichsbedingungen, dokumentierten Kriterien und anonymisiertem Feedback durchführen.",
+      "falsification_criteria": "Wenn transparente Beteiligung unter kontrollierten Bedingungen keine höhere wahrgenommene Legitimität ergibt oder diese systematisch senkt, muss die Hypothese eingeschränkt oder verworfen werden.",
+      "tags": [
+        "governance",
+        "consent",
+        "collective-intelligence"
+      ],
+      "status": "draft",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "fiction-branching-timelines",
+      "type": "FICTION",
+      "statement": "Verzweigende Zeitlinien sind ein mögliches Erzähl- und Simulationsmotiv für Zeitreise-Games.",
+      "interpretation": "Spielmechanik und Gedankenexperiment, keine bestätigte physikalische Beschreibung der Realität.",
+      "scope": "Spacetime Explorer / Gamefiction",
+      "testability": "fictional",
+      "assessment": "not_applicable",
+      "tags": [
+        "fiction",
+        "time-travel",
+        "simulation"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "model-hawkins-map",
+      "type": "MODEL",
+      "statement": "David R. Hawkins präsentiert eine „Map of Consciousness“ mit einer numerischen Skala und emotional-spirituellen Kategorien wie Angst, Mut, Liebe und Frieden.",
+      "interpretation": "Das Modell kann als Selbstreflexions- oder spirituelle Sprache betrachtet werden. Die Zahlen sind nicht als universell validierte objektive Messung von Bewusstsein oder menschlichem Wert zu verwenden.",
+      "scope": "Spiritualität und Selbstreflexion",
+      "testability": "interpretive",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Die eigene Darstellung des Urhebers dokumentiert, was das Modell behauptet; sie validiert nicht die Messmethode oder die numerische Ordnung.",
+      "source_refs": [
+        {
+          "title": "Map of Consciousness",
+          "url": "https://veritaspub.com/map-of-consciousness/",
+          "publisher": "Veritas Publishing",
+          "source_type": "primary",
+          "accessed_date": "2026-12-14",
+          "notes": "Primärquelle des Modellurhebers, keine unabhängige Validierungsstudie."
+        }
+      ],
+      "tags": [
+        "hawkins",
+        "consciousness-map",
+        "spirituality",
+        "reflection"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T00:00:00+01:00",
+      "updated_at": "2026-12-14T00:00:00+01:00"
+    },
+    {
+      "id": "fact-kmk-ai-competency-2026",
+      "type": "FACT",
+      "statement": "Die Bildungsministerkonferenz der KMK beschloss am 16.10.2026 eine Aktualisierung des Kompetenzrahmens „Bildung in der digitalen Welt“ mit KI-bezogenen Kompetenzen.",
+      "interpretation": "Schülerinnen und Schüler sollen KI verstehen, kreativ und gezielt einsetzen, Ergebnisse kritisch bewerten und Chancen, Risiken sowie gesellschaftliche Auswirkungen reflektieren.",
+      "scope": "Deutsche schulische Bildung, Beschluss der Bildungsministerkonferenz",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Ein Beschlussrahmen ist noch keine flächendeckend umgesetzte Unterrichtspraxis.",
+      "source_refs": [
+        {
+          "title": "Was Schülerinnen und Schüler im Umgang mit KI können sollen",
+          "url": "https://www.kmk.org/aktuelles/pressearchiv/mitteilung/was-schuelerinnen-und-schueler-im-umgang-mit-ki-koennen-sollen.html",
+          "publisher": "Kultusministerkonferenz",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Beschluss vom 16.10.2026."
+        }
+      ],
+      "tags": [
+        "education",
+        "AI-literacy",
+        "school",
+        "Germany"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-unesco-ai-student-framework",
+      "type": "FACT",
+      "statement": "Das UNESCO-Rahmenwerk für KI-Kompetenzen von Schülerinnen und Schülern beschreibt zwölf Kompetenzblöcke in vier Dimensionen und drei Lernstufen.",
+      "interpretation": "Dimensionen: menschenzentrierte Haltung, KI-Ethik, KI-Techniken und Anwendungen sowie KI-Systemdesign. Stufen: Verstehen, Anwenden und Gestalten.",
+      "scope": "Internationaler pädagogischer Referenzrahmen",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Ein normativer Kompetenzrahmen belegt nicht automatisch, dass einzelne Unterrichtsmodelle wirksam sind; deren Wirkung muss evaluiert werden.",
+      "source_refs": [
+        {
+          "title": "AI competency framework for students",
+          "url": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+          "publisher": "UNESCO",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Framework published 2024, page updated 2026."
+        }
+      ],
+      "tags": [
+        "UNESCO",
+        "education",
+        "AI-literacy",
+        "student-agency"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-mit-ai-risk-scenario-review",
+      "type": "FACT",
+      "statement": "Eine systematische MIT-Übersicht sichtete 3.184 Dokumente, behielt 58 Dokumente mit Szenarien und ordnete 95 Szenarien acht Familien existenzieller KI-Risiken zu.",
+      "interpretation": "Die acht Familien strukturieren mögliche Kausalketten; die Übersicht ist eine Szenarien-Landkarte und keine Wahrscheinlichkeitsprognose.",
+      "scope": "KI-Risikoforschung und Governance",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Die Zahl der beschriebenen Szenarien ist keine Eintrittswahrscheinlichkeit und kein Beleg dafür, dass ein Szenario eintreten wird.",
+      "source_refs": [
+        {
+          "title": "Existential Risk Scenarios from AI",
+          "url": "https://airisk.mit.edu/existential-risks",
+          "publisher": "MIT AI Risk Initiative",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Systematic review; 3,184 screened documents, 58 included, 95 scenarios, eight families."
+        }
+      ],
+      "tags": [
+        "AI-safety",
+        "risk-register",
+        "scenario-analysis",
+        "governance"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-flywire-connectome-2024",
+      "type": "FACT",
+      "statement": "Der adulte Fruchtfliegen-Connectom-Datensatz bildet 139.255 Neuronen und 54,5 Millionen Synapsen ab.",
+      "interpretation": "Es ist ein hochauflösender anatomischer Verschaltungsplan, der interaktiv erkundet und programmatisch ausgewertet werden kann; er ist kein vollständiges Modell von Verhalten oder Bewusstsein.",
+      "scope": "Neurobiologie, Connectomics, Open Science",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Ein Connectom beschreibt synaptische Verbindungen, aber nicht allein alle dynamischen Zustände, Lernprozesse oder subjektives Erleben.",
+      "source_refs": [
+        {
+          "title": "Neuronal wiring diagram of an adult brain",
+          "url": "https://www.nature.com/articles/s41586-024-07558-y",
+          "publisher": "Nature",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "FlyWire adult fruit fly brain reconstruction."
+        },
+        {
+          "title": "Researchers fully map neural connections of the fruit fly brain",
+          "url": "https://www.nih.gov/news-events/news-releases/researchers-fully-map-neural-connections-fruit-fly-brain",
+          "publisher": "National Institutes of Health",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "NIH summary of the research."
+        }
+      ],
+      "tags": [
+        "neuroscience",
+        "connectome",
+        "flywire",
+        "open-science"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "hypothesis-ai-assisted-research-learning",
+      "type": "HYPOTHESIS",
+      "statement": "Wenn Lernende KI als transparentes Forschungswerkzeug einsetzen und Behauptungen systematisch mit Quellen, Experimenten und Peer-Review prüfen, kann das wissenschaftliche Kompetenz und Selbstwirksamkeit stärken.",
+      "interpretation": "Die KI ist Lernpartner und Werkzeug; Lehrkräfte bleiben fachliche Mentoren und menschliche Verantwortungsträger. Lernende müssen auch ohne KI begründen und überprüfen können.",
+      "scope": "Schule, berufliche Bildung, Hochschule und lebenslanges Lernen",
+      "testability": "empirical",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Wirkung hängt von Unterrichtsdesign, Vorwissen, Lehrkräftefortbildung, Zugänglichkeit, Datenschutz und der Qualität der KI-Nutzung ab.",
+      "test_plan": "Vergleich von Unterrichtsgruppen mit klarer KI-Forschungsroutine und geeigneten Kontrollbedingungen; Vorher-Nachher-Messung von Quellenkompetenz, Transfer, Verständnis und Selbstwirksamkeit.",
+      "falsification_criteria": "Kein belastbarer Kompetenzzuwachs oder schlechtere Quellenkritik gegenüber geeigneten Vergleichsgruppen.",
+      "source_refs": [
+        {
+          "title": "KMK AI competency update",
+          "url": "https://www.kmk.org/aktuelles/pressearchiv/mitteilung/was-schuelerinnen-und-schueler-im-umgang-mit-ki-koennen-sollen.html",
+          "publisher": "KMK",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Policy alignment; does not itself establish intervention effect."
+        },
+        {
+          "title": "AI competency framework for students",
+          "url": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+          "publisher": "UNESCO",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Curricular framework."
+        }
+      ],
+      "tags": [
+        "research-learning",
+        "AI-education",
+        "hypothesis",
+        "evaluation"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "model-genz-regelt-civic-toolkit",
+      "type": "MODEL",
+      "statement": "Ein digitales Bewegungs-Toolkit verbindet lokale Gruppen, eine Stadtkarte, Veranstaltungsinformationen, freiwillige Zusagen, Positionspapiere, Petitionen, Unterstützung und Verhaltensleitlinien.",
+      "interpretation": "Das aktuelle Gen-Z-regelt-Angebot ist eine webbasierte Organisationsplattform mit lokalen, dezentral organisierten Aktionen. Eine eigenständige native Mobil-App wurde in dieser Prüfung nicht verifiziert.",
+      "scope": "Digitale Demokratie, zivilgesellschaftliche Selbstorganisation",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "Webseitenstände und Veranstaltungsdaten können sich unterscheiden; Zusagen sind nicht gleich tatsächliche Teilnahmen oder politische Wirkung.",
+      "source_refs": [
+        {
+          "title": "Gen Z regelt – offizielle Website",
+          "url": "https://genz-regelt.de/",
+          "publisher": "Gen Z regelt",
+          "source_type": "primary",
+          "accessed_date": "2026-12-14",
+          "notes": "Stadtkarte, lokale Organisierung, Positionspapier und freiwillige Zusagen; unterschiedliche Seitenstände gefunden."
+        }
+      ],
+      "tags": [
+        "civic-tech",
+        "youth-participation",
+        "distributed-governance",
+        "privacy"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "open-genz-regelt-event-version",
+      "type": "OPEN",
+      "statement": "Die öffentlich auffindbaren Seitenstände von Gen Z regelt zeigen unterschiedliche Aktionsdaten: ein Stand nennt den 12.12.2026, ein anderer den 31.12.2026; beim 31.12. sind Treffpunkte und Uhrzeiten noch nicht festgelegt.",
+      "interpretation": "Vor einer Terminplanung ist eine direkte Bestätigung durch die Initiative oder die zuständige lokale Gruppe erforderlich.",
+      "scope": "Aktuelle Veranstaltungskommunikation, Stand 14.12.2026",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Suchindex, zwischengespeicherte Seiten und Domains können unterschiedliche Aktualisierungsstände wiedergeben.",
+      "source_refs": [
+        {
+          "title": "Gen Z regelt – page showing 31.12.2026",
+          "url": "https://genz-regelt.de/",
+          "publisher": "Gen Z regelt",
+          "source_type": "primary",
+          "accessed_date": "2026-12-14",
+          "notes": "Stadttermine und Uhrzeiten zum Stichtag noch nicht sichtbar."
+        },
+        {
+          "title": "Gen Z regelt – page showing 12.12.2026",
+          "url": "https://genzregelt.com/",
+          "publisher": "Gen Z regelt",
+          "source_type": "primary",
+          "accessed_date": "2026-12-14",
+          "notes": "Offenbar älterer Seitenstand."
+        }
+      ],
+      "tags": [
+        "open-question",
+        "event-verification",
+        "civic-tech"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-awmf-coercion-prevention-2026",
+      "type": "FACT",
+      "statement": "Die S3-Leitlinie „Verhinderung von Zwang – Prävention und Therapie aggressiven Verhaltens bei Erwachsenen“, Version 3.0, wurde am 25.06.2026 veröffentlicht und ist bis 01.03.2031 gültig.",
+      "interpretation": "Ziel ist, Zwangsmaßnahmen und Zwangsunterbringungen zu reduzieren oder zu vermeiden; falls unvermeidbar, müssen Würde und Rechtssicherheit gewahrt sowie Eingriffe so kurz und wenig eingreifend wie möglich gehalten und Traumata vermieden werden.",
+      "scope": "Erwachsenenpsychiatrie und gemeindepsychiatrische Versorgung in Deutschland",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Eine Leitlinie ist ein fachlicher Standard, aber ihre Existenz beweist noch nicht ihre flächendeckende Umsetzung.",
+      "source_refs": [
+        {
+          "title": "Verhinderung von Zwang – Prävention und Therapie aggressiven Verhaltens bei Erwachsenen",
+          "url": "https://www.awmf.org/aktuelles/awmf-aktuell/verhinderung-von-zwang-praevention-und-therapie-aggressiven-verhaltens-bei-erwachsenen-1",
+          "publisher": "AWMF",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Version 3.0; published 25.06.2026; valid through 01.03.2031."
+        }
+      ],
+      "tags": [
+        "patient-rights",
+        "psychiatry",
+        "coercion-prevention",
+        "dignity"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-bverfg-fixation-standards-2018",
+      "type": "FACT",
+      "statement": "Das Bundesverfassungsgericht ordnete nicht nur kurzfristige 5- oder 7-Punkt-Fixierungen als eigenständige Freiheitsentziehung ein, die nicht automatisch von einer bereits bestehenden Unterbringungsanordnung gedeckt ist.",
+      "interpretation": "Bei absehbar mehr als ungefähr einer halben Stunde ist grundsätzlich eine richterliche Entscheidung einzuholen; die ungefähre halbe Stunde ist keine pauschale Erlaubnis zur Fixierung. Es gelten Verhältnismäßigkeit und die Prüfung milderer Mittel.",
+      "scope": "Verfassungsrechtliche Anforderungen an Fixierungen in öffentlich-rechtlicher psychiatrischer Unterbringung",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Konkrete Rechtsanwendung hängt vom Landesrecht, Sachverhalt und aktuellen Verfahrensstand ab.",
+      "source_refs": [
+        {
+          "title": "Urteil vom 24. Juli 2018 – 2 BvR 309/15 und 2 BvR 502/16",
+          "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2018/07/rs20180724_2bvr030915.html",
+          "publisher": "Bundesverfassungsgericht",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Grundrecht auf Freiheit der Person und Richtervorbehalt bei länger dauernden 5-/7-Punkt-Fixierungen."
+        }
+      ],
+      "tags": [
+        "constitutional-rights",
+        "restraint",
+        "judicial-review",
+        "proportionality"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "hypothesis-trauma-informed-crisis-care",
+      "type": "HYPOTHESIS",
+      "statement": "Frühe freiwillige Krisenhilfe, Deeskalation, Behandlungsvereinbarungen, Peer-Unterstützung und unabhängige Nachbesprechung können Zwangsmaßnahmen und Folgeschäden reduzieren.",
+      "interpretation": "Die Umsetzung sollte gemeinsam mit Betroffenen, Angehörigen und Fachkräften gestaltet und mit transparenten Daten evaluiert werden.",
+      "scope": "Psychiatrische und psychosoziale Krisenversorgung",
+      "testability": "empirical",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Wirksamkeit kann sich je nach Einrichtung, Personengruppe und Krisenkontext unterscheiden.",
+      "test_plan": "Vorher-Nachher-Vergleich von Häufigkeit, Dauer und Wiederholung freiheitsentziehender Maßnahmen, patientenberichteter Sicherheit und Würde sowie Zugang zu freiwilligen Alternativen.",
+      "falsification_criteria": "Keine Verbesserung oder Zunahme von Schaden bzw. unerwünschten Ereignissen trotz Umsetzung.",
+      "source_refs": [
+        {
+          "title": "S3-Leitlinie Verhinderung von Zwang",
+          "url": "https://www.awmf.org/aktuelles/awmf-aktuell/verhinderung-von-zwang-praevention-und-therapie-aggressiven-verhaltens-bei-erwachsenen-1",
+          "publisher": "AWMF",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Rationale für die Forschungsfrage; nicht als bereits nachgewiesene Wirkung formuliert."
+        }
+      ],
+      "tags": [
+        "trauma-informed-care",
+        "crisis-response",
+        "de-escalation",
+        "hypothesis"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "open-adhd-guideline-status-2026",
+      "type": "OPEN",
+      "statement": "Eine ADHS-S3-Konsultationsfassung wurde am 22.05.2026 veröffentlicht; die Kommentierungsfrist endete am 23.06.2026. Der endgültige Publikationsstatus einer neuen vollständigen Leitlinienfassung ist anhand der hier geprüften offiziellen Seiten nicht eindeutig bestätigt.",
+      "interpretation": "Medizinische Entscheidungen zu Diagnostik und Behandlung, einschließlich möglicher Medikamente, müssen mit qualifizierten Behandelnden und nach dem aktuellen Leitlinienstand getroffen werden.",
+      "scope": "ADHS bei Kindern, Jugendlichen und Erwachsenen in Deutschland",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Nicht die abgelaufene Vorgängerleitlinie als aktuelle Empfehlung ausgeben; offiziellen Status vor medizinischen Entscheidungen erneut prüfen.",
+      "source_refs": [
+        {
+          "title": "Konsultationsfassung ADHS im Kindes-, Jugend- und Erwachsenenalter",
+          "url": "https://www.awmf.org/aktuelles/awmf-aktuell/konsultationsfassung-aufmerksamkeitsdefizit-/-hyperaktivitaetsstoerung-adhs-im-kindes-jugend-und-erwachsenenalter",
+          "publisher": "AWMF",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Veröffentlichung 22.05.2026; Konsultationszeitraum bis 23.06.2026."
+        },
+        {
+          "title": "Leitlinien – Publikationen",
+          "url": "https://www.dgppn.de/publikationen/leitlinien.html",
+          "publisher": "DGPPN",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Die Seite weist weiterhin die Vorgängerleitlinie mit Gültigkeit bis 01.05.2022 aus."
+        }
+      ],
+      "tags": [
+        "ADHD",
+        "clinical-guideline",
+        "evidence-status",
+        "open-question"
+      ],
+      "status": "in_review",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fiction-otherlife-neurotechnology",
+      "type": "FICTION",
+      "statement": "Der Science-Fiction-Film OtherLife entwirft ein Szenario, in dem künstliche Erinnerungs- und Erlebniswelten zur Gefängnisstrafe missbraucht werden.",
+      "interpretation": "Als Ethik-Gedankenexperiment eignet sich die Handlung für Fragen nach Einwilligung, mentaler Privatsphäre, subjektiver Zeit, digitaler Identität und Schutz vor psychischer Zwangsausübung.",
+      "scope": "Science-Fiction und Technikethik",
+      "testability": "fictional",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Die Handlung ist keine Beschreibung einer verfügbaren Technologie und keine Prognose.",
+      "source_refs": [
+        {
+          "title": "OtherLife (2017) – YouTube licensed film",
+          "url": "https://www.youtube.com/watch?v=-Nk0VCUh7qU",
+          "publisher": "Utopja – Sci-Fi Filme / PLAION Pictures",
+          "source_type": "media",
+          "accessed_date": "2026-12-14",
+          "notes": "Fiktionaler Film; verwendbar als ethisches Gedankenexperiment."
+        }
+      ],
+      "tags": [
+        "fiction",
+        "neurotechnology-ethics",
+        "consent",
+        "mental-privacy"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fiction-multiverse-parallel-identities",
+      "type": "FICTION",
+      "statement": "Der Film Multiverse – Parallele Dimensionen erzählt von Quantenphysik-Studierenden, Parallelrealitäten und alternativen Versionen derselben Personen.",
+      "interpretation": "Nutzbar als Gedankenexperiment zu Identität, Verzweigungen und kontrafaktischen Entscheidungen; kein Nachweis realer Parallelwelten.",
+      "scope": "Science-Fiction und Wissenschaftskommunikation",
+      "testability": "fictional",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Die Handlung folgt dramatischen Konventionen und darf nicht als Erklärung der Quantenmechanik verwendet werden.",
+      "source_refs": [
+        {
+          "title": "Multiverse – Parallele Dimensionen (2019)",
+          "url": "https://www.youtube.com/watch?v=Txt7ot-8lFk",
+          "publisher": "Utopja – Sci-Fi Filme / PLAION Pictures",
+          "source_type": "media",
+          "accessed_date": "2026-12-14",
+          "notes": "Lizensierter Spielfilm."
+        }
+      ],
+      "tags": [
+        "fiction",
+        "multiverse",
+        "identity",
+        "counterfactual"
+      ],
+      "status": "accepted",
+      "created_at": "2026-12-14T01:35:00+01:00",
+      "updated_at": "2026-12-14T01:35:00+01:00",
+      "privacy": "public"
+    },
+    {
+      "id": "fact-genz-local-event-reports-2026-12-12",
+      "type": "FACT",
+      "statement": "Die Medienberichte zu lokalen Gen-Z-regelt-Aktionen am 12.12.2026 beschreiben unterschiedliche Verläufe: unter anderem einen weitgehend friedlichen Verlauf in Köln, eine in Hamburg aufgelöste Demonstration mit Polizeikessel sowie lokale Unterbrechungen in Frankfurt.",
+      "interpretation": "Bewertungen müssen Ort, Zeitpunkt und Akteursgruppen getrennt betrachten; ein einzelner lokaler Bericht belegt weder den Gesamtverlauf der Bewegung noch die Ursache jedes Konflikts.",
+      "scope": "Lokale Berichterstattung zu Demonstrationen am 12.12.2026",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "Presseberichte können in Perspektive und Detailtiefe variieren; für eine vollständige Auswertung sind zusätzliche Primärinformationen und Stellungnahmen erforderlich.",
+      "source_refs": [
+        {
+          "title": "Köln: Demos von Gen Z regelt verlaufen weitgehend friedlich",
+          "url": "https://www.rundschau-online.de/koeln/koeln-innenstadt/koeln-demos-von-gen-z-regelt-verlaufen-weitgehend-friedlich-1438840",
+          "publisher": "Kölnische Rundschau",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "Bericht vom 13.12.2026."
+        },
+        {
+          "title": "Gen Z regelt Hamburg: Jugendliche gekesselt",
+          "url": "https://taz.de/Gen-Z-regelt-Hamburg/%216238222/",
+          "publisher": "taz",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "Bericht vom 13.12.2026; beschreibt Polizeikessel und Auflösung."
+        },
+        {
+          "title": "Demos in Wiesbaden und Frankfurt",
+          "url": "https://www.hessenschau.de/gesellschaft/demos-in-wiesbaden-und-frankfurt-1000-menschen-bei-pruef-demo-hunderte-bei-gen-z-regelt-v1,gen-z-demos-100.html",
+          "publisher": "hessenschau",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "Bericht vom 12.12.2026; beschreibt auch lokale Unterbrechung durch gezündete Pyrotechnik."
+        }
+      ],
+      "tags": [
+        "civic-tech",
+        "event-reporting",
+        "local-context",
+        "peaceful-assembly"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T01:45:00+01:00",
+      "updated_at": "2026-12-14T01:45:00+01:00"
+    },
+    {
+      "id": "open-arte-ai-documentary-review",
+      "type": "OPEN",
+      "statement": "Die ARTE-Dokumentation „KI – Die letzte Erfindung der Menschheit?“ (2026, rund 89 Minuten) behandelt KI-Risiken und lässt Geoffrey Hinton, Yoshua Bengio und Yann LeCun mit unterschiedlichen Einschätzungen zu Wort kommen; eine inhaltliche Vollprüfung des Films steht noch aus.",
+      "interpretation": "Geeignet als nächster Recherchefilm für den Vergleich unterschiedlicher KI-Risikopositionen; dokumentarische Darstellung und Interviews müssen von unabhängig geprüfter Forschung unterschieden werden.",
+      "scope": "Dokumentarfilm, KI-Sicherheit und Governance",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Die Inhaltsbeschreibung und Mitwirkenden sind durch ARTE belegt; die einzelnen Sachbehauptungen des Films wurden noch nicht vollständig geprüft.",
+      "source_refs": [
+        {
+          "title": "KI – Die letzte Erfindung der Menschheit?",
+          "url": "https://www.arte.tv/de/videos/128061-000-A/ki-die-letzte-erfindung-der-menschheit",
+          "publisher": "ARTE",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Dokumentarfilm von Philipp Grüll, 2026; verfügbar bis 17.11.2027."
+        }
+      ],
+      "tags": [
+        "AI-safety",
+        "documentary",
+        "open-review",
+        "research-queue"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T01:45:00+01:00",
+      "updated_at": "2026-12-14T01:45:00+01:00"
+    },
+    {
+      "id": "open-flybrain-video-content-review",
+      "type": "OPEN",
+      "statement": "Der YouTube-Tab „Das Internet quält jetzt ein Fliegenhirn“ konnte in der aktuellen Browser-Sitzung nicht inhaltlich ausgelesen werden; ein Bezug des konkreten Videos zum FlyWire-Connectom ist daher noch nicht bestätigt.",
+      "interpretation": "Die FlyWire-Forschung ist unabhängig belegt, darf aber nicht ohne Prüfung als Inhalt oder Aussage des Videos ausgegeben werden.",
+      "scope": "Medienprüfung und Neurobiologie",
+      "testability": "undetermined",
+      "assessment": "not_assessed",
+      "uncertainty_notes": "Die wissenschaftliche Faktenprüfung des Connectoms ersetzt keine Analyse des konkreten Videos.",
+      "source_refs": [
+        {
+          "title": "YouTube video tab",
+          "url": "https://www.youtube.com/watch?v=lKp73Qubmog",
+          "publisher": "YouTube",
+          "source_type": "media",
+          "accessed_date": "2026-12-14",
+          "notes": "Videoinhalt in dieser Sitzung nicht vollständig abrufbar."
+        }
+      ],
+      "tags": [
+        "open-question",
+        "video-review",
+        "neuroscience",
+        "source-separation"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T01:45:00+01:00",
+      "updated_at": "2026-12-14T01:45:00+01:00"
+    },
+    {
+      "id": "model-hoffman-interface-theory",
+      "type": "MODEL",
+      "statement": "Donald Hoffman's Interface Theory of Perception models perception as an evolved interface for adaptive action rather than a transparent picture of objective reality.",
+      "interpretation": "The proposal is developed using evolutionary games and mathematical models in a peer-reviewed 2015 article. Published critiques challenge parts of its assumptions and conclusions. It does not prove that the universe is a computer interface, that consciousness can edit physical reality, or that time travel is possible.",
+      "scope": "Perception, evolutionary theory, cognitive science and philosophy of mind",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "The formal model is a research proposal, not scientific consensus. The interview's dramatic claims about time travel and nuclear weapons are not established by the cited perception research.",
+      "source_refs": [
+        {
+          "title": "The Interface Theory of Perception",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26384988/",
+          "publisher": "Psychonomic Bulletin & Review / PubMed",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Hoffman, Singh and Prakash, 2015; evolutionary-game model."
+        },
+        {
+          "title": "Where does fitness fit in theories of perception?",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26384986/",
+          "publisher": "Psychonomic Bulletin & Review / PubMed",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Barton L. Anderson's peer-reviewed critique, 2015."
+        },
+        {
+          "title": "Debunking interface theory: why Hoffman's skepticism is self-defeating",
+          "url": "https://link.springer.com/article/10.1007/s11229-022-04021-1",
+          "publisher": "Synthese / Springer",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Further peer-reviewed philosophical critique, 2023."
+        }
+      ],
+      "tags": [
+        "perception",
+        "cognitive-science",
+        "model",
+        "scientific-debate"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-pistis-sophia-text-history",
+      "type": "FACT",
+      "statement": "Pistis Sophia is a late compilation of Christian Gnostic teaching commonly dated to the third–fourth centuries CE; its surviving Coptic Askew Codex is a fifth-century manuscript.",
+      "interpretation": "The work is a historical religious text preserved in Coptic, not a universal Christian doctrine or an empirical account of what happens after death.",
+      "scope": "History of religion, Gnostic literature and Coptic manuscripts",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Dating the compilation and dating the surviving manuscript are distinct questions. Individual layers may have different histories.",
+      "source_refs": [
+        {
+          "title": "Pistis Sophia",
+          "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781444338386.wbeah05152",
+          "publisher": "Wiley / Encyclopedia of Ancient History",
+          "source_type": "reference_work",
+          "accessed_date": "2026-12-14",
+          "notes": "Zlatko Plese: compilation dated third–fourth centuries; fifth-century Coptic codex."
+        },
+        {
+          "title": "Add MS 5114 – Pistis Sophia (The Askew Codex)",
+          "url": "https://searcharchives.bl.uk/?q=Add%20MS%205114",
+          "publisher": "British Library Archives and Manuscripts",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Coptic manuscript catalogue record."
+        }
+      ],
+      "tags": [
+        "pistis-sophia",
+        "gnosticism",
+        "coptic",
+        "history-of-religion"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "legend-pistis-sophia-cup-of-forgetfulness",
+      "type": "LEGEND",
+      "statement": "Pistis Sophia contains a narrative motif in which a soul is given a cup of forgetfulness before entering another embodied life; it also describes a contrasting cup of wisdom or sobriety.",
+      "interpretation": "The motif is textually attested in the Gnostic narrative. It is a religious account of the soul, memory and moral transformation, not evidence that reincarnation or a literal post-mortem cup exists.",
+      "scope": "Gnostic cosmology and afterlife imagery",
+      "testability": "interpretive",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Translations differ in wording and chapter numbering. The account should be described as a claim within the text.",
+      "source_refs": [
+        {
+          "title": "Pistis Sophia, Chapter 131 – Of the cup of forgetfulness",
+          "url": "https://original.sacred-texts.com/chr/ps/ps136.htm",
+          "publisher": "Internet Sacred Text Archive",
+          "source_type": "translation",
+          "accessed_date": "2026-12-14",
+          "notes": "English translation of a chapter describing the cup."
+        },
+        {
+          "title": "Pistis Sophia, Book IV, Chapter 148",
+          "url": "https://gnosis.study/library/%D0%93%D0%BD%D0%BE%D0%B7%D0%B8%D1%81/%D0%98%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F/ENG/Pistis%20Sophia.pdf#page=787",
+          "publisher": "Gnosis Study",
+          "source_type": "translation",
+          "accessed_date": "2026-12-14",
+          "notes": "Text contrasts the cup of forgetfulness with a cup of understanding and wisdom."
+        }
+      ],
+      "tags": [
+        "legend",
+        "afterlife",
+        "memory",
+        "gnostic-text"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-ss-ahnenerbe-ideological-pseudoscience",
+      "type": "FACT",
+      "statement": "The SS Ahnenerbe used ideologically motivated historical and pseudo-scientific research to support Nazi claims of alleged Aryan racial and cultural superiority.",
+      "interpretation": "The organization pursued selected historical, ethnographic and mythic narratives as political legitimation. This does not validate Atlantis-as-Aryan-origin claims or occult conspiracy stories.",
+      "scope": "History of National Socialism, pseudoscience and propaganda",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Nazi attitudes toward occult movements were not uniform: some officials rejected popular occultism while the regime selectively tolerated or sponsored ideologically acceptable 'border science'.",
+      "source_refs": [
+        {
+          "title": "Das Ahnenerbe der SS",
+          "url": "https://www.dhm.de/lemo/kapitel/ns-regime/innenpolitik/das-ahnenerbe-der-ss",
+          "publisher": "Deutsches Historisches Museum – LeMO",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Historical account of the Ahnenerbe's ideological research and SS integration."
+        },
+        {
+          "title": "The Nazi Magicians’ Controversy: Enlightenment, 'Border Science,' and Occultism in the Third Reich",
+          "url": "https://www.cambridge.org/core/journals/central-european-history/article/abs/nazi-magicians-controversy-enlightenment-border-science-and-occultism-in-the-third-reich/B3BE167EE68DF206E856B97514A9242A",
+          "publisher": "Central European History / Cambridge University Press",
+          "source_type": "research",
+          "accessed_date": "2026-12-14",
+          "notes": "Eric Kurlander, 2015; nuanced history of regime policy toward occultism."
+        }
+      ],
+      "tags": [
+        "history",
+        "nazi-germany",
+        "pseudoscience",
+        "propaganda",
+        "ahnenerbe"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-genz-leipzig-police-outcome-2026-12-12",
+      "type": "FACT",
+      "statement": "The Leipzig police report for 12 December 2026 recorded about 2,300 participants in the GenZ regelt march; it ended at 20:05 and was described as peaceful overall, with isolated violations involving pyrotechnics and concealment and one reported offence against a streamer.",
+      "interpretation": "This is a city-specific official operational report. It supports a differentiated account: largely peaceful assembly with specific reported incidents, not a blanket claim that nothing happened or that the whole movement was violent.",
+      "scope": "Leipzig demonstration, 12 December 2026",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Police reports are primary sources for police-recorded operations but do not by themselves establish every participant's experience or settle contested accounts of police conduct.",
+      "source_refs": [
+        {
+          "title": "Einsatz anlässlich zweier Versammlungen in Leipzig",
+          "url": "https://medienservice.sachsen.de/medien/news/1101845",
+          "publisher": "Polizeidirektion Leipzig / Medienservice Sachsen",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Final operational report published 12.12.2026 at 21:59."
+        },
+        {
+          "title": "Einsatz anlässlich des Versammlungsgeschehens am 12. Dezember 2026",
+          "url": "https://www.polizei.sachsen.de/de/einsatz-anlaesslich-des-versammlungsgeschehens-am-12-dezember-2026-44795.html",
+          "publisher": "Polizeidirektion Leipzig",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Live operational ticker; 2,300 at peak, event ended 20:05."
+        }
+      ],
+      "tags": [
+        "genz-regelt",
+        "leipzig",
+        "civic-tech",
+        "peaceful-assembly",
+        "primary-source"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-genz-hamburg-reports-2026-12-12",
+      "type": "FACT",
+      "statement": "Coverage of the GenZ regelt march in Hamburg on 12 December 2026 differs in emphasis: NDR described it as ending without major incidents, while taz reported the police dissolution of the march and a prolonged kettle involving about 100 young participants.",
+      "interpretation": "The reports can describe different dimensions of the same event. A fair synthesis keeps participant safety, police decisions, public-order incidents and the march's political demands distinct.",
+      "scope": "Hamburg demonstration, 12 December 2026",
+      "testability": "empirical",
+      "assessment": "medium",
+      "uncertainty_notes": "The sources differ in emphasis and definitions; precise reconciliation would require fuller chronologies and statements from police, organisers and participants.",
+      "source_refs": [
+        {
+          "title": "Rund 25.000 Menschen bei Demo gegen AfD in Hamburger Innenstadt",
+          "url": "https://www.ndr.de/nachrichten/hamburg/mehr-als-20000-menschen-bei-demo-gegen-afd-in-hamburger-innenstadt,anti-afd-demo-126.html",
+          "publisher": "NDR",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "13.12.2026 report; says GenZ regelt demo in Altona ended without major incidents."
+        },
+        {
+          "title": "Gen Z regelt Hamburg: Jugendliche gekesselt",
+          "url": "https://taz.de/Gen-Z-regelt-Hamburg/%216238222/",
+          "publisher": "taz",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "13.12.2026 report; details police dissolution and kettle."
+        }
+      ],
+      "tags": [
+        "genz-regelt",
+        "hamburg",
+        "media-comparison",
+        "policing",
+        "civic-tech"
+      ],
+      "status": "in_review",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "fact-ulrich-siegmund-elected-2026-12-08",
+      "type": "FACT",
+      "statement": "The Landtag of Saxony-Anhalt elected Ulrich Siegmund (AfD) Minister-President on 8 December 2026 in the second ballot.",
+      "interpretation": "The YouTube interview opened in the browser was published on 15 August 2026, before the election. Its provocative title is an editorial framing; the video is an extended political interview, not an independent fact-check.",
+      "scope": "Current political leadership of Saxony-Anhalt and media analysis",
+      "testability": "empirical",
+      "assessment": "high",
+      "uncertainty_notes": "Claims and promises made by the interviewee must be checked separately against official records, party programmes, legislation and later decisions.",
+      "source_refs": [
+        {
+          "title": "Ulrich Siegmund (AfD) ist Ministerpräsident",
+          "url": "https://www.landtag.sachsen-anhalt.de/artikel/ulrich-siegmund-afd-ist-ministerpraesident",
+          "publisher": "Landtag von Sachsen-Anhalt",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Official record of election on 08.12.2026."
+        },
+        {
+          "title": "Der gefährlichste Mann Deutschlands: Ulrich Siegmund",
+          "url": "https://www.youtube.com/watch?v=9J-oOOLwba4",
+          "publisher": "ungeskriptet",
+          "source_type": "media",
+          "accessed_date": "2026-12-14",
+          "notes": "Interview published 15.08.2026; title is editorial framing, host discusses lack of journalistic neutrality."
+        }
+      ],
+      "tags": [
+        "politics",
+        "saxony-anhalt",
+        "media-literacy",
+        "source-check"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    },
+    {
+      "id": "model-media-source-triangulation",
+      "type": "MODEL",
+      "statement": "A reliable media review separates source identity, format, date, title framing, direct statements, independently verified facts, counterevidence and unknowns.",
+      "interpretation": "Live streams, political interviews, documentary summaries, eyewitness comments, police records and independent journalism have different evidentiary value. Triangulation does not mean every source is equally reliable; it means claims are matched to sources suited to verify them.",
+      "scope": "Matrixgame research, civic-tech and current-affairs review",
+      "testability": "normative",
+      "assessment": "not_applicable",
+      "uncertainty_notes": "Source quality is claim-specific and can change over time; corrections and newer records may supersede earlier reporting.",
+      "source_refs": [
+        {
+          "title": "Media and Information Literacy",
+          "url": "https://www.unesco.org/en/media-information-literacy",
+          "publisher": "UNESCO",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "General literacy context."
+        },
+        {
+          "title": "Einsatz anlässlich zweier Versammlungen in Leipzig",
+          "url": "https://medienservice.sachsen.de/medien/news/1101845",
+          "publisher": "Polizeidirektion Leipzig",
+          "source_type": "official",
+          "accessed_date": "2026-12-14",
+          "notes": "Illustrates value and limits of a primary operational source."
+        },
+        {
+          "title": "Rund 25.000 Menschen bei Demo gegen AfD in Hamburger Innenstadt",
+          "url": "https://www.ndr.de/nachrichten/hamburg/mehr-als-20000-menschen-bei-demo-gegen-afd-in-hamburger-innenstadt,anti-afd-demo-126.html",
+          "publisher": "NDR",
+          "source_type": "news",
+          "accessed_date": "2026-12-14",
+          "notes": "Illustrates comparison with independent reporting."
+        }
+      ],
+      "tags": [
+        "media-literacy",
+        "triangulation",
+        "evidence",
+        "critical-thinking"
+      ],
+      "status": "accepted",
+      "privacy": "public",
+      "created_at": "2026-12-14T02:05:00+01:00",
+      "updated_at": "2026-12-14T02:05:00+01:00"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-belief-inspires-value",
+      "from": "belief-pantheist-immanence",
+      "to": "value-dignity-consent",
+      "relation_type": "inspires",
+      "rationale": "Die spirituelle Deutung kann Verbundenheit und Gleichwürdigkeit inspirieren; sie beweist die Wertnorm nicht."
+    },
+    {
+      "id": "rel-value-guides-hypothesis",
+      "from": "value-dignity-consent",
+      "to": "hypothesis-consent-procedure",
+      "relation_type": "inspires",
+      "rationale": "Der Wert wird in eine prüfbare Hypothese über faire Verfahren übersetzt."
+    },
+    {
+      "id": "rel-power-measures-kardashev",
+      "from": "worldstatement-power-in-watts",
+      "to": "model-kardashev-scale",
+      "relation_type": "measured_by",
+      "rationale": "Die Energieskala benötigt eine definierte Leistungsgröße und Systemgrenze."
+    },
+    {
+      "id": "rel-legend-not-prophecy",
+      "from": "legend-palestine-sacred-stones",
+      "to": "open-palestin-prophecies-reference",
+      "relation_type": "qualifies",
+      "rationale": "Kulturelle Überlieferungen zu heiligen Orten sind nicht automatisch konkrete Zukunftsprophezeiungen."
+    },
+    {
+      "id": "rel-open-records-prophecy",
+      "from": "open-palestin-prophecies-reference",
+      "to": "prophecy-recording-rule",
+      "relation_type": "qualifies",
+      "rationale": "Vor inhaltlicher Interpretation muss die Quelle identifiziert werden."
+    },
+    {
+      "id": "rel-muscle-review-qualifies-hawkins-method",
+      "from": "fact-muscle-testing-review",
+      "to": "model-hawkins-map",
+      "relation_type": "qualifies",
+      "rationale": "Die Review liefert eine relevante methodische Evidenzgrenze für angewandte Muskeltests; sie ist ausdrücklich keine direkte Validierungs- oder Widerlegungsstudie der gesamten Hawkins-Skala."
+    },
+    {
+      "id": "rel-kmk-supports-ai-research-learning",
+      "from": "fact-kmk-ai-competency-2026",
+      "to": "hypothesis-ai-assisted-research-learning",
+      "relation_type": "supports",
+      "rationale": "Der Kompetenzrahmen schafft einen offiziellen curricularen Anschluss; die tatsächliche Lernwirkung bleibt empirisch zu prüfen."
+    },
+    {
+      "id": "rel-unesco-supports-ai-research-learning",
+      "from": "fact-unesco-ai-student-framework",
+      "to": "hypothesis-ai-assisted-research-learning",
+      "relation_type": "supports",
+      "rationale": "UNESCO beschreibt die Stufen Verstehen, Anwenden und Gestalten sowie menschenzentrierte KI-Kompetenz."
+    },
+    {
+      "id": "rel-flywire-inspires-open-science",
+      "from": "fact-flywire-connectome-2024",
+      "to": "hypothesis-ai-assisted-research-learning",
+      "relation_type": "inspires",
+      "rationale": "Der offene, interaktive Connectom-Datensatz ist ein Beispiel für forschendes Lernen mit realen Daten; seine didaktische Wirkung muss gesondert geprüft werden."
+    },
+    {
+      "id": "rel-mit-risk-qualifies-ai-governance",
+      "from": "fact-mit-ai-risk-scenario-review",
+      "to": "model-genz-regelt-civic-toolkit",
+      "relation_type": "qualifies",
+      "rationale": "Risikoanalyse erinnert daran, dass digitale Organisationswerkzeuge ebenfalls Transparenz, Sicherheit und Machtkonzentration berücksichtigen müssen."
+    },
+    {
+      "id": "rel-civic-model-inspires-value",
+      "from": "model-genz-regelt-civic-toolkit",
+      "to": "value-dignity-consent",
+      "relation_type": "inspires",
+      "rationale": "Freiwillige Beteiligung und dezentrale Organisation können Beteiligung praktisch unterstützen, ersetzen aber keine Prüfung von Zugänglichkeit und Datenschutz."
+    },
+    {
+      "id": "rel-awmf-supports-crisis-hypothesis",
+      "from": "fact-awmf-coercion-prevention-2026",
+      "to": "hypothesis-trauma-informed-crisis-care",
+      "relation_type": "supports",
+      "rationale": "Die Leitlinie begründet die Bedeutung von Prävention und Verringerung von Zwang; die Wirksamkeit einzelner Maßnahmen wird evaluiert."
+    },
+    {
+      "id": "rel-bverfg-qualifies-crisis-hypothesis",
+      "from": "fact-bverfg-fixation-standards-2018",
+      "to": "hypothesis-trauma-informed-crisis-care",
+      "relation_type": "qualifies",
+      "rationale": "Grundrechtliche und verfahrensrechtliche Anforderungen begrenzen jede Krisenmaßnahme; konkrete Landes- und Einzelfallregeln bleiben zu prüfen."
+    },
+    {
+      "id": "rel-otherlife-inspires-autonomy",
+      "from": "fiction-otherlife-neurotechnology",
+      "to": "value-dignity-consent",
+      "relation_type": "inspires",
+      "rationale": "Die Fiktion veranschaulicht Fragen zu mentaler Selbstbestimmung; sie ist keine empirische Risikobeschreibung."
+    },
+    {
+      "id": "rel-local-genz-reports-qualify-civic-model",
+      "from": "fact-genz-local-event-reports-2026-12-12",
+      "to": "model-genz-regelt-civic-toolkit",
+      "relation_type": "qualifies",
+      "rationale": "Unterschiedliche lokale Verläufe zeigen, warum ein Civic-Tech-Modell lokale Kontextdaten, deeskalierende Leitlinien und differenzierte Nachberichte braucht."
+    },
+    {
+      "id": "rel-pistis-history-supports-legend",
+      "from": "fact-pistis-sophia-text-history",
+      "to": "legend-pistis-sophia-cup-of-forgetfulness",
+      "relation_type": "supports",
+      "rationale": "Die Textgeschichte belegt, dass das Motiv im erhaltenen Gnostikertext vorkommt; sie bestätigt nicht die behauptete Nachwelt."
+    },
+    {
+      "id": "rel-ahnenerbe-qualifies-myth-history",
+      "from": "fact-ss-ahnenerbe-ideological-pseudoscience",
+      "to": "legend-palestine-sacred-stones",
+      "relation_type": "qualifies",
+      "rationale": "Historische Mythendeutung muss darauf achten, wie spätere politische Ideologien Überlieferungen instrumentalisieren können."
+    },
+    {
+      "id": "rel-leipzig-report-supports-triangulation",
+      "from": "fact-genz-leipzig-police-outcome-2026-12-12",
+      "to": "model-media-source-triangulation",
+      "relation_type": "supports",
+      "rationale": "Ein zeitnaher offizieller Einsatzbericht erlaubt präzise Angaben zu Ablauf und dokumentierten Vorfällen, bleibt aber eine Perspektive."
+    },
+    {
+      "id": "rel-hamburg-reports-qualify-triangulation",
+      "from": "fact-genz-hamburg-reports-2026-12-12",
+      "to": "model-media-source-triangulation",
+      "relation_type": "supports",
+      "rationale": "Die unterschiedlichen Schwerpunkte von NDR und taz zeigen, warum mehrere Quellen und getrennte Ereignisdimensionen nötig sind."
+    },
+    {
+      "id": "rel-siegmund-election-supports-triangulation",
+      "from": "fact-ulrich-siegmund-elected-2026-12-08",
+      "to": "model-media-source-triangulation",
+      "relation_type": "supports",
+      "rationale": "Ein offizieller Landtagsnachweis trennt die bestätigte Wahl von der wertenden Videotitel- und Interviewrahmung."
+    },
+    {
+      "id": "rel-hoffman-model-qualifies-triangulation",
+      "from": "model-hoffman-interface-theory",
+      "to": "model-media-source-triangulation",
+      "relation_type": "qualifies",
+      "rationale": "Eine peer-reviewed Theorie und ihre Kritik müssen getrennt von einer zugespitzten Interviewaussage bewertet werden."
+    },
+    {
+      "id": "rel-hawkins-map-qualifies-triangulation",
+      "from": "model-hawkins-map",
+      "to": "model-media-source-triangulation",
+      "relation_type": "qualifies",
+      "rationale": "Ein numerischer Bewusstseinsanspruch benötigt stärkere Evidenz als eine subjektive Reflexionssprache."
+    }
+  ]
+}

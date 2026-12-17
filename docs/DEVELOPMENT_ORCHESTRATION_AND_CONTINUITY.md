@@ -149,3 +149,15 @@ For each later session append:
 - New risks or contradictions:
 - Next highest-priority unblocked task:
 - User decision needed (if any):
+
+
+### 2026-12-14 — Local Research Desk MVP on PR #247
+
+- Added `matrixgame_science/research_desk.py`: dependency-free local CLI with `init`, `add`, `relate`, `validate` and `summary`.
+- Added tests for private-by-default cards, claim-type rules, unique IDs, relation endpoints, source references, atomic file replacement, CLI behavior and alignment with the protocol knowledge-graph schema.
+- Registered `matrixgame-research` in `pyproject.toml`; documented usage and Mistral/cross-LLM adapter boundaries in `matrixgame_science/RESEARCH_DESK.md`.
+- Historical Mistral notes informed provider-neutral roles (proposer, critic, source reviewer, implementer, tester, synthesizer). No live provider calls, API secrets, network tools or agent-driven file writes were added.
+- GitHub Actions run [49213721204](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/49213721204) completed successfully, including lint, pytest, cross-layer demo, LUMINI checks and the installed Research Desk CLI smoke test.
+- **Limit:** the Research Desk's runtime check validates core graph invariants, not the complete JSON Schema specification. PR #247 remains a draft and has not been merged; keep dependent work on its branch until review and integration.
+- **Next candidate:** define a read-only adapter that connects approved Research Desk cards to the existing Gaia run manifest / water-cycle fixtures, preserving units, forcing-data provenance, code revision and simulation assumptions. The Living Biosphere, Gaia Earth Lab and Evolution Habitat work remain separate branches/prototypes; do not copy their engines or describe them as integrated.
+

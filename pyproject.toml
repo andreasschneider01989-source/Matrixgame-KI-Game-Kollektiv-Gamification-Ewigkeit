@@ -14,6 +14,7 @@ dependencies = []
 
 [project.scripts]
 lumini = "lumini_compiler.cli:main"
+matrixgame-research = "matrixgame_science.research_desk:main"
 
 [tool.setuptools.packages.find]
 include = ["matrixgame_science*", "lumini_compiler*"]
