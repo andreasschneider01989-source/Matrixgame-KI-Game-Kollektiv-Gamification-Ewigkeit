@@ -70,7 +70,7 @@ def test_atomic_electron_and_subshell_counts():
     assert electron_count(8) == 8
     assert electron_count(8, charge=-2) == 10
     assert electron_count(11, charge=1) == 10
-    assert [subshell_capacity(l) for l in range(4)] == [2, 6, 10, 14]
+    assert [subshell_capacity(ell) for ell in range(4)] == [2, 6, 10, 14]
     assert subshell_orbital_count(1) == 3
 
 
