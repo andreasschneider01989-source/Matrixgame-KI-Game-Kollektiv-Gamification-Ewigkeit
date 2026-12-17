@@ -22,26 +22,31 @@ public final class GravityLaboratory {
         private final String name;
         private final double massKg;
         private final double radiusM;
-        private Vector3D positionM;
+        private SplitVector3D positionM;
         private Vector3D velocityMPerS;
         private Vector3D spinAngularMomentum;
 
         public Body(long id, String name, double massKg, double radiusM,
                     Vector3D positionM, Vector3D velocityMPerS) {
+            this(id, name, massKg, radiusM, SplitVector3D.of(positionM), velocityMPerS, Vector3D.zero());
+        }
+
+        public Body(long id, String name, double massKg, double radiusM,
+                    SplitVector3D positionM, Vector3D velocityMPerS) {
             this(id, name, massKg, radiusM, positionM, velocityMPerS, Vector3D.zero());
         }
 
         private Body(long id, String name, double massKg, double radiusM,
-                     Vector3D positionM, Vector3D velocityMPerS, Vector3D spin) {
+                     SplitVector3D positionM, Vector3D velocityMPerS, Vector3D spin) {
             if (!(massKg > 0.0) || !Double.isFinite(massKg)) throw new IllegalArgumentException("massKg must be finite and > 0");
             if (!(radiusM >= 0.0) || !Double.isFinite(radiusM)) throw new IllegalArgumentException("radiusM must be finite and >= 0");
-            if (positionM == null || velocityMPerS == null || !positionM.isFinite() || !velocityMPerS.isFinite())
-                throw new IllegalArgumentException("position and velocity must be finite vectors");
+            if (positionM == null || velocityMPerS == null || !velocityMPerS.isFinite())
+                throw new IllegalArgumentException("position and velocity are required; velocity must be finite");
             this.id = id;
             this.name = name == null ? "body-" + id : name;
             this.massKg = massKg;
             this.radiusM = radiusM;
-            this.positionM = positionM.clone();
+            this.positionM = positionM;
             this.velocityMPerS = velocityMPerS.clone();
             this.spinAngularMomentum = spin == null ? Vector3D.zero() : spin.clone();
         }
@@ -50,7 +55,9 @@ public final class GravityLaboratory {
         public String getName() { return name; }
         public double getMassKg() { return massKg; }
         public double getRadiusM() { return radiusM; }
-        public Vector3D getPositionM() { return positionM.clone(); }
+        /** Lossy convenience view; use getPrecisePositionM for local physics differences. */
+        public Vector3D getPositionM() { return positionM.toVector3D(); }
+        public SplitVector3D getPrecisePositionM() { return positionM; }
         public Vector3D getVelocityMPerS() { return velocityMPerS.clone(); }
         public Vector3D getSpinAngularMomentum() { return spinAngularMomentum.clone(); }
     }
@@ -77,6 +84,30 @@ public final class GravityLaboratory {
         public double getDissipatedKineticEnergyJ() { return dissipatedKineticEnergyJ; }
     }
 
+    public static final class AdaptiveAdvanceReport {
+        private final int acceptedSteps;
+        private final int rejectedSteps;
+        private final double minimumAcceptedStepSeconds;
+        private final double maximumAcceptedStepSeconds;
+        private final SimulationTime finalTime;
+
+        private AdaptiveAdvanceReport(int acceptedSteps, int rejectedSteps,
+                                      double minimumAcceptedStepSeconds,
+                                      double maximumAcceptedStepSeconds,
+                                      SimulationTime finalTime) {
+            this.acceptedSteps = acceptedSteps;
+            this.rejectedSteps = rejectedSteps;
+            this.minimumAcceptedStepSeconds = minimumAcceptedStepSeconds;
+            this.maximumAcceptedStepSeconds = maximumAcceptedStepSeconds;
+            this.finalTime = finalTime;
+        }
+        public int getAcceptedSteps() { return acceptedSteps; }
+        public int getRejectedSteps() { return rejectedSteps; }
+        public double getMinimumAcceptedStepSeconds() { return minimumAcceptedStepSeconds; }
+        public double getMaximumAcceptedStepSeconds() { return maximumAcceptedStepSeconds; }
+        public SimulationTime getFinalTime() { return finalTime; }
+    }
+
     private static final class PairSelection {
         final boolean all;
         final int[] first;
@@ -96,7 +127,7 @@ public final class GravityLaboratory {
         private final boolean mergeOnContact;
         private final Random random;
         private final List<Body> bodies = new ArrayList<>();
-        private double timeSeconds;
+        private SimulationTime simulationTime = new SimulationTime();
         private double lastMergeDissipationJ;
 
         public Simulation(double gravitationalConstant, PairMode pairMode,
@@ -119,16 +150,21 @@ public final class GravityLaboratory {
         }
 
         public List<Body> getBodies() { return Collections.unmodifiableList(new ArrayList<>(bodies)); }
-        public double getTimeSeconds() { return timeSeconds; }
+        /** Display conversion; use getSimulationTime() for precision-sensitive scheduling. */
+        public double getTimeSeconds() { return simulationTime.toDoubleSeconds(); }
+        public SimulationTime getSimulationTime() { return simulationTime; }
         public PairMode getPairMode() { return pairMode; }
 
         /** One physical integration step. dt is simulated time in seconds, not a GUI frame count. */
         public StepReport step(double dtSeconds) {
             if (!(dtSeconds > 0.0) || !Double.isFinite(dtSeconds)) throw new IllegalArgumentException("dtSeconds must be finite and > 0");
-            if (!(timeSeconds + dtSeconds > timeSeconds)) throw new IllegalArgumentException("dt is below the representable time resolution at the current simulation time");
+            SimulationTime nextTime = simulationTime.plusSeconds(dtSeconds);
+            if (nextTime.compareTo(simulationTime) <= 0) {
+                throw new IllegalArgumentException("dt is below the representable split-time resolution");
+            }
             if (bodies.size() < 2) {
-                timeSeconds += dtSeconds;
-                return new StepReport(timeSeconds, bodies.size(), 0, 0, 0.0);
+                simulationTime = nextTime;
+                return new StepReport(simulationTime.toDoubleSeconds(), bodies.size(), 0, 0, 0.0);
             }
 
             PairSelection pairs = selectPairs();
@@ -151,8 +187,8 @@ public final class GravityLaboratory {
 
             lastMergeDissipationJ = 0.0;
             int merged = mergeContacts(pairs);
-            timeSeconds += dtSeconds;
-            return new StepReport(timeSeconds, bodies.size(), merged, pairs.size(), lastMergeDissipationJ);
+            simulationTime = nextTime;
+            return new StepReport(simulationTime.toDoubleSeconds(), bodies.size(), merged, pairs.size(), lastMergeDissipationJ);
         }
 
         /** Advance by a requested physical duration using fixed-size substeps plus a final remainder. */
@@ -172,6 +208,150 @@ public final class GravityLaboratory {
          * Conservative fixed-step suggestion based on the shortest pair dynamical timescale.
          * Heuristic only; validate by repeating a run with dt/2 and dt/4.
          */
+        /**
+         * Adaptive step-doubling for deterministic ALL_PAIRS runs without mergers.
+         * Each trial compares one full step with two half steps; the fine state is
+         * accepted when the estimated local error is within the controller tolerances.
+         *
+         * Random pair sampling is intentionally excluded because sampling noise
+         * would contaminate the truncation-error estimate. Contact mergers are also
+         * excluded because collision events are discontinuities for this estimator.
+         */
+        public AdaptiveAdvanceReport advanceAdaptive(double durationSeconds,
+                                                     double initialStepSeconds,
+                                                     AdaptiveStepController controller) {
+            if (!(durationSeconds >= 0.0) || !Double.isFinite(durationSeconds)) {
+                throw new IllegalArgumentException("durationSeconds must be finite and >= 0");
+            }
+            if (!(initialStepSeconds > 0.0) || !Double.isFinite(initialStepSeconds)) {
+                throw new IllegalArgumentException("initialStepSeconds must be finite and > 0");
+            }
+            if (controller == null) throw new IllegalArgumentException("controller is required");
+            if (pairMode != PairMode.ALL_PAIRS || mergeOnContact) {
+                throw new IllegalStateException("adaptive step-doubling currently requires ALL_PAIRS and mergeOnContact=false");
+            }
+            if (durationSeconds == 0.0) {
+                return new AdaptiveAdvanceReport(0, 0, 0.0, 0.0, simulationTime);
+            }
+
+            int accepted = 0;
+            int rejected = 0;
+            double minAccepted = Double.POSITIVE_INFINITY;
+            double maxAccepted = 0.0;
+            double remaining = durationSeconds;
+            double proposedStep = Math.max(controller.getMinimumStepSeconds(),
+                Math.min(controller.getMaximumStepSeconds(), initialStepSeconds));
+
+            while (remaining > 0.0) {
+                double h = Math.min(remaining, proposedStep);
+                if (!(h > 0.0)) throw new ArithmeticException("adaptive step underflow");
+                double half = h * 0.5;
+                if (!(half > 0.0) || half == h) {
+                    throw new ArithmeticException("step is too small to split into two representable half-steps");
+                }
+
+                Simulation coarse = copyForAdaptiveTrial();
+                coarse.step(h);
+
+                Simulation fine = copyForAdaptiveTrial();
+                fine.step(half);
+                fine.step(h - half);
+
+                double errorRatio = estimateErrorRatio(coarse, fine, controller);
+                boolean acceptedTrial = controller.accepts(errorRatio);
+                if (acceptedTrial) {
+                    adoptAdaptiveTrial(fine);
+                    accepted++;
+                    minAccepted = Math.min(minAccepted, h);
+                    maxAccepted = Math.max(maxAccepted, h);
+                    remaining -= h;
+                    if (remaining < Math.ulp(durationSeconds) * 2.0) remaining = 0.0;
+                } else {
+                    rejected++;
+                    if (h <= controller.getMinimumStepSeconds() * (1.0 + 1.0e-12)) {
+                        throw new IllegalStateException("adaptive error tolerance cannot be met at the minimum step");
+                    }
+                }
+                proposedStep = controller.nextStepSeconds(h, errorRatio, 2);
+            }
+
+            if (accepted == 0) minAccepted = 0.0;
+            return new AdaptiveAdvanceReport(accepted, rejected, minAccepted,
+                maxAccepted, simulationTime);
+        }
+
+        private Simulation copyForAdaptiveTrial() {
+            Simulation copy = new Simulation(gravitationalConstant, PairMode.ALL_PAIRS,
+                randomPairsPerStep, 0L, false);
+            copy.simulationTime = simulationTime;
+            for (Body body : bodies) {
+                copy.bodies.add(new Body(body.id, body.name, body.massKg, body.radiusM,
+                    body.positionM, body.velocityMPerS, body.spinAngularMomentum));
+            }
+            return copy;
+        }
+
+        private void adoptAdaptiveTrial(Simulation acceptedState) {
+            bodies.clear();
+            for (Body body : acceptedState.bodies) {
+                bodies.add(new Body(body.id, body.name, body.massKg, body.radiusM,
+                    body.positionM, body.velocityMPerS, body.spinAngularMomentum));
+            }
+            simulationTime = acceptedState.simulationTime;
+        }
+
+        private static double estimateErrorRatio(Simulation coarse, Simulation fine,
+                                                 AdaptiveStepController controller) {
+            if (coarse.bodies.size() != fine.bodies.size()) return Double.POSITIVE_INFINITY;
+            if (coarse.bodies.isEmpty()) return 0.0;
+
+            SplitVector3D coarseCenter = centerOfMassPosition(coarse.bodies);
+            SplitVector3D fineCenter = centerOfMassPosition(fine.bodies);
+            Vector3D coarseCenterVelocity = centerOfMassVelocity(coarse.bodies);
+            Vector3D fineCenterVelocity = centerOfMassVelocity(fine.bodies);
+            double maximumRatio = 0.0;
+
+            for (int i = 0; i < coarse.bodies.size(); i++) {
+                Body a = coarse.bodies.get(i);
+                Body b = fine.bodies.get(i);
+                if (a.id != b.id) return Double.POSITIVE_INFINITY;
+
+                // Divide the full-vs-two-half difference by 2^2-1 for order two.
+                double positionError = a.positionM.subtract(b.positionM).length() / 3.0;
+                double positionScale = controller.positionScale(
+                    a.positionM.subtract(coarseCenter).length(),
+                    b.positionM.subtract(fineCenter).length());
+                maximumRatio = Math.max(maximumRatio, positionError / positionScale);
+
+                double velocityError = a.velocityMPerS.subtract(b.velocityMPerS).length() / 3.0;
+                double velocityScale = controller.velocityScale(
+                    a.velocityMPerS.subtract(coarseCenterVelocity).length(),
+                    b.velocityMPerS.subtract(fineCenterVelocity).length());
+                maximumRatio = Math.max(maximumRatio, velocityError / velocityScale);
+            }
+            return maximumRatio;
+        }
+
+        private static SplitVector3D centerOfMassPosition(List<Body> state) {
+            double totalMass = 0.0;
+            SplitVector3D weighted = SplitVector3D.of(0.0, 0.0, 0.0);
+            for (Body body : state) {
+                totalMass += body.massKg;
+                weighted = weighted.add(body.positionM.scale(body.massKg));
+            }
+            return weighted.scale(1.0 / totalMass);
+        }
+
+        private static Vector3D centerOfMassVelocity(List<Body> state) {
+            double totalMass = 0.0;
+            Vector3D momentum = Vector3D.zero();
+            for (Body body : state) {
+                totalMass += body.massKg;
+                momentum = momentum.add(body.velocityMPerS.scale(body.massKg));
+            }
+            return momentum.scale(1.0 / totalMass);
+        }
+
         public double recommendFixedStepSeconds(double safetyFactor) {
             if (!(safetyFactor > 0.0) || !Double.isFinite(safetyFactor)) throw new IllegalArgumentException("safetyFactor must be finite and > 0");
             if (gravitationalConstant == 0.0 || bodies.size() < 2) return Double.POSITIVE_INFINITY;
@@ -312,7 +492,7 @@ public final class GravityLaboratory {
             double m = a.massKg + b.massKg;
             Vector3D momentum = a.velocityMPerS.scale(a.massKg).add(b.velocityMPerS.scale(b.massKg));
             Vector3D velocity = momentum.scale(1.0 / m);
-            Vector3D position = a.positionM.scale(a.massKg).add(b.positionM.scale(b.massKg)).scale(1.0 / m);
+            SplitVector3D position = a.positionM.scale(a.massKg).add(b.positionM.scale(b.massKg)).scale(1.0 / m);
             double radius = Math.cbrt(a.radiusM * a.radiusM * a.radiusM + b.radiusM * b.radiusM * b.radiusM);
             Vector3D spin = a.spinAngularMomentum.add(b.spinAngularMomentum)
                 .add(a.positionM.subtract(position).cross(a.velocityMPerS.scale(a.massKg)))
@@ -362,7 +542,10 @@ public final class GravityLaboratory {
         testRandomPairMomentumConservation();
         testContactMergeConservesMassAndLinearMomentum();
         testTimestepRefinement();
-        System.out.println("GravityLaboratory self-tests: 4 passed.");
+        testSplitPrecisionTime();
+        testSplitCoordinatePrecision();
+        testAdaptiveStepDoubling();
+        System.out.println("GravityLaboratory self-tests: 7 passed.");
     }
 
     private static void testTwoBodyRandomPairEqualsFullPair() {
@@ -400,6 +583,45 @@ public final class GravityLaboratory {
         double coarse = maxEnergyDrift(0.04);
         double fine = maxEnergyDrift(0.02);
         if (!(fine < coarse)) throw new AssertionError("dt/2 should reduce maximum energy drift: coarse=" + coarse + " fine=" + fine);
+    }
+
+    private static void testSplitPrecisionTime() {
+        SimulationTime start = new SimulationTime(9_000_000_000_000_000L, 0.25);
+        double naive = (double) start.getWholeSeconds() + start.getFractionHigh();
+        if (naive + 1.0e-6 != naive) {
+            throw new AssertionError("test precondition: plain double unexpectedly represented the tiny increment");
+        }
+        SimulationTime later = start.plusSeconds(1.0e-6);
+        if (later.compareTo(start) <= 0) throw new AssertionError("split simulation time did not advance");
+        assertClose(later.secondsSince(start), 1.0e-6, 1.0e-15, "split-time small increment");
+
+        SimulationTime accumulated = start;
+        for (int i = 0; i < 1000; i++) accumulated = accumulated.plusSeconds(1.0e-20);
+        assertClose(accumulated.secondsSince(start), 1.0e-17, 1.0e-29, "compensated tiny increments");
+    }
+
+    private static void testSplitCoordinatePrecision() {
+        SplitVector3D origin = SplitVector3D.of(1.0e16, -1.0e16, 1.0e16);
+        SplitVector3D nearby = origin.add(new Vector3D(1.0, -2.0, 4.0));
+        Vector3D localDifference = nearby.subtract(origin);
+        assertClose(localDifference.getX(), 1.0, 0.0, "split x offset");
+        assertClose(localDifference.getY(), -2.0, 0.0, "split y offset");
+        assertClose(localDifference.getZ(), 4.0, 0.0, "split z offset");
+        assertClose(nearby.getXLow(), 1.0, 0.0, "split x low component");
+    }
+
+    private static void testAdaptiveStepDoubling() {
+        Simulation sim = binary(PairMode.ALL_PAIRS, 1, false);
+        AdaptiveStepController controller = new AdaptiveStepController(
+            1.0e-7, 1.0e-7,
+            1.0e-7, 1.0e-7,
+            0.9, 1.0e-5, 0.1
+        );
+        AdaptiveAdvanceReport report = sim.advanceAdaptive(0.5, 0.1, controller);
+        if (report.getAcceptedSteps() < 1) throw new AssertionError("adaptive integrator accepted no steps");
+        if (!(report.getMinimumAcceptedStepSeconds() > 0.0)) throw new AssertionError("adaptive minimum step was not recorded");
+        assertClose(report.getFinalTime().secondsSince(new SimulationTime()), 0.5, 1.0e-12, "adaptive physical duration");
+        if (sim.getBodies().size() != 2) throw new AssertionError("adaptive integration changed body count");
     }
 
     private static double maxEnergyDrift(double dt) {
