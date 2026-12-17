@@ -58,7 +58,7 @@ Thus s, p, d, f subshells hold 2, 6, 10 and 14 electrons respectively. A p subsh
 
 This is a real quantum-state degeneracy, but it does not mean that neutral atoms gain six electrons as atomic number increases. A neutral atom's electron count equals its atomic number Z; increasing Z by one increases electron count by one. The six-electron p-block width is a subshell capacity, not a classical picture of six satellites being added to each element.
 
-Traditional nuclear magic numbers are 2, 8, 20, 28, 50, 82 and 126. They refer to proton number Z or neutron number N, not generally to mass number A. Shell structure can evolve in exotic nuclei, so even this traditional list is not an immutable rule for every isotope.
+Traditional nuclear magic numbers include proton closures Z = 2, 8, 20, 28, 50, 82 and neutron closures N = 2, 8, 20, 28, 50, 82, 126. Thus 126 belongs to the conventional neutron list, not the established proton list. These are proton or neutron counts, not generally mass number A. Shell structure can evolve in exotic nuclei, so even these traditional lists are not immutable rules for every isotope.
 
 The proton/electron mass ratio is a measured physical constant, approximately 1836.152673426 in the 2022 CODATA adjustment. This measured ratio does not by itself imply an integer shell-exchange mechanism or a six-electron mass increment.
 
