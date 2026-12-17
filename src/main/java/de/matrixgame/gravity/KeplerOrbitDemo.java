@@ -14,8 +14,8 @@ public final class KeplerOrbitDemo {
     private static final double MASS_2 = 1.0;
     private static final double SEMI_MAJOR_AXIS = 1.0;
     private static final double ECCENTRICITY = 0.6;
-    private static final int INTEGRATOR_STEPS_PER_ORBIT = 400;
-    private static final int SNAPSHOT_STRIDE = 4;
+    private static final int INTEGRATOR_STEPS_PER_ORBIT = 1600;
+    private static final int SNAPSHOT_STRIDE = 16;
 
     private KeplerOrbitDemo() { }
 
@@ -65,7 +65,7 @@ public final class KeplerOrbitDemo {
         System.out.println("Initial state deterministic: " + (initial.time() == 0.0));
         System.out.println("Snapshot written to " + output);
 
-        int[] stepCounts = {40, 80, 160, 320, 640};
+        int[] stepCounts = {80, 160, 320, 640, 1280};
         for (int count : stepCounts) {
             ErrorSummary convergence = endpointError(orbit, config, period, count);
             System.out.printf("ellipse convergence: %4d steps/orbit -> position %.9g, velocity %.9g%n",
