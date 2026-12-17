@@ -24,7 +24,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Science Bridge: Raumdimensionen, Atome, Chemie und Uhren](SCIENCE_BRIDGE_SPATIAL_ATOMIC_CHEMISTRY_RELATIVITY_2026-12-17.md) — dokumentierte Modellgrenzen und erste Python-Prototypen für 2D/3D/4D-Felder, 4D-Projektion, Atomhüllen, Reaktionsenergetik und schwachfeld-relativistische Uhren.
-- [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.- [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
+- [Chemistry Lab: Formelparser und exakter Reaktionsausgleich](CHEMISTRY_STOICHIOMETRY_ENGINE_2026-12-17.md) — neutraler Formelparser, exakte rationale Lineare Algebra, Atom-Erhaltungstests und Grenzen des ersten Prototyps.
+- [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
 - [Transparent Assistance Protocol](TRANSPARENT_ASSISTANCE_PROTOCOL.md) — Status, Gründe und sichere Alternativen bei vollständiger, teilweiser oder blockierter KI-Hilfe.
 
