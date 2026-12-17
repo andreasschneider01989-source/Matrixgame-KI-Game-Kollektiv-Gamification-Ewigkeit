@@ -24,6 +24,10 @@ Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og
 """.split())
 
 _TOKEN_RE = re.compile(r"[A-Z][a-z]?|[0-9]+|[()]")
+MAX_FORMULA_LENGTH = 1024
+MAX_GROUP_DEPTH = 64
+MAX_MULTIPLIER = 1_000_000
+MAX_SPECIES_PER_REACTION = 32
 
 
 class StoichiometryError(ValueError):
@@ -88,6 +92,8 @@ def parse_formula(formula: str) -> dict[str, int]:
     text = formula.strip()
     if not text:
         raise ValueError("formula must not be empty.")
+    if len(text) > MAX_FORMULA_LENGTH:
+        raise ValueError(f"formula exceeds the {MAX_FORMULA_LENGTH}-character limit.")
 
     tokens = _TOKEN_RE.findall(text)
     if not tokens or "".join(tokens) != text:
@@ -100,13 +106,17 @@ def parse_formula(formula: str) -> dict[str, int]:
         if position < len(tokens) and tokens[position].isdigit():
             value = int(tokens[position])
             position += 1
-            if value <= 0:
-                raise ValueError("Subscripts and group multipliers must be positive.")
+            if value <= 0 or value > MAX_MULTIPLIER:
+                raise ValueError(
+                    f"Subscripts and group multipliers must be between 1 and {MAX_MULTIPLIER}."
+                )
             return value
         return 1
 
-    def parse_group(expect_close: bool) -> dict[str, int]:
+    def parse_group(expect_close: bool, depth: int = 0) -> dict[str, int]:
         nonlocal position
+        if depth > MAX_GROUP_DEPTH:
+            raise ValueError(f"Formula nesting exceeds the {MAX_GROUP_DEPTH}-group limit.")
         counts: dict[str, int] = {}
         saw_component = False
 
@@ -122,7 +132,7 @@ def parse_formula(formula: str) -> dict[str, int]:
 
             if token == "(":
                 position += 1
-                nested = parse_group(True)
+                nested = parse_group(True, depth + 1)
                 factor = multiplier()
                 for symbol, count in nested.items():
                     counts[symbol] = counts.get(symbol, 0) + count * factor
@@ -164,6 +174,8 @@ def balance_reaction(reactants: Sequence[str], products: Sequence[str]) -> Balan
     left_species = _validate_species_sequence(reactants, "reactants")
     right_species = _validate_species_sequence(products, "products")
     all_species = left_species + right_species
+    if len(all_species) > MAX_SPECIES_PER_REACTION:
+        raise ValueError(f"A reaction may contain at most {MAX_SPECIES_PER_REACTION} species.")
 
     parsed = [parse_formula(species) for species in all_species]
     elements = sorted({element for item in parsed for element in item})
@@ -192,8 +204,7 @@ def balance_reaction(reactants: Sequence[str], products: Sequence[str]) -> Balan
     for row_index, pivot_column in enumerate(pivot_columns):
         vector[pivot_column] = -reduced[row_index][free_column]
 
-    nonzero = [value for value in vector if value != 0]
-    if len(nonzero) != len(vector):
+    if any(value == 0 for value in vector):
         raise StoichiometryError("At least one listed species would receive a zero coefficient.")
     if all(value < 0 for value in vector):
         vector = [-value for value in vector]
