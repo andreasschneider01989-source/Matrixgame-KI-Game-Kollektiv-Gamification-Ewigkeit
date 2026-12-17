@@ -1,0 +1,40 @@
+name: Material Catalog Core
+
+on:
+  pull_request:
+    paths:
+      - 'modules/material-catalog-core/**'
+      - '.github/workflows/material-catalog-core.yml'
+  push:
+    paths:
+      - 'modules/material-catalog-core/**'
+      - '.github/workflows/material-catalog-core.yml'
+
+jobs:
+  java17-and-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: modules/material-catalog-core
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile with warnings as errors
+        working-directory: modules/material-catalog-core
+        run: |
+          mkdir -p out
+          javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
+      - name: Run deterministic Java self-tests
+        working-directory: modules/material-catalog-core
+        run: java -cp out matrixgame.materials.MaterialCatalogSelfTest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate catalog JSON Schema and semantic references
+        working-directory: modules/material-catalog-core
+        run: |
+          python -m pip install jsonschema
+          python tests/validate_fixture.py
