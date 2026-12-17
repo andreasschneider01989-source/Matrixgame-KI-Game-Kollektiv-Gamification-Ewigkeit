@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/gravity-world-snapshot-v1.json",
+  "title": "Matrixgame Gravity WorldSnapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "runId", "engine", "simulationType", "epistemicStatus", "provenance", "units", "frames"],
+  "properties": {
+    "schemaVersion": { "const": "matrixgame.world-snapshot.v1" },
+    "runId": { "type": "string", "minLength": 1 },
+    "engine": { "type": "string", "minLength": 1 },
+    "simulationType": { "const": "NewtonianNBodyVelocityVerlet" },
+    "epistemicStatus": { "enum": ["MODEL", "HYPOTHESIS", "FACT"] },
+    "provenance": { "type": "string" },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["length", "mass", "time"],
+      "properties": {
+        "length": { "type": "string" },
+        "mass": { "type": "string" },
+        "time": { "type": "string" }
+      }
+    },
+    "frameSampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["integratorStepsPerFrame", "totalIntegratorSteps"],
+      "properties": {
+        "integratorStepsPerFrame": { "type": "integer", "minimum": 1 },
+        "totalIntegratorSteps": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tick", "time", "bodies"],
+        "properties": {
+          "tick": { "type": "integer", "minimum": 0 },
+          "time": { "type": "number" },
+          "bodies": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "mass", "position", "velocity"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "mass": { "type": "number", "exclusiveMinimum": 0 },
+                "position": { "$ref": "#/$defs/vector3" },
+                "velocity": { "$ref": "#/$defs/vector3" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}
