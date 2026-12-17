@@ -43,7 +43,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Newtonian Gravity Laboratory](physics/NEWTONIAN_GRAVITY_LABORATORY_2026-12-17.md) — Java-11-Referenzmodell mit Velocity-Verlet, fester Zeitschritt-Konvergenz, optionaler Zufallspaar-Näherung und Kontakt-Merge.
-- [Multiscale precision and atomic clocks](physics/MULTISCALE_PRECISION_AND_ATOMIC_CLOCKS_2026-12-17.md) — Split-Zeit, Split-Koordinaten, adaptive Schrittsteuerung, Caesium-/optische Atomuhren und relativistische Zeitvergleiche.
+- [Multiscale precision and atomic clocks](physics/MULTISCALE_PRECISION_AND_ATOMIC_CLOCKS_2026-12-17.md) — Split-Zeit, Split-Koordinaten, adaptive Schrittsteuerung, Hermite-Interpolation, Caesium-/optische Atomuhren und relativistische Zeitvergleiche.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
 - [Java Boulder Dash prototype](../MatrixgameBoulderDash.java) — Spielcode direkt prüfen, nicht aus Beschreibungen auf weitere Funktionen schließen.
