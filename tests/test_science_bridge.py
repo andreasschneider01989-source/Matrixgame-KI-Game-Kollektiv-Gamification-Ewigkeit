@@ -125,4 +125,6 @@ def test_element_reference_dataset_is_valid_and_traceable():
     assert len(atomic_numbers) == len(set(atomic_numbers))
     assert dataset["sources"]
     assert all(item["symbol"] and item["name"] for item in dataset["elements"])
+    assert all(item["evidence_status"] == "SOURCE_LINKED" for item in dataset["elements"])
+    assert all(item["atomic_weight_source_id"] and item["density_source_id"] for item in dataset["elements"])
     assert "license_and_reuse_note" in dataset
