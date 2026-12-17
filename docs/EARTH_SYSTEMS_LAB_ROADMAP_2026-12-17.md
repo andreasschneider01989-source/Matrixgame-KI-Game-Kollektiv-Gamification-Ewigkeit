@@ -102,7 +102,7 @@ The future tile snapshot should expose a small stable core, with optional versio
 | \`surface_pressure_pa\`, \`relative_humidity_pct\`, \`vapour_pressure_pa\`, \`dew_point_c\` | Pa / % / Pa / °C | Atmospheric moisture state |
 | \`surface_water_mm\`, \`soil_water_mm\`, \`precipitation_mm\`, \`evaporation_mm\`, \`runoff_mm\` | mm water equivalent | Water stores and transfers |
 | \`shortwave_absorbed_w_m2\`, \`net_longwave_w_m2\`, \`sensible_heat_w_m2\`, \`latent_heat_w_m2\`, \`ground_heat_w_m2\` | W/m² | Surface energy exchange |
-| \`wind_u_m_s\`, \`wind_v_m_s\`, later \`wind_w_m_s\) | m/s | Wind vector components |
+| `wind_u_m_s`, `wind_v_m_s`, later `wind_w_m_s` | m/s | Wind vector components |
 | \`source_id\`, \`parameter_set_id\`, \`uncertainty\`, \`epistemic_status\` | IDs / typed metadata | Provenance and interpretation |
 
 This is a proposal, not yet the WorldSnapshot schema. Avoid adding every variable to the first schema version; begin with the fields required by a tested vertical slice and preserve unknown values as unknown, not zero.
