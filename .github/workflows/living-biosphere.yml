@@ -1,0 +1,43 @@
+name: Living Biosphere
+
+on:
+  push:
+    paths:
+      - '.github/workflows/living-biosphere.yml'
+      - 'biosphere/living-biosphere-0.1.0-source.tar.gz'
+  pull_request:
+    paths:
+      - '.github/workflows/living-biosphere.yml'
+      - 'biosphere/living-biosphere-0.1.0-source.tar.gz'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out only the simulator build inputs
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows/living-biosphere.yml
+            biosphere/living-biosphere-0.1.0-source.tar.gz
+          sparse-checkout-cone-mode: false
+      - name: Restore the versioned simulator source
+        run: tar -xzf biosphere/living-biosphere-0.1.0-source.tar.gz -C .
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build and test Java 11-compatible simulator
+        run: ./scripts/build-biosphere.sh
+      - name: Upload executable JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Matrixgame-Living-Biosphere-0.1.0
+          path: build/biosphere/dist/Matrixgame-Living-Biosphere-0.1.0.jar
+          if-no-files-found: error
+          retention-days: 30

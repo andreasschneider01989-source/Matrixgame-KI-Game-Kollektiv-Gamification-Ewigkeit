@@ -54,3 +54,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Bei Forschungsfragen Beobachtungen, Messwerte, Modelle, Hypothesen, Analogien und Fiktion trennen.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
+
+
+## Ausführbare Simulationen
+
+- [Living Biosphere 0.1.0](BIOSPHERE_SIMULATOR_0_1.md) — Java/Swing-Prototyp mit deterministischem Seed, saisonaler Ökologie, drei Organismustypen, editierbarer Karte, Langzeittests und automatisch gebauter JAR.
