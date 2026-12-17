@@ -12,6 +12,7 @@ on:
       - "scripts/check-gravity-canvas.js"
       - "web/index.html"
       - "web/data/gravity-demo.json"
+      - "web/data/kepler-ellipse.json"
       - "docs/GRAVITY_LAB_0_1_2026-12-17.md"
       - "matrixgame-protocol/gravity-world-snapshot-v1.schema.json"
   pull_request:
@@ -23,6 +24,7 @@ on:
       - "scripts/check-gravity-canvas.js"
       - "web/index.html"
       - "web/data/gravity-demo.json"
+      - "web/data/kepler-ellipse.json"
       - "docs/GRAVITY_LAB_0_1_2026-12-17.md"
       - "matrixgame-protocol/gravity-world-snapshot-v1.schema.json"
 
@@ -45,6 +47,7 @@ jobs:
             /src/test/java/de/matrixgame/gravity/
             /web/index.html
             /web/data/gravity-demo.json
+            /web/data/kepler-ellipse.json
       - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
