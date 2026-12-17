@@ -287,6 +287,15 @@ Das Modul ist nur dann erfolgreich, wenn es:
 
 ---
 
+## Erweiterung 2026-12-10 — Human+ ohne Zwang
+
+Die Forschungsarbeit wird um Neurotechnologie, Gehirn-Computer-Schnittstellen, mentale Privatsphäre, somatische und vererbbare Genominterventionen sowie gerechte Teilhabe erweitert. Die neue Synthese mit Evidenzgrenzen, Governance-Prinzipien und einer anschlussfähigen Lernquest liegt hier:
+
+- [Human+ ohne Zwang — Neurotechnologie und Genom-Governance](MATRIXGAME_HUMAN_PLUS_NEUROTECH_AND_GENOME_GOVERNANCE_2026-12-10.md)
+- [Umsetzungsquest #235](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/235)
+
+Die Erweiterung priorisiert assistive und nicht-invasive Hilfen. Sie ist keine Empfehlung für Implantate, genetische Optimierung oder medizinische Selbstexperimente.
+
 ## 10. Projektleitbild
 
 **Nicht verbieten, sondern überbieten.**  
