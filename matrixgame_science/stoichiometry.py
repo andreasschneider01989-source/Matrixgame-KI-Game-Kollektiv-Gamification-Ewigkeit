@@ -16,7 +16,7 @@ from typing import Sequence
 ELEMENT_SYMBOLS = frozenset("""
 H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca
 Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr
-Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba
+Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Xe Cs Ba
 La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu
 Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn
 Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr
@@ -80,6 +80,73 @@ class BalancedReaction:
         return {element: right.get(element, 0) - left.get(element, 0) for element in elements}
 
 
+class _FormulaParser:
+    """Small recursive-descent parser for the first neutral-formula grammar."""
+
+    def __init__(self, tokens: list[str]) -> None:
+        self.tokens = tokens
+        self.position = 0
+
+    def parse(self) -> dict[str, int]:
+        result = self._parse_group(expect_close=False)
+        if self.position != len(self.tokens):
+            raise ValueError("Unexpected trailing formula tokens.")
+        return result
+
+    def _multiplier(self) -> int:
+        if self.position >= len(self.tokens) or not self.tokens[self.position].isdigit():
+            return 1
+        value = int(self.tokens[self.position])
+        self.position += 1
+        if value <= 0 or value > MAX_MULTIPLIER:
+            raise ValueError(
+                f"Subscripts and group multipliers must be between 1 and {MAX_MULTIPLIER}."
+            )
+        return value
+
+    def _parse_group(self, expect_close: bool, depth: int = 0) -> dict[str, int]:
+        if depth > MAX_GROUP_DEPTH:
+            raise ValueError(f"Formula nesting exceeds the {MAX_GROUP_DEPTH}-group limit.")
+        counts: dict[str, int] = {}
+        saw_component = False
+
+        while self.position < len(self.tokens):
+            token = self.tokens[self.position]
+            if token == ")":
+                if not expect_close:
+                    raise ValueError("Unmatched closing parenthesis in formula.")
+                if not saw_component:
+                    raise ValueError("Empty parentheses are not a chemical group.")
+                self.position += 1
+                return counts
+            self._parse_component(counts, depth)
+            saw_component = True
+
+        if expect_close:
+            raise ValueError("Missing closing parenthesis in formula.")
+        if not saw_component:
+            raise ValueError("formula must contain at least one element.")
+        return counts
+
+    def _parse_component(self, counts: dict[str, int], depth: int) -> None:
+        token = self.tokens[self.position]
+        if token == "(":
+            self.position += 1
+            nested = self._parse_group(expect_close=True, depth=depth + 1)
+            factor = self._multiplier()
+            for symbol, count in nested.items():
+                counts[symbol] = counts.get(symbol, 0) + count * factor
+            return
+        if token.isdigit():
+            raise ValueError("A formula component must begin with an element or '('.")
+        if token not in ELEMENT_SYMBOLS:
+            raise ValueError(f"Unknown element symbol: {token}")
+
+        self.position += 1
+        factor = self._multiplier()
+        counts[token] = counts.get(token, 0) + factor
+
+
 def parse_formula(formula: str) -> dict[str, int]:
     """Parse a neutral chemical formula, including nested parentheses.
 
@@ -98,78 +165,14 @@ def parse_formula(formula: str) -> dict[str, int]:
     tokens = _TOKEN_RE.findall(text)
     if not tokens or "".join(tokens) != text:
         raise ValueError(f"Unsupported character or notation in formula: {formula!r}")
-
-    position = 0
-
-    def multiplier() -> int:
-        nonlocal position
-        if position < len(tokens) and tokens[position].isdigit():
-            value = int(tokens[position])
-            position += 1
-            if value <= 0 or value > MAX_MULTIPLIER:
-                raise ValueError(
-                    f"Subscripts and group multipliers must be between 1 and {MAX_MULTIPLIER}."
-                )
-            return value
-        return 1
-
-    def parse_group(expect_close: bool, depth: int = 0) -> dict[str, int]:
-        nonlocal position
-        if depth > MAX_GROUP_DEPTH:
-            raise ValueError(f"Formula nesting exceeds the {MAX_GROUP_DEPTH}-group limit.")
-        counts: dict[str, int] = {}
-        saw_component = False
-
-        while position < len(tokens):
-            token = tokens[position]
-            if token == ")":
-                if not expect_close:
-                    raise ValueError("Unmatched closing parenthesis in formula.")
-                if not saw_component:
-                    raise ValueError("Empty parentheses are not a chemical group.")
-                position += 1
-                return counts
-
-            if token == "(":
-                position += 1
-                nested = parse_group(True, depth + 1)
-                factor = multiplier()
-                for symbol, count in nested.items():
-                    counts[symbol] = counts.get(symbol, 0) + count * factor
-                saw_component = True
-                continue
-
-            if token.isdigit():
-                raise ValueError("A formula component must begin with an element or '('.")
-
-            if token not in ELEMENT_SYMBOLS:
-                raise ValueError(f"Unknown element symbol: {token}")
-
-            position += 1
-            factor = multiplier()
-            counts[token] = counts.get(token, 0) + factor
-            saw_component = True
-
-        if expect_close:
-            raise ValueError("Missing closing parenthesis in formula.")
-        if not saw_component:
-            raise ValueError("formula must contain at least one element.")
-        return counts
-
-    result = parse_group(False)
-    if position != len(tokens):
-        raise ValueError("Unexpected trailing formula tokens.")
-    return result
+    return _FormulaParser(tokens).parse()
 
 
 def balance_reaction(reactants: Sequence[str], products: Sequence[str]) -> BalancedReaction:
     """Balance a neutral reaction using an exact rational null-space method.
 
-    One matrix row is created per element and one column per species. Reactant
-    counts are negative and product counts positive. The coefficient vector c
-    must satisfy A*c = 0. Exact Fraction-based RREF avoids floating-point
-    rounding. This MVP accepts only a one-dimensional null space with one
-    strictly positive solution (up to scale); ambiguous cases fail closed.
+    This MVP accepts only a one-dimensional null space with one strictly
+    positive solution (up to scale); ambiguous cases fail closed.
     """
     left_species = _validate_species_sequence(reactants, "reactants")
     right_species = _validate_species_sequence(products, "products")
@@ -178,19 +181,37 @@ def balance_reaction(reactants: Sequence[str], products: Sequence[str]) -> Balan
         raise ValueError(f"A reaction may contain at most {MAX_SPECIES_PER_REACTION} species.")
 
     parsed = [parse_formula(species) for species in all_species]
-    elements = sorted({element for item in parsed for element in item})
-    n_reactants = len(left_species)
+    coefficients = _solve_stoichiometric_matrix(parsed, len(left_species))
+    result = BalancedReaction(
+        reactants=left_species,
+        products=right_species,
+        reactant_coefficients=coefficients[:len(left_species)],
+        product_coefficients=coefficients[len(left_species):],
+    )
+    if any(result.conservation_residuals().values()):
+        raise ArithmeticError("Internal error: calculated coefficients do not conserve atoms.")
+    return result
 
-    matrix = []
-    for element in elements:
-        row = []
-        for index, composition in enumerate(parsed):
-            count = composition.get(element, 0)
-            row.append(Fraction(-count if index < n_reactants else count))
-        matrix.append(row)
 
+def _solve_stoichiometric_matrix(
+    parsed: list[dict[str, int]], reactant_count: int,
+) -> tuple[int, ...]:
+    elements = sorted({element for composition in parsed for element in composition})
+    matrix = [
+        [
+            Fraction((-1 if index < reactant_count else 1) * composition.get(element, 0))
+            for index, composition in enumerate(parsed)
+        ]
+        for element in elements
+    ]
     reduced, pivot_columns = _reduced_row_echelon_form(matrix)
-    free_columns = [column for column in range(len(all_species)) if column not in pivot_columns]
+    return _primitive_positive_null_vector(reduced, pivot_columns, len(parsed))
+
+
+def _primitive_positive_null_vector(
+    reduced: list[list[Fraction]], pivot_columns: list[int], variable_count: int,
+) -> tuple[int, ...]:
+    free_columns = [column for column in range(variable_count) if column not in pivot_columns]
     if not free_columns:
         raise StoichiometryError("The reaction has no non-zero stoichiometric solution.")
     if len(free_columns) != 1:
@@ -199,7 +220,7 @@ def balance_reaction(reactants: Sequence[str], products: Sequence[str]) -> Balan
         )
 
     free_column = free_columns[0]
-    vector = [Fraction(0) for _ in all_species]
+    vector = [Fraction(0) for _ in range(variable_count)]
     vector[free_column] = Fraction(1)
     for row_index, pivot_column in enumerate(pivot_columns):
         vector[pivot_column] = -reduced[row_index][free_column]
@@ -218,17 +239,7 @@ def balance_reaction(reactants: Sequence[str], products: Sequence[str]) -> Balan
     common_factor = 0
     for value in integer_vector:
         common_factor = gcd(common_factor, value)
-    coefficients = tuple(value // common_factor for value in integer_vector)
-
-    result = BalancedReaction(
-        reactants=left_species,
-        products=right_species,
-        reactant_coefficients=coefficients[:n_reactants],
-        product_coefficients=coefficients[n_reactants:],
-    )
-    if any(result.conservation_residuals().values()):
-        raise ArithmeticError("Internal error: calculated coefficients do not conserve atoms.")
-    return result
+    return tuple(value // common_factor for value in integer_vector)
 
 
 def balance_equation(equation: str) -> BalancedReaction:
