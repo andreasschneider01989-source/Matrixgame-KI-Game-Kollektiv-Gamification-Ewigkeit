@@ -18,5 +18,7 @@ find "$ROOT/src/test/java/de/matrixgame/gravity" -name '*.java' -print0 \
 
 java -cp "$MAIN_DIR:$TEST_DIR" de.matrixgame.gravity.GravitySelfTest
 java -cp "$MAIN_DIR:$TEST_DIR" de.matrixgame.gravity.KeplerOrbitSelfTest
+java -cp "$MAIN_DIR:$TEST_DIR" de.matrixgame.gravity.AdaptiveGravitySelfTest
 java -cp "$MAIN_DIR" de.matrixgame.gravity.GravityDemo "$OUTPUT"
 java -cp "$MAIN_DIR" de.matrixgame.gravity.KeplerOrbitDemo "$ROOT/web/data/kepler-ellipse.json"
+java -cp "$MAIN_DIR" de.matrixgame.gravity.AdaptiveGravityDemo
