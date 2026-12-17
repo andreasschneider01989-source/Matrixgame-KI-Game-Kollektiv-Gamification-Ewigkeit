@@ -135,7 +135,9 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 - Added a source-linked selected-element JSON seed dataset, a runnable demo, and focused tests.
 - Added the research/architecture document and linked it from the root README and documentation index.
 - Scientific boundaries are explicit: the non-3D field is a mathematical Gauss-law-inspired model; p-subshell capacity 6 is not +6 electrons per element; nuclear magic numbers refer to Z/N; the 27 pattern remains unvalidated; density records preserve source/method disagreement; clock calculations are first-order only.
-- **Validation state:** tests are present in the branch but have not yet been executed in GitHub Actions at the time of this log entry. No runtime or empirical science validation is claimed.
+- Opened [draft PR #252 — Science Bridge model primitives](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/252) against main; no merge was performed.
+- First GitHub Actions run [#50005227353](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50005227353) completed successfully: full pytest suite 58 passed, flake8's blocking checks passed, cross-layer demo passed, and the LUMINI check/run passed. A non-blocking E741 style warning in the new test was corrected in the latest commit; a rerun is expected.
+- **Validation state:** software tests pass under the recorded CI environment. This does not empirically validate the physical, chemical, nuclear or relativistic models.
 - **Next step:** open a draft PR, inspect CI, fix any failures, then design the smallest source-linked exoplanet query fixture and a nuclide-data schema without adding live network calls to unit tests.
 
 ## 9. Progress log
