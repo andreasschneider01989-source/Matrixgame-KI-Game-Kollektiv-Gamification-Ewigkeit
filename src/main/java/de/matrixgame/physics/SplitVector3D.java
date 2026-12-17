@@ -76,6 +76,21 @@ public final class SplitVector3D {
         return subtract(other).length();
     }
 
+    /** Cross product with a Vector3D, retaining product residuals until the final components. */
+    public Vector3D cross(Vector3D other) {
+        if (other == null || !other.isFinite()) throw new IllegalArgumentException("finite vector is required");
+        DoubleDouble yz1 = multiply(yHigh, yLow, other.getZ());
+        DoubleDouble yz2 = multiply(zHigh, zLow, other.getY());
+        DoubleDouble zx1 = multiply(zHigh, zLow, other.getX());
+        DoubleDouble zx2 = multiply(xHigh, xLow, other.getZ());
+        DoubleDouble xy1 = multiply(xHigh, xLow, other.getY());
+        DoubleDouble xy2 = multiply(yHigh, yLow, other.getX());
+        DoubleDouble cx = add(yz1.high, yz1.low, -yz2.high, -yz2.low);
+        DoubleDouble cy = add(zx1.high, zx1.low, -zx2.high, -zx2.low);
+        DoubleDouble cz = add(xy1.high, xy1.low, -xy2.high, -xy2.low);
+        return new Vector3D(cx.high + cx.low, cy.high + cy.low, cz.high + cz.low);
+    }
+
     /**
      * Lossy convenience conversion. Prefer subtract() for local physics
      * differences and keep the split representation for world positions.
