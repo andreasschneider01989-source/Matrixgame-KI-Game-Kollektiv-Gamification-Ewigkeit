@@ -1,0 +1,14 @@
+# Matrixgame project permissions for Mistral Vibe.
+# Routine, low-risk work should flow; sensitive paths and out-of-scope access stay guarded.
+
+default_approval_policy = "smart-approve"
+outside_workdir = "ask"
+
+# Source reads inside this trusted repository do not need repeated approval.
+# Vibe's built-in sensitive-file patterns (.env/.envrc) remain active.
+[tools.read_file]
+permission = "always"
+outside_workdir = "ask"
+
+# File edits and shell commands stay under Smart Approve classification.
+# Do not set global auto-approve / --yolo on a machine with personal credentials.

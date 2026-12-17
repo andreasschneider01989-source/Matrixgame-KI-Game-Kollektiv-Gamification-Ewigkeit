@@ -1,0 +1,15 @@
+# Local IDE metadata
+.project
+.classpath
+.settings/
+Matrixgame-Collective-Workspace.code-workspace
+
+# Build output
+build/
+target/
+**/build/
+**/target/
+__pycache__/
+**/__pycache__/
+node_modules/
+**/node_modules/
