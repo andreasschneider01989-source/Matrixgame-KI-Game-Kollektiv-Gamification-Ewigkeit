@@ -39,6 +39,13 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
 - [Consciousness simulator review and plan](CONSCIOUSNESS_SIMULATOR_V014_REVIEW_AND_V015_PLAN.md) — Review und Vorschläge, nicht automatisch implementiert.
 
+## Weekly research briefs
+
+- [Matrixgame Global Research & KIM Brief (2026-12-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-12-06.md) — weekly evidence-aware update, KIM source check, physics spotlight, career option and quality/flow review.
+- [Machine-readable metrics and knowledge graph (2026-12-06)](../research/MATRIXGAME_GLOBAL_PROGRESS_METRICS_2026-12-06.json) — typed values, periods, evidence status, sources and relations.
+- [Vom Modell zur überprüften Zukunft — Forecast-to-Reality Loop](../research/MATRIXGAME_FORECAST_TO_REALITY_LOOP_2026-12-06.md) — World Memory, zeitliche Daten-Cutoffs, probabilistische Prognosebewertung und Quest-Integration.
+- [Forecast Ledger Core v0.1 — Java 17 prototype (Draft PR #216)](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/216) — immutable temporal records, deterministic hashes, baselines, post-horizon evaluation and synthetic replay; software tests do not establish scientific forecast validity.
+
 ## Forschung und konkrete Artefakte
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
