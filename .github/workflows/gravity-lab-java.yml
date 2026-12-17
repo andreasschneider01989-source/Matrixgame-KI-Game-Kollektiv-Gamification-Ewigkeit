@@ -33,7 +33,18 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Sparse checkout of Gravity Lab inputs only
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/gravity-lab-java.yml
+            /scripts/build-gravity-lab.sh
+            /scripts/check-gravity-canvas.js
+            /src/main/java/de/matrixgame/gravity/
+            /src/test/java/de/matrixgame/gravity/
+            /web/index.html
+            /web/data/gravity-demo.json
       - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
