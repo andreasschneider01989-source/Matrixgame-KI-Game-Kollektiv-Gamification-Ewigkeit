@@ -99,6 +99,13 @@
     .breadcrumb { color: #8fa7a2; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .breadcrumb strong { color: #d5e5dc; font-weight: 700; }
     .toolbar-controls { display: flex; align-items: center; gap: 6px; }
+    .gravity-controls { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; }
+    .gravity-controls[hidden] { display: none; }
+    .gravity-controls label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .gravity-controls select, .gravity-controls input { height: 29px; min-width: 42px; border: 1px solid var(--line); border-radius: 7px; padding: 3px 6px; color: var(--text); background: #10242d; font: inherit; }
+    .gravity-controls input[type="number"] { width: 58px; }
+    .gravity-controls input[type="range"] { width: 88px; padding: 0; }
+    .gravity-controls select:focus-visible, .gravity-controls input:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
     .icon-btn { width: 31px; height: 31px; padding: 0; display: grid; place-items: center; border-radius: 9px; }
     .canvas-wrap { position: relative; min-height: 0; overflow: hidden; background: #081920; }
     #worldCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
@@ -205,6 +212,7 @@
           <button class="layer-btn active" data-layer="habitat"><span class="layer-icon">◎</span> Habitat map</button>
           <button class="layer-btn" data-layer="ecology"><span class="layer-icon">❋</span> Ecology</button>
           <button class="layer-btn" data-layer="knowledge"><span class="layer-icon">⌘</span> Knowledge</button>
+          <button class="layer-btn" data-layer="gravity"><span class="layer-icon">✧</span> Gravity lab</button>
         </nav>
         <div class="section-label" style="margin-top:24px">Visible objects</div>
         <div class="object-list" id="objectList"></div>
@@ -218,6 +226,13 @@
         <div class="stage-toolbar">
           <div class="breadcrumb"><strong>SECOND EARTH</strong> &nbsp;/&nbsp; <span id="layerName">HABITAT MAP</span> &nbsp;/&nbsp; <span id="selectedCrumb">SCOUT-01</span></div>
           <div class="toolbar-controls">
+            <div class="gravity-controls" id="gravityControls" hidden>
+              <label>H <select id="gravityAxisX" aria-label="Horizontal projection axis"><option value="0">X</option><option value="1">Y</option><option value="2">Z</option></select></label>
+              <label>V <select id="gravityAxisY" aria-label="Vertical projection axis"><option value="0">X</option><option value="1" selected>Y</option><option value="2">Z</option></select></label>
+              <label>sx <input id="gravityScaleX" type="number" min="0.000000000001" max="1000000000000" step="any" value="1" aria-label="Horizontal axis scale"></label>
+              <label>sy <input id="gravityScaleY" type="number" min="0.000000000001" max="1000000000000" step="any" value="1" aria-label="Vertical axis scale"></label>
+              <input id="gravityScrubber" type="range" min="0" max="60" step="1" value="0" aria-label="Gravity simulation frame">
+            </div>
             <button class="btn icon-btn" id="zoomOutBtn" aria-label="Zoom out">−</button>
             <button class="btn icon-btn" id="zoomInBtn" aria-label="Zoom in">＋</button>
             <button class="btn" id="spawnBtn">＋ Scout</button>
@@ -288,7 +303,17 @@
       questProgress: document.getElementById("questProgress"),
       questSteps: document.getElementById("questSteps"),
       coords: document.getElementById("coordsValue"),
-      toast: document.getElementById("toast")
+      toast: document.getElementById("toast"),
+      gravityControls: document.getElementById("gravityControls"),
+      gravityAxisX: document.getElementById("gravityAxisX"),
+      gravityAxisY: document.getElementById("gravityAxisY"),
+      gravityScaleX: document.getElementById("gravityScaleX"),
+      gravityScaleY: document.getElementById("gravityScaleY"),
+      gravityScrubber: document.getElementById("gravityScrubber"),
+      spawnButton: document.getElementById("spawnBtn"),
+      engineLabel: document.getElementById("engineLabel"),
+      questCard: document.querySelector(".quest-card"),
+      warning: document.querySelector(".warning")
     };
 
     const palette = {
@@ -337,6 +362,14 @@
     let viewHeight = 0;
     let pointerStart = null;
     let dragging = false;
+    let gravitySnapshot = null;
+    let gravityLoadPromise = null;
+    let gravityTime = 0;
+    let gravityAxisX = 0;
+    let gravityAxisY = 1;
+    let gravityScaleX = 1;
+    let gravityScaleY = 1;
+    let lastGravitySelectionFrame = -1;
 
     function visibleNodes() {
       if (activeLayer === "ecology") return nodes.filter(n => n.kind === "ecology" || n.id === "hub");
@@ -373,21 +406,92 @@
     function getScout(id) { return scouts.find(s => s.id === id) || null; }
     function getSelectedScout() { return selected.type === "scout" ? getScout(selected.id) : null; }
 
+    function currentGravityFrame() {
+      if (!gravitySnapshot || !Array.isArray(gravitySnapshot.frames) || !gravitySnapshot.frames.length) return null;
+      const frames = gravitySnapshot.frames;
+      if (gravityTime <= frames[0].time) return {time:frames[0].time,index:0,bodies:frames[0].bodies};
+      const last = frames.length - 1;
+      if (gravityTime >= frames[last].time) return {time:frames[last].time,index:last,bodies:frames[last].bodies};
+      for (let i = 1; i < frames.length; i++) {
+        if (gravityTime <= frames[i].time) {
+          const left = frames[i-1], right = frames[i];
+          const ratio = (gravityTime-left.time)/(right.time-left.time);
+          const bodies = left.bodies.map(body => {
+            const other = right.bodies.find(candidate => candidate.id === body.id);
+            if (!other) return body;
+            return {
+              id:body.id, mass:body.mass,
+              position:body.position.map((value,k) => value+(other.position[k]-value)*ratio),
+              velocity:body.velocity.map((value,k) => value+(other.velocity[k]-value)*ratio)
+            };
+          });
+          return {time:gravityTime,index:(i-1)+ratio,bodies:bodies};
+        }
+      }
+      return {time:frames[last].time,index:last,bodies:frames[last].bodies};
+    }
+
+    function gravityBodyById(id) {
+      const frame = currentGravityFrame();
+      return frame ? frame.bodies.find(body => body.id === id) || null : null;
+    }
+
+    function loadGravitySnapshot() {
+      if (gravitySnapshot || gravityLoadPromise) return gravityLoadPromise;
+      gravityLoadPromise = fetch("./data/gravity-demo.json")
+        .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+        .then(data => {
+          if (data.schemaVersion !== "matrixgame.world-snapshot.v1" || !Array.isArray(data.frames) || !data.frames.length) {
+            throw new Error("Unsupported WorldSnapshot schema");
+          }
+          data.frames.forEach(frame => {
+            if (!Number.isFinite(frame.time) || !Array.isArray(frame.bodies)) throw new Error("Invalid gravity frame");
+            frame.bodies.forEach(body => {
+              if (typeof body.id !== "string" || !Number.isFinite(body.mass) || body.mass <= 0
+                  || !Array.isArray(body.position) || body.position.length !== 3
+                  || !Array.isArray(body.velocity) || body.velocity.length !== 3
+                  || !body.position.every(Number.isFinite) || !body.velocity.every(Number.isFinite)) {
+                throw new Error("Invalid mass point in snapshot");
+              }
+            });
+          });
+          gravitySnapshot = data;
+          gravityTime = data.frames[0].time;
+          ui.gravityScrubber.max = String(data.frames.length-1);
+          ui.gravityScrubber.value = "0";
+          const first = data.frames[0].bodies[0];
+          if (first) selected = {type:"gravity",id:first.id};
+          showToast("Gravity snapshot loaded · MODEL data");
+          renderPanels();
+        })
+        .catch(error => {
+          gravityLoadPromise = null;
+          showToast("Gravity snapshot unavailable: " + error.message);
+        });
+      return gravityLoadPromise;
+    }
+
     function choose(type, id) {
       selected = {type:type, id:id};
       renderPanels();
     }
 
     function selectedObject() {
+      if (selected.type === "gravity") return gravityBodyById(selected.id);
       return selected.type === "scout" ? getScout(selected.id) : getNode(selected.id);
     }
 
     function focusSelected() {
       const object = selectedObject();
       if (!object) return;
-      camera.x = object.x;
-      camera.y = object.y;
-      showToast("Kamera auf " + object.name + " ausgerichtet");
+      if (selected.type === "gravity") {
+        camera.x = object.position[gravityAxisX] * gravityScaleX;
+        camera.y = object.position[gravityAxisY] * gravityScaleY;
+      } else {
+        camera.x = object.x;
+        camera.y = object.y;
+      }
+      showToast("Kamera auf " + (object.name || object.id) + " ausgerichtet");
     }
 
     function setScoutTarget(scout, point) {
@@ -428,6 +532,17 @@
     }
 
     function update(dt) {
+      if (activeLayer === "gravity") {
+        const frames = gravitySnapshot && gravitySnapshot.frames;
+        if (frames && frames.length > 1) {
+          const start = frames[0].time;
+          const end = frames[frames.length-1].time;
+          const duration = end-start;
+          gravityTime += dt;
+          if (gravityTime > end) gravityTime = start + ((gravityTime-start) % duration);
+        }
+        return;
+      }
       scouts.forEach(scout => {
         if (!scout.target) return;
         const dx = scout.target.x - scout.x;
@@ -568,25 +683,125 @@
       ctx.restore();
     }
 
+    function drawGravityBackground() {
+      const gradient = ctx.createLinearGradient(0,0,viewWidth,viewHeight);
+      gradient.addColorStop(0,"#0b2027"); gradient.addColorStop(1,"#07131a");
+      ctx.fillStyle = gradient; ctx.fillRect(0,0,viewWidth,viewHeight);
+      const target = 64 / camera.zoom;
+      const power = Math.pow(10,Math.floor(Math.log10(target)));
+      const candidates = [power,2*power,5*power,10*power];
+      let spacing = candidates[0];
+      candidates.forEach(value => { if (Math.abs(value*camera.zoom-64) < Math.abs(spacing*camera.zoom-64)) spacing=value; });
+      const baseX = Math.floor(camera.x/spacing)*spacing;
+      const baseY = Math.floor(camera.y/spacing)*spacing;
+      ctx.lineWidth = 1;
+      for (let i=-30;i<=30;i++) {
+        const x = baseX+i*spacing, y = baseY+i*spacing;
+        const px = worldToScreen(x,camera.y).x;
+        const py = worldToScreen(camera.x,y).y;
+        ctx.strokeStyle = "rgba(143,190,184,.08)";
+        ctx.beginPath(); ctx.moveTo(px,0); ctx.lineTo(px,viewHeight); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0,py); ctx.lineTo(viewWidth,py); ctx.stroke();
+      }
+      const origin = worldToScreen(0,0);
+      ctx.strokeStyle = "rgba(143,224,189,.34)";
+      ctx.beginPath(); ctx.moveTo(origin.x,0); ctx.lineTo(origin.x,viewHeight); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0,origin.y); ctx.lineTo(viewWidth,origin.y); ctx.stroke();
+      ctx.fillStyle = "#8fe0bd"; ctx.font = "10px system-ui";
+      ctx.fillText(gravityAxisX===0?"X":gravityAxisX===1?"Y":"Z",viewWidth-18,origin.y-8);
+      ctx.fillText(gravityAxisY===0?"X":gravityAxisY===1?"Y":"Z",origin.x+8,14);
+    }
+
+    function gravityToScreen(body) {
+      return worldToScreen(body.position[gravityAxisX]*gravityScaleX,
+        body.position[gravityAxisY]*gravityScaleY);
+    }
+
+    function drawGravityLayer() {
+      drawGravityBackground();
+      const frame = currentGravityFrame();
+      if (!frame) {
+        ctx.fillStyle = "#d5e5dc"; ctx.font = "14px system-ui";
+        ctx.fillText("Loading versioned gravity snapshot…",24,36);
+        return;
+      }
+      const sourceFrames = gravitySnapshot.frames;
+      const lastTrailFrame = Math.floor(frame.index);
+      frame.bodies.forEach((body,index) => {
+        const color = index===0 ? "#8fe0bd" : "#80cbd4";
+        ctx.strokeStyle = color; ctx.globalAlpha = .45; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        let started = false;
+        for (let i=0;i<=lastTrailFrame;i++) {
+          const historic = sourceFrames[i].bodies.find(item => item.id===body.id);
+          if (!historic) continue;
+          const p = gravityToScreen(historic);
+          if (!started) { ctx.moveTo(p.x,p.y); started=true; } else ctx.lineTo(p.x,p.y);
+        }
+        const currentPoint = gravityToScreen(body);
+        if (started) ctx.lineTo(currentPoint.x,currentPoint.y);
+        ctx.stroke(); ctx.globalAlpha = 1;
+
+        const radius = Math.max(5,Math.min(18,6+Math.log10(1+body.mass)*2));
+        ctx.save();
+        ctx.shadowColor = color; ctx.shadowBlur = selected.type==="gravity" && selected.id===body.id ? 22 : 12;
+        ctx.fillStyle = color; ctx.beginPath(); ctx.arc(currentPoint.x,currentPoint.y,radius,0,Math.PI*2); ctx.fill();
+        ctx.shadowBlur = 0; ctx.strokeStyle = "#07131a"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "#e8f3ed"; ctx.font = "600 11px system-ui"; ctx.textAlign = "left";
+        ctx.fillText(body.id,currentPoint.x+radius+7,currentPoint.y-7);
+        ctx.fillStyle = "#91a9a8"; ctx.font = "9px system-ui";
+        ctx.fillText("m="+body.mass,currentPoint.x+radius+7,currentPoint.y+6);
+        const vx=body.velocity[gravityAxisX]*gravityScaleX, vy=-body.velocity[gravityAxisY]*gravityScaleY;
+        const vmag=Math.hypot(vx,vy);
+        if (vmag>0 && Number.isFinite(vmag)) {
+          const ex=currentPoint.x+vx/vmag*25, ey=currentPoint.y+vy/vmag*25;
+          ctx.strokeStyle=color; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(currentPoint.x,currentPoint.y); ctx.lineTo(ex,ey); ctx.stroke();
+          const angle=Math.atan2(ey-currentPoint.y,ex-currentPoint.x);
+          ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(ex-6*Math.cos(angle-.45),ey-6*Math.sin(angle-.45));
+          ctx.moveTo(ex,ey); ctx.lineTo(ex-6*Math.cos(angle+.45),ey-6*Math.sin(angle+.45)); ctx.stroke();
+        }
+        if (selected.type==="gravity" && selected.id===body.id) {
+          ctx.strokeStyle="rgba(232,191,121,.9)"; ctx.lineWidth=1.5; ctx.beginPath();
+          ctx.arc(currentPoint.x,currentPoint.y,radius+5,0,Math.PI*2); ctx.stroke();
+        }
+        ctx.restore();
+      });
+      const nearest = Math.max(0,Math.min(sourceFrames.length-1,Math.round(frame.index)));
+      ui.gravityScrubber.value = String(nearest);
+      ui.tick.textContent = String(sourceFrames[nearest].tick).padStart(4,"0");
+      ui.units.textContent = String(frame.bodies.length).padStart(2,"0");
+      ui.coords.textContent = "H:"+(["X","Y","Z"][gravityAxisX])+" · V:"+(["X","Y","Z"][gravityAxisY]);
+      if (selected.type==="gravity" && nearest!==lastGravitySelectionFrame) {
+        lastGravitySelectionFrame=nearest; renderSelection();
+      }
+    }
+
     function draw() {
       ctx.clearRect(0,0,viewWidth,viewHeight);
-      drawBackground();
-      const visible = visibleNodes();
-      drawLinks(visible);
-      visible.forEach(drawNode);
-      scouts.forEach(drawScout);
-      const center = worldToScreen(camera.x,camera.y);
-      ctx.strokeStyle = "rgba(143,224,189,.19)";
-      ctx.beginPath(); ctx.arc(center.x,center.y,5,0,Math.PI*2); ctx.stroke();
+      if (activeLayer === "gravity") {
+        drawGravityLayer();
+      } else {
+        drawBackground();
+        const visible = visibleNodes();
+        drawLinks(visible);
+        visible.forEach(drawNode);
+        scouts.forEach(drawScout);
+        const center = worldToScreen(camera.x,camera.y);
+        ctx.strokeStyle = "rgba(143,224,189,.19)";
+        ctx.beginPath(); ctx.arc(center.x,center.y,5,0,Math.PI*2); ctx.stroke();
+        ui.units.textContent = String(scouts.length).padStart(2,"0");
+        ui.coords.textContent = camera.x.toFixed(1) + " / " + camera.y.toFixed(1);
+      }
       ui.zoom.textContent = Math.round(camera.zoom * 100) + "%";
-      ui.units.textContent = String(scouts.length).padStart(2,"0");
-      ui.coords.textContent = camera.x.toFixed(1) + " / " + camera.y.toFixed(1);
     }
 
     function renderObjects() {
       const visible = visibleNodes();
-      const items = visible.map(node => ({type:"node", id:node.id, name:node.name, kind:node.kind, icon:node.icon}))
-        .concat(scouts.map(scout => ({type:"scout", id:scout.id, name:scout.name, kind:"scout", icon:"▲"})));
+      const gravityFrame = activeLayer==="gravity" ? currentGravityFrame() : null;
+      const items = activeLayer==="gravity"
+        ? (gravityFrame ? gravityFrame.bodies.map(body => ({type:"gravity",id:body.id,name:body.id,kind:"gravity",icon:"●"})) : [])
+        : visible.map(node => ({type:"node", id:node.id, name:node.name, kind:node.kind, icon:node.icon}))
+          .concat(scouts.map(scout => ({type:"scout", id:scout.id, name:scout.name, kind:"scout", icon:"▲"})));
       ui.objectList.innerHTML = "";
       items.forEach(item => {
         const button = document.createElement("button");
@@ -599,7 +814,7 @@
         textWrap.textContent = item.name;
         const type = document.createElement("span");
         type.className = "object-type";
-        type.textContent = item.type === "scout" ? "MOBILE UNIT" : item.kind.toUpperCase() + " NODE";
+        type.textContent = item.type === "scout" ? "MOBILE UNIT" : item.type==="gravity" ? "NEWTONIAN MASS POINT" : item.kind.toUpperCase() + " NODE";
         textWrap.appendChild(type);
         button.appendChild(swatch); button.appendChild(textWrap);
         button.addEventListener("click", () => { choose(item.type,item.id); focusSelected(); });
@@ -612,6 +827,7 @@
     }
 
     function renderQuest() {
+      if (activeLayer === "gravity") return;
       const visited = new Set();
       scouts.forEach(s => s.visited.forEach(id => visited.add(id)));
       const complete = missionTargets.filter(id => visited.has(id)).length;
@@ -639,6 +855,40 @@
     }
 
     function renderSelection() {
+      if (selected.type === "gravity") {
+        const body = gravityBodyById(selected.id);
+        if (!body) return;
+        ui.selectionCard.innerHTML = "";
+        const head = document.createElement("div"); head.className = "selection-head";
+        const avatar = document.createElement("div"); avatar.className = "selection-avatar"; avatar.textContent = "●"; avatar.style.color = "#8fe0bd";
+        const heading = document.createElement("div");
+        const name = document.createElement("div"); name.className = "selection-name"; name.textContent = body.id;
+        const sub = document.createElement("div"); sub.className = "selection-kind"; sub.textContent = "Newtonian point mass · read-only snapshot";
+        heading.appendChild(name); heading.appendChild(sub); head.appendChild(avatar); head.appendChild(heading);
+        const copy = document.createElement("div"); copy.className = "quest-copy"; copy.style.marginTop = "12px";
+        copy.textContent = "MODEL benchmark data. Canvas projection and zoom do not alter mass, position, velocity or simulation time.";
+        const grid = document.createElement("div"); grid.className = "data-grid";
+        const frame = currentGravityFrame();
+        const units = gravitySnapshot.units || {};
+        const fmt = value => Number(value).toPrecision(7);
+        const cells = [
+          ["MASS",fmt(body.mass)+" "+(units.mass||"")],
+          ["POSITION",body.position.map(fmt).join(" / ")+" "+(units.length||"")],
+          ["VELOCITY",body.velocity.map(fmt).join(" / ")+" "+(units.length||"")+"/"+(units.time||"")],
+          ["TIME",fmt(frame.time)+" "+(units.time||"")],
+          ["EVIDENCE",gravitySnapshot.epistemicStatus||"MODEL"],
+          ["ENGINE",gravitySnapshot.engine||"unknown"]
+        ];
+        cells.forEach(cell => {
+          const box = document.createElement("div"); box.className = "data-cell";
+          const label = document.createElement("div"); label.className = "data-label"; label.textContent = cell[0];
+          const value = document.createElement("div"); value.className = "data-value"; value.textContent = cell[1];
+          box.appendChild(label); box.appendChild(value); grid.appendChild(box);
+        });
+        ui.selectionCard.appendChild(head); ui.selectionCard.appendChild(copy); ui.selectionCard.appendChild(grid);
+        ui.selectedCrumb.textContent = body.id.toUpperCase();
+        return;
+      }
       const object = selectedObject();
       if (!object) return;
       const isScout = selected.type === "scout";
@@ -674,9 +924,20 @@
     }
 
     function renderPanels() {
-      const labels = {habitat:"HABITAT MAP",ecology:"ECOLOGY",knowledge:"KNOWLEDGE"};
+      const labels = {habitat:"HABITAT MAP",ecology:"ECOLOGY",knowledge:"KNOWLEDGE",gravity:"GRAVITY LAB"};
       ui.layerName.textContent = labels[activeLayer];
       document.querySelectorAll(".layer-btn").forEach(button => button.classList.toggle("active",button.dataset.layer === activeLayer));
+      ui.gravityControls.hidden = activeLayer !== "gravity";
+      ui.spawnButton.hidden = activeLayer === "gravity";
+      ui.questCard.hidden = activeLayer === "gravity";
+      if (activeLayer === "gravity") {
+        ui.engineLabel.textContent = "JAVA · VELOCITY-VERLET SNAPSHOT";
+        ui.warning.textContent = "GRAVITY LAB: synthetic MODEL snapshot, not an observed planetary ephemeris. Display controls never alter the Java simulation state.";
+        loadGravitySnapshot();
+      } else {
+        ui.engineLabel.textContent = "LOCAL DEMO ENGINE";
+        ui.warning.textContent = "PROTOTYPE DATA: Orte, Scouts, Ressourcenwerte und Questziele sind illustrative Spielinhalte, keine realen Messdaten oder validierten Ökosystemprognosen.";
+      }
       renderObjects();
       renderSelection();
       renderQuest();
@@ -685,6 +946,19 @@
     function findObjectAt(point) {
       let best = null;
       let bestDistance = Infinity;
+      if (activeLayer === "gravity") {
+        const frame = currentGravityFrame();
+        if (!frame) return null;
+        frame.bodies.forEach(body => {
+          const px=body.position[gravityAxisX]*gravityScaleX;
+          const py=body.position[gravityAxisY]*gravityScaleY;
+          const distance=Math.hypot(point.x-px,point.y-py);
+          if (distance < 18/camera.zoom && distance < bestDistance) {
+            best={type:"gravity",id:body.id}; bestDistance=distance;
+          }
+        });
+        return best;
+      }
       visibleNodes().forEach(node => {
         const d = Math.hypot(point.x-node.x,point.y-node.y);
         if (d < 25 && d < bestDistance) { best = {type:"node",id:node.id}; bestDistance = d; }
@@ -697,7 +971,7 @@
     }
 
     function moveSelectedBy(dx,dy) {
-      const scout = getSelectedScout();
+      const scout = activeLayer==="gravity" ? null : getSelectedScout();
       if (scout) {
         setScoutTarget(scout,{x:scout.x+dx,y:scout.y+dy});
       } else {
@@ -749,7 +1023,9 @@
       event.preventDefault();
       const rect = canvas.getBoundingClientRect();
       const before = screenToWorld(event.clientX-rect.left,event.clientY-rect.top);
-      camera.zoom = Math.max(.18,Math.min(4.5,camera.zoom * Math.exp(-event.deltaY*.001)));
+      const minimumZoom = activeLayer==="gravity" ? 1e-12 : .18;
+      const maximumZoom = activeLayer==="gravity" ? 1e12 : 4.5;
+      camera.zoom = Math.max(minimumZoom,Math.min(maximumZoom,camera.zoom * Math.exp(-event.deltaY*.001)));
       const after = screenToWorld(event.clientX-rect.left,event.clientY-rect.top);
       camera.x += before.x-after.x;
       camera.y += before.y-after.y;
@@ -760,6 +1036,10 @@
       const rect = canvas.getBoundingClientRect();
       const point = screenToWorld(event.clientX-rect.left,event.clientY-rect.top);
       const hit = findObjectAt(point);
+      if (activeLayer === "gravity") {
+        if (hit) choose(hit.type,hit.id);
+        return;
+      }
       if (hit && hit.type === "scout") {
         choose("scout",hit.id);
         showToast("Scout ausgewählt");
@@ -786,10 +1066,45 @@
     document.getElementById("runBtn").addEventListener("click",toggleRun);
     document.getElementById("spawnBtn").addEventListener("click",addScout);
     document.getElementById("centerBtn").addEventListener("click",() => { camera.x = 0; camera.y = 0; camera.zoom = .82; showToast("Startansicht wiederhergestellt"); });
-    document.getElementById("zoomInBtn").addEventListener("click",() => { camera.zoom = Math.min(4.5,camera.zoom*1.2); });
-    document.getElementById("zoomOutBtn").addEventListener("click",() => { camera.zoom = Math.max(.18,camera.zoom/1.2); });
+    document.getElementById("zoomInBtn").addEventListener("click",() => {
+      const maximumZoom = activeLayer==="gravity" ? 1e12 : 4.5;
+      camera.zoom = Math.min(maximumZoom,camera.zoom*1.2);
+    });
+    document.getElementById("zoomOutBtn").addEventListener("click",() => {
+      const minimumZoom = activeLayer==="gravity" ? 1e-12 : .18;
+      camera.zoom = Math.max(minimumZoom,camera.zoom/1.2);
+    });
+    ui.gravityAxisX.addEventListener("change",() => {
+      gravityAxisX=Number(ui.gravityAxisX.value);
+      if(gravityAxisX===gravityAxisY){gravityAxisY=(gravityAxisX+1)%3;ui.gravityAxisY.value=String(gravityAxisY);}
+      camera.x=0; camera.y=0; renderPanels();
+    });
+    ui.gravityAxisY.addEventListener("change",() => {
+      gravityAxisY=Number(ui.gravityAxisY.value);
+      if(gravityAxisY===gravityAxisX){gravityAxisY=(gravityAxisX+1)%3;ui.gravityAxisY.value=String(gravityAxisY);}
+      camera.x=0; camera.y=0; renderPanels();
+    });
+    ui.gravityScaleX.addEventListener("change",() => {
+      const value=Number(ui.gravityScaleX.value);
+      if(Number.isFinite(value)&&value>0){gravityScaleX=value;draw();} else {ui.gravityScaleX.value=String(gravityScaleX);showToast("Horizontal scale must be finite and positive");}
+    });
+    ui.gravityScaleY.addEventListener("change",() => {
+      const value=Number(ui.gravityScaleY.value);
+      if(Number.isFinite(value)&&value>0){gravityScaleY=value;draw();} else {ui.gravityScaleY.value=String(gravityScaleY);showToast("Vertical scale must be finite and positive");}
+    });
+    ui.gravityScrubber.addEventListener("input",() => {
+      if(!gravitySnapshot) return;
+      if(running) toggleRun();
+      const index=Math.max(0,Math.min(gravitySnapshot.frames.length-1,Number(ui.gravityScrubber.value)));
+      gravityTime=gravitySnapshot.frames[index].time;
+      lastGravitySelectionFrame=-1; draw(); renderObjects(); renderSelection();
+    });
     document.querySelectorAll(".layer-btn").forEach(button => {
-      button.addEventListener("click",() => { activeLayer = button.dataset.layer; renderPanels(); });
+      button.addEventListener("click",() => {
+        activeLayer = button.dataset.layer;
+        if(activeLayer==="gravity"){camera.x=0;camera.y=0;camera.zoom=0.82;loadGravitySnapshot();}
+        renderPanels();
+      });
     });
 
     function frame(now) {
