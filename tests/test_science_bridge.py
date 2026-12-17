@@ -81,6 +81,8 @@ def test_nuclear_magic_numbers_apply_to_z_or_n_not_a():
     assert MAGIC_NUMBERS == (2, 8, 20, 28, 50, 82, 126)
     assert is_traditional_magic_number(8, "Z")
     assert is_traditional_magic_number(8, "N")
+    assert is_traditional_magic_number(126, "N")
+    assert not is_traditional_magic_number(126, "Z")
     with pytest.raises(ValueError):
         is_traditional_magic_number(56, "A")
 
