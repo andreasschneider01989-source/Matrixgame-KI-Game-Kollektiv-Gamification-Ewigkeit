@@ -6,7 +6,7 @@
   "notes": [
     "Standard atomic weights are CIAAW recommended values for normal materials; bracketed intervals and parenthetical uncertainties are preserved as strings.",
     "Densities are values transcribed from the PubChem Periodic Table listing. Its summary table does not uniformly expose measurement temperature, pressure, phase or crystal condition.",
-    "Osmium/iridium density ranking depends on source and method. Preserve source-specific records; do not infer a universal winner.",
+    "At room temperature and ambient pressure, osmium is denser in the cited reference; a 2014 specialist review reports that iridium becomes denser above about 2.98 GPa. Preserve the pressure and method context.",
     "This is a small curated seed dataset, not a complete periodic table or a substitute for source records."
   ],
   "sources": [
@@ -123,7 +123,7 @@
       "name": "Osmium",
       "standard_atomic_weight_u": "190.23(3)",
       "density_g_cm3": 22.57,
-      "density_source_note": "density ranking versus iridium is method/source dependent",
+      "density_source_note": "PubChem tabulated value 22.57 g/cm3; at ambient pressure osmium is denser than iridium in the 2014 review.",
       "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
       "density_source_id": "pubchem.periodic-table-density",
       "evidence_status": "SOURCE_LINKED",
@@ -135,7 +135,7 @@
       "name": "Iridium",
       "standard_atomic_weight_u": "192.217(2)",
       "density_g_cm3": 22.42,
-      "density_source_note": "some crystal-lattice calculations rank iridium above osmium",
+      "density_source_note": "PubChem tabulated value 22.42 g/cm3; specialist review reports iridium overtakes osmium above about 2.98 GPa at room temperature.",
       "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
       "density_source_id": "pubchem.periodic-table-density",
       "evidence_status": "SOURCE_LINKED",
