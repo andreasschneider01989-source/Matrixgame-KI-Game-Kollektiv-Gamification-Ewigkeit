@@ -9,8 +9,9 @@ The work is intentionally stacked on the existing Infinite Explorer rather than 
 1. **PR #85 — Infinite Explorer base**: [browser-based Canvas and exploration MVP](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/85), Draft.
 2. **PR #260 — Gravity Lab 0.1**: [Java N-body engine and read-only Gravity Canvas layer](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/260), Draft, stacked on #85.
 3. **PR #261 — Orbit Detective 0.1**: [analytic elliptic Kepler reference and ellipse Canvas scenario](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/261), Draft, stacked on #260.
+4. **PR #266 — Adaptive Gravity step-doubling**: [optional variable-step error controller](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/266), Draft, stacked on #261.
 
-**Merge order:** #85 → #260 → #261, or reconcile all three together. Do not merge a child branch directly into main while its base is absent.
+**Merge order:** #85 → #260 → #261 → #266, or reconcile the complete stack together. Do not merge a child branch directly into main while its base is absent.
 
 Related open work:
 - [Issue #97 — Java snapshots → LUMINI → Infinity Canvas](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/97)
@@ -18,6 +19,7 @@ Related open work:
 - [Issue #263 — three-body scattering and binary hardening](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/263)
 - [Issue #264 — neutrino / gravitational-wave / light arrival timing](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/264)
 - [Issue #265 — step-doubling error controller for close encounters](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/265)
+- [Issue #267 — SI-unit Earth free-fall benchmark and impact event](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/267)
 
 ## 2. Implemented Java modules
 
@@ -27,10 +29,12 @@ Package: de.matrixgame.gravity.
 - GravityConfig: Newton's gravitational constant and explicit optional softening.
 - GravityEngine: direct O(N²) Newtonian pair forces and fixed-step velocity-Verlet.
 - GravityDiagnostics: total mass, centre of mass, linear momentum, angular momentum, kinetic/potential/total energy.
-- TimestepAdvisor: pair dynamical-timescale heuristic. **It is not yet an adaptive error controller.**
+- TimestepAdvisor: pair dynamical-timescale heuristic.
+- AdaptiveGravityIntegrator: optional step-doubling controller for Velocity-Verlet, with scaled position/velocity tolerances, bounded step changes and rejection accounting.
 - GravitySnapshotJson: versioned read-only JSON WorldSnapshot export.
 - KeplerOrbit: analytic Newtonian elliptic two-body reference using a safeguarded Kepler-equation solver.
 - GravityDemo, KeplerOrbitDemo: circular and eccentric synthetic benchmarks.
+- AdaptiveGravityDemo: adaptive-versus-fixed reference measurements on the synthetic eccentric Kepler orbit.
 
 Softening epsilon > 0 changes the point-mass law and is explicitly a model choice. The default epsilon = 0 is Newtonian point-mass gravity; exact zero separation is singular and is rejected.
 
@@ -44,6 +48,8 @@ Latest current-head GitHub Actions checks:
 - **7 Kepler Orbit self-tests passed.**
 - Inline Canvas JavaScript syntax and both WorldSnapshot fixtures validated.
 - Fixture sizes: 301 frames for the circular benchmark, 101 frames for the elliptic benchmark.
+- Adaptive branch [push run #50186187553](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50186187553) and [PR run #50186197298](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50186197298): successful.
+- **5 Adaptive Gravity self-tests passed**; existing 9 Gravity Lab and 7 Kepler tests also passed.
 
 ### Elliptic benchmark
 
@@ -134,12 +140,13 @@ Next: Issue #264.
 ## 6. Ordered roadmap
 
 1. **COMPLETED / PR #261:** analytic elliptic Kepler reference and numerical convergence tests.
-2. **NEXT / Issue #265:** implement a step-doubling or otherwise defensible local-error estimator; compare accuracy and runtime against fixed-step Verlet, especially near periapsis and close encounters.
-3. **THEN / Issue #262:** load a documented Solar-System barycentric state from JPL Horizons and compare propagation residuals with reference uncertainty.
-4. **THEN / Issue #263:** deterministic three-body scattering, escape detection and binary-hardening diagnostics.
-5. Add physical collision/merger models as separate modules with energy and angular-momentum accounting.
-6. Add relativistic corrections for compact-object or high-precision cases.
-7. Build Signal Lab / Issue #264 for neutrino, gravitational-wave and electromagnetic arrival times; only then test additional propagation hypotheses.
+2. **IMPLEMENTED, REVIEW OPEN / PR #266 (Issue #265):** optional step-doubling controller. Synthetic e=0.6 CI benchmark is promising, but high-eccentricity and long-duration conservation need continued scrutiny.
+3. **NEXT / Issue #267:** Earth-surface free fall with real SI units, a physical impact event and comparison to inverse-square and constant-g analytical limits.
+4. **THEN / Issue #262:** load a documented Solar-System barycentric state from JPL Horizons and compare propagation residuals with reference uncertainty.
+5. **THEN / Issue #263:** deterministic three-body scattering, escape detection and binary-hardening diagnostics.
+6. Add physical collision/merger models as separate modules with energy and angular-momentum accounting.
+7. Add relativistic corrections for compact-object or high-precision cases.
+8. Build Signal Lab / Issue #264 for neutrino, gravitational-wave and electromagnetic arrival times; only then test additional propagation hypotheses.
 
 ## 7. Epistemic and implementation labels
 
@@ -163,3 +170,51 @@ Passing tests means the tested software behaviour is verified for those test cas
 - [CERN: Relativistic muon time dilation](https://cas.web.cern.ch/sites/default/files/lectures/-16%20May%202022/LecturesRelativity.pdf).
 - [NIST: Hafele–Keating clock flights](https://www.nist.gov/blogs/taking-measure/putting-einstein-test-worlds-most-accurate-clocks).
 - [BIPM: SI defining constants](https://www.bipm.org/en/measurement-units/si-defining-constants/).
+
+
+## 9. Multi-scale Gravity Quest — goal and acceptance ladder (18 December 2026)
+
+### Mission
+
+Use one physically consistent Newtonian gravity core to calculate and compare phenomena from terrestrial free fall to planetary motion and N-body dynamics, while reusing the existing Infinity Canvas for navigation and display. The camera may zoom by many orders of magnitude; it must never alter mass, distance, time, gravitational constants or force calculations.
+
+### Architecture contract
+
+- **Physics layer:** world coordinates and parameters carry explicit units; the renderer never feeds pixel size or zoom into the integrator.
+- **Reference layer:** each scenario states whether it is an analytic reference, measured data, an ephemeris product or a synthetic MODEL benchmark.
+- **Numerics layer:** record integrator, tolerances, step sizes, event handling, conservation residuals and computational cost.
+- **Visualization layer:** project world snapshots to screen coordinates; use camera transforms, body glyphs and local coordinate frames without silently changing the world model.
+- **Provenance layer:** every reproducible run records parameter values, units, epoch/time scale where relevant, source URLs, data versions, uncertainty and code revision.
+
+### Validation ladder
+
+1. **Analytic mechanics — VERIFIED for current tests:** inverse-square acceleration; circular and eccentric two-body orbits against analytic Kepler references.
+2. **Adaptive numerical control — CI VERIFIED for selected synthetic tests:** step-doubling is optional and currently measured on e=0.6; one failed earlier high-e test showed accumulated phase error, so stricter high-e tests remain part of the gate.
+3. **Earth free fall — OPEN / Issue #267:** SI units, Earth mass/radius, variable inverse-square acceleration, finite-mass recoil, impact-event detection and comparison with analytic radial-fall and constant-g approximations. The baseline excludes the atmosphere and explicitly says so.
+4. **Solar System — OPEN / Issue #262:** import an authoritative, fully parameterized JPL Horizons state; compare propagation over selected time windows and report residuals against ephemeris uncertainty. Never tune initial states to make a picture look right.
+5. **Chaotic three-body encounter — OPEN / Issue #263:** classify escape and binary formation and report conservation diagnostics. Outcomes are initial-condition dependent.
+6. **Additional measured phenomena — FUTURE / HYPOTHESIS TESTING:** only introduce a new physical mechanism after defining a public dataset, a baseline model, uncertainty treatment, residual pattern, alternative explanations and a falsifiable prediction. A residual is not by itself proof of a new force or new gravitational law.
+
+### Coordinate precision and Infinity Zoom
+
+At large world-coordinate offsets, tiny local details can lose floating-point precision. Explore hierarchical local frames or a floating origin for rendering and high-resolution scenarios, while preserving a rigorously defined transformation to global physical coordinates. Any re-origining must leave relative dynamics invariant within a documented numerical error budget.
+
+### Model boundaries and possible extensions
+
+- Point-mass Newtonian gravity is the baseline; optional softening changes the force law and must be declared.
+- Atmosphere/drag, rotation, oblateness, tides, relativistic corrections, radiation pressure and material interactions are separate force/physics modules.
+- Physical contact requires radii and event handling; it does not automatically imply a merger.
+- Candidate unexplained observations are research targets, not assumed discoveries. First quantify what the baseline already explains and where it fails.
+
+### Current adaptive e=0.6 result (MODEL units)
+
+From the successful CI run #50186187553:
+- Period: 4.442882938.
+- Adaptive: 405 accepted macro-steps, 3 rejected trials, 1,224 trial Velocity-Verlet substeps.
+- Endpoint position error: 4.30751198e-4; velocity error: 1.87414459e-3.
+- Maximum relative energy error: 4.75565771e-5.
+- Maximum relative angular-momentum error: 2.94392336e-15.
+- Accepted macro-step range: 0.00252663344 to 0.0313229075.
+- Fixed-step e=0.6 reference: 1,600 Verlet steps, position error 1.48969903e-3, velocity error 6.65849667e-3 and maximum relative energy error 1.14275408e-4.
+
+This is a promising result for one synthetic orbit, not an empirical claim about the Solar System or a universal ranking of integrators. The adaptive method remains optional until reviewers assess the full range of tests.
