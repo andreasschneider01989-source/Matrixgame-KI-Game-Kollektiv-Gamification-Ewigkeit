@@ -154,6 +154,19 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 - Web research confirmed that GitHub supports issue dependencies and recommends smaller reviewable work, clear blockers and a single source of truth. This repository plan follows those principles; live native dependency links must still be checked in GitHub.
 - Next recommended action: inspect and browser-test PR #177 while resolving the actual dependency ancestry of #168/#174/#175; then continue to #178.
 
+### 2026-12-17 — Chemistry stoichiometry slice
+
+- Created feature branch `feat/chemistry-stoichiometry-2026-12-17`, based on the Science Bridge branch from draft PR #252.
+- Added `matrixgame_science.stoichiometry`: a bounded recursive-descent parser for neutral elemental formulae (including nested round parentheses) and an exact `Fraction`-based RREF/null-space balancer.
+- Added immutable result diagnostics, integer coefficients, atom totals and per-element conservation residuals. Ambiguous multi-dimensional solution spaces and unsupported syntax fail closed.
+- Added 12 focused test functions, a runnable stoichiometry example, module manifest, package API exports, package guide, Chemistry Lab documentation, root README link and documentation-index entry.
+- Added bounded input lengths, nesting, multipliers and species counts. This grammar intentionally excludes ionic charges, redox half-reactions, isotope prefixes, hydrates and coordination-complex notation.
+- Updated the Python Actions workflow to run on this feature branch and added an explicit stoichiometry-demo step. Clean run [#50098369134](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50098369134) succeeded on 17 December 2026: **71 pytest tests passed**, blocking flake8 checks passed, cross-layer demo passed, stoichiometry demo passed, and the LUMINI check/run passed. Advisory complexity/style messages remain non-blocking.
+- Opened [draft PR #257 — Chemistry Lab exact formula parser and stoichiometric balancer](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/257), stacked on [draft PR #252 — Science Bridge](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/252). Neither was merged; `main` remains unchanged.
+- **Validation boundary:** conservation is verified computationally for the listed species. The model does not predict products, reaction feasibility, thermodynamics, kinetics or safe experimental procedures.
+- **Next chemistry step:** extend the source-attributed element dataset toward 118 elements, recording each property with its own source, phase, temperature, pressure, uncertainty and applicability before building ions, connectivity and molecular geometry.
+- **Next strategy step:** connect recipe/resource graphs to bounded search (e.g. BFS/A*) for crafting chains; reserve Minimax/AlphaBeta for deterministic adversarial games, and MCTS for large branching strategy spaces.
+
 ### Update template
 
 For each later session append:
