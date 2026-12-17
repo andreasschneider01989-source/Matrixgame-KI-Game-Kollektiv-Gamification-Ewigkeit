@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "feat/gravity-lab-infinity-canvas-2026-12-17"
+      - "feat/kepler-elliptic-orbit-2026-12-17"
     paths:
       - ".github/workflows/gravity-lab-java.yml"
       - "src/main/java/de/matrixgame/gravity/**"
@@ -12,6 +13,7 @@ on:
       - "scripts/check-gravity-canvas.js"
       - "web/index.html"
       - "web/data/gravity-demo.json"
+      - "web/data/kepler-ellipse.json"
       - "docs/GRAVITY_LAB_0_1_2026-12-17.md"
       - "matrixgame-protocol/gravity-world-snapshot-v1.schema.json"
   pull_request:
@@ -23,6 +25,7 @@ on:
       - "scripts/check-gravity-canvas.js"
       - "web/index.html"
       - "web/data/gravity-demo.json"
+      - "web/data/kepler-ellipse.json"
       - "docs/GRAVITY_LAB_0_1_2026-12-17.md"
       - "matrixgame-protocol/gravity-world-snapshot-v1.schema.json"
 
@@ -45,6 +48,7 @@ jobs:
             /src/test/java/de/matrixgame/gravity/
             /web/index.html
             /web/data/gravity-demo.json
+            /web/data/kepler-ellipse.json
       - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
@@ -63,4 +67,6 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: gravity-lab-world-snapshot
-          path: web/data/gravity-demo.json
+          path: |
+            web/data/gravity-demo.json
+            web/data/kepler-ellipse.json

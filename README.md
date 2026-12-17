@@ -282,3 +282,22 @@ A separate Java 11 prototype adds pairwise Newtonian gravity, fixed-step velocit
 - [Java build, tests and snapshot export](scripts/build-gravity-lab.sh)
 
 **Status:** MODEL prototype; synthetic two-body benchmark only. No measured ephemeris data, field calibration or real-world prediction skill is claimed. The Java demo uses model units with G=1; the Canvas fixture is downsampled from the same deterministic run. PR #260 is stacked on the still-draft Infinite Explorer PR #85; merge and browser acceptance remain open.
+
+## Orbit Detective 0.1 — analytic elliptic reference
+
+A Kepler reference now solves the elliptic two-body problem analytically, including eccentricity, barycentric mass fractions and velocities. The Java velocity-Verlet trajectory is compared with this independent analytic state. A selectable **Ellipse e=0.6** scenario is available in the Gravity Lab Canvas beside the circular benchmark.
+
+- [Orbit Detective and physics boundaries](docs/ORBIT_DETECTIVE_KEPLER_AND_PHYSICS_BOUNDARIES_2026-12-17.md)
+- [Elliptic Kepler reference class](src/main/java/de/matrixgame/gravity/KeplerOrbit.java)
+- [Elliptic benchmark and snapshot export](src/main/java/de/matrixgame/gravity/KeplerOrbitDemo.java)
+
+**Status:** synthetic MODEL benchmark. The analytic Kepler reference is exact for the Newtonian isolated two-body idealisation; the numerical integration is compared against it at successively smaller steps. Real Solar-System ephemeris validation remains OPEN. The next science layers—three-body scattering, collisions/mergers, relativistic gravity and multi-messenger signals—remain separate models with separate evidence requirements.
+
+- [Matrixgame Physics Research Safe Point](docs/MATRIXGAME_PHYSICS_RESEARCH_SAFEPOINT_2026-12-17.md) — current branch/PR status, verified benchmark metrics, scientific boundaries and next issue order.
+- [Issue #262 — Solar-System validation against JPL Horizons](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/262)
+- [Issue #263 — Three-body scattering and binary hardening](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/263)
+- [Issue #264 — Multi-messenger signal timing](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/264)
+- [Issue #265 — Step-doubling error controller](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/265)
+
+**Current verification:** 9 Gravity Lab and 7 Kepler self-tests passed on Java 11; Canvas syntax and both circular/elliptic WorldSnapshots validate in CI. The e=0.6, a=1 synthetic ellipse uses 1,600 Verlet steps per orbit; one-period endpoint position error is 0.00148969903 and velocity error is 0.00665849667 in model units.
+
