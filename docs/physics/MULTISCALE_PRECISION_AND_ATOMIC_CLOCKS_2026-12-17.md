@@ -74,7 +74,7 @@ The next precision improvements should be layered, not folded into one giant num
 2. **Local origins / rebasing:** maintain coordinates relative to a barycentre or local region, with a separate global origin.
 3. **Error-controlled integration:** compare predicted local error against absolute and relative tolerances, and record accepted/rejected steps.
 4. **Event resolution:** locate close approaches, collisions, threshold crossings and phase transitions between coarse and fine stepping.
-5. **Dense output:** use a documented interpolation polynomial between accepted physics states to render smooth frames without changing the physical integrator.
+5. **Dense output:** use a documented interpolation polynomial between accepted physics states to render smooth frames without changing the physical integrator. A first cubic Hermite interpolator is now implemented; Canvas integration, interpolation error bounds and snapshot hand-off remain next steps.
 6. **Observation adapters:** retain measured timestamps, frame, time scale, units, uncertainties, instrument and provenance. Never silently mix an observation with a model state.
 7. **Reproducibility:** record integrator, force mode, timestep policy, random seed, initial state and version in every run manifest.
 
@@ -144,8 +144,9 @@ The implementation now provides:
 - `SimulationTime`: long whole seconds plus a compensated fractional component;
 - `SplitVector3D`: high/low coordinate storage and compensated local differences;
 - `AdaptiveStepController`: absolute/relative error-based step-size control;
-- `GravityLaboratory.advanceAdaptive`: deterministic step-doubling for ALL_PAIRS runs without mergers.
+- `GravityLaboratory.advanceAdaptive`: deterministic step-doubling for ALL_PAIRS runs without mergers;
+- `OrbitHermiteInterpolator`: cubic Hermite dense output from endpoint position and velocity states, evaluated in a local displacement form.
 
-The dedicated Java 11 workflow compiles these classes with the repository's `Vector3D`, runs seven deterministic tests, and executes the Sun–Earth smoke test. This is software validation, not yet empirical validation against JPL Horizons and not a full relativistic N-body engine.
+The dedicated Java 11 workflow compiles these classes with the repository's `Vector3D`, runs eight deterministic tests, and executes the Sun–Earth smoke test. This is software validation, not yet empirical validation against JPL Horizons and not a full relativistic N-body engine.
 
 No new fundamental physical law, unification of general relativity and quantum mechanics, or fractal 8/27 mass law is established by these numerical improvements.
