@@ -63,9 +63,9 @@ These are scoped mathematical/educational models, not a unified physical theory 
 
 The first dedicated chemistry-learning module extends the same Matrixgame Science package. It parses neutral element formulae with nested parentheses and balances supplied reaction equations using exact rational linear algebra. Every result exposes per-element atom-conservation residuals.
 
-- Chemistry Lab documentation: docs/CHEMISTRY_STOICHIOMETRY_ENGINE_2026-12-17.md
-- Versioned module manifest: matrixgame-protocol/chemistry-stoichiometry-module-v1.json
-- Runnable example: examples/stoichiometry_demo.py
+- [Chemistry Lab documentation](docs/CHEMISTRY_STOICHIOMETRY_ENGINE_2026-12-17.md)
+- [Versioned module manifest](matrixgame-protocol/chemistry-stoichiometry-module-v1.json)
+- [Runnable example](examples/stoichiometry_demo.py)
 
 This bounded educational prototype does not predict reaction products or feasibility. Ionic charges, redox half-reactions, kinetics, equilibrium, molecular geometry, and experimental safety are outside its scope.
 
