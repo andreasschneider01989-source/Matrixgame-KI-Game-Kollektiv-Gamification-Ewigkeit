@@ -14,9 +14,11 @@ dependencies = []
 
 [project.scripts]
 lumini = "lumini_compiler.cli:main"
+gaia-sim = "gaia_microcosm.cli:main"
+gaia-world = "gaia_microcosm.spatial_cli:main"
 
 [tool.setuptools.packages.find]
-include = ["matrixgame_science*", "lumini_compiler*"]
+include = ["matrixgame_science*", "lumini_compiler*", "gaia_microcosm*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

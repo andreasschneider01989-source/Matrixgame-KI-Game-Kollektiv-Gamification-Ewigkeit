@@ -1,0 +1,143 @@
+{
+  "schema_id": "matrixgame.gaia_microcosm.run",
+  "schema_version": "0.1.0",
+  "meta": {
+    "run_id": "gaia-58e70e767a362f69",
+    "model_id": "gaia.dryland_biocrust.microcosm",
+    "model_version": "0.1.0",
+    "epistemic_status": "MODEL",
+    "implementation_status": "PROTOTYPE",
+    "scientific_validation": "NOT_PERFORMED",
+    "field_validation": "NOT_PERFORMED",
+    "seed": 42,
+    "days": 4,
+    "biome_scenario": "DRYLAND_BIOCRUST",
+    "units": {
+      "water": "mm",
+      "carbon_pools_and_fluxes": "g C m-2",
+      "time_step": "day"
+    },
+    "note": "Four-day example output from the illustrative model. Not calibrated to a field site; not a forecast."
+  },
+  "parameters": {
+    "water_capacity_mm": 8,
+    "eps_allocation_fraction": 0.18,
+    "fungal_assimilation_fraction": 0.32,
+    "max_photosynthesis_rate_per_day": 0.24,
+    "potential_evaporation_mm_day": 0.62,
+    "cyanobacteria_respiration_rate_per_day": 0.025,
+    "cyanobacteria_mortality_rate_per_day": 0.006,
+    "fungal_respiration_rate_per_day": 0.018,
+    "fungal_mortality_rate_per_day": 0.004,
+    "decomposition_rate_per_day": 0.1,
+    "eps_decay_rate_per_day": 0.018
+  },
+  "snapshots": [
+    {
+      "tick": 0,
+      "water_mm": 2.2,
+      "cyanobacteria_biomass_c_g_m2": 1.6,
+      "fungal_biomass_c_g_m2": 0.65,
+      "eps_carbon_g_m2": 0.55,
+      "detritus_carbon_g_m2": 1,
+      "total_carbon_g_m2": 3.8,
+      "moisture_fraction": 0.275,
+      "cumulative_co2_returned_g_m2": 0,
+      "fluxes": {},
+      "checks": {
+        "water_balance_residual_mm": 0,
+        "carbon_balance_residual_g_m2": 0
+      }
+    },
+    {
+      "tick": 1,
+      "water_mm": 1.5588465419,
+      "cyanobacteria_biomass_c_g_m2": 1.6343878628,
+      "fungal_biomass_c_g_m2": 0.6403364717,
+      "eps_carbon_g_m2": 0.5625153086,
+      "detritus_carbon_g_m2": 1.001705983,
+      "total_carbon_g_m2": 3.8389456261,
+      "moisture_fraction": 0.1948558177,
+      "cumulative_co2_returned_g_m2": 0.0668604913,
+      "fluxes": {
+        "gross_photosynthesis_g_m2": 0.1058061175,
+        "rain_mm": 0,
+        "evaporation_mm": 0.6411534581,
+        "co2_returned_g_m2": 0.0668604913
+      },
+      "checks": {
+        "water_balance_residual_mm": 0,
+        "carbon_balance_residual_g_m2": 0
+      }
+    },
+    {
+      "tick": 2,
+      "water_mm": 1.7416031234,
+      "cyanobacteria_biomass_c_g_m2": 1.6712983992,
+      "fungal_biomass_c_g_m2": 0.6311585947,
+      "eps_carbon_g_m2": 0.5756998568,
+      "detritus_carbon_g_m2": 1.0024464881,
+      "total_carbon_g_m2": 3.8806033387,
+      "moisture_fraction": 0.2177003904,
+      "cumulative_co2_returned_g_m2": 0.1362854304,
+      "fluxes": {
+        "gross_photosynthesis_g_m2": 0.1110826516,
+        "rain_mm": 0.8334624316,
+        "evaporation_mm": 0.6507058501,
+        "co2_returned_g_m2": 0.069424939
+      },
+      "checks": {
+        "water_balance_residual_mm": 0,
+        "carbon_balance_residual_g_m2": 0
+      }
+    },
+    {
+      "tick": 3,
+      "water_mm": 1.0889390624,
+      "cyanobacteria_biomass_c_g_m2": 1.6756578047,
+      "fungal_biomass_c_g_m2": 0.6205303136,
+      "eps_carbon_g_m2": 0.5823976414,
+      "detritus_carbon_g_m2": 1.0080945561,
+      "total_carbon_g_m2": 3.8866803159,
+      "moisture_fraction": 0.1361173828,
+      "cumulative_co2_returned_g_m2": 0.2032705746,
+      "fluxes": {
+        "gross_photosynthesis_g_m2": 0.0730621214,
+        "rain_mm": 0,
+        "evaporation_mm": 0.652664061,
+        "co2_returned_g_m2": 0.0669851442
+      },
+      "checks": {
+        "water_balance_residual_mm": 0,
+        "carbon_balance_residual_g_m2": 0
+      }
+    },
+    {
+      "tick": 4,
+      "water_mm": 0.4426280795,
+      "cyanobacteria_biomass_c_g_m2": 1.6544520372,
+      "fungal_biomass_c_g_m2": 0.6086660977,
+      "eps_carbon_g_m2": 0.5838404296,
+      "detritus_carbon_g_m2": 1.0183185269,
+      "total_carbon_g_m2": 3.8652770914,
+      "moisture_fraction": 0.0553285099,
+      "cumulative_co2_returned_g_m2": 0.266197475,
+      "fluxes": {
+        "gross_photosynthesis_g_m2": 0.041523676,
+        "rain_mm": 0,
+        "evaporation_mm": 0.6463109829,
+        "co2_returned_g_m2": 0.0629269004
+      },
+      "checks": {
+        "water_balance_residual_mm": 0,
+        "carbon_balance_residual_g_m2": 0
+      }
+    }
+  ],
+  "validation": {
+    "mass_balance": "PASS",
+    "max_abs_water_balance_residual_mm": 4.440892098500626e-16,
+    "max_abs_carbon_balance_residual_g_m2": 4.440892098500626e-16,
+    "empirical_validation": "NOT_PERFORMED"
+  }
+}

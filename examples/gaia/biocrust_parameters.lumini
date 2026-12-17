@@ -1,0 +1,13 @@
+// Unit-checked, allow-listed dimensionless parameters for the Gaia micro-model.
+// This file is compiled by the existing safe LUMINI formula compiler.
+model "gaia-biocrust-parameters" version "0.1" {
+  status MODEL
+  engine "formula.scalar"
+  description "A small parameter set passed from LUMINI Model IR into the Python biocrust prototype."
+
+  parameter eps_allocation_fraction = 0.18
+  parameter fungal_assimilation_fraction = 0.32
+
+  output eps_allocation_fraction
+  output fungal_assimilation_fraction
+}

@@ -23,6 +23,9 @@ jobs:
           /modellierung_des_kollektiven_bewusstseins.py
           /matrixgame_science/
           /lumini_compiler/
+          /gaia_microcosm/
+          /matrixgame-protocol/
+          /web/gaia-canvas/
           /tests/
           /examples/
           /pyproject.toml
@@ -51,3 +54,8 @@ jobs:
       run: |
         lumini check examples/lumini/earth_surface_gravity.lumini
         lumini run examples/lumini/earth_surface_gravity.lumini --output /tmp/lumini-run.json
+
+    - name: Check Gaia browser viewer and tests
+      run: |
+        node --check web/gaia-canvas/world.mjs
+        node --test web/gaia-canvas/tests/*.test.mjs
