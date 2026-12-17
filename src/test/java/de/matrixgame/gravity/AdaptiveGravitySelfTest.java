@@ -60,11 +60,11 @@ public final class AdaptiveGravitySelfTest {
     private static void testAdaptiveControllerUsesVariableStepsForEccentricOrbit() {
         KeplerOrbit orbit = new KeplerOrbit(1.0, 1.0, 1.0, 1.0, 0.9, 0.0);
         RunSummary result = runOrbit(orbit, new GravityConfig(1.0, 0.0),
-                options(5e-7, 5e-7, 1e-9, orbit.orbitalPeriod() / 10.0));
+                options(5e-10, 5e-10, orbit.orbitalPeriod() * 1e-12, orbit.orbitalPeriod() / 10.0));
         if (!(result.minimumStep < result.maximumStep)) {
             fail("eccentric orbit should exercise more than one accepted step size");
         }
-        if (!(result.endpointError < 2e-3)) {
+        if (!(result.endpointError < 1e-3)) {
             fail("high-eccentricity orbit endpoint error too large: " + result.endpointError);
         }
         pass();
