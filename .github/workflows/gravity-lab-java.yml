@@ -13,16 +13,18 @@ on:
       - "web/index.html"
       - "web/data/gravity-demo.json"
       - "docs/GRAVITY_LAB_0_1_2026-12-17.md"
-      - "scripts/check-gravity-canvas.js"
-      - "web/index.html"
-      - "web/data/gravity-demo.json"
-      - "docs/GRAVITY_LAB_0_1_2026-12-17.md"
+      - "matrixgame-protocol/gravity-world-snapshot-v1.schema.json"
   pull_request:
     paths:
       - ".github/workflows/gravity-lab-java.yml"
       - "src/main/java/de/matrixgame/gravity/**"
       - "src/test/java/de/matrixgame/gravity/**"
       - "scripts/build-gravity-lab.sh"
+      - "scripts/check-gravity-canvas.js"
+      - "web/index.html"
+      - "web/data/gravity-demo.json"
+      - "docs/GRAVITY_LAB_0_1_2026-12-17.md"
+      - "matrixgame-protocol/gravity-world-snapshot-v1.schema.json"
 
 permissions:
   contents: read
