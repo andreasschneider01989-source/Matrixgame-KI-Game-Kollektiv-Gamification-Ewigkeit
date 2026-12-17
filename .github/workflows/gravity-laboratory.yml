@@ -24,6 +24,7 @@ on:
       - "src/main/java/de/matrixgame/physics/SimulationTime.java"
       - "src/main/java/de/matrixgame/physics/SplitVector3D.java"
       - "src/main/java/de/matrixgame/physics/AdaptiveStepController.java"
+      - "src/main/java/de/matrixgame/physics/OrbitHermiteInterpolator.java"
       - ".github/workflows/gravity-laboratory.yml"
   workflow_dispatch:
 
