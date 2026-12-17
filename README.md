@@ -293,3 +293,10 @@ A Kepler reference now solves the elliptic two-body problem analytically, includ
 
 **Status:** synthetic MODEL benchmark. The analytic Kepler reference is exact for the Newtonian isolated two-body idealisation; the numerical integration is compared against it at successively smaller steps. Real Solar-System ephemeris validation remains OPEN. The next science layers—three-body scattering, collisions/mergers, relativistic gravity and multi-messenger signals—remain separate models with separate evidence requirements.
 
+- [Matrixgame Physics Research Safe Point](docs/MATRIXGAME_PHYSICS_RESEARCH_SAFEPOINT_2026-12-17.md) — current branch/PR status, verified benchmark metrics, scientific boundaries and next issue order.
+- [Issue #262 — Solar-System validation against JPL Horizons](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/262)
+- [Issue #263 — Three-body scattering and binary hardening](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/263)
+- [Issue #264 — Multi-messenger signal timing](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/264)
+
+**Current verification:** 9 Gravity Lab and 7 Kepler self-tests passed on Java 11; Canvas syntax and both circular/elliptic WorldSnapshots validate in CI. The e=0.6, a=1 synthetic ellipse uses 1,600 Verlet steps per orbit; one-period endpoint position error is 0.00148969903 and velocity error is 0.00665849667 in model units.
+
