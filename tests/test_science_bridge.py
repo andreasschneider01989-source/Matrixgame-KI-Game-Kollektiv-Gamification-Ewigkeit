@@ -1,5 +1,8 @@
 
+import json
 import math
+from pathlib import Path
+
 import pytest
 
 from matrixgame_science.atomic_structure import (
@@ -110,3 +113,16 @@ def test_reaction_enthalpy_sign_convention():
 def test_invalid_inputs_fail_closed(call):
     with pytest.raises((ValueError, TypeError)):
         call()
+
+
+def test_element_reference_dataset_is_valid_and_traceable():
+    dataset_path = (
+        Path(__file__).resolve().parents[1]
+        / "data" / "chemistry" / "element_reference_v1.json"
+    )
+    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+    atomic_numbers = [item["atomic_number"] for item in dataset["elements"]]
+    assert len(atomic_numbers) == len(set(atomic_numbers))
+    assert dataset["sources"]
+    assert all(item["symbol"] and item["name"] for item in dataset["elements"])
+    assert "license_and_reuse_note" in dataset
