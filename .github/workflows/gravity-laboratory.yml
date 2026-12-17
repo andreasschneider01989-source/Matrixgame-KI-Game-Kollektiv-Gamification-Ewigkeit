@@ -1,6 +1,13 @@
 name: Gravity Laboratory Java 11
 
 on:
+  push:
+    branches:
+      - feat/java-gravity-laboratory-2026-12-17
+    paths:
+      - "src/main/java/de/matrixgame/physics/GravityLaboratory.java"
+      - "src/main/java/de/matrixgame/physics/Vector3D.java"
+      - ".github/workflows/gravity-laboratory.yml"
   pull_request:
     branches:
       - main
