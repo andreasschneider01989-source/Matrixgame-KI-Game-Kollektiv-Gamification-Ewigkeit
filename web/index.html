@@ -227,6 +227,7 @@
           <div class="breadcrumb"><strong>SECOND EARTH</strong> &nbsp;/&nbsp; <span id="layerName">HABITAT MAP</span> &nbsp;/&nbsp; <span id="selectedCrumb">SCOUT-01</span></div>
           <div class="toolbar-controls">
             <div class="gravity-controls" id="gravityControls" hidden>
+              <label>SCN <select id="gravityScenario" aria-label="Gravity benchmark scenario"><option value="gravity-demo.json">Circular</option><option value="kepler-ellipse.json">Ellipse e=0.6</option></select></label>
               <label>H <select id="gravityAxisX" aria-label="Horizontal projection axis"><option value="0">X</option><option value="1">Y</option><option value="2">Z</option></select></label>
               <label>V <select id="gravityAxisY" aria-label="Vertical projection axis"><option value="0">X</option><option value="1" selected>Y</option><option value="2">Z</option></select></label>
               <label>sx <input id="gravityScaleX" type="number" min="0.000000000001" max="1000000000000" step="any" value="1" aria-label="Horizontal axis scale"></label>
@@ -305,6 +306,7 @@
       coords: document.getElementById("coordsValue"),
       toast: document.getElementById("toast"),
       gravityControls: document.getElementById("gravityControls"),
+      gravityScenario: document.getElementById("gravityScenario"),
       gravityAxisX: document.getElementById("gravityAxisX"),
       gravityAxisY: document.getElementById("gravityAxisY"),
       gravityScaleX: document.getElementById("gravityScaleX"),
@@ -364,6 +366,8 @@
     let dragging = false;
     let gravitySnapshot = null;
     let gravityLoadPromise = null;
+    let gravitySnapshotFile = null;
+    let gravityRequestedFile = null;
     let gravityTime = 0;
     let gravityAxisX = 0;
     let gravityAxisY = 1;
@@ -437,10 +441,16 @@
     }
 
     function loadGravitySnapshot() {
-      if (gravitySnapshot || gravityLoadPromise) return gravityLoadPromise;
-      gravityLoadPromise = fetch("./data/gravity-demo.json")
+      const filename = ui.gravityScenario.value;
+      if (gravitySnapshot && gravitySnapshotFile === filename) return Promise.resolve(gravitySnapshot);
+      if (gravityLoadPromise && gravityRequestedFile === filename) return gravityLoadPromise;
+      gravitySnapshot = null;
+      gravitySnapshotFile = null;
+      gravityRequestedFile = filename;
+      gravityLoadPromise = fetch("./data/" + encodeURIComponent(filename))
         .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
         .then(data => {
+          if (gravityRequestedFile !== filename) return null;
           if (data.schemaVersion !== "matrixgame.world-snapshot.v1" || !Array.isArray(data.frames) || !data.frames.length) {
             throw new Error("Unsupported WorldSnapshot schema");
           }
@@ -456,17 +466,24 @@
             });
           });
           gravitySnapshot = data;
+          gravitySnapshotFile = filename;
           gravityTime = data.frames[0].time;
           ui.gravityScrubber.max = String(data.frames.length-1);
           ui.gravityScrubber.value = "0";
           const first = data.frames[0].bodies[0];
           if (first) selected = {type:"gravity",id:first.id};
-          showToast("Gravity snapshot loaded · MODEL data");
+          lastGravitySelectionFrame = -1;
           renderPanels();
+          draw();
+          showToast((data.runId || filename) + " · MODEL data loaded");
+          return data;
         })
         .catch(error => {
-          gravityLoadPromise = null;
-          showToast("Gravity snapshot unavailable: " + error.message);
+          if (gravityRequestedFile === filename) {
+            gravityLoadPromise = null;
+            showToast("Gravity snapshot unavailable: " + error.message);
+          }
+          return null;
         });
       return gravityLoadPromise;
     }
@@ -1078,6 +1095,15 @@
     document.getElementById("zoomOutBtn").addEventListener("click",() => {
       const minimumZoom = activeLayer==="gravity" ? 1e-12 : .18;
       camera.zoom = Math.max(minimumZoom,camera.zoom/1.2);
+    });
+    ui.gravityScenario.addEventListener("change",() => {
+      gravitySnapshot = null;
+      gravitySnapshotFile = null;
+      gravityLoadPromise = null;
+      gravityRequestedFile = null;
+      gravityTime = 0;
+      lastGravitySelectionFrame = -1;
+      loadGravitySnapshot();
     });
     ui.gravityAxisX.addEventListener("change",() => {
       gravityAxisX=Number(ui.gravityAxisX.value);
