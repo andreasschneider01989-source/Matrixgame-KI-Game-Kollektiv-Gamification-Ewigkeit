@@ -1,6 +1,6 @@
 # Chemistry Lab — Formula Parser and Exact Stoichiometry Engine
 
-**Module:** \`matrixgame_science.stoichiometry\`  
+**Module:** `matrixgame_science.stoichiometry`  
 **Version:** 0.1.0  
 **Date:** 17 December 2026  
 **Implementation status:** PROTOTYPE; automated tests and example included  
@@ -20,10 +20,10 @@ A recursive-descent parser converts a formula into a map from element symbols to
 
 Supported examples:
 
-- \`H2O\` → H:2, O:1
-- \`Al2(SO4)3\` → Al:2, S:3, O:12
-- \`Mg(OH)2\` → Mg:1, O:2, H:2
-- Nested round parentheses, such as \`Ca3(PO4)2\`
+- `H2O` → H:2, O:1
+- `Al2(SO4)3` → Al:2, S:3, O:12
+- `Mg(OH)2` → Mg:1, O:2, H:2
+- Nested round parentheses, such as `Ca3(PO4)2`
 
 The parser's 118 element symbols are a syntax vocabulary only. This is not a property dataset for all elements.
 
@@ -37,13 +37,13 @@ It seeks a coefficient vector \(c\) satisfying:
 A c = 0
 \]
 
-The matrix is reduced using exact rational arithmetic (\`fractions.Fraction\`), not floating-point approximations. The resulting rational null-space vector is scaled to the smallest positive integer coefficients using least common multiples and greatest common divisors.
+The matrix is reduced using exact rational arithmetic (`fractions.Fraction`), not floating-point approximations. The resulting rational null-space vector is scaled to the smallest positive integer coefficients using least common multiples and greatest common divisors.
 
 If the listed species permit no strictly positive balance, or the null space is multidimensional and therefore ambiguous for this MVP, the engine rejects the request rather than guessing.
 
 ### 3. Reproducibility and diagnostics
 
-The returned immutable \`BalancedReaction\` contains:
+The returned immutable `BalancedReaction` contains:
 - original reactant and product formulae;
 - positive integer coefficients;
 - a formatted equation;
@@ -52,7 +52,7 @@ The returned immutable \`BalancedReaction\` contains:
 
 ## Current grammar and boundaries
 
-Supported: neutral formulae, element symbols H–Og, integer subscripts, and round parentheses (including nesting). Equations use \`->\` or \`→\`, with species separated by plus signs.
+Supported: neutral formulae, element symbols H–Og, integer subscripts, and round parentheses (including nesting). Equations use `->` or `→`, with species separated by plus signs.
 
 Not yet supported and intentionally rejected:
 - ionic charges and half-reaction / electron notation;
@@ -65,11 +65,11 @@ A chemical formula specifies composition, not molecular geometry. For example, f
 
 ## Relationship to existing Matrixgame modules
 
-This module extends the existing \`matrixgame_science\` package and is designed to compose with:
-- \`atomic_structure.py\` for electron-count and subshell helpers;
-- \`reaction_thermodynamics.py\` for Arrhenius and reaction-enthalpy calculations;
-- \`chemistry.py\` for a Michaelis–Menten enzyme-kinetics primitive;
-- \`units.py\` for SI dimensional algebra;
+This module extends the existing `matrixgame_science` package and is designed to compose with:
+- `atomic_structure.py` for electron-count and subshell helpers;
+- `reaction_thermodynamics.py` for Arrhenius and reaction-enthalpy calculations;
+- `chemistry.py` for a Michaelis–Menten enzyme-kinetics primitive;
+- `units.py` for SI dimensional algebra;
 - LUMINI and the evidence-aware knowledge-node model for future sourced chemical properties and reproducible model records.
 
 These are separate layers. Atom balancing does not imply a reaction is exothermic, kinetically accessible, spontaneous, or enzyme-catalysed.
@@ -79,10 +79,10 @@ These are separate layers. Atom balancing does not imply a reaction is exothermi
 **Objective:** balance four supplied neutral reactions and explain why each element must have the same total atom count on both sides.
 
 1. Parse the formulae and inspect the element counts.
-2. Balance water formation: \`H2 + O2 -> H2O\`.
-3. Balance iron(III) oxide formation: \`Fe + O2 -> Fe2O3\`.
-4. Balance ammonia synthesis: \`N2 + H2 -> NH3\`.
-5. Balance ethane combustion: \`C2H6 + O2 -> CO2 + H2O\`.
+2. Balance water formation: `H2 + O2 -> H2O`.
+3. Balance iron(III) oxide formation: `Fe + O2 -> Fe2O3`.
+4. Balance ammonia synthesis: `N2 + H2 -> NH3`.
+5. Balance ethane combustion: `C2H6 + O2 -> CO2 + H2O`.
 6. Inspect the conservation residuals and confirm that every value is zero.
 
 **Success artifact:** the formatted equations plus their atom-count residuals. The quest is optional; no streak, penalty, or reward is attached to speed or repeated use.
@@ -91,10 +91,10 @@ These are separate layers. Atom balancing does not imply a reaction is exothermi
 
 From the repository root:
 
-\`\`\`bash
+```bash
 python -m pytest -q
 python examples/stoichiometry_demo.py
-\`\`\`
+```
 
 The focused tests cover formula parsing, nested groups, all 118 symbols as parser vocabulary, exact coefficients for four reactions, conservation residuals, invalid notation, ambiguous systems, and impossible species lists.
 
