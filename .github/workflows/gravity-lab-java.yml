@@ -66,4 +66,6 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: gravity-lab-world-snapshot
-          path: web/data/gravity-demo.json
+          path: |
+            web/data/gravity-demo.json
+            web/data/kepler-ellipse.json
