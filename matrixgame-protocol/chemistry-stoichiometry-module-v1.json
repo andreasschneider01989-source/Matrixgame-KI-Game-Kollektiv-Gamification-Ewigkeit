@@ -1,7 +1,7 @@
 {
   "module_id": "matrixgame.science.chemistry.stoichiometry",
   "module_version": "0.1.0",
-  "schema_version": "matrixgame.module-manifest.v1",
+  "manifest_format_version": 1,
   "title": "Exact formula parser and stoichiometric balancer",
   "implementation_status": "PROTOTYPE",
   "epistemic_status": "MODEL",
