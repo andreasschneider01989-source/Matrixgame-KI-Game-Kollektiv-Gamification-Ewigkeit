@@ -50,6 +50,15 @@ The broader vision for human–AI collaboration, cross-project improvement quest
 
 This is a proposed direction for future development, not a claim that the network or its automation is already implemented.
 
+## Science Bridge — spatial physics, atoms, chemistry and clocks
+
+A small, dependency-free extension of the existing Matrixgame Science package adds testable primitives for D-dimensional inverse-power fields, 4D projection, atomic/nuclear structure, Arrhenius kinetics, reaction enthalpy and weak-field clock comparisons.
+
+- [Science Bridge documentation and research roadmap](docs/SCIENCE_BRIDGE_SPATIAL_ATOMIC_CHEMISTRY_RELATIVITY_2026-12-17.md)
+- [Implementation quest #251](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/251)
+
+These are scoped mathematical/educational models, not a unified physical theory or proof of extra dimensions. Run the package tests before relying on behavior.
+
 ## Universal Knowledge Engine (proposed)
 
 The Universal Knowledge Engine documentation connects scientific knowledge, personal and collective learning, simulations, evidence, quests, and future asynchronous research networks. These documents are specifications and learning maps, not claims that the described systems are already implemented.

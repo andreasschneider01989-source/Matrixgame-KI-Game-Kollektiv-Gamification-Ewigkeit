@@ -128,6 +128,22 @@ An AI contributor must pause and ask for human input before:
 
 If a task is blocked, do not wait indefinitely: choose the next independent task of equal or lower priority and document the blocker.
 
+### 2026-12-17 — Science Bridge prototype
+
+- Created Issue [#251 — spatial physics, atomic structure, chemistry and clock comparisons](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/251) and branch `feat/science-bridge-spatial-chemistry-relativity-2026-12-17`.
+- Added dependency-free Python modules for a normalized D-dimensional radial field, 4D plane rotations/projection, first-order weak-field clock comparisons, proper-time decay fraction, charge-aware electron counts, subshell capacities, traditional nuclear magic-number checks, Arrhenius rate constants and reaction-enthalpy classification.
+- Added a source-linked selected-element JSON seed dataset, a runnable demo, and focused tests.
+- Added the research/architecture document and linked it from the root README and documentation index.
+- Scientific boundaries are explicit: the non-3D field is a mathematical Gauss-law-inspired model; p-subshell capacity 6 is not +6 electrons per element; nuclear magic numbers refer to Z/N; the 27 pattern remains unvalidated; density records preserve source/method disagreement; clock calculations are first-order only.
+- Opened [draft PR #252 — Science Bridge model primitives](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/252) against main; no merge was performed.
+- First GitHub Actions run [#50005227353](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50005227353) completed successfully: full pytest suite 58 passed, flake8's blocking checks passed, cross-layer demo passed, and the LUMINI check/run passed. A non-blocking E741 test-style warning was renamed for clarity.
+- A follow-up exposed that the workflow's sparse checkout omitted the new local chemistry dataset. The test was retained; the workflow was corrected to include /data/chemistry/.
+- Clean full CI run [#50005701359](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50005701359) on the corrected checkout completed successfully: 59 pytest tests passed, flake8's blocking checks passed, the cross-layer demo passed and the LUMINI check/run passed. PR #252 remains an open, mergeable Draft; no merge or default-branch write was performed.
+- Final refinement separated the traditional proton magic-number set (Z: 2, 8, 20, 28, 50, 82) from the neutron set (N: 2, 8, 20, 28, 50, 82, 126); tests explicitly reject treating 126 as a conventional proton magic number.
+- Final head CI run [#50006293063](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50006293063) completed successfully: 59 pytest tests passed, flake8 blocking checks passed, cross-layer demo passed, and the LUMINI check/run passed. PR #252 remains open, mergeable and Draft; no merge or default-branch write was performed.
+- **Validation state:** software tests pass under the recorded CI environment. This does not empirically validate the physical, chemical, nuclear or relativistic models.
+- **Next step:** open a draft PR, inspect CI, fix any failures, then design the smallest source-linked exoplanet query fixture and a nuclide-data schema without adding live network calls to unit tests.
+
 ## 9. Progress log
 
 ### 2026-12-03 — continuity plan established
