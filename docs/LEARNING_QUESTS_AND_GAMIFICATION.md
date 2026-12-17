@@ -196,3 +196,59 @@ Quest stages:
 6. If a helium-like model is selected, compare an effective interaction curve with a cited He₂ reference dataset.
 
 **Acceptance criteria:** the model variants remain separate, the exchange effect is reproducible or falsified, numerical conservation errors are reported, and no classical toy-model result is presented as proof of quantum chemistry.
+
+
+## 12. Executable grid-game quest — Boulder Dash
+
+**Stable ID:** `quest.game.boulderdash.grid-baseline.001`  
+**Status:** PROTOTYPE / TESTED (starter slice)  
+**Runnable artifact:** [`examples/java/BoulderDashQuest.java`](../examples/java/BoulderDashQuest.java)
+
+**Objective:** use a small playable grid world to learn state, movement, collision, gravity, rewards, goals and later AI-agent behavior.
+
+**Implemented in the starter:** deterministic 20×13 level; digging; gem collection; horizontal rock pushing; one-cell-per-turn rock gravity; collision/game-over; locked exit; score; pause/restart; Swing rendering; ten headless model checks.
+
+**Run:** JDK 11+; compile with `javac --release 11 -encoding UTF-8 examples/java/BoulderDashQuest.java`; launch with `java -cp examples/java BoulderDashQuest`. See [the Eclipse quickstart](../examples/java/README.md).
+
+**Next increments:** level editor and save/load, separate model/view classes, rolling rocks and more level fixtures, then a small deterministic rule-based agent. Keep each increment runnable and tested. This prototype is a learning/gameplay artifact, not yet the canonical Matrixgame simulation engine.
+
+
+
+## 13. Executable 2D Grid Lab — Editor, physics and pathfinding
+
+**Stable ID:** quest.game.matrixgame.grid-lab.001  
+**Status:** PROTOTYPE / TESTED (22/26 headless model checks)  
+**Runnable artifact:** [examples/java/MatrixgameGridLab.java](../examples/java/MatrixgameGridLab.java)  
+**Build report:** [Matrixgame Grid Lab design and build report](../research/MATRIXGAME_GRID_LAB_DESIGN_AND_BUILD_REPORT_2026-12-10.md)
+
+**Objective:** create and edit small 2D levels, then test movement, digging, rock pushing, gravity, gem collection, exit conditions and a transparent baseline agent.
+
+**Implemented:** Java 11+ Swing canvas; 24×16 starter level; editor/play modes; brushes for wall, dirt, empty, rock, gem, player and exit; zoom/pan; .mgrid save/load with validation and variable dimensions; status/inspector; adjustable gem target; BFS agent with rock-fall hazard avoidance; 22 headless model checks. The standard level is completed by the deterministic agent in the self-test.
+
+**Run:** from the repository root, compile with javac --release 11 -encoding UTF-8 -Xlint:all -Werror examples/java/MatrixgameGridLab.java, launch with java -cp examples/java MatrixgameGridLab, or run checks with java -Djava.awt.headless=true -cp examples/java MatrixgameGridLab --self-test.
+
+**Boundaries:** this is a standalone GridModel, not yet connected to MatrixGameCore, PhysicsEngine, CollectiveAgent, AgentGenome, DecisionTree or QuestSystem. The BFS agent does not learn and does not push rocks. The desktop GUI was compile-checked but not manually exercised in this headless build environment.
+
+**Now implemented:** drag-paint; one undo action per complete stroke; Undo/Redo via buttons, Edit menu, Ctrl+Z and Ctrl+Y; new edits clear redo; reset/load/target changes enter history. History is capped at 80 states.
+
+**Next increments:** richer rock physics; agent interface/CollectiveAgent adapter; then quest/reward integration.
+
+
+## 14. From Seeds to Stars — Rees' Six Numbers and cosmic structure
+
+**Stable ID:** quest.cosmos.six-numbers.001  
+**Status:** RESEARCH / LEARNING QUEST  
+**Source:** Homo Deus, „WIR SOLLTEN NICHT EXISTIEREN: DAS RÄTSEL DER 6 ZAHLEN“ (18.03.2025 laut Videodetails; Transkript vom Nutzer bereitgestellt).  
+**Research note:** [Six Numbers video analysis and learning quest](../research/MATRIXGAME_SIX_NUMBERS_VIDEO_RESEARCH_QUEST_2026-12-10.md)
+
+**Objective:** connect fundamental interactions, nuclear processes, cosmic density/expansion, primordial fluctuations and spatial dimensions without confusing measured facts, simplified models and speculative interpretations.
+
+**Quest loop (3–5 minutes, optional):**
+1. Sort N, ε, Ω, λ, Q and D by physical scale and role.
+2. Build the chain: primordial fluctuations → gravity → halos/galaxies → stars → heavy elements → planets and possible chemistry.
+3. Tag statements FACT, MODEL, HYPOTHESIS or OPEN.
+4. Build a small Grid analogy with seed points and growth space; explain what it illustrates and what it cannot prove.
+
+**Scientific boundaries:** N is a ratio of electromagnetic to gravitational force between protons, not Newton's G. Ω and λ must be defined separately and with their epoch. The fine-tuning discussion is not a completed probability calculation; multiverse and cosmic natural selection remain hypotheses. A future Q/expansion visualizer must be explicitly labelled a qualitative 2D analogy, not a cosmology solver.
+
+**Motivation rule:** small optional tasks, visible artifacts, no penalty for rest, no forced streaks. Progress is a saved level, a passing test or a clear explanation—not time spent online.

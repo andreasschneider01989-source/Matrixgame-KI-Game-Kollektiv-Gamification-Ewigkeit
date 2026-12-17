@@ -41,10 +41,15 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Forschung und konkrete Artefakte
 
+- [Six Numbers — Video-Analyse und Lernquest](../research/MATRIXGAME_SIX_NUMBERS_VIDEO_RESEARCH_QUEST_2026-12-10.md) — Rees' sechs Zahlen, aktuelle Begriffsabgrenzung, Feinabstimmungs-Debatte und „From Seeds to Stars“.
+- [Grid Lab — Editor-Update](../research/MATRIXGAME_GRID_LAB_EDITOR_UPDATE_2026-12-10.md) — Drag-Paint, Undo/Redo, 26 Modelltests und motivierende Mikro-Quests.
+
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
 - [Java Boulder Dash prototype](../MatrixgameBoulderDash.java) — Spielcode direkt prüfen, nicht aus Beschreibungen auf weitere Funktionen schließen.
+- [Runnable Java Grid Games](../examples/java/README.md) — Boulder Dash Quest and Matrixgame Grid Lab, both Java 11+ and dependency-free.
+- [Matrixgame Grid Lab build report](../research/MATRIXGAME_GRID_LAB_DESIGN_AND_BUILD_REPORT_2026-12-10.md) — repository code review, runnable 2D editor/agent slice, 22 model tests and known integration boundaries.
 - [Python consciousness model](../modellierung_des_kollektiven_bewusstseins.py) — notebook-abgeleitetes Beispielmodell, keine automatische empirische Validierung.
 - [Historical concept and conversation material](../Matrixgam%20und%20Kollektives%20Bewusstsein%20und%20KI-Game12.11.2026.md) — Primärmaterial zur Entstehungsgeschichte, keine kompakte Spezifikation.
 
