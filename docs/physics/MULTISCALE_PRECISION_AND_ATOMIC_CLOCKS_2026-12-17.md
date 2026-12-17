@@ -84,7 +84,7 @@ For Solar System trajectories, the first calibrated goal remains a common-epoch,
 
 A common verbal shorthand says that atoms "vibrate". That is not a literal mechanical vibration of the atom. An atomic clock uses a highly reproducible quantum transition frequency between two internal energy states.
 
-The current SI second is defined by fixing the unperturbed ground-state hyperfine transition frequency of caesium-133 at exactly 9,192,631,770 Hz. Equivalently, one second is the duration of 9,192,631,770 periods of the radiation corresponding to that transition. The BIPM identifies this as the unit of proper time in general relativity. [BIPM: SI second](https://www.bipm.org/en/si-base-units/second).
+The current SI second is defined by fixing the unperturbed ground-state hyperfine transition frequency of caesium-133 at exactly 9,192,631,770 Hz. Equivalently, one second is the duration of 9,192,631,770 periods of the radiation corresponding to that transition. The operational clock states are the F=3, m_F=0 and F=4, m_F=0 hyperfine levels of the caesium ground state. They arise from coupling nuclear and electron angular momenta. The BIPM identifies the second as the unit of proper time in general relativity. [BIPM: SI second](https://www.bipm.org/en/si-base-units/second), [NIST: caesium hyperfine levels](https://tf.nist.gov/general/pdf/1914.pdf).
 
 "Hyperfine transition" is the precise term. It is not a thermodynamic phase transition. The tiny energy splitting arises from interactions involving the angular momenta and magnetic moments of the atomic nucleus and electrons. The two clock states have slightly different energies:
 
