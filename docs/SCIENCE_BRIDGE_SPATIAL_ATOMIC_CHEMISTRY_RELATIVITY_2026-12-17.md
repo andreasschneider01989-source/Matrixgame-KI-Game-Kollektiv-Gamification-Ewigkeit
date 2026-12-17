@@ -34,6 +34,8 @@ The code uses a reference acceleration at a reference distance rather than reusi
 
 This extension is a mathematical simulation experiment. It does not show that physical space has two or four large spatial dimensions. If extra dimensions exist but are compactified, long-range gravity could still appear three-dimensional. It also does not unify gravity with electromagnetism or the strong/weak nuclear interactions.
 
+For a potential whose gradient produces this field, the radial dependence is proportional to r^(2-D) for D other than 2; in D=2 it is logarithmic in r. The implemented helper computes the field/acceleration, not this potential. The 1/r result in 2D refers to field magnitude, not to the potential.
+
 ## 3. 4D rotations and 3D projection
 
 A four-dimensional point has coordinates (x, y, z, w). Rotations can occur in any coordinate plane, such as x–w or y–z. A 4D rotation preserves the Euclidean norm, just as a 3D rotation does.
@@ -91,6 +93,8 @@ The common equation is:
 
 The products are an alkaline metal hydroxide and hydrogen gas; the reaction releases heat. The user's opened videos of caesium and rubidium are demonstrations of this well-known trend, not safe experiments to reproduce. No hands-on testing is proposed.
 
+The opened caesium slow-motion video is from the University of Nottingham's Periodic Videos channel (2013). Its description identifies Professor Martyn Poliakoff; a separate RSC teaching resource shows the rubidium/caesium comparison. The caesium-video note also points out that hydrogen produced by the reaction can ignite in air, so not every visible explosion is the metal-water reaction alone.
+
 A useful data-model distinction is between a qualitative observation ("vigorous", "flame", "explosive") and a measured reaction rate, temperature rise, released energy or gas volume. Qualitative video labels cannot be treated as calibrated numerical measurements.
 
 ## 7. Halogens and the fluorine hypothesis
@@ -98,6 +102,8 @@ A useful data-model distinction is between a qualitative observation ("vigorous"
 Oxidizing power increases up Group 17; fluorine is the strongest common elemental oxidizer, followed by chlorine, bromine and iodine. The trend is associated with the ability of a halogen molecule to accept electrons, not simply the corrosiveness of its gas.
 
 Fluorine gas is toxic and corrosive, reacts violently with water, can form hydrofluoric acid and oxygen, and can ignite many materials. It does not behave as a benign, oxygen-like gas. Chlorine is also toxic and corrosive, but the chemical reactivity profiles are not interchangeable.
+
+A precise wording correction: F2 is a powerful oxidizer, not a fuel that simply burns like a combustible gas. The hazard is that it can cause other materials to ignite and reacts violently with water; NOAA/CAMEO classifies fluorine as poisonous, corrosive and oxidizing, with a flammability rating of zero under typical fire conditions.
 
 There is a real biological discovery: the bacterium Streptomyces cattleya has a fluorinase enzyme that uses fluoride to make a carbon–fluorine bond in an organofluorine compound. That is not production of elemental F2 gas. The speculative scenario of microbes evolving to release fluorine gas should remain FICTION / OPEN HYPOTHESIS, not a forecast or an established evolutionary pathway.
 
@@ -167,6 +173,8 @@ Clock types:
 
 A useful remembered term may be the CMB rest frame: the frame in which the cosmic microwave background is nearly isotropic. It is a useful cosmological reference frame, not a violation of the local principle of relativity or a universal preferred frame for local physical laws.
 
+This is a plausible match for the three-letter abbreviation you were recalling, but I cannot be certain without another clue. As a laboratory example, a 2023 Nature Communications experiment compared five strontium atomic ensembles across a 1 cm vertical span and measured a gravitational-redshift gradient consistent with general relativity; NIST also documents millimetre-scale clock tests. These are direct measurements of clock-rate differences, not merely theoretical corrections.
+
 ## 11. Solar System 3D foundations
 
 JPL Horizons provides Cartesian state vectors and orbital elements for Solar System bodies. A simulation must preserve epoch, time scale, reference center, reference frame (for example ICRF), units and light-time/aberration settings. Raw vectors from different frames or epochs must not be mixed.
@@ -206,3 +214,7 @@ The highest-value first milestone is not a grand unified theory. It is a set of 
 - NASA Exoplanet Archive TAP guide: https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html
 - NASA Exoplanet Archive Atmospheric Spectra: https://exoplanetarchive.ipac.caltech.edu/cgi-bin/atmospheres/nph-firefly?atmospheres=
 - JPL Horizons Manual: https://ssd.jpl.nasa.gov/horizons/manual.html
+- Periodic Videos / University of Nottingham, Caesium in Water (slow motion): https://www.youtube.com/watch?v=D4pQz3TC0Jo
+- RSC Education, How do alkali metals react with water?: https://edu.rsc.org/lesson-plans/how-do-alkali-metals-react-with-water-14-16-years/89.article
+- Nature Communications (2023), miniature clock network gravitational redshift experiment: https://www.nature.com/articles/s41467-023-40629-8
+- PDG Review, Cosmic Microwave Background dipole and rest frame: https://pdg.lbl.gov/2018/reviews/rpp2018-rev-cosmic-microwave-background.pdf
