@@ -140,7 +140,11 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 - Scientific boundaries are explicit: WMO pure-water/ice saturation equations have stated ranges; the surface model is a local explicit-Euler tile step (maximum one hour) with parameterized sensible/moisture/ground exchange; it does not solve atmospheric circulation, convection, cloud microphysics, precipitation, horizontal transport or full water-cycle closure.
 - The module outputs evaporation leaving the surface but does not yet add it to an atmospheric store. The next coupled water model must conserve total water across surface, soil, air, runoff and precipitation.
 - Existing Gaia Commons v0.3 PR #244 and Java Living Biosphere PR #240 remain drafts; this work has not merged or modified their source archives. Main remains unchanged.
-- **Next step:** run the dedicated GitHub Actions workflow, then define the versioned per-tile WorldSnapshot adapter and an atmospheric moisture store before adding horizontal wind transport and precipitation.
+- Upgraded the dedicated workflow to the current official GitHub Actions releases: `actions/checkout@v7` and `actions/setup-java@v6.3.0`. Official release references: https://github.com/actions/checkout/releases and https://github.com/actions/setup-java/releases.
+- GitHub Actions run [#50107688488](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50107688488) passed with the updated workflow: Java 11 build and **13 self-tests passed**, synthetic demo completed, no deprecation warning for the previous action versions.
+- Existing Python pipeline run [#50107298043](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50107298043) also passed: **38 pytest tests**, blocking flake8 checks, cross-layer demo and LUMINI check/run.
+- Current Draft PR [#259 — Earth Systems Lab](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/259) is open and mergeable; no merge or default-branch change was performed.
+- **Next step:** define the versioned per-tile WorldSnapshot adapter and an atmospheric moisture store before adding horizontal wind transport and precipitation.
 
 
 ### 2026-12-03 — continuity plan established
