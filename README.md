@@ -297,6 +297,7 @@ A Kepler reference now solves the elliptic two-body problem analytically, includ
 - [Issue #262 — Solar-System validation against JPL Horizons](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/262)
 - [Issue #263 — Three-body scattering and binary hardening](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/263)
 - [Issue #264 — Multi-messenger signal timing](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/264)
+- [Issue #265 — Step-doubling error controller](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/265)
 
 **Current verification:** 9 Gravity Lab and 7 Kepler self-tests passed on Java 11; Canvas syntax and both circular/elliptic WorldSnapshots validate in CI. The e=0.6, a=1 synthetic ellipse uses 1,600 Verlet steps per orbit; one-period endpoint position error is 0.00148969903 and velocity error is 0.00665849667 in model units.
 
