@@ -218,3 +218,18 @@ From the successful CI run #50186187553:
 - Fixed-step e=0.6 reference: 1,600 Verlet steps, position error 1.48969903e-3, velocity error 6.65849667e-3 and maximum relative energy error 1.14275408e-4.
 
 This is a promising result for one synthetic orbit, not an empirical claim about the Solar System or a universal ranking of integrators. The adaptive method remains optional until reviewers assess the full range of tests.
+
+
+### Earth free-fall reference seed for Issue #267
+
+Candidate source values (baseline only):
+- JPL DE440 Earth gravitational parameter: GM = 398600.435507 km³/s² = 3.98600435507e14 m³/s² ([JPL](https://ssd.jpl.nasa.gov/astro_par.html)).
+- NASA volumetric mean Earth radius: R = 6371.000 km; the fact sheet reports mean surface gravity 9.820 m/s² ([NASA](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html)).
+- NIST CODATA 2022: G = 6.67430(15)e-11 m³ kg⁻¹ s⁻², relative standard uncertainty 2.2e-5 ([NIST](https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf)).
+
+For a spherical, non-rotating Earth with h = 10 m and release from rest:
+- Surface field from GM/R²: g₀ = 9.820250332 m/s².
+- Constant-g approximation: t = 1.427097740 s; v = 14.014457058 m/s.
+- Fixed-central-body inverse-square radial solution: t = 1.427099607 s; v = 14.014446060 m/s.
+
+At this small altitude, the constant-g approximation is extremely close; the difference is a useful scale check, not a contradiction. These are calculated reference values, not measurements of a specific drop. A local benchmark must later state latitude, rotation, oblateness, actual surface radius, atmosphere and release conditions. For the finite-mass two-body engine, derive Earth mass consistently from the selected G and GM, and keep the small Earth recoil observable.
