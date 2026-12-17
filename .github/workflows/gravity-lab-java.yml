@@ -1,0 +1,39 @@
+name: Gravity Lab Java
+
+on:
+  push:
+    branches:
+      - "feat/gravity-lab-infinity-canvas-2026-12-17"
+    paths:
+      - ".github/workflows/gravity-lab-java.yml"
+      - "src/main/java/de/matrixgame/gravity/**"
+      - "src/test/java/de/matrixgame/gravity/**"
+      - "scripts/build-gravity-lab.sh"
+  pull_request:
+    paths:
+      - ".github/workflows/gravity-lab-java.yml"
+      - "src/main/java/de/matrixgame/gravity/**"
+      - "src/test/java/de/matrixgame/gravity/**"
+      - "scripts/build-gravity-lab.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "11"
+      - name: Compile, test and export the reproducible Gravity Lab fixture
+        run: |
+          chmod +x scripts/build-gravity-lab.sh
+          ./scripts/build-gravity-lab.sh
+      - name: Upload Canvas fixture
+        uses: actions/upload-artifact@v6
+        with:
+          name: gravity-lab-world-snapshot
+          path: web/data/gravity-demo.json
