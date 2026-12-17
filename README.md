@@ -107,6 +107,15 @@ A working, deliberately limited compiler is now available in `lumini_compiler/`.
 
 Quick start: `python -m pip install -e .`, then `lumini check examples/lumini/earth_surface_gravity.lumini` and `lumini run examples/lumini/earth_surface_gravity.lumini`.
 
+## Matrixgame Run Manifest Adapter MVP — 14 December 2026
+
+The first engine-neutral run contract is now defined as `matrixgame.run-manifest` 1.0.0. A small adapter converts completed LUMINI 0.1.0 manifests into this portable format while preserving run identity, SI outputs, hashes and validation status. Missing timestamps, solver details, dataset hashes and Git commit information are not fabricated. The adapter does not execute simulations or claim scientific validation.
+
+- [Adapter specification and quick start](docs/RUN_MANIFEST_ADAPTER_MVP_2026-12-14.md)
+- [LUMINI source Run Manifest schema](matrixgame-protocol/lumini-run-manifest.schema.json)
+- [Normalized Run Manifest schema](matrixgame-protocol/run-manifest.schema.json)
+- [Runnable adapter example](examples/run_manifest_adapter_demo.py)
+
 ## LUMINI Idea Inbox, compiler filters and multilingual interoperability — 11 November 2026
 
 A specification for preserving raw ideas, tracing transparent compiler filters, separating evidence from models and hypotheses, proposing causal graphs, routing ideas into quests or code modules, and translating a shared semantic model into multiple natural languages and programming targets. Includes multi-LLM proposal/review roles, privacy and provenance rules, and a staged Java MVP. This is a design, not an implemented compiler.

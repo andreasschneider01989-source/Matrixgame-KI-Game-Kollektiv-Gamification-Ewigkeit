@@ -23,6 +23,7 @@ jobs:
           /modellierung_des_kollektiven_bewusstseins.py
           /matrixgame_science/
           /lumini_compiler/
+          /matrixgame-protocol/
           /tests/
           /examples/
           /pyproject.toml
@@ -51,3 +52,4 @@ jobs:
       run: |
         lumini check examples/lumini/earth_surface_gravity.lumini
         lumini run examples/lumini/earth_surface_gravity.lumini --output /tmp/lumini-run.json
+        python examples/run_manifest_adapter_demo.py > /tmp/matrixgame-run-manifest.json
