@@ -21,7 +21,7 @@ public final class GravitySnapshotJson {
             .append("  \"engine\": \"matrixgame-java-gravity-0.1.0\",\n")
             .append("  \"simulationType\": \"NewtonianNBodyVelocityVerlet\",\n")
             .append("  \"epistemicStatus\": \"MODEL\",\n")
-            .append("  \"provenance\": \"Synthetic two-body circular-orbit benchmark; not measured ephemeris data.\",\n")
+            .append("  \"provenance\": \"Synthetic Newtonian two-body benchmark; not measured ephemeris data.\",\n")
             .append("  \"units\": {\"length\": \"").append(escape(lengthUnit))
             .append("\", \"mass\": \"").append(escape(massUnit))
             .append("\", \"time\": \"").append(escape(timeUnit)).append("\"},\n")
