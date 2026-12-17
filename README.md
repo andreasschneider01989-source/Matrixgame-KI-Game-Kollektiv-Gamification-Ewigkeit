@@ -271,3 +271,14 @@ mvn clean package
 # Ausführen
 java -jar target/matrixgame-simulator-1.0.0.jar
 ```
+
+
+## Gravity Lab 0.1 — Newtonian N-body core
+
+A separate Java 11 prototype adds pairwise Newtonian gravity, fixed-step velocity-Verlet integration, conservation diagnostics, a dynamical timestep adviser, and a versioned JSON snapshot for the existing Infinite Explorer. The Canvas adds a read-only Gravity Lab view with selectable X/Y/Z projection axes, independent display scales, trajectory playback and a screen-space minimum marker size. Renderer controls never modify the simulation state.
+
+- [Gravity Lab scientific and numerical notes](docs/GRAVITY_LAB_0_1_2026-12-17.md)
+- [WorldSnapshot v1 JSON Schema](matrixgame-protocol/gravity-world-snapshot-v1.schema.json)
+- [Java build, tests and snapshot export](scripts/build-gravity-lab.sh)
+
+**Status:** MODEL prototype; synthetic two-body benchmark only. No measured ephemeris data, field calibration or real-world prediction skill is claimed. The Java demo uses model units with G=1; the Canvas fixture is downsampled from the same deterministic run. PR #260 is stacked on the still-draft Infinite Explorer PR #85; merge and browser acceptance remain open.
