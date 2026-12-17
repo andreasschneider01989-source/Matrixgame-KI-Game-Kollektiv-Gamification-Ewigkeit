@@ -24,8 +24,13 @@ jobs:
   compile-and-self-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout only required physics sources
         uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/main/java/de/matrixgame/physics/GravityLaboratory.java
+            /src/main/java/de/matrixgame/physics/Vector3D.java
 
       - name: Set up Java 11
         uses: actions/setup-java@v4
