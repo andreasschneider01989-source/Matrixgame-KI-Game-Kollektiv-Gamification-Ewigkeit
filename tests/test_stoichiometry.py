@@ -33,6 +33,10 @@ def test_rejects_unknown_symbols_and_unsupported_notation():
     for formula in ("Xx2", "Fe3+", "CuSO4·5H2O", "Mg(OH", "H2)", "H0", "2H2"):
         with pytest.raises((ValueError, TypeError)):
             parse_formula(formula)
+    with pytest.raises(ValueError):
+        parse_formula("H" + "(" * 65 + "O" + ")" * 65)
+    with pytest.raises(ValueError):
+        parse_formula("H" + "9" * 8)
 
 
 def test_balances_water_formation():
