@@ -1,20 +1,30 @@
-# Last verified against the Java 11 GravityLaboratory sources on 2026-12-17.
+# Includes split-time, split-coordinate, adaptive-step and gravity self-tests.
+# Java 11 validation for the precision-aware gravity laboratory.
 name: Gravity Laboratory Java 11
 
 on:
   push:
     branches:
-      - feat/java-gravity-laboratory-2026-12-17
+      - feat/multiscale-precision-time-2026-12-17
     paths:
       - "src/main/java/de/matrixgame/physics/GravityLaboratory.java"
       - "src/main/java/de/matrixgame/physics/Vector3D.java"
+      - "src/main/java/de/matrixgame/physics/SimulationTime.java"
+      - "src/main/java/de/matrixgame/physics/SplitVector3D.java"
+      - "src/main/java/de/matrixgame/physics/AdaptiveStepController.java"
+      - "src/main/java/de/matrixgame/physics/OrbitHermiteInterpolator.java"
       - ".github/workflows/gravity-laboratory.yml"
   pull_request:
     branches:
       - main
+      - feat/java-gravity-laboratory-2026-12-17
     paths:
       - "src/main/java/de/matrixgame/physics/GravityLaboratory.java"
       - "src/main/java/de/matrixgame/physics/Vector3D.java"
+      - "src/main/java/de/matrixgame/physics/SimulationTime.java"
+      - "src/main/java/de/matrixgame/physics/SplitVector3D.java"
+      - "src/main/java/de/matrixgame/physics/AdaptiveStepController.java"
+      - "src/main/java/de/matrixgame/physics/OrbitHermiteInterpolator.java"
       - ".github/workflows/gravity-laboratory.yml"
   workflow_dispatch:
 
@@ -32,6 +42,10 @@ jobs:
           sparse-checkout: |
             /src/main/java/de/matrixgame/physics/GravityLaboratory.java
             /src/main/java/de/matrixgame/physics/Vector3D.java
+            /src/main/java/de/matrixgame/physics/SimulationTime.java
+            /src/main/java/de/matrixgame/physics/SplitVector3D.java
+            /src/main/java/de/matrixgame/physics/AdaptiveStepController.java
+            /src/main/java/de/matrixgame/physics/OrbitHermiteInterpolator.java
 
       - name: Set up Java 11
         uses: actions/setup-java@v4
@@ -39,11 +53,15 @@ jobs:
           distribution: temurin
           java-version: "11"
 
-      - name: Compile gravity laboratory
+      - name: Compile precision-aware gravity laboratory
         run: |
           mkdir -p out
           javac --release 11 -encoding UTF-8 -d out \
             src/main/java/de/matrixgame/physics/Vector3D.java \
+            src/main/java/de/matrixgame/physics/SimulationTime.java \
+            src/main/java/de/matrixgame/physics/SplitVector3D.java \
+            src/main/java/de/matrixgame/physics/AdaptiveStepController.java \
+            src/main/java/de/matrixgame/physics/OrbitHermiteInterpolator.java \
             src/main/java/de/matrixgame/physics/GravityLaboratory.java
 
       - name: Run deterministic self-tests
