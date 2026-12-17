@@ -84,6 +84,8 @@ Horizontal and vertical display axes can independently select X, Y and Z. Their 
 
 Newtonian gravity is an excellent approximation for many weak-field, low-speed systems. It unifies terrestrial free-fall and planetary motion in one model. For precise long-term planetary ephemerides, the model must match the reference force model and may need relativistic corrections.
 
+**Important implementation boundary:** GravityEngine computes every pair force from the bodies' simultaneous positions at the current integration state. That is the instantaneous-action-at-a-distance structure of Newtonian gravity. It is an approximation in the Newtonian model, not evidence that real gravitational changes propagate instantaneously or faster than light. A relativistic gravity layer must model spacetime dynamics and gravitational-wave propagation separately.
+
 For the Solar System, do not manually tune plausible-looking masses, distances and velocities. Use JPL Horizons Cartesian state vectors with documented target, centre, frame, time scale, epoch, units, query parameters, uncertainties and provenance. Horizons is an ephemeris reference system, not a raw single-observation feed.
 
 Next: Issue #262.
