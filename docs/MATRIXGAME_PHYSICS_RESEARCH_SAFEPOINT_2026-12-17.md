@@ -17,6 +17,7 @@ Related open work:
 - [Issue #262 — Solar-System validation against JPL Horizons](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/262)
 - [Issue #263 — three-body scattering and binary hardening](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/263)
 - [Issue #264 — neutrino / gravitational-wave / light arrival timing](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/264)
+- [Issue #265 — step-doubling error controller for close encounters](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/265)
 
 ## 2. Implemented Java modules
 
@@ -133,7 +134,7 @@ Next: Issue #264.
 ## 6. Ordered roadmap
 
 1. **COMPLETED / PR #261:** analytic elliptic Kepler reference and numerical convergence tests.
-2. **NEXT:** implement a step-doubling or otherwise defensible local-error estimator; compare accuracy and runtime against fixed-step Verlet, especially near periapsis and close encounters.
+2. **NEXT / Issue #265:** implement a step-doubling or otherwise defensible local-error estimator; compare accuracy and runtime against fixed-step Verlet, especially near periapsis and close encounters.
 3. **THEN / Issue #262:** load a documented Solar-System barycentric state from JPL Horizons and compare propagation residuals with reference uncertainty.
 4. **THEN / Issue #263:** deterministic three-body scattering, escape detection and binary-hardening diagnostics.
 5. Add physical collision/merger models as separate modules with energy and angular-momentum accounting.
