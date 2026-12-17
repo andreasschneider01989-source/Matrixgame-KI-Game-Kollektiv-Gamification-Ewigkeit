@@ -49,6 +49,9 @@ jobs:
     - name: Run cross-layer demo
       run: |
         python examples/cross_layer_demo.py
+    - name: Run stoichiometry demo
+      run: |
+        python examples/stoichiometry_demo.py
     - name: Check and run LUMINI example
       run: |
         lumini check examples/lumini/earth_surface_gravity.lumini
