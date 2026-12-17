@@ -792,7 +792,8 @@
         ui.units.textContent = String(scouts.length).padStart(2,"0");
         ui.coords.textContent = camera.x.toFixed(1) + " / " + camera.y.toFixed(1);
       }
-      ui.zoom.textContent = Math.round(camera.zoom * 100) + "%";
+      ui.zoom.textContent = activeLayer==="gravity" && (camera.zoom<1e-4 || camera.zoom>1e3)
+        ? camera.zoom.toExponential(2) + "x" : Math.round(camera.zoom * 100) + "%";
     }
 
     function renderObjects() {
@@ -931,10 +932,14 @@
       ui.spawnButton.hidden = activeLayer === "gravity";
       ui.questCard.hidden = activeLayer === "gravity";
       if (activeLayer === "gravity") {
+        if (gravitySnapshot && selected.type !== "gravity" && gravitySnapshot.frames[0].bodies[0]) {
+          selected = {type:"gravity",id:gravitySnapshot.frames[0].bodies[0].id};
+        }
         ui.engineLabel.textContent = "JAVA · VELOCITY-VERLET SNAPSHOT";
         ui.warning.textContent = "GRAVITY LAB: synthetic MODEL snapshot, not an observed planetary ephemeris. Display controls never alter the Java simulation state.";
         loadGravitySnapshot();
       } else {
+        if (selected.type === "gravity") selected = {type:"scout",id:scouts[0].id};
         ui.engineLabel.textContent = "LOCAL DEMO ENGINE";
         ui.warning.textContent = "PROTOTYPE DATA: Orte, Scouts, Ressourcenwerte und Questziele sind illustrative Spielinhalte, keine realen Messdaten oder validierten Ökosystemprognosen.";
       }
@@ -1086,11 +1091,11 @@
     });
     ui.gravityScaleX.addEventListener("change",() => {
       const value=Number(ui.gravityScaleX.value);
-      if(Number.isFinite(value)&&value>0){gravityScaleX=value;draw();} else {ui.gravityScaleX.value=String(gravityScaleX);showToast("Horizontal scale must be finite and positive");}
+      if(Number.isFinite(value)&&value>=1e-12&&value<=1e12){gravityScaleX=value;camera.x=0;camera.y=0;draw();} else {ui.gravityScaleX.value=String(gravityScaleX);showToast("Horizontal scale must be in [1e-12, 1e12]");}
     });
     ui.gravityScaleY.addEventListener("change",() => {
       const value=Number(ui.gravityScaleY.value);
-      if(Number.isFinite(value)&&value>0){gravityScaleY=value;draw();} else {ui.gravityScaleY.value=String(gravityScaleY);showToast("Vertical scale must be finite and positive");}
+      if(Number.isFinite(value)&&value>=1e-12&&value<=1e12){gravityScaleY=value;camera.x=0;camera.y=0;draw();} else {ui.gravityScaleY.value=String(gravityScaleY);showToast("Vertical scale must be in [1e-12, 1e12]");}
     });
     ui.gravityScrubber.addEventListener("input",() => {
       if(!gravitySnapshot) return;
