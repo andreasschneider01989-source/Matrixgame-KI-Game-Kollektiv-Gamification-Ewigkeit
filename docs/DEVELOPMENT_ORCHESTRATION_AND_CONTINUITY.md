@@ -130,6 +130,23 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 
 ## 9. Progress log
 
+### 2026-12-17 — Earth Systems Lab: psychrometrics and surface energy
+
+- Inspected Earth Project Issue #15, Gaia Water Cycle draft PR #26, Gaia Commons spatial draft PR #244, Java Living Biosphere draft PR #240, and WorldSnapshot bridge Issue #97. The repository already has a Python spatial ecosystem model and a separate Java organism simulator; the new work therefore adds a reusable physics slice rather than another hydrology/ecology engine.
+- Created Issue [#258 — psychrometric and surface-energy Java primitives](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/258) and branch `feat/earth-surface-atmosphere-2026-12-17` from main.
+- Added Java 11 classes under `src/main/java/de/matrixgame/environment/`: `MoistAir`, `SurfaceState`, `SurfaceForcing`, and `SurfaceEnergyBalance`.
+- Added 13 dependency-free self-tests and a synthetic two-surface demo. Local build with `javac --release 11 -Xlint:all` passed: **13 tests passed**. Demo compares albedo 0.12 vs 0.62, reports humidity/dew point, surface temperature, evaporation and energy residual.
+- Added module manifest `matrixgame-protocol/earth-systems-atmosphere-module-v1.json`, focused scientific documentation, an Earth Systems clustering/roadmap document, README/index entries and a dedicated Java 11 GitHub Actions workflow.
+- Scientific boundaries are explicit: WMO pure-water/ice saturation equations have stated ranges; the surface model is a local explicit-Euler tile step (maximum one hour) with parameterized sensible/moisture/ground exchange; it does not solve atmospheric circulation, convection, cloud microphysics, precipitation, horizontal transport or full water-cycle closure.
+- The module outputs evaporation leaving the surface but does not yet add it to an atmospheric store. The next coupled water model must conserve total water across surface, soil, air, runoff and precipitation.
+- Existing Gaia Commons v0.3 PR #244 and Java Living Biosphere PR #240 remain drafts; this work has not merged or modified their source archives. Main remains unchanged.
+- Upgraded the dedicated workflow to the current official GitHub Actions releases: `actions/checkout@v7` and `actions/setup-java@v6.3.0`. Official release references: https://github.com/actions/checkout/releases and https://github.com/actions/setup-java/releases.
+- GitHub Actions run [#50107688488](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50107688488) passed with the updated workflow: Java 11 build and **13 self-tests passed**, synthetic demo completed, no deprecation warning for the previous action versions.
+- Existing Python pipeline run [#50107298043](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50107298043) also passed: **38 pytest tests**, blocking flake8 checks, cross-layer demo and LUMINI check/run.
+- Current Draft PR [#259 — Earth Systems Lab](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/259) is open and mergeable; no merge or default-branch change was performed.
+- **Next step:** define the versioned per-tile WorldSnapshot adapter and an atmospheric moisture store before adding horizontal wind transport and precipitation.
+
+
 ### 2026-12-03 — continuity plan established
 
 - Added this durable orchestration document and made it a primary entry point for future AI-assisted sessions.

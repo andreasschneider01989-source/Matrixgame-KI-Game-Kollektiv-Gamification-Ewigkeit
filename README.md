@@ -50,6 +50,16 @@ The broader vision for human–AI collaboration, cross-project improvement quest
 
 This is a proposed direction for future development, not a claim that the network or its automation is already implemented.
 
+## Earth Systems Lab — atmosphere, surface energy, water and biosphere
+
+A new dependency-free Java 11 prototype adds WMO-based moist-air calculations and a local land-surface energy step. It calculates humidity and dew point, then accounts for absorbed shortwave radiation, longwave exchange, sensible heat, evaporation/latent heat and heat transfer to the substrate.
+
+- [Earth Systems Java module and scientific limits](docs/EARTH_SURFACE_ATMOSPHERE_ENGINE_2026-12-17.md)
+- [Clustered Earth Systems development roadmap](docs/EARTH_SYSTEMS_LAB_ROADMAP_2026-12-17.md)
+- [Implementation quest #258](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/258)
+
+This is a local-tile MODEL prototype, not a weather forecast. It is designed to connect later with existing Gaia Commons spatial hydrology and the Java Living Biosphere through the WorldSnapshot / Infinity Canvas bridge. No field calibration has been performed.
+
 ## Universal Knowledge Engine (proposed)
 
 The Universal Knowledge Engine documentation connects scientific knowledge, personal and collective learning, simulations, evidence, quests, and future asynchronous research networks. These documents are specifications and learning maps, not claims that the described systems are already implemented.
