@@ -545,7 +545,8 @@ public final class GravityLaboratory {
         testSplitPrecisionTime();
         testSplitCoordinatePrecision();
         testAdaptiveStepDoubling();
-        System.out.println("GravityLaboratory self-tests: 7 passed.");
+        testHermiteInterpolationAtLargeOrigin();
+        System.out.println("GravityLaboratory self-tests: 8 passed.");
     }
 
     private static void testTwoBodyRandomPairEqualsFullPair() {
@@ -622,6 +623,21 @@ public final class GravityLaboratory {
         if (!(report.getMinimumAcceptedStepSeconds() > 0.0)) throw new AssertionError("adaptive minimum step was not recorded");
         assertClose(report.getFinalTime().secondsSince(new SimulationTime()), 0.5, 1.0e-12, "adaptive physical duration");
         if (sim.getBodies().size() != 2) throw new AssertionError("adaptive integration changed body count");
+    }
+
+    private static void testHermiteInterpolationAtLargeOrigin() {
+        SimulationTime start = new SimulationTime(9_000_000_000_000_000L, 0.0);
+        SimulationTime end = start.plusSeconds(2.0);
+        SimulationTime middle = start.plusSeconds(1.0);
+        SplitVector3D p0 = SplitVector3D.of(1.0e16, -1.0e16, 1.0e16);
+        SplitVector3D p1 = p0.add(new Vector3D(10.0, 0.0, 0.0));
+        Vector3D velocity = new Vector3D(5.0, 0.0, 0.0);
+
+        OrbitHermiteInterpolator.StateSample sample = OrbitHermiteInterpolator.interpolate(
+            start, end, p0, velocity, p1, velocity, middle
+        );
+        assertClose(sample.getPositionM().subtract(p0).getX(), 5.0, 1.0e-12, "Hermite midpoint position");
+        assertClose(sample.getVelocityMPerS().getX(), 5.0, 1.0e-12, "Hermite midpoint velocity");
     }
 
     private static double maxEnergyDrift(double dt) {
