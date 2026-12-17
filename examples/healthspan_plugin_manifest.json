@@ -1,0 +1,21 @@
+{
+  "plugin_id": "matrixgame.healthspan.education",
+  "version": "0.1.0",
+  "schema_version": "matrixgame.health-quest.v1",
+  "permitted_fields": [
+    "quest_id",
+    "selected_at",
+    "completed_at"
+  ],
+  "capabilities": [
+    "education",
+    "voluntary_quest_selection",
+    "local_export",
+    "pause",
+    "revoke",
+    "delete"
+  ],
+  "external_health_data": false,
+  "clinical_actions": false,
+  "pathogen_optimization": false
+}
