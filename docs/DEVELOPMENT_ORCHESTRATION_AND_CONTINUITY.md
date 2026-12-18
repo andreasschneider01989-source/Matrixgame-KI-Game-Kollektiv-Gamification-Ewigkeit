@@ -149,3 +149,13 @@ For each later session append:
 - New risks or contradictions:
 - Next highest-priority unblocked task:
 - User decision needed (if any):
+
+
+### 2026-12-18 — Matrixgame × Geodesic Observer world-model savepoint
+
+- Added [Parallel World-Model and Knowledge-Evolution Savepoint](MATRIXGAME_GEODESIC_PARALLEL_WORLD_MODEL_AND_KNOWLEDGE_EVOLUTION_SAVEPOINT_2026-12-18.md) and indexed it.
+- Created master quest [#272 — Genesis → Geometry → Dynamics → Matter](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/272), linked to the existing Gravity Lab #269, Strategy Lab #270 and Formal Methods Bridge #271. These are linked workstreams, not separate repositories or a replacement for the existing priority stack.
+- Compared the historical 481-kB Matrixgame formula collection with the public Geodesic Observer v0.9.1 architecture and the visible WhatsApp outgoing message. No Aaron reply or agreement was inferred from the visible WhatsApp preview.
+- Clarified key research boundaries: 2d lattice neighbours are not entropy; Pythagoras follows from Euclidean inner-product assumptions and does not select 3D; isotropic d-dimensional Gauss flux yields radial field scaling 1/r^(d-1); Newtonian dynamics and Geodesic Observer relativistic/spin-2 models remain distinct until an explicit bridge is proven.
+- Next scientific slice: select one exact d-dimensional geometry / Gauss-law / orbital-stability statement, align its assumptions in Lean and Java/Python, and record independent reproducibility. Do not start a parallel gravity solver or a second knowledge/compiler schema.
+- The existing P0/P1 PR ancestry and browser smoke-test priorities in Sections 3–4 remain in force; verify live PR status before coding.
