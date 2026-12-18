@@ -82,6 +82,14 @@ A new research note integrates social connection, respectful dating and communic
 
 - [Social connection, wellbeing and safe self-regulation — research and design note](research/MATRIXGAME_CONNECTION_WELLBEING_SAFETY_2026-11-06.md)
 
+## AI alignment, evidence and human flourishing — 18 December 2026
+
+A research note and small non-executing review-gate prototype connect goal integrity, anti-sycophancy, evidence provenance, explicit consent, human review and responsible collective-agent workflows. This is a design and experimental software slice, not an AI safety certification or clinical feature.
+
+- [AI Alignment, Evidence and Human Flourishing Loop](docs/AI_ALIGNMENT_AND_HUMAN_FLOURISHING_LOOP_2026-12-18.md)
+- [Safety review-gate prototype](matrixgame_science/safety.py)
+- [Focused safety tests](tests/test_safety.py)
+
 ## Fragment 6 — historical synthesis and future architecture (23 November 2026)
 
 The long-running Matrixgame Journal / Fragment 6 has been analyzed as a historical source. Its scientific ideas, software sketches, personal notes, links and speculative narratives are separated into a traceable architecture. Sensitive personal material and harmful calls to violence are intentionally excluded from public implementation. The synthesis connects the Genesis registry, evidence provenance, LUMINI compiler, engine registry, reproducible experiments, collective review, Infinity Canvas, learning and Earth systems research.
