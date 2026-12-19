@@ -182,3 +182,6 @@ For each later session append:
 - Scientific boundary: every input coefficient is labelled synthetic and uncalibrated. Harvest is dry biomass, not grain yield. Biological N fixation is represented as an explicit net-input proxy; leaching and decomposition are simplified. Zero mass-balance residuals establish bookkeeping consistency only, not predictive validity.
 - The existing PR chain #168–#177 remains open and untouched; the manual Infinity Canvas smoke test is still outstanding. This prototype is not yet integrated with Causal State Engine, WorldSnapshot or Infinity Canvas.
 - Next evidence step: replace the synthetic inputs with a sourced local weather series and a documented soil profile, then introduce within-season time steps and sensitivity/uncertainty analysis before adding Canvas presentation.
+
+
+- Opened draft [PR #275 — Reproducible Farm Patch v0.1](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/275), 14 changed files. Live metadata confirms it is open/draft and mergeable against main; no Actions run or combined status was returned at the time of this check. Do not merge until review, CI policy and the existing P0/P1 sequencing are deliberately reconciled.
