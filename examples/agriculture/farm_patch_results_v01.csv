@@ -1,0 +1,4 @@
+plan_id,harvestable_biomass_kg_dm_ha,biomass_produced_kg_dm_ha,soil_carbon_change_kg_c_ha,runoff_mm,drainage_mm,actual_et_mm,n_leached_kg_ha,p_leached_kg_ha,mineral_n_next_kg_ha,available_p_next_kg_ha,limiting_factor,pareto_frontier,water_balance_residual_mm,n_balance_residual_kg_ha,p_balance_residual_kg_ha,carbon_balance_residual_kg_c_ha
+baseline,4800.000000000,6400.000000000,255.000000000,15.000000000,60.000000000,120.000000000,6.384000000,0.288000000,11.416000000,12.512000000,water,true,0,0,0,0
+soil_cover_reduced_disturbance,4175.166666667,6423.333333333,546.675000000,0.000000000,75.000000000,120.000000000,7.380000000,0.360000000,0.000000000,12.370000000,nitrogen,true,0,0,0,0
+diversified_legume_rotation,3653.189189189,6088.648648649,630.956756757,4.600000000,70.400000000,120.000000000,6.927360000,0.316800000,6.476964324,11.417254054,water,true,0,0,0,0

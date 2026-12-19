@@ -1,0 +1,290 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "iop-evolution-lab-era5-farm-patch-2025-001",
+  "created_at": "2026-12-19T07:00:00+01:00",
+  "context": {
+    "domain": "agriculture_ecology",
+    "objective": "Assess whether the available 2025 weather context can support calibration of Farm Patch v0.1.",
+    "scope": "Darmstadt DWD reference station 00917; ERA5 grid cell; season 2025-04-01 to 2025-09-30.",
+    "constraints": [
+      "Do not treat ERA5 reanalysis as direct DWD station observations.",
+      "Do not calibrate a seasonal synthetic model from weather totals alone.",
+      "Do not infer field soil stocks from a regional weather grid."
+    ],
+    "decision_owner": "human_review_required"
+  },
+  "input_vector": {
+    "vector_id": "evolution-lab-input-vector-2025-darmstadt",
+    "signals": [
+      {
+        "signal_id": "weather-era5-darmstadt-2025-season",
+        "modality": "gridded_environment",
+        "evidence_class": "gridded_reanalysis",
+        "source_id": "openmeteo_era5_v1",
+        "observed_at": "2025-04-01",
+        "ingested_at": "2026-12-19T06:00:00Z",
+        "spatial_scope": "Requested DWD 00917 at 49.8809 N, 8.6779 E; ERA5 grid centre returned 50.00 N, 8.75 E; 0.25 degree grid.",
+        "quality_status": "schema_validated",
+        "data_classification": "public",
+        "sharing_scope": "public_authorized",
+        "licence_id": "CC-BY-4.0",
+        "rights_ref": "https://open-meteo.com/en/license",
+        "raw_content_stored": false,
+        "measurements": [
+          {
+            "variable": "period_days",
+            "value": 183,
+            "unit": "day"
+          },
+          {
+            "variable": "precipitation_total",
+            "value": 335.8,
+            "unit": "mm"
+          },
+          {
+            "variable": "reference_et0_total",
+            "value": 689.16,
+            "unit": "mm"
+          },
+          {
+            "variable": "mean_daily_temperature",
+            "value": 17.2262,
+            "unit": "°C"
+          }
+        ],
+        "metadata": {
+          "period_end": "2025-09-30",
+          "requested_station_id": "00917",
+          "returned_grid_latitude": 50,
+          "returned_grid_longitude": 8.75,
+          "source_model": "ERA5"
+        }
+      },
+      {
+        "signal_id": "farm-patch-synthetic-scenario-v01",
+        "modality": "simulation",
+        "evidence_class": "simulation_output",
+        "source_id": "matrixgame_farm_patch_v01_synthetic",
+        "observed_at": "2026-12-19",
+        "ingested_at": "2026-12-19T06:00:00Z",
+        "spatial_scope": "Synthetic single field patch; no real farm coordinates.",
+        "quality_status": "reproduced",
+        "data_classification": "project_internal",
+        "sharing_scope": "project_internal",
+        "licence_id": "MIT",
+        "rights_ref": null,
+        "raw_content_stored": false,
+        "measurements": [
+          {
+            "variable": "model_time_step",
+            "value": "one aggregate season",
+            "unit": "category"
+          },
+          {
+            "variable": "source_status",
+            "value": "SYNTHETIC_ILLUSTRATIVE_NOT_CALIBRATED",
+            "unit": "category"
+          }
+        ],
+        "metadata": {
+          "model_version": "FarmPatchModel v0.1",
+          "weather_inputs": "synthetic scenario CSV",
+          "measured_soil_stocks_joined": false
+        }
+      },
+      {
+        "signal_id": "sentinel2-darmstadt-scene-catalogue-2025",
+        "modality": "satellite",
+        "evidence_class": "satellite_observation",
+        "source_id": "copernicus_sentinel_2_l2a",
+        "observed_at": "2025-08-11T10:25:59.024Z",
+        "ingested_at": "2026-12-19T06:15:00Z",
+        "spatial_scope": "Darmstadt test bbox 8.66,49.87,8.70,49.90; Sentinel tile T32UMA.",
+        "quality_status": "schema_validated",
+        "data_classification": "public",
+        "sharing_scope": "public_authorized",
+        "licence_id": "Copernicus Data Space Ecosystem terms",
+        "rights_ref": "https://documentation.dataspace.copernicus.eu/General/TermsAndConditions.html",
+        "raw_content_stored": false,
+        "measurements": [
+          {
+            "variable": "matching_scene_count",
+            "value": 56,
+            "unit": "scene"
+          },
+          {
+            "variable": "scenes_with_tile_cloud_cover_le_20_percent",
+            "value": 14,
+            "unit": "scene"
+          },
+          {
+            "variable": "example_scene_tile_cloud_cover",
+            "value": 0.004353,
+            "unit": "%"
+          },
+          {
+            "variable": "red_band_ground_sample_distance",
+            "value": 10,
+            "unit": "m"
+          },
+          {
+            "variable": "nir_band_ground_sample_distance",
+            "value": 10,
+            "unit": "m"
+          },
+          {
+            "variable": "scene_classification_ground_sample_distance",
+            "value": 20,
+            "unit": "m"
+          }
+        ],
+        "metadata": {
+          "collection_id": "sentinel-2-l2a",
+          "example_scene_id": "S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147",
+          "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147",
+          "product_pixels_downloaded": false,
+          "asset_pixel_access_requires_oidc": true
+        }
+      }
+    ],
+    "alignment_notes": [
+      "The ERA5 grid point is not the exact DWD station coordinate.",
+      "ERA5 values are external reanalysis; Farm Patch v0.1 uses a separate synthetic season input.",
+      "The 183-day weather series cannot be directly substituted into the one-season aggregate model without a temporal aggregation and parameter-mapping specification.",
+      "Sentinel-2 is represented here by product catalogue metadata only; surface-reflectance rasters have not been downloaded and NDVI has not been calculated."
+    ],
+    "missing_inputs": [
+      "DWD daily station observations for matched-date comparison",
+      "Field soil-water observations with depth and date",
+      "Measured mineral nitrogen and available phosphorus",
+      "Measured soil organic carbon stock with depth, bulk density and method",
+      "Crop-specific growth and phenology observations",
+      "Sentinel-2 raster pixels, local SCL cloud/shadow mask and field-polygon reflectance aggregation"
+    ]
+  },
+  "operation_trace": [
+    {
+      "operation_id": "classify-evidence-001",
+      "stage": "evidence_classification",
+      "method_id": "matrixgame.evidence.classify",
+      "method_version": "0.1.0",
+      "code_ref": "matrixgame_science/provenance.py",
+      "input_refs": [
+        "weather-era5-darmstadt-2025-season",
+        "farm-patch-synthetic-scenario-v01",
+        "sentinel2-darmstadt-scene-catalogue-2025"
+      ],
+      "output_refs": [
+        "classified-input-vector"
+      ],
+      "status": "COMPLETED",
+      "deterministic": true,
+      "parameters": {
+        "preserve_distinct_classes": true
+      },
+      "validation_refs": [
+        "tests/test_iop.py"
+      ],
+      "limitations": [
+        "Classification does not prove the scientific correctness of either input."
+      ]
+    },
+    {
+      "operation_id": "check-support-001",
+      "stage": "spatial_alignment",
+      "method_id": "matrixgame.iop.support-check",
+      "method_version": "0.1.0",
+      "code_ref": "matrixgame_science/iop.py",
+      "input_refs": [
+        "classified-input-vector",
+        "sentinel2-darmstadt-scene-catalogue-2025"
+      ],
+      "output_refs": [
+        "support-alignment-report"
+      ],
+      "status": "COMPLETED",
+      "deterministic": true,
+      "parameters": {
+        "require_field_scale": true,
+        "require_daily_time_step": true
+      },
+      "validation_refs": [
+        "docs/INPUT_OPERATION_OUTPUT_ARCHITECTURE_V01_2026-12-19.md"
+      ],
+      "limitations": [
+        "The operation checks whether data can be joined; it does not interpolate field weather or soil state.",
+        "Sentinel-2 tile cloud cover is only a catalogue screen; local SCL pixel masking is still required."
+      ]
+    },
+    {
+      "operation_id": "calibration-gate-001",
+      "stage": "calibration",
+      "method_id": "matrixgame.iop.calibration-gate",
+      "method_version": "0.1.0",
+      "code_ref": "matrixgame_science/iop.py",
+      "input_refs": [
+        "weather-era5-darmstadt-2025-season",
+        "farm-patch-synthetic-scenario-v01",
+        "support-alignment-report"
+      ],
+      "output_refs": [
+        "calibration-gate-result"
+      ],
+      "status": "BLOCKED",
+      "deterministic": true,
+      "parameters": {
+        "minimum_measured_soil_targets": 1,
+        "minimum_matched_weather_observations": 1
+      },
+      "validation_refs": [],
+      "limitations": [
+        "Calibration is blocked until DWD observations and measured field soil targets are ingested."
+      ]
+    }
+  ],
+  "decision_review": {
+    "status": "DEFERRED_INSUFFICIENT_EVIDENCE",
+    "objectives": [],
+    "pareto_frontier": [],
+    "dominated_candidates": [],
+    "infeasible_candidates": [],
+    "selected_candidate_id": null,
+    "selection_authority": "NONE"
+  },
+  "output": {
+    "artifact_id": "evidence-readiness-report-001",
+    "kind": "report",
+    "status": "REVIEW_REQUIRED",
+    "summary": "ERA5 weather and Sentinel-2 scene metadata are ingested and provenance-checked, but the Sentinel raster pixels, DWD station series and measured field soil targets are not yet joined. Farm Patch v0.1 remains uncalibrated.",
+    "evidence_refs": [
+      "openmeteo_era5_v1",
+      "matrixgame_farm_patch_v01_synthetic",
+      "DWD station 00917 catalogue record",
+      "copernicus_sentinel_2_l2a"
+    ],
+    "uncertainty_notes": [
+      "ERA5 is a 0.25 degree gridded reanalysis, not a local station gauge.",
+      "No measured field soil-water, mineral-N, available-P or soil-carbon targets are joined.",
+      "Farm Patch v0.1 is an aggregate reference model with synthetic coefficients.",
+      "The Sentinel-2 query establishes candidate scenes and tile-level cloud cover; no red/NIR raster samples or field NDVI values have been calculated."
+    ],
+    "recommended_actions": [
+      "Download one OIDC-authorized Sentinel-2 scene, apply the local SCL mask and calculate a documented field-polygon NDVI summary.",
+      "Import DWD daily observations and compare matched dates with ERA5.",
+      "Identify measured HLNUG or LUCAS soil profiles with compatible depth and method.",
+      "Develop a daily state-transition model before model calibration."
+    ],
+    "release_scope": "project_internal",
+    "release_status": "HUMAN_APPROVAL_REQUIRED",
+    "licence_id": null,
+    "rights_review_ref": null,
+    "privacy_review_ref": null,
+    "human_approval_ref": null
+  },
+  "feedback": {
+    "status": "AWAITING_OUTCOME",
+    "outcome_refs": [],
+    "evaluation_metrics": [],
+    "operation_update_proposal": null
+  }
+}

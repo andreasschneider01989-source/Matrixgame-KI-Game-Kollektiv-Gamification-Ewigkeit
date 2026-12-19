@@ -10,7 +10,7 @@ Matrixgame should welcome curiosity without turning every interesting video, art
 
 > **Curiosity is free. Commitment is deliberate.**
 
-A new source is an input signal. It is captured, summarized, evaluated, linked to existing knowledge and routed. It becomes active work only when it clearly advances an existing objective or a human explicitly chooses it.
+A new source is an input signal. It is captured, summarized, evaluated, linked to existing knowledge and routed. It becomes active work only when it clearly advances an existing objective or a human explicitly chooses it. The Research Signal schema is one source-intake format feeding the broader Input–Operation–Output contract; it does not replace measurement provenance or the IOO run record.
 
 This protocol extends the existing Knowledge Node / Evidence Schema, Collective Improvement Network, Learning Quests and Development Orchestration & Continuity. It does not create a second knowledge engine, compiler, simulation platform or project-management system.
 
