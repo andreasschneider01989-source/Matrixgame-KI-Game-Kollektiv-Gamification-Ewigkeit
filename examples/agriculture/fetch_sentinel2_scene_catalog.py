@@ -114,7 +114,7 @@ def main() -> int:
         ),
     }
     OUTPUT.write_text(
-        json.dumps(snapshot, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(
