@@ -59,7 +59,7 @@ def _validate_catalogue_url(url: str) -> None:
         or parsed.netloc != "stac.dataspace.copernicus.eu"
         or not parsed.path.startswith("/v1/")
     ):
-        raise ValueError("Only the Copernicus Data Space STAC v1 endpoint is allowed.")
+        raise ValueError("URL is not on the allow-listed Copernicus Data Space STAC v1 endpoint.")
 
 
 def build_sentinel_search_url(
