@@ -150,8 +150,6 @@ def test_regression_metrics_reject_nan():
     with pytest.raises(ValueError, match="finite"):
         regression_metrics((1,), (float("nan"),))
 
-
-
 def test_committed_example_keeps_evidence_classes_separate_and_defers_calibration():
     root = Path(__file__).resolve().parents[1]
     path = root / "examples" / "iop" / "era5_and_farm_patch_review_run_v01.json"
