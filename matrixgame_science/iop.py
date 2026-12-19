@@ -179,7 +179,7 @@ class InputSignal:
 
         if self.raw_content_stored:
             raise ValueError(
-                "Raw payloads are not stored in the shared IOO vector; retain a source reference."
+                "Raw human text and other payloads are not stored in the shared IOO vector; retain a source reference."
             )
 
         if self.modality in HUMAN_MODALITIES:
@@ -190,10 +190,6 @@ class InputSignal:
                 raise ValueError(
                     "Human reports and user feedback must retain their own "
                     "evidence_class; they are not sensor observations."
-                )
-            if self.raw_content_stored:
-                raise ValueError(
-                    "Raw human text is not stored in the shared IOO input vector."
                 )
 
         if self.data_classification in {"personal", "sensitive"}:
