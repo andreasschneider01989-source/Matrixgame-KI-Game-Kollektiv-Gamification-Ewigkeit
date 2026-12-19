@@ -71,7 +71,7 @@ The components are separate input streams:
 | Input stream | Examples | What it can tell us | Important boundary |
 |---|---|---|---|
 | Environment / stations | DWD weather stations, hydrology, air quality | Local or regional physical observations | Retain station, time, QC flags and sensor method |
-| Satellite / remote sensing | Sentinel, Landsat, MODIS, SMAP | Spatial patterns, surface state, vegetation or land signals | Pixel footprint, overpass time, cloud/quality flags and retrieval model matter |
+| Satellite / remote sensing | Sentinel-2 L2A, Landsat, MODIS, SMAP | Spatial patterns, surface reflectance, vegetation indices and soil-moisture retrievals | Pixel footprint, overpass time, cloud/quality flags and retrieval model matter |
 | Gridded analysis / reanalysis | ERA5, ERA5-Land | Spatially complete weather fields constrained by observations | A model-analysis product, not a point station reading |
 | Field and laboratory | Soil profiles, water probes, crop samples | Direct measurements of field or sample properties | Depth, sample date, method, calibration and sample geometry matter |
 | Knowledge and computation | Papers, datasets, formulas, simulations, code and tests | Existing evidence, explanatory models and derived quantities | A simulation output is not an independent observation of the world |
@@ -199,6 +199,12 @@ This is an integration contract, not a parallel knowledge platform:
 - **WorldSnapshot / Infinity Canvas:** can later display read-only input lineage, operations, options, feedback and causal traces after the existing P0/P1 integration checkpoint.
 - **Collective Improvement Network:** coordinates human and AI contributions while retaining consent, review and governance.
 
+### Satellite input example — Darmstadt
+
+The Copernicus Data Space STAC v1 catalogue was queried for a small Darmstadt test box during the 2025 growing season. It returned 56 Sentinel-2 L2A scene metadata records; 14 had tile-level cloud cover at or below 20%. The clearest listed scene was `S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147` (0.004353% tile-level cloud cover). Its metadata advertises red and NIR 10-metre assets and a 20-metre SCL layer. The product pixel rasters were not downloaded; the IOO example therefore labels this as catalogue/satellite metadata, not a calculated NDVI time series.
+
+NASA SMAP is registered as a second satellite input family: L3 daily 9-km surface-soil-moisture retrievals and L4 three-hourly 9-km surface/root-zone estimates. L4 is classified as a model estimate because a land-surface model and data assimilation are involved.
+
 ## 10. Implemented slice and boundaries
 
 | Component | State |
@@ -210,7 +216,7 @@ This is an integration contract, not a parallel knowledge platform:
 | Bias, MAE and RMSE helper | Added |
 | Example IOO run linking ERA5 and synthetic Farm Patch without falsely calibrating one from the other | Added |
 | User-facing upload/feedback UI | Not implemented |
-| Automated satellite provider ingestion | Not implemented |
+| Sentinel-2 STAC scene-catalogue metadata adapter and fixed Darmstadt snapshot | Implemented and tested; raster pixels not ingested |
 | Autonomous decision execution or self-modifying operation | Not implemented |
 | Product release / commercial authorization | Not implemented |
 
