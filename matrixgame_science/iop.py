@@ -177,6 +177,11 @@ class InputSignal:
         for measurement in self.measurements:
             measurement.validate()
 
+        if self.raw_content_stored:
+            raise ValueError(
+                "Raw payloads are not stored in the shared IOO vector; retain a source reference."
+            )
+
         if self.modality in HUMAN_MODALITIES:
             expected_class = (
                 "human_report" if self.modality == "human_report" else "user_feedback"
