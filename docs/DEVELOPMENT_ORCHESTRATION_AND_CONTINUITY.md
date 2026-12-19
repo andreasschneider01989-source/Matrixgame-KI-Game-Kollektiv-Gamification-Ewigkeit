@@ -159,3 +159,14 @@ For each later session append:
 - Clarified key research boundaries: 2d lattice neighbours are not entropy; Pythagoras follows from Euclidean inner-product assumptions and does not select 3D; isotropic d-dimensional Gauss flux yields radial field scaling 1/r^(d-1); Newtonian dynamics and Geodesic Observer relativistic/spin-2 models remain distinct until an explicit bridge is proven.
 - Next scientific slice: select one exact d-dimensional geometry / Gauss-law / orbital-stability statement, align its assumptions in Lean and Java/Python, and record independent reproducibility. Do not start a parallel gravity solver or a second knowledge/compiler schema.
 - The existing P0/P1 PR ancestry and browser smoke-test priorities in Sections 3–4 remain in force; verify live PR status before coding.
+
+
+### 2026-12-19 — Research Inbox → Quest Router and YouTube signal batch
+
+- Captured the accessible 19 Dec browser batch in [research/inbox/2026-12-19-youtube-signal-batch.md](../research/inbox/2026-12-19-youtube-signal-batch.md); source summaries distinguish transcripts, metadata-only access, fiction, source reports and independent corroboration.
+- Added [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) and [Research Signal JSON Schema](../matrixgame-protocol/research-signal.schema.json). A new source is routed to ACTIVE_QUEST, BACKLOG, WATCHLIST or ARCHIVE; curiosity alone never creates a new project.
+- Created [Issue #273 — Research Signals → Evidence-aware Quest Router](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273). This is a non-blocking process/documentation improvement, not a new active implementation stream.
+- Linked the process in the documentation index. Existing P0/P1 priority sequence remains unchanged; do not interrupt the current PR ancestry/browser verification work for this batch.
+- Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
+- Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
+- The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
