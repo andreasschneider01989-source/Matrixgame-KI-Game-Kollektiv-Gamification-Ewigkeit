@@ -8,6 +8,8 @@ This folder contains the first portable interface for Matrixgame and Collective 
 - `game-state.schema.json` – JSON Schema contract for shared game state.
 - `game-state.example.json` – example state that clients and AI agents can load.
 - `engine.js` – deterministic JavaScript functions for validating state, calculating a transparent game indicator, and applying basic state changes.
+- `research-signal.schema.json` – portable, provenance-aware source/claim/routing input record.
+- `iop-run.schema.json` – versioned Input–Operation–Output record spanning multimodal inputs, operation trace, decision review, output and outcome feedback.
 
 ## Quick local test
 
@@ -47,3 +49,8 @@ Build a small HTTP API around the deterministic engine, then connect:
 4. a shared event log with human-confirmed consequential actions.
 
 The protocol should remain versioned and backward-compatible where practical.
+
+
+## Input–Operation–Output boundary
+
+The IOO schema records data lineage and decision authority; it does not deploy an autonomous decision service. Inputs remain separately classified, operation steps are versioned, and consequential choices require an explicit decision authority. User reports and feedback are opt-in and private by default. See [the IOO architecture](../docs/INPUT_OPERATION_OUTPUT_ARCHITECTURE_V01_2026-12-19.md).
