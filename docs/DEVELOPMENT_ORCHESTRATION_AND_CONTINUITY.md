@@ -197,3 +197,14 @@ For each later session append:
 - The user framing of external data as an extension of natural perception is preserved as the design impulse. Human perception and preferences are useful inputs but do not become sensor facts.
 - The existing P0/P1 PR ancestry and manual Infinity Canvas smoke-test priorities remain unchanged. The IOO contract is additive and isolated in PR #275; it is not yet a deployed service or integrated Canvas UI.
 - CI on the latest implementation head must pass before this slice is reported as tested. Continue first with DWD daily observations versus ERA5, then one measured soil profile and one scoped satellite layer.
+
+
+### 2026-12-19 — Satellite catalogue input and IOO perception extension
+
+- Added `matrixgame_science/satellite_catalog.py` and focused tests to query the allow-listed Copernicus Data Space STAC v1 catalogue, validate Sentinel-2 L2A metadata, retain acquisition time/cloud percentage/product URL and validate pagination links.
+- Captured a Darmstadt test-area scene index: 56 Sentinel-2 L2A catalogue records for 1 Apr–30 Sep 2025, 14 with tile-level cloud cover <=20%; verified one scene's red/NIR 10-metre bands and 20-metre SCL metadata. No raster pixels or NDVI values were ingested.
+- Registered NASA SMAP L3 daily surface-soil-moisture retrievals and SMAP L4 surface/root-zone analysis as different evidence classes; neither is yet ingested. L4 is a data-assimilation/model product, not a direct observation.
+- Updated the IOO example with a satellite catalogue signal while retaining the calibration gate as blocked. External observations, model estimates, simulations, human reports and user feedback remain separate signal types.
+- CI discovered two integration defects after the first IOO/satellite pass: the Python sparse checkout omitted `matrixgame-protocol/`, and one test expected the wrong allow-list error wording. These were corrected; rerun the complete Python Actions suite on the current head before reporting validation complete.
+- The Sentinel fetch script's output newline handling was corrected. Its catalogue refresh is metadata-only; image-band access remains OIDC-authenticated and is a later task.
+- Next: confirm green CI, then ingest DWD historical station observations and one appropriately located measured HLNUG/LUCAS soil profile; after that, retrieve one Sentinel raster with authorized access, apply SCL masks and derive field-polygon reflectance/NDVI.
