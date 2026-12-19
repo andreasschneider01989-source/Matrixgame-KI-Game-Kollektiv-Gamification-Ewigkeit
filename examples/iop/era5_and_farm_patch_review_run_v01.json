@@ -91,19 +91,75 @@
           "weather_inputs": "synthetic scenario CSV",
           "measured_soil_stocks_joined": false
         }
+      },
+      {
+        "signal_id": "sentinel2-darmstadt-scene-catalogue-2025",
+        "modality": "satellite",
+        "evidence_class": "satellite_observation",
+        "source_id": "copernicus_sentinel_2_l2a",
+        "observed_at": "2025-08-11T10:25:59.024Z",
+        "ingested_at": "2026-12-19T06:15:00Z",
+        "spatial_scope": "Darmstadt test bbox 8.66,49.87,8.70,49.90; Sentinel tile T32UMA.",
+        "quality_status": "schema_validated",
+        "data_classification": "public",
+        "sharing_scope": "public_authorized",
+        "licence_id": "Copernicus Data Space Ecosystem terms",
+        "rights_ref": "https://documentation.dataspace.copernicus.eu/General/TermsAndConditions.html",
+        "raw_content_stored": false,
+        "measurements": [
+          {
+            "variable": "matching_scene_count",
+            "value": 56,
+            "unit": "scene"
+          },
+          {
+            "variable": "scenes_with_tile_cloud_cover_le_20_percent",
+            "value": 14,
+            "unit": "scene"
+          },
+          {
+            "variable": "example_scene_tile_cloud_cover",
+            "value": 0.004353,
+            "unit": "%"
+          },
+          {
+            "variable": "red_band_ground_sample_distance",
+            "value": 10,
+            "unit": "m"
+          },
+          {
+            "variable": "nir_band_ground_sample_distance",
+            "value": 10,
+            "unit": "m"
+          },
+          {
+            "variable": "scene_classification_ground_sample_distance",
+            "value": 20,
+            "unit": "m"
+          }
+        ],
+        "metadata": {
+          "collection_id": "sentinel-2-l2a",
+          "example_scene_id": "S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147",
+          "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147",
+          "product_pixels_downloaded": false,
+          "asset_pixel_access_requires_oidc": true
+        }
       }
     ],
     "alignment_notes": [
       "The ERA5 grid point is not the exact DWD station coordinate.",
       "ERA5 values are external reanalysis; Farm Patch v0.1 uses a separate synthetic season input.",
-      "The 183-day weather series cannot be directly substituted into the one-season aggregate model without a temporal aggregation and parameter-mapping specification."
+      "The 183-day weather series cannot be directly substituted into the one-season aggregate model without a temporal aggregation and parameter-mapping specification.",
+      "Sentinel-2 is represented here by product catalogue metadata only; surface-reflectance rasters have not been downloaded and NDVI has not been calculated."
     ],
     "missing_inputs": [
       "DWD daily station observations for matched-date comparison",
       "Field soil-water observations with depth and date",
       "Measured mineral nitrogen and available phosphorus",
       "Measured soil organic carbon stock with depth, bulk density and method",
-      "Crop-specific growth and phenology observations"
+      "Crop-specific growth and phenology observations",
+      "Sentinel-2 raster pixels, local SCL cloud/shadow mask and field-polygon reflectance aggregation"
     ]
   },
   "operation_trace": [
@@ -115,7 +171,8 @@
       "code_ref": "matrixgame_science/provenance.py",
       "input_refs": [
         "weather-era5-darmstadt-2025-season",
-        "farm-patch-synthetic-scenario-v01"
+        "farm-patch-synthetic-scenario-v01",
+        "sentinel2-darmstadt-scene-catalogue-2025"
       ],
       "output_refs": [
         "classified-input-vector"
@@ -139,7 +196,8 @@
       "method_version": "0.1.0",
       "code_ref": "matrixgame_science/iop.py",
       "input_refs": [
-        "classified-input-vector"
+        "classified-input-vector",
+        "sentinel2-darmstadt-scene-catalogue-2025"
       ],
       "output_refs": [
         "support-alignment-report"
@@ -154,7 +212,8 @@
         "docs/INPUT_OPERATION_OUTPUT_ARCHITECTURE_V01_2026-12-19.md"
       ],
       "limitations": [
-        "The operation checks whether data can be joined; it does not interpolate field weather or soil state."
+        "The operation checks whether data can be joined; it does not interpolate field weather or soil state.",
+        "Sentinel-2 tile cloud cover is only a catalogue screen; local SCL pixel masking is still required."
       ]
     },
     {
@@ -196,18 +255,21 @@
     "artifact_id": "evidence-readiness-report-001",
     "kind": "report",
     "status": "REVIEW_REQUIRED",
-    "summary": "Weather reanalysis is ingested and provenance-checked, but it is not sufficient to calibrate the seasonal synthetic Farm Patch model. Continue with DWD station ingestion and measured soil data.",
+    "summary": "ERA5 weather and Sentinel-2 scene metadata are ingested and provenance-checked, but the Sentinel raster pixels, DWD station series and measured field soil targets are not yet joined. Farm Patch v0.1 remains uncalibrated.",
     "evidence_refs": [
       "openmeteo_era5_v1",
       "matrixgame_farm_patch_v01_synthetic",
-      "DWD station 00917 catalogue record"
+      "DWD station 00917 catalogue record",
+      "copernicus_sentinel_2_l2a"
     ],
     "uncertainty_notes": [
       "ERA5 is a 0.25 degree gridded reanalysis, not a local station gauge.",
       "No measured field soil-water, mineral-N, available-P or soil-carbon targets are joined.",
-      "Farm Patch v0.1 is an aggregate reference model with synthetic coefficients."
+      "Farm Patch v0.1 is an aggregate reference model with synthetic coefficients.",
+      "The Sentinel-2 query establishes candidate scenes and tile-level cloud cover; no red/NIR raster samples or field NDVI values have been calculated."
     ],
     "recommended_actions": [
+      "Download one OIDC-authorized Sentinel-2 scene, apply the local SCL mask and calculate a documented field-polygon NDVI summary.",
       "Import DWD daily observations and compare matched dates with ERA5.",
       "Identify measured HLNUG or LUCAS soil profiles with compatible depth and method.",
       "Develop a daily state-transition model before model calibration."
