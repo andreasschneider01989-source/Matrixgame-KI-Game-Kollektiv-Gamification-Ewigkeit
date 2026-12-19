@@ -170,3 +170,15 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+
+### 2026-12-19 — User-authorized isolated Farm Patch reference slice
+
+- The user explicitly requested the first reproducible regenerative-farm simulation. To avoid disturbing the existing P0/P1 stack, the work is isolated on `feature/evolution-lab-farm-patch-v0-1-2026-12-19`; no parent PR branch, default-branch file or merge state was changed.
+- Added a one-season, one-patch model in Python and a matching Java 11 implementation. Both consume the same synthetic CSV scenario with three management plans.
+- The model reports root-zone water, mineral N, available P, soil organic carbon, runoff, drainage, ET, biomass/harvest/residues, nutrient uptake/leaching and four balance residuals.
+- Added Python edge/balance tests, an executable dependency-free Java check runner, Java reference output, Python output, and a RunManifest JSON file.
+- Local validation: `python -m pytest -q` on the isolated prototype reported **9 passed**; Java sources compiled with `javac --release 11`; the Java runner checked all three scenario rows and all four balance residuals; Python and Java outputs matched to the test tolerance.
+- Scientific boundary: every input coefficient is labelled synthetic and uncalibrated. Harvest is dry biomass, not grain yield. Biological N fixation is represented as an explicit net-input proxy; leaching and decomposition are simplified. Zero mass-balance residuals establish bookkeeping consistency only, not predictive validity.
+- The existing PR chain #168–#177 remains open and untouched; the manual Infinity Canvas smoke test is still outstanding. This prototype is not yet integrated with Causal State Engine, WorldSnapshot or Infinity Canvas.
+- Next evidence step: replace the synthetic inputs with a sourced local weather series and a documented soil profile, then introduce within-season time steps and sensitivity/uncertainty analysis before adding Canvas presentation.
