@@ -56,3 +56,11 @@ The `lumini_compiler` package uses this library's SI dimensional algebra to comp
 - See [Farm Patch Simulation v0.1](../docs/FARM_PATCH_SIMULATION_V01_2026-12-19.md) for units, equations, assumptions, outputs and validation instructions.
 
 Run the Python reference with `python examples/agriculture/run_farm_patch.py`. The targeted tests include balance checks, edge cases, Pareto comparison and parity with the Java 11 reference output.
+
+
+## Evidence pipeline / real weather v0.2
+
+- `provenance.py` distinguishes station observations, gridded reanalysis, measured soil samples, modelled soil estimates and scenario assumptions.
+- `weather_archive.py` validates Open-Meteo daily weather payloads, units, calendar completeness and missing values before aggregation.
+- The committed ERA5 sample covers 1 April–30 September 2025 for the Darmstadt and Frankfurt DWD reference coordinates; it is reanalysis, not direct station data.
+- See [Real-data evidence pipeline v0.2](../docs/REAL_DATA_EVIDENCE_PIPELINE_V02_2026-12-19.md), the source registry in `examples/agriculture/data_sources_v01.json`, and the reproducer `python examples/agriculture/fetch_era5_darmstadt_2025.py`.
