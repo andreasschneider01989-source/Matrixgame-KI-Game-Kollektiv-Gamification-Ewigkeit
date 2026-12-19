@@ -18,6 +18,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
+- [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) — dauerhafter Ablauf, um neue Videos, Tabs und Ideen zu erfassen, zu prüfen und an vorhandene Quests zu routen, ohne automatisch neue Projekte zu starten.
+- [Research Signal Schema](../matrixgame-protocol/research-signal.schema.json) — maschinenlesbarer Quellen-/Claim-/Crosslink-/Routing-Vertrag.
+- [YouTube Signal Batch 19.12.2026](../research/inbox/2026-12-19-youtube-signal-batch.md) — vorlesefreundliche Auswertung der geöffneten Videothemen mit Quellenstatus und Verknüpfungen zu bestehenden Matrixgame-Quests.
 - [Matrixgame × Geodesic Observer — Collaboration, Impact and Funding Readiness](MATRIXGAME_GEODESIC_COLLABORATION_IMPACT_AND_FUNDING_READINESS_2026-12-18.md) — Vergleich beider Forschungsarchitekturen, Proof-to-Simulation-Plan, verantwortliche Open-Source-Kollaboration und Förder-/Supportpfade (Snapshot 18.12.2026).
 - [Matrixgame × Geodesic Observer — Parallel World-Model and Knowledge-Evolution Savepoint](MATRIXGAME_GEODESIC_PARALLEL_WORLD_MODEL_AND_KNOWLEDGE_EVOLUTION_SAVEPOINT_2026-12-18.md) — parallele Forschungswege, Weltmodell-Spine, Korrekturen zur historischen Formelsammlung, gemeinsame Proof-to-Simulation-Quests und Verknüpfung von Issues #269–#272.
 - [Von Anonymous zur verantwortlichen kollektiven Intelligenz](../research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md) — historische Einordnung, Hydra-Governance, Zero Trust, LUMINI-Anschluss und sichere Entwicklungsquests.
