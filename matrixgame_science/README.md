@@ -45,3 +45,14 @@ Every future formula should include symbolic form, variable definitions, units, 
 ## LUMINI formula compiler
 
 The `lumini_compiler` package uses this library's SI dimensional algebra to compile a restricted, safe formula language into versioned Model IR. See [the compiler guide](../docs/LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md). The compiler verifies syntax, symbol dependencies and dimensional consistency; it does not establish empirical validity.
+
+
+## Agriculture / ecology — Farm Patch v0.1
+
+- `agriculture.py` provides a deterministic, seasonal single-field-patch reference model with explicit water, nitrogen, phosphorus and soil-carbon balances.
+- The model is a teaching/reference slice, not an empirically calibrated yield predictor.
+- The shared CSV scenario and runner are in `examples/agriculture/`.
+- A Java 11 implementation and dependency-free executable checks are in `src/main/java/de/matrixgame/ecology/` and `src/test/java/de/matrixgame/ecology/`.
+- See [Farm Patch Simulation v0.1](../docs/FARM_PATCH_SIMULATION_V01_2026-12-19.md) for units, equations, assumptions, outputs and validation instructions.
+
+Run the Python reference with `python examples/agriculture/run_farm_patch.py`. The targeted tests include balance checks, edge cases, Pareto comparison and parity with the Java 11 reference output.
