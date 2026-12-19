@@ -160,6 +160,7 @@ def test_committed_example_keeps_evidence_classes_separate_and_defers_calibratio
     assert {item["evidence_class"] for item in raw_signals} == {
         "gridded_reanalysis",
         "simulation_output",
+        "satellite_observation",
     }
     assert run["decision_review"]["status"] == "DEFERRED_INSUFFICIENT_EVIDENCE"
     assert run["decision_review"]["selected_candidate_id"] is None
