@@ -22,6 +22,7 @@ jobs:
         sparse-checkout: |
           /modellierung_des_kollektiven_bewusstseins.py
           /matrixgame_science/
+          /matrixgame-protocol/
           /lumini_compiler/
           /tests/
           /examples/
