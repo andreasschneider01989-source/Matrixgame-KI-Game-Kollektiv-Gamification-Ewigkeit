@@ -1,4 +1,5 @@
-from datetime import datetime, timezone
+import json
+from pathlib import Path
 
 import pytest
 
@@ -148,3 +149,28 @@ def test_regression_metrics_reject_unmatched_data():
 def test_regression_metrics_reject_nan():
     with pytest.raises(ValueError, match="finite"):
         regression_metrics((1,), (float("nan"),))
+
+
+
+def test_committed_example_keeps_evidence_classes_separate_and_defers_calibration():
+    root = Path(__file__).resolve().parents[1]
+    path = root / "examples" / "iop" / "era5_and_farm_patch_review_run_v01.json"
+    run = json.loads(path.read_text(encoding="utf-8"))
+    raw_signals = run["input_vector"]["signals"]
+    assert {item["evidence_class"] for item in raw_signals} == {
+        "gridded_reanalysis",
+        "simulation_output",
+    }
+    assert run["decision_review"]["status"] == "DEFERRED_INSUFFICIENT_EVIDENCE"
+    assert run["decision_review"]["selected_candidate_id"] is None
+    assert any(step["status"] == "BLOCKED" for step in run["operation_trace"])
+    assert run["output"]["status"] == "REVIEW_REQUIRED"
+
+
+def test_committed_iop_schema_is_valid_json_and_versioned():
+    root = Path(__file__).resolve().parents[1]
+    path = root / "matrixgame-protocol" / "iop-run.schema.json"
+    schema = json.loads(path.read_text(encoding="utf-8"))
+    assert schema["$schema"].endswith("2020-12/schema")
+    assert schema["properties"]["schema_version"]["const"] == "0.1.0"
+    assert schema["$defs"]["inputSignal"]["properties"]["raw_content_stored"]["const"] is False
