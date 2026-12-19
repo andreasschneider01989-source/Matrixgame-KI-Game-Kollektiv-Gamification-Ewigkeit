@@ -64,3 +64,11 @@ Run the Python reference with `python examples/agriculture/run_farm_patch.py`. T
 - `weather_archive.py` validates Open-Meteo daily weather payloads, units, calendar completeness and missing values before aggregation.
 - The committed ERA5 sample covers 1 April–30 September 2025 for the Darmstadt and Frankfurt DWD reference coordinates; it is reanalysis, not direct station data.
 - See [Real-data evidence pipeline v0.2](../docs/REAL_DATA_EVIDENCE_PIPELINE_V02_2026-12-19.md), the source registry in `examples/agriculture/data_sources_v01.json`, and the reproducer `python examples/agriculture/fetch_era5_darmstadt_2025.py`.
+
+
+## Input–Operation–Output layer v0.1
+
+- `iop.py` adds provenance-aware input signals, explicit measurement units/missing values, private-by-default handling for personal inputs, mixed-direction Pareto review and bias/MAE/RMSE evaluation helpers.
+- The new IOO layer reuses the existing Pareto helper and Research Signal / Knowledge Node / LUMINI structures; it is not a second knowledge engine.
+- Human reports and user feedback remain distinct from sensor and reanalysis evidence. The code does not store raw payloads in the shared IOO vector or select a consequential decision automatically.
+- See [Input–Operation–Output Architecture v0.1](../docs/INPUT_OPERATION_OUTPUT_ARCHITECTURE_V01_2026-12-19.md), the [IOO Run Schema](../matrixgame-protocol/iop-run.schema.json) and `examples/iop/era5_and_farm_patch_review_run_v01.json`.
