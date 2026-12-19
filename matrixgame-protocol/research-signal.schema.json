@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/research-signal.schema.json",
+  "title": "Matrixgame Research Signal",
+  "description": "Portable, provenance-aware record for a newly encountered video, article, dataset, conversation or other research signal. Captures curiosity without automatically creating a project or changing active priorities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "signal_id",
+    "captured_at",
+    "source",
+    "topic",
+    "digest",
+    "claims",
+    "links",
+    "routing"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "signal_id": {
+      "type": "string",
+      "pattern": "^RS-[0-9]{8}-[0-9]{3,}$"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "url",
+        "title",
+        "access_status",
+        "content_status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "youtube_video",
+            "youtube_short",
+            "article",
+            "paper",
+            "repository",
+            "document",
+            "conversation",
+            "dataset",
+            "other"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "creator_or_publisher": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "access_status": {
+          "enum": [
+            "public",
+            "private_authorized",
+            "restricted_region",
+            "unavailable",
+            "unknown"
+          ]
+        },
+        "content_status": {
+          "enum": [
+            "full_transcript",
+            "partial_transcript",
+            "description_only",
+            "metadata_only",
+            "parsed_text",
+            "not_accessible",
+            "not_checked"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "tags"
+      ],
+      "properties": {
+        "primary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "uniqueItems": true,
+          "maxItems": 20
+        },
+        "domain": {
+          "enum": [
+            "physics",
+            "biology",
+            "ai",
+            "computing",
+            "engineering",
+            "society",
+            "politics",
+            "media_literacy",
+            "arts",
+            "learning",
+            "other"
+          ]
+        }
+      }
+    },
+    "digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "short_summary",
+        "why_it_matters",
+        "limitations"
+      ],
+      "properties": {
+        "short_summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "why_it_matters": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "status"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "status": {
+            "enum": [
+              "SOURCE_REPORT",
+              "INDEPENDENTLY_CORROBORATED",
+              "INTERPRETATION",
+              "MODEL",
+              "HYPOTHESIS",
+              "SPECULATION",
+              "FICTION_SCENARIO",
+              "CREATIVE_SIGNAL",
+              "OPEN"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 20
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1500
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relation",
+          "target_ref",
+          "reason"
+        ],
+        "properties": {
+          "relation": {
+            "enum": [
+              "SUPPORTS",
+              "CHALLENGES",
+              "EXTENDS",
+              "ANALOGY_ONLY",
+              "INSPIRES",
+              "DUPLICATES",
+              "CONTEXT_FOR"
+            ]
+          },
+          "target_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1200
+          }
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "route",
+        "reason",
+        "creates_new_project"
+      ],
+      "properties": {
+        "route": {
+          "enum": [
+            "ACTIVE_QUEST",
+            "BACKLOG",
+            "WATCHLIST",
+            "ARCHIVE"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "target_quest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "next_action": {
+          "enum": [
+            "NONE",
+            "VERIFY_SOURCE",
+            "ADD_TEST",
+            "UPDATE_EXISTING_QUEST",
+            "REQUEST_HUMAN_REVIEW",
+            "DESIGN_MICRO_LESSON"
+          ]
+        },
+        "creates_new_project": {
+          "const": false
+        }
+      }
+    }
+  }
+}
