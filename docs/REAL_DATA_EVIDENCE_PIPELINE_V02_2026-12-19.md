@@ -114,3 +114,27 @@ The targeted normalizer tests include completeness, unit rejection, missing valu
 The next decisive checkpoint is **DWD-versus-ERA5, same date, same variable, two distinct evidence classes**. Only after that succeeds should we fit the weather-to-soil-water transition. The project keeps a red line: no source class is upgraded to “measurement”, no model is called “validated”, and no synthetic parameter becomes “calibrated” merely because the code runs.
 
 *Let's play, let's build, let's measure, let's validate.*
+
+
+## 9. Satellite catalogue metadata — first Sentinel-2 slice
+
+The official Copernicus Data Space STAC v1 endpoint was queried for the test bbox **8.66–8.70° E, 49.87–49.90° N** and period **1 April–30 September 2025**. The query returned **56 Sentinel-2 Level-2A product records**, of which **14** have tile-level `eo:cloud_cover` at or below 20%.
+
+The clearest matching scene in the catalogue snapshot is:
+- Product: `S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147`
+- Acquisition: 2025-08-11T10:25:59.024Z
+- Tile-level cloud cover: 0.004353%.
+- Product metadata: https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147
+
+The item exposes:
+- `B04_10m` — red surface-reflectance band at 10 m;
+- `B08_10m` — near-infrared surface-reflectance band at 10 m;
+- `SCL_20m` — scene-classification layer at 20 m.
+
+The catalogue and metadata were retrieved successfully. The HTTPS asset alternatives identify OIDC authentication, and **no raster pixels have been downloaded**. Consequently, no field NDVI value or vegetation condition is claimed.
+
+The reproducible snapshot is `examples/agriculture/sentinel2_darmstadt_2025_scene_index.json`; the standard-library adapter is `matrixgame_science/satellite_catalog.py`; refresh it with `python examples/agriculture/fetch_sentinel2_scene_catalog.py`.
+
+The source registry now also includes NASA SMAP L3 daily surface-soil-moisture retrievals and SMAP L4 three-hourly surface/root-zone soil-moisture analyses. SMAP L4 is classified as a model estimate because it combines observations with a land-surface model and data assimilation. NASA's product overview reports 9 km grids, around 50-hour latency for L3 and around 7-day latency for L4.
+
+Satellite data add spatial perception, but they do not remove the need for local quality masks, matched time windows, field boundaries and independent ground observations.
