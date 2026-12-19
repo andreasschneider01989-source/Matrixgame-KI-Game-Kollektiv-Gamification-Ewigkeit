@@ -50,6 +50,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Farm Patch Simulation v0.1](FARM_PATCH_SIMULATION_V01_2026-12-19.md) — ausführbare, deterministische Referenzsimulation mit Python/Java, gemeinsamen CSV-Eingaben, Wasser-/N-/P-/C-Bilanzen und ausdrücklich synthetischen Parametern.
+- [Real-data evidence pipeline v0.2](REAL_DATA_EVIDENCE_PIPELINE_V02_2026-12-19.md) — Open-Meteo/ERA5-Tagesdaten für Darmstadt und Frankfurt, DWD-Beobachtungsquellen, Bodenprofile, Einheitenvertrag und sechs Validierungsschritte.
 - [Life to Biosphere: Evolution and Regenerative Agriculture](LIFE_TO_BIOSPHERE_EVOLUTION_AND_REGENERATIVE_AGRICULTURE_2026-12-19.md) — evidenzbewusste Quest-Spezifikation von präbiotischer Chemie über Ökosysteme und Landwirtschaft bis zu Astrobiologie und geschlossenen Lebenserhaltungssystemen; Status BACKLOG, keine neue Engine.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
 - [Java Boulder Dash prototype](../MatrixgameBoulderDash.java) — Spielcode direkt prüfen, nicht aus Beschreibungen auf weitere Funktionen schließen.
