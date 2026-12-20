@@ -1,0 +1,403 @@
+# Matrixgame — Integrated Personal, Earth, Biosphere and Collective Model Plan
+
+**Captured:** 20 December 2026  
+**Status:** Architecture consolidation / BACKLOG  
+**Implementation status:** DOCUMENTATION AND EXISTING-COMPONENT AUDIT. This plan does not claim that a complete Earth model, full biosphere, private personal planner, collective-intelligence platform or unified consciousness model is implemented.
+
+**Related work:** [Issue #272 — Genesis → Geometry → Dynamics → Matter](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/272) · [Issue #273 — Research Signals → Quest Router](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273) · [Draft PR #276 — Matter, Biosphere, Materials and Multi-Model Research Bridge](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/276)
+
+> One evidence-aware model family, multiple domains and scales, clear boundaries, independently testable modules.
+
+## 1. Executive synthesis
+
+The project owner wants four connected modeling domains:
+
+1. **Personal situation and future planning:** self-chosen goals, capabilities, constraints, opportunities, learning, relationships and voluntary next actions.
+2. **Biosphere:** organisms, populations, habitats, interactions, resource cycles, evolution and ecological resilience.
+3. **Earth system:** atmosphere, ocean, land, cryosphere, hydrology, energy, geochemistry, life and human activity, from a regional pilot toward global datasets and coupled scenarios.
+4. **Collective intelligence and future design:** human and AI contributors, information exchange, deliberation, evidence review, resource governance and coordinated decisions.
+
+The integration insight is not to place all four domains into one enormous formula or one universal agent. It is to give them **compatible data contracts, provenance, experiment records and visualization**, while preserving domain-specific equations, validation methods, privacy and governance.
+
+This plan consolidates and extends existing documents:
+- [Cross-disciplinary Model Architecture](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md)
+- [Integrated Earth × Neurogame × Social Intelligence Roadmap](roadmaps/INTEGRATED_EARTH_NEUROGAME_SOCIAL_INTELLIGENCE_ROADMAP.md)
+- [Planet Earth: Habitability and Evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md)
+- [Life to Biosphere: Evolution and Regenerative Agriculture](LIFE_TO_BIOSPHERE_EVOLUTION_AND_REGENERATIVE_AGRICULTURE_2026-12-19.md)
+- [Infinite Canvas Dual Interface and Quality Model](INFINITE_CANVAS_DUAL_INTERFACE_AND_QUALITY_MODEL_2026-11-11.md)
+- [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md)
+- [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md)
+
+It does **not** create a second knowledge graph, compiler, simulation engine, data lake, agent framework or project tracker.
+
+## 2. Existing implementation map — what can actually be reused
+
+| Existing asset | Verified scope | Limitation / next use |
+|---|---|---|
+| `matrixgame_science/` Python package 0.1.0 | Dependency-free tested primitives: SI dimensions and quantities, Newtonian point-source acceleration, kinematics, kinetic energy, Michaelis–Menten kinetics, replicator step, artificial-neuron activation, softmax decision probabilities, provenance records and Pareto frontier. | Experimental primitives, not a unified theory, full physics engine, ecosystem model or psychological assessment. Extend only through tested contracts. |
+| `lumini_compiler/` | Restricted scalar formula compiler: parser/AST, symbol and SI dimensional checks, versioned Model IR, deterministic `formula.scalar` runner. | Not a general time-series, differential-equation, agent, spatial or Earth-system language yet. |
+| PR #174 — Causal State Engine | Draft implementation of deterministic, time-stepped state transitions and trace output. | Still open draft and on a stacked branch; review and integrate only after its parents. |
+| PR #175 — Causal Graph Adapter | Draft transformation of causal event traces into a renderer-neutral graph. | Still open draft; depends on #174 and Axis Mapping. |
+| PR #177 — Infinity Canvas causal view | Draft read-only visualization/import of causal traces. | Still open draft; manual browser acceptance remains outstanding. |
+| PR #240 — Living Biosphere 0.1.0 | Draft Java educational biosphere simulator with seasonal moisture, biomass and nutrients, organisms, reproduction, mutation, and telemetry. | Not an empirically calibrated biosphere model; its PR body reports no complete persistent save/load or MatrixGameCore / Canvas adapter yet. |
+| `matrixgame-core/matrixgame-core/` | Existing Java 21 experiment core, `World`, `Simulation`, `Agent`, `Action`, `Observation`, `Feedback`, `Experiment`, `Result`, `Claim`, `Pal`; seeded Commons scenario. | The Commons results apply only to their specified game rules and parameters. The current experiment statistic is a simple heuristic, not a general causal or policy-evaluation method. |
+| PR #243 — OpenAI-compatible Java chat client | Draft Java 21 adapter for a chat-completions request, with runtime token input and a local mock-server test. | Not a multi-provider orchestrator; no automatic cross-model synchronization, streaming, tool execution or social-platform integration. |
+| PR #168 — Axis Mapping; PR #177 | Existing Canvas snapshot projection and read-only view direction. | Preserve dependency order; do not build a competing renderer or mutate canonical model state from a view. |
+| ResearchSignal / Knowledge Node / RunManifest / WorldSnapshot documentation | Existing source capture, epistemic labels, shared snapshot, machine-readable event output and reproducibility concepts. | Some are documented contracts or proposals, not all deployed schemas or services. Read the status of each artifact before relying on it. |
+
+### Critical status gate
+
+Live GitHub state checked on 20 December 2026:
+- PR #168, #174, #175 and #177 remain **open drafts**, in a dependency chain.
+- PR #240 and #243 remain **open drafts**.
+- PR #276 is an open draft and has not been merged.
+
+The current development continuity document puts P0/P1 foundation and Canvas validation before broader simulation expansion. That priority remains in force. This architecture is a durable plan and cross-link, not permission to bypass the dependency stack.
+
+## 3. Shared architecture: one pipeline, domain-specific engines
+
+~~~text
+PUBLIC SOURCES / MEASUREMENTS / HUMAN-SELECTED INPUTS
+          |                         |
+          |                         +--> PRIVATE PERSONAL INPUT
+          |                              (local / user-controlled only)
+          v
+RESEARCH INBOX + DATASET PROVENANCE
+          |
+          v
+CLAIMS / KNOWLEDGE NODES / EVIDENCE STATUS
+          |
+          v
+DOMAIN CONTRACTS + UNITS + SPATIAL/TEMPORAL SCOPE
+          |
+          v
+LUMINI SOURCE -> AST -> TYPED MODEL IR
+          |
+          v
+REGISTERED DOMAIN ENGINES / ADAPTERS
+  | Physics | Chemistry | Hydrology | Biosphere |
+  | Materials | Human systems | Collective decisions |
+          |
+          v
+DETERMINISTIC STEP / EXPERIMENT / MULTI-RATE COUPLING
+          |
+          v
+RUN MANIFEST + WORLD SNAPSHOT + EVENT / DECISION TRACES
+          |
+          +--> Human-readable report
+          +--> JSON / JSONL and datasets
+          +--> Read-only Infinity Canvas
+          +--> Collective review and human approval
+          |
+          v
+REVISED CLAIMS / LEARNING QUESTS / OPEN RESEARCH QUESTIONS
+~~~
+
+### 3.1 Shared module contract — proposed, not yet a new schema
+
+Each domain module should publish a small descriptor containing:
+
+- stable `module_id`, semantic version and purpose;
+- domain and supported model class;
+- typed inputs and outputs, with units and null/unknown semantics;
+- spatial scale / coordinate reference and temporal resolution;
+- state variables, parameters and boundary conditions;
+- assumptions and validity domain;
+- conservation laws or other invariants, where applicable;
+- data sources and claim/evidence references;
+- numerical method, timestep and stochastic seed requirements;
+- tests, reference cases, validation status and known limitations;
+- permissions, data classification and state-mutation boundary.
+
+Do not create another schema until the existing Model IR, WorldSnapshot, RunManifest and Knowledge/Evidence contracts have been compared and a concrete gap is demonstrated.
+
+### 3.2 Common observation record — design shape
+
+All measurements and derived products should be traceable to an observation record with equivalents of:
+
+`observation_id, observed_at, variable_id, value, unit, spatial_extent, time_window, method, source_id, product_version, quality_flag, uncertainty, license, checksum`
+
+This is a conceptual field list, not an implemented schema. Unknown or absent observations must remain explicitly unknown; missing rainfall is not zero rainfall, a missing species count is not species absence, and an inaccessible social feed is not an empty feed.
+
+### 3.3 Multi-rate time and cross-scale coupling
+
+A person planning a daily activity, a catchment water budget, a forest population model and a climate model do not naturally share one timestep. Give each module an explicit clock, then define when outputs are exchanged and how they are aggregated.
+
+Every cross-scale link must identify:
+- source and target variable;
+- aggregation or downscaling method;
+- units and spatial support;
+- time window and lag;
+- uncertainty propagated across the bridge;
+- whether the relation is empirical, mathematical, assumed or merely analogous.
+
+Do not assume that a relation that works at cell scale automatically holds at watershed, biome, national or planetary scale.
+
+## 4. Personal future model — useful, private and user-directed
+
+### 4.1 Purpose
+
+A personal planning module can help the person organize goals, available resources, interests, skills, constraints, learning opportunities and reversible next actions. It should reduce cognitive load and make options easier to compare—not decide a person's worth, identity or future.
+
+The public repository may define a generic interface. It must not store this user's private profile, personal timeline, health information, legal information, family details, contact records or other sensitive material.
+
+### 4.2 Candidate private objects
+
+These are proposed local-only object types, not implemented software:
+
+- `PersonalGoal`: user-authored goal, priority, desired horizon and review date.
+- `Capability`: self-described skill, interest or resource; evidence/source is optional and user-controlled.
+- `Constraint`: time, money, access, energy or other practical limit, with an explicit unknown state.
+- `Opportunity`: a user-selected option with source, cost, prerequisites and reversibility.
+- `Reflection`: optional self-report over a time window; not a diagnosis and not an AI-inferred mental state.
+- `PlanOption`: candidate action, expected benefits, effort, risks, uncertainty and alternatives.
+- `ConsentRecord`: what data may be used, for what purpose, by which tool/provider, and until when.
+
+### 4.3 Privacy and autonomy rules
+
+1. Private data stays in a user-controlled local store by default; no personal values are committed to GitHub.
+2. No health, legal, relationship or third-party data is sent to another model unless the user selects the specific content and confirms the destination and purpose.
+3. The user can inspect, correct, export and delete local planning data.
+4. Only user-selected goals and self-reports are used; no hidden personality scoring or speculative inference.
+5. Every plan is optional, reversible where possible, and open to rejection or revision.
+6. Rest and no action are valid options. No streak penalty, coercive reward loop or “life score”.
+7. This is a planning / reflection aid, not a medical, legal, psychological or financial decision authority.
+
+A personal model may be connected conceptually to the other domains—e.g. compare a person's chosen learning goal with available time—but personal records must not leak into public social or ecological datasets.
+
+## 5. Earth system model — from regional observations to coupled planetary science
+
+### 5.1 Earth as a set of coupled components
+
+Use a modular Earth-system decomposition:
+
+- **Atmosphere:** energy balance, circulation, water vapour, clouds, aerosols and chemical composition.
+- **Ocean and freshwater:** circulation, heat storage, salinity, dissolved gases, rivers and lakes.
+- **Cryosphere:** snow, glaciers, ice sheets, sea ice and frozen ground.
+- **Land and soils:** land cover, surface energy, soil moisture, groundwater, runoff, carbon and nutrients.
+- **Biosphere:** terrestrial, freshwater and marine organisms, food webs, biogeochemical exchange and habitat change.
+- **Human systems:** land use, agriculture, urban areas, energy, infrastructure, extraction, governance and adaptation.
+
+Large professional Earth System Models couple several of these components and biogeochemical processes. NASA GISS ModelE describes coupled atmosphere-ocean configurations with chemistry, aerosols and carbon-cycle tracers; NOAA GFDL ESM4 describes atmosphere, ocean, sea ice, land vegetation, microbes and interactive biogeochemistry. These are architecture references, not engines Matrixgame should attempt to reproduce immediately.
+
+### 5.2 Local pilot: South Hesse / Darmstadt region
+
+The existing Planet Earth roadmap already designates Darmstadt and South Hesse as a learning and observation region. The first Earth model should begin with a small local water budget, not an uncalibrated global digital twin.
+
+Useful publicly documented regional data routes include:
+
+- **HLNUG rainfall:** the Hessian agency describes its precipitation network and WISKI-Web downloads. The page currently describes 69 state precipitation stations, 58 of them with telemetry; the exact station and temporal coverage must be checked before selecting a series.
+- **HLNUG hydrology:** WISKI-Web exposes downloadable station data for water level, discharge and precipitation; the agency also publishes WMS/WFS geoservices for groundwater, surface waters, protected areas and flood-risk features.
+- **DWD Climate Data Center:** station and gridded observations, station metadata and versioned recent / historical files. Recent files may not yet have completed the same quality control as historical archives; station relocations and metadata matter.
+- **Copernicus Data Space / Land Monitoring Service:** catalog access through STAC / OData and processing through APIs including openEO and Sentinel Hub; CLMS includes land cover, vegetation, water-cycle and surface-energy products.
+- **NASA / NOAA Earth-system products:** useful for global context and model-comparison research, not a substitute for local station observations.
+
+Recommended first data experiment:
+1. Select one rainfall station and one explicit time window.
+2. Save station ID, coordinates, units, sampling frequency, quality status, file URL, retrieval date and checksum.
+3. Inspect missing values, duplicate timestamps, station changes and measurement conventions.
+4. Use this measured precipitation series as forcing for the existing / planned local water-budget model.
+5. Compare model storage and runoff only against observations that actually measure those quantities, with compatible space/time support.
+6. Keep the synthetic baseline separate from the measured-data run.
+
+### 5.3 Earth-system data standards and adapters
+
+Prefer existing community interfaces rather than custom format parsing:
+
+- **STAC** for discoverable spatiotemporal assets and their metadata.
+- **OGC WMS/WFS** for map and feature services where the provider exposes them.
+- **openEO / provider processing APIs** for server-side Earth-observation processing when appropriate.
+- **CSV / JSON / NetCDF / GeoTIFF** only with an explicit product specification, coordinate reference, units and metadata.
+- **Dataset hash + product/version metadata** in the RunManifest so the same model can be replayed against the same source revision.
+
+An adapter should describe access and normalization; it should not silently turn a satellite-derived index into a direct ground measurement.
+
+## 6. Biosphere model — organisms, ecology and material cycles
+
+### 6.1 Domain structure
+
+The biosphere layer should distinguish at least:
+
+- `HabitatPatch`: area, land/water class, conditions, seasonality and spatial neighbours.
+- `PopulationState`: taxon or functional group, abundance, biomass, age/stage structure and observation method.
+- `OrganismTraits`: temperature/moisture/nutrient ranges, functional role, reproduction and dispersal parameters, with sources and uncertainty.
+- `Interaction`: competition, predation, herbivory, pollination, parasitism, mutualism and decomposition.
+- `ResourcePool`: water, carbon, nitrogen, phosphorus, minerals and usable energy, each with a unit and a system boundary.
+- `Disturbance`: drought, flood, heat, fire, disease, land-use change or other explicitly modeled event.
+- `BiodiversityIndicator`: defined metric, sampling design, taxa, spatial resolution, coverage and limitations.
+
+The existing replicator step in `matrixgame_science/biology.py` is a population-share toy model. It is a useful mathematical primitive, not an ecosystem model. PR #240 is a separate educational biosphere draft, not yet a validated ecological model. The intended path is to connect existing components through adapters after their limitations and persistence contracts are reviewed—not to create a third biosphere engine.
+
+### 6.2 Coupling to substance cycles
+
+Start with water; then add one biogeochemical budget at a time:
+1. Water: precipitation, interception, infiltration, soil storage, evapotranspiration, runoff, recharge and withdrawals.
+2. Carbon: atmosphere, biomass, soil organic matter, aquatic pools and documented fluxes.
+3. Nitrogen: organic / mineral / dissolved species and fixation, uptake, mineralization, nitrification, denitrification and transport.
+4. Phosphorus: weathering, soil pools, uptake, decomposition, runoff and sedimentation.
+5. Oxygen / sulfur and molecular hydrogen only when the relevant chemical species and redox reactions are defined well enough to balance.
+
+For a closed material boundary, internal transfers must cancel and conserved elements must balance within a declared tolerance. Energy is tracked separately from elemental mass. Do not infer “ecosystem health” from biomass, greenness, oxygen, carbon uptake or one biodiversity index alone.
+
+### 6.3 Biodiversity evidence
+
+GEO BON's Essential Biodiversity Variables (EBVs) provide a useful reference for standardized measurements across genes, species, traits, communities and ecosystems. GBIF provides occurrence-data APIs and documented download formats. These sources help define observation workflows; records still need spatial/temporal coverage, taxonomic quality and sampling-bias checks.
+
+A missing GBIF record does not prove a species is absent. Occurrence counts are not population abundance unless a study's sampling design supports that inference.
+
+## 7. Collective intelligence, decision-making and the “collective consciousness” concept
+
+### 7.1 Operational definition
+
+For empirical and computational research, model **collective intelligence** as the task-specific ability of a group of human and/or artificial contributors to pool information, detect errors, compare options, coordinate work and produce reproducible outcomes.
+
+The phrase **collective consciousness** may remain as a creative or philosophical project metaphor. It is not currently a single standardized scientific variable that this software can directly measure. Do not represent a group as one literal mind or claim that a model has measured shared consciousness.
+
+The existing Matrixgame Commons experiment is a valuable starting point: agents make decisions about a shared regenerative resource, with results compared over seeds. Its documented findings apply only to the exact toy rules and parameters; they are not conclusions about real societies.
+
+### 7.2 Proposed decision-cycle contract
+
+~~~text
+QUESTION / OBJECTIVE
+       |
+       v
+INDEPENDENT OBSERVATIONS AND PROPOSALS
+       |
+       v
+SOURCE AND CLAIM CHECK
+       |
+       v
+DIVERSE REVIEW ROLES
+       |
+       v
+OPTION GENERATION + TRADE-OFFS
+       |
+       v
+DELIBERATION / CHALLENGE / MINORITY REPORT
+       |
+       v
+DECISION TRACE + HUMAN AUTHORITY
+       |
+       v
+ACTION (SANDBOX FIRST)
+       |
+       v
+OUTCOME, SIDE EFFECTS, LEARNING AND REVISION
+~~~
+
+Core records to reuse or extend:
+- `Observation`, `EvidenceRecord`, `Claim`, `Proposal`, `DecisionTrace`, `AgentContribution`, `Action`, `OutcomeRecord`.
+- Preserve source diversity, independent first-pass judgments, critical review, dissent, abstention and unresolved uncertainty.
+- Weight an expert contribution only when expertise is relevant and the claimed performance is calibrated on an appropriate task. Otherwise keep perspectives separate and expose assumptions.
+- Distinguish consensus-required decisions from combined / parallel decisions where independent outputs can be aggregated.
+- Record whether multiple language models share the same source, model family or prompt; repeated agreement is not necessarily independent corroboration.
+
+### 7.3 Human governance and collective resource management
+
+Useful research anchors:
+- Collective-intelligence reviews emphasize heterogeneous information, appropriate aggregation and division of cognitive labor; they distinguish consensus from combined decisions.
+- Meta-analytic work on group task performance finds group collaboration process is important, while skills and group composition also matter. This does not mean one demographic or one team composition guarantees good outcomes.
+- OECD deliberative-process guidance emphasizes clear tasks, representative inclusion, access to relevant evidence, careful listening, time for deliberation, privacy and visible follow-up.
+- Ostrom's work on long-lived commons institutions motivates local adaptation, user participation in rule-making, monitoring, conflict resolution and nested governance.
+
+These should be translated into testable process design—not universal fixed rules. A water-catchment community, an online research team and a simulated game population have different rights, institutions and ecological boundaries.
+
+### 7.4 Metrics: a dashboard, not one consciousness score
+
+Possible operational indicators include:
+- task performance on held-out tasks;
+- factual claim error rate and source traceability;
+- calibration of probabilistic forecasts;
+- diversity of useful information and independence of evidence;
+- participation distribution and accessibility;
+- rate of detected/corrected errors;
+- quality of minority reports and unresolved-issue tracking;
+- decision robustness across scenarios and seeds;
+- ecological / resource outcomes and distributional trade-offs;
+- process integrity, privacy and autonomy.
+
+Do not optimize the dashboard as one weighted scalar by default. Keep hard safety/ecological floors and use Pareto comparisons to show non-dominated alternatives; final value judgments remain human-governed.
+
+## 8. Multi-model and open-source research coordination
+
+Use PR #243 as the starting provider adapter after review. Use the existing Research Inbox to capture deliberate source choices. Do not scrape private feeds or attempt to synchronize every open social-media account.
+
+Every model contribution should identify provider/model/version where available, prompt/template version, source IDs, timestamp, content-access status, claims, references, uncertainty and review outcome. Model outputs remain untrusted input. Generated code is not executed and external posts are not published automatically.
+
+Open public contributions may be linked across repositories through CIN/ResearchSignal records. The network cannot assume every model shares memory, context, identity, capability or permissions.
+
+## 9. Validation and quality gates
+
+A model moves from draft to a stronger status only when the corresponding tests and evidence exist.
+
+| Gate | Questions / checks |
+|---|---|
+| Provenance | Can every input, parameter, claim and dataset version be traced? |
+| Dimensional correctness | Are units compatible and transformations explicit? |
+| Conservation / invariants | Do water, carbon, nitrogen, phosphorus, mass, momentum or energy ledgers close where the model says they should? |
+| Deterministic replay | Does the same seed / input / code version reproduce the expected result? |
+| Reference comparison | Is there an analytical, published or measured reference with compatible scope? |
+| Sensitivity / uncertainty | Which assumptions dominate the result, and how does uncertainty propagate? |
+| Cross-scale validity | Does aggregation/downscaling preserve the meaning and relevant uncertainty? |
+| Decision quality | Are options, dissent, limitations and value trade-offs visible? |
+| Privacy / permissions | Are personal records, credentials, protected species locations and third-party data excluded or properly authorized? |
+| Independent review | Can another contributor reproduce or challenge the result? |
+
+A model can pass its software tests while still being ecologically invalid. A formal proof can validate a mathematical statement without proving that the chosen physical assumptions describe Earth. These statuses must remain separate.
+
+## 10. Phased execution plan
+
+This follows the existing repository priority order. Phases 1–3 are not started until the current P0/P1 stack is appropriately reviewed and integrated.
+
+| Phase | Deliverable | Reuse | Acceptance gate |
+|---|---|---|---|
+| **0 — Foundation** | Resolve review / ancestry / manual validation of #168 → #174 → #175 → #177. | Axis Mapping, Causal State Engine, Graph Adapter, Canvas. | Topological review, CI and manual Canvas checks; human merge approval. |
+| **1 — Existing primitives inventory** | Re-run Python package tests and demos; map each primitive to a domain contract. | `matrixgame_science/`, LUMINI, existing test suite. | Record exact test outputs, versions, uncovered gaps; no duplicate implementation. |
+| **2 — Regional WaterBudget** | One station time series + one deterministic local storage/runoff model. | Existing Water Lab roadmap, HLNUG / DWD public data, `WorldSnapshot`, RunManifest. | Unit/quality checks, missing-data policy, mass balance and reference comparison. |
+| **3 — Biosphere vertical slice** | Connect soil moisture to one selected plant / functional group and a small set of organisms. | PR #240, `matrixgame_science/biology.py`, water budget. | Seeded replay, population/resource bounds, material balance and documented limitations. |
+| **4 — Earth components** | Add surface energy / land cover / evapotranspiration and then further Earth subsystems only as needed. | Copernicus, NASA/NOAA references, local observation adapter. | Each component validated before coupling; explicit multi-rate exchange. |
+| **5 — Collective decision lab** | Compare deliberation procedures in the existing Commons / Matrixgame Core setting. | `matrixgame-core`, `matrixgame_science/collective.py`, CIN, OECD/Ostrom principles. | Baselines, independent proposals, review/dissent, multiple seeds and outcome metrics. |
+| **6 — Personal private planner** | Optional local-only profile and user-directed plan comparison. | Existing learning quests and generic cross-disciplinary contracts. | No personal data in GitHub; inspect/correct/delete; explicit consent; no clinical claims. |
+| **7 — Materials and collisions** | One sourced material record and one bounded impact model. | PR #276 materials note, legacy PhysicsEngine audit, dimensional algebra. | Momentum/energy ledger, property conditions and independent tests. |
+| **8 — Coupled scenario studio** | Explore regional/ecological/collective scenarios with multiple horizons. | Existing engines, RunManifest, WorldSnapshot, read-only Canvas. | Independent modules remain validated; coupled model exposes uncertainty and interactions. |
+
+### First executable vertical slice after the foundation
+
+A small but genuinely useful first integration is:
+
+**Measured rainfall → local water budget → soil-water state → one plant/functional-group response → reproducible event trace → read-only Canvas.**
+
+This slice joins Earth observations and a biosphere response without claiming to model the complete Earth or all of life. It supplies the common pattern to extend later to carbon/nitrogen/phosphorus, habitat/biodiversity, human resource choices and collective governance.
+
+## 11. Research sources checked on 20 December 2026
+
+### Earth-system architecture and data
+
+- NASA GISS, [GISS Earth System Model: ModelE](https://www.giss.nasa.gov/tools/modelE/).
+- NOAA GFDL, [Earth System Models](https://www.gfdl.noaa.gov/earth-system-models/).
+- Copernicus Data Space, [APIs](https://documentation.dataspace.copernicus.eu/APIs.html), [CLMS product access and scope](https://documentation.dataspace.copernicus.eu/Data/CopernicusServices/CLMS.html).
+- HLNUG, [Precipitation network and data access](https://www.hlnug.de/themen/wasser/niederschlag), [WISKI-Web](https://www.hlnug.de/themen/wasser/wasserstands-und-durchflusswerte-pegel/wiski-web), [geospatial services](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste).
+- DWD Climate Data Center, [OpenData introduction and dataset metadata](https://opendata.dwd.de/climate_environment/CDC/Readme_intro_CDC_ftp.pdf).
+- GEO BON, [Essential Biodiversity Variables](https://geobon.org/ebvs/what-are-ebvs/).
+- GBIF, [API reference](https://techdocs.gbif.org/en/openapi/) and [occurrence download formats](https://techdocs.gbif.org/en/data-use/download-formats).
+- IPBES, [What is an IPBES assessment?](https://www.ipbes.net/assessment-guide_what-is-an-ipbes-assessment).
+
+### Collective intelligence and governance
+
+- Kameda, Toyokawa & Tindale (2022), [Information aggregation and collective intelligence beyond the wisdom of crowds](https://www.nature.com/articles/s44159-022-00054-y).
+- Woolley, Aggarwal & Malone (2015), [Collective Intelligence and Group Performance](https://journals.sagepub.com/doi/10.1177/0963721415599543).
+- [Quantifying collective intelligence in human groups](https://pmc.ncbi.nlm.nih.gov/articles/PMC8166150/) (2021).
+- OECD (2020), [Good practice principles for deliberative processes](https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en/full-report/component-9.html).
+- Elinor Ostrom, [Nobel Prize Lecture](https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf).
+
+### Repository architecture
+
+- [Development Orchestration & Continuity](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md)
+- [Cross-disciplinary Model Architecture](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md)
+- [Integrated Earth × Neurogame × Social Intelligence Roadmap](roadmaps/INTEGRATED_EARTH_NEUROGAME_SOCIAL_INTELLIGENCE_ROADMAP.md)
+- [Matter, Biosphere, Materials and Multi-Model Research Bridge](MATTER_BIOSPHERE_MATERIALS_AND_MULTIMODEL_RESEARCH_BRIDGE_2026-12-20.md)
+- [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md)
+
+---
+
+**Preservation and priority note:** This is an additive architecture plan. It does not publish private personal information, alter the historical formula corpus, create a second engine, connect private social accounts, merge a draft PR, or claim a validated planetary digital twin.
