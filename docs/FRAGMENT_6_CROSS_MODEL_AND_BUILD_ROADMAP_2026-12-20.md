@@ -235,3 +235,9 @@ A CI checkout log exposed that some pre-existing public-repository file names ap
 - Created [Q282 — Audit public repository paths, artifacts and history for personal information](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/282) after checkout logs surfaced a possible pre-existing filename/path privacy issue.
 - Q282 intentionally does not repeat any value or exact path. It requests a human-reviewed inventory of public filenames, contents, issues/comments, workflow logs, releases, caches and Git history.
 - No deletion, rename, history rewrite, artifact invalidation or force-push was performed or authorized. Renaming a current path does not erase historical commits, forks or cached copies.
+
+
+### Mini-game editor quest
+
+- Added [Q283 — Declarative mini-game block editor and portable game packages](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/283).
+- This is sequenced after the first Q279 playable slice and reuses existing Canvas (#69 / #177 / #182), WorldSnapshot (#97), BoulderDash (#106 / #140), Input Action Map (#178), Contextual Help (#179) and LUMINI. First slice: compose one tiny 2D grid level from typed blocks, validate it, run it, export/import a reproducible snapshot and inspect it read-only. Arbitrary code execution and a public game marketplace are out of scope.
