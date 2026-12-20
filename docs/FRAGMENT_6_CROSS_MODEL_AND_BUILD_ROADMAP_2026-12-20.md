@@ -228,3 +228,10 @@ XP is symbolic progress for completed, verified work — never a measurement of 
 ### Public repository hygiene — review required
 
 A CI checkout log exposed that some pre-existing public-repository file names appear to include contact/location-like personal information. No such content was copied into the new documents, and no existing file was deleted or renamed as part of this work. Because the repository is public, please review legacy filenames and directory names, rename/redact where appropriate, and assess whether any corresponding content remains in public Git history or cached artifacts. Renaming a file does not erase its past commits; history cleanup requires a separate, carefully reviewed process.
+
+
+### Public repository hygiene quest
+
+- Created [Q282 — Audit public repository paths, artifacts and history for personal information](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/282) after checkout logs surfaced a possible pre-existing filename/path privacy issue.
+- Q282 intentionally does not repeat any value or exact path. It requests a human-reviewed inventory of public filenames, contents, issues/comments, workflow logs, releases, caches and Git history.
+- No deletion, rename, history rewrite, artifact invalidation or force-push was performed or authorized. Renaming a current path does not erase historical commits, forks or cached copies.
