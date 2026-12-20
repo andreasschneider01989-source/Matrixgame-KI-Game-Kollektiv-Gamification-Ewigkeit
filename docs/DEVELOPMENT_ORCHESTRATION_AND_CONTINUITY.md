@@ -239,3 +239,12 @@ For each later session append:
 - The round-body Java implementation is in a separate feature branch stacked on PR #207. It remains a prototype and does not change legacy PhysicsEngine, Unit-Fight or Infinity Canvas runtime.
 - Repository priority constraints remain intact: P0/P1 #168 → #174 → #175 → #177 and Issue #272's reproducible-slice gate must be respected before integration.
 - Privacy boundary: no personal health/legal/family details, private messages, precise location, credentials or account identifiers were added to public docs.
+
+
+### 2026-12-20 — Round-body collision prototype v0.2
+
+- Created [PR #277 — 2D disks and 3D spheres](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/277), stacked on draft PR #207.
+- Added disk/sphere geometry with unit-specific areal/volumetric density, normal impulse and a transparent energy ledger; gameplay damage is separately parameterized.
+- Added deterministic Java self-tests (34 assertions / 11 groups), Java-to-JSON fixture and standalone read-only demonstration viewer. Local compile, tests, JSON parse and JS syntax checks passed.
+- GitHub Actions run 50676356054 compiled the code and passed both Java test groups, but failed only on a trailing-newline mismatch in the checked-in JSON fixture. The fixture was corrected; the current rerun for commit `a436865231db047147b79b6aecf6f8852ad22c6d` must be checked before reporting CI success.
+- No legacy PhysicsEngine, Unit-Fight or Infinity Canvas runtime was changed; no physical material calibration is claimed.
