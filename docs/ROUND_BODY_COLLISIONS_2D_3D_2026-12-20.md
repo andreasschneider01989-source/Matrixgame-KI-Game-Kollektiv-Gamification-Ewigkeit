@@ -145,3 +145,6 @@ The demo is synthetic. No external material table, measured collision trace, exp
 ## 9. Priority and integration gate
 
 This feature branch is stacked on draft PR #207. The repository's existing P0/P1 chain #168 → #174 → #175 → #177 and Issue #272 reproducible-slice gate remain unchanged. This extension is an isolated reviewable prototype; it must not be merged or wired into the live simulator ahead of its prerequisites and human review.
+
+
+**GitHub Actions:** Run [#50676437623](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50676437623) for head `a436865231db047147b79b6aecf6f8852ad22c6d` completed successfully: Java 17 compilation, existing GridPhysicsCore tests, round-body tests, and byte-identical regenerated fixture comparison all passed.
