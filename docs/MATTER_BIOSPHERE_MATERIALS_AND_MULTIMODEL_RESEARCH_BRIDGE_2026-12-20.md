@@ -47,11 +47,11 @@ The following repository work already provides the right architectural anchors:
 
 | Existing asset | Relevance | Current boundary |
 |---|---|---|
-| [Issue #272 — Genesis → Geometry → Dynamics → Matter](../issues/272) | Master research spine from foundations to matter and later Earth systems. | Its M6 milestone explicitly places broader matter / chemistry / Earth-system expansion after a reproducible first proof-to-simulation slice. |
-| [Issue #273 — Research Signals → Quest Router](../issues/273) | Capture public sources, extract claims, cross-link and route them. | New curiosity is not automatically a new active implementation task. |
-| [PR #240 — Living Biosphere simulator 0.1.0](../pull/240) | Existing educational world with seasonal moisture, biomass, nutrients and organisms. | Open draft; its model is not empirically calibrated, and persistent save/load and Canvas adapter remain absent. |
-| [PR #243 — OpenAI-compatible Java chat client MVP](../pull/243) | Existing provider-neutral starting point for compatible chat-completion endpoints. | Open draft; not yet a multi-provider orchestrator, and it does not provide streaming, tool calling, image input or automatic execution. |
-| [PR #168](../pull/168), [#174](../pull/174), [#175](../pull/175), [#177](../pull/177) | Axis Mapping → Causal State Engine → Causal Graph Adapter → read-only Canvas trace view. | Open draft dependency stack; #177 still needs manual browser acceptance. Preserve its order. |
+| [Issue #272 — Genesis → Geometry → Dynamics → Matter](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/272) | Master research spine from foundations to matter and later Earth systems. | Its M6 milestone explicitly places broader matter / chemistry / Earth-system expansion after a reproducible first proof-to-simulation slice. |
+| [Issue #273 — Research Signals → Quest Router](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273) | Capture public sources, extract claims, cross-link and route them. | New curiosity is not automatically a new active implementation task. |
+| [PR #240 — Living Biosphere simulator 0.1.0](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/240) | Existing educational world with seasonal moisture, biomass, nutrients and organisms. | Open draft; its model is not empirically calibrated, and persistent save/load and Canvas adapter remain absent. |
+| [PR #243 — OpenAI-compatible Java chat client MVP](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/243) | Existing provider-neutral starting point for compatible chat-completion endpoints. | Open draft; not yet a multi-provider orchestrator, and it does not provide streaming, tool calling, image input or automatic execution. |
+| [PR #168](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/168), [#174](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/174), [#175](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/175), [#177](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177) | Axis Mapping → Causal State Engine → Causal Graph Adapter → read-only Canvas trace view. | Open draft dependency stack; #177 still needs manual browser acceptance. Preserve its order. |
 | [LUMINI compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) | Typed, unit-aware scalar formulas and deterministic Model IR. | The current executable engine is restricted to `formula.scalar`; it is not yet a general dynamical-system or agent simulator. |
 | [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) and [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) | Traceable, revisable, linkable knowledge objects. | The broader knowledge engine remains a proposal; do not describe it as a deployed database. |
 | [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) and [Life to Biosphere roadmap](LIFE_TO_BIOSPHERE_EVOLUTION_AND_REGENERATIVE_AGRICULTURE_2026-12-19.md) | Learning navigation and biosphere research sequence. | Educational maps / roadmaps, not validated predictive engines. |
@@ -238,7 +238,7 @@ A machine-readable record should never store a lone number without units, condit
 {
   "id": "material.example.structure-and-state",
   "status": "OPEN",
-  "composition": [{"element": "Fe", "fraction": 0.98}, {"element": "C", "fraction": 0.02}],
+  "composition": {"basis": "mass_fraction", "components": [{"element": "Fe", "fraction": 0.995}, {"element": "C", "fraction": 0.005}]},
   "structure": {"phase": null, "microstructure": null},
   "processing": null,
   "conditions": {"temperature_K": null, "pressure_Pa": null, "orientation": null},
@@ -371,13 +371,13 @@ Sources accessed or checked on 20 December 2026. A source supports only the clai
 ### Earth cycles
 
 - [USGS — The Water Cycle](https://www.usgs.gov/special-topics/water-science-school/science/water-cycle): hydrological stores, transitions and driving processes.
-- [simpleclub — Wasserkreislauf](https://simpleclub.com/lessons/biologie-wasserkreislauf): German learning explanation of water movement through Earth-system spheres.
+- [simpleclub — Wasserkreislauf](https://simpleclub.com/lessons/erdkunde-wasserkreislauf): German learning explanation of water movement through Earth-system spheres.
 - [NOAA — The Carbon Cycle](https://oceanservice.noaa.gov/facts/carbon-cycle.html): carbon reservoirs and exchanges among atmosphere, ocean, living systems and geological stores.
 - [NASA — Carbon Cycle](https://science.nasa.gov/earth/earth-observatory/carbon-cycle/): slow and fast carbon-cycle framing.
 - [simpleclub — Stickstoffkreislauf](https://simpleclub.com/lessons/biologie-stickstoffkreislauf): nitrogen transformations and reservoirs.
 - [NASA My NASA Data — Nitrogen Cycle](https://mynasadata.larc.nasa.gov/basic-page/nitrogen-cycle): nitrogen movement among atmosphere, soil, organisms and microbes.
 - [simpleclub — Phosphorkreislauf](https://simpleclub.com/lessons/biologie-phosphorkreislauf): phosphorus weathering, uptake, decomposition and sediment transport.
-- [Molecular Hydrogen, a Neglected Key Driver of Soil Biogeochemical Processes](https://pmc.ncbi.nlm.nih.gov/): review literature on H₂ production and consumption in soils; search the exact title in PubMed Central because this is a specialist and evolving topic.
+- [Molecular Hydrogen, a Neglected Key Driver of Soil Biogeochemical Processes](https://pmc.ncbi.nlm.nih.gov/articles/PMC6414374/): review literature on H₂ production and consumption in soils; search the exact title in PubMed Central because this is a specialist and evolving topic.
 
 ### Materials and mechanics
 
