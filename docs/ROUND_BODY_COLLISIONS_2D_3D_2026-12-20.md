@@ -124,7 +124,7 @@ Local validation on 20 December 2026:
 
 ```text
 javac --release 17 -Xlint:all -Werror  PASS
-34 assertions passed across 11 round-body test groups.
+35 assertions passed across 11 round-body test groups.
 JSON parse of generated demo fixture  PASS
 HTML static checks: 9 unique IDs  PASS
 JavaScript syntax check  PASS
