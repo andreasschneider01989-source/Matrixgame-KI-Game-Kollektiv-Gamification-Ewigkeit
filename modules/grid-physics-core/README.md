@@ -56,7 +56,7 @@ cmp build/round-collision-demo.json examples/round-collision-demo.json
 ```
 
 Expected existing foundation result: `34 assertions passed across 10 test groups.`  
-Expected round-body result: `34 assertions passed across 11 round-body test groups.`  
+Expected round-body result: `35 assertions passed across 11 round-body test groups.`  
 The final `cmp` checks that the Java-generated fixture matches the reviewed, checked-in example.
 
 ## Read-only browser viewer
