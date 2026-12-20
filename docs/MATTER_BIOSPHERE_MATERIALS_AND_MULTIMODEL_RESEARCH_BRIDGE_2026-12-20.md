@@ -144,20 +144,15 @@ No personal health history, legal information, direct-message content, relations
 
 ### 5.1 Common model representation
 
-Represent a biogeochemical cycle as a network of **reservoirs (stocks), fluxes, transformations and boundary conditions**. A first-order bookkeeping equation for reservoir (i) is:
+Represent a biogeochemical cycle as a network of **reservoirs (stocks), fluxes, transformations and boundary conditions**. A first-order bookkeeping equation for reservoir `i` is:
 
-[
-\frac{dS_i}{dt}
-= \sum_j F_{j\rightarrow i}
-- \sum_k F_{i\rightarrow k}
-+ R_i
-]
+`dS_i/dt = Σ_j F_{j→i} − Σ_k F_{i→k} + R_i`
 
 where:
 
-- (S_i) is a measured or estimated stock (e.g. kg C, mol N, m³ water);
-- (F) is a flux per time (e.g. kg C/year, m³/day);
-- (R_i) is a net internal reaction/source/sink term, defined carefully to avoid double-counting transfers already represented as fluxes.
+- `S_i` is a measured or estimated stock (e.g. kg C, mol N, m³ water);
+- `F` is a flux per time (e.g. kg C/year, m³/day);
+- `R_i` is a net internal reaction/source/sink term, defined carefully to avoid double-counting transfers already represented as fluxes.
 
 For a closed accounting boundary, elemental mass balance should close within stated numerical and measurement tolerances. For chemical reactions, check stoichiometry and track the same conserved atoms across species. Water additionally needs phase changes and partitioning among liquid, vapour, ice, soil, groundwater and organisms.
 
@@ -271,20 +266,17 @@ Keep these layers separate. A contact event should carry:
 
 ### 7.2 Level 0: rigid-body impulse baseline
 
-For a simplified two-body impact, define the unit contact normal (mathbf n), relative velocity (mathbf v_{rel}=mathbf v_1-mathbf v_2), masses (m_1,m_2), and coefficient of restitution (e).
+For a simplified two-body impact, define the unit contact normal `n` to point from body 2 toward body 1, the relative velocity `v_rel = v_1 − v_2`, the masses `m_1,m_2`, and the coefficient of restitution `e`. For approaching bodies, `v_rel · n < 0`.
 
 For a frictionless normal impulse, a standard idealized expression is:
 
-[
-J = -\frac{(1+e)(\mathbf v_{rel}\cdot\mathbf n)}
-{1/m_1+1/m_2}
-]
+`J = −(1 + e)(v_rel · n) / (1/m_1 + 1/m_2)`
 
-when the bodies are approaching along the chosen normal. The impulse changes the velocities by equal and opposite momentum increments along (mathbf n). The normal relative separation speed after impact is (e) times the magnitude of the approach speed in this idealization.
+The velocity changes are `Δv_1 = (J/m_1)n` and `Δv_2 = −(J/m_2)n`. The impulse is equal and opposite, so total momentum is conserved for this isolated two-body system. The normal relative separation speed after impact is `e` times the magnitude of the approach speed in this idealization.
 
-- (e=1): ideal elastic normal impact; kinetic energy is conserved in the simple isolated frictionless model.
-- (e=0): perfectly inelastic normal response; no normal rebound in this idealization.
-- (0<e<1): some translational kinetic energy is converted to internal energy and/or other modes not represented by the rigid-body translational state.
+- `e = 1`: ideal elastic normal impact; kinetic energy is conserved in the simple isolated frictionless model.
+- `e = 0`: perfectly inelastic normal response; no normal rebound in this idealization.
+- `0 < e < 1`: some translational kinetic energy is converted to internal energy and/or other modes not represented by the rigid-body translational state.
 
 Momentum conservation for the isolated system is not the same as conservation of translational kinetic energy. In real materials, impact energy may enter elastic vibration, plastic deformation, heat, sound, fracture, surface damage or other degrees of freedom.
 
@@ -314,9 +306,7 @@ Minimum tests for Level 0:
 
 The mechanical model should expose an explicit energy ledger:
 
-[
-E_{before}=E_{kin}+E_{rot}+E_{elastic}+E_{thermal}+E_{other}
-]
+`E_before = E_kin + E_rot + E_elastic + E_thermal + E_other`
 
 and track transfers, not simply label lost kinetic energy as “entropy”. Entropy is a thermodynamic state function with a defined system and process; it is not a generic visual effect or universal multiplier for gravity.
 
