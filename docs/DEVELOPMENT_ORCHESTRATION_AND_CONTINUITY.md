@@ -269,3 +269,9 @@ For each later session append:
 
 - Created [Q282 — Audit public repository paths, artifacts and history for personal information](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/282) after a CI checkout log indicated that some pre-existing public filenames / paths may include contact- or location-like information.
 - The issue contains no actual personal values or copied sensitive strings. No files, history or artifacts were deleted or rewritten. Human review is required before any remediation; renaming alone does not remove prior history, forks or caches.
+
+
+### 2026-12-20 — Declarative mini-game block editor quest
+
+- Created [Q283 — Declarative mini-game block editor and portable game packages](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/283). The first vertical slice is a tiny typed 2D level with validated controls, deterministic snapshot export/import and read-only Canvas inspection.
+- Reuse existing typed Canvas board (#69), WorldSnapshot (#97), BoulderDash model/editor (#106), renderer (#140), Input Action Map / help (#178 / #179) and LUMINI. This issue is sequenced after the first Q279 playable slice; no new parallel Canvas, game-state schema or arbitrary script executor.
