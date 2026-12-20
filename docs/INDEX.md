@@ -29,6 +29,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) — ausführbarer Formel-Compiler 0.1 mit AST, SI-Dimensionsanalyse, Model IR, CLI, Tests und klaren Grenzen.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
+- [Integrated Personal, Earth, Biosphere and Collective Model Plan (20.12.2026)](INTEGRATED_PERSONAL_EARTH_BIOSPHERE_AND_COLLECTIVE_MODEL_PLAN_2026-12-20.md) — Architekturplan zur Wiederverwendung vorhandener Python-/Java-Kerne, privater persönlicher Zukunftsplanung, datengestütztem Erdsystem, Biosphäre und kollektiver Entscheidungsfindung; BACKLOG, keine neue Engine.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
 - [Transparent Assistance Protocol](TRANSPARENT_ASSISTANCE_PROTOCOL.md) — Status, Gründe und sichere Alternativen bei vollständiger, teilweiser oder blockierter KI-Hilfe.
