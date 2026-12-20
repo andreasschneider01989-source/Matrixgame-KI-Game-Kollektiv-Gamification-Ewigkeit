@@ -46,6 +46,20 @@ Das ist eine Architekturvision, noch keine Behauptung, dass bereits eine öffent
 
 **Architekturregel:** Ein neues Modul darf nur dann entstehen, wenn die vorhandenen Verträge den Anwendungsfall nachweislich nicht abdecken. Keine zweite Canvas-Engine, kein paralleles WorldSnapshot und kein unabhängiges Input-System.
 
+
+### 3.1 Existing keyboard and acceleration path — inspected 20 Dec 2026
+
+This is an important implementation distinction: the repository already contains part of the movement physics, but the main UI does not yet expose it as a keyboard-driven control.
+
+- `src/main/java/de/matrixgame/ui/MatrixGameUI.java` currently installs a Swing `KeyAdapter`. Its current bindings handle select all (`A`), deselect (`Esc`), delete selected units (`Delete`), reset camera (`Space`) and pause/resume (`P`). There is no current continuous acceleration binding in this handler. [Source](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/src/main/java/de/matrixgame/ui/MatrixGameUI.java)
+- `src/main/java/de/matrixgame/core/Unit.java` already stores position, velocity, acceleration, mass and radius. It exposes `getAcceleration()`, `setAcceleration(...)`, velocity accessors and `getMaxSpeed()`. [Source](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/src/main/java/de/matrixgame/core/Unit.java)
+- `src/main/java/de/matrixgame/physics/PhysicsEngine.java` already integrates acceleration into velocity each update and then integrates position using the new velocity; it also applies configured speed limits. Its legacy collision routine merges overlapping movable Units. [Source](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/src/main/java/de/matrixgame/physics/PhysicsEngine.java)
+- Older BoulderDash / Evolution code has separate step/direction bindings using Swing `InputMap` / `ActionMap`; these are useful historical patterns, not a shared runtime input service.
+
+Therefore the intended integration is **not** to add another private KeyListener to every game. Reuse #178 as the single logical Action Map; human key presses and AI proposals must both become validated actions that update the Unit's acceleration or desired movement under the same rules. #208 must explicitly map legacy game units/scales and preserve the current default merge behavior. Q279 is the first proposed 2D test consumer.
+
+Suggested logical actions for the first 2D arena: `unit.accelerate`, `unit.brake`, `unit.turnLeft`, `unit.turnRight`, `simulation.pause`, `simulation.step`, and `simulation.reset`. Continuous actions should be released on focus loss; action magnitude, maximum acceleration, top speed, timestep and energy cost must be explicit and deterministic.
+
 ## 4. Zielarchitektur: von der Idee zum spielbaren Beitrag
 
 Ein Spielpaket soll langfristig aus vorhandenen und versionierten Verträgen zusammengesetzt werden. Zuerst wird geprüft, welche Teile es im Repository bereits gibt; ein neues Schema wird nicht vorschnell eingeführt.
