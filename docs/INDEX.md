@@ -9,6 +9,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Leitfaden für Sprachmodelle und andere automatisierte Leser](AI_READING_GUIDE.md)
 - [llms.txt](../llms.txt)
 
+## Open Play & Build
+- [Matrixgame Open Play & Build — gemeinsame Spiel- und Lernplattform](MATRIXGAME_OPEN_GAMING_AND_COLLECTIVE_BUILD_PLATFORM_ROADMAP_2026-12-20.md) — Architekturvision und gestufter Plan für spielbare Welten, Mini-Block-Editor, gemeinsame Mensch-/KI-Steuerung, Strategiesimulation und wissenschaftliche Lernmodelle.
+- [Round-body Viewer — Startanleitung](../modules/grid-physics-core/ROUND_BODY_VIEWER_START_HERE.md) — erklärt JAR-Snapshot-Generator, lokalen Viewer-Start und die aktuelle Integrationsgrenze.
+
 ## Laufende Entwicklung und Kontinuität
 
 - [Development Orchestration & Continuity](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — lebender Arbeitsplan für menschliche und KI-Entwicklungssitzungen: Lesereihenfolge, Prioritäten, PR-Abhängigkeiten, Definition of Done und Fortschrittsprotokoll.
