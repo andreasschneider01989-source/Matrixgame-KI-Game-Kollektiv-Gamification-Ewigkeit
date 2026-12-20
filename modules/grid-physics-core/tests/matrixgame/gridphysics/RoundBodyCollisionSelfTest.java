@@ -148,6 +148,10 @@ public final class RoundBodyCollisionSelfTest {
         expectIllegal(() -> new Body("bad", Dimension.CIRCLE_2D,
                 new RoundBodyCollisionCore.Vec3(0, 0, 0), new RoundBodyCollisionCore.Vec3(0, 0, 0),
                 1.0, 1.0, 999.0, m, true, 1.0, 1.0), "mass and density cannot contradict radius");
+        expectIllegal(() -> new Body("tiny-bad", Dimension.CIRCLE_2D,
+                new RoundBodyCollisionCore.Vec3(0, 0, 0), new RoundBodyCollisionCore.Vec3(0, 0, 0),
+                1.0e-3, 1.0e-10, 1.0e-12, m, true, 1.0, 1.0),
+                "relative mass/density tolerance also rejects tiny inconsistent bodies");
     }
 
     private static boolean close(double a, double b) { return Math.abs(a - b) <= 1.0e-9 * Math.max(1.0, Math.max(Math.abs(a), Math.abs(b))); }
