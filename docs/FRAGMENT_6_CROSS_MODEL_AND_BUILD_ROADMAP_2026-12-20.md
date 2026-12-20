@@ -83,7 +83,7 @@ The following contracts and components are already present in the repository or 
 | WorldSnapshot / RunManifest / read-only Canvas path | Reproducible transfer from Java/Python simulations to visualization |
 | Gaia Commons / Living Biosphere work | Later measured-data and conservation-aware Earth-system experiments |
 
-Use the Research Inbox and Quest Router, Research Signal schema, Knowledge Node and Evidence Schema and Cross-Model Session Handoff Format as the common workflow. Do not create a replacement “super schema”.
+Use the [Research Inbox and Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md), [Research Signal schema](../matrixgame-protocol/research-signal.schema.json), [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) and [Q94 Cross-Model Session Handoff draft, PR #204](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/204) as the common workflow. Q94 is still a reviewable draft; its branch file is not yet on the default branch. Do not create a replacement “super schema”.
 
 ## 4. Modular roadmaps and active priorities
 
