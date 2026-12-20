@@ -1,0 +1,27 @@
+name: Round-body viewer launcher
+on:
+  push:
+    paths:
+      - 'modules/grid-physics-core/**'
+      - '.github/workflows/round-body-viewer-launcher.yml'
+  pull_request:
+    paths:
+      - 'modules/grid-physics-core/**'
+      - '.github/workflows/round-body-viewer-launcher.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  viewer-launcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check launcher syntax
+        run: node --check modules/grid-physics-core/scripts/start-round-collision-viewer.mjs
+      - name: Test local read-only viewer server
+        run: node modules/grid-physics-core/tests/round-collision-viewer-launcher.test.mjs
