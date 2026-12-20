@@ -228,3 +228,14 @@ For each later session append:
 - Captured the YouTube short `Wenn die KI alle Grenzen sprengt` by Stab der Maschinen as METADATA_ONLY / CONTENT_NOT_VERIFIED: the browser page marked it AI-generated, but playback failed and no reliable transcript was available. Related PBS Space Time / Isaac Arthur videos and 2026 AI self-improvement preprints are context sources, not proof of autonomous planetary engineering.
 - No runtime code, DWD observations, new forcing API, BCI, autonomous controller or terraforming capability has been implemented in this documentation change.
 - **Priority gate unchanged:** P0/P1 #168 → #174 → #175 → #177 and the Issue #194 / #200 data-adapter dependencies remain in force.
+
+
+### 2026-12-20 — Fragment 6 cross-model continuity and build roadmap
+
+- Added [Fragment 6 — Cross-Model Knowledge and Build Roadmap](FRAGMENT_6_CROSS_MODEL_AND_BUILD_ROADMAP_2026-12-20.md) and linked it in the documentation index.
+- Captured readable browser model responses from Claude, DeepSeek, Gemini, Meta AI, Perplexity, Mistral and Qwen with explicit status; Grok's body and Google Docs / YouTube page bodies remained inaccessible. Personal account/social/message tabs were not read or published.
+- Reused Q94, Research Signal, Knowledge Node / Evidence, shared game-state, LUMINI and existing engine/Canvas contracts; no competing schemas or engines proposed.
+- Added modular guidance for round-body collision work, read-only snapshot visualization, VS Code + Mistral Vibe, Python Tutor / Python Land / Exercism, LÖVE and optional EVE ESI research.
+- The round-body Java implementation is in a separate feature branch stacked on PR #207. It remains a prototype and does not change legacy PhysicsEngine, Unit-Fight or Infinity Canvas runtime.
+- Repository priority constraints remain intact: P0/P1 #168 → #174 → #175 → #177 and Issue #272's reproducible-slice gate must be respected before integration.
+- Privacy boundary: no personal health/legal/family details, private messages, precise location, credentials or account identifiers were added to public docs.
