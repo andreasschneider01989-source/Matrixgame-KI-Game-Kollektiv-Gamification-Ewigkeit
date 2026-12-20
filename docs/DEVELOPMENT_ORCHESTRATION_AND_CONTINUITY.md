@@ -248,3 +248,6 @@ For each later session append:
 - Added deterministic Java self-tests (34 assertions / 11 groups), Java-to-JSON fixture and standalone read-only demonstration viewer. Local compile, tests, JSON parse and JS syntax checks passed.
 - GitHub Actions run 50676356054 compiled the code and passed both Java test groups, but failed only on a trailing-newline mismatch in the checked-in JSON fixture. The fixture was corrected; the current rerun for commit `a436865231db047147b79b6aecf6f8852ad22c6d` must be checked before reporting CI success.
 - No legacy PhysicsEngine, Unit-Fight or Infinity Canvas runtime was changed; no physical material calibration is claimed.
+
+
+- **Round-body CI resolution:** After the first run exposed a missing final newline in the checked-in JSON fixture, the fixture was normalized. GitHub Actions run [50676437623](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50676437623) for head `a436865231db047147b79b6aecf6f8852ad22c6d` completed **SUCCESS**: compile, existing grid tests, 34 round-body assertions and deterministic fixture comparison all passed.
