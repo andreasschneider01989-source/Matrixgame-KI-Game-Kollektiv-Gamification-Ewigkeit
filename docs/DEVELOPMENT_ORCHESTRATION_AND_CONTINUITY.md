@@ -206,3 +206,6 @@ For each later session append:
 - First spatial integration, after the contract is ready: replay one DWD daily rainfall snapshot through the existing Gaia Commons water model under a documented station-to-grid forcing rule; preserve the synthetic baseline for comparison; export a provenance-bearing WorldSnapshot/RunManifest; do not describe the output as measured landscape state.
 - Updated source guidance: current Copernicus STAC endpoint and deprecation notice; GEO BON EBV classes and GBIF occurrence-data limits. No sensitive biodiversity locations should be exposed.
 - **Priority gate unchanged:** P0/P1 #168 → #174 → #175 → #177 remain open drafts; no merge or new parallel engine.
+
+
+- **DWD format clarification (same research pass):** the daily KL PDF places `9990.0` in the numeric-format column; this alone does not establish a missing-value sentinel. The adapter plan now leaves the actual `RSK` missing-value code OPEN until the exact data payload / matching metadata is inspected. Zero precipitation remains a valid observation, never a missing-value substitute.
