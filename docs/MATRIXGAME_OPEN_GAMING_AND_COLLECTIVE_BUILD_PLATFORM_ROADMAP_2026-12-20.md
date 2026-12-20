@@ -262,3 +262,8 @@ Die bestehende Entwicklungsreihenfolge #168 → #174 → #175 → #177 und Issue
 6. Erst dann eine einfache Level-/Block-Editor-Quest und danach ein kleines Strategie-Szenario starten.
 
 **North Star:** Ideen sollen leicht in prüfbare Quests, Quests in kleine Beiträge und Beiträge in wiederverwendbare, offene Spielwelten übergehen. Let's play, let's be, let's build.
+
+
+### Tracked editor quest
+
+The next editor-specific work is tracked as [Q283 — Declarative mini-game block editor and portable game packages](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/283). It follows the first Q279 playable slice and reuses #69, #97, #106, #140, #178 / #179 and LUMINI; it does not create a replacement Canvas or schema. The first target is a tiny 2D level composed of a player, two obstacles, a collectible and an exit, with validated controls, reproducible snapshot export/import and read-only Canvas inspection.
