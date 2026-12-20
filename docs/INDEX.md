@@ -9,6 +9,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Leitfaden für Sprachmodelle und andere automatisierte Leser](AI_READING_GUIDE.md)
 - [llms.txt](../llms.txt)
 
+## Mini-game authoring
+- [Q283 — Declarative mini-game block editor and portable game packages](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/283) — compose small games from typed blocks, validate, replay and share portable packages.
+
 ## Repository privacy and governance
 - [Q282 — Audit public repository paths, artifacts and history for personal information](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/282) — human-reviewed check of public paths, metadata, CI logs, release artifacts and historical copies. No destructive changes are authorized by the issue.
 
