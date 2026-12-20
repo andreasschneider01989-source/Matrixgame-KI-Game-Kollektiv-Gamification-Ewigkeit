@@ -11,7 +11,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Open Play & Build
 - [Matrixgame Open Play & Build — gemeinsame Spiel- und Lernplattform](MATRIXGAME_OPEN_GAMING_AND_COLLECTIVE_BUILD_PLATFORM_ROADMAP_2026-12-20.md) — Architekturvision und gestufter Plan für spielbare Welten, Mini-Block-Editor, gemeinsame Mensch-/KI-Steuerung, Strategiesimulation und wissenschaftliche Lernmodelle.
-- [Round-body Viewer — Startanleitung](../modules/grid-physics-core/ROUND_BODY_VIEWER_START_HERE.md) — erklärt JAR-Snapshot-Generator, lokalen Viewer-Start und die aktuelle Integrationsgrenze.
+- [Round-body Viewer — Startanleitung](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/feature/round-collision-viewer-launcher-2026-12-20/modules/grid-physics-core/ROUND_BODY_VIEWER_START_HERE.md) — erklärt JAR-Snapshot-Generator, lokalen Viewer-Start und die aktuelle Integrationsgrenze.
 
 ## Laufende Entwicklung und Kontinuität
 
