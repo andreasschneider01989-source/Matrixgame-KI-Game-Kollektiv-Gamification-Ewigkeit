@@ -40,6 +40,7 @@ It does **not** create a second knowledge graph, compiler, simulation engine, da
 | PR #175 — Causal Graph Adapter | Draft transformation of causal event traces into a renderer-neutral graph. | Still open draft; depends on #174 and Axis Mapping. |
 | PR #177 — Infinity Canvas causal view | Draft read-only visualization/import of causal traces. | Still open draft; manual browser acceptance remains outstanding. |
 | PR #240 — Living Biosphere 0.1.0 | Draft Java educational biosphere simulator with seasonal moisture, biomass and nutrients, organisms, reproduction, mutation, and telemetry. | Not an empirically calibrated biosphere model; its PR body reports no complete persistent save/load or MatrixGameCore / Canvas adapter yet. |
+| PR #244 — Gaia Commons v0.3 — Spatial Ecosystem World Lab | Draft Python spatial 2D landscape model: synthetic savanna/woodland/wetland mosaic, downhill surface-water routing, infiltration, soil/surface water, evaporation/transpiration, plant/fungal/litter/soil-carbon pools, nutrient proxy, drought-vs-wet strategy frequency, run snapshots and a read-only browser view. Its PR reports successful Actions build and 50 Python tests, including water/carbon balance checks. | Synthetic rainfall, synthetic non-georeferenced map, nutrient index is a proxy, no empirical/field calibration, no Java/WorldSnapshot adapter yet; use as existing spatial experiment, not as observed Darmstadt ecology or a third engine. |
 | `matrixgame-core/matrixgame-core/` | Existing Java 21 experiment core, `World`, `Simulation`, `Agent`, `Action`, `Observation`, `Feedback`, `Experiment`, `Result`, `Claim`, `Pal`; seeded Commons scenario. | The Commons results apply only to their specified game rules and parameters. The current experiment statistic is a simple heuristic, not a general causal or policy-evaluation method. |
 | PR #243 — OpenAI-compatible Java chat client | Draft Java 21 adapter for a chat-completions request, with runtime token input and a local mock-server test. | Not a multi-provider orchestrator; no automatic cross-model synchronization, streaming, tool execution or social-platform integration. |
 | PR #168 — Axis Mapping; PR #177 | Existing Canvas snapshot projection and read-only view direction. | Preserve dependency order; do not build a competing renderer or mutate canonical model state from a view. |
@@ -189,7 +190,7 @@ Useful publicly documented regional data routes include:
 - **HLNUG rainfall:** the Hessian agency describes its precipitation network and WISKI-Web downloads. The page currently describes 69 state precipitation stations, 58 of them with telemetry; the exact station and temporal coverage must be checked before selecting a series.
 - **HLNUG hydrology:** WISKI-Web exposes downloadable station data for water level, discharge and precipitation; the agency also publishes WMS/WFS geoservices for groundwater, surface waters, protected areas and flood-risk features.
 - **DWD Climate Data Center:** station and gridded observations, station metadata and versioned recent / historical files. Recent files may not yet have completed the same quality control as historical archives; station relocations and metadata matter.
-- **Copernicus Data Space / Land Monitoring Service:** catalog access through STAC / OData and processing through APIs including openEO and Sentinel Hub; CLMS includes land cover, vegetation, water-cycle and surface-energy products.
+- **Copernicus Data Space / Land Monitoring Service:** the current STAC catalogue endpoint is `https://stac.dataspace.copernicus.eu/v1/` (STAC 1.1.0); OData remains complementary, and openEO / Sentinel Hub provide processing APIs. The earlier `https://catalogue.dataspace.copernicus.eu/stac` endpoint was deprecated from 17 November 2025. Current STAC collection coverage is still limited / expanding, so inspect actual collection and asset availability before building an adapter. CLMS includes land-cover, vegetation, water-cycle and surface-energy products.
 - **NASA / NOAA Earth-system products:** useful for global context and model-comparison research, not a substitute for local station observations.
 
 Recommended first data experiment:
@@ -199,6 +200,58 @@ Recommended first data experiment:
 4. Use this measured precipitation series as forcing for the existing / planned local water-budget model.
 5. Compare model storage and runoff only against observations that actually measure those quantities, with compatible space/time support.
 6. Keep the synthetic baseline separate from the measured-data run.
+
+
+#### 5.2.1 First public observation pilot — DWD daily station Darmstadt (ID 00917)
+
+The DWD Climate Data Center time-series overview identifies station **917 — Darmstadt, Hesse** for the daily precipitation parameter series `RSK`, with a listed coverage from **1 August 1995 to 20 August 2026** in the overview accessed during this research pass. This is a station series, not a city-wide spatial average and not a complete description of the South Hesse water system.
+
+Useful official files and metadata:
+- Historical, quality-checked package: [`tageswerte_KL_00917_19950801_20251231_hist.zip`](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/tageswerte_KL_00917_19950801_20251231_hist.zip).
+- Recent, continuously updated package: [`tageswerte_KL_00917_akt.zip`](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/recent/tageswerte_KL_00917_akt.zip). The directory listing showed an update on 20 December 2026; that directory timestamp does not itself establish the most recent valid observation date.
+- [DWD daily climate dataset description (German, v24.3)](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/BESCHREIBUNG_obsgermany-climate-daily-kl_de.pdf) and [English format description](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/DESCRIPTION_obsgermany-climate-daily-kl_en.pdf).
+- [DWD daily precipitation time-series overview for stations with at least 30 years](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/timeseries_overview/ZeitReihen_klima_tag_GE_30Jahre_RSK.html).
+- [DWD Open Data terms](https://www.dwd.de/EN/service/copyright/copyright_node.html) — DWD Open Data are published under CC BY 4.0; retain attribution and dataset citation.
+
+The daily station CSV contract lists:
+- `STATIONS_ID`: station identifier;
+- `MESS_DATUM`: reference date in `YYYYMMDD`;
+- `QN_3`: quality level for the wind columns;
+- `QN_4`: quality level for subsequent precipitation / sunshine / snow columns;
+- `RSK`: daily precipitation height in **mm**;
+- `RSKF`: precipitation-form code.
+
+The documented file dialect uses semicolon delimiters and a header. The format description lists `9990.0` as the missing-value marker for numeric fields. Preserve raw value, parsed value, `QN_4`, `RSKF`, source filename and row identity; never silently convert missing markers to 0 mm.
+
+Quality handling is essential. The DWD describes quality levels including formal checks, individually defined checks, automated quality control/correction and fully completed correction (QN=10); historical and current records may have different quality states. Keep `historical/` and `recent/` as distinct source versions and do not silently concatenate them as equally finalized data. The station metadata package must also be inspected for coordinates, elevation, operator, relocation periods, instruments and reference-time changes before any geospatial or microclimate interpretation.
+
+**Status of this research pass:** the public DWD directory listings, station time-series overview, dataset description, variable/unit fields and quality-level definitions were inspected. The ZIP payloads themselves could not be retrieved into this environment, so no daily values, missing-value counts, annual totals, trends or model forcings have been calculated or committed. This is a source-selection decision, not an imported observation dataset.
+
+#### 5.2.2 Cross-checks and synthetic-data boundary
+
+- **HLNUG WISKI-Web** is a useful regional second source. Its public interface describes downloadable station observations for water level, discharge and precipitation, including hourly/daily precipitation sums. Treat it as a documented download workflow unless a stable machine-readable endpoint is separately confirmed. Save the selected station metadata and exact export file.
+- **HLNUG NiedSim** can generate statistically realistic 5-minute rainfall time series for points in its supported region, but these are synthetic series with rainfall statistics designed to resemble observed patterns; they are not the historical rainfall record at the selected point. A service fee may apply. If used later, label it `SYNTHETIC_SCENARIO`, never `OBSERVED`.
+- For a first reproducible pilot, prefer the DWD historical station series for baseline observations, then compare with a relevant HLNUG station/export where temporal coverage and measurement conventions are compatible. The recent DWD file may be added as a separately versioned update after quality review.
+
+#### 5.2.3 Dataset contract and first mapping
+
+Reuse the Dataset Package contract already proposed in [PR #195](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/195), tracked by [Issue #200 — real-world data adapters](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/200). Do not create a new dataset schema for the DWD pilot.
+
+Proposed source-to-observation mapping:
+- `datasetId`: `dwd.cdc.daily.kl.station.00917`;
+- `sourceVariableCode`: `RSK`;
+- `variableId`: a versioned Matrixgame identifier such as `earth.precipitation.daily_total`;
+- `value`: the parsed daily precipitation amount, in mm, or null when the source reports its missing marker;
+- `period`: the DWD reference date and daily frequency;
+- `geography`: station 00917, with coordinate reference / boundary fields filled only after station metadata is fetched and verified;
+- `qualityFlags`: include source quality code, historic/recent status, parsed/missing status and any exclusions;
+- `source`: exact DWD file URL, source dataset ID/version, citation and CC BY 4.0 attribution;
+- `snapshot`: retrieved timestamp, raw-file SHA-256 and parser version.
+
+The first adapter acceptance checks should reject duplicate dates, wrong station IDs, non-numeric or out-of-range values, unknown quality codes, absent units, missing station metadata and invalid file hashes. Parse missing markers to explicit null, retain zero precipitation as a valid zero, and record any filtering rules in a TransformationRecord. The model input should be built only from an explicitly selected quality policy.
+
+**Priority rule:** Issue #200 and PR #195 define the existing general data-ingestion contract and dependency on Issue #194. This DWD environmental series is an additional pilot candidate after that chain is ready; it does not replace the already proposed World Bank API v2 pilot or connect live data directly to simulation state ahead of the canonical adapter.
+
 
 ### 5.3 Earth-system data standards and adapters
 
@@ -241,7 +294,7 @@ For a closed material boundary, internal transfers must cancel and conserved ele
 
 ### 6.3 Biodiversity evidence
 
-GEO BON's Essential Biodiversity Variables (EBVs) provide a useful reference for standardized measurements across genes, species, traits, communities and ecosystems. GBIF provides occurrence-data APIs and documented download formats. These sources help define observation workflows; records still need spatial/temporal coverage, taxonomic quality and sampling-bias checks.
+GEO BON's Essential Biodiversity Variables (EBVs) provide a useful reference for standardized measurements across genes, species, traits, communities and ecosystems; their six broad classes include genetic composition, species populations, species traits, community composition, ecosystem structure and ecosystem function. GBIF provides occurrence-data APIs and downloadable occurrence records. An occurrence record is evidence of a reported observation, not automatically a population-abundance estimate; absence of a GBIF record is not proof of species absence. Check spatial/temporal coverage, taxonomic quality, sampling bias, sensitive-location policy and dataset terms.
 
 A missing GBIF record does not prove a species is absent. Occurrence counts are not population abundance unless a study's sampling design supports that inference.
 
@@ -353,8 +406,8 @@ This follows the existing repository priority order. Phases 1–3 are not starte
 |---|---|---|---|
 | **0 — Foundation** | Resolve review / ancestry / manual validation of #168 → #174 → #175 → #177. | Axis Mapping, Causal State Engine, Graph Adapter, Canvas. | Topological review, CI and manual Canvas checks; human merge approval. |
 | **1 — Existing primitives inventory** | Re-run Python package tests and demos; map each primitive to a domain contract. | `matrixgame_science/`, LUMINI, existing test suite. | Record exact test outputs, versions, uncovered gaps; no duplicate implementation. |
-| **2 — Regional WaterBudget** | One station time series + one deterministic local storage/runoff model. | Existing Water Lab roadmap, HLNUG / DWD public data, `WorldSnapshot`, RunManifest. | Unit/quality checks, missing-data policy, mass balance and reference comparison. |
-| **3 — Biosphere vertical slice** | Connect soil moisture to one selected plant / functional group and a small set of organisms. | PR #240, `matrixgame_science/biology.py`, water budget. | Seeded replay, population/resource bounds, material balance and documented limitations. |
+| **2 — Regional WaterBudget** | Import a versioned daily DWD station 00917 precipitation package after data-contract dependencies are ready; replay a bounded local water budget with a fixed input snapshot. | Issue #200 / PR #195 Dataset Package contract, Issue #194 prerequisite, Issue #15, Issue #135, DWD CDC and optional HLNUG WISKI cross-check. | Source bytes and station metadata captured; CC BY attribution; quality/missingness rules documented; parsed fixture checked into review branch; water balance and reproducible hash pass. |
+| **3 — Spatial biosphere connection** | Replace only the synthetic precipitation forcing in one clearly bounded Gaia Commons experiment with the validated observation series; keep its synthetic baseline and scenario runs available side-by-side. | Existing Gaia Commons PR #244, Living Biosphere PR #240, `matrixgame_science/biology.py`, WorldSnapshot / RunManifest. | No duplicated hydrology/spatial engine; station-to-grid forcing method explicitly defined; output labelled station-forced / model output, not measured landscape; water/carbon tests pass and empirical validation status remains explicit. |
 | **4 — Earth components** | Add surface energy / land cover / evapotranspiration and then further Earth subsystems only as needed. | Copernicus, NASA/NOAA references, local observation adapter. | Each component validated before coupling; explicit multi-rate exchange. |
 | **5 — Collective decision lab** | Compare deliberation procedures in the existing Commons / Matrixgame Core setting. | `matrixgame-core`, `matrixgame_science/collective.py`, CIN, OECD/Ostrom principles. | Baselines, independent proposals, review/dissent, multiple seeds and outcome metrics. |
 | **6 — Personal private planner** | Optional local-only profile and user-directed plan comparison. | Existing learning quests and generic cross-disciplinary contracts. | No personal data in GitHub; inspect/correct/delete; explicit consent; no clinical claims. |
@@ -377,7 +430,7 @@ This slice joins Earth observations and a biosphere response without claiming to
 - NOAA GFDL, [Earth System Models](https://www.gfdl.noaa.gov/earth-system-models/).
 - Copernicus Data Space, [APIs](https://documentation.dataspace.copernicus.eu/APIs.html), [CLMS product access and scope](https://documentation.dataspace.copernicus.eu/Data/CopernicusServices/CLMS.html).
 - HLNUG, [Precipitation network and data access](https://www.hlnug.de/themen/wasser/niederschlag), [WISKI-Web](https://www.hlnug.de/themen/wasser/wasserstands-und-durchflusswerte-pegel/wiski-web), [geospatial services](https://www.hlnug.de/themen/geografische-informationssysteme/geodienste).
-- DWD Climate Data Center, [OpenData introduction and dataset metadata](https://opendata.dwd.de/climate_environment/CDC/Readme_intro_CDC_ftp.pdf).
+- DWD Climate Data Center, [daily station dataset description](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/BESCHREIBUNG_obsgermany-climate-daily-kl_de.pdf), [daily station format and quality-code description](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/DESCRIPTION_obsgermany-climate-daily-kl_en.pdf), [Darmstadt precipitation series overview for station 917](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/timeseries_overview/ZeitReihen_klima_tag_GE_30Jahre_RSK.html), and [OpenData terms / CC BY 4.0](https://www.dwd.de/EN/service/copyright/copyright_node.html). Historical and recent packages are separately versioned; only historical files are described as completed quality-control records.
 - GEO BON, [Essential Biodiversity Variables](https://geobon.org/ebvs/what-are-ebvs/).
 - GBIF, [API reference](https://techdocs.gbif.org/en/openapi/) and [occurrence download formats](https://techdocs.gbif.org/en/data-use/download-formats).
 - IPBES, [What is an IPBES assessment?](https://www.ipbes.net/assessment-guide_what-is-an-ipbes-assessment).
