@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "matrixgame.round-collision-demo.v0.2",
+  "epistemicStatus": "MODEL",
+  "note": "Illustrative synthetic parameters; not calibrated material measurements.",
+  "scenarios": [
+    {
+      "mode": "CIRCLE_2D",
+      "densityUnit": "kg/m^2",
+      "radiusMeters": 0.5,
+      "bodiesBefore": [
+        {
+          "id": "disk-A",
+          "position": [-0.4, 0.0, 0.0],
+          "velocity": [2.0, 0.0, 0.0],
+          "radiusMeters": 0.5,
+          "massKg": 94.24777960769379,
+          "density": 120.0,
+          "densityUnit": "kg/m^2",
+          "material": "illustrative-disk-material",
+          "restitution": 0.65,
+          "health": 100.0
+        },
+        {
+          "id": "disk-B",
+          "position": [0.4, 0.0, 0.0],
+          "velocity": [-2.0, 0.0, 0.0],
+          "radiusMeters": 0.5,
+          "massKg": 94.24777960769379,
+          "density": 120.0,
+          "densityUnit": "kg/m^2",
+          "material": "illustrative-disk-material",
+          "restitution": 0.65,
+          "health": 100.0
+        }
+      ],
+      "bodiesAfter": [
+        {
+          "id": "disk-A",
+          "position": [-0.4799996, 0.0, 0.0],
+          "velocity": [-1.2999999999999998, 0.0, 0.0],
+          "radiusMeters": 0.5,
+          "massKg": 94.24777960769379,
+          "density": 120.0,
+          "densityUnit": "kg/m^2",
+          "material": "illustrative-disk-material",
+          "restitution": 0.65,
+          "health": 99.45591907276557
+        },
+        {
+          "id": "disk-B",
+          "position": [0.4799996, 0.0, 0.0],
+          "velocity": [1.2999999999999998, 0.0, 0.0],
+          "radiusMeters": 0.5,
+          "massKg": 94.24777960769379,
+          "density": 120.0,
+          "densityUnit": "kg/m^2",
+          "material": "illustrative-disk-material",
+          "restitution": 0.65,
+          "health": 99.45591907276557
+        }
+      ],
+      "outcome": {
+        "effectiveRestitution": 0.65,
+        "closingSpeedMPerS": 4.0,
+        "normalImpulseNs": 311.0176727053895,
+        "incomingNormalEnergyJ": 376.99111843077515,
+        "outgoingNormalEnergyJ": 159.27874753700254,
+        "dissipatedNormalEnergyJ": 217.7123708937726,
+        "heatEnergyJ": 119.74180399157494,
+        "deformationEnergyJ": 54.42809272344315,
+        "unallocatedDissipationJ": 43.54247417875451,
+        "equilibriumTemperatureRiseK": 0.0012705,
+        "damageA": 0.5440809272344315,
+        "damageB": 0.5440809272344315,
+        "penetrationMeters": 0.19999999999999996
+      }
+    },
+    {
+      "mode": "SPHERE_3D",
+      "densityUnit": "kg/m^3",
+      "radiusMeters": 0.5,
+      "bodiesBefore": [
+        {
+          "id": "sphere-A",
+          "position": [-0.4, 0.0, 0.0],
+          "velocity": [2.5, 0.0, 0.0],
+          "radiusMeters": 0.5,
+          "massKg": 4084.070449666731,
+          "density": 7800.0,
+          "densityUnit": "kg/m^3",
+          "material": "illustrative-sphere-A",
+          "restitution": 0.4,
+          "health": 100.0
+        },
+        {
+          "id": "sphere-B",
+          "position": [0.4, 0.0, 0.0],
+          "velocity": [-0.5, 0.0, 0.0],
+          "radiusMeters": 0.5,
+          "massKg": 1413.7166941154069,
+          "density": 2700.0,
+          "densityUnit": "kg/m^3",
+          "material": "illustrative-sphere-B",
+          "restitution": 0.55,
+          "health": 100.0
+        }
+      ],
+      "bodiesAfter": [
+        {
+          "id": "sphere-A",
+          "position": [-0.4799999074074074, 0.0, 0.0],
+          "velocity": [0.4149999999999998, 0.0, 0.0],
+          "radiusMeters": 0.5,
+          "massKg": 4084.070449666731,
+          "density": 7800.0,
+          "densityUnit": "kg/m^3",
+          "material": "illustrative-sphere-A",
+          "restitution": 0.4,
+          "health": 99.99999999999999
+        },
+        {
+          "id": "sphere-B",
+          "position": [0.4799999074074074, 0.0, 0.0],
+          "velocity": [5.5249999999999995, 0.0, 0.0],
+          "radiusMeters": 0.5,
+          "massKg": 1413.7166941154069,
+          "density": 2700.0,
+          "densityUnit": "kg/m^3",
+          "material": "illustrative-sphere-B",
+          "restitution": 0.55,
+          "health": 100.0
+        }
+      ],
+      "outcome": {
+        "effectiveRestitution": 0.4,
+        "closingSpeedMPerS": 3.0,
+        "normalImpulseNs": 12024.811899629269,
+        "incomingNormalEnergyJ": 4773.984456992119,
+        "outgoingNormalEnergyJ": 763.8375131187392,
+        "dissipatedNormalEnergyJ": 4010.14694387338,
+        "heatEnergyJ": 2205.580819130359,
+        "deformationEnergyJ": 1202.988083162014,
+        "unallocatedDissipationJ": 601.5780415810069,
+        "equilibriumTemperatureRiseK": 0.0010052847886520083,
+        "damageA": 14.962351039525175,
+        "damageB": 8.407416623320105,
+        "penetrationMeters": 0.19999999999999996
+      }
+    }
+  ]
+}
