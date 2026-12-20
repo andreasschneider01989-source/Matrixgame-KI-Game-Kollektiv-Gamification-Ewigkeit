@@ -209,3 +209,7 @@ For each later session append:
 
 
 - **DWD format clarification (same research pass):** the daily KL PDF places `9990.0` in the numeric-format column; this alone does not establish a missing-value sentinel. The adapter plan now leaves the actual `RSK` missing-value code OPEN until the exact data payload / matching metadata is inspected. Zero precipitation remains a valid observation, never a missing-value substitute.
+
+
+- Added cross-links from the integrated plan to the existing multi-scale collective-cognition architecture and multi-agent collaboration playbook in open draft PR #195. Confirmed the six existing scales and independent / one-way / bidirectional / scenario-comparison coupling modes; no second scale schema was created.
+- Reused the Java Matrixgame Core Commons Arena's existing 200-seed results as counterexamples for collective-policy research. Mixed N-Max-Max/Greedy results and the N-Max-Max vs. Reciprocity welfare comparison remain MODEL-only outcomes under their toy rules; they motivate new experiments rather than real-world conclusions.
