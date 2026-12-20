@@ -216,13 +216,15 @@ Useful official files and metadata:
 - [DWD daily precipitation time-series overview for stations with at least 30 years](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/timeseries_overview/ZeitReihen_klima_tag_GE_30Jahre_RSK.html).
 - [DWD Open Data terms](https://www.dwd.de/EN/service/copyright/copyright_node.html) — DWD Open Data are published under CC BY 4.0; retain attribution and dataset citation.
 
-The daily station CSV contract lists:
+The daily `kl` station CSV contract lists:
 - `STATIONS_ID`: station identifier;
-- `MESS_DATUM`: reference date in `YYYYMMDD`;
+- `MESS_DATUM`: reference date in `YYYYMMDD` (retain as a date label; do not silently assume a midnight-to-midnight accumulation window);
 - `QN_3`: quality level for the wind columns;
 - `QN_4`: quality level for subsequent precipitation / sunshine / snow columns;
-- `RSK`: daily precipitation height in **mm**;
+- `RSK`: daily precipitation height in **mm** in this daily `kl` product;
 - `RSKF`: precipitation-form code.
+
+Use the units declared for the selected daily `kl` product. Do not copy a scale factor from a different legacy/subdaily DWD standard-format table. The DWD station metadata and product description must be checked for reference-time conventions, station moves and instrument changes before interpreting daily totals across the whole record.
 
 The documented file dialect uses semicolon delimiters and a header. The DWD table places `9990.0` in the numeric-format column; this notation alone does **not** establish it as the missing-value sentinel. The exact missing-value code for `RSK` must be confirmed from the matching historical/recent dataset documentation and actual file payload before parsing. Preserve raw value, parsed value, `QN_4`, `RSKF`, source filename and row identity. Never silently convert a missing marker to 0 mm; zero precipitation is a valid observation and must remain distinct.
 
@@ -298,8 +300,6 @@ For a closed material boundary, internal transfers must cancel and conserved ele
 ### 6.3 Biodiversity evidence
 
 GEO BON's Essential Biodiversity Variables (EBVs) provide a useful reference for standardized measurements across genes, species, traits, communities and ecosystems; their six broad classes include genetic composition, species populations, species traits, community composition, ecosystem structure and ecosystem function. GBIF provides occurrence-data APIs and downloadable occurrence records. An occurrence record is evidence of a reported observation, not automatically a population-abundance estimate; absence of a GBIF record is not proof of species absence. Check spatial/temporal coverage, taxonomic quality, sampling bias, sensitive-location policy and dataset terms.
-
-A missing GBIF record does not prove a species is absent. Occurrence counts are not population abundance unless a study's sampling design supports that inference.
 
 ## 7. Collective intelligence, decision-making and the “collective consciousness” concept
 
