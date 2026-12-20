@@ -213,3 +213,18 @@ For each later session append:
 
 - Added cross-links from the integrated plan to the existing multi-scale collective-cognition architecture and multi-agent collaboration playbook in open draft PR #195. Confirmed the six existing scales and independent / one-way / bidirectional / scenario-comparison coupling modes; no second scale schema was created.
 - Reused the Java Matrixgame Core Commons Arena's existing 200-seed results as counterexamples for collective-policy research. Mixed N-Max-Max/Greedy results and the N-Max-Max vs. Reciprocity welfare comparison remain MODEL-only outcomes under their toy rules; they motivate new experiments rather than real-world conclusions.
+
+
+### 2026-12-20 — Gaia Input / Operation / Output and autonomous resource loop
+
+- Added [Gaia Input–Operation–Output, Autonomous Systems and Resource Futures](GAIA_INPUT_OPERATION_OUTPUT_AUTONOMOUS_RESOURCE_LOOP_2026-12-20.md) and indexed it. The note defines a reusable observation → validation → process model / optional ML → scenario / decision output → human review → bounded action → feedback loop.
+- Audited Gaia Commons PR #244 source, not only its PR description: the current spatial model internally generates synthetic daily rain using seasonal windows, a spatial gradient and seeded random variation. It accepts a scalar `rainfall_multiplier`, but no externally supplied daily precipitation series.
+- Corrected the integrated execution plan: DWD 00917 first becomes a point-scale observation package and forcing test. A single station cannot be treated as a measured rainfall field across a 2D landscape. A later spatial run requires multiple compatible stations or a suitable gridded product and a validated mapping method. Uniform single-station forcing may be used only as a labelled sensitivity scenario.
+- The current spatial bundle contract includes run/seed/parameters/snapshots and conservation validation, but does not yet provide a complete external-forcing provenance envelope. Reuse Dataset Package / RunManifest contracts after existing dependencies; do not create a second dataset schema.
+- Specified physics/process models as the causal and conservation baseline; use neural networks only when there is sufficient appropriate data, time/spatial holdouts, simple baselines, calibration and uncertainty. ML predictions do not become causal explanations automatically.
+- Added an autonomy ladder from read-only monitoring through sandboxed proposals, bounded reversible operation and human-reviewed system-improvement proposals. Unrestricted self-replication, unreviewed objective changes, ecological release and autonomous terraforming remain out of scope.
+- Connected resource production to material/energy/water ledgers, processing yield, waste, maintenance and lifecycle trade-offs. Added staged ISRU / habitat / planetary-scenario gates and NASA / COSPAR planetary-protection references.
+- Added an optional, privacy-preserving BCI pathway; conventional accessible interfaces remain first-class. Neural data require explicit consent and stronger safeguards.
+- Captured the YouTube short `Wenn die KI alle Grenzen sprengt` by Stab der Maschinen as METADATA_ONLY / CONTENT_NOT_VERIFIED: the browser page marked it AI-generated, but playback failed and no reliable transcript was available. Related PBS Space Time / Isaac Arthur videos and 2026 AI self-improvement preprints are context sources, not proof of autonomous planetary engineering.
+- No runtime code, DWD observations, new forcing API, BCI, autonomous controller or terraforming capability has been implemented in this documentation change.
+- **Priority gate unchanged:** P0/P1 #168 → #174 → #175 → #177 and the Issue #194 / #200 data-adapter dependencies remain in force.
