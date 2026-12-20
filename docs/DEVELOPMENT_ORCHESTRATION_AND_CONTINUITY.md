@@ -263,3 +263,9 @@ For each later session append:
 - The automated HTTP test verifies viewer HTML and JSON responses, unknown route rejection (404), and write-method rejection (405). Manual Windows execution remains unverified. The standalone viewer is not yet wired into Infinity Canvas and has no live controls.
 - Public-repository hygiene note: CI exposed some pre-existing legacy filenames that appear to contain contact/location-like information. No such content was copied or deleted. A human review of public names, contents, history and cached artifacts is recommended; history cleanup is a separate operation.
 - No PR was merged. P0/P1 #168 → #174 → #175 → #177 and Issue #272's gate remain unchanged.
+
+
+### 2026-12-20 — Public repository privacy audit follow-up
+
+- Created [Q282 — Audit public repository paths, artifacts and history for personal information](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/282) after a CI checkout log indicated that some pre-existing public filenames / paths may include contact- or location-like information.
+- The issue contains no actual personal values or copied sensitive strings. No files, history or artifacts were deleted or rewritten. Human review is required before any remediation; renaming alone does not remove prior history, forks or caches.
