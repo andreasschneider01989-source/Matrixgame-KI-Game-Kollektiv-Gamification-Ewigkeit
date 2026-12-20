@@ -221,7 +221,7 @@ The daily station CSV contract lists:
 - `RSK`: daily precipitation height in **mm**;
 - `RSKF`: precipitation-form code.
 
-The documented file dialect uses semicolon delimiters and a header. The format description lists `9990.0` as the missing-value marker for numeric fields. Preserve raw value, parsed value, `QN_4`, `RSKF`, source filename and row identity; never silently convert missing markers to 0 mm.
+The documented file dialect uses semicolon delimiters and a header. The DWD table places `9990.0` in the numeric-format column; this notation alone does **not** establish it as the missing-value sentinel. The exact missing-value code for `RSK` must be confirmed from the matching historical/recent dataset documentation and actual file payload before parsing. Preserve raw value, parsed value, `QN_4`, `RSKF`, source filename and row identity. Never silently convert a missing marker to 0 mm; zero precipitation is a valid observation and must remain distinct.
 
 Quality handling is essential. The DWD describes quality levels including formal checks, individually defined checks, automated quality control/correction and fully completed correction (QN=10); historical and current records may have different quality states. Keep `historical/` and `recent/` as distinct source versions and do not silently concatenate them as equally finalized data. The station metadata package must also be inspected for coordinates, elevation, operator, relocation periods, instruments and reference-time changes before any geospatial or microclimate interpretation.
 
@@ -248,7 +248,7 @@ Proposed source-to-observation mapping:
 - `source`: exact DWD file URL, source dataset ID/version, citation and CC BY 4.0 attribution;
 - `snapshot`: retrieved timestamp, raw-file SHA-256 and parser version.
 
-The first adapter acceptance checks should reject duplicate dates, wrong station IDs, non-numeric or out-of-range values, unknown quality codes, absent units, missing station metadata and invalid file hashes. Parse missing markers to explicit null, retain zero precipitation as a valid zero, and record any filtering rules in a TransformationRecord. The model input should be built only from an explicitly selected quality policy.
+The first adapter acceptance checks should reject duplicate dates, wrong station IDs, non-numeric or out-of-range values, unknown quality codes, absent units, missing station metadata and invalid file hashes. Only after the source-specific missing-value code has been confirmed should it be parsed to explicit null; retain zero precipitation as a valid zero, and record the parsing rule and any quality filtering in a TransformationRecord. The model input should be built only from an explicitly selected quality policy.
 
 **Priority rule:** Issue #200 and PR #195 define the existing general data-ingestion contract and dependency on Issue #194. This DWD environmental series is an additional pilot candidate after that chain is ready; it does not replace the already proposed World Bank API v2 pilot or connect live data directly to simulation state ahead of the canonical adapter.
 
