@@ -181,3 +181,15 @@ For each later session append:
 - Captured browser source-family metadata for multi-model research. Some pages were inaccessible; no private messages, social feeds, personal health/legal details or third-party relationship data were copied to the public repository.
 - PR #243 remains the existing OpenAI-compatible Java client draft, not a synchronized multi-provider system. No API credentials, external account connection or automatic publication were added.
 - **Priority gate unchanged:** P0/P1 PRs #168 → #174 → #175 → #177 remain open drafts and must be reviewed / validated in dependency order. This note does not start implementation or supersede Issue #272's reproducible-slice milestones.
+
+
+### 2026-12-20 — Integrated Personal, Earth, Biosphere and Collective Model Plan
+
+- Added [Integrated Personal, Earth, Biosphere and Collective Model Plan](INTEGRATED_PERSONAL_EARTH_BIOSPHERE_AND_COLLECTIVE_MODEL_PLAN_2026-12-20.md) and linked it in the documentation index.
+- Consolidated existing, verified repository assets rather than proposing a new super-engine: `matrixgame_science`, LUMINI scalar compiler, Matrixgame Core / Commons experiments, PR #240 Living Biosphere, PR #243 OpenAI-compatible client, WorldSnapshot / RunManifest concepts, Causal State Engine and read-only Infinity Canvas stack.
+- Distinguished current implementation from design proposals and empirical validation. The Python science library contains tested domain primitives, not a full Earth or biosphere simulator; PR #240 remains an educational, uncalibrated draft.
+- Defined a private, user-controlled personal planning layer. No personal health, legal, relationship, contact or other sensitive details are added to the public repository.
+- Set an Earth data path using HLNUG / WISKI-Web, DWD Climate Data Center and Copernicus product/catalog APIs, with dataset version, units, spatial/time support, quality flags, missing-data semantics and checksums recorded.
+- Reframed “collective consciousness” operationally as measurable, task-specific collective intelligence and decision quality; a literal or unified group consciousness is not claimed or scored.
+- Defined the first post-foundation executable vertical slice: measured rainfall → local WaterBudget → soil-water state → one plant / functional-group response → reproducible event trace → read-only Canvas.
+- **Priority gate unchanged:** P0/P1 PRs #168 → #174 → #175 → #177 remain open drafts. PR #240 and #243 remain reviewable drafts. No PR was merged and no provider/social account was synchronized.
