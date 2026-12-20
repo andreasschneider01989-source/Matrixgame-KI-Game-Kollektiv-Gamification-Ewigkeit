@@ -51,6 +51,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Forschung und konkrete Artefakte
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
+- [Grid Physics round-body collision prototype v0.2 (PR #277)](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/277) — Draft, gestapelt auf PR #207: 2D-Kreisscheiben, 3D-Kugeln, Impuls, Energiebilanz und read-only Demo.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Life to Biosphere: Evolution and Regenerative Agriculture](LIFE_TO_BIOSPHERE_EVOLUTION_AND_REGENERATIVE_AGRICULTURE_2026-12-19.md) — evidenzbewusste Quest-Spezifikation von präbiotischer Chemie über Ökosysteme und Landwirtschaft bis zu Astrobiologie und geschlossenen Lebenserhaltungssystemen; Status BACKLOG, keine neue Engine.
 - [Matter, Biosphere, Materials and Multi-Model Research Bridge (20.12.2026)](MATTER_BIOSPHERE_MATERIALS_AND_MULTIMODEL_RESEARCH_BRIDGE_2026-12-20.md) — BACKLOG-Notiz zur Kopplung von Stoffkreisläufen, Materialeigenschaften, Stoßphysik und quellengestützter LLM-/Browser-Forschung; persönliche und soziale Daten bleiben privat; keine neue Engine.
