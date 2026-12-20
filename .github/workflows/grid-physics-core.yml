@@ -25,8 +25,16 @@ jobs:
       - name: Compile with warnings as errors
         working-directory: modules/grid-physics-core
         run: |
-          mkdir -p out
+          mkdir -p out build
           javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
-      - name: Run deterministic self-tests
+      - name: Run existing grid physics self-tests
         working-directory: modules/grid-physics-core
         run: java -cp out matrixgame.gridphysics.GridPhysicsSelfTest
+      - name: Run round-body collision self-tests
+        working-directory: modules/grid-physics-core
+        run: java -cp out matrixgame.gridphysics.RoundBodyCollisionSelfTest
+      - name: Regenerate and compare deterministic round-body fixture
+        working-directory: modules/grid-physics-core
+        run: |
+          java -cp out matrixgame.gridphysics.RoundBodyCollisionDemo build/round-collision-demo.json
+          cmp build/round-collision-demo.json examples/round-collision-demo.json
