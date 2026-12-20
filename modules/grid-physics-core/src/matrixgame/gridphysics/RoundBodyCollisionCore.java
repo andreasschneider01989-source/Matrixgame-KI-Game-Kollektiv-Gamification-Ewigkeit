@@ -112,7 +112,9 @@ public final class RoundBodyCollisionCore {
             double geometricMeasure = measure(dimension, radiusMeters);
             double expectedMass = density * geometricMeasure;
             requirePositive(expectedMass, "density-times-geometric-measure");
-            double tolerance = 1.0e-9 * Math.max(1.0, Math.max(expectedMass, massKg));
+            double massScale = Math.max(expectedMass, massKg);
+            double tolerance = Math.max(1.0e-9 * massScale,
+                    8.0 * Math.max(Math.ulp(expectedMass), Math.ulp(massKg)));
             if (Math.abs(expectedMass - massKg) > tolerance) {
                 throw new IllegalArgumentException("mass and density are inconsistent with radius and dimension");
             }
