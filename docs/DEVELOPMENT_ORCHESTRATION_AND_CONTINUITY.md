@@ -170,3 +170,14 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+
+### 2026-12-20 — Matter, Biosphere, Materials and Multi-Model Research Bridge
+
+- Added [Matter, Biosphere, Materials and Multi-Model Research Bridge](MATTER_BIOSPHERE_MATERIALS_AND_MULTIMODEL_RESEARCH_BRIDGE_2026-12-20.md) as a documentation-only BACKLOG savepoint and indexed it.
+- Connected proposed water / carbon / nitrogen / phosphorus / oxygen / sulfur / molecular-hydrogen cycle learning to the existing Living Biosphere draft PR #240; each cycle requires explicit reservoirs, fluxes, units, reaction accounting and conservation checks.
+- Added a materials-property data path from elemental composition through structure, phase, processing and conditions; NIST and Materials Project have distinct data scopes and do not replace grade-specific experimental measurements.
+- Audited the legacy PhysicsEngine boundary: current overlap handling merges movable units; it is not a general elastic/inelastic material-impact model. Proposed a staged impulse → compliant contact → deformation/fracture roadmap with momentum and energy-ledger tests.
+- Captured browser source-family metadata for multi-model research. Some pages were inaccessible; no private messages, social feeds, personal health/legal details or third-party relationship data were copied to the public repository.
+- PR #243 remains the existing OpenAI-compatible Java client draft, not a synchronized multi-provider system. No API credentials, external account connection or automatic publication were added.
+- **Priority gate unchanged:** P0/P1 PRs #168 → #174 → #175 → #177 remain open drafts and must be reviewed / validated in dependency order. This note does not start implementation or supersede Issue #272's reproducible-slice milestones.
