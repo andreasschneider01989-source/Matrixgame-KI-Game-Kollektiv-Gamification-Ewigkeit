@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrixgame – Round Collision Viewer 0.2</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, Segoe UI, sans-serif; background: #10151d; color: #e8edf5; }
+    body { margin: 0; padding: 22px; max-width: 1080px; margin-inline: auto; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 2rem); }
+    p { color: #b7c2d2; line-height: 1.5; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    button { border: 1px solid #536275; border-radius: 8px; padding: 9px 13px; color: #edf4ff; background: #202b39; cursor: pointer; }
+    button[aria-pressed="true"] { background: #315275; border-color: #81b9f4; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 16px; }
+    .panel { background: #17212d; border: 1px solid #334255; border-radius: 12px; padding: 14px; }
+    canvas { display: block; width: 100%; height: auto; border-radius: 8px; background: #0a1018; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric { padding: 10px; border-radius: 8px; background: #202d3b; }
+    .metric small { display: block; color: #a9b8cb; }
+    .metric strong { display: block; margin-top: 4px; font-size: 1.1rem; overflow-wrap: anywhere; }
+    .note { font-size: .9rem; color: #b8c5d5; }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Matrixgame – Kreis- und Kugelstoß</h1>
+  <p>Read-only-Ansicht eines deterministischen Java-Modelllaufs. Die Physik und die Energiebilanz kommen aus dem Java-Kern; diese Seite zeichnet nur den exportierten Zustand.</p>
+  <div class="toolbar" aria-label="Szenario auswählen">
+    <button id="diskButton" aria-pressed="true">2D · Kreisscheiben</button>
+    <button id="sphereButton" aria-pressed="false">3D · Kugeln</button>
+    <button id="beforeButton" aria-pressed="true">Vor dem Stoß</button>
+    <button id="afterButton" aria-pressed="false">Nach dem Stoß</button>
+  </div>
+  <div class="layout">
+    <section class="panel">
+      <h2 id="sceneTitle">2D-Kollision</h2>
+      <canvas id="scene" width="760" height="430" aria-label="Visualisierte Position der beiden Körper"></canvas>
+      <p class="note" id="sceneCaption">Die Kreisfläche steht für das 2D-Modell. Ihre Dichte ist eine Flächendichte in kg/m².</p>
+    </section>
+    <section class="panel">
+      <h2>Mess- und Modellwerte</h2>
+      <div class="metrics" id="metrics"></div>
+      <p class="note" id="status">Lade Java-Snapshot …</p>
+    </section>
+  </div>
+  <p class="note">Grenzen: keine Reibung, Rotation, Hertz-Kontaktkraft, Bruchmechanik oder reale Materialkalibrierung. Der Temperaturanstieg ist eine vereinfachte thermische Gleichgewichtsabschätzung. Der Health-Damage-Wert ist eine explizite Spielabbildung und keine physikalische SI-Größe.</p>
+  <script>
+    "use strict";
+    const state = { scenario: 0, after: false, data: null };
+    const byId = id => document.getElementById(id);
+    const fmt = (v, unit = "") => Number(v).toLocaleString("de-DE", {maximumFractionDigits: 4}) + (unit ? " " + unit : "");
+
+    function setPressed() {
+      byId("diskButton").setAttribute("aria-pressed", String(state.scenario === 0));
+      byId("sphereButton").setAttribute("aria-pressed", String(state.scenario === 1));
+      byId("beforeButton").setAttribute("aria-pressed", String(!state.after));
+      byId("afterButton").setAttribute("aria-pressed", String(state.after));
+    }
+    function addMetric(target, label, value) {
+      const div = document.createElement("div");
+      div.className = "metric";
+      const small = document.createElement("small"); small.textContent = label;
+      const strong = document.createElement("strong"); strong.textContent = value;
+      div.append(small, strong); target.append(div);
+    }
+    function renderMetrics(s) {
+      const out = s.outcome;
+      const bodyList = state.after ? s.bodiesAfter : s.bodiesBefore;
+      const target = byId("metrics"); target.replaceChildren();
+      addMetric(target, "Körper A · Masse", fmt(bodyList[0].massKg, "kg"));
+      addMetric(target, "Körper B · Masse", fmt(bodyList[1].massKg, "kg"));
+      addMetric(target, "Dichte", fmt(bodyList[0].density, s.densityUnit));
+      addMetric(target, "Radius", fmt(s.radiusMeters, "m"));
+      addMetric(target, "Stoßzahl e", fmt(out.effectiveRestitution));
+      addMetric(target, "Normalimpuls", fmt(out.normalImpulseNs, "N·s"));
+      addMetric(target, "Energie vorher", fmt(out.incomingNormalEnergyJ, "J"));
+      addMetric(target, "Energie nachher", fmt(out.outgoingNormalEnergyJ, "J"));
+      addMetric(target, "Dissipation", fmt(out.dissipatedNormalEnergyJ, "J"));
+      addMetric(target, "Davon Wärme", fmt(out.heatEnergyJ, "J"));
+      addMetric(target, "Deformationsbudget", fmt(out.deformationEnergyJ, "J"));
+      addMetric(target, "Temperaturanstieg (Modell)", fmt(out.equilibriumTemperatureRiseK, "K"));
+      addMetric(target, "Health-Damage A/B", fmt(out.damageA) + " / " + fmt(out.damageB));
+      byId("status").textContent = s.mode + " · " + (state.after ? "nach der Kollision" : "vor der Kollision") + " · Evidenzklasse MODEL · synthetische Parameter";
+    }
+    function project(body, mode) {
+      const p = body.position;
+      if (mode === "CIRCLE_2D") return {x: 380 + p[0] * 180, y: 215 - p[1] * 180};
+      return {x: 380 + (p[0] - p[2] * 0.45) * 145, y: 220 - (p[1] + p[2] * 0.35) * 145};
+    }
+    function drawBody(ctx, body, mode, color, label) {
+      const p = project(body, mode);
+      const radius = body.radiusMeters * (mode === "CIRCLE_2D" ? 180 : 145);
+      ctx.save();
+      if (mode === "SPHERE_3D") {
+        ctx.fillStyle = "rgba(0,0,0,.35)";
+        ctx.beginPath(); ctx.ellipse(p.x + 8, p.y + radius * .62, radius * 1.05, radius * .28, 0, 0, Math.PI * 2); ctx.fill();
+        const grad = ctx.createRadialGradient(p.x - radius * .35, p.y - radius * .4, radius * .08, p.x, p.y, radius);
+        grad.addColorStop(0, "#ffffff"); grad.addColorStop(.18, color); grad.addColorStop(1, "#172232");
+        ctx.fillStyle = grad;
+      } else {
+        ctx.fillStyle = color;
+      }
+      ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#d8e6f8"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#f4f8ff"; ctx.font = "14px system-ui"; ctx.textAlign = "center";
+      ctx.fillText(label + " · " + body.id, p.x, p.y - radius - 12);
+      const vx = body.velocity[0], vy = body.velocity[1], vz = body.velocity[2];
+      ctx.strokeStyle = "#f6d37a"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + vx * 16 - vz * 6, p.y - vy * 16 - vz * 4); ctx.stroke();
+      ctx.restore();
+    }
+    function render() {
+      setPressed();
+      const s = state.data.scenarios[state.scenario];
+      const canvas = byId("scene"), ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "rgba(130,160,190,.13)"; ctx.lineWidth = 1;
+      for (let x = 20; x < canvas.width; x += 38) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+      for (let y = 20; y < canvas.height; y += 38) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+      ctx.strokeStyle = "rgba(180,200,220,.45)";
+      ctx.beginPath(); ctx.moveTo(40, 215); ctx.lineTo(720, 215); ctx.stroke();
+      const bodies = state.after ? s.bodiesAfter : s.bodiesBefore;
+      drawBody(ctx, bodies[0], s.mode, "#4a91d1", "A");
+      drawBody(ctx, bodies[1], s.mode, "#d47762", "B");
+      byId("sceneTitle").textContent = s.mode === "CIRCLE_2D" ? "2D-Kreisscheiben – Draufsicht" : "3D-Kugeln – isometrische Projektion";
+      byId("sceneCaption").textContent = s.mode === "CIRCLE_2D"
+        ? "2D-Modell: Kreisfläche und Flächendichte. Pfeile zeigen die XY-Geschwindigkeitskomponenten."
+        : "3D-Modell: Kugelprojektion. Die Pfeile zeigen die projizierten XYZ-Geschwindigkeitskomponenten.";
+      renderMetrics(s);
+    }
+    byId("diskButton").addEventListener("click", () => { state.scenario = 0; render(); });
+    byId("sphereButton").addEventListener("click", () => { state.scenario = 1; render(); });
+    byId("beforeButton").addEventListener("click", () => { state.after = false; render(); });
+    byId("afterButton").addEventListener("click", () => { state.after = true; render(); });
+    fetch("../round-collision-demo.json")
+      .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .then(data => { state.data = data; render(); })
+      .catch(error => { byId("status").textContent = "Snapshot konnte nicht geladen werden: " + error.message + ". Starte einen lokalen Webserver im examples-Ordner."; });
+  </script>
+</body>
+</html>
