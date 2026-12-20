@@ -193,3 +193,16 @@ For each later session append:
 - Reframed “collective consciousness” operationally as measurable, task-specific collective intelligence and decision quality; a literal or unified group consciousness is not claimed or scored.
 - Defined the first post-foundation executable vertical slice: measured rainfall → local WaterBudget → soil-water state → one plant / functional-group response → reproducible event trace → read-only Canvas.
 - **Priority gate unchanged:** P0/P1 PRs #168 → #174 → #175 → #177 remain open drafts. PR #240 and #243 remain reviewable drafts. No PR was merged and no provider/social account was synchronized.
+
+
+### 2026-12-20 — DWD Darmstadt rainfall pilot and Gaia Commons reuse
+
+- Extended [Integrated Personal, Earth, Biosphere and Collective Model Plan](INTEGRATED_PERSONAL_EARTH_BIOSPHERE_AND_COLLECTIVE_MODEL_PLAN_2026-12-20.md) with a source-specific DWD Climate Data Center pilot: station 917 (Darmstadt), daily precipitation variable `RSK`, reference date `MESS_DATUM`, and quality field `QN_4`.
+- Captured the historical archive and recent package as separate source versions, retained the DWD CC BY 4.0 attribution requirement, missing-value / quality-code boundaries, station metadata requirements and the rule that missing precipitation must not become zero.
+- Confirmed the DWD daily time-series overview lists station 917 from 1 Aug 1995 to 20 Aug 2026 for the RSK series. The historic archive filename ends 31 Dec 2025; the recent folder update timestamp is not treated as proof of the last valid observation date.
+- **No raw DWD ZIP bytes were successfully downloaded in this session.** No station values, totals, trends, gap rates or model forcing have been calculated or committed. Exact coordinates, elevation, operator and relocation/instrument metadata still need to be inspected before geospatial use.
+- Added PR #244 Gaia Commons to the implementation map: existing synthetic spatial ecosystem model with surface-water routing, infiltration, evaporation/transpiration, vegetation/fungal/litter/soil-carbon pools and water/carbon residual checks. It is not georeferenced, field-calibrated or empirically validated; its current rainfall is synthetic.
+- The next proposed data route reuses the Dataset Package contract on draft PR #195 and Issue #200, after their existing Issue #194 prerequisite. It does not create another dataset schema and does not replace the proposed World Bank v2 pilot.
+- First spatial integration, after the contract is ready: replay one DWD daily rainfall snapshot through the existing Gaia Commons water model under a documented station-to-grid forcing rule; preserve the synthetic baseline for comparison; export a provenance-bearing WorldSnapshot/RunManifest; do not describe the output as measured landscape state.
+- Updated source guidance: current Copernicus STAC endpoint and deprecation notice; GEO BON EBV classes and GBIF occurrence-data limits. No sensitive biodiversity locations should be exposed.
+- **Priority gate unchanged:** P0/P1 #168 → #174 → #175 → #177 remain open drafts; no merge or new parallel engine.
