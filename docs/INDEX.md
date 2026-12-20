@@ -39,6 +39,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 - [Fragment 6 – Gesamtsynthese und Zukunftsarchitektur](FRAGMENT_6_SYNTHESIS_AND_FUTURE_ARCHITECTURE_2026-11-23.md) — kuratierte Auswertung des historischen Journals, wissenschaftliche Korrekturen, Governance und Realisierungsplan.
 - [Fragment 6 – kuratiertes Linkregister](FRAGMENT_6_CURATED_LINK_REGISTER_2026-11-23.md) — ausgewählte Primärlinks und Anschlussstellen; keine pauschale Inhaltsbestätigung der externen Ziele.
+- [Fragment 6 – Cross-Model-Wissen und Build-Roadmap (20.12.2026)](FRAGMENT_6_CROSS_MODEL_AND_BUILD_ROADMAP_2026-12-20.md) — lesbare Modellbeiträge, Browser-Zugriffsgrenzen, modulare Quests, Java-/Physik-, Infinity-Canvas-, IDE- und Lernpfade; keine privaten oder ungelesenen Inhalte.
 
 ## Lernen und soziale Gestaltung
 
