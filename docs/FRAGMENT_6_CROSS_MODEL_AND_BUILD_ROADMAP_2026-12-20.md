@@ -182,3 +182,13 @@ XP is symbolic progress for completed, verified work — never a measurement of 
 6. Return to the inaccessible Google Docs and transcripts only through an authorized file connection or a user-supplied export; do not infer their content.
 
 **North star:** restart freely, preserve knowledge, reuse tested foundations, and make every new experiment easier to inspect, replay and improve.
+
+
+## 8. Round-body prototype now available as a reviewable implementation
+
+- [PR #277 — Grid Physics: 2D disk / 3D sphere collision v0.2](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/277) is a draft stacked on [PR #207](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/207), not on `main`.
+- The Java extension includes circular disks with areal density, spheres with volumetric density, radius/mass consistency, normal impulse/restitution, a declared thermal/deformation energy ledger, a lumped temperature estimate, and a separate gameplay-damage conversion.
+- Local tests on 20 Dec: Java 17 compile with `-Xlint:all -Werror`; 34 round-body assertions across 11 test groups; deterministic JSON generation; JSON parse; HTML ID/static checks and JavaScript syntax check all passed.
+- GitHub Actions initially exposed a one-byte fixture newline mismatch after the generated JSON; the fixture was normalized to a final newline and a new Actions run was queued for commit `a436865231db047147b79b6aecf6f8852ad22c6d`. Do not call CI green until this run finishes successfully.
+- The prototype remains a frictionless, non-rotating normal-impulse MODEL. Heat and deformation fractions, material data, temperature rise and game health mapping are illustrative parameters, not calibrated physical predictions.
+- No live Infinity Canvas or Unit-Fight integration has been made. The P0/P1 chain and PR #207 dependency remain in force.
