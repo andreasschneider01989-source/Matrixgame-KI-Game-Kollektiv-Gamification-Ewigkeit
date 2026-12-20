@@ -207,3 +207,24 @@ XP is symbolic progress for completed, verified work — never a measurement of 
 - The standalone viewer is **not** yet wired into Infinity Canvas and does not provide live keyboard motion, AI control, Unit-Fight or BoulderDash interaction. Those remain sequenced through #177 / #182 / #178 / #179 / #208 / #279.
 - No PR was merged. The existing P0/P1 chain #168 → #174 → #175 → #177 and Issue #272 gate remain unchanged.
 - Suggested human entry tasks: test the local viewer and instructions; sketch a tiny 2D level; review mission text; propose one deterministic playtest; or independently review a model with evidence labels. Participation remains opt-in and attribution/licensing should be explicit.
+
+
+### Implementation detail verified — keyboard and acceleration
+
+- Main `MatrixGameUI` currently maps A / Esc / Delete / Space / P to select, deselect, delete, camera reset and pause. It does not yet bind movement acceleration.
+- The existing `Unit` already stores acceleration, velocity, mass, radius and max speed; the existing `PhysicsEngine` integrates acceleration into velocity and velocity into position each update. This is a reusable base, but legacy Units still need #208's explicit unit-scale / collision-policy adapter.
+- Older BoulderDash code uses discrete direction commands through Swing `InputMap` / `ActionMap`; that is not yet a shared cross-game action service.
+- Source links: [MatrixGameUI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/src/main/java/de/matrixgame/ui/MatrixGameUI.java), [Unit](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/src/main/java/de/matrixgame/core/Unit.java), [PhysicsEngine](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/src/main/java/de/matrixgame/physics/PhysicsEngine.java).
+- Q279 should consume the shared logical action contract from #178 for both human and AI inputs; it should not add direct key listeners or a parallel movement engine.
+
+### PR #278 viewer launcher verification
+
+- [PR #278](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/278) remains OPEN / DRAFT / unmerged, stacked on [PR #277](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/277).
+- The latest launcher head is `1f3fa4cfcfb4e8730a13c3175a685a5717e11835`.
+- GitHub Actions push run [#50682675108](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50682675108) and PR run [#50682682604](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50682682604) both completed **SUCCESS**. The parent Grid Physics PR check [#50682682571](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50682682571) also completed **SUCCESS**.
+- The launcher uses a non-cone sparse checkout limited to `/modules/grid-physics-core/` because the repository contains unrelated legacy filenames that cannot be checked out on the Linux runner. Node syntax and HTTP tests ran successfully after the checkout scope was narrowed.
+- Manual Windows double-click verification has **not yet** been performed by the user. Node.js 22+ is required for this launcher. The viewer remains standalone and read-only; it is not Infinity Canvas integration.
+
+### Public repository hygiene — review required
+
+A CI checkout log exposed that some pre-existing public-repository file names appear to include contact/location-like personal information. No such content was copied into the new documents, and no existing file was deleted or renamed as part of this work. Because the repository is public, please review legacy filenames and directory names, rename/redact where appropriate, and assess whether any corresponding content remains in public Git history or cached artifacts. Renaming a file does not erase its past commits; history cleanup requires a separate, carefully reviewed process.
