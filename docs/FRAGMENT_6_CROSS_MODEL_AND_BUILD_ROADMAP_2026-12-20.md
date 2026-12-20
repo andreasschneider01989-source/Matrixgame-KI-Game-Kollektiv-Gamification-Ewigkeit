@@ -192,3 +192,18 @@ XP is symbolic progress for completed, verified work — never a measurement of 
 - GitHub Actions initially exposed a one-byte fixture newline mismatch; the fixture was normalized. A subsequent precision review changed mass/density consistency to a relative/ULP-aware tolerance and added a tiny-body rejection test. Latest GitHub Actions run [#50676742825](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/50676742825) for head `e76b3fdabaa202a5a3bfa4e9ade289dbe9dc6d5d` completed **SUCCESS**: compile, existing grid tests, 35 round-body assertions and fixture comparison all passed.
 - The prototype remains a frictionless, non-rotating normal-impulse MODEL. Heat and deformation fractions, material data, temperature rise and game health mapping are illustrative parameters, not calibrated physical predictions.
 - No live Infinity Canvas or Unit-Fight integration has been made. The P0/P1 chain and PR #207 dependency remain in force.
+
+
+## 9. Open Play & Build — gemeinsame Spiel- und Lernplattform
+
+- Added [Matrixgame Open Play & Build — gemeinsame Spiel- und Lernplattform](MATRIXGAME_OPEN_GAMING_AND_COLLECTIVE_BUILD_PLATFORM_ROADMAP_2026-12-20.md) on this documentation branch.
+- The roadmap links existing Canvas (#69 / #177 / #182), keyboard Action Map (#178), Contextual Help (#179), WorldSnapshot/BoulderDash (#97 / #140), Grid Physics (#207 / #277), legacy Unit bridge (#208), strategy/evolution (#100), human collaboration (#162), scientific education (#221), and cross-model proposal/review (#158 / #160 / PR #204).
+- Architecture contract: one authoritative simulation state; Canvas is read-only for snapshots; humans and AI use the same validated logical action map; 2D first, declared 3D later; declarative blocks before arbitrary code execution.
+- New quests: #279 first playable shared 2D world with a human-controlled Unit and a baseline AI using the same action interface; #280 evidence-aware neurotransmitter / psychopharmacology teaching simulator; #281 Matrixgame Go strategy and learning-transfer benchmark.
+- Q280 is general education only: no personal health records, diagnosis, prescriptions, dose selection, self-experiment protocols or individualized medication conclusions. Public fixtures are synthetic or correctly licensed.
+- Q281 separates game-relative performance from general intelligence and requires direct transfer measures before educational claims.
+- PR #278 is a child draft of PR #277: it adds a one-click Windows start path and a local Node.js HTTP server for the standalone read-only round-body viewer.
+- Important usability correction: `RoundBodyCollisionDemo` JAR is a deterministic JSON snapshot generator, not a GUI. The HTML page uses `fetch()`, so direct `file://` opening may fail. Use `modules/grid-physics-core/START_ROUND_COLLISION_VIEWER_WINDOWS.bat` from the extracted repository/module package; Node.js 22+ is required. The server binds to `127.0.0.1`, uses a free port, serves only two allowlisted demo files and has no write route.
+- The standalone viewer is **not** yet wired into Infinity Canvas and does not provide live keyboard motion, AI control, Unit-Fight or BoulderDash interaction. Those remain sequenced through #177 / #182 / #178 / #179 / #208 / #279.
+- No PR was merged. The existing P0/P1 chain #168 → #174 → #175 → #177 and Issue #272 gate remain unchanged.
+- Suggested human entry tasks: test the local viewer and instructions; sketch a tiny 2D level; review mission text; propose one deterministic playtest; or independently review a model with evidence labels. Participation remains opt-in and attribution/licensing should be explicit.
