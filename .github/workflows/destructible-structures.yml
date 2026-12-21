@@ -16,21 +16,19 @@ jobs:
   java17:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
       - name: Fetch only the two reference files (no full repository checkout)
-        env:
-          SOURCE_SHA: \${{ github.sha }}
         run: |
-          base="\${GITHUB_SERVER_URL}/\${GITHUB_REPOSITORY}/raw/\${SOURCE_SHA}/modules/grid-physics-core"
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/raw/$GITHUB_SHA/modules/grid-physics-core"
           mkdir -p src/matrixgame/gridphysics tests/matrixgame/gridphysics
           curl --fail --location --silent --show-error \
-            "\${base}/src/matrixgame/gridphysics/DestructibleStructureCore.java" \
+            "$base/src/matrixgame/gridphysics/DestructibleStructureCore.java" \
             -o src/matrixgame/gridphysics/DestructibleStructureCore.java
           curl --fail --location --silent --show-error \
-            "\${base}/tests/matrixgame/gridphysics/DestructibleStructureSelfTest.java" \
+            "$base/tests/matrixgame/gridphysics/DestructibleStructureSelfTest.java" \
             -o tests/matrixgame/gridphysics/DestructibleStructureSelfTest.java
       - name: Compile with warnings as errors
         run: |
