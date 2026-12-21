@@ -84,8 +84,13 @@ public final class DestructibleStructureCore {
             requireRange(constructionProgress, 0.0, 1.0, "constructionProgress");
             requireFiniteNonNegative(health, "health");
             requireFiniteNonNegative(maxHealth, "maxHealth");
-            if (activeMassKg + rubbleMassKg + recoveredMassKg > targetMassKg + 1e-8) {
-                throw new IllegalArgumentException("structure mass accounts exceed targetMassKg");
+            double accountedMass = activeMassKg + rubbleMassKg + recoveredMassKg;
+            double massTolerance = 1.0e-9 * Math.max(1.0, targetMassKg);
+            if (Math.abs(accountedMass - targetMassKg) > massTolerance) {
+                throw new IllegalArgumentException("active + rubble + recovered mass must equal targetMassKg");
+            }
+            if (targetMassKg > EPS && maxHealth <= EPS) {
+                throw new IllegalArgumentException("non-empty structure must have positive maxHealth");
             }
             if (health > maxHealth + 1e-8) throw new IllegalArgumentException("health exceeds maxHealth");
             if (destroyed && (health > EPS || activeMassKg > EPS)) {
