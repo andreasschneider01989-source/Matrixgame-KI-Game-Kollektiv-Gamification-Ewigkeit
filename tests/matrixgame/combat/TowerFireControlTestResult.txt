@@ -7,3 +7,4 @@ Embedded interactive JavaScript: PASS, node --check.
 Interactive UI smoke test: PASS, 15 assertions for initial render, Start/Pause, stepping, slider reset and terminal states.
 GitHub Actions workflow compiles against the actual parent-branch BattleDoctrineCore source.
 Scope: isolated reference module; not wired into MatrixgameInfinityCanvas2 0.4.5.
+Combat quest progression self-test: PASS locally, 25 assertions across 5 test groups (same Java 17 compile target).
