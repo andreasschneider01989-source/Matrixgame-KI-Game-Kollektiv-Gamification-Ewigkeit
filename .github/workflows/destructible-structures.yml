@@ -3,7 +3,7 @@ name: Grid physics and destructible structures
 on:
   pull_request:
     branches:
-      - feature/grid-physics-round-bodies-v0-2
+      - feature/grid-physics-round-bodies-v0-2-2026-12-20
     paths:
       - "modules/grid-physics-core/**"
       - "docs/DESTRUCTIBLE_STRUCTURES_AND_CONSTRUCTION_SITES_2026-12-21.md"
@@ -17,6 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            modules/grid-physics-core
+          sparse-checkout-cone-mode: true
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
