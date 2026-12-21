@@ -54,3 +54,6 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Bei Forschungsfragen Beobachtungen, Messwerte, Modelle, Hypothesen, Analogien und Fiktion trennen.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
+
+- [Tower Fire-Control and Counterplay Reference](TOWER_FIRE_CONTROL_AND_COUNTERPLAY_2026-12-21.md) — bounded target selection, finite firing cooldown, interactive comparison lab and runtime integration plan.
+- [Tower Fire-Control Quick Start](TOWER_FIRE_CONTROL_QUICK_START.md) — Java 17 build and test commands.
