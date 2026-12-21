@@ -13,6 +13,8 @@ on:
       - 'src/matrixgame/combat/BattleDoctrineCore.java'
       - 'src/matrixgame/combat/TowerFireControlCore.java'
       - 'tests/matrixgame/combat/TowerFireControlSelfTest.java'
+      - 'tests/web/**'
+      - 'examples/tower-fire-control-lab.html'
       - '.github/workflows/tower-fire-control.yml'
   workflow_dispatch:
 permissions:
@@ -28,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Fetch only the required Java sources
+      - name: Fetch required Java and web sources
         shell: bash
         run: |
           set -euo pipefail
@@ -36,7 +38,9 @@ jobs:
           for file in \
             src/matrixgame/combat/BattleDoctrineCore.java \
             src/matrixgame/combat/TowerFireControlCore.java \
-            tests/matrixgame/combat/TowerFireControlSelfTest.java \\\n            examples/tower-fire-control-lab.html \\\n            tests/web/tower-fire-control-lab-smoke-test.cjs; do
+            tests/matrixgame/combat/TowerFireControlSelfTest.java \
+            examples/tower-fire-control-lab.html \
+            tests/web/tower-fire-control-lab-smoke-test.cjs; do
             curl --fail --location --silent --show-error \
               "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$file" -o "$file"
           done
