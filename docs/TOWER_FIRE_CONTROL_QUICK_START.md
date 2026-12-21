@@ -18,3 +18,9 @@ The interactive lab's UI smoke test can be run with:
     node tests/web/tower-fire-control-lab-smoke-test.cjs
 
 Expected result: 15 browser-UI smoke assertions.
+
+Run the combat learning progression tests as well:
+
+    java -cp out matrixgame.combat.CombatQuestSelfTest
+
+Expected result: 25 assertions in 5 quest test groups.
