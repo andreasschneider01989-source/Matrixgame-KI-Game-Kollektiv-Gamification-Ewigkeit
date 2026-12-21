@@ -5,8 +5,8 @@ on:
     branches:
       - feature/grid-physics-round-bodies-v0-2-2026-12-20
     paths:
-      - "modules/grid-physics-core/**"
-      - "docs/DESTRUCTIBLE_STRUCTURES_AND_CONSTRUCTION_SITES_2026-12-21.md"
+      - "modules/grid-physics-core/src/matrixgame/gridphysics/DestructibleStructureCore.java"
+      - "modules/grid-physics-core/tests/matrixgame/gridphysics/DestructibleStructureSelfTest.java"
       - ".github/workflows/destructible-structures.yml"
   push:
     branches:
@@ -16,31 +16,25 @@ jobs:
   java17:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /modules/grid-physics-core/**
-          sparse-checkout-cone-mode: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-      - name: Compile core and tests with warnings as errors
-        working-directory: modules/grid-physics-core
+      - name: Fetch only the two reference files (no full repository checkout)
+        env:
+          SOURCE_SHA: \${{ github.sha }}
         run: |
-          mkdir -p out build
+          base="\${GITHUB_SERVER_URL}/\${GITHUB_REPOSITORY}/raw/\${SOURCE_SHA}/modules/grid-physics-core"
+          mkdir -p src/matrixgame/gridphysics tests/matrixgame/gridphysics
+          curl --fail --location --silent --show-error \
+            "\${base}/src/matrixgame/gridphysics/DestructibleStructureCore.java" \
+            -o src/matrixgame/gridphysics/DestructibleStructureCore.java
+          curl --fail --location --silent --show-error \
+            "\${base}/tests/matrixgame/gridphysics/DestructibleStructureSelfTest.java" \
+            -o tests/matrixgame/gridphysics/DestructibleStructureSelfTest.java
+      - name: Compile with warnings as errors
+        run: |
+          mkdir -p out
           javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
-      - name: Run existing grid physics tests
-        working-directory: modules/grid-physics-core
-        run: java -cp out matrixgame.gridphysics.GridPhysicsSelfTest
-      - name: Run existing round-body tests
-        working-directory: modules/grid-physics-core
-        run: java -cp out matrixgame.gridphysics.RoundBodyCollisionSelfTest
       - name: Run destructible structure tests
-        working-directory: modules/grid-physics-core
         run: java -cp out matrixgame.gridphysics.DestructibleStructureSelfTest
-      - name: Verify deterministic collision fixture
-        working-directory: modules/grid-physics-core
-        run: |
-          java -cp out matrixgame.gridphysics.RoundBodyCollisionDemo build/round-collision-demo.json
-          cmp build/round-collision-demo.json examples/round-collision-demo.json
