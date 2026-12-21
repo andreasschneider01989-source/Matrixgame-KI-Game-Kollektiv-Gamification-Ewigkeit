@@ -148,6 +148,8 @@ public final class DestructibleStructureSelfTest {
                 "active construction site cannot be salvaged");
         expectIllegal(() -> DestructibleStructureCore.salvageRubble(site, 1.2));
         expectIllegal(() -> DestructibleStructureCore.applyWeaponDamage(site, Double.NaN));
+        expectIllegal(() -> new Structure(9, 0, StructureKind.FARM, MaterialClass.TIMBER,
+                new Vec3(0, 0, 0), 10.0, 9.0, 0.0, 0.0, 1.0, 10.0, 10.0, false));
     }
 
     private static void check(boolean condition, String message) {
