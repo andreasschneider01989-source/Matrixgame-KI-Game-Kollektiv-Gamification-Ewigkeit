@@ -76,7 +76,9 @@ import javax.swing.Timer;
  */
 public class MatrixgameInfinityCanvas {
 
-    public static final String VERSION = "0.4.4";
+    public static final String VERSION = "0.4.5";
+    private static final int TOWER_FIRE_INTERVAL = 4;
+    private static final double SIEGE_DAMAGE_SCALE = 0.40;
 
     // ============================== Vec3 ==============================
 
@@ -106,7 +108,7 @@ public class MatrixgameInfinityCanvas {
     // ============================== Enums ==============================
 
     public enum Res { BIOMASSE, ERZ, KRISTALL }
-    public enum Role { SAMMLER, SOLDAT, BOTANIKER, SCOUT }
+    public enum Role { SAMMLER, SOLDAT, BOTANIKER, SCOUT, SIEGE }
     public enum BuildingKind { HQ, FARM, KASERNE, LABOR, TURM }
     public enum Relation { VERBUENDET, NEUTRAL, FEINDLICH }
 
@@ -146,6 +148,7 @@ public class MatrixgameInfinityCanvas {
         public double harvestGene = 1;
         public double combatGene = 1;
         public double fitness;
+        public int fireCooldown;
 
         public double bodyCap() { return baseMass * 1.6; }
         public double cargoSum() { return cargo[0] + cargo[1] + cargo[2]; }
@@ -155,6 +158,7 @@ public class MatrixgameInfinityCanvas {
             switch (role) {
                 case SCOUT: base = 2.3; break;
                 case SOLDAT: base = 1.6; break;
+                case SIEGE: base = 1.0; break;
                 case SAMMLER: base = 1.45; break;
                 default: base = 1.3; break;
             }
@@ -183,8 +187,23 @@ public class MatrixgameInfinityCanvas {
         public long lastWorkTick;
         public double hp;
         public int prodCooldown;
+        public int towerCooldown;
         public double maxHp() { return 30 + structure.m * 1.2; }
         public boolean active() { return progress >= 100; }
+    }
+
+    /** Finite-flight siege projectile. Its mass is tracked by World.totalMass(). */
+    public static final class Projectile {
+        public int id;
+        public int team;
+        public int targetBuildingId = -1;
+        public int targetUnitId = -1;
+        public double x, y;
+        public double targetX, targetY;
+        public double vx, vy;
+        public double remainingTicks;
+        public double damage;
+        public double mass;
     }
 
     public static final class TeamState {
@@ -192,7 +211,9 @@ public class MatrixgameInfinityCanvas {
         public String name;
         public Color color;
         public Tank[] storage = new Tank[3];
+        public Tank ammunition = new Tank(20);
         public double research;
+        public int siegeResearchLevel;
         public int kills, losses;
         public double aggression;
         public double growthFocus;
@@ -230,6 +251,7 @@ public class MatrixgameInfinityCanvas {
             case SCOUT: return 6;
             case SAMMLER: return 10;
             case SOLDAT: return 18;
+            case SIEGE: return 24;
             default: return 9;
         }
     }
@@ -248,6 +270,7 @@ public class MatrixgameInfinityCanvas {
         public List<Unit> units = new ArrayList<Unit>();
         public List<Patch> patches = new ArrayList<Patch>();
         public List<Building> buildings = new ArrayList<Building>();
+        public List<Projectile> projectiles = new ArrayList<Projectile>();
         public TeamState[] teams;
 
         public double initialTotalMass;
@@ -259,7 +282,7 @@ public class MatrixgameInfinityCanvas {
         public double initialPlantMass;
         public double initialPatchCount;
 
-        public int nextUnitId = 1, nextPatchId = 1, nextBuildingId = 1;
+        public int nextUnitId = 1, nextPatchId = 1, nextBuildingId = 1, nextProjectileId = 1;
         public int playerTeam = -1;
         public List<String> events = new ArrayList<String>();
         public List<String> recentEvents = new ArrayList<String>();
@@ -422,7 +445,10 @@ public class MatrixgameInfinityCanvas {
             for (Patch p : patches) s += p.mass.m;
             for (Unit u : units) s += u.body.m + u.cargo[0] + u.cargo[1] + u.cargo[2];
             for (Building b : buildings) s += b.structure.m;
-            for (TeamState t : teams) s += t.storage[0].m + t.storage[1].m + t.storage[2].m;
+            for (Projectile p : projectiles) s += p.mass;
+            for (TeamState t : teams) {
+                s += t.storage[0].m + t.storage[1].m + t.storage[2].m + t.ammunition.m;
+            }
             return s;
         }
 
@@ -479,6 +505,7 @@ public class MatrixgameInfinityCanvas {
             for (Unit u : units) unitAct(u);
             combatPass();
             towerPass();
+            projectilePass();
             plantPass();
             buildingPass();
             buildOrderPass();
@@ -505,9 +532,9 @@ public class MatrixgameInfinityCanvas {
             double p = 0;
             int n = 0;
             for (Unit u : units) {
-                if (u.team != t || u.role != Role.SOLDAT) continue;
-                p += u.body.m * Math.max(0.5, u.combatGene);
-                n++;
+                if (u.team != t || (u.role != Role.SOLDAT && u.role != Role.SIEGE)) continue;
+                p += u.body.m * Math.max(0.5, u.combatGene) * (u.role == Role.SIEGE ? 0.6 : 1);
+                if (u.role == Role.SOLDAT) n++;
             }
             teams[t].soldierCount = n;
             return p;
@@ -535,6 +562,12 @@ public class MatrixgameInfinityCanvas {
 
         /** Reichweite eines Turms, skaliert mit der Strukturmasse. */
         public double towerRange(Building b) { return 130 + b.structure.m * 0.5; }
+
+        /** Finite siege range grows with muzzle speed and flight time, not arbitrarily. */
+        public double siegeRange(Unit u) {
+            int level = Math.max(1, teams[u.team].siegeResearchLevel);
+            return (6.0 + 0.6 * level) * (35 + 3 * level);
+        }
 
         /** Einkommen je Volk: gelieferte Ressourcenmasse pro 1000 Ticks. */
         public double incomeRateOf(int t) { return teams[t].incomeRate; }
@@ -565,6 +598,7 @@ public class MatrixgameInfinityCanvas {
 
         private void moveUnit(Unit u) {
             u.age++;
+            if (u.fireCooldown > 0) u.fireCooldown--;
             Vec3 desired = new Vec3();
             if (u.hasGoal) {
                 Vec3 d = u.goal.copy();
@@ -580,7 +614,8 @@ public class MatrixgameInfinityCanvas {
                     u.attackTargetId = -1;
                 } else {
                     double d = u.p.dist(tgt.p);
-                    if (d > 22) {
+                    double standoff = u.role == Role.SIEGE ? siegeRange(u) * 0.75 : 22;
+                    if (d > standoff) {
                         Vec3 dir = tgt.p.copy();
                         dir.sub(u.p);
                         dir.scale(u.maxSpeed() / Math.max(1e-9, d));
@@ -593,7 +628,8 @@ public class MatrixgameInfinityCanvas {
                 if (b == null || b.team == u.team) u.attackBuildingId = -1;
                 else {
                     double d = u.p.dist2D(b.p);
-                    if (d > 24) {
+                    double standoff = u.role == Role.SIEGE ? siegeRange(u) * 0.75 : 24;
+                    if (d > standoff) {
                         Vec3 dir = b.p.copy();
                         dir.sub(u.p);
                         dir.scale(u.maxSpeed() / Math.max(1e-9, d));
@@ -645,12 +681,22 @@ public class MatrixgameInfinityCanvas {
         // ---------- Aktionen der Units ----------
 
         private void unitAct(Unit u) {
-            // Feind in Sicht?
-            double sight = (u.role == Role.SOLDAT) ? 110 : 60;
-            Unit enemy = nearestEnemy(u, sight);
-            if (enemy != null && (u.role == Role.SOLDAT || u.p.dist(enemy.p) < 35)) {
-                u.attackTargetId = enemy.id;
-                u.state = "kampf";
+            // Feinde in Sicht: Soldaten im Nahkampf, Belagerer auf Gebaeude in Reichweite.
+            if (u.role == Role.SIEGE) {
+                if (u.attackBuildingId < 0 && u.attackTargetId < 0) {
+                    Building target = nearestEnemyBuilding(u, siegeRange(u));
+                    if (target != null) {
+                        u.attackBuildingId = target.id;
+                        u.state = "beschuss";
+                    }
+                }
+            } else {
+                double sight = (u.role == Role.SOLDAT) ? 110 : 60;
+                Unit enemy = nearestEnemy(u, sight);
+                if (enemy != null && (u.role == Role.SOLDAT || u.p.dist(enemy.p) < 35)) {
+                    u.attackTargetId = enemy.id;
+                    u.state = "kampf";
+                }
             }
 
             // Abliefern: an jedem aktiven eigenen Depot, unabhaengig vom aktuellen Feld
@@ -753,6 +799,18 @@ public class MatrixgameInfinityCanvas {
             return best;
         }
 
+        public Building nearestEnemyBuilding(Unit u, double range) {
+            Building best = null;
+            double bd = range;
+            for (Building b : buildings) {
+                if (b.team == u.team) continue;
+                if (teams[u.team].relations[b.team] == Relation.VERBUENDET) continue;
+                double d = u.p.dist2D(b.p);
+                if (d < bd) { bd = d; best = b; }
+            }
+            return best;
+        }
+
         public Building nearestDeposit(Unit u) {
             Building best = null;
             double bd = Double.MAX_VALUE;
@@ -769,6 +827,27 @@ public class MatrixgameInfinityCanvas {
         private void combatPass() {
             List<Unit> dead = null;
             for (Unit u : units) {
+                if (u.role == Role.SIEGE) {
+                    if (u.attackTargetId >= 0) {
+                        Unit tgt = findUnit(u.attackTargetId);
+                        if (tgt == null || teams[u.team].relations[tgt.team] == Relation.VERBUENDET) {
+                            u.attackTargetId = -1;
+                            continue;
+                        }
+                        if (u.p.dist(tgt.p) <= siegeRange(u) && u.fireCooldown == 0
+                                && launchProjectile(u, tgt.p, -1, tgt.id)) {
+                            u.state = "beschuss";
+                        }
+                    } else if (u.attackBuildingId >= 0) {
+                        Building b = findBuilding(u.attackBuildingId);
+                        if (b == null) { u.attackBuildingId = -1; continue; }
+                        if (u.p.dist2D(b.p) <= siegeRange(u) && u.fireCooldown == 0
+                                && launchProjectile(u, b.p, b.id, -1)) {
+                            u.state = "beschuss";
+                        }
+                    }
+                    continue;
+                }
                 if (u.attackTargetId >= 0) {
                     Unit tgt = findUnit(u.attackTargetId);
                     if (tgt == null || teams[u.team].relations[tgt.team] == Relation.VERBUENDET) {
@@ -796,40 +875,124 @@ public class MatrixgameInfinityCanvas {
                 }
             }
             if (dead != null) for (Unit d : dead) killUnit(d);
-            // Soldaten greifen feindliche Gebaeude am Weg automatisch an
+            // Soldaten und Belagerer greifen feindliche Gebaeude am Weg automatisch an.
             if (detailLevel > 0) {
                 for (Unit u : units) {
-                    if (u.role != Role.SOLDAT || u.attackTargetId >= 0 || u.attackBuildingId >= 0 || !u.hasGoal) continue;
+                    if (u.role != Role.SOLDAT && u.role != Role.SIEGE) continue;
+                    if (u.attackTargetId >= 0 || u.attackBuildingId >= 0) continue;
+                    if (u.role == Role.SOLDAT && !u.hasGoal) continue;
+                    double range = u.role == Role.SIEGE ? siegeRange(u) : 60;
                     for (Building b : buildings) {
                         if (b.team == u.team) continue;
                         if (teams[u.team].relations[b.team] == Relation.VERBUENDET) continue;
-                        if (u.p.dist2D(b.p) < 60) { u.attackBuildingId = b.id; break; }
+                        if (u.p.dist2D(b.p) < range) {
+                            u.attackBuildingId = b.id;
+                            if (u.role == Role.SIEGE) u.state = "beschuss";
+                            break;
+                        }
                     }
                 }
             }
         }
 
-        /** Tuerme: Flächenschaden auf Gegner in Reichweite, skaliert mit Strukturmasse. */
+        /** Ein Turm feuert pro Salve nur auf ein Ziel; die Salvenpause begrenzt Flächenschaden. */
         private void towerPass() {
             List<Unit> dead = null;
             for (Building b : buildings) {
                 if (b.kind != BuildingKind.TURM || !b.active()) continue;
+                if (b.towerCooldown > 0) {
+                    b.towerCooldown--;
+                    continue;
+                }
                 double range = towerRange(b);
-                double dmg = 0.035 * b.structure.m * dt;
+                Unit target = null;
+                double bestDistance = range;
                 for (Unit u : units) {
-                    if (u.team == b.team) continue;
+                    if (u.team == b.team || u.health <= 0) continue;
                     if (teams[b.team].relations[u.team] == Relation.VERBUENDET) continue;
-                    if (u.p.dist2D(b.p) < range) {
-                        u.health -= dmg;
-                        spendEnergy(dmg * 0.3);
-                        if (u.health <= 0) {
-                            if (dead == null) dead = new ArrayList<Unit>();
-                            if (!dead.contains(u)) { dead.add(u); teams[b.team].kills++; }
-                        }
-                    }
+                    double distance = u.p.dist2D(b.p);
+                    if (distance < bestDistance) { bestDistance = distance; target = u; }
+                }
+                if (target == null) continue;
+                double dmg = 0.035 * b.structure.m * TOWER_FIRE_INTERVAL * dt;
+                target.health -= dmg;
+                spendEnergy(dmg * 0.3);
+                b.towerCooldown = TOWER_FIRE_INTERVAL;
+                if (target.health <= 0) {
+                    if (dead == null) dead = new ArrayList<Unit>();
+                    if (!dead.contains(target)) { dead.add(target); teams[b.team].kills++; }
                 }
             }
             if (dead != null) for (Unit d : dead) killUnit(d);
+        }
+
+        private boolean launchProjectile(Unit u, Vec3 target, int buildingId, int unitId) {
+            TeamState ts = teams[u.team];
+            int level = Math.max(1, ts.siegeResearchLevel);
+            double mass = 0.75 + 0.05 * level;
+            if (ts.ammunition.m + 1e-9 < mass) return false;
+            double speed = 6.0 + 0.6 * level;
+            int flightTicks = 35 + 3 * level;
+            double dx = target.x - u.p.x, dy = target.y - u.p.y;
+            double distance = Math.hypot(dx, dy);
+            if (distance < 1e-9 || distance > speed * flightTicks) return false;
+            ts.ammunition.m -= mass;
+            Projectile p = new Projectile();
+            p.id = nextProjectileId++;
+            p.team = u.team;
+            p.targetBuildingId = buildingId;
+            p.targetUnitId = unitId;
+            p.x = u.p.x;
+            p.y = u.p.y;
+            p.targetX = target.x;
+            p.targetY = target.y;
+            p.vx = dx / distance * speed;
+            p.vy = dy / distance * speed;
+            p.remainingTicks = flightTicks;
+            p.damage = 0.5 * mass * speed * speed * SIEGE_DAMAGE_SCALE;
+            p.mass = mass;
+            projectiles.add(p);
+            spendEnergy(0.5 * mass * speed * speed * 0.10);
+            u.fireCooldown = Math.max(8, 18 - 2 * level);
+            return true;
+        }
+
+        private void projectilePass() {
+            for (int i = projectiles.size() - 1; i >= 0; i--) {
+                Projectile p = projectiles.get(i);
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.remainingTicks -= dt;
+                double dx = p.targetX - p.x, dy = p.targetY - p.y;
+                double step = Math.hypot(p.vx, p.vy) * dt;
+                boolean arrived = dx * dx + dy * dy <= step * step;
+                if (!arrived && p.remainingTicks > 0) continue;
+                if (arrived) applyProjectileImpact(p);
+                env.m += p.mass;
+                p.mass = 0;
+                projectiles.remove(i);
+            }
+        }
+
+        private void applyProjectileImpact(Projectile p) {
+            if (p.targetBuildingId >= 0) {
+                Building b = findBuilding(p.targetBuildingId);
+                if (b != null && b.team != p.team
+                        && teams[p.team].relations[b.team] != Relation.VERBUENDET) {
+                    b.hp -= p.damage;
+                    if (b.hp <= 0) destroyBuilding(b);
+                }
+            } else if (p.targetUnitId >= 0) {
+                Unit u = findUnit(p.targetUnitId);
+                if (u != null && u.team != p.team
+                        && teams[p.team].relations[u.team] != Relation.VERBUENDET) {
+                    u.health -= p.damage;
+                    if (u.health <= 0) {
+                        teams[p.team].kills++;
+                        killUnit(u);
+                    }
+                }
+            }
         }
 
         private double dmgOf(Unit u) {
@@ -931,7 +1094,15 @@ public class MatrixgameInfinityCanvas {
                         ts.storage[0].m -= m;
                         env.m += m;
                         ts.research += 0.25 * (1 + ts.storage[2].m * 0.01);
+                        ts.siegeResearchLevel = Math.min(5, (int) (ts.research / 40));
                         gainEnergy(m);
+                    }
+                    // Labor verarbeitet Erz zu Munition; Masse bleibt erhalten.
+                    if (ts.storage[1].m > 0 && ts.ammunition.m < 60) {
+                        double ammo = Math.min(0.05, ts.storage[1].m);
+                        ts.storage[1].m -= ammo;
+                        ts.ammunition.m += ammo;
+                        gainEnergy(ammo * 0.5);
                     }
                 }
                 if (b.kind == BuildingKind.FARM && b.active()) {
@@ -992,19 +1163,29 @@ public class MatrixgameInfinityCanvas {
             }
             Vec3 base = (hq != null) ? hq.p : mine.get(0).p;
             double bio = ts.storage[0].m, ore = ts.storage[1].m;
+            boolean towerBarrier = false;
+            for (Building b : buildings) {
+                if (b.team != t && b.kind == BuildingKind.TURM && b.active()
+                        && b.p.dist2D(base) < 600) {
+                    towerBarrier = true;
+                    break;
+                }
+            }
 
             double myPower = combatPowerOf(t);
             double strongestEnemy = 0;
             int enemyNearBase = 0;
             for (Unit u : units) {
-                if (u.team == t || u.role != Role.SOLDAT) continue;
+                if (u.team == t) continue;
                 if (teams[t].relations[u.team] == Relation.VERBUENDET) continue;
-                if (u.p.dist2D(base) < 170) enemyNearBase++;
+                strongestEnemy = Math.max(strongestEnemy,
+                        u.body.m * Math.max(0.5, u.combatGene));
+                if (u.role == Role.SOLDAT && u.p.dist2D(base) < 170) enemyNearBase++;
             }
 
             if (enemyNearBase > 0) {
                 for (Unit u : mine) {
-                    if (u.role != Role.SOLDAT) continue;
+                    if (u.role != Role.SOLDAT && u.role != Role.SIEGE) continue;
                     u.attackTargetId = -1;
                     u.attackBuildingId = -1;
                     u.goal = base.copy();
@@ -1049,17 +1230,20 @@ public class MatrixgameInfinityCanvas {
                     teams[targetTeam].warStartTick = tick;
                     log(ts.name + " erklaert " + teams[targetTeam].name + " den Krieg!");
                 }
-                // Zielverteilung: alle feindlichen Gebaeude, Kasernen zuerst
+                // Zielverteilung: Turmbarrieren zuerst, dann Produktion und Wirtschaft.
                 List<Building> siegeTargets = new ArrayList<Building>();
                 if (attack && targetTeam >= 0) {
                     for (Building b : buildings)
+                        if (b.team == targetTeam && b.kind == BuildingKind.TURM) siegeTargets.add(b);
+                    for (Building b : buildings)
                         if (b.team == targetTeam && b.kind == BuildingKind.KASERNE) siegeTargets.add(b);
                     for (Building b : buildings)
-                        if (b.team == targetTeam && b.kind != BuildingKind.KASERNE) siegeTargets.add(b);
+                        if (b.team == targetTeam && b.kind != BuildingKind.TURM
+                                && b.kind != BuildingKind.KASERNE) siegeTargets.add(b);
                 }
                 int siegeIdx = 0;
                 for (Unit u : mine) {
-                    if (u.role != Role.SOLDAT) continue;
+                    if (u.role != Role.SOLDAT && u.role != Role.SIEGE) continue;
                     if (attack && targetTeam >= 0) {
                         if (u.attackTargetId >= 0) continue; // im Nahkampf gebunden
                         boolean keep = false;
@@ -1074,7 +1258,7 @@ public class MatrixgameInfinityCanvas {
                             u.attackBuildingId = tgt.id;
                             u.goal = tgt.p.copy();
                             u.hasGoal = true;
-                            u.state = "angriff";
+                            u.state = u.role == Role.SIEGE ? "beschuss" : "angriff";
                         }
                     } else if (!u.hasGoal && rng.nextDouble() < 0.3) {
                         double ang = rng.nextDouble() * Math.PI * 2;
@@ -1096,7 +1280,7 @@ public class MatrixgameInfinityCanvas {
             if (prio == Res.ERZ && nearestPatch(base, Res.ERZ, 1200) == null) prio = Res.BIOMASSE;
 
             for (Unit u : mine) {
-                if (u.role == Role.SOLDAT) continue;
+                if (u.role == Role.SOLDAT || u.role == Role.SIEGE) continue;
                 if (u.hasGoal || u.gatherPatchId >= 0 || u.buildOrderId >= 0) continue;
                 if (u.role == Role.BOTANIKER) {
                     Patch best = null;
@@ -1156,6 +1340,10 @@ public class MatrixgameInfinityCanvas {
                     placeBuildOrder(t, BuildingKind.KASERNE,
                             new Vec3(clamp(base.x + rng.nextGaussian() * 90, 30, W - 30),
                                      clamp(base.y + rng.nextGaussian() * 90, 30, H - 30), 0));
+                } else if (towerBarrier && labs < 1 && canLab) {
+                    placeBuildOrder(t, BuildingKind.LABOR,
+                            new Vec3(clamp(base.x + rng.nextGaussian() * 70, 30, W - 30),
+                                     clamp(base.y + rng.nextGaussian() * 70, 30, H - 30), 0));
                 } else if (farms + openFarms < 1 + mine.size() / 6 && canFarm) {
                     placeBuildOrder(t, BuildingKind.FARM, expansionSpot(base, ts.expansionBias));
                 } else if (barracks >= 1 && labs < 1 && canLab && ts.growthFocus > 0.45) {
@@ -1183,7 +1371,9 @@ public class MatrixgameInfinityCanvas {
                 if (strongestEnemy > myPower) pS = Math.min(0.9, pS + 0.35); // Kampfkraft-Rueckstand: Arme priorisieren
                 double roll = rng.nextDouble();
                 Role r;
-                if (roll < pS) r = Role.SOLDAT;
+                double siegeChance = ts.siegeResearchLevel > 0 ? 0.25 : 0;
+                if (roll < siegeChance) r = Role.SIEGE;
+                else if (roll < pS) r = Role.SOLDAT;
                 else if (roll < pS + 0.4) r = Role.SAMMLER;
                 else if (roll < pS + 0.5) r = Role.SCOUT;
                 else r = Role.BOTANIKER;
@@ -1250,13 +1440,13 @@ public class MatrixgameInfinityCanvas {
             Unit builder = null;
             double bd = Double.MAX_VALUE;
             for (Unit u : units) {
-                if (u.team != team || u.role == Role.SOLDAT || u.buildOrderId >= 0) continue;
+                if (u.team != team || u.role == Role.SOLDAT || u.role == Role.SIEGE || u.buildOrderId >= 0) continue;
                 double d = u.p.dist2D(pos);
                 if (d < bd) { bd = d; builder = u; }
             }
             if (builder == null) {
                 for (Unit u : units) {
-                    if (u.team != team || u.role == Role.SOLDAT || u.buildOrderId >= 0) continue;
+                    if (u.team != team || u.role == Role.SOLDAT || u.role == Role.SIEGE || u.buildOrderId >= 0) continue;
                     double d = u.p.dist2D(pos);
                     if (d < bd) { bd = d; builder = u; }
                 }
@@ -1276,6 +1466,7 @@ public class MatrixgameInfinityCanvas {
         public boolean produceUnit(Building b, Role r) {
             if (b.kind != BuildingKind.KASERNE || !b.active() || b.prodCooldown > 0) return false;
             TeamState ts = teams[b.team];
+            if (r == Role.SIEGE && ts.siegeResearchLevel < 1) return false;
             double need = unitBaseMass(r);
             double takeBio = Math.min(ts.storage[0].m, need);
             double takeOre = need - takeBio;
@@ -1396,6 +1587,7 @@ public class MatrixgameInfinityCanvas {
             StringBuilder sb = new StringBuilder();
             sb.append("{\"type\":\"tick\",\"t\":").append(tick)
               .append(",\"units\":").append(units.size())
+              .append(",\"projectiles\":").append(projectiles.size())
               .append(",\"massTotal\":").append(String.format("%.6f", totalMass()))
               .append(",\"massDriftMax\":").append(String.format("%.9f", maxMassDrift))
               .append(",\"energyBudget\":").append(String.format("%.6f", energyBudget))
@@ -1405,8 +1597,12 @@ public class MatrixgameInfinityCanvas {
               .append(",\"teamStats\":[");
             for (int t = 0; t < teams.length; t++) {
                 TeamState ts = teams[t];
-                int n = 0;
-                for (Unit u : units) if (u.team == t) n++;
+                int n = 0, siege = 0;
+                for (Unit u : units) {
+                    if (u.team != t) continue;
+                    n++;
+                    if (u.role == Role.SIEGE) siege++;
+                }
                 if (t > 0) sb.append(",");
                 sb.append("{\"team\":").append(t)
                   .append(",\"units\":").append(n)
@@ -1415,6 +1611,9 @@ public class MatrixgameInfinityCanvas {
                   .append(",\"crys\":").append(String.format("%.2f", ts.storage[2].m))
                   .append(",\"research\":").append(String.format("%.2f", ts.research))
                   .append(",\"soldiers\":").append(ts.soldierCount)
+                  .append(",\"siege\":").append(siege)
+                  .append(",\"siegeLevel\":").append(ts.siegeResearchLevel)
+                  .append(",\"ammo\":").append(String.format("%.2f", ts.ammunition.m))
                   .append(",\"power\":").append(String.format("%.2f", combatPowerOf(t)))
                   .append(",\"income\":").append(String.format("%.2f", ts.incomeRate))
                   .append(",\"kills\":").append(ts.kills)
@@ -1500,6 +1699,7 @@ public class MatrixgameInfinityCanvas {
         rep.append(String.format("Energie-Budget-Drift (max):   %.12f%n", w.maxEnergyDrift));
         rep.append(String.format("Gesamtmasse:                  %.3f (initial %.3f)%n", w.totalMass(), w.initialTotalMass));
         rep.append(String.format("Lebende Units:                %d%n", w.units.size()));
+        rep.append(String.format("Aktive Projektilen:           %d%n", w.projectiles.size()));
         rep.append(String.format("Gebaeude:                     %d%n", w.buildings.size()));
         rep.append(String.format("Ressourcenfelder:             %d (initial %d)%n", w.patches.size(), (int) w.initialPatchCount));
         rep.append(String.format("Pflanzenbiomasse:             %.1f (initial %.1f)%n", w.plantMass(), w.initialPlantMass));
@@ -1507,13 +1707,17 @@ public class MatrixgameInfinityCanvas {
         rep.append(String.format("Kinetische Energie (Summe):   %.3f%n", w.kineticEnergySum()));
         rep.append("\nVoelker:\n");
         for (TeamState ts : w.teams) {
-            int n = 0;
-            for (Unit u : w.units) if (u.team == ts.id) n++;
+            int n = 0, siege = 0;
+            for (Unit u : w.units) {
+                if (u.team != ts.id) continue;
+                n++;
+                if (u.role == Role.SIEGE) siege++;
+            }
             int bCount = 0;
             for (Building b : w.buildings) if (b.team == ts.id) bCount++;
-            rep.append(String.format("  %-12s Units=%-4d Soldaten=%-3d Kraft=%-7.1f Einkommen=%-7.1f Gebaeude=%-3d Kills=%-4d Verluste=%-4d Gene(S/H/K)=%.2f/%.2f/%.2f %s%n",
-                    ts.name, n, w.teams[ts.id].soldierCount, w.combatPowerOf(ts.id), w.incomeRateOf(ts.id),
-                    bCount, ts.kills, ts.losses,
+            rep.append(String.format("  %-12s Units=%-4d Soldaten=%-3d Belagerer=%-3d SiegeLevel=%-2d Munition=%-6.1f Kraft=%-7.1f Einkommen=%-7.1f Gebaeude=%-3d Kills=%-4d Verluste=%-4d Gene(S/H/K)=%.2f/%.2f/%.2f %s%n",
+                    ts.name, n, w.teams[ts.id].soldierCount, siege, ts.siegeResearchLevel, ts.ammunition.m,
+                    w.combatPowerOf(ts.id), w.incomeRateOf(ts.id), bCount, ts.kills, ts.losses,
                     w.avgGene(ts.id, 0), w.avgGene(ts.id, 1), w.avgGene(ts.id, 2),
                     ts.eliminated ? "[AUSGELOESCHT]" : ""));
         }
@@ -1841,6 +2045,136 @@ public class MatrixgameInfinityCanvas {
                     + String.format("%.2e", Math.abs(w.totalMass() - m0)) + ")"));
         }
 
+        // 26: Turm-Salven treffen hoechstens ein Ziel und haben eine Pause
+        {
+            World w = World.generate(4730, 2, 1600, 1200, -1);
+            w.units.clear();
+            w.buildings.clear();
+            Building tw = new Building();
+            tw.id = w.nextBuildingId++;
+            tw.team = 0;
+            tw.kind = BuildingKind.TURM;
+            tw.p = new Vec3(800, 600, 0);
+            tw.structure = new Tank(36);
+            tw.progress = 100;
+            tw.hp = tw.maxHp();
+            w.buildings.add(tw);
+            Unit a = w.spawnUnit(1, Role.SOLDAT, 850, 600);
+            Unit b = w.spawnUnit(1, Role.SOLDAT, 860, 600);
+            double a0 = a.health, b0 = b.health;
+            w.towerPass();
+            int hurt = (a.health < a0 ? 1 : 0) + (b.health < b0 ? 1 : 0);
+            double aAfter = a.health, bAfter = b.health;
+            w.towerPass();
+            boolean ok = hurt == 1 && tw.towerCooldown == 3
+                    && a.health == aAfter && b.health == bAfter;
+            results.add(check(ok, "26 Turm: eine Ziel-Salve und Feuerpause (Targets=" + hurt + ")"));
+        }
+        // 27: Belagerer sind forschungsabhaengig und Projektilmasse bleibt bilanziell
+        {
+            World w = World.generate(4731, 2, 1600, 1200, -1);
+            w.units.clear();
+            w.buildings.clear();
+            w.patches.clear();
+            Building bar = new Building();
+            bar.id = w.nextBuildingId++;
+            bar.team = 0;
+            bar.kind = BuildingKind.KASERNE;
+            bar.p = new Vec3(800, 600, 0);
+            bar.structure = new Tank(44);
+            bar.progress = 100;
+            bar.hp = bar.maxHp();
+            w.buildings.add(bar);
+            Building tw = new Building();
+            tw.id = w.nextBuildingId++;
+            tw.team = 1;
+            tw.kind = BuildingKind.TURM;
+            tw.p = new Vec3(1000, 600, 0);
+            tw.structure = new Tank(36);
+            tw.progress = 100;
+            tw.hp = tw.maxHp();
+            w.buildings.add(tw);
+            w.teams[0].storage[0].m = 200;
+            w.teams[0].storage[1].m = 200;
+            boolean locked = !w.produceUnit(bar, Role.SIEGE);
+            w.teams[0].siegeResearchLevel = 1;
+            boolean produced = w.produceUnit(bar, Role.SIEGE);
+            Unit siege = null;
+            for (Unit u : w.units) if (u.role == Role.SIEGE) siege = u;
+            boolean rangeOk = siege != null && w.towerRange(tw) < 200 && w.siegeRange(siege) > 200;
+            if (siege != null) siege.attackBuildingId = tw.id;
+            double mass0 = w.totalMass();
+            if (siege != null) w.combatPass();
+            int launched = w.projectiles.size();
+            for (int i = 0; i < 45 && !w.projectiles.isEmpty(); i++) w.projectilePass();
+            boolean ok = locked && produced && siege != null && rangeOk && launched == 1
+                    && w.projectiles.isEmpty() && tw.hp < tw.maxHp()
+                    && Math.abs(w.totalMass() - mass0) < 1e-6;
+            results.add(check(ok, "27 Belagerer: Forschung, endliche Reichweite, Projektilmasse und Treffer"));
+        }
+        // 28: Ein isolierter Belagerer kann eine Turmbarriere aus sicherer Distanz zerstoeren
+        {
+            World w = World.generate(4732, 2, 1600, 1200, -1);
+            w.units.clear();
+            w.buildings.clear();
+            w.patches.clear();
+            Building tw = new Building();
+            tw.id = w.nextBuildingId++;
+            tw.team = 1;
+            tw.kind = BuildingKind.TURM;
+            tw.p = new Vec3(1000, 600, 0);
+            tw.structure = new Tank(36);
+            tw.progress = 100;
+            tw.hp = tw.maxHp();
+            w.buildings.add(tw);
+            Unit siege = w.spawnUnit(0, Role.SIEGE, 800, 600);
+            w.teams[0].siegeResearchLevel = 1;
+            w.teams[0].relations[1] = Relation.FEINDLICH;
+            w.teams[1].relations[0] = Relation.FEINDLICH;
+            siege.attackBuildingId = tw.id;
+            w.thinkInterval = 1000000;
+            w.initialTotalMass = w.totalMass();
+            w.energyBudget = 500;
+            w.energyGainSum = 0;
+            w.energySpendSum = 0;
+            w.maxMassDrift = 0;
+            w.maxEnergyDrift = 0;
+            boolean destroyed = false;
+            for (int i = 0; i < 600 && !destroyed; i++) {
+                w.step();
+                destroyed = w.findBuilding(tw.id) == null;
+            }
+            boolean ok = destroyed && w.findUnit(siege.id) != null
+                    && w.maxMassDrift < 1e-6 && w.maxEnergyDrift < 1e-6;
+            results.add(check(ok, "28 Late-Game: Belagerer zerstoert Turm aus sicherer Distanz (Massen-/Energiebilanz)"));
+        }
+
+        // 29: Labor erzeugt Munition durch massenerhaltende Erzverarbeitung
+        {
+            World w = World.generate(4733, 2, 1600, 1200, -1);
+            w.units.clear();
+            w.buildings.clear();
+            w.patches.clear();
+            Building lab = new Building();
+            lab.id = w.nextBuildingId++;
+            lab.team = 0;
+            lab.kind = BuildingKind.LABOR;
+            lab.p = new Vec3(800, 600, 0);
+            lab.structure = new Tank(38);
+            lab.progress = 100;
+            lab.hp = lab.maxHp();
+            w.buildings.add(lab);
+            w.teams[0].storage[0].m = 0;
+            w.teams[0].storage[1].m = 10;
+            w.teams[0].ammunition.m = 0;
+            double mass0 = w.totalMass();
+            w.buildingPass();
+            boolean ok = w.teams[0].ammunition.m > 0
+                    && w.teams[0].storage[1].m < 10
+                    && Math.abs(w.totalMass() - mass0) < 1e-9;
+            results.add(check(ok, "29 Labor: Erz wird zu Munition, Gesamtmasse bleibt exakt"));
+        }
+
         StringBuilder sb = new StringBuilder();
         sb.append("Selbsttests Matrixgame Infinity Canvas ").append(VERSION).append("\n");
         sb.append("=================================================\n");
@@ -1975,7 +2309,7 @@ public class MatrixgameInfinityCanvas {
         final JTextArea inspector = new JTextArea();
         final JTextArea logArea = new JTextArea();
         final JComboBox<String> roleBox =
-                new JComboBox<String>(new String[] { "SAMMLER", "SOLDAT", "BOTANIKER", "SCOUT" });
+                new JComboBox<String>(new String[] { "SAMMLER", "SOLDAT", "BOTANIKER", "SCOUT", "SIEGE" });
         final javax.swing.Timer uiTimer;
         BuildingKind buildMode = null;
         final List<Unit> selection = new ArrayList<Unit>();
@@ -2068,8 +2402,12 @@ public class MatrixgameInfinityCanvas {
             }
             if (bar == null) { world.log("Keine eigene Kaserne ausgewaehlt."); return; }
             Role r = Role.valueOf((String) roleBox.getSelectedItem());
-            if (!world.produceUnit(bar, r))
-                world.log("Produktion nicht moeglich (Lagermasse zu gering oder Abklingzeit).");
+            if (!world.produceUnit(bar, r)) {
+                if (r == Role.SIEGE && world.teams[bar.team].siegeResearchLevel < 1)
+                    world.log("Belagerer erst nach Laborforschung freischaltbar.");
+                else
+                    world.log("Produktion nicht moeglich (Lagermasse zu gering oder Abklingzeit).");
+            }
         }
 
         void autoExportTick() {
@@ -2117,6 +2455,10 @@ public class MatrixgameInfinityCanvas {
                 sb.append(String.format("Masse      body=%7.3f  (cap %.1f)%n", u.body.m, u.bodyCap()));
                 sb.append(String.format("Fracht     Bio=%.2f Erz=%.2f Krist=%.2f%n", u.cargo[0], u.cargo[1], u.cargo[2]));
                 sb.append(String.format("Energie=%.1f  Gesundheit=%.1f/%.1f%n", u.energy, u.health, u.maxHealth()));
+                if (u.role == Role.SIEGE) {
+                    sb.append(String.format("Belagerer: Reichweite=%.1f  Forschung=%d  Munition=%.2f%n",
+                            world.siegeRange(u), ts.siegeResearchLevel, ts.ammunition.m));
+                }
                 sb.append("Zustand: ").append(u.state).append("\n");
                 sb.append("Alter: ").append(u.age).append("  Kills: ").append(u.kills).append("\n");
                 sb.append("Ziel: ").append(u.hasGoal ? String.format("(%.0f,%.0f)", u.goal.x, u.goal.y) : "-");
@@ -2144,8 +2486,8 @@ public class MatrixgameInfinityCanvas {
                 sb.append("\n--- Dein Volk: ").append(me.name).append(" ---\n");
                 sb.append(String.format("Lager: Bio=%.1f Erz=%.1f Kristall=%.1f%n",
                         me.storage[0].m, me.storage[1].m, me.storage[2].m));
-                sb.append(String.format("Forschung: %.1f  Kills/Verluste: %d/%d%n",
-                        me.research, me.kills, me.losses));
+                sb.append(String.format("Forschung: %.1f  Siege-Level: %d  Munition: %.1f  Kills/Verluste: %d/%d%n",
+                        me.research, me.siegeResearchLevel, me.ammunition.m, me.kills, me.losses));
             }
             sb.append("\n\n--- Alle Voelker (Ziel: Kraft & Einkommen max, Gegner min) ---\n");
             for (TeamState ts : world.teams) {
@@ -2300,6 +2642,12 @@ public class MatrixgameInfinityCanvas {
                 }
             }
 
+            for (Projectile p : w.projectiles) {
+                g.setColor(w.teams[p.team].color);
+                int px = sx(p.x), py = sy(p.y);
+                g.fillOval(px - 2, py - 2, 4, 4);
+            }
+
             if (selectBox != null) {
                 g.setColor(new Color(255, 255, 255, 60));
                 g.fillRect(selectBox.x, selectBox.y, selectBox.width, selectBox.height);
@@ -2339,17 +2687,32 @@ public class MatrixgameInfinityCanvas {
                 }
                 if (w.playerTeam < 0 || frame.selection.isEmpty()) return;
                 Unit enemy = null;
+                Building enemyBuilding = null;
                 double bd = 18 / scale + 8;
                 for (Unit u : w.units) {
                     if (u.team == w.playerTeam) continue;
                     double d = Math.hypot(u.p.x - mx, u.p.y - my);
                     if (d < bd) { bd = d; enemy = u; }
                 }
+                if (enemy == null) {
+                    double buildingDistance = 20 / scale + 8;
+                    for (Building b : w.buildings) {
+                        if (b.team == w.playerTeam) continue;
+                        if (w.teams[w.playerTeam].relations[b.team] == Relation.VERBUENDET) continue;
+                        double d = Math.hypot(b.p.x - mx, b.p.y - my);
+                        if (d < buildingDistance) { buildingDistance = d; enemyBuilding = b; }
+                    }
+                }
                 for (Unit u : frame.selection) {
                     if (u.team != w.playerTeam) continue;
                     if (enemy != null) {
                         u.attackTargetId = enemy.id;
                         u.hasGoal = false;
+                    } else if (enemyBuilding != null && (u.role == Role.SOLDAT || u.role == Role.SIEGE)) {
+                        u.attackTargetId = -1;
+                        u.attackBuildingId = enemyBuilding.id;
+                        u.hasGoal = false;
+                        u.state = u.role == Role.SIEGE ? "beschuss" : "sturm";
                     } else {
                         u.attackTargetId = -1;
                         u.attackBuildingId = -1;
@@ -2359,6 +2722,7 @@ public class MatrixgameInfinityCanvas {
                     }
                 }
                 if (enemy != null) w.log("Angriffsbefehl auf feindliche Einheit.");
+                else if (enemyBuilding != null) w.log("Angriffsbefehl auf feindliches Gebaeude.");
             }
         }
 
