@@ -110,6 +110,6 @@ The exact local OneDrive path supplied in the conversation could not be read fro
 
 ## 9. Validation in the reference module
 
-The isolated Java 17 module compiles with -Xlint:all -Werror. Its deterministic harness covers finite health for all structure kinds, vulnerable incomplete sites, mass-preserving completion, weapon and impact damage, destruction-to-rubble, salvage, and invalid input checks. The local run passes 77 assertions across 11 test groups.
+The isolated Java 17 module compiles with -Xlint:all -Werror. Its deterministic harness covers finite health for all structure kinds, vulnerable incomplete sites, mass-preserving completion, weapon and impact damage, destruction-to-rubble, salvage, exact mass-partition validation and invalid input checks. The local run passes 78 assertions across 11 test groups.
 
 These are reference-core tests. They do not yet establish that the user's locally installed 0.4.3 GUI has been patched or that its live world now applies building damage.
