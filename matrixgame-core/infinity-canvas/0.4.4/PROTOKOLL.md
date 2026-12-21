@@ -1,4 +1,22 @@
-# Prozessprotokoll 0.4.4
+# Prozessprotokoll 0.4.5
+
+## Integration: Turm-Stillstand und Belagerungsforschung
+
+- Diagnose aus dem Feature-Branch `matrixgame-frontline-siege-research-2026-12-21`:
+  Ein 36-ME-Turm hat 148 Reichweite und 1,26 Schaden pro Tick auf alle
+  feindlichen Units; ein normaler Soldat erreicht die Nahdistanz zu spät.
+- Runtime-Adapter in `MatrixgameInfinityCanvas.java`: ein Ziel pro Turm-Salve,
+  Feuerpause, `SIEGE`-Rolle, endliche Projektilreichweite und Abstandshaltung.
+- Laborforschung schaltet Belagerer frei und steigert Reichweite/Geschwindigkeit/
+  Schaden. Labor verarbeitet zusätzlich Erz zu Munition ohne Massenverlust.
+- KI: Labor priorisieren bei Turmbarrieren, Belagerer produzieren, Türme priorisieren.
+- Verifikation: 30 von 30 Canvas-Selbsttests; separater Referenzkern mit 30
+  Assertions; headless Läufe mit zwei und sechs Völkern ohne Laufzeitfehler.
+- Noch offen: vollständiger Doctrine-Selektor, Vorposten-/Turmlinien und
+  Runtime-Abfanglaser. Diese sind im Referenzmodell beschrieben, aber nicht
+  als fertige Canvas-Funktionen ausgewiesen.
+
+## Historischer Stand 0.4.4
 
 ## Nutzerrueckmeldung
 "Da scheint irgendwo noch ein Gebaeude unsterblich zu sein ... Es sollten am

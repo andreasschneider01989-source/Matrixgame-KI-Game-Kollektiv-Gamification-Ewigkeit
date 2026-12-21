@@ -1,0 +1,10 @@
+Matrixgame Combat & Research Reference Core
+Date: 2026-12-21
+Compiler target: Java 17
+Compile: javac --release 17 -Xlint:all -Werror
+Compile result: PASS
+Self-test: 30 assertions across 6 test groups
+Self-test result: PASS
+Scope: standalone reference module; runtime rules are integrated in Matrixgame Infinity Canvas 0.4.5.
+Canvas self-test: 30 tests passed; headless two-civ and six-civ runs completed without runtime errors.
+Remaining reference-only features: full doctrine selector runtime, forward outpost lines, interceptor runtime.

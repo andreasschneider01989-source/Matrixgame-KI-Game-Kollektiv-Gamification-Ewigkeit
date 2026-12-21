@@ -1,0 +1,56 @@
+name: Matrixgame Combat Research Core
+on:
+  push:
+    paths:
+      - 'src/matrixgame/combat/**'
+      - 'tests/matrixgame/combat/**'
+      - 'docs/LATE_GAME_COMBAT_AND_RESEARCH_MODEL_2026-12-21.md'
+      - 'matrixgame-core/infinity-canvas/0.4.4/**'
+      - '.github/workflows/combat-research.yml'
+  pull_request:
+    paths:
+      - 'src/matrixgame/combat/**'
+      - 'tests/matrixgame/combat/**'
+      - 'docs/LATE_GAME_COMBAT_AND_RESEARCH_MODEL_2026-12-21.md'
+      - 'matrixgame-core/infinity-canvas/0.4.4/**'
+      - '.github/workflows/combat-research.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch only the isolated reference sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p src/matrixgame/combat tests/matrixgame/combat
+          curl --fail --location --silent --show-error \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/src/matrixgame/combat/BattleDoctrineCore.java" \
+            -o src/matrixgame/combat/BattleDoctrineCore.java
+          curl --fail --location --silent --show-error \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/tests/matrixgame/combat/BattleDoctrineSelfTest.java" \
+            -o tests/matrixgame/combat/BattleDoctrineSelfTest.java
+      - name: Compile with warnings as errors
+        run: javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
+      - name: Run deterministic self-test
+        run: java -cp out matrixgame.combat.BattleDoctrineSelfTest
+      - name: Fetch Canvas runtime source
+        shell: bash
+        run: |
+          mkdir -p /tmp/matrixgame-canvas
+          curl --fail --location --silent --show-error \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/matrixgame-core/infinity-canvas/0.4.4/MatrixgameInfinityCanvas.java" \
+            -o /tmp/matrixgame-canvas/MatrixgameInfinityCanvas.java
+      - name: Compile and run Canvas self-test
+        shell: bash
+        run: |
+          javac --release 17 -Xlint:all,-serial -d out-canvas /tmp/matrixgame-canvas/MatrixgameInfinityCanvas.java
+          java -cp out-canvas ordner1.MatrixgameInfinityCanvas --selftest
