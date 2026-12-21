@@ -57,5 +57,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 - [Tower Fire-Control and Counterplay Reference](TOWER_FIRE_CONTROL_AND_COUNTERPLAY_2026-12-21.md) — bounded target selection, finite firing cooldown, interactive comparison lab and runtime integration plan.
 - [Tower Fire-Control Quick Start](TOWER_FIRE_CONTROL_QUICK_START.md) — Java 17 build and test commands.
-
 - [Combined-Arms Learning Quests](COMBINED_ARMS_LEARNING_QUESTS_2026-12-21.md) — seven measurable missions with prerequisites, XP and a branching countermeasure objective.
+- [Infinity Canvas Tactical Expansion 0.9.0](INFINITY_CANVAS_TACTICAL_EXPANSION_0.9.0.md) — spawn layouts, terrain/weather samples, formation geometry and explainable strategy scoring.
+- [Open-source RTS design references](OPEN_SOURCE_RTS_DESIGN_REFERENCES_2026-12-21.md) — design patterns reviewed from OpenRA and Mindustry, with clear adaptation boundaries.
+- [Tactical roadmap after 0.9.0](TACTICAL_ROADMAP_AFTER_0.9.0.md) — waypoint queues, stances, scenario editor, fog-of-war, deterministic replay and agent tournament priorities.
