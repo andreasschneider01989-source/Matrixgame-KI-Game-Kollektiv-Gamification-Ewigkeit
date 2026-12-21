@@ -1,5 +1,7 @@
 name: Matrixgame Tower Fire Control Core
 on:
+      - 'src/matrixgame/combat/CombatQuestCore.java'
+      - 'tests/matrixgame/combat/CombatQuestSelfTest.java'
   push:
     paths:
       - 'src/matrixgame/combat/BattleDoctrineCore.java'
@@ -8,6 +10,8 @@ on:
       - 'tests/web/**'
       - 'examples/tower-fire-control-lab.html'
       - '.github/workflows/tower-fire-control.yml'
+      - 'src/matrixgame/combat/CombatQuestCore.java'
+      - 'tests/matrixgame/combat/CombatQuestSelfTest.java'
   pull_request:
     paths:
       - 'src/matrixgame/combat/BattleDoctrineCore.java'
@@ -38,7 +42,9 @@ jobs:
           for file in \
             src/matrixgame/combat/BattleDoctrineCore.java \
             src/matrixgame/combat/TowerFireControlCore.java \
+            src/matrixgame/combat/CombatQuestCore.java \
             tests/matrixgame/combat/TowerFireControlSelfTest.java \
+            tests/matrixgame/combat/CombatQuestSelfTest.java \
             examples/tower-fire-control-lab.html \
             tests/web/tower-fire-control-lab-smoke-test.cjs; do
             curl --fail --location --silent --show-error \
