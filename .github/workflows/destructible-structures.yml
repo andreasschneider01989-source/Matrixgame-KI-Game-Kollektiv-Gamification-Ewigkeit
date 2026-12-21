@@ -1,0 +1,42 @@
+name: Grid physics and destructible structures
+
+on:
+  pull_request:
+    branches:
+      - feature/grid-physics-round-bodies-v0-2
+    paths:
+      - "modules/grid-physics-core/**"
+      - "docs/DESTRUCTIBLE_STRUCTURES_AND_CONSTRUCTION_SITES_2026-12-21.md"
+      - ".github/workflows/destructible-structures.yml"
+  push:
+    branches:
+      - feature/destructible-matrixgame-structures-2026-12-21
+
+jobs:
+  java17:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compile core and tests with warnings as errors
+        working-directory: modules/grid-physics-core
+        run: |
+          mkdir -p out build
+          javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
+      - name: Run existing grid physics tests
+        working-directory: modules/grid-physics-core
+        run: java -cp out matrixgame.gridphysics.GridPhysicsSelfTest
+      - name: Run existing round-body tests
+        working-directory: modules/grid-physics-core
+        run: java -cp out matrixgame.gridphysics.RoundBodyCollisionSelfTest
+      - name: Run destructible structure tests
+        working-directory: modules/grid-physics-core
+        run: java -cp out matrixgame.gridphysics.DestructibleStructureSelfTest
+      - name: Verify deterministic collision fixture
+        working-directory: modules/grid-physics-core
+        run: |
+          java -cp out matrixgame.gridphysics.RoundBodyCollisionDemo build/round-collision-demo.json
+          cmp build/round-collision-demo.json examples/round-collision-demo.json
