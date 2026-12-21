@@ -1,0 +1,19 @@
+Matrixgame Destructible Structures Reference Core
+Date: 2026-12-21
+Compiler: javac --release 17 -Xlint:all -Werror
+Result: PASS
+Assertions: 78
+Test groups: 11
+
+Coverage:
+- finite positive health for every declared building type
+- incomplete sites are targetable before operational completion
+- construction progress strengthens the site without creating matter
+- bounded weapon and impact damage
+- destruction of incomplete and completed buildings
+- every building kind can be destroyed
+- active mass -> rubble -> recovered inventory transfers preserve mass
+- structure mass accounts must equal the declared mass exactly within tolerance
+- invalid and non-finite parameters are rejected
+
+Scope: isolated reference core. This does not claim that a local Matrixgame 0.4.3 GUI or VS Code/Eclipse workspace has been patched.

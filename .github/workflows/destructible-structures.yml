@@ -1,0 +1,38 @@
+name: Grid physics and destructible structures
+
+on:
+  pull_request:
+    branches:
+      - feature/grid-physics-round-bodies-v0-2-2026-12-20
+    paths:
+      - "modules/grid-physics-core/src/matrixgame/gridphysics/DestructibleStructureCore.java"
+      - "modules/grid-physics-core/tests/matrixgame/gridphysics/DestructibleStructureSelfTest.java"
+      - ".github/workflows/destructible-structures.yml"
+  push:
+    branches:
+      - feature/destructible-matrixgame-structures-2026-12-21
+
+jobs:
+  java17:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Fetch only the two reference files (no full repository checkout)
+        run: |
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/raw/$GITHUB_SHA/modules/grid-physics-core"
+          mkdir -p src/matrixgame/gridphysics tests/matrixgame/gridphysics
+          curl --fail --location --silent --show-error \
+            "$base/src/matrixgame/gridphysics/DestructibleStructureCore.java" \
+            -o src/matrixgame/gridphysics/DestructibleStructureCore.java
+          curl --fail --location --silent --show-error \
+            "$base/tests/matrixgame/gridphysics/DestructibleStructureSelfTest.java" \
+            -o tests/matrixgame/gridphysics/DestructibleStructureSelfTest.java
+      - name: Compile with warnings as errors
+        run: |
+          mkdir -p out
+          javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
+      - name: Run destructible structure tests
+        run: java -cp out matrixgame.gridphysics.DestructibleStructureSelfTest
