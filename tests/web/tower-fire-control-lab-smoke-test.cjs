@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const htmlPath = path.join(__dirname, '..', '..', 'examples', 'tower-fire-control-lab.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
-const match = html.match(/<script>([\\s\\S]*?)<\\/script>/i);
+const match = html.match(/<script>([\s\S]*?)<\/script>/i);
 if (!match) throw new Error('HTML has no embedded script');
 
 const ids = [
