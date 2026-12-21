@@ -5,6 +5,8 @@ on:
       - 'src/matrixgame/combat/BattleDoctrineCore.java'
       - 'src/matrixgame/combat/TowerFireControlCore.java'
       - 'tests/matrixgame/combat/TowerFireControlSelfTest.java'
+      - 'tests/web/**'
+      - 'examples/tower-fire-control-lab.html'
       - '.github/workflows/tower-fire-control.yml'
   pull_request:
     paths:
@@ -23,15 +25,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: Fetch only the required Java sources
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p src/matrixgame/combat tests/matrixgame/combat
+          mkdir -p src/matrixgame/combat tests/matrixgame/combat tests/web examples
           for file in \
             src/matrixgame/combat/BattleDoctrineCore.java \
             src/matrixgame/combat/TowerFireControlCore.java \
-            tests/matrixgame/combat/TowerFireControlSelfTest.java; do
+            tests/matrixgame/combat/TowerFireControlSelfTest.java \\\n            examples/tower-fire-control-lab.html \\\n            tests/web/tower-fire-control-lab-smoke-test.cjs; do
             curl --fail --location --silent --show-error \
               "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$file" -o "$file"
           done
@@ -39,3 +44,5 @@ jobs:
         run: javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
       - name: Run deterministic fire-control self-test
         run: java -cp out matrixgame.combat.TowerFireControlSelfTest
+      - name: Run interactive demo smoke test
+        run: node tests/web/tower-fire-control-lab-smoke-test.cjs
