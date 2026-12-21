@@ -25,7 +25,7 @@ java -cp out matrixgame.gridphysics.DestructibleStructureSelfTest
 Expected final line:
 
 \`\`\`text
-77 assertions passed across 11 destructive-structure test groups.
+78 assertions passed across 11 destructive-structure test groups.
 \`\`\`
 
 ## Model boundary
