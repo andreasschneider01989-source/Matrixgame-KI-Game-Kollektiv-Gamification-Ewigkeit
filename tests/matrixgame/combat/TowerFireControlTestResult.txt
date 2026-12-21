@@ -4,5 +4,6 @@ Compiler target: Java 17
 Local compile: PASS using a temporary API-compatible shim for BattleDoctrineCore from parent PR #287.
 Local self-test: PASS, 20 assertions across 7 test groups.
 Embedded interactive JavaScript: PASS, node --check.
+Interactive UI smoke test: PASS, 15 assertions for initial render, Start/Pause, stepping, slider reset and terminal states.
 GitHub Actions workflow compiles against the actual parent-branch BattleDoctrineCore source.
 Scope: isolated reference module; not wired into MatrixgameInfinityCanvas2 0.4.5.
