@@ -170,3 +170,14 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+### 2026-12-22 — MatrixGameDemo V2 (Java) als Draft-PR (user-directed upload)
+
+- Date and completed issue/PR: kein Issue; Draft-PR „MatrixGameDemo V2 (Java Swing 3D)" auf Branch `feature/matrixgame-demo-v2`.
+- Files/modules changed: neu `java/MatrixGameDemo-V2/` (MatrixGameDemo.java, SimTest.java, README.md, start.bat); additive Einträge in `00_START_HERE.md` und `docs/INDEX.md`; dieser Fortschrittslog. Original `MatrixGameDemo.java` (21.12.2026) unverändert.
+- Tests and exact results: `SimTest` headless 8/8 PASS (Ticks/Zeit, endliche Physik-Werte x,y,z/vx,vy,vz/Masse, Projektions-Roundtrip, Kampf mit Todesfall, Kill-Zählung, Event-Log, Tote-Entfernung). GUI lokal gestartet und fehlerfrei gelaufen.
+- CI run links/status: kein CI-Lauf ausgelöst.
+- Remaining limitations: Originaldatei kompiliert weiterhin nicht (absichtlich unverändert); manueller Swing-Playtest durch Nutzer ausstehend; kein Merge/Deployment.
+- New risks or contradictions: V2 ändert Gameplay (elastische Kollisionen statt Verschmelzen, Reichweiten Warrior 13 / King 17 / Scout 25).
+- Next highest-priority unblocked task: Nutzer-Review des Draft-PR und Playtest; danach bestehende P0/P1-Sequenz (#168/#174/#175/#177) unverändert fortsetzen. Separat entdeckt, nicht Teil dieses PR: `matrixgame-core/infinity-canvas/0.4.4/MatrixgameInfinityCanvas.java` (0.4.5, laut früherem Protokoll 30/30 Tests, bisher kein Push).
+- User decision needed (if any): Merge nach Review; optional separater Upload/Playtest des Infinity-Canvas-0.4.5-Projekts.
