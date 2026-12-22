@@ -23,7 +23,7 @@ Die folgenden GitHub-Pull-Requests sind bei der Bestandsaufnahme offen und als E
 
 | PR | Inhalt | beobachteter Stand | Integrationsgrenze |
 |---|---|---|---|
-| #293 | Cognitive Lab + generischer Condition Quest | 29 neue Condition-Quest-Assertions und lokaler 5-Tab-GUI-Smoke-Test erfolgreich; GitHub-Action-Lauf für neue Erweiterung läuft/steht zur Bestätigung aus | Condition DSL, gewichtete Regeln, Sudoku-Adapter, Undo, Zeitlimit und lokaler Highscore; Nutzer hatte die ursprüngliche GUI am 22.12. als funktionierend bestätigt, neuer 5. Tab noch separat zu prüfen |
+| #293 | Cognitive Lab + generischer Condition Quest | 29 neue Condition-Quest-Assertions und lokaler 5-Tab-GUI-Smoke-Test erfolgreich; GitHub Actions Run #51093395790 erfolgreich (Core-Selbsttests, Condition Quest und GUI-Smoke-Test) | Condition DSL, gewichtete Regeln, Sudoku-Adapter, Undo, Zeitlimit und lokaler Highscore; Nutzer hatte die ursprüngliche GUI am 22.12. als funktionierend bestätigt, neuer 5. Tab noch separat zu prüfen |
 | #290 | Existence Loop / Entscheidungsdiagnostik | GitHub Actions erfolgreich | eigenständiger Referenzkern, kein allgemeines Bewusstseinsmodell |
 | #289 | Strategische Operationen für Infinity Canvas | Sparse-Checkout-Fix angewendet; GitHub Actions Run #51078451683 erfolgreich: Checkout, Java-17-Setup, strenge Kompilierung und deterministische Taktiktests | gestapelt auf #288; Tests grün, Live-Integration bleibt separat zu prüfen |
 | #288 | Turm-Feuerkontrolle und Combat-Quests | GitHub Actions erfolgreich | isolierter Referenzkern und HTML-Lab; nicht live verdrahtet |
