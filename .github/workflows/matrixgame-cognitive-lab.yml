@@ -15,9 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows
+            matrixgame-cognitive-lab
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
       - name: Run dependency-free self-tests
         run: bash matrixgame-cognitive-lab/test.sh
+      - name: Run headless Swing GUI smoke test
+        run: bash matrixgame-cognitive-lab/test-gui.sh
