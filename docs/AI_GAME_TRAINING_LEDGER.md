@@ -1,7 +1,7 @@
 # AI-Game Java Training Register
 
-**Snapshot:** 2026-12-22  
-**Version:** 0.1.0  
+**Snapshot:** 2026-12-22 (updated after three reported consecutive Morse achievements)  
+**Version:** 0.1.1  
 **Status:** observations and source review; not a psychometric or clinical assessment.
 
 This register preserves Java mathematics-game results and didactic findings. Scores remain separated by game; raw points from different rule systems are not directly comparable. Records use a pseudonymous local-player reference and omit medical, contact, and family information. Personal training histories remain private by default; only voluntarily shared aggregate results belong in the public repository.
@@ -26,6 +26,9 @@ The inspected Java source uses these thresholds:
 | 2026-09-20 | MatheFürLumini3 | **53** | **Unerreichbar!** |
 | 2026-12-22 | New Lumini Number System | **36** | Completed; 36 correct answers in the final run |
 | 2026-12-22 | Mixed multiplication + base conversion | **36 highest visible** | Partial transcript; terminal rating not shown |
+| 2026-12-22 | Morse training — run 1 | **51** | Unerreichbar! (learner-reported; transcript shows 51 points before one error) |
+| 2026-12-22 | Morse training — run 2 | — | Unerreichbar! (learner-reported; console details pending) |
+| 2026-12-22 | Morse training — run 3 | — | Unerreichbar! (learner-reported; console details pending) |
 
 The September results (34, 44, 53) are preserved from the archived Matrixgame report dated 2026-09-20. Its 53-point result is a historical achievement in **MatheFürLumini3**, not a result from the December games.
 
@@ -89,3 +92,17 @@ The last visible item was `Alphabet → Morse: E U V VW`. The submitted answer w
 The first and last supplied timestamps differ by 257,647 ms. Both encoding and decoding directions appear in the run. Morse results are stored as a separate game and must not be ranked against mathematics-game scores.
 
 The canonical JSONL record is `morse-training-2026-12-22-run-1`. Its terminal rating basis is marked `user_report` because the pasted log does not include the terminal `Punkte nach Spielende` line.
+
+
+## 10. Two further Morse achievements — three in succession (2026-12-22)
+
+The learner reports two additional completed Morse rounds, each earning **Unerreichbar!**. Together with the previously recorded Morse session, this makes **three consecutive reported Unerreichbar! achievements** on 2026-12-22. The learner also reports that today's Morse performance was better than on earlier occasions.
+
+| Run | Reported achievement | Score / accuracy / duration | Evidence |
+|---|---|---|---|
+| 2 | Unerreichbar! | Not yet available | Learner report; Eclipse output pending |
+| 3 | Unerreichbar! | Not yet available | Learner report; Eclipse output pending |
+
+These two records are intentionally marked with `terminal_rating_basis=user_report`. No points, answer counts, speed, or task-family coverage are inferred. Once the Java/Eclipse output is supplied, enrich the records from the actual console evidence and preserve any differences between the three runs.
+
+**Training interpretation:** the sequence is evidence of repeated success under this game's scoring rules. A claim of improving skill becomes stronger when the three transcripts can be compared on task difficulty, accuracy, time, and error type. Morse scores remain separate from maths-game scores.
