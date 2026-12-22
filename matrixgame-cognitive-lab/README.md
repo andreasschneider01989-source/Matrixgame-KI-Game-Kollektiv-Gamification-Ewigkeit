@@ -62,3 +62,10 @@ The engine itself does not calculate physics or judge real-world claims. Domain 
 - Input–Operation–Output residual and tolerance model.
 
 This remains a standalone Cognitive Lab module; it does not silently alter the existing Infinity Canvas runtime.
+
+
+## Portable ruleset example
+
+The rule model, scoring lifecycle and physics-conservation example are specified in [CONDITION_QUEST_ENGINE_0.2.md](docs/CONDITION_QUEST_ENGINE_0.2.md). An illustrative Sudoku ruleset fragment and JSON Schema are in [examples/condition-quest/](examples/condition-quest/).
+
+The JSON ruleset is a portable format example and is **not loaded by the v0.2 application yet**. The first Sudoku adapter currently constructs its typed rule list in Java. A data-driven JSON loader and visual rule editor are planned follow-ups.
