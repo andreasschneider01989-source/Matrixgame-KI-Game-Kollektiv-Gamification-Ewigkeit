@@ -179,3 +179,11 @@ For each later session append:
 - Marked the mixed transcript as partial and the runtime class mapping as probable, not proven. The uploaded project snapshot lacks `MatheFuerInformatiker.class` and its visible source score increments do not yet reconcile with the transcript.
 - Validated the five JSONL records against the new JSON Schema locally; 0 schema errors. No Java source was changed or compiled in this documentation/data slice.
 - The existing P0/P1 implementation and PR priority stack remains unchanged. Next independent step: capture a complete mixed-game run and verify the exact runtime class, scoring increments, and terminal achievement output before changing gameplay.
+
+
+### 2026-12-22 — Morse training result added
+
+- Added a separate Morse-code session to the Java learning register: 51 correct responses were visible before one subsequent incorrect response; the learner reports the `Unerreichbar!` achievement.
+- Captured both Alphabet → Morse and Morse → Alphabet task families, a 257,647 ms wall-clock interval, and the final omitted `VW` group.
+- Extended the JSON Schema with elapsed time, terminal-rating provenance, and structured final-item error data. Updated JSONL and CSV exports.
+- The terminal rating is explicitly marked user-reported because the pasted transcript omits the final score-summary line. Morse and mathematics scores remain separate.
