@@ -25,7 +25,7 @@ Die folgenden GitHub-Pull-Requests sind bei der Bestandsaufnahme offen und als E
 |---|---|---|---|
 | #293 | Cognitive Lab: Boolean, Gleichungen, Sudoku, I/O | lokale Java-Tests 18/18 + Swing-Smoke-Test erfolgreich; GitHub Actions nach Sparse-Checkout-Fix erfolgreich | Swing-GUI v0.1.1 jetzt im PR; echter Windows-Fensterstart bleibt Nutzerprüfung |
 | #290 | Existence Loop / Entscheidungsdiagnostik | GitHub Actions erfolgreich | eigenständiger Referenzkern, kein allgemeines Bewusstseinsmodell |
-| #289 | Strategische Operationen für Infinity Canvas | letzter Lauf scheiterte beim Checkout an langen Legacy-Dateinamen; Java-Tests wurden übersprungen; Sparse-Checkout-Korrektur soeben eingereicht, neuer Lauf noch nicht sichtbar | gestapelt auf #288; echten Java-Testlauf nach Workflow-Fix abwarten |
+| #289 | Strategische Operationen für Infinity Canvas | Sparse-Checkout-Fix angewendet; GitHub Actions Run #51078451683 erfolgreich: Checkout, Java-17-Setup, strenge Kompilierung und deterministische Taktiktests | gestapelt auf #288; Tests grün, Live-Integration bleibt separat zu prüfen |
 | #288 | Turm-Feuerkontrolle und Combat-Quests | GitHub Actions erfolgreich | isolierter Referenzkern und HTML-Lab; nicht live verdrahtet |
 | #286 | Zerstörbare Gebäude / Bauplätze | 78 Assertions, CI erfolgreich laut PR-Nachweis | gestapelt auf Round-Body-Physik; nicht live verdrahtet |
 | #278 | Startskript für Collision Viewer | PR offen | startet lokalen read-only HTML-Viewer; keine Live-Simulation |
