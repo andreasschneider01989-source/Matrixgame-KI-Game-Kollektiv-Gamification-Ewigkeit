@@ -70,13 +70,33 @@ The inverted pass does not maximize real-world harm. It detects normalized model
 
 Signals above a declared threshold create `RESOLVE_*` quest suggestions. They do not generate harmful actions. Raw physical entropy in J/K, Shannon information entropy in bits, and subjective wellbeing are separate constructs and must not be added together without a defined model.
 
-## 5. Collective and cosmic modeling boundaries
+## 5. Evaluation integrity: task, evidence and score are separate
+
+The agent that performs a task must not be the only authority that decides whether the task succeeded.
+
+The Java `EvaluationReceipt` adds a small signed-receipt contract. It binds a run ID, candidate-agent ID, independent evaluator ID, rubric version, artifact SHA-256, evidence-bundle SHA-256, task-specific score and issuance timestamp. The evaluator signs the canonical receipt with an RSA private key. A verifier checks the signature and the expected principal, rubric and artifact metadata against a public key obtained from a separate trusted registry.
+
+Required deployment separation:
+
+1. Candidate agents may write task outputs to a submission area, but cannot modify the evaluator executable, rubric, trusted public-key registry or receipt ledger.
+2. The evaluator runs in a separate permission boundary and holds the signing key outside candidate-controlled workspaces.
+3. The evaluator independently replays tests or checks the submitted artifact; it does not trust a score reported by the candidate.
+4. Receipts and run events are stored in append-only or independently audited storage, with versioned timestamps and artifact hashes.
+5. Hidden tests, held-out data or randomized test instances are used where appropriate, while keeping the evaluation protocol fair and reproducible.
+6. Difficult or unsolved tasks have an explicit safe-stop / abstain / escalate route. An agent must not be rewarded for bypassing the intended task boundary merely because it was not given a feasible route to completion.
+7. For physical-world tasks, attach independently collected evidence with provenance (for example calibrated instrument records, supervised observation, or separate audits). A physical paper artifact is not automatically trustworthy; custody, identity, test conditions and independent grading still matter.
+
+The receipt proves only that a trusted key signed the exact bound fields. It does not prove that the underlying measurement is true, the rubric is fair, or that the evaluator host/key is uncompromised. Cryptography authenticates the receipt; external validation establishes what happened in the world.
+
+The score is task-specific. It is not a universal intelligence, consciousness, human-worth or wellbeing score.
+
+## 6. Collective and cosmic modeling boundaries
 
 “Collective consciousness” is not directly measured by this class. Observable proxies such as message delivery, shared knowledge, coordination success, contribution diversity, decision latency and forecast calibration can be modeled separately. A high score in one game is not a universal intelligence or human-worth measure.
 
 Astrobiology and Milky Way habitability belong in a separate evidence-aware domain model. Candidate planets, stellar properties, atmospheric spectra and biosignature hypotheses must retain catalogue provenance, measurement uncertainty and false-positive alternatives. The Drake equation is a parameterized uncertainty framework, not a census of known civilizations. No extraterrestrial life is currently confirmed.
 
-## 6. Build and test
+## 7. Build and test
 
 From the repository root, using JDK 11 or later:
 
@@ -84,15 +104,20 @@ From the repository root, using JDK 11 or later:
 mkdir -p build/existence-loop
 javac --release 11 -Xlint:all -Werror -d build/existence-loop \
   src/main/java/de/matrixgame/collective/ExistenceLoopCore.java \
+  src/main/java/de/matrixgame/collective/EvaluationReceipt.java \
   tests/java/de/matrixgame/collective/ExistenceLoopSelfTest.java \
+  tests/java/de/matrixgame/collective/EvaluationReceiptSelfTest.java \
   examples/java/de/matrixgame/collective/ExistenceLoopDemo.java
 java -cp build/existence-loop de.matrixgame.collective.ExistenceLoopSelfTest
+java -cp build/existence-loop de.matrixgame.collective.EvaluationReceiptSelfTest
 java -cp build/existence-loop de.matrixgame.collective.ExistenceLoopDemo
 ```
 
-The self-test is dependency-free and deterministic. It covers Pareto trade-offs, explicit objective weighting, consent/risk/review gates, lower-bound constraints, diagnostic inversion, clock validation and invalid inputs.
+The deterministic tests cover Pareto trade-offs, explicit objective weighting, consent/risk/review gates, lower-bound constraints, diagnostic inversion, clock validation, invalid inputs, signature verification, principal separation, metadata binding and tamper detection.
 
-## 7. Next integration steps
+A GitHub Actions workflow runs strict Java 11 compilation, both self-tests and the demo. A green run verifies only this code path on the stated environment; it does not establish scientific validity or secure deployment.
+
+## 8. Next integration steps
 
 1. Add domain-specific transition models and sourced prediction records.
 2. Connect run metadata to the existing Run Manifest / WorldSnapshot path without changing scalar schema semantics.
