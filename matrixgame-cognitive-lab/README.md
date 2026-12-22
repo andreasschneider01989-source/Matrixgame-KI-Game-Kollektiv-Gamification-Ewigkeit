@@ -1,36 +1,64 @@
-# Matrixgame Cognitive Lab v0.1.1
+# Matrixgame Cognitive Lab v0.2 — Condition Quest
 
-A standalone Java 17+ learning module for Boolean logic, linear systems, Sudoku, and evidence-aware Input–Operation–Output experiments. No external dependencies.
+Standalone Java 17+ learning application. No external runtime dependencies.
 
-## Visible desktop GUI
+## Start the desktop app
 
-- Windows: double-click `run-gui.bat` to compile the sources and open the Swing window.
-- Windows JAR: run `build-gui-jar.bat`, then open `dist/matrixgame-cognitive-lab-gui-0.1.1.jar` on a desktop with Java 17+.
-- POSIX: `./run-gui.sh` or `./build-gui-jar.sh`.
-- Headless component smoke test: `test-gui.bat` on Windows or `./test-gui.sh` on Linux/macOS.
-- Existing CLI training loop remains available: `run.bat` / `./run.sh`.
+- Windows: double-click \`run-gui.bat\` to compile the source and open the Swing window.
+- Build a runnable JAR: double-click \`build-gui-jar.bat\`, then run \`dist/matrixgame-cognitive-lab-gui-0.2.0.jar\`.
+- Linux/macOS: \`./run-gui.sh\` or \`./build-gui-jar.sh\`.
+- Headless build and tests: \`./test-gui.sh\` (Windows: \`test-gui.bat\`).
 
-The Swing interface has four tabs:
-1. Sudoku: editable 9×9 grid, validation, MRV/backtracking solve, and uniqueness signal.
-2. Boolean logic: interactive three-variable expression and all eight truth-table rows.
-3. Linear systems: unique solution, underdetermined 3-equation/4-variable system, and contradiction examples.
-4. I/O forecast: editable input, model factor, observation and tolerance; shows residual and pass/fail.
+The desktop app has five tabs: Sudoku, Boolean Logic, Linear Systems, I/O Forecast, and **Condition Quest**.
 
-## Core modules
+## Condition Quest — generic rule-based gamification
 
-- `BooleanLogicTask`: Boolean expressions and exhaustive truth-table equivalence checks.
-- `LinearSystemSolver`: Gauss-Jordan elimination with partial pivoting; distinguishes UNIQUE, INFINITE and NONE, and returns a particular solution plus nullspace basis.
-- `SudokuSolver`: 9x9 constraint solver using candidate filtering, Minimum Remaining Values (MRV), and backtracking. Counts solutions up to two.
-- `ExperimentRecord`: compares prediction and observation using a residual and predefined tolerance; writes append-only JSONL.
-- `TrainingSession`: attempts, correct answers, accuracy, points, and elapsed time. Speed is measured but not rewarded.
+The new engine separates three concerns:
 
-## Important boundaries
+1. **Game adapter:** turns a game's current state into an immutable \`GameSnapshot\` of typed facts (Boolean, numeric or text).
+2. **Condition rules:** compose predicates with \`ALL\`, \`ANY\`, \`NOT\`, comparisons and existence checks. Each rule has a signed point value, severity, a fundamental-constraint flag, a trigger policy and a session cap.
+3. **Scoring session:** evaluates state transitions, writes an event ledger, applies a time limit and supports exact Undo. The timer never moves backwards when an action is undone.
 
-- Three consistent independent equations in four variables can leave one or more free parameters; this is a family of solutions, not a solver failure.
-- The I/O values in the GUI are synthetic teaching examples, not real measurements.
-- A passing software test confirms code behaviour against its tests; it does not prove a scientific model true.
-- Swing is a visible desktop interface, not a browser Canvas and not yet an Infinity Canvas integration.
-- Domain-specific scientific models require their own units, assumptions, data provenance, validity range and empirical validation.
-- Do not store private user context in public code or experiment logs.
+Supported trigger policies:
 
-This module remains a stand-alone prototype. A later adapter can map Input/Observation → Solver/Operation → Result/Output → Feedback → Learn without silently changing existing Matrixgame core classes.
+- \`RISING_EDGE\`: points are applied when a condition changes from false to true. A maximum activation count prevents reward farming.
+- \`COUNT_INCREASE\`: points are applied per integer increase in a named counter, up to a configured cap. This supports events such as collecting items or increasing a measurable progress counter.
+
+### Sudoku scoring example
+
+- +1 for each correctly placed number (once per cell per session).
+- +4 for each correctly solved row.
+- +4 for each correctly solved column.
+- +5 for each correctly solved 3×3 box.
+- +30 for a fully correct Sudoku.
+- −2 for an incorrect entry.
+- −3 for each duplicate pair in a row or column.
+- −4 for each duplicate pair in a 3×3 box.
+
+The first playable round is five minutes. It includes a move selector, score and countdown, an event ledger, Undo and a local high-score save. Undo restores the previous board, score and rule ledger exactly; the clock continues. High scores are written only to \`~/.matrixgame/condition-quest-highscores.jsonl\` and are never uploaded automatically.
+
+The Sudoku adapter uses the known solution to distinguish correct placements from merely filled cells. That is acceptable for this training prototype; a competitive hidden-solution mode would need separate trusted validation.
+
+## Reuse in other simulations
+
+The same API can score any state facts exposed by an adapter. For example:
+
+- Physics: \`physics.massResidualAbs <= tolerance\` and \`physics.energyResidualAbs <= tolerance\` are hard/fundamental quality gates. The included preset subtracts large penalties when residuals exceed explicit tolerances.
+- Strategy: \`supplySecure == true\`, \`objectiveCaptured == true\`, \`friendlyFire == false\`.
+- Resource management: increase of \`recycledMass\`, \`energyEfficiency\`, or \`habitatCoverage\`.
+- Logic and statement lists: combine required and forbidden Boolean predicates with \`ALL\`, \`ANY\`, and \`NOT\`.
+
+The engine itself does not calculate physics or judge real-world claims. Domain adapters must supply correctly defined facts, units, tolerances and evidence. A passing software test only checks code against the declared rules.
+
+## Tests
+
+\`ConditionQuestSelfTest\` exercises condition composition, edge-trigger anti-farming, capped counter rewards, exact Undo, monotonic timer, expiry, Sudoku reward/penalty accounting, fundamental physics conservation penalties and local JSONL high-score writing. The Swing component smoke test verifies the five-tab UI can be constructed without a display server.
+
+## Existing algorithms retained
+
+- Boolean expression and truth-table work.
+- Gaussian elimination with partial pivoting: UNIQUE / INFINITE / NONE.
+- Sudoku MRV/backtracking solver.
+- Input–Operation–Output residual and tolerance model.
+
+This remains a standalone Cognitive Lab module; it does not silently alter the existing Infinity Canvas runtime.
