@@ -1,7 +1,7 @@
 # AI-Game Java Training Register
 
 **Snapshot:** 2026-12-22 (updated after three reported consecutive Morse achievements)  
-**Version:** 0.1.1  
+**Version:** 0.1.2  
 **Status:** observations and source review; not a psychometric or clinical assessment.
 
 This register preserves Java mathematics-game results and didactic findings. Scores remain separated by game; raw points from different rule systems are not directly comparable. Records use a pseudonymous local-player reference and omit medical, contact, and family information. Personal training histories remain private by default; only voluntarily shared aggregate results belong in the public repository.
@@ -27,8 +27,8 @@ The inspected Java source uses these thresholds:
 | 2026-12-22 | New Lumini Number System | **36** | Completed; 36 correct answers in the final run |
 | 2026-12-22 | Mixed multiplication + base conversion | **36 highest visible** | Partial transcript; terminal rating not shown |
 | 2026-12-22 | Morse training — run 1 | **51** | Unerreichbar! (learner-reported; transcript shows 51 points before one error) |
-| 2026-12-22 | Morse training — run 2 | — | Unerreichbar! (learner-reported; console details pending) |
-| 2026-12-22 | Morse training — run 3 | — | Unerreichbar! (learner-reported; console details pending) |
+| 2026-12-22 | Morse training — run 2 | **55** | Unerreichbar! (55 correct, 1 subsequent error; 4:36.682) |
+| 2026-12-22 | Morse training — run 3 | **56** | Unerreichbar! (56 correct, 1 subsequent error; 4:02.015) |
 
 The September results (34, 44, 53) are preserved from the archived Matrixgame report dated 2026-09-20. Its 53-point result is a historical achievement in **MatheFürLumini3**, not a result from the December games.
 
@@ -96,13 +96,21 @@ The canonical JSONL record is `morse-training-2026-12-22-run-1`. Its terminal ra
 
 ## 10. Two further Morse achievements — three in succession (2026-12-22)
 
-The learner reports two additional completed Morse rounds, each earning **Unerreichbar!**. Together with the previously recorded Morse session, this makes **three consecutive reported Unerreichbar! achievements** on 2026-12-22. The learner also reports that today's Morse performance was better than on earlier occasions.
+The learner supplied the Eclipse output for two additional completed Morse rounds. Together with the previously recorded run, this establishes **three consecutive runs above the inspected 50-point threshold** and three learner-reported `Unerreichbar!` awards on 2026-12-22.
 
-| Run | Reported achievement | Score / accuracy / duration | Evidence |
-|---|---|---|---|
-| 2 | Unerreichbar! | Not yet available | Learner report; Eclipse output pending |
-| 3 | Unerreichbar! | Not yet available | Learner report; Eclipse output pending |
+| Run | Score reached | Correct | Subsequent incorrect | Response accuracy* | Timestamp interval | Evidence |
+|---|---:|---:|---:|---:|---:|---|
+| 1 | 51 | 51 | 1 | 98.08% | 4:17.647 | Earlier Eclipse transcript |
+| 2 | **55** | **55** | 1 | **98.21%** | **4:36.682** | New Eclipse transcript |
+| 3 | **56** | **56** | 1 | **98.25%** | **4:02.015** | New Eclipse transcript |
 
-These two records are intentionally marked with `terminal_rating_basis=user_report`. No points, answer counts, speed, or task-family coverage are inferred. Once the Java/Eclipse output is supplied, enrich the records from the actual console evidence and preserve any differences between the three runs.
+*Response accuracy is calculated as correct divided by all explicitly shown scored responses (correct plus the final incorrect response). It is not a psychometric measure. Durations are the difference between the first and last supplied event timestamps, not necessarily total wall-clock session duration if the log omits pauses or setup.
 
-**Training interpretation:** the sequence is evidence of repeated success under this game's scoring rules. A claim of improving skill becomes stronger when the three transcripts can be compared on task difficulty, accuracy, time, and error type. Morse scores remain separate from maths-game scores.
+### Error review
+
+- **Run 2:** final prompt `Morse → Alphabet: -..- - / . - ...-`; submitted `x etv`; expected `XT ETV`. The decoded `T` in the first group was omitted. Record this as an omitted symbol in a multi-character decoded group.
+- **Run 3:** final prompt `Morse → Alphabet: - ..-- ...-`; submitted `tqs`; expected `TÜV`. The first letter was correct; the mappings for `..--` (Ü) and `...-` (V) were incorrect in the submitted result. Record this as a multi-symbol decoding mismatch; one item alone does not establish a general knowledge gap.
+
+The terminal `Punkte nach Spielende` line is not included in the pasted output. The console evidence does, however, show scores of 55 and 56 before the respective final wrong responses, both above the inspected 50-point threshold. The learner reports receiving `Unerreichbar!`; terminal rating basis therefore remains `user_report`, while the score threshold is transcript-supported.
+
+**Training interpretation:** run 3 reached one more point in a shorter timestamp interval than run 2. Response accuracy also rose slightly across the three observed runs. This is a positive short-series signal, not proof of durable learning or generalised skill improvement; compare task mix and later retention before drawing a stronger conclusion. Morse scores remain separate from maths-game scores.
