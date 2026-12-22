@@ -2,25 +2,125 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Matrixgame Java Learning Session Record",
   "type": "object",
-  "required": ["record_id", "recorded_on", "game_id", "completion_status", "evidence_status"],
+  "required": [
+    "record_id",
+    "recorded_on",
+    "game_id",
+    "completion_status",
+    "evidence_status"
+  ],
   "properties": {
-    "record_id": {"type": "string", "minLength": 1},
-    "recorded_on": {"type": "string", "format": "date"},
-    "game_id": {"type": "string", "minLength": 1},
-    "game_title": {"type": "string"},
-    "score_points": {"type": "number", "minimum": 0},
-    "highest_visible_score_points": {"type": "number", "minimum": 0},
-    "rating": {"type": ["string", "null"]},
-    "completion_status": {"enum": ["completed", "partial_transcript", "in_progress", "unknown"]},
-    "correct_answers_observed": {"type": "integer", "minimum": 0},
-    "incorrect_answers_observed": {"type": "integer", "minimum": 0},
-    "correct_multiplication_answers_observed": {"type": "integer", "minimum": 0},
-    "incorrect_multiplication_answers_observed": {"type": "integer", "minimum": 0},
-    "question_families": {"type": "array", "items": {"type": "string"}},
-    "evidence_status": {"enum": ["chat_transcript", "archived_report", "project_source", "chat_transcript_plus_uploaded_project_source"]},
-    "evidence_ref": {"type": "string"},
-    "source_match_confidence": {"type": "string"},
-    "notes": {"type": "string"}
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recorded_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "game_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "game_title": {
+      "type": "string"
+    },
+    "score_points": {
+      "type": "number",
+      "minimum": 0
+    },
+    "highest_visible_score_points": {
+      "type": "number",
+      "minimum": 0
+    },
+    "rating": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "completion_status": {
+      "enum": [
+        "completed",
+        "partial_transcript",
+        "in_progress",
+        "unknown"
+      ]
+    },
+    "correct_answers_observed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "incorrect_answers_observed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correct_multiplication_answers_observed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "incorrect_multiplication_answers_observed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "question_families": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_status": {
+      "enum": [
+        "chat_transcript",
+        "archived_report",
+        "project_source",
+        "chat_transcript_plus_uploaded_project_source"
+      ]
+    },
+    "evidence_ref": {
+      "type": "string"
+    },
+    "source_match_confidence": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "elapsed_wall_time_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "terminal_rating_basis": {
+      "enum": [
+        "console_output",
+        "user_report",
+        "not_observed"
+      ]
+    },
+    "last_item_error": {
+      "type": "object",
+      "required": [
+        "prompt",
+        "submitted_answer",
+        "expected_answer",
+        "error_class"
+      ],
+      "properties": {
+        "prompt": {
+          "type": "string"
+        },
+        "submitted_answer": {
+          "type": "string"
+        },
+        "expected_answer": {
+          "type": "string"
+        },
+        "error_class": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
   },
   "additionalProperties": false
 }
