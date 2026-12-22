@@ -23,7 +23,7 @@ Die folgenden GitHub-Pull-Requests sind bei der Bestandsaufnahme offen und als E
 
 | PR | Inhalt | beobachteter Stand | Integrationsgrenze |
 |---|---|---|---|
-| #293 | Cognitive Lab: Boolean, Gleichungen, Sudoku, I/O | lokale Java-Tests 18/18 + Swing-Smoke-Test erfolgreich; GitHub Actions nach Sparse-Checkout-Fix erfolgreich | Swing-GUI v0.1.1 jetzt im PR; echter Windows-Fensterstart bleibt Nutzerprüfung |
+| #293 | Cognitive Lab + generischer Condition Quest | 29 neue Condition-Quest-Assertions und lokaler 5-Tab-GUI-Smoke-Test erfolgreich; GitHub-Action-Lauf für neue Erweiterung läuft/steht zur Bestätigung aus | Condition DSL, gewichtete Regeln, Sudoku-Adapter, Undo, Zeitlimit und lokaler Highscore; Nutzer hatte die ursprüngliche GUI am 22.12. als funktionierend bestätigt, neuer 5. Tab noch separat zu prüfen |
 | #290 | Existence Loop / Entscheidungsdiagnostik | GitHub Actions erfolgreich | eigenständiger Referenzkern, kein allgemeines Bewusstseinsmodell |
 | #289 | Strategische Operationen für Infinity Canvas | Sparse-Checkout-Fix angewendet; GitHub Actions Run #51078451683 erfolgreich: Checkout, Java-17-Setup, strenge Kompilierung und deterministische Taktiktests | gestapelt auf #288; Tests grün, Live-Integration bleibt separat zu prüfen |
 | #288 | Turm-Feuerkontrolle und Combat-Quests | GitHub Actions erfolgreich | isolierter Referenzkern und HTML-Lab; nicht live verdrahtet |
@@ -82,7 +82,8 @@ Kalenderfenster sind vorläufige Zielkorridore. Sie berücksichtigen, dass um We
 | Arbeitspaket | Zeitraum (Ziel) | Aufwand (PERT-Band) | Abhängigkeit | Ergebnis / Definition of Done |
 |---|---|---:|---|---|
 | W0 — Wohn- und Lebensbasis privat aktualisieren | 22.–28.12. | 0,5–1,5 h | keine | aktuelle Wohn-/Haushaltsdaten, wiederkehrende Kosten, Fristen und offene Rückmeldungen privat verifiziert; keine privaten Angaben im öffentlichen Repo |
-| W1 — Cognitive Lab GUI | 22.–27.12. | 2–4 h | PR #293 | vier GUI-Module; Windows-Startanleitung; Build- und Headless-Smoke-Test; mindestens eine echte Desktop-Sichtprüfung durch Nutzer |
+| W1 — Cognitive Lab GUI | 22.–27.12. | 2–4 h | PR #293 | fünf GUI-Tabs einschließlich Condition Quest; Windows-Startanleitung; Build- und Headless-Smoke-Test; neuer Condition-Quest-Tab separat am Desktop geprüft |
+| W1Q — Condition Quest Engine und Sudoku-Adapter | 22.–29.12. | 3–5 h | W1, PR #293 | generische Condition DSL; RISING_EDGE und COUNT_INCREASE; positive/negative Punkte; Schweregrad und Fundamental-Gates; Zeitlimit; Undo mit monotonic clock; 29 Assertions und Highscore-JSONL |
 | W2 — Collision Viewer starten und dokumentieren | 27.12.–03.01. | 1–2 h | PR #277/#278 | Batch-Start auf Windows; Viewer lädt Snapshot; JSON und Canvas-Ansicht verifiziert; read-only Grenze klar |
 | W3 — Infinity-Canvas Integrationsvertrag | 04.–10.01. | 3–6 h | W2, Mistral-Patch-Review | WorldSnapshot/Event-Adapter entworfen; kein doppelter Collision-Solver; Feature-Flag und reproduzierbarer Vergleichslauf |
 | W4 — KI-Taktik und Kampf-Szenarien | 11.–17.01. | 3–6 h | W3; PR #288/#289 | Seeded Tests für Bewegung, Zielauswahl, Feuerkontrolle, Kollision und Stalemate; #289-CI-Fehler geklärt |
@@ -101,6 +102,7 @@ gantt
     W0 Privat aktualisieren :w0, 2026-12-22, 7d
     section Sichtbare Demonstratoren
     W1 Cognitive Lab GUI :w1, 2026-12-22, 6d
+    W1Q Condition Quest Engine :w1q, 2026-12-22, 8d
     W2 Collision Viewer :w2, 2026-12-27, 7d
     section Infinity Canvas
     W3 Snapshot/Event Adapter :w3, 2027-01-04, 7d
@@ -195,8 +197,8 @@ Eine gemeinsame Software-Architektur kann Daten und Ereignisse zwischen Modulen 
 1. Cognitive Lab GUI als eigene, getestete Ergänzung zu PR #293 reviewen.
 2. Unter Windows tatsächlich starten und bestätigen, dass das Fenster sichtbar und bedienbar ist.
 3. Den Collision Viewer mit dem richtigen Batchskript starten, nicht nur das Snapshot-JAR doppelklicken.
-4. Mistrals Änderungen zunächst als Diff/Branch prüfen und mit den offenen Matrixgame-PRs abgleichen.
-5. Aus einem echten Projektlauf die erste Forecast-vs-Actual-Zeile für den Goal Planner erzeugen.
+5. Mistrals Änderungen zunächst als Diff/Branch prüfen und mit den offenen Matrixgame-PRs abgleichen.
+6. Aus einem echten Projektlauf die erste Forecast-vs-Actual-Zeile für den Goal Planner erzeugen.
 
 ---
 
