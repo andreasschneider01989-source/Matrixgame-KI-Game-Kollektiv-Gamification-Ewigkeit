@@ -21,6 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The repository contains legacy root-level filenames that exceed
+          # common filesystem component limits. This job only needs these
+          # dedicated source/test/demo trees, so checkout is deliberately sparse.
+          sparse-checkout: |
+            /src/main/java/de/matrixgame/collective/
+            /tests/java/de/matrixgame/collective/
+            /examples/java/de/matrixgame/collective/
+          sparse-checkout-cone-mode: false
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
