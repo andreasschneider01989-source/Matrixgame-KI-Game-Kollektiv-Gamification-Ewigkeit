@@ -171,6 +171,14 @@ For each later session append:
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
 
+### 2026-12-21 — Infinity Canvas 0.4.5 learning quests (user-directed slice)
+
+- Updated `matrixgame-core/infinity-canvas/0.4.4/MatrixgameInfinityCanvas.java` to version 0.4.5 with three observable learning quests, XP/levels, session best score, Elo against reference 1200, `H` hints, JSONL progression and headless `--player` autoplay.
+- Added `Run.bat` and `Test.bat`; updated the Infinity Canvas `README.md` and `PROTOKOLL.md`.
+- Tests: `Test.bat` passed 30/30. Headless seed 42042, 1500 ticks: 200 valid JSONL entries (151 with progression), maximum mass drift about 8.14e-9 and energy drift about 1.38e-8; demo reached 2/3 quests and 60 XP.
+- Remaining: manual Swing GUI playtest, persistent best score/Elo, 22 legacy Maven simulator compile errors, and Python `pytest` availability. No commit, push, merge, deployment or external publication was performed.
+- Next: user chooses a GUI playtest or the next P0/P1 PR task; this user-directed gamification slice does not replace the existing PR ancestry.
+
 ### 2026-12-22 — MatrixGameDemo V2 (Java) als Draft-PR (user-directed upload)
 
 - Date and completed issue/PR: kein Issue; Draft-PR „MatrixGameDemo V2 (Java Swing 3D)" auf Branch `feature/matrixgame-demo-v2`.
