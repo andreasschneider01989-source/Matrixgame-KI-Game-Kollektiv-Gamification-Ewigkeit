@@ -90,6 +90,28 @@ Kalenderfenster sind vorläufige Zielkorridore. Sie berücksichtigen, dass um We
 | W6 — Portfolio und Bewerbungsunterlagen | 25.–31.01. | 3–5 h | W1–W5 | 2–3 präsentierbare Demos, kurze technische Fallstudien, nachvollziehbare persönliche Beitragsliste und zielgerichtete Bewerbungsfassung |
 | W7 — Domänenspezifische Wissenschaftsadapter | ab Februar | 6–12 h je Adapter | W5, Daten/Quellen | zunächst ein enges Beispiel (z. B. Enzymkinetik oder Populationsmodell); Einheiten, Datenprovenienz, Gültigkeitsbereich und Benchmarks |
 
+### Zeitachsen-Ansicht
+
+```mermaid
+gantt
+    title Matrixgame Portfolio — vorläufiger Arbeitsplan
+    dateFormat YYYY-MM-DD
+    axisFormat %d.%m.
+    section Lebensbasis
+    W0 Privat aktualisieren :w0, 2026-12-22, 7d
+    section Sichtbare Demonstratoren
+    W1 Cognitive Lab GUI :w1, 2026-12-22, 6d
+    W2 Collision Viewer :w2, 2026-12-27, 7d
+    section Infinity Canvas
+    W3 Snapshot/Event Adapter :w3, 2027-01-04, 7d
+    W4 Taktik und Kampf-Validierung :w4, 2027-01-11, 7d
+    section Planung und Portfolio
+    W5 Goal & Evidence Planner :w5, 2027-01-18, 7d
+    W6 Portfolio und Bewerbungen :w6, 2027-01-25, 7d
+    section Forschung
+    W7 Erster Wissenschaftsadapter :w7, 2027-02-01, 14d
+```
+
 ### Iterationsregel
 
 Nach jeder Arbeitsphase werden tatsächliche Zeit, unerwartete Hindernisse, Tests, Nutzerfeedback und nächste Abhängigkeiten aktualisiert. Nicht abgeschlossene Arbeit wird nicht als Misserfolg gewertet; sie wird mit neuem Umfang und neuer Prognose versehen. Wichtiger als Aktivitätsmenge ist ein reproduzierbares, vorzeigbares Ergebnis.
