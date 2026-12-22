@@ -19,6 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Legacy root-level filenames exceed Linux filesystem limits.
+          # This job only needs the isolated tactical source and test trees.
+          sparse-checkout: |
+            /src/matrixgame/tactics/
+            /tests/matrixgame/tactics/
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
