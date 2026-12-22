@@ -134,6 +134,16 @@ Der Einkommenspfad wird nicht auf einen einzelnen Traumjob verengt:
 
 Jede Stelle wird als `OPEN_VERIFIED`, `UNVERIFIED` oder `CLOSED` eingestuft, mit Prüfdatum und Arbeitgeber-URL. Eine Jobbörsenanzeige allein ist noch kein Beleg, dass der Arbeitgeber Bewerbungen annimmt.
 
+### Marktprüfung am 22.12.2026 (Arbeitgeberseiten direkt geprüft)
+
+| Rolle | Status / Ort | beobachtete Anforderungen | Einordnung |
+|---|---|---|---|
+| Telespazio Germany — IT Support Specialist (L1/L2) | Arbeitgeberboard: offen; Darmstadt, Europahaus; Vollzeit, vor Ort; Anzeige 03.12.2026 | solide L1/L2-Service-Desk-Erfahrung, Identity & Access Management, Virtual Desktop/Virtualisierung, Hardware-Reparatur sowie Asset-/Inventarverwaltung; Englisch fließend, Deutsch von Vorteil | Erfahrungsorientierte Rolle, kein belegter Junior-Einstieg. Gehalt in der geprüften Anzeige nicht ausgewiesen. [Arbeitgeberanzeige](https://leonardocompany.wd3.myworkdayjobs.com/LeonardoCareerSite/job/DE---Darmstadt---Europahaus/IT-Support-Specialist--L1-L2-_R0035915) |
+| Covetrus — IT Support Specialist | Arbeitgeberboard: offen; Darmstadt-Büro mit Hybrid-/Remote-Anteil; Vollzeit; Anzeige 15.12.2026 | IT-Ausbildung/Studium oder gleichwertige Kombination; 1–2 Jahre IT-Service-Desk und Kundenservice; Okta, Microsoft 365, Windows 11, Ticketing (idealerweise Jira); Deutsch fließend, gutes Englisch | Inhaltlich interessanter lokaler Hybridpfad, aber Berufserfahrung wird verlangt. Gehalt nicht beziffert. [Arbeitgeberanzeige](https://covetrus.wd5.myworkdayjobs.com/CovetrusCareers/job/Germany-DE---Remote/IT-Support-Specialist_R-14941) |
+| Telespazio — MTG QA Engineer (fixed term) | Arbeitgeberboard: offen; Darmstadt, EUMETSAT; Vollzeit; befristet; Anzeige 18.12.2026 | abgeschlossenes technisches Hochschulstudium oder vergleichbar; QA-Prozesse, Integration/Verification/Validation, Reviews und Non-Conformance-Management | Möglicher mittelfristiger QA-/Test-Zielpfad, sofern Qualifikation und Erfahrung passen. [Arbeitgeberanzeige](https://leonardocompany.wd3.myworkdayjobs.com/LeonardoCareerSite/job/DE---Darmstadt---EUMETSAT/MTG-QA-Engineer--fixed-term-_R0036479) |
+
+Die drei Anzeigen waren bei der direkten Prüfung am 22.12.2026 auf den Arbeitgeberseiten als offen gelistet. Das bestätigt nicht die persönliche Eignung. Lebenslauf, Ausbildung, tatsächliche Support-/QA-Erfahrung, Deutsch-/Englischniveau, zeitliche Belastbarkeit, Pendelweg und Arbeitszeitpräferenz müssen vor einer Bewerbung abgeglichen werden. Es wurde keine Bewerbung versandt. Die XING-Empfehlungs-E-Mail vom selben Tag enthielt überwiegend Vollzeitstellen in weit entfernten Orten und ist kein Ersatz für eine regionale Arbeitgeberprüfung.
+
 ## 8. Wissenschafts- und Simulationsgrenzen
 
 Eine gemeinsame Software-Architektur kann Daten und Ereignisse zwischen Modulen transportieren. Sie vereinheitlicht nicht die Naturgesetze verschiedener Ebenen.
