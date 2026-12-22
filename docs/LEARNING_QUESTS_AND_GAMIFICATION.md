@@ -213,3 +213,6 @@ Didactic loop:
 4. Compare only equivalent game versions and rules.
 5. Keep breaks and unfinished sessions penalty-free.
 6. Test the scoring implementation against the console transcript before treating a result as reproducible.
+
+
+The training register has since recorded a Morse-code session with 51 visible points and a learner-reported `Unerreichbar!` achievement. The transcript contains both encoding and decoding tasks and one final-group omission. This is a useful example for distinguishing conceptual errors from response-format or omission errors. The record marks the rating as user-reported because the terminal console summary was not included.
