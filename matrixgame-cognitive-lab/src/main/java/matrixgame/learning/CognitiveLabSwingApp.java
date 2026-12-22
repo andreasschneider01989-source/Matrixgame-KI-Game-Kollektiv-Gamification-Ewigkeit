@@ -1,6 +1,7 @@
 package matrixgame.learning;
 
 import javax.swing.*;
+import matrixgame.learning.quest.SudokuConditionQuestPanel;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
@@ -60,6 +61,7 @@ public final class CognitiveLabSwingApp {
         tabs.addTab("Boolean-Logik", buildBooleanTab());
         tabs.addTab("Gleichungssysteme", buildEquationTab());
         tabs.addTab("I/O-Prognose", buildExperimentTab());
+        tabs.addTab("Condition Quest", new SudokuConditionQuestPanel(!GraphicsEnvironment.isHeadless()));
         root.add(tabs, BorderLayout.CENTER);
 
         JLabel footer = new JLabel("Korrektheit vor Geschwindigkeit · Modelle sind keine Messungen · Java 17+, ohne externe Bibliotheken");
@@ -300,8 +302,8 @@ public final class CognitiveLabSwingApp {
 
     private static void runHeadlessSmokeTest() {
         JPanel content = createContentPanel();
-        if (content.getComponentCount() < 3 || !(content.getComponent(1) instanceof JTabbedPane tabs) || tabs.getTabCount() != 4)
-            throw new IllegalStateException("Die vier GUI-Trainingsmodule wurden nicht aufgebaut.");
+        if (content.getComponentCount() < 3 || !(content.getComponent(1) instanceof JTabbedPane tabs) || tabs.getTabCount() != 5)
+            throw new IllegalStateException("Die fuenf GUI-Trainingsmodule wurden nicht aufgebaut.");
         SudokuSolver.Result sudoku = SudokuSolver.solve(SAMPLE_SUDOKU);
         if (!sudoku.solvable() || sudoku.solutionsFound() != 1)
             throw new IllegalStateException("Sudoku-Beispiel wurde nicht eindeutig geloest.");
@@ -318,6 +320,6 @@ public final class CognitiveLabSwingApp {
         if (contradiction.status() != LinearSystemSolver.Status.NONE)
             throw new IllegalStateException("Widerspruchstest fehlgeschlagen.");
         if (!((false && !true) || (true && true))) throw new IllegalStateException("Boolean-Test fehlgeschlagen.");
-        System.out.println("Swing GUI smoke test: PASS — 4 tabs, Sudoku unique solution, 2x2 and 3x4 systems, contradiction, Boolean evaluation.");
+        System.out.println("Swing GUI smoke test: PASS — 5 tabs including Condition Quest, Sudoku unique-solution logic, equation solver and Boolean evaluation.");
     }
 }
