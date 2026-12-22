@@ -68,3 +68,24 @@ In the inspected sources, the high-score table is an in-memory array; no durable
 - Reconcile the point increments with the source.
 - Verify whether a completed score of at least 50 prints `Unerreichbar!`.
 - Only after that baseline, propose a separate guided-practice mode. Do not silently change the original game.
+
+
+## 9. New session — Morse training (2026-12-22)
+
+| Metric | Observation |
+|---|---:|
+| Score reached before final error | **51** |
+| Achievement reported by learner | **Unerreichbar!** |
+| Correct responses recorded by score counter | 51 |
+| Subsequent incorrect response | 1 |
+| Directions | Alphabet → Morse; Morse → Alphabet |
+| Visible wall-clock interval | 257,647 ms (about 4 min 18 s) |
+| Terminal-rating evidence | User-reported; final console summary line not included |
+
+The learner reports that the run received `Unerreichbar!`. The transcript independently shows the score crossing the inspected 50-point threshold: 51 points were reached before one subsequent incorrect item.
+
+The last visible item was `Alphabet → Morse: E U V VW`. The submitted answer was `. / ..- / ...-`, while the expected answer was `. / ..- / ...- / ...- .--`. The final `VW` group was omitted. This is consistent with a response-group omission in a multi-part item; it is not sufficient evidence of a Morse-code knowledge gap.
+
+The first and last supplied timestamps differ by 257,647 ms. Both encoding and decoding directions appear in the run. Morse results are stored as a separate game and must not be ranked against mathematics-game scores.
+
+The canonical JSONL record is `morse-training-2026-12-22-run-1`. Its terminal rating basis is marked `user_report` because the pasted log does not include the terminal `Punkte nach Spielende` line.
