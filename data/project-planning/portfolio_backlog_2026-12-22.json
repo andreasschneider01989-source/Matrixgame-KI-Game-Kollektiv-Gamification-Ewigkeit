@@ -87,7 +87,7 @@
         "W1",
         "PR-293"
       ],
-      "evidence_status": "LOCAL_29_ASSERTIONS_PASS_GITHUB_CI_PENDING_USER_DESKTOP_TEST",
+      "evidence_status": "GITHUB_ACTIONS_PASS_RUN_51093395790_LOCAL_29_ASSERTIONS_PASS_DESKTOP_TAB_TEST_PENDING",
       "definition_of_done": [
         "Composable condition facts and ALL/ANY/NOT expression tree",
         "RISING_EDGE and capped COUNT_INCREASE scoring modes",
@@ -160,7 +160,7 @@
         "PR-288",
         "PR-289"
       ],
-      "evidence_status": "PARTIALLY_TESTED_REFERENCE_CORES",
+      "evidence_status": "PARTIALLY_TESTED_REFERENCE_CORES_CI_GREEN",
       "definition_of_done": [
         "Seeded movement/targeting/collision/stalemate tests",
         "No live integration before review"
