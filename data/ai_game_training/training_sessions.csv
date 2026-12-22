@@ -1,0 +1,6 @@
+record_id,recorded_on,game_id,game_title,score_points,highest_visible_score_points,rating,completion_status,correct_answers_observed,incorrect_answers_observed,correct_multiplication_answers_observed,incorrect_multiplication_answers_observed,question_families,evidence_status,source_match_confidence
+mathe-lumini3-2026-09-20-run-1,2026-09-20,mathe-fuer-lumini3,MatheFürLumini3,34,,Respekt!,completed,,,,,,archived_report,
+mathe-lumini3-2026-09-20-run-2,2026-09-20,mathe-fuer-lumini3,MatheFürLumini3,44,,Respekt!,completed,,,,,,archived_report,
+mathe-lumini3-2026-09-20-run-3,2026-09-20,mathe-fuer-lumini3,MatheFürLumini3,53,,Unerreichbar!,completed,,,,,,archived_report,
+new-lumini-number-system-2026-12-22-best-run,2026-12-22,new-lumini-number-system,New Lumini Number System,36,,Respekt!,completed,36,0,,,"62 ordinary base conversion; 63 variable-base New Lumini; 64 base-2 New Lumini",chat_transcript,
+mixed-multiplication-base-conversion-2026-12-22-excerpt,2026-12-22,mixed-multiplication-base-conversion,"Mixed multiplication and number-base training",,36,,partial_transcript,,,37,0,"signed integer multiplication; ordinary base conversion prompts",chat_transcript_plus_uploaded_project_source,probable_not_verified
