@@ -9,6 +9,10 @@ on:
     paths:
       - "matrixgame-cognitive-lab/**"
       - ".github/workflows/matrixgame-cognitive-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   verify:
@@ -16,9 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Legacy root-level filenames exceed Linux filesystem limits.
+          # Only the Cognitive Lab and its workflow are needed here.
           sparse-checkout: |
-            .github/workflows
-            matrixgame-cognitive-lab
+            /matrixgame-cognitive-lab/
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
