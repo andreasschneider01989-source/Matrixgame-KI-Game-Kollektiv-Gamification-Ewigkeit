@@ -1,0 +1,70 @@
+# AI-Game Java Training Register
+
+**Snapshot:** 2026-12-22  
+**Version:** 0.1.0  
+**Status:** observations and source review; not a psychometric or clinical assessment.
+
+This register preserves Java mathematics-game results and didactic findings. Scores remain separated by game; raw points from different rule systems are not directly comparable. Records use a pseudonymous local-player reference and omit medical, contact, and family information. Personal training histories remain private by default; only voluntarily shared aggregate results belong in the public repository.
+
+## Achievement scale
+
+The inspected Java source uses these thresholds:
+
+| Points | Label |
+|---:|---|
+| 30 | Respekt! |
+| 50 | Unerreichbar! |
+| 75 | Godlike! |
+| 100 | Unbesiegbar! |
+
+## Recorded results
+
+| Date | Game | Result | Status |
+|---|---|---:|---|
+| 2026-09-20 | MatheFürLumini3 | 34 | Respekt! |
+| 2026-09-20 | MatheFürLumini3 | 44 | Respekt! |
+| 2026-09-20 | MatheFürLumini3 | **53** | **Unerreichbar!** |
+| 2026-12-22 | New Lumini Number System | **36** | Completed; 36 correct answers in the final run |
+| 2026-12-22 | Mixed multiplication + base conversion | **36 highest visible** | Partial transcript; terminal rating not shown |
+
+The September results (34, 44, 53) are preserved from the archived Matrixgame report dated 2026-09-20. Its 53-point result is a historical achievement in **MatheFürLumini3**, not a result from the December games.
+
+The December New Lumini Number System transcript shows a completed 36-point run with 36 consecutive correct responses across question families 62, 63, and 64.
+
+The mixed-game excerpt contains 37 explicitly shown multiplication answers marked `Korrekt!` (across multiple run fragments), and a highest visible score of 36. It does not contain a final `Punkte nach Spielende` or achievement label. The 50-point threshold is therefore 14 points above the highest visible score, assuming the same score scale applies.
+
+## Didactic findings
+
+1. Keep a separate high-score table for each game and build.
+2. Store score, accuracy, elapsed time, task family, level, and terminal status separately.
+3. Explain an error with the user's answer, the correct answer, and a short derivation; optionally offer one similar practice item.
+4. Distinguish exact-string conventions (such as New Lumini leading zeroes) from ordinary numeric equivalence, and explain the convention.
+5. Keep the competitive mode intact; offer a separate guided-practice mode with hints and adaptive difficulty.
+6. Measure transfer using occasional untimed explanations or novel examples, not just repeated in-game scores.
+7. Do not penalize breaks, uncertainty, missed days, or stopping. Game scores are not measures of intelligence, human worth, ADHD severity, or neurotransmitter levels.
+
+## Source and runtime limits
+
+The uploaded `TrainingUndMatrixKISimGamesJava.zip` contains a `MatheFuerInformatiker.java` source with a multiplication prompt and base-conversion tasks, and a `MatheF++rLumini.java` source with New Lumini tasks. The most likely match for the mixed transcript is `MatheFuerInformatiker`, but this is not proven.
+
+The ZIP does not contain `MatheFuerInformatiker.class` in its `bin` directory. Also, the visible source increments the score by one for each correct response, while the transcript contains point jumps such as 7, 14, and 26. Omitted console lines, a different runtime build, or another scoring rule may explain this. Verify the exact class/build before fine-grained comparisons.
+
+In the inspected sources, the high-score table is an in-memory array; no durable file-write persistence was found. The JSONL ledger below is the durable, versioned record until the game has a tested save/export feature.
+
+## Files
+
+- [Training sessions — JSONL](../data/ai_game_training/training_sessions.jsonl)
+- [Training session schema](../data/ai_game_training/training_session.schema.json)
+- [Training sessions — CSV](../data/ai_game_training/training_sessions.csv)
+- [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md)
+
+## Next verification quest
+
+**`quest.math.lumini.mixed.50`**
+
+- Keep the current game configuration unchanged for a baseline run.
+- Capture the complete transcript through the final result and rating.
+- Confirm the runtime class and build hash.
+- Reconcile the point increments with the source.
+- Verify whether a completed score of at least 50 prints `Unerreichbar!`.
+- Only after that baseline, propose a separate guided-practice mode. Do not silently change the original game.
