@@ -1,7 +1,7 @@
 # AI-Game Java Training Register
 
 **Snapshot:** 2026-12-22 (updated after three reported consecutive Morse achievements)  
-**Version:** 0.1.2  
+**Version:** 0.1.3  
 **Status:** observations and source review; not a psychometric or clinical assessment.
 
 This register preserves Java mathematics-game results and didactic findings. Scores remain separated by game; raw points from different rule systems are not directly comparable. Records use a pseudonymous local-player reference and omit medical, contact, and family information. Personal training histories remain private by default; only voluntarily shared aggregate results belong in the public repository.
@@ -25,7 +25,7 @@ The inspected Java source uses these thresholds:
 | 2026-09-20 | MatheFürLumini3 | 44 | Respekt! |
 | 2026-09-20 | MatheFürLumini3 | **53** | **Unerreichbar!** |
 | 2026-12-22 | New Lumini Number System | **36** | Completed; 36 correct answers in the final run |
-| 2026-12-22 | Mixed multiplication + base conversion | **36 highest visible** | Partial transcript; terminal rating not shown |
+| 2026-12-22 | Mixed multiplication + base conversion | **39 highest visible** | Several run windows; no 50-point score shown; transcript incomplete |
 | 2026-12-22 | Morse training — run 1 | **51** | Unerreichbar! (learner-reported; transcript shows 51 points before one error) |
 | 2026-12-22 | Morse training — run 2 | **55** | Unerreichbar! (55 correct, 1 subsequent error; 4:36.682) |
 | 2026-12-22 | Morse training — run 3 | **56** | Unerreichbar! (56 correct, 1 subsequent error; 4:02.015) |
@@ -34,7 +34,7 @@ The September results (34, 44, 53) are preserved from the archived Matrixgame re
 
 The December New Lumini Number System transcript shows a completed 36-point run with 36 consecutive correct responses across question families 62, 63, and 64.
 
-The mixed-game excerpt contains 37 explicitly shown multiplication answers marked `Korrekt!` (across multiple run fragments), and a highest visible score of 36. It does not contain a final `Punkte nach Spielende` or achievement label. The 50-point threshold is therefore 14 points above the highest visible score, assuming the same score scale applies.
+The earlier mixed-game excerpt contained 37 explicitly shown multiplication answers marked `Korrekt!` across several fragments and a highest visible score of 36. The later, longer console excerpt supplied on 2026-12-22 raises the highest visible score to **39**. It contains multiple score resets, which are treated as separate run windows, and no visible incorrect multiplication answer. No score of 50 or more and no final `Punkte nach Spielende` or achievement label are shown. The current gap to the 50-point threshold is **11 points**. Because the transcript is cut off mid-run and score increments are non-unit, this remains a highest-visible-score record rather than a verified terminal highscore.
 
 ## Didactic findings
 
@@ -114,3 +114,25 @@ The learner supplied the Eclipse output for two additional completed Morse round
 The terminal `Punkte nach Spielende` line is not included in the pasted output. The console evidence does, however, show scores of 55 and 56 before the respective final wrong responses, both above the inspected 50-point threshold. The learner reports receiving `Unerreichbar!`; terminal rating basis therefore remains `user_report`, while the score threshold is transcript-supported.
 
 **Training interpretation:** run 3 reached one more point in a shorter timestamp interval than run 2. Response accuracy also rose slightly across the three observed runs. This is a positive short-series signal, not proof of durable learning or generalised skill improvement; compare task mix and later retention before drawing a stronger conclusion. Morse scores remain separate from maths-game scores.
+
+
+## 11. Latest mixed-maths console excerpt — 2026-12-22
+
+The learner reports that no maths run has yet reached 50 points. The newly supplied transcript supports that statement for the visible excerpt:
+
+| Metric | Observation |
+|---|---:|
+| Highest visible score | **39** |
+| Points needed to reach 50 | **11** |
+| Visible incorrect multiplication answers | 0 |
+| Number of distinct run windows | Multiple; exact count not certified |
+| Terminal result / award line | Not present |
+| Transcript completeness | Partial; ends mid-run |
+
+The score counter repeatedly resets to lower values. These resets are treated as boundaries between separate run windows rather than one continuous score sequence. The highest visible value is 39; no visible run reaches 50. The transcript includes changing number-base conversion prompts and signed integer multiplication. Correct multiplication examples include negative-by-negative, negative-by-positive, zero products and larger factors (for example 15 × 9 = 135).
+
+The score increments are not consistently +1 (examples include jumps to 7, 14 and 26). This may indicate weighted tasks, hidden events or omitted console output. It does not permit a reliable conversion from points to number of correct answers. The visible excerpt contains no explicit incorrect multiplication response, but because it is partial this should not be treated as a measured 100% accuracy result.
+
+The earlier 37-answer count remains tied to the earlier excerpt; it is not a total count for this new longer transcript. The probable class `ordner1.MatheFuerInformatiker` remains unverified until the exact runtime build/class is confirmed.
+
+**Didactic next step:** preserve the original game unchanged and capture one complete run from an explicit start marker through its terminal result line. In parallel, record the task family and points awarded per item. This will reveal whether the score jumps are deliberate difficulty weighting or an artefact of the log/build.
