@@ -1,0 +1,2532 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-23T18:12:03+00:00",
+  "repository": "andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit",
+  "cycle_mode": "public-sources",
+  "candidate_quests": [
+    {
+      "id": "acceptance-compare-a-baseline-a-candidate-and-a-stress-case-with-separate-outcome-m",
+      "title": "Compare a baseline, a candidate, and a stress case with separate outcome metrics.",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/PRODUCTION_LOOP.md"
+      ],
+      "source_type": "production-loop-acceptance-criterion",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Define a measurable acceptance test and a dated forecast before implementation."
+      ]
+    },
+    {
+      "id": "acceptance-label-outputs-as-simulated-do-not-present-model-scores-as-guaranteed-inc",
+      "title": "Label outputs as simulated; do not present model scores as guaranteed income, physical truth, or evidence that a plan will succeed.",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/PRODUCTION_LOOP.md"
+      ],
+      "source_type": "production-loop-acceptance-criterion",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Define a measurable acceptance test and a dated forecast before implementation."
+      ]
+    },
+    {
+      "id": "acceptance-record-the-outcome-after-the-due-date-and-compare-it-with-the-stored-pre",
+      "title": "Record the outcome after the due date and compare it with the stored prediction.",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/PRODUCTION_LOOP.md"
+      ],
+      "source_type": "production-loop-acceptance-criterion",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Define a measurable acceptance test and a dated forecast before implementation."
+      ]
+    },
+    {
+      "id": "acceptance-reject-negative-capacity-missing-units-impossible-resource-withdrawals-a",
+      "title": "Reject negative capacity, missing units, impossible resource withdrawals, and invalid dates.",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/PRODUCTION_LOOP.md"
+      ],
+      "source_type": "production-loop-acceptance-criterion",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Define a measurable acceptance test and a dated forecast before implementation."
+      ]
+    },
+    {
+      "id": "acceptance-reproduce-the-same-result-from-the-same-model-version-inputs-and-seed",
+      "title": "Reproduce the same result from the same model version, inputs, and seed.",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/PRODUCTION_LOOP.md"
+      ],
+      "source_type": "production-loop-acceptance-criterion",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Define a measurable acceptance test and a dated forecast before implementation."
+      ]
+    },
+    {
+      "id": "acceptance-save-and-reload-a-local-scenario-file-with-explicit-units-and-data-prove",
+      "title": "Save and reload a local scenario file with explicit units and data provenance.",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/PRODUCTION_LOOP.md"
+      ],
+      "source_type": "production-loop-acceptance-criterion",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Define a measurable acceptance test and a dated forecast before implementation."
+      ]
+    },
+    {
+      "id": "github-issue-100",
+      "title": "Universal Grid Lab: Strategiespiel-Ausbau, Verteidigungsturm, Forschung und Agenten-Evolution",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/100"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-102",
+      "title": "[BoulderDash] Phase 1 — configurable deterministic game core",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/102"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-104",
+      "title": "[BoulderDash] Phase 2 — editable settings and JSON level definitions",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/104"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-106",
+      "title": "[BoulderDash] Phase 2B — Swing editor and GameModel level loading",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/106"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-108",
+      "title": "[BoulderDash] Phase 2C — mouse-based level editor",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/108"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-110",
+      "title": "[BoulderDash] Phase 2D — bounded editor undo and redo",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/110"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-113",
+      "title": "[BoulderDash] Phase 3 — eliminate duplicate entity-index rebuilds",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/113"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-115",
+      "title": "[BoulderDash] Phase 2F — previewable connected-region fill",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/115"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-123",
+      "title": "Personal Future Quest P1 — opt-in local learning and public-safe contribution cards",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/123"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-125",
+      "title": "Eclipse import and reproducible Personal Future Quest JAR package",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/125"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-127",
+      "title": "Public Matrixgame onboarding — contributions beyond code",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/127"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-129",
+      "title": "[PUB-001] First-time reader review — can newcomers understand Matrixgame?",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/129"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-130",
+      "title": "Project savepoint 2026-11-29 — Matrixgame development continuity",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/130"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-135",
+      "title": "MACHX EcoGrid integration 001 — deterministic water budget to WorldSnapshot",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/135"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-140",
+      "title": "QUEST 140 — Infinity Canvas: read-only BoulderDash grid renderer",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/140"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-142",
+      "title": "BoulderDash CI — isolate the Q84.1 benchmark workflow",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/142"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-143",
+      "title": "QUEST 143 — Tactical Grid Planner: deterministic route preview",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/143"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-145",
+      "title": "QUEST 145 — Qwen Coder / multi-agent workspace handoff",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/145"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-147",
+      "title": "LIFE Quest 011 — Perception-Gated Survival Agents",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/147"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-149",
+      "title": "LIFE Quest 012 — Trust Without Illusions / Trust & Reality Guardian",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/149"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-15",
+      "title": "[Earth Project] Build the first evidence-based habitability simulator and regional learning quests",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/15"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-150",
+      "title": "LIFE Quest 013 — Deterministic Multi-Round Survival Simulation",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/150"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-153",
+      "title": "LIFE Quest 015 — Repeated Interaction & Social Survival Strategies",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/153"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-154",
+      "title": "MACHX Architecture — Perception Matrix & Agent Algorithm Evolution",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/154"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-155",
+      "title": "LIFE Quest 016–018 — Perception Matrix, Algorithm Discovery & Safe Code Proposals",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/155"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-158",
+      "title": "LIFE Quest 019 — Rational Strategic Loop, Causal Planning & Collective Evaluation",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/158"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-16",
+      "title": "[Collective AI] Build an accessible idea-to-quest pipeline and participation observatory",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/16"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-160",
+      "title": "LIFE Quest 017 — Structured Algorithm Proposals & Agent Critique",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/160"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-162",
+      "title": "LIFE Quest 020 — Vision Portability, Human Collaboration & Resource Coordination",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/162"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-164",
+      "title": "LIFE Quest 021 — IDE-first AI Pair Programming & Reliable Java Workflow",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/164"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-167",
+      "title": "[Infinity Canvas] Add variable-driven X/Y axis mapping and scale controls",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/167"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-17",
+      "title": "[Personal Learning Loop] Harden v0.14 and implement v0.15 feedback calibration",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/17"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-176",
+      "title": "[Infinity Canvas] Import causal traces and inspect time-indexed causal graphs",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/176"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-178",
+      "title": "[Infinity Canvas] Add reusable runtime keyboard and mouse action mapping",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/178"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-179",
+      "title": "[Infinity Canvas] Add contextual runtime help and mission panel",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/179"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-18",
+      "title": "[Safety & Wellbeing] Self-determination, psychiatric safety and ADHD/SUD evidence",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/18"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-182",
+      "title": "QUEST — Launchable Browser Infinity Canvas + interactive Newton demo",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/182"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-183",
+      "title": "FLUSSWIDERSTANDS-PROTOKOLL — Wiedereinstieg nach Pause (Safe Point PR #180 verifiziert, Quests R1–R5)",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/183"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-189",
+      "title": "[Quest Q-TWO-02] Build a Mesa-based two-world agent simulation",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/189"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-191",
+      "title": "[Quest Q-PLUG-IMM-01] Implement an opt-in Healthspan plugin manifest and privacy tests",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/191"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-193",
+      "title": "[Quest Q-AGE-03] Build a typed Healthspan Substance and Intervention Evidence Atlas",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/193"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-194",
+      "title": "[Q-DEF-02] Integrate Resilience Grid and Immune Learning into Universal Grid Lab",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/194"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-197",
+      "title": "[Q-IMM-03] Build adaptive immune-memory and safe capability pattern registries",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/197"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-200",
+      "title": "[Q-DATA-01] Add real-world data adapters and evidence-preserving dataset pipeline",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/200"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-208",
+      "title": "Q208 — Bridge legacy Units to grid physics and collision policies",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/208"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-209",
+      "title": "Q210 — Connect material catalog, WorldSnapshot, Infinity Canvas and engine adapters",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/209"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-21",
+      "title": "[Research & Design] Human flourishing without coercion: birth safety, wellbeing and Brave New World",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/21"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-211",
+      "title": "Q211 — Build a sourced material dataset and validate physical models",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/211"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-213",
+      "title": "Q212 — Intent-aware Safe Enablement Gateway: Nicht verbieten, sondern überbieten",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/213"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-219",
+      "title": "Q219 — Human–AI–Biosphere Continuity: cognitive interfaces, sensor mesh and digital legacy",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/219"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-22",
+      "title": "[Engineering] LUMINI compiler, verified simulation engines and career scenario lab",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-221",
+      "title": "Q221 — Human Health Support Framework: oral health, substance safety and recovery",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/221"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-223",
+      "title": "Interaction Flow: measurable friction budget and scoped permission UX",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/223"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-224",
+      "title": "Q224 — Productive Capacity and Research Portfolio Optimizer",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/224"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-229",
+      "title": "[Infinity Canvas] Adaptive Simulation Regions — multiresolution fidelity manager",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/229"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-233",
+      "title": "[Biology / Quest] Add an evidence-aware human-virome model to Matrixgame Science",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/233"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-235",
+      "title": "[Human Flourishing / Quest] Build a rights-preserving Human+ roadmap",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/235"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-24",
+      "title": "[Design] Positive Change Lab: voluntary, evidence-aware micro-experiments",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/24"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-249",
+      "title": "[Cosmic Civilization] Integrate Solar System knowledge, mission evidence, habitats and collective research",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/249"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-251",
+      "title": "[Science Bridge] Add testable spatial-physics, atomic-structure, chemistry and clock-comparison modules",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/251"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-253",
+      "title": "[Solar System Lab] Build a source-linked 3D Newtonian N-body fixture and ephemeris comparison",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/253"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-254",
+      "title": "[Exoplanet Evidence Lab] Build a relational transit and atmosphere spectroscopy dataset workflow",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/254"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-258",
+      "title": "[Earth Systems Lab] Add psychrometric and surface-energy primitives in Java",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/258"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-262",
+      "title": "[Gravity Lab] Validate Solar-System propagation against JPL Horizons",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/262"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-263",
+      "title": "[Gravity Lab] Add deterministic three-body scattering and binary-hardening benchmark",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/263"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-264",
+      "title": "[Signal Lab] Compare neutrino, gravitational-wave and light arrival times",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/264"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-265",
+      "title": "[Gravity Lab] Add step-doubling error controller for close encounters",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/265"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-267",
+      "title": "[Gravity Lab] Add SI-unit Earth free-fall benchmark and impact event",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/267"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-269",
+      "title": "[Gravity Lab] Unify Solar-System and Earth-drop scenes with multi-rate clocks",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/269"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-27",
+      "title": "[KIM] Build cross-platform knowledge ingestion and discussion bridge",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/27"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-270",
+      "title": "[Strategy Lab] Reusable game search, multiplayer Go and hypothesis Sudoku",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/270"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-271",
+      "title": "[Formal Methods Bridge] Audit and integrate Lean 4 evidence from Geodesic Observer",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/271"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-272",
+      "title": "[Master Quest] Genesis → Geometry → Dynamics → Matter — Evidence-aware World-Model Bridge",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/272"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-273",
+      "title": "[Research Intake] Research Signals → Evidence-aware Quest Router",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-274",
+      "title": "[Evolution Lab] Chemistry → Biospheres → Regenerative Worlds — Earth + Astrobiology",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/274"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-279",
+      "title": "Q279 — First playable shared Matrixgame world: package, controls and human/AI playtest",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/279"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-28",
+      "title": "Recover and audit the original 2021 GravitySim Java archive",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/28"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-280",
+      "title": "Q280 — Evidence-aware neurotransmitter and psychopharmacology learning simulator",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/280"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-281",
+      "title": "Q281 — Matrixgame Go: decision-quality, strategy and learning-transfer benchmark",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/281"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-282",
+      "title": "Q282 — Audit public repository paths, artifacts and history for personal information",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/282"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-283",
+      "title": "Q283 — Declarative mini-game block editor and portable game packages",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/283"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-298",
+      "title": "Learning Quest: Obsidian → Gold – Neurobiologie, Selbststeuerung und verantwortliche Gamification",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/298"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-34",
+      "title": "[Engineering] BoulderDash fairness, Minimax/Alpha-Beta and two-stage LUMINI pipeline",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/34"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-38",
+      "title": "Roadmap: Strategische Evolution, Tower Defense und Infinity Grid",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/38"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-46",
+      "title": "MACHX Second Earth Quest 007 — Persistent Scene & Continuous Camera Pilot",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/46"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-58",
+      "title": "Collective AI & Human Contributions — Improvement Protocol Pilot",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/58"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-60",
+      "title": "EvoGrid v2: Rest-Drift Mode 1 Seed 9 (+0,31) auf 0 bringen",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/60"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-61",
+      "title": "EvoGrid v3 Roadmap: Orbit-Physik, Schwarm, neue Objekte, Auto-Balance Feed-Forward",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/61"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-62",
+      "title": "EvoGrid: Vision-Dokument-Verlinkung + Gamification-Anbindung",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/62"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-63",
+      "title": "ENTSCHEIDUNGEN-RUNDE 003 (offen): D1 Wahrnehmung / D2 Perspektiven / D3 Lernen / D4 Geschichte / D5 Wiederherstellung",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/63"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-66",
+      "title": "Implement and test the Research Artifact validation vertical slice",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/66"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-67",
+      "title": "Build the first reproducible WORLD MEMORY 001 data and backtesting pipeline",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/67"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-68",
+      "title": "Implement MVP 0: configurable Matrixgame missions, modes, and quest definitions",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/68"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-69",
+      "title": "Build Infinity Canvas MVP 0: local-first typed board and shared-data adapter",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/69"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-71",
+      "title": "Design an opt-in Personal & Collective Progress Loop",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/71"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-72",
+      "title": "QUEST 072 — SECOND EARTH: Better Life Loop MVP 0",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/72"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-73",
+      "title": "QUEST 073 — First Playable Mission Card: make the next step obvious",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/73"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-94",
+      "title": "MACHX SECOND EARTH QUEST 009 — Water, Soil & Plant Growth",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/94"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-97",
+      "title": "MVP bridge: Java simulation snapshots → LUMINI → Infinity Canvas",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/97"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-98",
+      "title": "Kooperative KI-Ökonomie: Compute-, Token-, Zeit- und Questpunkte transparent gamifizieren",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/98"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "module-gentle-routine-to-project-quest-bridge",
+      "title": "gentle routine to project quest bridge",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json"
+      ],
+      "source_type": "repository-planned-module",
+      "evidence_status": "E1",
+      "acceptance_test": "copy only a task the user explicitly selects into ProjectPlanner",
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Status in the context file: planned.",
+        "Probability and timebox require an explicit estimate; no forecast is inferred from wording."
+      ]
+    },
+    {
+      "id": "module-gravity-simulator-dimension-comparison",
+      "title": "gravity simulator dimension comparison",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json"
+      ],
+      "source_type": "repository-planned-module",
+      "evidence_status": "E1",
+      "acceptance_test": "compare actual Java simulator outputs with d=2/3/4 baseline slopes and report discretization error",
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Status in the context file: planned.",
+        "Probability and timebox require an explicit estimate; no forecast is inferred from wording."
+      ]
+    },
+    {
+      "id": "module-one-sixth-electron-mass-test",
+      "title": "one sixth electron mass test",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json"
+      ],
+      "source_type": "repository-planned-module",
+      "evidence_status": "E0",
+      "acceptance_test": "require a defined equation, units, and falsifiable independent prediction before a numeric test",
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Status in the context file: open_hypothesis.",
+        "Probability and timebox require an explicit estimate; no forecast is inferred from wording."
+      ]
+    },
+    {
+      "id": "module-private-work-money-habitat-scenario-planner",
+      "title": "private work money habitat scenario planner",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json"
+      ],
+      "source_type": "repository-planned-module",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Status in the context file: planned_not_implemented.",
+        "Probability and timebox require an explicit estimate; no forecast is inferred from wording."
+      ]
+    },
+    {
+      "id": "module-source-discovery-graph",
+      "title": "source discovery graph",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json"
+      ],
+      "source_type": "repository-planned-module",
+      "evidence_status": "E1",
+      "acceptance_test": "PageRank-like centrality may help discover connected sources, but does not measure truth",
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Status in the context file: planned.",
+        "Probability and timebox require an explicit estimate; no forecast is inferred from wording."
+      ]
+    }
+  ],
+  "research_leads": [
+    {
+      "id": "2612-37731v1",
+      "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
+      "url": "http://arxiv.org/abs/2612.37731v1",
+      "published": "2026-12-22T18:56:53Z",
+      "authors": [
+        "Zhiyang Chen",
+        "Fan Long",
+        "Zhendong Su"
+      ],
+      "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-37354v1",
+      "title": "MarkFuse: Language-Agnostic Synthesis of Fused Kernels from Declarative Markdown Expressions",
+      "url": "http://arxiv.org/abs/2612.37354v1",
+      "published": "2026-12-22T15:57:58Z",
+      "authors": [
+        "Harsh Kumar"
+      ],
+      "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-37258v1",
+      "title": "The sparsest squid: an extremal principle that selects the Ising model in two and three dimensions",
+      "url": "http://arxiv.org/abs/2612.37258v1",
+      "published": "2026-12-22T15:15:36Z",
+      "authors": [
+        "Nikos Irges"
+      ],
+      "query_id": "inverse_square_physics",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-37100v1",
+      "title": "When LLMs Are the Compiler: Evaluating the Faithfulness of LLM-Generated Prompt Maps",
+      "url": "http://arxiv.org/abs/2612.37100v1",
+      "published": "2026-12-22T13:59:10Z",
+      "authors": [
+        "Tobias Kiecker",
+        "Cedric Richter",
+        "Lars Grunske"
+      ],
+      "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-36544v1",
+      "title": "Multi-Domain Scenario Specification and Simulation",
+      "url": "http://arxiv.org/abs/2612.36544v1",
+      "published": "2026-12-22T08:32:06Z",
+      "authors": [
+        "Mihaela-Larisa Clement",
+        "Ezio Bartocci",
+        "Michele Chiari",
+        "Alessio Gambi",
+        "Cristinel Mateis",
+        "Dejan Nickovic",
+        "Benjamin Rainer"
+      ],
+      "query_id": "cooperative_multi_agent_systems",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-36323v1",
+      "title": "What is a robust stochastic volatility model? Measure changes, martingality and a common pricing method",
+      "url": "http://arxiv.org/abs/2612.36323v1",
+      "published": "2026-12-22T05:34:19Z",
+      "authors": [
+        "Artur Sepp",
+        "Parviz Rakhmonov"
+      ],
+      "query_id": "inverse_square_physics",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-36107v1",
+      "title": "Social Deduction Games for LLM Social Skills Improvement",
+      "url": "http://arxiv.org/abs/2612.36107v1",
+      "published": "2026-12-22T01:44:57Z",
+      "authors": [
+        "Kaikai Li",
+        "Bingbing Xu",
+        "Nuoyan Lyu",
+        "Yu Zhao",
+        "Bin Xie",
+        "Rongxin Chen",
+        "JiaTang Luo",
+        "Huawei Shen"
+      ],
+      "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-36066v1",
+      "title": "ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master",
+      "url": "http://arxiv.org/abs/2612.36066v1",
+      "published": "2026-12-22T00:56:29Z",
+      "authors": [
+        "Yufan Du",
+        "Xuanfei Ren",
+        "Shaojie Xiang",
+        "Jason Cong"
+      ],
+      "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-35942v1",
+      "title": "Quiet Multi-Agent Systems via Predictive World Modeling and Selective Communications",
+      "url": "http://arxiv.org/abs/2612.35942v1",
+      "published": "2026-12-21T22:20:33Z",
+      "authors": [
+        "Anthony Goeckner",
+        "Justin Yao Liu",
+        "Zhian Ruan",
+        "Alessandro Pinto",
+        "Qi Zhu"
+      ],
+      "query_id": "cooperative_multi_agent_systems",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-35837v1",
+      "title": "MARVEL: Safe and Resilient Multi-Agent Reinforcement Learning under Actuator-Side Attacks",
+      "url": "http://arxiv.org/abs/2612.35837v1",
+      "published": "2026-12-21T20:51:34Z",
+      "authors": [
+        "Keshawn Smith",
+        "Mohamadamin Rajabinezhad",
+        "Shan Zuo"
+      ],
+      "query_id": "cooperative_multi_agent_systems",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-35487v1",
+      "title": "Predicting the Power-Law Tail of Tunneling Decay from the Resonance Width",
+      "url": "http://arxiv.org/abs/2612.35487v1",
+      "published": "2026-12-21T18:52:22Z",
+      "authors": [
+        "Tinglong Feng"
+      ],
+      "query_id": "inverse_square_physics",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-35225v1",
+      "title": "Heat-driven capillarity beyond phase coexistence",
+      "url": "http://arxiv.org/abs/2612.35225v1",
+      "published": "2026-12-21T17:03:07Z",
+      "authors": [
+        "Bonan Xu",
+        "Huiyuan Tian",
+        "Chihyung Wen"
+      ],
+      "query_id": "inverse_square_physics",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-35122v1",
+      "title": "Anisotropic ghosts in cosmological and quasitopological gravities",
+      "url": "http://arxiv.org/abs/2612.35122v1",
+      "published": "2026-12-21T16:22:36Z",
+      "authors": [
+        "Carlos Pastor-Marcos"
+      ],
+      "query_id": "inverse_square_physics",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-32906v1",
+      "title": "PeerCoT: Structured Multi-Agent Chain-of-Thought Collaboration for Error Localization in LLM Reasoning",
+      "url": "http://arxiv.org/abs/2612.32906v1",
+      "published": "2026-12-20T05:57:44Z",
+      "authors": [
+        "Isha Chaturvedi",
+        "Rhys Llewellyn-Jones",
+        "Sage Rain Schaffer"
+      ],
+      "query_id": "cooperative_multi_agent_systems",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-32309v1",
+      "title": "Semantic dynamics of LLM agent populations as an early warning of hidden cooperation",
+      "url": "http://arxiv.org/abs/2612.32309v1",
+      "published": "2026-12-19T15:41:32Z",
+      "authors": [
+        "Andrey Seryakov",
+        "Max Gordeev",
+        "Ivan Lyaptsev"
+      ],
+      "query_id": "cooperative_multi_agent_systems",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-29230v1",
+      "title": "Phase-specific evaluation of Virtual Preparation and Commissioning - Two industrial cases",
+      "url": "http://arxiv.org/abs/2612.29230v1",
+      "published": "2026-12-17T17:40:45Z",
+      "authors": [
+        "Anton Albo",
+        "Martin Fabian"
+      ],
+      "query_id": "software_project_planning",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-27211v1",
+      "title": "Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design",
+      "url": "http://arxiv.org/abs/2612.27211v1",
+      "published": "2026-12-16T18:56:23Z",
+      "authors": [
+        "Ruirong Huang",
+        "Zhe Ou",
+        "Jienan Chen",
+        "Zihan Wang",
+        "Renjie Zhao"
+      ],
+      "query_id": "software_project_planning",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-26154v1",
+      "title": "SoK: A Claim-Level Evidence Map of LLM-Assisted Vulnerability Discovery and Its Transfer Limits",
+      "url": "http://arxiv.org/abs/2612.26154v1",
+      "published": "2026-12-16T08:43:37Z",
+      "authors": [
+        "Thorsten Weber"
+      ],
+      "query_id": "software_project_planning",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-24511v1",
+      "title": "Less Is More: Modern General Agent Paradigm",
+      "url": "http://arxiv.org/abs/2612.24511v1",
+      "published": "2026-12-15T13:59:13Z",
+      "authors": [
+        "Zhai Wenjia"
+      ],
+      "query_id": "software_project_planning",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-24509v1",
+      "title": "Explicit Context-Driven Development: From Vibe Coding to Verifiable Workflows in AI-Augmented Software Engineering",
+      "url": "http://arxiv.org/abs/2612.24509v1",
+      "published": "2026-12-15T13:58:48Z",
+      "authors": [
+        "Murat Karakaya"
+      ],
+      "query_id": "software_project_planning",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2611-16594v1",
+      "title": "Language Learning through Immersive Multi-User Gamification",
+      "url": "http://arxiv.org/abs/2611.16594v1",
+      "published": "2026-11-12T10:26:05Z",
+      "authors": [
+        "Rosalina Ribeiro Silva",
+        "Zichen Feng",
+        "Rikard Olajos",
+        "Tim Rolff"
+      ],
+      "query_id": "gamified_learning_and_training",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2610-01174v1",
+      "title": "WIP: DBWorkout: A Gamified SQL Practice Platform to Support Formative Learning in Database Courses",
+      "url": "http://arxiv.org/abs/2610.01174v1",
+      "published": "2026-10-01T06:47:24Z",
+      "authors": [
+        "Sehrish Basir Nizamani",
+        "Deepika Devaraj",
+        "Tien Nguyen",
+        "Khyati Goyal",
+        "Saad Nizamani",
+        "Sally Hamouda",
+        "Jaren Goldberg"
+      ],
+      "query_id": "gamified_learning_and_training",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2609-34953v1",
+      "title": "From Early Participation to Later Completion: Evidence from a Large-Scale Self-Paced Learning Programme",
+      "url": "http://arxiv.org/abs/2609.34953v1",
+      "published": "2026-09-28T11:42:09Z",
+      "authors": [
+        "Sakshi Sharma",
+        "Pavani Ayinampudi",
+        "Aditya B. M. V.",
+        "Jinal Gupta",
+        "Prakash Hegade",
+        "Rohit Sharma",
+        "Meenakshi V",
+        "S. R. S. Iyengar"
+      ],
+      "query_id": "gamified_learning_and_training",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2608-24778v1",
+      "title": "Security Education in Higher Education through AI-Powered Gamification",
+      "url": "http://arxiv.org/abs/2608.24778v1",
+      "published": "2026-08-25T16:18:38Z",
+      "authors": [
+        "Bingjun Li",
+        "Christopher Buzaid",
+        "Weihao Qu"
+      ],
+      "query_id": "gamified_learning_and_training",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2608-07965v1",
+      "title": "CyberAGENTS: Structured Autonomy for Agentic Gamified Learning in Cybersecurity",
+      "url": "http://arxiv.org/abs/2608.07965v1",
+      "published": "2026-08-08T06:59:45Z",
+      "authors": [
+        "Ivan Hornung",
+        "Deepthi Marasinghe Arachchige",
+        "Tharindu Kumarage",
+        "Garima Agrawal",
+        "Yuli Deng",
+        "Ying-Chih Chen",
+        "Huan Liu"
+      ],
+      "query_id": "gamified_learning_and_training",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    }
+  ],
+  "project_context": [
+    {
+      "path": "matrixgame-core/PRODUCTION_LOOP.md",
+      "source_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/PRODUCTION_LOOP.md",
+      "sha256": "ee24723b5f95392fc089f6e5e6cf0dcee7096fbae84f60ad69358796bd519cc6",
+      "linked_sources": []
+    },
+    {
+      "path": "matrixgame-core/RESEARCH_LINKING.md",
+      "source_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/RESEARCH_LINKING.md",
+      "sha256": "16bde1c785861914005a6d8ca9f2ff9e7c6527509a75f13e987f2ef9f9ac25cc",
+      "linked_sources": [
+        "https://developers.google.com/search/docs/ranking/ranking-systems-guide",
+        "https://infolab.stanford.edu/~backrub/google.html",
+        "https://docs.github.com/en/actions/get-started/understand-github-actions",
+        "https://developers.google.com/optimization/introduction/python",
+        "https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/",
+        "https://doi.org/10.1016/j.chb.2021.106963",
+        "https://mathworld.wolfram.com/InverseSquareLaw.html",
+        "https://openstax.org/books/university-physics-volume-2/pages/6-3-applying-gausss-law",
+        "https://physics.nist.gov/cgi-bin/cuu/Value?me%7Csearch_for=mass+of+electron"
+      ]
+    },
+    {
+      "path": "matrixgame-core/matrixgame-core/docs/ROADMAP.md",
+      "source_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/matrixgame-core/docs/ROADMAP.md",
+      "sha256": "9cccab9d78964a4052f92f56cf9e0ec4fa991e5d65a5a0df1f072de732e9060d",
+      "linked_sources": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/51276844585"
+      ]
+    },
+    {
+      "path": "matrixgame-core/matrixgame-core/docs/PROJECT_PLANNER.md",
+      "source_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/matrixgame-core/docs/PROJECT_PLANNER.md",
+      "sha256": "326784e159e715c4fd740118f6f8d5395bf5b775f84ef72913b9b6bd89c4c902",
+      "linked_sources": []
+    },
+    {
+      "path": "matrixgame-core/matrixgame-core/docs/PHYSICS_QUESTS.md",
+      "source_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/matrixgame-core/docs/PHYSICS_QUESTS.md",
+      "sha256": "a8dd9608f9c086dca9d63f823b2a9693b5dc9faadd51e9855895571036383a3a",
+      "linked_sources": [
+        "https://mathworld.wolfram.com/InverseSquareLaw.html",
+        "https://openstax.org/books/university-physics-volume-2/pages/6-3-applying-gausss-law",
+        "https://physics.nist.gov/cgi-bin/cuu/Value?me%7Csearch_for=mass+of+electron",
+        "https://gitlab.hefdi.de/aron.spang_stud.tu-darmstadt.de/geodesic_observer"
+      ]
+    },
+    {
+      "path": "matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json",
+      "source_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json",
+      "sha256": "406b327a5af51ae0f9cacbba7b45054836ee4a10383c3b81042f001e6df5e63b",
+      "linked_sources": []
+    }
+  ],
+  "errors": [],
+  "forecast_policy": "No probability or timebox is inferred; review and record it through ProjectPlanner."
+}
