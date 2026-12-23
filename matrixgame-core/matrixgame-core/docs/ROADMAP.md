@@ -2,7 +2,7 @@
 
 ## Phase 1 – Matrix Core (hier, Prototyp steht)
 - [x] Kernklassen, Allmende-Welt, 4 Entscheidungsalgorithmen, Arena, Selbsttests
-- [ ] CI grün auf GitHub (Workflow liegt in `.github/workflows/ci.yml`)
+- [ ] Erster grüner GitHub-Actions-Lauf des Repository-Root-Workflows `.github/workflows/ci.yml` (Matrix Core + Infinity Canvas)
 
 ## Phase 2 – Modell verbessern (Befunde aus E3/E4)
 - [ ] `NMaxMax-T`: Zeitkomponente / Lernen über `Agent.learn` (z. B. Gewichte anpassen)
@@ -10,12 +10,14 @@
 - [ ] Evolutionäres Turnier (Replikatordynamik): Welche Strategien setzen sich langfristig durch?
 - [ ] Parameter-Sweeps (Wachstumsrate, Rauschen, Populationsgröße) und Sensitivitätsanalyse
 - [ ] Bessere Statistik als |t| > 2 (Konfidenzintervalle, Effektgrößen)
+- [ ] Produktionsloop mit Basis-, Kandidaten- und Stressszenario über feste Seeds vergleichen
 
 ## Phase 3 – Wissensschicht
 - [ ] Matrixgraph: `KnowledgeObject` mit Relationen `CAUSES`, `SUPPORTS`, `CONTRADICTS` und PAL-Status
 - [ ] Ergebnisse (`Result`) automatisch als KnowledgeObjects ablegen
 - [ ] Lumini-Tokens als Vokabular für `Message`
 - [ ] Szenario-Editor (JSON/YAML statt Code)
+- [ ] Private, lokal gespeicherte Arbeit-/Geld-/Habitat-Szenarien mit Einheiten und Provenienz; keine stillschweigende Übertragung aus Spiel-Einheiten
 
 ## Phase 4 – Offenheit
 - [ ] Bestehende Java-Prototypen (Unit Fight Simulator, Genesis Core, Infinity Canvas) auf `World`/`Agent` portieren

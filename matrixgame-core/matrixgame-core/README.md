@@ -51,3 +51,9 @@ und bleiben auf PAL-Stufe `MODEL` bzw. `HYPOTHESIS` – nie automatisch `FACT`.
 
 Siehe [CONTRIBUTING.md](CONTRIBUTING.md) und [docs/ROADMAP.md](docs/ROADMAP.md) (dort stehen konkrete Einstiegsaufgaben).
 Lizenz: MIT.
+
+## Verbindung zum Infinity Canvas
+
+Die gemeinsame Produktionsloop, die Abgrenzung zwischen Modellbefund und Realweltvalidierung und der geplante private Ressourcenplaner stehen in [`../PRODUCTION_LOOP.md`](../PRODUCTION_LOOP.md). Die Research-Canvas-Ansicht liegt in [`../infinity-canvas/0.4.6/`](../infinity-canvas/0.4.6/).
+
+Der Repository-Root-Workflow [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) baut und testet dieses Modul und Infinity Canvas auf Java 21.
