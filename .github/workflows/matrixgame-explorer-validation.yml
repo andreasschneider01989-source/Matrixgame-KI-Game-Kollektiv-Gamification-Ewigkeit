@@ -1,0 +1,31 @@
+name: Matrixgame Explorer validation
+on:
+  push:
+    branches:
+      - feature/infinite-explorer-agent-grid-boulder-2026-12-23
+  pull_request:
+    branches:
+      - feature/web-infinite-matrix-explorer
+    paths:
+      - "web/index.html"
+      - "web/tests/**"
+      - "java/BoulderGridPhysics.java"
+      - ".github/workflows/matrixgame-explorer-validation.yml"
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Check browser source
+        run: node web/tests/check-source.mjs
+      - name: Compile and run Boulder physics self-tests
+        run: |
+          javac --release 17 -Xlint:all -Werror -d out java/BoulderGridPhysics.java
+          java -cp out BoulderGridPhysics
