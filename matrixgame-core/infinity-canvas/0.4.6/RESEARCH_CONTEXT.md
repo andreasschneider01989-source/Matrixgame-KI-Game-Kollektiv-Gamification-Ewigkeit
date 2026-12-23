@@ -47,4 +47,4 @@ Current Internet sources and their intended use are listed in `matrixgame-core/R
 
 ## Verification state
 
-Version 0.4.6 compiled with Java 21. All 35 Infinity Canvas self-tests and all 10 Matrix Core checks passed locally. The standalone research window launched and displayed the added graph nodes and controls. The repository-level GitHub Actions workflow has been added; its hosted run is pending publication of this commit.
+Version 0.4.6 compiled with Java 21. All 35 Infinity Canvas self-tests and all 10 Matrix Core checks passed locally. The standalone research window launched and displayed the added graph nodes and controls. The first hosted CI run failed during checkout, before tests, because legacy repository-root filenames exceed the runner's filename limits. The workflow now uses non-cone sparse checkout for `matrixgame-core`; its retry is pending.
