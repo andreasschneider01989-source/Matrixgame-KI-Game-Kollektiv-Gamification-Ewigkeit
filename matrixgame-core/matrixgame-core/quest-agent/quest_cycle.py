@@ -21,7 +21,7 @@ from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_ROOT = SCRIPT_DIR.parents[2]
-CONTEXT_JSON = "matrixgame-core/infinity-canvas/0.4.8/RESEARCH_CONTEXT.json"
+CONTEXT_JSON = "matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json"
 PRODUCTION_LOOP = "matrixgame-core/PRODUCTION_LOOP.md"
 GITHUB_API = "https://api.github.com"
 ARXIV_API = "https://export.arxiv.org/api/query"
@@ -71,7 +71,7 @@ def make_quest(
 
 
 def read_planned_modules(root: Path) -> list[dict[str, Any]]:
-    path = root / "matrixgame-core" / "infinity-canvas" / "0.4.8" / "RESEARCH_CONTEXT.json"
+    path = root / CONTEXT_JSON
     if not path.is_file():
         return []
     try:

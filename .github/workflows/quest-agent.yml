@@ -23,6 +23,17 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            /matrixgame-core/PRODUCTION_LOOP.md
+            /matrixgame-core/RESEARCH_LINKING.md
+            /matrixgame-core/matrixgame-core/docs/ROADMAP.md
+            /matrixgame-core/matrixgame-core/docs/PROJECT_PLANNER.md
+            /matrixgame-core/matrixgame-core/docs/PHYSICS_QUESTS.md
+            /matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json
+            /matrixgame-core/matrixgame-core/quest-agent/
+            /matrixgame-core/agent-cycles/
+          sparse-checkout-cone-mode: false
 
       - name: Set up Python
         uses: actions/setup-python@v7

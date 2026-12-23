@@ -11,7 +11,7 @@ class QuestCycleSelfCheck(unittest.TestCase):
     def test_planned_modules_remain_unestimated(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            path = root / "matrixgame-core/infinity-canvas/0.4.8"
+            path = root / "matrixgame-core/infinity-canvas/0.4.9"
             path.mkdir(parents=True)
             (path / "RESEARCH_CONTEXT.json").write_text(
                 json.dumps({"planned_modules": [{"id": "test_module", "status": "planned", "rule": "test it"}]}),
