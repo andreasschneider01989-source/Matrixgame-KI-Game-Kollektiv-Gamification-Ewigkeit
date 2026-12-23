@@ -8,6 +8,7 @@
 - Mapped the supplied Software Engineering lectures to measurable requirements, risk/resource planning, work breakdown, dependencies, monitoring, acceptance tests, and CI.
 - Added a research link-graph note: PageRank-like centrality helps discovery, while source quality, provenance, relevance, freshness, and counterevidence remain separate.
 - Added repository-level GitHub Actions CI for Matrix Core tests and Infinity Canvas self-tests.
+- Made the Matrix Core test script invoke its build script through Bash so CI does not depend on executable-bit metadata.
 
 ## Verification
 
