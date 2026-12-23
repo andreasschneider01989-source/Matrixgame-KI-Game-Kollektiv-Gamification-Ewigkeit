@@ -1,19 +1,22 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-assert.equal(scripts.length, 1, 'Expected one self-contained script');
+const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+assert.equal(scripts.length, 1, 'Expected one self-contained inline script');
 const source = scripts[0][1];
 new Function(source);
-const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
-const required = [...source.matchAll(/\$\('([^']+)'\)/g)].map(m => m[1]);
-for (const id of required) assert.ok(ids.has(id), 'Missing UI element #' + id);
-for (const id of ['world','view-editor','view-quests','view-physics','view-research','view-github','unitForm','questBoard','orbitCanvas','modelFacts','importFile']) {
-  assert.ok(ids.has(id), 'Missing #' + id);
+const idMatches = [...html.matchAll(/\\bid="([^"]+)"/g)].map(m => m[1]);
+const ids = new Set(idMatches);
+assert.equal(ids.size, idMatches.length, 'Duplicate HTML id');
+const refs = [...source.matchAll(/\\$\\('([^']+)'\\)/g)].map(m => m[1]);
+for (const id of refs) assert.ok(ids.has(id), 'Missing UI element #' + id);
+for (const id of ['world','view-editor','view-quests','view-economy','view-physics','view-research','view-github','econInventory','questBoard','craftTimber','craftMetal','craftTools','researchMetallurgy','craftPulse','attackGuardian','rockPush']) {
+  assert.ok(ids.has(id), 'Missing required element #' + id);
 }
-for (const marker of ['searchFrom','setTarget','targetNearestResource','tickBoulders','pushRock','orbitStep','saveSnapshot','applySnapshot','checkQuests','MatrixgameDebug']) {
-  assert.ok(source.includes(marker), 'Missing engine component ' + marker);
+for (const marker of ['function craftRecipe','function pushRock','function updateGateState','function guardianTick','saveSnapshot','applySnapshot','Felsblock-Manöver','Pulse Cutter']) {
+  assert.ok(source.includes(marker), 'Missing feature marker ' + marker);
 }
-assert.ok(html.includes('48 × 32') && html.includes('PR #260') && html.includes('PR #293'));
-assert.ok(!/<script[^>]+src=|<link[^>]+href=/.test(html), 'Unexpected external dependency');
-console.log('PASS — UI references, unique IDs, JavaScript syntax, Unit Editor, seven quests, Boulder and Newton labs.');
+assert.ok(html.includes('v0.5.0') && html.includes('48 × 32'));
+assert.ok(html.includes('Ein <b>Boulder</b> ist ausschließlich ein beweglicher Felsblock'));
+assert.ok(!/<script[^>]+src=|<link[^>]+href=/.test(html), 'External dependency found');
+console.log('PASS — ' + ids.size + ' unique IDs, ' + refs.length + ' UI references, JS syntax, economy, tactics, quests, save/load, no external dependencies.');
