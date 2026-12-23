@@ -1,0 +1,51 @@
+name: Matrixgame Quest Discovery Agent
+
+on:
+  push:
+    paths:
+      - ".github/workflows/quest-agent.yml"
+      - "matrixgame-core/matrixgame-core/quest-agent/**"
+      - "matrixgame-core/PRODUCTION_LOOP.md"
+      - "matrixgame-core/RESEARCH_LINKING.md"
+      - "matrixgame-core/matrixgame-core/docs/**"
+      - "matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json"
+  schedule:
+    - cron: "15 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check the discovery pipeline
+        run: python matrixgame-core/matrixgame-core/quest-agent/test_quest_cycle.py
+
+      - name: Run one discovery cycle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python matrixgame-core/matrixgame-core/quest-agent/quest_cycle.py
+
+      - name: Persist the cycle report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add matrixgame-core/agent-cycles/latest.json matrixgame-core/agent-cycles/latest.md
+          if git diff --cached --quiet; then
+            echo "No report changes to commit."
+            exit 0
+          fi
+          git commit -m "agent: record Matrixgame discovery cycle"
+          git push

@@ -4,6 +4,7 @@ This directory joins the existing collective commons simulator and the Infinity 
 
 - [Production loop and next planner milestone](PRODUCTION_LOOP.md)
 - [Research source and link graph method](RESEARCH_LINKING.md)
+- [Recurring Quest Discovery Agent](matrixgame-core/matrixgame-core/quest-agent/README.md)
 - [Matrix Core 2.0 simulator](matrixgame-core/README.md)
 - [Infinity Canvas versions](infinity-canvas/README.md)
 

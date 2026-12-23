@@ -4,6 +4,8 @@
 
 Make web and repository research repeatable for people and LLM agents. The graph is an index of sources and claims, not a way to turn popularity into truth.
 
+The recurring Quest Discovery Agent uses this link graph as part of its public project context and adds arXiv metadata as research leads. It records provenance and links but does not copy paper text or promote a discovery result into evidence without claim-level review.
+
 ## Record each source
 
 For each claim or design decision, store:

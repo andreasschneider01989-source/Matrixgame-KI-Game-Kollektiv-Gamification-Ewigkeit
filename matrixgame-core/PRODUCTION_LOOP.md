@@ -105,3 +105,9 @@ Use the canvas to make a meaningful goal, next step, dependencies, feedback, and
 ## Automation
 
 The repository-level GitHub Actions workflow compiles and tests Matrix Core 2.0, ProjectPlanner, and Infinity Canvas for pushes and pull requests that touch these modules. Its manual trigger supports rerunning verification. The local self-tests remain the fast feedback path before commit.
+
+## Recurring Quest Discovery Agent
+
+The weekly GitHub Actions cycle in `.github/workflows/quest-agent.yml` indexes an explicit set of public project documents, reads public open issues in this repository, and searches arXiv metadata for the configured research topics. It writes source-linked quest candidates and research leads to `matrixgame-core/agent-cycles/latest.json` and `latest.md`; each changed report is committed so the cycle history remains in Git. Its permission scope is limited to reading issues and writing the generated report.
+
+Candidates retain their source and evidence level. Acceptance tests, timeboxes, and completion probabilities stay unset until a reviewer supplies them through ProjectPlanner. The cycle never writes application code, sends messages, reads local/private chats or day-goal files, or treats a search rank as truth. A human or a reviewed model can choose one candidate, split it into tested causal steps, estimate a timebox and probability, implement it, run CI, and record the outcome for later scoring.

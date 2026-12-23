@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.1",
+  "project": "Matrixgame Infinity Canvas",
+  "version": "0.4.9",
+  "workflow": [
+    "question and measurable value",
+    "requirements and constraints",
+    "model and scenario",
+    "seeded simulation",
+    "measured result with evidence status",
+    "comparison with real outcomes",
+    "revised hypothesis"
+  ],
+  "evidence_levels": {
+    "E0": "unassessed",
+    "E1": "source linked",
+    "E2": "corroborated",
+    "E3": "reproduced within the named model or experiment",
+    "E4": "reviewed or formalized within the stated scope"
+  },
+  "implemented_modules": [
+    {
+      "id": "matrix_core_commons_loop",
+      "status": "implemented_in_matrix_core",
+      "cycle": [
+        "Observation",
+        "Agent.decide",
+        "Action",
+        "World.step",
+        "Feedback",
+        "Agent.learn"
+      ],
+      "resource_rule": "bounded harvest followed by logistic regrowth with seeded noise",
+      "evidence_scope": "repeatable behavior in the named simulation model; no automatic transfer to real people or habitats"
+    },
+    {
+      "id": "nmaxmax_agent",
+      "status": "implemented_in_matrix_core",
+      "objective_components": [
+        "short-term harvest",
+        "collective regeneration",
+        "resilience buffer",
+        "stock and self risk"
+      ],
+      "parameter_status": "weights are model assumptions, not natural constants"
+    },
+    {
+      "id": "matrix_core_arena",
+      "status": "implemented",
+      "experiment_seeds": 200,
+      "model_results": [
+        "homogeneous N-Max-Max outlives and out-harvests Greedy in this model",
+        "the 5/5 mixed-population lifetime hypothesis is refuted in this model",
+        "the simple reciprocity population has higher E4 welfare than N-Max-Max in this model"
+      ],
+      "scope": "MODEL only; not a social or empirical finding"
+    },
+    {
+      "id": "infinity_research_canvas",
+      "status": "implemented",
+      "views": [
+        "Aron project layers",
+        "Newton baseline",
+        "open formula hypothesis",
+        "Matrix Core loop",
+        "N-Max-Max",
+        "Arena evidence",
+        "engineering workflow",
+        "research link graph",
+        "ProjectPlanner",
+        "recurring Quest Discovery Agent",
+        "GentleRoutineApp",
+        "radial-flux dimension baseline",
+        "cube-count identities",
+        "NIST electron-mass reference"
+      ]
+    },
+    {
+      "id": "project_planner",
+      "status": "implemented_and_tested_locally",
+      "story_contract": [
+        "actor and need",
+        "measurable benefit",
+        "causal input-operation-output steps",
+        "acceptance test per causal step",
+        "effort estimate",
+        "timebox",
+        "workflow profile"
+      ],
+      "forecast_event": "all acceptance tests pass within the story timebox",
+      "forecast_updates": "append dated probability and evidence basis",
+      "decision_rule": "value points * completion probability / estimated effort hours",
+      "post_outcome_score": "Brier score per saved forecast; small samples are not called calibrated",
+      "privacy": "public fixtures are synthetic; personal plan inputs stay in ignored local private-plans"
+    },
+    {
+      "id": "gentle_routine_app",
+      "status": "implemented_local_desktop_ui",
+      "interaction": [
+        "one optional next-step suggestion",
+        "visible finish condition",
+        "optional timebox",
+        "optional forecast",
+        "count-up timer without alert",
+        "user-controlled pause, skip, return, complete"
+      ],
+      "pressure_controls": [
+        "no streaks",
+        "no penalties",
+        "no sound",
+        "no pop-ups",
+        "no push alerts",
+        "no automatic messages"
+      ],
+      "privacy": "routine text saved locally under the user home directory; no network code; skipped tasks are not scored"
+    },
+    {
+      "id": "radial_flux_dimension_baseline",
+      "status": "implemented_and_checked",
+      "assumptions": [
+        "Euclidean geometry",
+        "spherical symmetry",
+        "conserved radial flux"
+      ],
+      "formula": "I(lambda*r)/I(r) = lambda^(1-d)",
+      "scope": "mathematical baseline only; not empirical evidence for spatial dimension or a physical force law"
+    },
+    {
+      "id": "cube_cell_counts",
+      "status": "implemented_and_checked",
+      "identities": [
+        "2^3 = 8",
+        "3^3 = 27"
+      ],
+      "scope": "combinatorial counts; no physical inference without an additional predictive model"
+    },
+    {
+      "id": "matrixgame_quest_discovery_agent",
+      "status": "implemented_scheduled_public_source_cycle",
+      "sources": ["allowlisted public project documents", "public repository issues", "arXiv metadata"],
+      "outputs": ["source-linked quest candidates", "research leads", "evidence status", "open forecast fields"],
+      "schedule": "weekly Monday 08:15 UTC with manual workflow dispatch",
+      "privacy": "no private chat or local file access; no message sending; no application-code writes",
+      "forecast_policy": "timebox and completion probability remain null until reviewed and entered through ProjectPlanner"
+    }
+  ],
+  "planned_modules": [
+    {
+      "id": "private_work_money_habitat_scenario_planner",
+      "status": "planned_not_implemented",
+      "inputs": [
+        "time",
+        "cash with currency and timeframe",
+        "tasks",
+        "materials",
+        "energy",
+        "water",
+        "food",
+        "capacity",
+        "provenance"
+      ],
+      "outputs": [
+        "time/cash/resource tradeoffs",
+        "capacity",
+        "risk ranges",
+        "scenario comparison"
+      ],
+      "privacy": "personal scenario values remain local by default"
+    },
+    {
+      "id": "source_discovery_graph",
+      "status": "planned",
+      "rule": "PageRank-like centrality may help discover connected sources, but does not measure truth"
+    },
+    {
+      "id": "gentle_routine_to_project_quest_bridge",
+      "status": "planned",
+      "rule": "copy only a task the user explicitly selects into ProjectPlanner"
+    },
+    {
+      "id": "gravity_simulator_dimension_comparison",
+      "status": "planned",
+      "rule": "compare actual Java simulator outputs with d=2/3/4 baseline slopes and report discretization error"
+    },
+    {
+      "id": "one_sixth_electron_mass_test",
+      "status": "open_hypothesis",
+      "rule": "require a defined equation, units, and falsifiable independent prediction before a numeric test"
+    }
+  ],
+  "engineering_mapping": {
+    "course_slides": "Richard Bubel and Dominic Scheurer, TU Darmstadt Software Engineering lecture (2016), merged PDF pages 51-52, 73, 78, 114-115, 156, 261",
+    "mapped_practices": [
+      "measurable use-case value",
+      "time/budget/resource constraints",
+      "risk",
+      "work breakdown",
+      "dependency and critical path",
+      "monitoring",
+      "acceptance tests",
+      "CI",
+      "test automation"
+    ],
+    "validation_rule": "software verification and real-use validation are separate claims"
+  },
+  "objective_policy": {
+    "default": "keep time, cash, resource stock, capacity, risk, and self-reported wellbeing as separate measures",
+    "weighted_score": "if used, expose weights and compare scenarios under alternative weights"
+  },
+  "verification": {
+    "previous_version_self_tests_passed": 35,
+    "previous_version_self_tests_total": 35,
+    "current_version_0_4_7": {
+      "matrix_core_source_and_test_files_compiled": 23,
+      "commons_checks_passed": 10,
+      "project_planner_checks_passed": 24,
+      "canvas_self_tests_passed": 35,
+      "research_workspace_launch": "passed",
+      "github_actions_run": 51291059967,
+      "github_actions_conclusion": "success"
+    },
+    "previous_version_0_4_7": {
+      "commit": "edc508d1a98909fbd48a0806387fb5a26de8a1e3",
+      "github_actions_run": 51291059967,
+      "github_actions_conclusion": "success"
+    },
+    "previous_version_0_4_8": {
+      "matrix_core_source_and_test_files_compiled": 30,
+      "commons_checks_passed": 10,
+      "project_planner_checks_passed": 24,
+      "gentle_routine_checks_passed": 18,
+      "gravity_baseline_checks_passed": 8,
+      "canvas_self_tests_passed": 39,
+      "gui_window_visual_check": "pending; Windows visual-inspection helper timed out",
+      "github_actions_run": 51330794000,
+      "github_actions_conclusion": "success"
+    },
+    "current_version_0_4_9": {
+      "matrix_core_source_and_test_files_compiled": 30,
+      "commons_checks_passed": 10,
+      "project_planner_checks_passed": 24,
+      "gentle_routine_checks_passed": 18,
+      "gravity_baseline_checks_passed": 8,
+      "canvas_self_tests_passed": 40,
+      "quest_agent_self_checks_passed": 6,
+      "github_actions": "pending_commit"
+    }
+  },
+  "persistence_note": "This context is available when committed and consulted; future model sessions do not automatically retain it."
+}

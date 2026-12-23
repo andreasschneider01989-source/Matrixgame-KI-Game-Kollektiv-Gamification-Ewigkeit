@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "repository": "andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit",
+  "arxiv_queries": [
+    {
+      "id": "cooperative_multi_agent_systems",
+      "query": "all:multiagent AND all:cooperative"
+    },
+    {
+      "id": "software_project_planning",
+      "query": "all:software AND all:project AND all:planning"
+    },
+    {
+      "id": "gamified_learning_and_training",
+      "query": "all:gamification AND all:learning"
+    },
+    {
+      "id": "compiler_and_language_models",
+      "query": "all:compiler AND all:LLM"
+    },
+    {
+      "id": "inverse_square_physics",
+      "query": "all:inverse AND all:square AND all:physics"
+    }
+  ],
+  "max_results_per_query": 5,
+  "project_context": [
+    "matrixgame-core/PRODUCTION_LOOP.md",
+    "matrixgame-core/RESEARCH_LINKING.md",
+    "matrixgame-core/matrixgame-core/docs/ROADMAP.md",
+    "matrixgame-core/matrixgame-core/docs/PROJECT_PLANNER.md",
+    "matrixgame-core/matrixgame-core/docs/PHYSICS_QUESTS.md",
+    "matrixgame-core/infinity-canvas/0.4.8/RESEARCH_CONTEXT.json"
+  ]
+}

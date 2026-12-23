@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/matrixgame-core/quest-agent/quest_contract.schema.json",
+  "title": "Matrixgame Quest Candidate",
+  "description": "A source-linked, reviewable candidate for later planning. Missing estimates stay null until a person or a calibrated workflow supplies them.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "source_type",
+    "source_refs",
+    "evidence_status",
+    "acceptance_test",
+    "timebox_minutes",
+    "completion_probability",
+    "forecast_event",
+    "readiness"
+  ],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "source_type": {"type": "string", "minLength": 1},
+    "source_refs": {
+      "type": "array",
+      "items": {"type": "string", "format": "uri"},
+      "minItems": 1
+    },
+    "evidence_status": {"enum": ["E0", "E1", "E2", "E3", "E4"]},
+    "acceptance_test": {"type": ["string", "null"]},
+    "timebox_minutes": {"type": ["integer", "null"], "minimum": 1},
+    "completion_probability": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "forecast_event": {"type": ["string", "null"]},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "readiness": {"enum": ["needs_review", "ready_for_project_planner", "in_progress", "done"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
