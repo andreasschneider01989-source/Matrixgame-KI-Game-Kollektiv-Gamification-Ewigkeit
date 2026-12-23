@@ -31,6 +31,30 @@ The Arena tests 200 fixed seeds. Its report supports some hypotheses and refutes
 
 This joins the lecture material on project-plan constraints, resource and risk analysis, work breakdown, dependencies, critical-path scheduling, monitoring, acceptance tests, and CI. The course slides also use measurable business value as a test for a use case. Relevant pages in the supplied merged lecture PDF: 51–52, 73, 78, 114–115, 156, and 261.
 
+## Testable user stories as quests
+
+`matrixgame.planning.ProjectPlanner` makes the small work package executable as a planning object:
+
+```text
+user story → causal input/operation/output steps → acceptance tests → timebox + forecast
+           → test evidence + actual time → Brier score → revised next forecast
+```
+
+Every causal step has an acceptance check and estimated minutes. A story carries a total timebox, value points,
+a probability for the specific event “all acceptance tests pass within the timebox”, and dated reasons for
+forecast updates. Completion is blocked until every acceptance test passes. Over-time completion is recorded
+as work completed but the timebox forecast missed.
+
+Ready quests are ranked by `value points × probability ÷ estimated effort hours`. This keeps the arithmetic
+inspectable. It is not a universal objective: value points and the probability are explicit human estimates.
+Forecast revisions are never hidden; Brier scores are produced after outcomes, and small samples are not
+presented as calibration. The workflow profile can name Waterfall, V-model, or Iterative stages. The current
+engine exposes these stages but does not automate a full development methodology.
+
+The public JSON example is synthetic. Personal or sensitive tasks belong only in the ignored local
+`matrixgame-core/private-plans/` directory; do not put personal contacts, administrative correspondence, or
+intimate details in the public repo.
+
 ## Probability and optimization discipline
 
 - Keep **task completion probability**, **forecast probability**, and **simulation result frequency** distinct.
@@ -67,4 +91,4 @@ Use the canvas to make a meaningful goal, next step, dependencies, feedback, and
 
 ## Automation
 
-The repository-level GitHub Actions workflow compiles and tests Matrix Core 2.0 and Infinity Canvas 0.4.6 for pushes and pull requests that touch these modules. Its manual trigger supports rerunning verification. The local self-tests remain the fast feedback path before commit.
+The repository-level GitHub Actions workflow compiles and tests Matrix Core 2.0, ProjectPlanner, and Infinity Canvas for pushes and pull requests that touch these modules. Its manual trigger supports rerunning verification. The local self-tests remain the fast feedback path before commit.

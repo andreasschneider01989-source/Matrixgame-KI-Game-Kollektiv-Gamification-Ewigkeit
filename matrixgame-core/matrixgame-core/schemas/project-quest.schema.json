@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/matrixgame-core/schemas/project-quest.schema.json",
+  "title": "Matrixgame Project Quest",
+  "description": "A synthetic or local-only user story with causal work, acceptance tests, effort, and a revisable completion forecast.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "persona", "need", "benefit", "valuePoints", "timeboxMinutes", "actualMinutes", "probability", "workflow", "status", "causalSteps", "acceptanceTests", "forecastHistory", "metTimebox"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "persona": {"type": "string", "minLength": 1},
+    "need": {"type": "string", "minLength": 1},
+    "benefit": {"type": "string", "minLength": 1},
+    "valuePoints": {"type": "integer", "minimum": 0},
+    "timeboxMinutes": {"type": "integer", "minimum": 1},
+    "actualMinutes": {"type": "integer", "minimum": 0},
+    "probability": {"type": "number", "minimum": 0, "maximum": 1},
+    "workflow": {"enum": ["WATERFALL", "V_MODEL", "ITERATIVE"]},
+    "status": {"enum": ["BACKLOG", "READY", "IN_PROGRESS", "BLOCKED", "DONE", "DROPPED"]},
+    "causalSteps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/causalStep"}},
+    "acceptanceTests": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/acceptanceTest"}},
+    "forecastHistory": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/forecast"}},
+    "metTimebox": {"type": ["boolean", "null"]}
+  },
+  "$defs": {
+    "causalStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "input", "operation", "output", "estimatedMinutes", "dependsOn"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "input": {"type": "string", "minLength": 1},
+        "operation": {"type": "string", "minLength": 1},
+        "output": {"type": "string", "minLength": 1},
+        "estimatedMinutes": {"type": "integer", "minimum": 1},
+        "dependsOn": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "acceptanceTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "causalStepId", "instruction", "expectedResult", "status", "evidence", "testedAt"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "causalStepId": {"type": "string", "minLength": 1},
+        "instruction": {"type": "string", "minLength": 1},
+        "expectedResult": {"type": "string", "minLength": 1},
+        "status": {"enum": ["NOT_RUN", "PASSED", "FAILED"]},
+        "evidence": {"type": "string"},
+        "testedAt": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "forecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recordedAt", "probability", "basis"],
+      "properties": {
+        "recordedAt": {"type": "string", "format": "date-time"},
+        "probability": {"type": "number", "minimum": 0, "maximum": 1},
+        "basis": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

@@ -25,7 +25,7 @@ Jedes Experiment läuft über feste Seeds `baseSeed .. baseSeed+n-1`. Gleicher S
 
 ## Produktionsloop und Infinity Canvas
 
-Der vorhandene Allmende-Zyklus ist `Observation → decide → Action → Resource update → Feedback → learn`. Die Infinity-Canvas-Karte verbindet ihn mit N-Max-Max, Arena-Experimenten, Software-Engineering-Akzeptanztests und den noch offenen privaten Arbeit/Habitat-Szenarien. Siehe [`../../PRODUCTION_LOOP.md`](../../PRODUCTION_LOOP.md) und [`../../infinity-canvas/0.4.6/README.md`](../../infinity-canvas/0.4.6/README.md).
+Der vorhandene Allmende-Zyklus ist `Observation → decide → Action → Resource update → Feedback → learn`. Die Infinity-Canvas-Karte verbindet ihn mit N-Max-Max, Arena-Experimenten, `ProjectPlanner`, Software-Engineering-Akzeptanztests und den noch offenen privaten Arbeit/Habitat-Szenarien. Siehe [`../../PRODUCTION_LOOP.md`](../../PRODUCTION_LOOP.md) und [`../../infinity-canvas/0.4.7/README.md`](../../infinity-canvas/0.4.7/README.md).
 
 Szenarien müssen Ziel, Maßeinheit, Zeithorizont, Ressourcenbegrenzung, Modellversion und Seed ausweisen. Realisierungschancen, Seed-Häufigkeiten und persönliche Prognosen bleiben unterschiedliche Kennzahlen.
 

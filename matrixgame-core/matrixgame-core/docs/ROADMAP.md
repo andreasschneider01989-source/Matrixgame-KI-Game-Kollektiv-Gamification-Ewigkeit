@@ -2,7 +2,8 @@
 
 ## Phase 1 – Matrix Core (hier, Prototyp steht)
 - [x] Kernklassen, Allmende-Welt, 4 Entscheidungsalgorithmen, Arena, Selbsttests
-- [x] Erster grüner GitHub-Actions-Lauf des Repository-Root-Workflows [`.github/workflows/ci.yml`](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/51275961906) (Matrix Core + Infinity Canvas)
+- [x] Erster grüner GitHub-Actions-Lauf des Repository-Root-Workflows [`.github/workflows/ci.yml`](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/51276844585) (Matrix Core + Infinity Canvas)
+- [x] `ProjectPlanner`: testbare User Stories, IO-Kausalkette, Zeitbox, Prognoseverlauf, Brier-Auswertung und transparente Rangfolge
 
 ## Phase 2 – Modell verbessern (Befunde aus E3/E4)
 - [ ] `NMaxMax-T`: Zeitkomponente / Lernen über `Agent.learn` (z. B. Gewichte anpassen)
@@ -18,6 +19,8 @@
 - [ ] Lumini-Tokens als Vokabular für `Message`
 - [ ] Szenario-Editor (JSON/YAML statt Code)
 - [ ] Private, lokal gespeicherte Arbeit-/Geld-/Habitat-Szenarien mit Einheiten und Provenienz; keine stillschweigende Übertragung aus Spiel-Einheiten
+- [ ] Story-Abhängigkeiten über mehrere Quests terminieren und kritischen Pfad aus den Zeitbudgets berechnen
+- [ ] Forecast-Historie nach vergleichbaren Quest-Klassen auswerten, bevor Wahrscheinlichkeiten datenbasiert angepasst werden
 
 ## Phase 4 – Offenheit
 - [ ] Bestehende Java-Prototypen (Unit Fight Simulator, Genesis Core, Infinity Canvas) auf `World`/`Agent` portieren

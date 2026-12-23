@@ -15,9 +15,14 @@ Hypothese -> Simulation -> Experiment -> Messung -> Ergebnis (mit PAL-Status) ->
 Voraussetzung: Java 21 (keine weiteren Abhängigkeiten).
 
 ```bash
-./test.sh        # baut und führt die Selbsttests aus
-./run.sh 200     # Arena mit 200 Seeds, schreibt results/ARENA.md
+bash test.sh     # baut und führt Core- und Projektplaner-Selbsttests aus
+bash run.sh 200  # Arena mit 200 Seeds, schreibt results/ARENA.md
+java -cp out matrixgame.planning.ProjectPlannerDemo # zeigt Quest-Rangfolge mit synthetischen Daten
 ```
+
+Unter Windows PowerShell sind die entsprechenden Befehle `./test.ps1`, `./run.ps1 200`
+und `java -cp out matrixgame.planning.ProjectPlannerDemo`. Beide Einstiege kompilieren
+mit dem installierten JDK; Git Bash ist dafür nicht nötig.
 
 ## Bausteine (`src/matrixgame/core`)
 
@@ -29,6 +34,7 @@ Voraussetzung: Java 21 (keine weiteren Abhängigkeiten).
 | `World`, `Simulation` | Zustand + Regeln + Zufall + Rückkopplung + Zeit |
 | `Experiment`, `Result` | Hypothese → Test → Ergebnis |
 | `Pal`, `Claim` | Probability Annotation Layer: FACT / MODEL / HYPOTHESIS / FICTION + Konfidenz |
+| `planning.ProjectPlanner` | User Story → kausale IO-Schritte → Akzeptanztests → Zeitbox → Prognose → Ergebnis |
 
 Das erste Szenario (`src/matrixgame/commons`) ist eine **Allmende** (Tragedy of the Commons) mit
 vier Entscheidungsalgorithmen: `GreedyAgent`, `RandomAgent`, `ReciprocatorAgent` und `NMaxMaxAgent`
@@ -54,6 +60,17 @@ Lizenz: MIT.
 
 ## Verbindung zum Infinity Canvas
 
-Die gemeinsame Produktionsloop, die Abgrenzung zwischen Modellbefund und Realweltvalidierung und der geplante private Ressourcenplaner stehen in [`../PRODUCTION_LOOP.md`](../PRODUCTION_LOOP.md). Die Research-Canvas-Ansicht liegt in [`../infinity-canvas/0.4.6/`](../infinity-canvas/0.4.6/).
+Die gemeinsame Produktionsloop, die Abgrenzung zwischen Modellbefund und Realweltvalidierung und der geplante private Ressourcenplaner stehen in [`../PRODUCTION_LOOP.md`](../PRODUCTION_LOOP.md). Die Research-Canvas-Ansicht liegt in [`../infinity-canvas/0.4.7/`](../infinity-canvas/0.4.7/).
 
 Der Repository-Root-Workflow [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) baut und testet dieses Modul und Infinity Canvas auf Java 21.
+
+## Projektplanung als testbare Quests
+
+Der dependency-freie `ProjectPlanner` speichert eine Story mit überprüfbarem Nutzen, IO-Kausalkette,
+Zeitbudget, Tests, Prognoseverlauf und gewähltem Prozessmodell. Die Rangfolge ist eine offengelegte
+Heuristik für erwartete Wertpunkte je geschätzter Stunde. Details, Schema und synthetisches Beispiel
+stehen in [`docs/PROJECT_PLANNER.md`](docs/PROJECT_PLANNER.md), [`schemas/project-quest.schema.json`](schemas/project-quest.schema.json)
+und [`examples/project-quest.synthetic.json`](examples/project-quest.synthetic.json).
+
+Persönliche Planwerte gehören in `private-plans/`; dieser Ordner wird ignoriert und nicht veröffentlicht.
+Öffentliche Beispiele enthalten nur synthetische Daten.

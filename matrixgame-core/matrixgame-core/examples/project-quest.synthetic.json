@@ -1,0 +1,41 @@
+{
+  "id": "synthetic-cli-test",
+  "persona": "open-source contributor",
+  "need": "add one small, testable project-planning feature",
+  "benefit": "reviewers can reproduce whether it worked",
+  "valuePoints": 5,
+  "timeboxMinutes": 90,
+  "actualMinutes": 0,
+  "probability": 0.65,
+  "workflow": "V_MODEL",
+  "status": "READY",
+  "causalSteps": [
+    {
+      "id": "add-planner-check",
+      "input": "a Java story and acceptance-test fixture",
+      "operation": "implement a bounded planner behavior",
+      "output": "a reproducible test result",
+      "estimatedMinutes": 60,
+      "dependsOn": []
+    }
+  ],
+  "acceptanceTests": [
+    {
+      "id": "planner-test-passes",
+      "causalStepId": "add-planner-check",
+      "instruction": "Run bash test.sh",
+      "expectedResult": "Matrix Core and ProjectPlanner checks pass",
+      "status": "NOT_RUN",
+      "evidence": "",
+      "testedAt": null
+    }
+  ],
+  "forecastHistory": [
+    {
+      "recordedAt": "2026-12-23T00:00:00Z",
+      "probability": 0.65,
+      "basis": "synthetic starting estimate; no personal history used"
+    }
+  ],
+  "metTimebox": null
+}
