@@ -32,8 +32,8 @@ jobs:
       - name: Test Matrix Core 2.0
         working-directory: matrixgame-core/matrixgame-core
         run: bash test.sh
-      - name: Test Infinity Canvas 0.4.7
-        working-directory: matrixgame-core/infinity-canvas/0.4.7
+      - name: Test Infinity Canvas 0.4.8
+        working-directory: matrixgame-core/infinity-canvas/0.4.8
         run: |
           mkdir -p build
           javac --release 21 -encoding UTF-8 -d build MatrixgameInfinityCanvas.java ResearchWorkspace.java

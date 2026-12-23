@@ -91,7 +91,8 @@
       "project_planner_checks_passed": 24,
       "canvas_self_tests_passed": 35,
       "research_workspace_launch": "passed",
-      "github_actions": "pending_commit"
+      "github_actions_run": 51291059967,
+      "github_actions_conclusion": "success"
     }
   },
   "persistence_note": "This context is available when committed and consulted; future model sessions do not automatically retain it."

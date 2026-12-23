@@ -8,6 +8,11 @@ Existenz -> Wahrnehmung -> Information -> Verarbeitung -> Entscheidung -> Aktion
 
 Im Code: `Observation` → `Agent.decide` → `Action` → `World.step` → `Feedback` → `Agent.learn`.
 
+Die Planungsansicht ergänzt den Code um eine lokale Interaktionsschleife: kleine, freiwillige
+Aufgabe wählen → einen sichtbaren nächsten Schritt starten → nach eigenem Ermessen pausieren,
+überspringen oder abschließen → Ergebnis und optionale Prognose prüfen. Routine-Text wird lokal
+gespeichert und fließt nicht in den Core-Simulator oder GitHub-Commits ein.
+
 ## Systemformel
 
 `System = Zustand + Regeln + Zufall + Rückkopplung + Zeit`

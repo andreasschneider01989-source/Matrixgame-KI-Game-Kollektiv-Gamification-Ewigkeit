@@ -4,6 +4,8 @@
 - [x] Kernklassen, Allmende-Welt, 4 Entscheidungsalgorithmen, Arena, Selbsttests
 - [x] Erster grüner GitHub-Actions-Lauf des Repository-Root-Workflows [`.github/workflows/ci.yml`](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/51276844585) (Matrix Core + Infinity Canvas)
 - [x] `ProjectPlanner`: testbare User Stories, IO-Kausalkette, Zeitbox, Prognoseverlauf, Brier-Auswertung und transparente Rangfolge
+- [x] `GentleRoutineApp`: lokale Desktop-Interaktion mit manuell gewählter Zeitbox, optionaler Prognose, stiller Pause und neutralem Skip
+- [x] `GravityLawBaseline`: ausführbarer D-Dimensionen-Vergleich unter ausdrücklich gesetzter Fluss- und Symmetrieannahme
 
 ## Phase 2 – Modell verbessern (Befunde aus E3/E4)
 - [ ] `NMaxMax-T`: Zeitkomponente / Lernen über `Agent.learn` (z. B. Gewichte anpassen)
@@ -21,6 +23,9 @@
 - [ ] Private, lokal gespeicherte Arbeit-/Geld-/Habitat-Szenarien mit Einheiten und Provenienz; keine stillschweigende Übertragung aus Spiel-Einheiten
 - [ ] Story-Abhängigkeiten über mehrere Quests terminieren und kritischen Pfad aus den Zeitbudgets berechnen
 - [ ] Forecast-Historie nach vergleichbaren Quest-Klassen auswerten, bevor Wahrscheinlichkeiten datenbasiert angepasst werden
+- [ ] Ausgewählte aktuelle Routine-Quest optional als `UserStory` mit expliziter IO-Kausalkette in den Planner übernehmen
+- [ ] Messwerte aus dem Java-Gravity-Simulator in 2D/3D/4D gegen den bedingten Fluss-Exponent prüfen; Diskretisierungsfehler getrennt ausweisen
+- [ ] Eine konkrete, dimensionsrichtige Vorhersage des Sechstel-Elektronenmassen-Modells formulieren, bevor ein numerischer Test angelegt wird
 
 ## Phase 4 – Offenheit
 - [ ] Bestehende Java-Prototypen (Unit Fight Simulator, Genesis Core, Infinity Canvas) auf `World`/`Agent` portieren

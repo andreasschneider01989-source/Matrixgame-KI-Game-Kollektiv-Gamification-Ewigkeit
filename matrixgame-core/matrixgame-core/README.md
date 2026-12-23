@@ -15,14 +15,15 @@ Hypothese -> Simulation -> Experiment -> Messung -> Ergebnis (mit PAL-Status) ->
 Voraussetzung: Java 21 (keine weiteren Abhängigkeiten).
 
 ```bash
-bash test.sh     # baut und führt Core- und Projektplaner-Selbsttests aus
+bash test.sh     # baut und führt Core-, Planner-, Routine- und Physikchecks aus
 bash run.sh 200  # Arena mit 200 Seeds, schreibt results/ARENA.md
 java -cp out matrixgame.planning.ProjectPlannerDemo # zeigt Quest-Rangfolge mit synthetischen Daten
+java -cp out matrixgame.planning.GentleRoutineApp # öffnet die lokale Routineansicht
+java -cp out matrixgame.physics.GravityLawDemo # zeigt die bedingte D-Dimensionen-Baseline
 ```
 
 Unter Windows PowerShell sind die entsprechenden Befehle `./test.ps1`, `./run.ps1 200`
-und `java -cp out matrixgame.planning.ProjectPlannerDemo`. Beide Einstiege kompilieren
-mit dem installierten JDK; Git Bash ist dafür nicht nötig.
+und `./run-routine.ps1`. `./build.ps1` kompiliert alle Java-Dateien mit dem installierten JDK.
 
 ## Bausteine (`src/matrixgame/core`)
 
@@ -35,6 +36,8 @@ mit dem installierten JDK; Git Bash ist dafür nicht nötig.
 | `Experiment`, `Result` | Hypothese → Test → Ergebnis |
 | `Pal`, `Claim` | Probability Annotation Layer: FACT / MODEL / HYPOTHESIS / FICTION + Konfidenz |
 | `planning.ProjectPlanner` | User Story → kausale IO-Schritte → Akzeptanztests → Zeitbox → Prognose → Ergebnis |
+| `planning.GentleRoutineApp` | lokale, freiwillige nächste Schritte mit Pause, skip ohne Strafscore und manueller Prognose |
+| `physics.GravityLawBaseline` | bedingte radiale Fluss-Baseline für verschiedene Raumdimensionen |
 
 Das erste Szenario (`src/matrixgame/commons`) ist eine **Allmende** (Tragedy of the Commons) mit
 vier Entscheidungsalgorithmen: `GreedyAgent`, `RandomAgent`, `ReciprocatorAgent` und `NMaxMaxAgent`
@@ -74,3 +77,17 @@ und [`examples/project-quest.synthetic.json`](examples/project-quest.synthetic.j
 
 Persönliche Planwerte gehören in `private-plans/`; dieser Ordner wird ignoriert und nicht veröffentlicht.
 Öffentliche Beispiele enthalten nur synthetische Daten.
+
+## Sanfte Routinen und Physik-Quests
+
+`./run-routine.ps1` öffnet die bedienbare Routineansicht. Sie hat keine Streaks, Töne, Pop-ups,
+Push-Mitteilungen oder automatische Nachrichten. Aufgaben und Prognosen bleiben unter
+`%USERPROFILE%/.matrixgame/` lokal; das Programm sendet keine Daten. Pause und Überspringen
+bleiben ohne Strafscore. Die optionalen Prognosen sind Schätzungen und werden nicht automatisch
+verändert. Details stehen in [`docs/GENTLE_ROUTINES.md`](docs/GENTLE_ROUTINES.md).
+
+`java -cp out matrixgame.physics.GravityLawDemo` prüft eine bedingte mathematische Baseline:
+bei erhaltener radialer Flussmenge und Kugelsymmetrie folgt in drei euklidischen Raumdimensionen
+`I(r) ∝ 1/r²`. Die Zählungen `2³=8` und `3³=27` werden als Kombinatorik geführt und nicht als
+physikalischer Beleg. Die offenen Physik-Quests und Annahmen stehen in
+[`docs/PHYSICS_QUESTS.md`](docs/PHYSICS_QUESTS.md).

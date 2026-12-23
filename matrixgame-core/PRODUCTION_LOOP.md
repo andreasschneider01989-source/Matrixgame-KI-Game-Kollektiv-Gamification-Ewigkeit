@@ -51,6 +51,19 @@ Forecast revisions are never hidden; Brier scores are produced after outcomes, a
 presented as calibration. The workflow profile can name Waterfall, V-model, or Iterative stages. The current
 engine exposes these stages but does not automate a full development methodology.
 
+`GentleRoutineApp` is the user-facing daily layer: an optional next-step suggestion, a visible finish
+condition, an optional up-counting focus timer, and user-controlled pause, skip, return, or completion.
+It has no streaks, sound, push alerts, automatic messages, or upload. Skipping remains unscored. Routine
+text lives in a local properties file. The interface does not set medication, treatment, exercise, or
+social-contact requirements; users add only the steps they currently choose. See
+[`matrixgame-core/docs/GENTLE_ROUTINES.md`](matrixgame-core/docs/GENTLE_ROUTINES.md).
+
+For physics work, `GravityLawBaseline` checks the conditional radial-flux ratio `I(λr)/I(r)=λ^(1-d)`.
+It keeps the 3D inverse-square baseline separate from empirical validation and from cube cell counts
+`2³=8`, `3³=27`. The exact one-sixth electron-mass proposal stays open until it has a defined equation,
+units, and a prediction that can fail. The [physics quest note](matrixgame-core/docs/PHYSICS_QUESTS.md)
+records sources, assumptions, and acceptance tests.
+
 The public JSON example is synthetic. Personal or sensitive tasks belong only in the ignored local
 `matrixgame-core/private-plans/` directory; do not put personal contacts, administrative correspondence, or
 intimate details in the public repo.

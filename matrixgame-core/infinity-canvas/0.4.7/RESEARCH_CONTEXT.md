@@ -53,4 +53,4 @@ Current Internet sources and their intended use are listed in `matrixgame-core/R
 
 ## Verification state
 
-Version 0.4.7 compiled 23 Matrix Core source and test files with Java 21. All 10 commons checks and 24 ProjectPlanner checks passed; the Canvas passed 35/35 self-tests and `ResearchWorkspace.main()` launched. GitHub Actions verification remains pending until this version is committed.
+Version 0.4.7 compiled 23 Matrix Core source and test files with Java 21. All 10 commons checks and 24 ProjectPlanner checks passed; the Canvas passed 35/35 self-tests and `ResearchWorkspace.main()` launched. GitHub Actions run 51291059967 passed for the repository commit that included this version.

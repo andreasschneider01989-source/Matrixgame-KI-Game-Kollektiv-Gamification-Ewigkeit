@@ -43,6 +43,9 @@ For an initial source search, sort candidates in stages: query/claim relevance, 
 | [Google OR-Tools optimization guide](https://developers.google.com/optimization/introduction/python) | Define variables, objective, and constraints; choose a solver only after problem type is clear. |
 | NASA, [Systems Engineering Handbook: Fundamentals](https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/) | Distinguish verification against requirements from validation for the intended purpose and environment; evaluate cost, schedule, performance, and risk tradeoffs. |
 | Krath, Schürmann, von Korflesch, [systematic review of gamification foundations](https://doi.org/10.1016/j.chb.2021.106963) | Design and measure goals, guided paths, feedback, choice, and manageable steps; do not assume game elements work by themselves. |
+| [Wolfram MathWorld, Inverse-Square Law](https://mathworld.wolfram.com/InverseSquareLaw.html) | Conditional radial-flux scaling in `d`-dimensional Euclidean space; use for a mathematical baseline under explicit symmetry and conserved-flux assumptions. |
+| [OpenStax University Physics Vol. 2, Applying Gauss's Law](https://openstax.org/books/university-physics-volume-2/pages/6-3-applying-gausss-law) | Spherical symmetry and the relation between flux, sphere area, and the 3D inverse-square electric-field magnitude. |
+| [NIST CODATA 2022 electron mass](https://physics.nist.gov/cgi-bin/cuu/Value?me%7Csearch_for=mass+of+electron) | Reference measurement for a future, precisely defined electron-mass prediction; not evidence for the one-sixth proposal. |
 
 ## Future research query template
 

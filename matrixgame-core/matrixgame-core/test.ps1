@@ -8,3 +8,7 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & java -ea -cp (Join-Path $PSScriptRoot 'out') matrixgame.planning.ProjectPlannerSelfCheck
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& java -ea -cp (Join-Path $PSScriptRoot 'out') matrixgame.planning.GentleRoutineSelfCheck
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& java -ea -cp (Join-Path $PSScriptRoot 'out') matrixgame.physics.GravityLawSelfCheck
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
