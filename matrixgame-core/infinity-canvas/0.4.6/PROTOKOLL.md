@@ -14,7 +14,7 @@
 - Infinity Canvas self-tests: 35/35 passed in local verification.
 - Matrix Core self-tests: all 10 checks passed after compiling 21 source and test files with Java 21.
 - `ResearchWorkspace.main()` launched the updated graph; the new Matrix Core, N-Max-Max, Arena, work/money/habitat, engineering, and research-link nodes were visible with the canvas controls.
-- The first hosted workflow run failed during repository checkout, before tests, because existing root paths exceed the runner's filename limits. The workflow now uses non-cone sparse checkout for `matrixgame-core`; the retry is pending.
+- The first hosted workflow run failed during repository checkout, before tests, because existing root paths exceed the runner's filename limits. After restricting checkout to `matrixgame-core`, [GitHub Actions run 51275961906](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/51275961906) passed both jobs.
 
 ## Limits
 

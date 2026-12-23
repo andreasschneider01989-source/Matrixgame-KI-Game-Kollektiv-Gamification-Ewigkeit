@@ -2,7 +2,7 @@
 
 ## Phase 1 – Matrix Core (hier, Prototyp steht)
 - [x] Kernklassen, Allmende-Welt, 4 Entscheidungsalgorithmen, Arena, Selbsttests
-- [ ] Erster grüner GitHub-Actions-Lauf des Repository-Root-Workflows `.github/workflows/ci.yml` (Matrix Core + Infinity Canvas)
+- [x] Erster grüner GitHub-Actions-Lauf des Repository-Root-Workflows [`.github/workflows/ci.yml`](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/51275961906) (Matrix Core + Infinity Canvas)
 
 ## Phase 2 – Modell verbessern (Befunde aus E3/E4)
 - [ ] `NMaxMax-T`: Zeitkomponente / Lernen über `Agent.learn` (z. B. Gewichte anpassen)

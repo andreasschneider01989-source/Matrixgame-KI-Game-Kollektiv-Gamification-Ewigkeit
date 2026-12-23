@@ -47,4 +47,4 @@ Current Internet sources and their intended use are listed in `matrixgame-core/R
 
 ## Verification state
 
-Version 0.4.6 compiled with Java 21. All 35 Infinity Canvas self-tests and all 10 Matrix Core checks passed locally. The standalone research window launched and displayed the added graph nodes and controls. The first hosted CI run failed during checkout, before tests, because legacy repository-root filenames exceed the runner's filename limits. The workflow now uses non-cone sparse checkout for `matrixgame-core`; its retry is pending.
+Version 0.4.6 compiled with Java 21. All 35 Infinity Canvas self-tests and all 10 Matrix Core checks passed locally. The standalone research window launched and displayed the added graph nodes and controls. After restricting checkout to `matrixgame-core`, [GitHub Actions run 51275961906](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/51275961906) passed both jobs. Its initial attempt failed at checkout because legacy repository-root filenames exceed the runner's filename limits.
