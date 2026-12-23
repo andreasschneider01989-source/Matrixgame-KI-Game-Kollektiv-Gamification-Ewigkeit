@@ -3,13 +3,16 @@ on:
   push:
     branches:
       - feature/infinite-explorer-agent-grid-boulder-2026-12-23
+      - feature/infinite-explorer-economy-tactics-2026-12-23
   pull_request:
     branches:
       - feature/web-infinite-matrix-explorer
+      - feature/infinite-explorer-agent-grid-boulder-2026-12-23
     paths:
       - "web/index.html"
       - "web/tests/**"
       - "java/BoulderGridPhysics.java"
+      - "java/MatrixgameCraftingEconomy.java"
       - ".github/workflows/matrixgame-explorer-validation.yml"
 jobs:
   verify:
@@ -20,6 +23,7 @@ jobs:
           sparse-checkout: |
             web
             java/BoulderGridPhysics.java
+            java/MatrixgameCraftingEconomy.java
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -30,7 +34,8 @@ jobs:
           java-version: "17"
       - name: Check browser source
         run: node web/tests/check-source.mjs
-      - name: Compile and run Boulder physics self-tests
+      - name: Compile and run Java reference self-tests
         run: |
-          javac --release 17 -Xlint:all -Werror -d out java/BoulderGridPhysics.java
+          javac --release 17 -Xlint:all -Werror -d out java/BoulderGridPhysics.java java/MatrixgameCraftingEconomy.java
           java -cp out BoulderGridPhysics
+          java -cp out MatrixgameCraftingEconomy
