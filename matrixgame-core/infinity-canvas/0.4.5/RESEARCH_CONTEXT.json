@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "project": "Matrixgame Infinity Canvas",
+  "version": "0.4.5",
+  "purpose": "A shared, testable workspace for mathematical and physical models, evidence, forecasts, and later outcome checks.",
+  "workflow": ["input", "operation", "output", "update"],
+  "evidence_levels": {
+    "E0": "unassessed",
+    "E1": "source linked",
+    "E2": "corroborated",
+    "E3": "reproduced",
+    "E4": "reviewed or formalized; interpret within the scope of the review or formalization"
+  },
+  "implemented_modules": [
+    {
+      "id": "project_layer_map",
+      "status": "implemented",
+      "meaning": "A source-linked map of four project layers and stated dependencies; graph edges do not by themselves establish causality."
+    },
+    {
+      "id": "newton_point_mass_baseline",
+      "status": "implemented",
+      "equation": "a = G*M/r^2",
+      "unit": "m/s^2",
+      "method": "Independent uniform input-range sampling with recorded seed.",
+      "limits": ["not an orbital simulation", "range is not empirical uncertainty", "not a probability that a hypothesis is true"]
+    },
+    {
+      "id": "manual_forecast_ledger",
+      "status": "implemented",
+      "method": "Record a binary target, deadline, probability, method, model reference, and later outcome; calculate Brier score after resolution.",
+      "limits": ["initial probabilities are uncalibrated", "few resolved forecasts do not establish calibration"]
+    },
+    {
+      "id": "sixth_electron_mass_hypothesis",
+      "status": "open_hypothesis",
+      "required_next": ["precise definition", "units", "independent evidence", "falsifiable measurement prediction"]
+    }
+  ],
+  "open_question": {
+    "id": "bitcoin_equity_timing_or_relative_performance",
+    "status": "not_specified_or_tested",
+    "required_to_test": ["asset and equity benchmark", "quote currency", "start and end timestamps with timezone", "price data source", "definition of relative decline or lead/lag", "pre-registered forecast target"]
+  },
+  "next_modules": [
+    "formula records with symbol definitions, dimensions, domains, assumptions, derivations, and sources",
+    "provenance-aware time-series import and immutable raw-data hashes",
+    "chronological walk-forward forecasting with simple baselines and no future-data leakage",
+    "reproduction of known physical benchmarks before candidate-model comparisons",
+    "separate measurable outcomes for resources, capabilities, decisions, and reported wellbeing"
+  ],
+  "verification": {
+    "self_tests_passed": 35,
+    "self_tests_total": 35,
+    "gui_launch_observed": true,
+    "scope": "Software checks do not prove physical hypotheses or validate every interactive UI path."
+  },
+  "persistence_note": "This file is durable project context when committed and consulted; it does not guarantee automatic memory in future model sessions."
+}
