@@ -220,8 +220,9 @@
       "gentle_routine_checks_passed": 18,
       "gravity_baseline_checks_passed": 8,
       "canvas_self_tests_passed": 39,
-      "gui_window_visual_check": "pending",
-      "github_actions": "pending_commit"
+      "gui_window_visual_check": "pending; Windows visual-inspection helper timed out",
+      "github_actions_run": 51330794000,
+      "github_actions_conclusion": "success"
     }
   },
   "persistence_note": "This context is available when committed and consulted; future model sessions do not automatically retain it."
