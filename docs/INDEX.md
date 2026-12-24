@@ -11,6 +11,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Laufende Entwicklung und Kontinuität
 
+- [Open-Source Integration Quest Roadmap](OPEN_SOURCE_INTEGRATION_QUEST_ROADMAP_2026-12-24.md) — priorisierte Quests, bestehende Issue-Verknüpfungen, User-Story-Vorlage, täglicher Ablauf und freiwilliges XP-Modell.
 - [Development Orchestration & Continuity](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — lebender Arbeitsplan für menschliche und KI-Entwicklungssitzungen: Lesereihenfolge, Prioritäten, PR-Abhängigkeiten, Definition of Done und Fortschrittsprotokoll.
 
 ## Architektur und Zusammenarbeit
