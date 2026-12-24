@@ -1,7 +1,7 @@
 # Research Inbox → Quest Router
 
-**Version:** 1.0.0  
-**Snapshot:** 19 December 2026  
+**Version:** 1.1.0  
+**Snapshot:** 24 December 2026  
 **Status:** proposed operating protocol; JSON Schema added at `matrixgame-protocol/research-signal.schema.json`.
 
 ## Purpose
@@ -188,3 +188,92 @@ The Research Inbox is useful when:
 - Another contributor can understand why a source was linked to a quest.
 
 **Success is not the number of sources collected. Success is the number of useful, correctly routed insights that lower the cost of the next verified step.**
+
+
+## 11. Historical archive re-entry and knowledge regeneration
+
+### Purpose
+
+Older conversations, research notes, code fragments and saved documents may contain useful ideas that were not yet connected to a test, a current module or a learning quest. This section defines a controlled way to revisit such material without treating age, repetition or enthusiasm as evidence of correctness.
+
+The archive is a **source pool**, not an instruction queue. Its contents become useful again when a current question, new evidence, an unblocked task or an explicit human choice makes a connection relevant.
+
+### Two distinct storage layers
+
+1. **Private source inventory**
+   - Records where an original item lives (for example, an authorized personal library, an exported conversation or a private workspace), its approximate date, origin system, author/creator, format and access limitations.
+   - Keeps the original unchanged and private.
+   - May contain personal planning material that must never be copied into the public repository.
+   - Is not automatically synchronized from ChatGPT, Gemini, Claude or other providers. A source must actually be available through an authorized connector, uploaded file or user-provided export.
+
+2. **Public ResearchSignal derivative**
+   - Uses the existing ResearchSignal schema only for a deliberately selected, shareable derivative.
+   - Contains a concise summary, claim-level statuses, source links where permitted, limitations and relations to existing Matrixgame work.
+   - Excludes private conversation dumps, credentials, personal contact details, private health/legal/financial material and confidential third-party content.
+   - A public URL is not permission to republish the source's full text, images, audio or dataset.
+
+Never turn a private source inventory into a public index by copying filenames or paths wholesale. Public records should identify the reusable insight, not expose the private archive structure.
+
+### Re-entry steps
+
+For each review batch, process at most three selected source items:
+
+1. **Select** — Choose an item because it answers a current question, relates to an existing quest, contains a potentially reusable method, or was explicitly nominated by the user. Do not scan every archive merely because access exists.
+2. **Locate and identify** — Record the exact source location, origin system, date when known, creator, access status and whether the complete content was actually read.
+3. **Preserve provenance** — Keep the original unchanged. Record the derived note's source pointer, capture date, transformation/version and any unavailable sections. Do not fabricate missing context.
+4. **Apply a privacy and rights gate** — Keep private user material in private storage. Exclude credentials and confidential third-party information. Obtain appropriate permission before redistributing copyrighted or third-party material. Publish only a sanitized, reusable derivative.
+5. **Extract atomic claims and artifacts** — Separate factual claims, reported statements, interpretations, models, hypotheses, open questions, fiction, code, equations and learning explanations. A long conversation may contain several different statuses.
+6. **Check for duplication and contradiction** — Search existing Knowledge Nodes, ResearchSignals, quests, issues and modules. Use the existing relation vocabulary (SUPPORTS, CHALLENGES, EXTENDS, ANALOGY_ONLY, INSPIRES, DUPLICATES, CONTEXT_FOR). Preserve disagreements; do not merge incompatible claims into a false consensus.
+7. **Route to existing work** — Prefer an existing Knowledge Node, Learning Quest, module, issue, backlog item, watchlist or archive record. Create a new project only after the existing new-project gate is passed.
+8. **Choose one small next action** — Examples: verify a source, reproduce a calculation, add a unit test, translate a short explanation, improve a worked example or record why the idea remains OPEN.
+9. **Review and record** — A human reviews public-facing or consequential conclusions. Record what was actually inspected, changed and tested; distinguish a proposal from an implementation and a successful test from scientific validation.
+
+### Privacy classification
+
+Use these working labels in the private inventory; they do not replace applicable law or platform permissions:
+
+| Label | Handling |
+|---|---|
+| PUBLIC_SOURCE | May be linked and summarized within source rights; republishing still requires permission |
+| USER_PRIVATE | Keep original and identifying details private; share only an intentionally approved, sanitized insight |
+| THIRD_PARTY_PRIVATE | Do not copy or publish without the relevant person's authorization |
+| SENSITIVE_OR_RESTRICTED | Keep out of public artifacts; use only when necessary and authorized for the private task |
+| SYNTHETIC_EXAMPLE | Safe test data with no real person's private information |
+
+If classification is uncertain, keep the item private and mark the public derivative OPEN until reviewed. Do not infer consent from the fact that a document exists in a connected account.
+
+### Regeneration triggers
+
+A saved insight may be reconsidered when:
+
+- A current issue or pull request becomes unblocked.
+- A new independent source supports or challenges an earlier claim.
+- A test, simulation or real-world observation exposes a missing assumption.
+- A contributor asks for the rationale or history behind an existing module.
+- A source becomes relevant to a user's current learning or planning goal.
+- A user explicitly asks to revisit a past conversation or document.
+
+A trigger creates a review proposal, not an automatic code change, public post, message, merge or external action. A scheduled review may remind a person to run this process; it does not imply continuous monitoring or autonomous access to every archive.
+
+### Evidence and outcome measures
+
+Evaluate the process by useful outcomes rather than archive size:
+
+- **Provenance completeness:** selected records with a recoverable source, date/status and access note.
+- **Routing quality:** records linked to an appropriate existing node/quest or explicitly parked with a reason.
+- **Reproduction rate:** calculations, code or claims that can be independently checked.
+- **Duplicate reduction:** repeated ideas consolidated without losing distinct evidence or authorship.
+- **Retrieval cost:** whether a later contributor can find the rationale and next step faster.
+- **Downstream reuse:** verified tests, clearer explanations, translations or improvements produced from a recovered insight.
+
+Report denominators, time periods and missing data. These are workflow metrics, not measures of a person's intelligence, worth or future success. Do not assign arbitrary probabilities to the value or truth of an archive item.
+
+### Small operating rule
+
+```text
+SELECT → IDENTIFY → PRESERVE → PRIVACY/RIGHTS CHECK
+       → EXTRACT → CROSS-LINK → ROUTE → ONE NEXT ACTION
+       → HUMAN REVIEW → RECORD OUTCOME
+```
+
+The archive may grow without enlarging the active queue. Keep the existing limit of one primary implementation quest and at most one optional side quest. The P0/P1 engineering sequence in Development Orchestration & Continuity remains unchanged. This archive-re-entry section is documentation guidance only; schema fixtures and automation should be added when the existing Research Inbox issue #273 reaches its stated checkpoint.
