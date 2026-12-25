@@ -1,0 +1,30 @@
+name: AI-game training ledger validation
+
+on:
+  pull_request:
+    paths:
+      - "data/ai_game_training/**"
+      - ".github/workflows/training-ledger-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "data/ai_game_training/**"
+      - ".github/workflows/training-ledger-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-training-ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate training JSONL, schema contract and CSV alignment
+        run: python data/ai_game_training/validate_training_ledger.py
