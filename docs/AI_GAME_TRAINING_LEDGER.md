@@ -1,7 +1,7 @@
 # AI-Game Java Training Register
 
-**Snapshot:** 2026-12-22 (updated after three reported consecutive Morse achievements)  
-**Version:** 0.1.4  
+**Snapshot:** 2026-12-25 (updated with a separately labelled user-reported Java maths 56-point result)  
+**Version:** 0.1.5  
 **Status:** observations and source review; not a psychometric or clinical assessment.
 
 This register preserves Java mathematics-game results and didactic findings. Scores remain separated by game; raw points from different rule systems are not directly comparable. Records use a pseudonymous local-player reference and omit medical, contact, and family information. Personal training histories remain private by default; only voluntarily shared aggregate results belong in the public repository.
@@ -30,6 +30,7 @@ The inspected Java source uses these thresholds:
 | 2026-12-22 | Morse training — run 1 | **51** | Unerreichbar! (learner-reported; transcript shows 51 points before one error) |
 | 2026-12-22 | Morse training — run 2 | **55** | Unerreichbar! (55 correct, 1 subsequent error; 4:36.682) |
 | 2026-12-22 | Morse training — run 3 | **56** | Unerreichbar! (56 correct, 1 subsequent error; 4:02.015) |
+| 2026-12-25 | Java MatheFürLumini — reported run | **56 reported** | Unerreichbar! reported by learner; transcript partial and matching terminal 56-point closure not isolated |
 
 The September results (34, 44, 53) are preserved from the archived Matrixgame report dated 2026-09-20. Its 53-point result is a historical achievement in **MatheFürLumini3**, not a result from the December games.
 
@@ -137,3 +138,15 @@ The score increments are not consistently +1 (examples include jumps to 7, 14 an
 The earlier 37-answer count remains tied to the first partial excerpt (whose highest visible score was 36); it is not a total count for the later transcript (whose highest visible score was 39). The probable class `ordner1.MatheFuerInformatiker` remains unverified until the exact runtime build/class is confirmed.
 
 **Didactic next step:** preserve the original game unchanged and capture one complete run from an explicit start marker through its terminal result line. In parallel, record the task family and points awarded per item. This will reveal whether the score jumps are deliberate difficulty weighting or an artefact of the log/build.
+
+## 12. New Java mathematics score report — 2026-12-25
+
+The connected Qwen project chat contains the learner's explicit statement: **56 Punkte und unerreichbar im neuen Mathe Training**. The first timestamp in the adjacent console excerpt is 1798214686768, corresponding to 2026-12-25 16:04:46.768 UTC (17:04:46.768 CET).
+
+The reported task families include powers and roots, fractions, arithmetic, binary/hexadecimal/base conversion, computer memory/page addressing, and elementary kinematics.
+
+**Evidence classification:** the 56-point achievement is stored as a user-reported result (`terminal_rating_basis=user_report`) with `completion_status=partial_transcript`. The captured excerpt contains several score resets and terminal closures for other run windows at 34.0 and 22.0 points. A matching terminal 56.0-point line for the reported run is not isolated in the captured segment. The later Qwen assistant summary repeats the 56-point claim but is not independent evidence. Accordingly, the entry is not promoted to a fully verified completed run.
+
+This Java mathematics result is separate from the Morse-training run that reached 56 points on 2026-12-22. Scores across the two games must not be merged or compared as one leaderboard.
+
+**Verification quest:** capture one uninterrupted Java run from a fresh start through its final summary, record the exact class/build hash and each question/score event, then reconcile the score counter with the running source. Keep the 56-point report visible in the history while its terminal provenance remains open.
