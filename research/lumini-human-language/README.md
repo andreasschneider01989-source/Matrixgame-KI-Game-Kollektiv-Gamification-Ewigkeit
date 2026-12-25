@@ -33,6 +33,7 @@ This is a proposal layer alongside v0.1, not a canonical language release.
 - `docs/LUMINI_MATH_PHYSICS_MATRIXGAME_BRIDGE.md`: links ConceptFrames to the existing formula compiler, SI Model IR, simulation contracts, Newtonian test cases and game vertical slices.
 - `schemas/lexicon-concept-entity-v0.2.schema.json`: typed lexical/concept/entity graph contract.
 - `lexicon.v0.2.json`: 7 legacy LUMINI roots and 27 linked German/English/Latin target-language entries, using 9 preserved sense IDs; `Lu` retains three separate senses.
+- `quest_questions.v0.2.json`: 16 bilingual quests for morphology, meanings, English/Latin vocabulary, biology, ontology, number bases, SI units and physics; hints and incorrect answers incur no XP penalty.
 - `schemas/concept-frame-v0.2-proposal.schema.json`: expanded semantic-role, operator, measurement and interpretation contract.
 - `examples/concept-graph-biology-materials.v0.2.json`: taxonomy, lexical senses, measured/labelled properties and typed entity examples.
 - `examples/embedding-analogy.v0.2.json`: distributional analogy demonstration with non-authoritative guardrails.
