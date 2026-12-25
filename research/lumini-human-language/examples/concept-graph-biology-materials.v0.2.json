@@ -224,6 +224,104 @@
           "source_type": "primary"
         }
       ]
+    },
+    {
+      "concept_id": "social_role.sovereign_queen",
+      "definition": "A culturally and historically situated sovereign-ruler role referred to by a queen lexical sense; not a biological-sex class.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "en": "queen / sovereign queen",
+        "de": "Königin"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "concept_id": "social_role.sovereign_king",
+      "definition": "A culturally and historically situated sovereign-ruler role referred to by a king lexical sense; not a biological-sex class.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "en": "king / sovereign king",
+        "de": "König"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "concept_id": "material.sample.colour_chip",
+      "definition": "An illustrative physical sample used to demonstrate independent material, colour and mass attributes.",
+      "concept_type": "material",
+      "preferred_labels": {
+        "en": "sample colour chip",
+        "de": "Farbmuster"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "concept_id": "property.taxonomy.rank",
+      "definition": "A controlled taxonomic rank attached to a taxon record in a named classification snapshot.",
+      "concept_type": "property",
+      "preferred_labels": {
+        "en": "taxonomic rank",
+        "de": "taxonomischer Rang"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "concept_id": "property.visual.colour.label",
+      "definition": "A human-readable colour category; not a complete physical colour measurement.",
+      "concept_type": "property",
+      "preferred_labels": {
+        "en": "colour label",
+        "de": "Farblabel"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "concept_id": "property.visual.colour.coordinates",
+      "definition": "Colour coordinates in a named colour space with specified measurement conditions.",
+      "concept_type": "property",
+      "preferred_labels": {
+        "en": "colour coordinates",
+        "de": "Farbkoordinaten"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "concept_id": "property.physical.mass",
+      "definition": "Mass as a physical quantity with a unit and a measurement or model provenance.",
+      "concept_type": "property",
+      "preferred_labels": {
+        "en": "mass",
+        "de": "Masse"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "FACT",
+      "maturity": "REVIEWED"
     }
   ],
   "lexical_entries": [
