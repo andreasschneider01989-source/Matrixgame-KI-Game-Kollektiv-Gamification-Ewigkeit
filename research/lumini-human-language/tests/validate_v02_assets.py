@@ -9,6 +9,7 @@ def load(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 graph = load("examples/concept-graph-biology-materials.v0.2.json")
+lexicon = load("lexicon.v0.2.json")
 schema = load("schemas/lexicon-concept-entity-v0.2.schema.json")
 frame_schema = load("schemas/concept-frame-v0.2-proposal.schema.json")
 analogy = load("examples/embedding-analogy.v0.2.json")
@@ -33,6 +34,24 @@ for entry in graph["lexical_entries"]:
 for entity in graph["entities"]:
     assert entity["concept_ref"] in concept_ids, f"dangling entity concept: {entity['concept_ref']}"
 
+assert lexicon["schema_version"] == "matrixgame.lumini.lexicon/0.2.0-proposal"
+assert lexicon["status"] == "EXPERIMENTAL_LEGACY_ROOTS_AND_SENSE_LINKED_TRANSLATIONS"
+entry_ids = {entry["lexical_entry_id"] for entry in lexicon["entries"]}
+assert len(entry_ids) == len(lexicon["entries"]), "duplicate lexical entry IDs"
+assert len(lexicon["entries"]) == 34, "expected seven LUMINI roots plus 27 target-language entries"
+for entry in lexicon["entries"]:
+    for sense in entry["senses"]:
+        assert sense["concept_ref"] in concept_ids, f"dangling lexical concept: {sense['concept_ref']}"
+        for translation in sense.get("translations", []):
+            assert translation["lexical_entry_id"] in entry_ids, f"dangling lexical translation: {translation['lexical_entry_id']}"
+            target = next(item for item in lexicon["entries"] if item["lexical_entry_id"] == translation["lexical_entry_id"])
+            assert any(item["sense_id"] == translation["sense_id"] for item in target["senses"]), "translation sense ID mismatch"
+roots = [entry for entry in lexicon["entries"] if entry["language"] == "lumini"]
+assert {entry["lemma"] for entry in roots} == {"Lu", "Mi", "Na", "Ke", "So", "Ta", "Ve"}
+lu = next(entry for entry in roots if entry["lemma"] == "Lu")
+assert {sense["sense_id"] for sense in lu["senses"]} == {"lu.existence", "lu.light", "lu.information"}
+assert len(concept_ids) == 23
+
 bacteria = next(x for x in concepts if x["concept_id"] == "taxon.domain.bacteria")
 assert next(a for a in bacteria["attributes"] if a["property_id"] == "taxonomy.rank")["value"] == "domain"
 assert "not a kingdom" in bacteria["definition"]
@@ -47,3 +66,4 @@ mult_frame = next(x for x in math_physics["frames"] if x["frame_id"] == "frame.m
 assert mult_frame["result"]["value"] == 72
 print(f"PASS: {len(concept_ids)} concept IDs; all parents, relations, senses and entities resolve")
 print("PASS: taxonomy rank distinction; embedding guardrails; math/base-conversion examples; v0.2 schemas")
+print("PASS: 34 sense-linked lexical entries; translation links resolve; Lu polysemy preserved")
