@@ -1,0 +1,884 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "math-mixed-multiplication-bases-2026-12-25",
+  "date": "2026-12-25",
+  "player": "Andreas",
+  "source": {
+    "type": "user_supplied_transcript",
+    "capture_date": "2026-12-25",
+    "timestamp": null,
+    "note": "Normalized from the transcript supplied in chat. No elapsed time, software version, or explicit run boundaries were supplied."
+  },
+  "activity": {
+    "category": "mixed_signed_integer_multiplication_and_base_conversion",
+    "task_family": "integer_multiplication",
+    "level": null,
+    "question_number_note": "Every displayed multiplication record states Nummer der Frage = 1.",
+    "conversion_prompt_count": 36,
+    "multiplication_task_count": 37,
+    "correct_task_count": 37,
+    "incorrect_task_count": 0,
+    "accuracy": 1,
+    "highest_displayed_points": 38,
+    "lowest_displayed_points": 1,
+    "displayed_points_sequence": [
+      7,
+      14,
+      20,
+      23,
+      7,
+      11,
+      17,
+      25,
+      34,
+      1,
+      13,
+      18,
+      23,
+      27,
+      8,
+      15,
+      21,
+      29,
+      38,
+      2,
+      5,
+      17,
+      2,
+      8,
+      14,
+      19,
+      35,
+      36,
+      1,
+      9,
+      14,
+      7,
+      12,
+      21,
+      24,
+      8,
+      11
+    ],
+    "points_are_cumulative": false,
+    "score_interpretation": "The display resets several times. Preserve every value as an observation; do not sum scores or infer session boundaries from resets alone."
+  },
+  "comparison": {
+    "previous_mixed_run_highest_visible_points": 39,
+    "previous_record_date": "2026-12-22",
+    "latest_run_highest_visible_points": 38,
+    "current_category_record_after_this_run": 39,
+    "result": "No new category record; this run is recorded below the previous visible best.",
+    "threshold_reference_points": 50,
+    "gap_to_threshold_points": 12,
+    "comparability_note": "Compare only within this mixed arithmetic/base-conversion scoring category. Older scores from other game modes are not merged into this ranking."
+  },
+  "normalization_notes": [
+    "All 37 multiplication answers were checked against the integer product; all matched.",
+    "All 36 base-conversion prompts are preserved in order and attached as preceding context to the next multiplication row. This is a storage convention, not proof that both belonged to one software question.",
+    "No session boundaries, elapsed time, attempted-but-unshown questions, or final end-of-run score were inferred.",
+    "The transcript labels every displayed multiplication answer as correct."
+  ],
+  "tasks": [
+    {
+      "sequence": 1,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "2",
+          "from_base": 10,
+          "to_base": 5,
+          "source_display": "2 (Basis=10) -> (Basis=5)"
+        }
+      ],
+      "operands": [
+        6,
+        8
+      ],
+      "expression": "6 * 8",
+      "answer_given": 48,
+      "mathematically_correct_answer": 48,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 7
+    },
+    {
+      "sequence": 2,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-5",
+          "from_base": 10,
+          "to_base": 15,
+          "source_display": "-5 (Basis=10) -> (Basis=15)"
+        }
+      ],
+      "operands": [
+        3,
+        3
+      ],
+      "expression": "3 * 3",
+      "answer_given": 9,
+      "mathematically_correct_answer": 9,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 14
+    },
+    {
+      "sequence": 3,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "10",
+          "from_base": 10,
+          "to_base": 12,
+          "source_display": "10 (Basis=10) -> (Basis=12)"
+        }
+      ],
+      "operands": [
+        -6,
+        11
+      ],
+      "expression": "-6 * 11",
+      "answer_given": -66,
+      "mathematically_correct_answer": -66,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 20
+    },
+    {
+      "sequence": 4,
+      "question_number": 1,
+      "base_prompts_before": [],
+      "operands": [
+        1,
+        2
+      ],
+      "expression": "1 * 2",
+      "answer_given": 2,
+      "mathematically_correct_answer": 2,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 23
+    },
+    {
+      "sequence": 5,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "1",
+          "from_base": 10,
+          "to_base": 9,
+          "source_display": "1 (Basis=10) -> (Basis=9)"
+        }
+      ],
+      "operands": [
+        0,
+        -4
+      ],
+      "expression": "0 * -4",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 7
+    },
+    {
+      "sequence": 6,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "6",
+          "from_base": 10,
+          "to_base": 9,
+          "source_display": "6 (Basis=10) -> (Basis=9)"
+        }
+      ],
+      "operands": [
+        10,
+        0
+      ],
+      "expression": "10 * 0",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 11
+    },
+    {
+      "sequence": 7,
+      "question_number": 1,
+      "base_prompts_before": [],
+      "operands": [
+        6,
+        2
+      ],
+      "expression": "6 * 2",
+      "answer_given": 12,
+      "mathematically_correct_answer": 12,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 17
+    },
+    {
+      "sequence": 8,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-7",
+          "from_base": 10,
+          "to_base": 11,
+          "source_display": "-7 (Basis=10) -> (Basis=11)"
+        }
+      ],
+      "operands": [
+        1,
+        -10
+      ],
+      "expression": "1 * -10",
+      "answer_given": -10,
+      "mathematically_correct_answer": -10,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 25
+    },
+    {
+      "sequence": 9,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "26",
+          "from_base": 10,
+          "to_base": 19,
+          "source_display": "26 (Basis=10) -> (Basis=19)"
+        },
+        {
+          "decimal_value": "60",
+          "from_base": 10,
+          "to_base": 8,
+          "source_display": "60 (Basis=10) -> (Basis=8)"
+        }
+      ],
+      "operands": [
+        -8,
+        -5
+      ],
+      "expression": "-8 * -5",
+      "answer_given": 40,
+      "mathematically_correct_answer": 40,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 34
+    },
+    {
+      "sequence": 10,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-100",
+          "from_base": 10,
+          "to_base": 8,
+          "source_display": "-100 (Basis=10) -> (Basis=8)"
+        }
+      ],
+      "operands": [
+        6,
+        -2
+      ],
+      "expression": "6 * -2",
+      "answer_given": -12,
+      "mathematically_correct_answer": -12,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 1
+    },
+    {
+      "sequence": 11,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-2",
+          "from_base": 10,
+          "to_base": 12,
+          "source_display": "-2 (Basis=10) -> (Basis=12)"
+        }
+      ],
+      "operands": [
+        0,
+        8
+      ],
+      "expression": "0 * 8",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 13
+    },
+    {
+      "sequence": 12,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-9",
+          "from_base": 10,
+          "to_base": 14,
+          "source_display": "-9 (Basis=10) -> (Basis=14)"
+        }
+      ],
+      "operands": [
+        -7,
+        -1
+      ],
+      "expression": "-7 * -1",
+      "answer_given": 7,
+      "mathematically_correct_answer": 7,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 18
+    },
+    {
+      "sequence": 13,
+      "question_number": 1,
+      "base_prompts_before": [],
+      "operands": [
+        -2,
+        5
+      ],
+      "expression": "-2 * 5",
+      "answer_given": -10,
+      "mathematically_correct_answer": -10,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 23
+    },
+    {
+      "sequence": 14,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "44",
+          "from_base": 10,
+          "to_base": 7,
+          "source_display": "44 (Basis=10) -> (Basis=7)"
+        }
+      ],
+      "operands": [
+        4,
+        -8
+      ],
+      "expression": "4 * -8",
+      "answer_given": -32,
+      "mathematically_correct_answer": -32,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 27
+    },
+    {
+      "sequence": 15,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "41",
+          "from_base": 10,
+          "to_base": 5,
+          "source_display": "41 (Basis=10) -> (Basis=5)"
+        },
+        {
+          "decimal_value": "0",
+          "from_base": 10,
+          "to_base": 7,
+          "source_display": "0 (Basis=10) -> (Basis=7)"
+        }
+      ],
+      "operands": [
+        -2,
+        -2
+      ],
+      "expression": "-2 * -2",
+      "answer_given": 4,
+      "mathematically_correct_answer": 4,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 8
+    },
+    {
+      "sequence": 16,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "3",
+          "from_base": 10,
+          "to_base": 9,
+          "source_display": "3 (Basis=10) -> (Basis=9)"
+        }
+      ],
+      "operands": [
+        9,
+        0
+      ],
+      "expression": "9 * 0",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 15
+    },
+    {
+      "sequence": 17,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "4",
+          "from_base": 10,
+          "to_base": 15,
+          "source_display": "4 (Basis=10) -> (Basis=15)"
+        }
+      ],
+      "operands": [
+        7,
+        -2
+      ],
+      "expression": "7 * -2",
+      "answer_given": -14,
+      "mathematically_correct_answer": -14,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 21
+    },
+    {
+      "sequence": 18,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-1",
+          "from_base": 10,
+          "to_base": 16,
+          "source_display": "-1 (Basis=10) -> (Basis=16)"
+        },
+        {
+          "decimal_value": "10",
+          "from_base": 10,
+          "to_base": 9,
+          "source_display": "10 (Basis=10) -> (Basis=9)"
+        }
+      ],
+      "operands": [
+        0,
+        7
+      ],
+      "expression": "0 * 7",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 29
+    },
+    {
+      "sequence": 19,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-42",
+          "from_base": 10,
+          "to_base": 10,
+          "source_display": "-42 (Basis=10) -> (Basis=10)"
+        }
+      ],
+      "operands": [
+        2,
+        -6
+      ],
+      "expression": "2 * -6",
+      "answer_given": -12,
+      "mathematically_correct_answer": -12,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 38
+    },
+    {
+      "sequence": 20,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-34",
+          "from_base": 10,
+          "to_base": 12,
+          "source_display": "-34 (Basis=10) -> (Basis=12)"
+        }
+      ],
+      "operands": [
+        -6,
+        3
+      ],
+      "expression": "-6 * 3",
+      "answer_given": -18,
+      "mathematically_correct_answer": -18,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 2
+    },
+    {
+      "sequence": 21,
+      "question_number": 1,
+      "base_prompts_before": [],
+      "operands": [
+        -2,
+        -3
+      ],
+      "expression": "-2 * -3",
+      "answer_given": 6,
+      "mathematically_correct_answer": 6,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 5
+    },
+    {
+      "sequence": 22,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-3",
+          "from_base": 10,
+          "to_base": 18,
+          "source_display": "-3 (Basis=10) -> (Basis=18)"
+        },
+        {
+          "decimal_value": "1",
+          "from_base": 10,
+          "to_base": 6,
+          "source_display": "1 (Basis=10) -> (Basis=6)"
+        }
+      ],
+      "operands": [
+        0,
+        -3
+      ],
+      "expression": "0 * -3",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 17
+    },
+    {
+      "sequence": 23,
+      "question_number": 1,
+      "base_prompts_before": [],
+      "operands": [
+        0,
+        0
+      ],
+      "expression": "0 * 0",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 2
+    },
+    {
+      "sequence": 24,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "8",
+          "from_base": 10,
+          "to_base": 2,
+          "source_display": "8 (Basis=10) -> (Basis=2)"
+        },
+        {
+          "decimal_value": "2",
+          "from_base": 10,
+          "to_base": 9,
+          "source_display": "2 (Basis=10) -> (Basis=9)"
+        }
+      ],
+      "operands": [
+        -7,
+        3
+      ],
+      "expression": "-7 * 3",
+      "answer_given": -21,
+      "mathematically_correct_answer": -21,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 8
+    },
+    {
+      "sequence": 25,
+      "question_number": 1,
+      "base_prompts_before": [],
+      "operands": [
+        5,
+        0
+      ],
+      "expression": "5 * 0",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 14
+    },
+    {
+      "sequence": 26,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "19",
+          "from_base": 10,
+          "to_base": 12,
+          "source_display": "19 (Basis=10) -> (Basis=12)"
+        }
+      ],
+      "operands": [
+        0,
+        4
+      ],
+      "expression": "0 * 4",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 19
+    },
+    {
+      "sequence": 27,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "2",
+          "from_base": 10,
+          "to_base": 7,
+          "source_display": "2 (Basis=10) -> (Basis=7)"
+        },
+        {
+          "decimal_value": "-20",
+          "from_base": 10,
+          "to_base": 18,
+          "source_display": "-20 (Basis=10) -> (Basis=18)"
+        }
+      ],
+      "operands": [
+        14,
+        -12
+      ],
+      "expression": "14 * -12",
+      "answer_given": -168,
+      "mathematically_correct_answer": -168,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 35
+    },
+    {
+      "sequence": 28,
+      "question_number": 1,
+      "base_prompts_before": [],
+      "operands": [
+        -14,
+        0
+      ],
+      "expression": "-14 * 0",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 36
+    },
+    {
+      "sequence": 29,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-30",
+          "from_base": 10,
+          "to_base": 16,
+          "source_display": "-30 (Basis=10) -> (Basis=16)"
+        },
+        {
+          "decimal_value": "102",
+          "from_base": 10,
+          "to_base": 7,
+          "source_display": "102 (Basis=10) -> (Basis=7)"
+        }
+      ],
+      "operands": [
+        -4,
+        0
+      ],
+      "expression": "-4 * 0",
+      "answer_given": 0,
+      "mathematically_correct_answer": 0,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 1
+    },
+    {
+      "sequence": 30,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-3",
+          "from_base": 10,
+          "to_base": 14,
+          "source_display": "-3 (Basis=10) -> (Basis=14)"
+        }
+      ],
+      "operands": [
+        1,
+        -2
+      ],
+      "expression": "1 * -2",
+      "answer_given": -2,
+      "mathematically_correct_answer": -2,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 9
+    },
+    {
+      "sequence": 31,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-6",
+          "from_base": 10,
+          "to_base": 14,
+          "source_display": "-6 (Basis=10) -> (Basis=14)"
+        }
+      ],
+      "operands": [
+        -2,
+        -1
+      ],
+      "expression": "-2 * -1",
+      "answer_given": 2,
+      "mathematically_correct_answer": 2,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 14
+    },
+    {
+      "sequence": 32,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "4",
+          "from_base": 10,
+          "to_base": 10,
+          "source_display": "4 (Basis=10) -> (Basis=10)"
+        }
+      ],
+      "operands": [
+        -4,
+        2
+      ],
+      "expression": "-4 * 2",
+      "answer_given": -8,
+      "mathematically_correct_answer": -8,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 7
+    },
+    {
+      "sequence": 33,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "-4",
+          "from_base": 10,
+          "to_base": 11,
+          "source_display": "-4 (Basis=10) -> (Basis=11)"
+        }
+      ],
+      "operands": [
+        -6,
+        4
+      ],
+      "expression": "-6 * 4",
+      "answer_given": -24,
+      "mathematically_correct_answer": -24,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 12
+    },
+    {
+      "sequence": 34,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "24",
+          "from_base": 10,
+          "to_base": 11,
+          "source_display": "24 (Basis=10) -> (Basis=11)"
+        }
+      ],
+      "operands": [
+        11,
+        -2
+      ],
+      "expression": "11 * -2",
+      "answer_given": -22,
+      "mathematically_correct_answer": -22,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 21
+    },
+    {
+      "sequence": 35,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "1",
+          "from_base": 10,
+          "to_base": 10,
+          "source_display": "1 (Basis=10) -> (Basis=10)"
+        }
+      ],
+      "operands": [
+        -6,
+        8
+      ],
+      "expression": "-6 * 8",
+      "answer_given": -48,
+      "mathematically_correct_answer": -48,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 24
+    },
+    {
+      "sequence": 36,
+      "question_number": 1,
+      "base_prompts_before": [
+        {
+          "decimal_value": "0",
+          "from_base": 10,
+          "to_base": 3,
+          "source_display": "0 (Basis=10) -> (Basis=3)"
+        }
+      ],
+      "operands": [
+        2,
+        -5
+      ],
+      "expression": "2 * -5",
+      "answer_given": -10,
+      "mathematically_correct_answer": -10,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 8
+    },
+    {
+      "sequence": 37,
+      "question_number": 1,
+      "base_prompts_before": [],
+      "operands": [
+        4,
+        -9
+      ],
+      "expression": "4 * -9",
+      "answer_given": -36,
+      "mathematically_correct_answer": -36,
+      "correctness_label": "Korrekt!",
+      "is_correct": true,
+      "displayed_points_after": 11
+    }
+  ]
+}
