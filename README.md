@@ -50,6 +50,15 @@ The broader vision for human–AI collaboration, cross-project improvement quest
 
 This is a proposed direction for future development, not a claim that the network or its automation is already implemented.
 
+## Cosmic Intelligence & Civilization Simulator (proposed)
+
+The Cosmic Intelligence & Civilization Simulator connects Solar System knowledge, mission evidence, planetary environments, physics models, habitat/resource scenarios, delayed communications, and voluntary human–AI research. It reuses existing Matrixgame foundations rather than introducing a parallel simulator.
+
+- [Cosmic Intelligence & Civilization Simulator — integration architecture and roadmap (17 December 2026)](docs/COSMIC_INTELLIGENCE_CIVILIZATION_SIMULATOR_ARCHITECTURE_2026-12-17.md)
+- [Implementation quest #249](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/249)
+
+This is a documented design and dependency map, not a claim that an integrated Solar System or civilization simulator is already operational.
+
 ## Universal Knowledge Engine (proposed)
 
 The Universal Knowledge Engine documentation connects scientific knowledge, personal and collective learning, simulations, evidence, quests, and future asynchronous research networks. These documents are specifications and learning maps, not claims that the described systems are already implemented.

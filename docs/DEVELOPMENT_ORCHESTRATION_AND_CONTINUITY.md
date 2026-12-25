@@ -130,6 +130,17 @@ If a task is blocked, do not wait indefinitely: choose the next independent task
 
 ## 9. Progress log
 
+### 2026-12-17 — Cosmic Civilization integration architecture
+
+- Reviewed the repository's existing Universal Knowledge Engine, Knowledge Node / Evidence Schema, Interplanetary Knowledge Network, cross-disciplinary model architecture, LUMINI compiler, Earth/Biosphere work, human–AI collaboration plans, and the relevant open issues.
+- Verified that PRs #168, #174, #175 and #177 remain open draft PRs with a stacked dependency chain; no merge or default-branch change was attempted.
+- Checked the current heads of draft PRs #248, #244, #240 and #236. Their retrieved GitHub Actions runs reported success for the Python application; #240 also reported success for the Living Biosphere workflow, and #236 for the Java Grid Games smoke tests. These are point-in-time workflow results, not approval or merge.
+- Created Issue [#249 — Cosmic Civilization integration](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/249) and feature branch `docs/cosmic-civilization-integration-2026-12-17`.
+- Added the integration architecture, linked it from the README and documentation index, and kept all new work on the feature branch.
+- Opened [draft PR #250 — Cosmic Civilization integration architecture](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/250) against `main`; it was reported mergeable after creation. No PR-specific workflow run was returned for the documentation-only head at the time of this check.
+- Scope is documentation-only in this slice. No simulation engine, external data ingestion, spacecraft connection, or autonomous outreach was implemented. No code test is claimed.
+- **Next recommended task:** define the smallest source-linked Solar System registry fixture against Issue #200's provenance rules, then validate it. In parallel, build the existing Interplanetary Knowledge Network's two-node synthetic test. Do not select or implement a Java snapshot adapter until Issue #97's source-project choice and the WorldSnapshot contract are resolved.
+
 ### 2026-12-03 — continuity plan established
 
 - Added this durable orchestration document and made it a primary entry point for future AI-assisted sessions.
