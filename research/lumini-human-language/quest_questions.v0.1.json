@@ -1,0 +1,171 @@
+{
+  "schema_version": "matrixgame.lumini.quest-bank/0.1.0",
+  "status": "PROPOSED_GRAMMAR_AND_COMPUTING_TRAINING",
+  "questions": [
+    {
+      "id": "lumini.quest.derive-vs-inflect",
+      "level": 1,
+      "topic": "morphology",
+      "question": {
+        "de": "Was ist der Unterschied zwischen Derivation und Flexion?",
+        "en": "What is the difference between derivation and inflection?"
+      },
+      "choices": {
+        "de": [
+          "Derivation bildet Lexeme/Wortklassen; Flexion markiert grammatische Merkmale.",
+          "Beides bedeutet nur Lautänderung.",
+          "Flexion erzeugt immer ein neues Lexem.",
+          "Es gibt keinen Unterschied."
+        ],
+        "en": [
+          "Derivation forms lexemes/word classes; inflection marks grammatical features.",
+          "Both mean only sound change.",
+          "Inflection always creates a new lexeme.",
+          "There is no difference."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Vergleiche Wortbildung mit Mehrzahl- oder Zeitformmarkierung.",
+        "en": "Compare word formation with plural or tense marking."
+      },
+      "explanation": {
+        "de": "Derivation bildet neue Lexeme oder Wortklassen; Flexion passt die Form an grammatische Merkmale an.",
+        "en": "Derivation forms new lexemes or word classes; inflection adapts a form to grammatical features."
+      },
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.quest.unicode-vs-utf8",
+      "level": 2,
+      "topic": "computing",
+      "question": {
+        "de": "Welche Aussage unterscheidet Unicode und UTF-8 korrekt?",
+        "en": "Which statement correctly distinguishes Unicode and UTF-8?"
+      },
+      "choices": {
+        "de": [
+          "Unicode ist ein Zeichensatz-/Codepunktstandard; UTF-8 ist eine Kodierung in Bytes.",
+          "Unicode und UTF-8 sind identisch.",
+          "UTF-8 ist ein Parser.",
+          "Ein Unicode-Zeichen entspricht immer genau einem Byte."
+        ],
+        "en": [
+          "Unicode is a character/code-point standard; UTF-8 is a byte encoding.",
+          "Unicode and UTF-8 are identical.",
+          "UTF-8 is a parser.",
+          "One Unicode character is always exactly one byte."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Ein Standard für Zeichen und eine konkrete Kodierung sind zwei verschiedene Dinge.",
+        "en": "A standard for characters and a concrete encoding are different things."
+      },
+      "explanation": {
+        "de": "Unicode definiert Zeichen und Codepunkte; UTF-8 codiert Codepunkte als eine bis vier Bytes.",
+        "en": "Unicode defines characters and code points; UTF-8 encodes code points as one to four bytes."
+      },
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.quest.lexer-vs-model-tokenizer",
+      "level": 2,
+      "topic": "computing",
+      "question": {
+        "de": "Was ist der Unterschied zwischen Compiler-Lexer und LLM-Tokenizer?",
+        "en": "How does a compiler lexer differ from an LLM tokenizer?"
+      },
+      "choices": {
+        "de": [
+          "Der Lexer erkennt Grammatik-Tokens; der LLM-Tokenizer ordnet Text modellabhängigen Token-IDs zu.",
+          "Beide erzeugen dieselben Tokens.",
+          "Der LLM-Tokenizer prüft SI-Einheiten.",
+          "Der Compiler-Lexer schreibt automatisch Maschinenbefehle."
+        ],
+        "en": [
+          "A lexer recognizes grammar tokens; an LLM tokenizer maps text to model-specific token IDs.",
+          "They always create identical tokens.",
+          "The LLM tokenizer validates SI units.",
+          "A compiler lexer automatically emits machine instructions."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Beide zerlegen Text, aber für unterschiedliche Verträge.",
+        "en": "Both segment text, but for different contracts."
+      },
+      "explanation": {
+        "de": "Der Compiler-Lexer arbeitet nach einer formalen Sprache; ein LLM-Tokenizer erzeugt IDs für das Modell.",
+        "en": "A compiler lexer follows a formal language; an LLM tokenizer creates IDs for a model."
+      },
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.quest.conceptframe",
+      "level": 3,
+      "topic": "semantic-interface",
+      "question": {
+        "de": "Wozu dient ein ConceptFrame?",
+        "en": "What is a ConceptFrame for?"
+      },
+      "choices": {
+        "de": [
+          "Bedeutung, semantische Rollen und grammatische Merkmale strukturiert zu repräsentieren.",
+          "Beliebigen Code auszuführen.",
+          "Ein neues Modellgewicht zu trainieren.",
+          "Ein Wort automatisch als wissenschaftlich wahr zu kennzeichnen."
+        ],
+        "en": [
+          "To represent meaning, semantic roles and grammatical features in a structured way.",
+          "To execute arbitrary code.",
+          "To train a new model weight.",
+          "To automatically mark a word as scientifically true."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Es ist eine semantische Zwischenrepräsentation, kein Executor.",
+        "en": "It is a semantic intermediate representation, not an executor."
+      },
+      "explanation": {
+        "de": "Ein ConceptFrame verknüpft Concept-IDs mit Rollen wie Subjekt, Prädikat und Objekt sowie Zeitform, Negation und Modus.",
+        "en": "A ConceptFrame links concept IDs to roles such as subject, predicate and object, plus tense, polarity and mood."
+      },
+      "status": "PROPOSED_INTERFACE"
+    },
+    {
+      "id": "lumini.quest.model-ir-boundary",
+      "level": 3,
+      "topic": "compiler-interface",
+      "question": {
+        "de": "Was muss vor der Ausführung eines wissenschaftlichen Modells geschehen?",
+        "en": "What must happen before a scientific model is executed?"
+      },
+      "choices": {
+        "de": [
+          "Explizite Abbildung in die vorhandene Model-DSL, Compiler-/Schema-/Einheitenprüfung und Auswahl einer registrierten Engine.",
+          "Direkt den LUMINI-Satz als Maschinencode ausführen.",
+          "XP-Score als Validierung verwenden.",
+          "Auf Parser und Tests verzichten."
+        ],
+        "en": [
+          "Explicit mapping into the existing model DSL, compiler/schema/unit checks and selection of a registered engine.",
+          "Execute the LUMINI sentence directly as machine code.",
+          "Use the XP score as validation.",
+          "Skip parser and tests."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Konzeptbeschreibung und ausführbares Modell sind unterschiedliche Schichten.",
+        "en": "A concept description and an executable model are different layers."
+      },
+      "explanation": {
+        "de": "Die bestehende Compiler- und Engine-Schnittstelle bleibt maßgeblich; der menschliche Sprachlayer führt keinen beliebigen Code aus.",
+        "en": "The existing compiler and engine contract remains authoritative; the human-language layer does not execute arbitrary code."
+      },
+      "status": "PROPOSED_INTERFACE"
+    }
+  ]
+}
