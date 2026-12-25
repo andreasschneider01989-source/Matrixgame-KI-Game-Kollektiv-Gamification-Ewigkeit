@@ -61,7 +61,9 @@
       11
     ],
     "points_are_cumulative": false,
-    "score_interpretation": "The display resets several times. Preserve every value as an observation; do not sum scores or infer session boundaries from resets alone."
+    "score_interpretation": "The display resets several times. Preserve every value as an observation; do not sum scores or infer session boundaries from resets alone.",
+    "score_reset_count": 8,
+    "highest_score_task_sequence": 19
   },
   "comparison": {
     "previous_mixed_run_highest_visible_points": 39,
