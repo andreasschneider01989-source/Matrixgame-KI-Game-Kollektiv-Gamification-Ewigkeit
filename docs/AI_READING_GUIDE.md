@@ -66,3 +66,5 @@ The v0.2 files are proposals until independently reviewed. A passing schema/data
 - Treat automated speaker attribution as unverified until a human confirms it. Keep affect/emotion labels as INTERPRETATION, HYPOTHESIS or OPEN, never facts or diagnoses.
 - Do not ingest full private browsing history or private meeting transcripts. Use selected sources, explicit permissions, data minimization and source/licence checks.
 - For recovery, checkpoint batches, report partial access, bound retries, require idempotency for writes and preserve the user's open tabs and unsaved content.
+
+- For historical LUMINI documents and the 2025 → July 2026 language/axiom progression, read `../research/lumini-human-language/docs/HISTORICAL_LUMINI_SOURCE_SYNTHESIS_2026-12-25.md`. Respect each source's access status; titles and outlines are not substitutes for complete text. Do not silently merge axiom revisions or treat project definitions as physical laws.
