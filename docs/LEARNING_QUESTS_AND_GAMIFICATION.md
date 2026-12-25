@@ -196,3 +196,23 @@ Quest stages:
 6. If a helium-like model is selected, compare an effective interaction curve with a cited He₂ reference dataset.
 
 **Acceptance criteria:** the model variants remain separate, the exchange effect is reproducible or falsified, numerical conservation errors are reported, and no classical toy-model result is presented as proof of quantum chemistry.
+
+
+## 12. Empirical learner feedback loop — Java mathematics games
+
+The [AI-Game Java Training Register](AI_GAME_TRAINING_LEDGER.md) and its JSONL records provide a concrete example of a learner feedback loop. Results are kept separate by game and build; a raw score is not a universal measure of ability.
+
+Current records include the historical 53-point `Unerreichbar!` result in MatheFürLumini3 (2026-09-20), a completed 36-point New Lumini Number System run (2026-12-22), and a partial mixed multiplication/base-conversion transcript with 36 as its highest visible score. The partial transcript is not assigned a terminal achievement label.
+
+For each future session, capture the game/build ID, date, final score, status, task families, correct/incorrect counts, level, elapsed time, and transcript reference where available. Keep private reflections private by default. Do not infer clinical state, intelligence, or neurotransmitter levels from game scores.
+
+Didactic loop:
+1. Preserve a baseline run before changing difficulty or scoring.
+2. Explain errors and offer an optional similar practice item.
+3. Separate speed, accuracy, retention, and transfer.
+4. Compare only equivalent game versions and rules.
+5. Keep breaks and unfinished sessions penalty-free.
+6. Test the scoring implementation against the console transcript before treating a result as reproducible.
+
+
+The training register has since recorded a Morse-code session with 51 visible points and a learner-reported `Unerreichbar!` achievement. The transcript contains both encoding and decoding tasks and one final-group omission. This is a useful example for distinguishing conceptual errors from response-format or omission errors. The record marks the rating as user-reported because the terminal console summary was not included.

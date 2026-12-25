@@ -170,3 +170,20 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+
+### 2026-12-22 — Java math-game training register
+
+- Added `docs/AI_GAME_TRAINING_LEDGER.md` and machine-readable session records under `data/ai_game_training/`; linked them from README, documentation index, learning-quest design, and `llms.txt`.
+- Preserved the archived MatheFürLumini3 records (34, 44, 53; the 53-point run was labelled `Unerreichbar!`) separately from the December 2026 New Lumini Number System result (36) and mixed multiplication/base-conversion excerpt (36 highest visible).
+- Marked the mixed transcript as partial and the runtime class mapping as probable, not proven. The uploaded project snapshot lacks `MatheFuerInformatiker.class` and its visible source score increments do not yet reconcile with the transcript.
+- Validated the five JSONL records against the new JSON Schema locally; 0 schema errors. No Java source was changed or compiled in this documentation/data slice.
+- The existing P0/P1 implementation and PR priority stack remains unchanged. Next independent step: capture a complete mixed-game run and verify the exact runtime class, scoring increments, and terminal achievement output before changing gameplay.
+
+
+### 2026-12-22 — Morse training result added
+
+- Added a separate Morse-code session to the Java learning register: 51 correct responses were visible before one subsequent incorrect response; the learner reports the `Unerreichbar!` achievement.
+- Captured both Alphabet → Morse and Morse → Alphabet task families, a 257,647 ms wall-clock interval, and the final omitted `VW` group.
+- Extended the JSON Schema with elapsed time, terminal-rating provenance, and structured final-item error data. Updated JSONL and CSV exports.
+- The terminal rating is explicitly marked user-reported because the pasted transcript omits the final score-summary line. Morse and mathematics scores remain separate.
