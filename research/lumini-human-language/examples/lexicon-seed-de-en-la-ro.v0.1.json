@@ -543,6 +543,29 @@
         }
       },
       "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.field",
+      "sense_id": "seed.field",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Feld",
+          "gender": "neuter"
+        },
+        "en": {
+          "lemma": "field"
+        },
+        "la": {
+          "lemma": "campus",
+          "gender": "masculine"
+        },
+        "ro": {
+          "lemma": "câmp",
+          "gender": "masculine"
+        }
+      },
+      "review_status": "PROPOSED"
     }
   ],
   "phrase_maps": [
