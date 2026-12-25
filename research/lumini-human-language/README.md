@@ -99,3 +99,10 @@ python tests/validate_language_loop_assets.py
 ```
 
 The new dictionary and grammar are proposals, not reviewed translations. The SQL schema is a projection; JSON contracts remain authoritative. Acoustic and neural measurements require consent, modality-specific methods and independent expert review. All v0.5 assets remain PROPOSED / EXPERIMENTAL.
+
+## v0.6 proposal — cross-game learning and simulation architecture
+
+- `docs/CROSS_GAME_LEARNING_AND_SIMULATION_ARCHITECTURE_V0_1.md`: reusable contracts and transfer-learning patterns across Infinity Canvas, 2D Grid/BoulderDash, chess, Go, Tak, Sudoku, sandbox, Earthmaker, N-body/gravity and spaceship simulations.
+- `examples/cross-game-transfer-quests.v0.1.json`: eight bilingual transfer quests for graph connectivity, search, constraints, conservation, feedback, evidence, resource loops and AI explanation/calibration.
+
+All v0.6 artifacts are PROPOSED. They do not imply that each listed game mode is implemented or integrated. Domain adapters retain their own rules and engines; shared QuestSpec and evidence contracts are reused.
