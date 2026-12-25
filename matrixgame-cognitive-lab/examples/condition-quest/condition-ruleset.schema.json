@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/matrixgame/condition-quest-ruleset.schema.json",
+  "title": "Matrixgame Condition Quest Ruleset",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "rulesetId",
+    "durationMillis",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "rulesetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "durationMillis": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "fact",
+            "op"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "enum": [
+                "EXISTS",
+                "NOT_EXISTS"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "fact",
+            "op",
+            "value"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "enum": [
+                "EQ",
+                "NE",
+                "GT",
+                "GTE",
+                "LT",
+                "LTE"
+              ]
+            },
+            "value": {
+              "type": [
+                "boolean",
+                "number",
+                "string"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "all"
+          ],
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "any"
+          ],
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "not"
+          ],
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/condition"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "pointsPerTrigger",
+        "maxTriggers",
+        "severity",
+        "fundamental",
+        "triggerMode",
+        "condition"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pointsPerTrigger": {
+          "type": "integer",
+          "not": {
+            "const": 0
+          }
+        },
+        "maxTriggers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "severity": {
+          "enum": [
+            "INFO",
+            "MINOR",
+            "MAJOR",
+            "CRITICAL"
+          ]
+        },
+        "fundamental": {
+          "type": "boolean"
+        },
+        "triggerMode": {
+          "enum": [
+            "RISING_EDGE",
+            "COUNT_INCREASE"
+          ]
+        },
+        "counterFactKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "$ref": "#/$defs/condition"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "triggerMode": {
+                "const": "COUNT_INCREASE"
+              }
+            },
+            "required": [
+              "triggerMode"
+            ]
+          },
+          "then": {
+            "required": [
+              "counterFactKey"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "triggerMode": {
+                "const": "RISING_EDGE"
+              }
+            },
+            "required": [
+              "triggerMode"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "counterFactKey"
+              ]
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

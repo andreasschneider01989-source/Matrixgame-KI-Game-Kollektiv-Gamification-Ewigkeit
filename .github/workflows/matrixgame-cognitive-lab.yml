@@ -1,0 +1,36 @@
+name: Matrixgame Cognitive Lab Java
+
+on:
+  push:
+    paths:
+      - "matrixgame-cognitive-lab/**"
+      - ".github/workflows/matrixgame-cognitive-lab.yml"
+  pull_request:
+    paths:
+      - "matrixgame-cognitive-lab/**"
+      - ".github/workflows/matrixgame-cognitive-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Legacy root-level filenames exceed Linux filesystem limits.
+          # Only the Cognitive Lab and its workflow are needed here.
+          sparse-checkout: |
+            /matrixgame-cognitive-lab/
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Run dependency-free self-tests
+        run: bash matrixgame-cognitive-lab/test.sh
+      - name: Run headless Swing GUI smoke test
+        run: bash matrixgame-cognitive-lab/test-gui.sh
