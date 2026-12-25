@@ -78,3 +78,11 @@ For relational storage, read:
 Treat the SQL database as a queryable projection of the existing JSON contracts, not a replacement knowledge engine. Use parameterized query templates, explicit transactions, foreign-key checks and append-only event corrections. Never execute raw LLM-generated SQL or publish private transcript/voice/neural data.
 
 Keep artificial model activations, biological neuroscience measurements, subjective experiences, metaphors and spiritual traditions in distinct evidence lanes. Agreement between models, numerical scores or a feature vector does not establish truth or consciousness.
+
+## Cross-game learning and simulation
+
+For gamification, AlphaZero/Minimax/MCTS didactics, chess/Go/Tak/Sudoku, 2D Grid/BoulderDash, Infinity Canvas, Minecraft-like sandbox, Earthmaker, gravity/N-body or spaceship simulation, read:
+- `research/lumini-human-language/docs/CROSS_GAME_LEARNING_AND_SIMULATION_ARCHITECTURE_V0_1.md`
+- `research/lumini-human-language/examples/cross-game-transfer-quests.v0.1.json`
+
+Reuse the shared learning loop and evidence contracts, but keep domain rules and authoritative engines separate. Do not claim a mode is implemented unless its code and tests are verified. Reward explanation, transfer, calibration and reproducibility—not speed alone.
