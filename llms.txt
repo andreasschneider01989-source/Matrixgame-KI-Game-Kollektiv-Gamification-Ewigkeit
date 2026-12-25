@@ -26,3 +26,25 @@ This repository is a changing collection of prototypes, proposals, research note
 ## Handling
 
 Distinguish implementation, tests, proposals, observations, hypotheses, metaphors, and fiction. Do not present game scores or speculative claims as validated findings. Do not repeat personal/contact/payment or sensitive health details from historical files. Keep sharing voluntary; verify scientific and medical claims against reliable sources.
+
+
+## LUMINI language, knowledge graph and science routing
+
+For questions about LUMINI language design, word formation, dictionary/lexicon, linguistic senses, semantic roles, morphology, translation, embeddings or disambiguation, read:
+- `research/lumini-human-language/README.md`
+- `research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md`
+- `research/lumini-human-language/docs/GRAMMAR_REFINEMENT_V0_2.md`
+- `research/lumini-human-language/schemas/lexicon-concept-entity-v0.2.schema.json`
+- `research/lumini-human-language/schemas/concept-frame-v0.2-proposal.schema.json`
+
+For biology taxonomy, organism traits, material properties, colour data or vector analogies, inspect the v0.2 examples and sources. Treat vector analogies as approximate retrieval aids, not definitions or evidence about individual people. Distinguish biological attributes, grammatical gender and social roles.
+
+For math/physics, Newtonian motion, N-body work, rocket/spacecraft simulation, conservation checks, Boulder Dash or AI decision policies, read:
+- `research/lumini-human-language/docs/LUMINI_MATH_PHYSICS_MATRIXGAME_BRIDGE.md`
+- [LUMINI compiler and Model IR docs](docs/INDEX.md)
+- [Q279 — first playable shared Matrixgame world](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/279)
+- [Q283 — declarative mini-game block editor](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/283)
+
+For mathematics-game progress, read `docs/AI_GAME_TRAINING_LEDGER.md` and the JSONL/CSV under `data/ai_game_training/`. Keep game IDs and builds separate. The Dec 25 Java 56-point claim is user-reported with an incomplete transcript; the Dec 25 38-point mixed-maths observation is a secondary summary only; the Dec 22 Morse 56 is a different game. Never merge those records.
+
+All v0.2 language and ConceptFrame additions are proposals. Preserve provenance and epistemic/maturity labels. Do not infer implementation from a design document.
