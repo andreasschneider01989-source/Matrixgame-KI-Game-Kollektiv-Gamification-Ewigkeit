@@ -322,6 +322,204 @@
       "relations": [],
       "epistemic_status": "FACT",
       "maturity": "REVIEWED"
+    },
+    {
+      "concept_id": "language.sense.lu.existence",
+      "definition": "Legacy LUMINI lexical sense preserved from the project root inventory; interpretation remains subject to linguistic review.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "de": "Existenz / Sein",
+        "en": "existence / being",
+        "la": "existentia / esse",
+        "lumini": "Lu"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "PROJECT_DEFINITION",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ]
+    },
+    {
+      "concept_id": "language.sense.lu.light",
+      "definition": "Legacy LUMINI lexical sense preserved from the project root inventory; interpretation remains subject to linguistic review.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "de": "Licht",
+        "en": "light",
+        "la": "lux",
+        "lumini": "Lu"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "PROJECT_DEFINITION",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ]
+    },
+    {
+      "concept_id": "language.sense.lu.information",
+      "definition": "Legacy LUMINI lexical sense preserved from the project root inventory; interpretation remains subject to linguistic review.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "de": "Information",
+        "en": "information",
+        "la": "informatio",
+        "lumini": "Lu"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "PROJECT_DEFINITION",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ]
+    },
+    {
+      "concept_id": "language.sense.mi.relation",
+      "definition": "Legacy LUMINI lexical sense preserved from the project root inventory; interpretation remains subject to linguistic review.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "de": "Relation / Verbindung",
+        "en": "relation / connection",
+        "la": "relatio / nexus",
+        "lumini": "Mi"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "PROJECT_DEFINITION",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ]
+    },
+    {
+      "concept_id": "language.sense.na.change_flow",
+      "definition": "Legacy LUMINI lexical sense preserved from the project root inventory; interpretation remains subject to linguistic review.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "de": "Veränderung / Fluss",
+        "en": "change / flow",
+        "la": "mutatio / fluxus",
+        "lumini": "Na"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "PROJECT_DEFINITION",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ]
+    },
+    {
+      "concept_id": "language.sense.ke.structure_order",
+      "definition": "Legacy LUMINI lexical sense preserved from the project root inventory; interpretation remains subject to linguistic review.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "de": "Struktur / Ordnung",
+        "en": "structure / order",
+        "la": "structura / ordo",
+        "lumini": "Ke"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "PROJECT_DEFINITION",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ]
+    },
+    {
+      "concept_id": "language.sense.so.perception_input",
+      "definition": "Legacy LUMINI lexical sense preserved from the project root inventory; interpretation remains subject to linguistic review.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "de": "Wahrnehmung / Input",
+        "en": "perception / input",
+        "la": "perceptio / receptio",
+        "lumini": "So"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "PROJECT_DEFINITION",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ]
+    },
+    {
+      "concept_id": "language.sense.ta.transformation",
+      "definition": "Legacy LUMINI lexical sense preserved from the project root inventory; interpretation remains subject to linguistic review.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "de": "Transformation",
+        "en": "transformation",
+        "la": "transformatio",
+        "lumini": "Ta"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "PROJECT_DEFINITION",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ]
+    },
+    {
+      "concept_id": "language.sense.ve.output_manifestation",
+      "definition": "Legacy LUMINI lexical sense preserved from the project root inventory; interpretation remains subject to linguistic review.",
+      "concept_type": "language_concept",
+      "preferred_labels": {
+        "de": "Ausgabe / Manifestation",
+        "en": "output / manifestation",
+        "la": "exitus / manifestatio",
+        "lumini": "Ve"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "PROJECT_DEFINITION",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ]
     }
   ],
   "lexical_entries": [
