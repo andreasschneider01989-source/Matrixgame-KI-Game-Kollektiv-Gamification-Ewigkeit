@@ -45,3 +45,8 @@ Every future formula should include symbolic form, variable definitions, units, 
 ## LUMINI formula compiler
 
 The `lumini_compiler` package uses this library's SI dimensional algebra to compile a restricted, safe formula language into versioned Model IR. See [the compiler guide](../docs/LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md). The compiler verifies syntax, symbol dependencies and dimensional consistency; it does not establish empirical validity.
+
+
+## Run Manifest adapter
+
+The `matrixgame_science.run_manifest` module converts completed LUMINI 0.1.0 runs into the engine-neutral [Matrixgame Run Manifest 1.0.0](../matrixgame-protocol/run-manifest.schema.json) contract. It validates hashes, finite scalar outputs, seven-component SI dimensions and validation states without executing code or mutating the source manifest. See [the adapter guide](../docs/RUN_MANIFEST_ADAPTER_MVP_2026-12-14.md) and `python examples/run_manifest_adapter_demo.py`.

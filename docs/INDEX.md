@@ -28,6 +28,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Compiler and Simulation](LUMINI_COMPILER_SIMULATION_AND_CAREER_ENGINE_2026-11-07.md) — Entwurf für typisierte Modelle und reproduzierbare Simulationen.
 - [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) — ausführbarer Formel-Compiler 0.1 mit AST, SI-Dimensionsanalyse, Model IR, CLI, Tests und klaren Grenzen.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
+- [Matrixgame Run Manifest Adapter MVP](RUN_MANIFEST_ADAPTER_MVP_2026-12-14.md) — engine-neutraler Laufvertrag 1.0 und erster Adapter für LUMINI-Manifeste.
+- [LUMINI Run Manifest 0.1 schema](../matrixgame-protocol/lumini-run-manifest.schema.json) — Quellvertrag des bestehenden Formel-Runners.
+- [Matrixgame Run Manifest schema](../matrixgame-protocol/run-manifest.schema.json) — portables JSON-Schema für reproduzierbare Simulationsläufe.
+- [Run Manifest adapter module manifest](../matrixgame_science/run-manifest-adapter.module.json) — Version, API, Berechtigungsgrenzen und Testkommando.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.

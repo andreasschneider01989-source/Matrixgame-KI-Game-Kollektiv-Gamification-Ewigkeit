@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/main/matrixgame-protocol/lumini-run-manifest.schema.json",
+  "title": "LUMINI Run Manifest 0.1.0",
+  "description": "Source contract emitted by the LUMINI formula.scalar runner 0.1.0. This schema describes completed scalar formula runs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_manifest_version",
+    "run_id",
+    "model_id",
+    "model_version",
+    "engine_id",
+    "compiler_version",
+    "model_ir_sha256",
+    "source_sha256",
+    "determinism",
+    "random_seed",
+    "outputs",
+    "checks",
+    "limitations"
+  ],
+  "properties": {
+    "run_manifest_version": { "const": "0.1.0" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "model_id": { "type": "string", "minLength": 1 },
+    "model_version": { "type": "string", "minLength": 1 },
+    "engine_id": { "type": "string", "minLength": 1 },
+    "compiler_version": { "type": "string", "minLength": 1 },
+    "model_ir_sha256": { "$ref": "#/$defs/sha256" },
+    "source_sha256": { "$ref": "#/$defs/sha256" },
+    "determinism": { "type": "string", "minLength": 1 },
+    "random_seed": { "type": ["integer", "null"] },
+    "outputs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/scalarOutput" }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ir_version_supported",
+        "outputs_resolved",
+        "finite_numeric_values",
+        "empirical_validation"
+      ],
+      "properties": {
+        "ir_version_supported": { "$ref": "#/$defs/checkState" },
+        "outputs_resolved": { "$ref": "#/$defs/checkState" },
+        "finite_numeric_values": { "$ref": "#/$defs/checkState" },
+        "empirical_validation": {
+          "enum": ["NOT_PERFORMED", "PASS", "FAIL", "REVIEW_REQUIRED"]
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "checkState": { "enum": ["PASS", "FAIL", "NOT_PERFORMED", "REVIEW_REQUIRED", "SKIPPED"] },
+    "dimension": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": { "type": "integer" }
+    },
+    "scalarOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value_si", "dimension", "kind"],
+      "properties": {
+        "value_si": { "type": "number" },
+        "dimension": { "$ref": "#/$defs/dimension" },
+        "kind": { "enum": ["parameter", "constant", "formula"] }
+      }
+    }
+  }
+}
