@@ -75,3 +75,5 @@ All v0.3 additions remain PROPOSED/EXPERIMENTAL. The invariant validator is not 
 SignalFrame is upstream of ConceptFrame and IntentFrame: observed data → interpreted meaning → intended operation. A transcript or provider speaker label is not automatically a verified identity; affect labels remain interpretations/hypotheses. Private meeting data must not be copied to public examples.
 
 All v0.4 interoperability additions remain PROPOSED / EXPERIMENTAL. They do not install extensions, connect calendars, grant scopes, capture meetings or execute actions.
+
+- `docs/HISTORICAL_LUMINI_SOURCE_SYNTHESIS_2026-12-25.md`: source-access-qualified synthesis of the 2025 epoch outline, July 2026 axiom revisions, number-base/prime research headings, chemistry/IUPAC destination and reusable quest progression.
