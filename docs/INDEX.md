@@ -28,6 +28,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Compiler and Simulation](LUMINI_COMPILER_SIMULATION_AND_CAREER_ENGINE_2026-11-07.md) — Entwurf für typisierte Modelle und reproduzierbare Simulationen.
 - [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) — ausführbarer Formel-Compiler 0.1 mit AST, SI-Dimensionsanalyse, Model IR, CLI, Tests und klaren Grenzen.
 - [LUMINI Human Language Layer v0.1](LUMINI_HUMAN_LANGUAGE_LAYER_V0_1_0.md) — experimentelle menschlich lesbare Wurzeln, Wortbildung, SVO-Grammatik, ConceptFrame-Brücke, Übersetzungen und nicht-punitive Lernquests; getrennt vom Formel-Compiler.
+- [LUMINI Concept Graph and Scientific Nomenclature v0.2](../research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md) — experimentelle Lexikon-/Sense-/Concept-/Entity-Trennung, typisierte Eigenschaften, biologische Taxonomie und Vektoren als nicht-autoritative Ähnlichkeitshilfe.
+- [LUMINI Grammar Refinement v0.2](../research/lumini-human-language/docs/GRAMMAR_REFINEMENT_V0_2.md) — explizite semantische Rollen, Operator-Scope, Ambiguitätsbehandlung, ConceptFrame-Erweiterung und messbarer Flusswiderstand.
+- [LUMINI × Mathematics × Physics × Matrixgame](../research/lumini-human-language/docs/LUMINI_MATH_PHYSICS_MATRIXGAME_BRIDGE.md) — Anschluss an den bestehenden Formelcompiler, SI-Model-IR, Newton-Mechanik, Erhaltungstests und 2D-/3D-Spielprototypen.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
