@@ -1,0 +1,168 @@
+{
+  "dataset_id": "matrixgame.chemistry.element-reference",
+  "dataset_version": "1.0.0",
+  "retrieved_at": "2026-12-17",
+  "status": "SOURCE_LINKED_REFERENCE_VALUES",
+  "notes": [
+    "Standard atomic weights are CIAAW recommended values for normal materials; bracketed intervals and parenthetical uncertainties are preserved as strings.",
+    "Densities are values transcribed from the PubChem Periodic Table listing. Its summary table does not uniformly expose measurement temperature, pressure, phase or crystal condition.",
+    "At room temperature and ambient pressure, osmium is denser in the cited reference; a 2014 specialist review reports that iridium becomes denser above about 2.98 GPa. Preserve the pressure and method context.",
+    "This is a small curated seed dataset, not a complete periodic table or a substitute for source records."
+  ],
+  "sources": [
+    {
+      "source_id": "ciaaw.standard-atomic-weights-2024",
+      "publisher": "Commission on Isotopic Abundances and Atomic Weights (CIAAW)",
+      "title": "Standard Atomic Weights 2024",
+      "url": "https://ciaaw.org/atomic-weights.htm",
+      "accessed": "2026-12-17"
+    },
+    {
+      "source_id": "pubchem.periodic-table-density",
+      "publisher": "PubChem",
+      "title": "Periodic Table of Elements — Density",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/ptable/density/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "elements": [
+    {
+      "atomic_number": 9,
+      "symbol": "F",
+      "name": "Fluorine",
+      "standard_atomic_weight_u": "18.998403162(5)",
+      "density_g_cm3": 0.001696,
+      "density_phase_note": "gas; summary-table conditions must be checked before quantitative comparison",
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 11,
+      "symbol": "Na",
+      "name": "Sodium",
+      "standard_atomic_weight_u": "22.98976928(2)",
+      "density_g_cm3": 0.97,
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 13,
+      "symbol": "Al",
+      "name": "Aluminium",
+      "standard_atomic_weight_u": "26.9815384(3)",
+      "density_g_cm3": 2.7,
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 17,
+      "symbol": "Cl",
+      "name": "Chlorine",
+      "standard_atomic_weight_u": "[35.446, 35.457]",
+      "density_g_cm3": 0.003214,
+      "density_phase_note": "gas; summary-table conditions must be checked before quantitative comparison",
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 19,
+      "symbol": "K",
+      "name": "Potassium",
+      "standard_atomic_weight_u": "39.0983(1)",
+      "density_g_cm3": 0.89,
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 37,
+      "symbol": "Rb",
+      "name": "Rubidium",
+      "standard_atomic_weight_u": "85.4678(3)",
+      "density_g_cm3": 1.53,
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 55,
+      "symbol": "Cs",
+      "name": "Caesium",
+      "standard_atomic_weight_u": "132.90545196(6)",
+      "density_g_cm3": 1.93,
+      "density_source_note": "other references report slightly different values/conditions",
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 75,
+      "symbol": "Re",
+      "name": "Rhenium",
+      "standard_atomic_weight_u": "186.207(1)",
+      "density_g_cm3": 20.8,
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 76,
+      "symbol": "Os",
+      "name": "Osmium",
+      "standard_atomic_weight_u": "190.23(3)",
+      "density_g_cm3": 22.57,
+      "density_source_note": "PubChem tabulated value 22.57 g/cm3; at ambient pressure osmium is denser than iridium in the 2014 review.",
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 77,
+      "symbol": "Ir",
+      "name": "Iridium",
+      "standard_atomic_weight_u": "192.217(2)",
+      "density_g_cm3": 22.42,
+      "density_source_note": "PubChem tabulated value 22.42 g/cm3; specialist review reports iridium overtakes osmium above about 2.98 GPa at room temperature.",
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 78,
+      "symbol": "Pt",
+      "name": "Platinum",
+      "standard_atomic_weight_u": "195.084(9)",
+      "density_g_cm3": 21.46,
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    },
+    {
+      "atomic_number": 79,
+      "symbol": "Au",
+      "name": "Gold",
+      "standard_atomic_weight_u": "196.966570(4)",
+      "density_g_cm3": 19.282,
+      "atomic_weight_source_id": "ciaaw.standard-atomic-weights-2024",
+      "density_source_id": "pubchem.periodic-table-density",
+      "evidence_status": "SOURCE_LINKED",
+      "density_uncertainty_note": "The summary table does not supply a consistent uncertainty or full measurement-condition record; check the cited provider/primary source before precision use."
+    }
+  ],
+  "license_and_reuse_note": "Source URLs and publisher attribution are included. No blanket redistribution or relicensing right is inferred; check source-specific licences and terms before republishing or redistributing derived datasets."
+}
