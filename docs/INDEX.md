@@ -40,6 +40,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Lernen und soziale Gestaltung
 
+- [AI Alignment, Evidence and Human Flourishing Loop](AI_ALIGNMENT_AND_HUMAN_FLOURISHING_LOOP_2026-12-18.md) — Dokumentations- und Quest-Update zu Zielintegrität, Anti-Sycophancy, Evidenzprüfung, Zustimmung und menschlicher Kontrolle; mit kleinem, nicht ausführendem Prüfprototyp.
+
 - [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md) — Vorschläge für freiwillige Lernmechaniken.
 - [Collective AI Accessibility](COLLECTIVE_AI_ACCESSIBILITY_AND_GLOBAL_PARTICIPATION.md) — Zugänglichkeit und Teilnahme.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.

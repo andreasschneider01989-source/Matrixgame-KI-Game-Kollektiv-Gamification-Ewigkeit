@@ -45,3 +45,12 @@ Every future formula should include symbolic form, variable definitions, units, 
 ## LUMINI formula compiler
 
 The `lumini_compiler` package uses this library's SI dimensional algebra to compile a restricted, safe formula language into versioned Model IR. See [the compiler guide](../docs/LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md). The compiler verifies syntax, symbol dependencies and dimensional consistency; it does not establish empirical validity.
+
+
+## Human–AI safety review helper
+
+The experimental safety module describes review requirements for proposed actions. It checks explicit consent for external actions and external sharing of personal data, source/evidence review for factual or individualized high-stakes claims, and human review for high-impact, high-risk, irreversible or individualized high-stakes matters.
+
+The helper is deliberately **non-executing**: even when its review checklist is satisfied, execution_authorized remains false. It is not a safety certification, access-control system, legal assessment or clinical tool. Real integrations must enforce permissions at the execution boundary and retain accountable human review.
+
+Run its focused tests with python -m pytest tests/test_safety.py and the demonstration with python examples/safety_gate_demo.py.
