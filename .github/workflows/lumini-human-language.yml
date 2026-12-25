@@ -26,6 +26,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Legacy root-level filenames exceed Linux filesystem limits.
+          # Only the language assets and their workflow are needed here.
+          sparse-checkout: |
+            /research/lumini-human-language/
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
