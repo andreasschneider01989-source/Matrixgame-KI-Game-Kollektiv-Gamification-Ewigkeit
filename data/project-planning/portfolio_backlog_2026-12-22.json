@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "matrixgame-portfolio-resource-plan-2026-12-22",
+  "date": "2026-12-22",
+  "status": "draft_for_review",
+  "interpretation_note": "The user's 'Gartenplan' is interpreted as Gantt plan; a literal garden design is not included.",
+  "scoring_model": {
+    "scale": "1-5",
+    "weighted_score": "sum(weight * rating)",
+    "weights": {
+      "impact": 0.25,
+      "reusability": 0.2,
+      "employability": 0.2,
+      "testability": 0.15,
+      "motivation_learning_value": 0.1,
+      "feasibility": 0.1
+    },
+    "hard_gates": [
+      "No merge without reproducible tests and review",
+      "No live integration without an explicit adapter contract and rollback path",
+      "No scientific claim without units, provenance, validity range and empirical validation",
+      "No publication of private housing, health, authority or contact data"
+    ]
+  },
+  "forecast_method": {
+    "pert_hours": "(optimistic + 4 * most_likely + pessimistic) / 6",
+    "success_chain": "P(A and B and C) = P(A) * P(B|A) * P(C|A,B)",
+    "rule": "Do not multiply marginal probabilities unless independence is justified."
+  },
+  "work_in_progress_limit": 2,
+  "projects": [
+    {
+      "id": "W0",
+      "name": "Private housing and life-baseline refresh",
+      "priority": "P0",
+      "start_target": "2026-12-22",
+      "end_target": "2026-12-28",
+      "effort_hours": {
+        "optimistic": 0.5,
+        "most_likely": 1,
+        "pessimistic": 1.5
+      },
+      "dependencies": [],
+      "evidence_status": "PRIVATE_CONFIRMATION_REQUIRED",
+      "definition_of_done": [
+        "Current housing/household data privately verified",
+        "Recurring costs and open obligations privately listed",
+        "No personal details published"
+      ],
+      "privacy": "private_only"
+    },
+    {
+      "id": "W1",
+      "name": "Cognitive Lab visible Swing GUI",
+      "priority": "P1",
+      "start_target": "2026-12-22",
+      "end_target": "2026-12-27",
+      "effort_hours": {
+        "optimistic": 2,
+        "most_likely": 3,
+        "pessimistic": 4
+      },
+      "dependencies": [
+        "PR-293"
+      ],
+      "evidence_status": "USER_REPORTED_FOUR_TAB_GUI_FUNCTIONAL_CONDITION_QUEST_TAB_NEEDS_DESKTOP_CHECK",
+      "definition_of_done": [
+        "Five tabs render including Condition Quest",
+        "Windows start script works",
+        "Sudoku/Boolean/equations/I-O and Condition Quest controls exercised",
+        "CI passes",
+        "New tab separately checked on Windows"
+      ]
+    },
+    {
+      "id": "W1Q",
+      "name": "Condition Quest generic rule engine and Sudoku adapter",
+      "priority": "P1",
+      "start_target": "2026-12-22",
+      "end_target": "2026-12-29",
+      "effort_hours": {
+        "optimistic": 3,
+        "most_likely": 4,
+        "pessimistic": 5
+      },
+      "dependencies": [
+        "W1",
+        "PR-293"
+      ],
+      "evidence_status": "GITHUB_ACTIONS_PASS_RUN_51093395790_LOCAL_29_ASSERTIONS_PASS_DESKTOP_TAB_TEST_PENDING",
+      "definition_of_done": [
+        "Composable condition facts and ALL/ANY/NOT expression tree",
+        "RISING_EDGE and capped COUNT_INCREASE scoring modes",
+        "Positive/negative weighted points, severity and fundamental flags",
+        "Undo restores state and score ledger without rewinding the clock",
+        "Timed session rejects moves after expiry",
+        "Sudoku adapter demonstrates correct-cell, row, column, box and completion rewards plus conflict penalties",
+        "Local append-only high-score JSONL",
+        "29 deterministic self-test assertions pass"
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "Collision viewer launch verification",
+      "priority": "P1",
+      "start_target": "2026-12-27",
+      "end_target": "2027-01-03",
+      "effort_hours": {
+        "optimistic": 1,
+        "most_likely": 1.5,
+        "pessimistic": 2
+      },
+      "dependencies": [
+        "PR-277",
+        "PR-278"
+      ],
+      "evidence_status": "DOCUMENTED_READ_ONLY_SNAPSHOT_VIEWER",
+      "definition_of_done": [
+        "Windows launcher tested",
+        "HTML viewer loads local JSON",
+        "Read-only boundary visible"
+      ]
+    },
+    {
+      "id": "W3",
+      "name": "Infinity Canvas state/event adapter contract",
+      "priority": "P2",
+      "start_target": "2027-01-04",
+      "end_target": "2027-01-10",
+      "effort_hours": {
+        "optimistic": 3,
+        "most_likely": 4,
+        "pessimistic": 6
+      },
+      "dependencies": [
+        "W2",
+        "Mistral patch review"
+      ],
+      "evidence_status": "PROPOSED",
+      "definition_of_done": [
+        "WorldSnapshot/Event contract",
+        "No duplicated collision solver",
+        "Feature flag and rollback",
+        "Seeded comparison scenario"
+      ]
+    },
+    {
+      "id": "W4",
+      "name": "Tactics and combat validation",
+      "priority": "P2",
+      "start_target": "2027-01-11",
+      "end_target": "2027-01-17",
+      "effort_hours": {
+        "optimistic": 3,
+        "most_likely": 4,
+        "pessimistic": 6
+      },
+      "dependencies": [
+        "W3",
+        "PR-288",
+        "PR-289"
+      ],
+      "evidence_status": "PARTIALLY_TESTED_REFERENCE_CORES_CI_GREEN",
+      "definition_of_done": [
+        "Seeded movement/targeting/collision/stalemate tests",
+        "No live integration before review"
+      ]
+    },
+    {
+      "id": "W5",
+      "name": "Goal and evidence planner",
+      "priority": "P2",
+      "start_target": "2027-01-18",
+      "end_target": "2027-01-24",
+      "effort_hours": {
+        "optimistic": 3,
+        "most_likely": 4,
+        "pessimistic": 5
+      },
+      "dependencies": [
+        "W1",
+        "PR-290"
+      ],
+      "evidence_status": "PROPOSED",
+      "definition_of_done": [
+        "Dependency DAG",
+        "PERT estimates",
+        "Conditional probability fields",
+        "Forecast-vs-actual report",
+        "Evidence labels"
+      ]
+    },
+    {
+      "id": "W6",
+      "name": "Technical portfolio and job materials",
+      "priority": "P1",
+      "start_target": "2027-01-25",
+      "end_target": "2027-01-31",
+      "effort_hours": {
+        "optimistic": 3,
+        "most_likely": 4,
+        "pessimistic": 5
+      },
+      "dependencies": [
+        "W1",
+        "W2",
+        "W4"
+      ],
+      "evidence_status": "PROPOSED",
+      "definition_of_done": [
+        "Two or three presentable demos",
+        "Build/test instructions",
+        "Contribution log",
+        "Targeted CV/application narrative"
+      ]
+    },
+    {
+      "id": "W7",
+      "name": "Domain-specific scientific model adapter",
+      "priority": "P3",
+      "start_target": "2027-02-01",
+      "end_target": null,
+      "effort_hours": {
+        "optimistic": 6,
+        "most_likely": 9,
+        "pessimistic": 12
+      },
+      "dependencies": [
+        "W5",
+        "domain data and source review"
+      ],
+      "evidence_status": "FUTURE_RESEARCH",
+      "definition_of_done": [
+        "One bounded domain example",
+        "Units/provenance/range documented",
+        "Benchmark and validation plan"
+      ]
+    }
+  ],
+  "review_protocol": {
+    "after_each_work_package": [
+      "actual_effort_hours",
+      "blockers",
+      "test_results",
+      "feedback",
+      "forecast_error",
+      "next_dependency"
+    ],
+    "monthly": [
+      "re-score priorities",
+      "re-estimate remaining effort",
+      "review WIP limit",
+      "review employability evidence"
+    ],
+    "motivation_measurement": "Optional session self-report only; no inferred diagnosis or trait score."
+  }
+}
