@@ -22,6 +22,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Avoid legacy root-level paths; only the ledger and workflow are needed.
+          sparse-checkout: |
+            /data/ai_game_training/
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
