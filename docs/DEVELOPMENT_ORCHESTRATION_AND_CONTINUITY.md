@@ -170,3 +170,37 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+
+## 2026-12-25 continuity addendum — LUMINI semantics and physics bridge
+
+This dated addendum supplements the older status snapshot above; live GitHub issue/PR/CI status still takes precedence.
+
+### New reviewable artifacts
+- Draft PR #305: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/305
+- Draft PR #291 (training register): https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/291
+- LUMINI workflow run #6 passed, including both v0.1 and v0.2 validators: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/51830787983
+
+### Architecture decisions
+1. Keep v0.1 language/morphology compatible. v0.2 semantic-role particles and expanded ConceptFrame remain PROPOSED / EXPERIMENTAL.
+2. Keep orthographic tokens, linguistic morphemes, lexical entries/senses, concepts, entities, typed attributes/relations and model embeddings separate.
+3. Use embeddings as approximate retrieval/analogy signals only; symbolic definitions, types and evidence govern claims.
+4. Keep biological taxonomy versioned and rank-aware; distinguish the three cellular domains from kingdom-level lineages, and keep biological traits separate from grammatical gender and social roles.
+5. Bridge ConceptFrame to the existing formula compiler / Model IR; do not create a second compiler or unreviewed execution path.
+6. Treat the Matrixgame existence axiom as a project/world-model definition, not as an empirical derivation of mass. Physics models need SI units, fixed timestep, seed/replay, and mass/momentum/energy balance.
+7. For game implementation, reuse Q279 (arena/actions/snapshots/collision) and Q283 (declarative game packages/editor). Do not bypass parent PRs, Input Action Map, WorldSnapshot or Canvas dependencies.
+
+### Training register provenance
+PR #291 now records separately:
+- 2026-12-25 Java mathematics 56 points: user-reported claim; partial transcript; matching terminal 56-point closure not isolated.
+- 2026-12-25 mixed mathematics 38 highest visible: secondary Gemini summary only; original Google Doc/raw console could not be retrieved via browser integration.
+- 2026-12-22 Morse 56 points: a separate game record.
+
+Do not merge these scores. Capture a complete Java run with the exact class/build hash and final console line before changing the evidence status.
+
+### Next safe sequence
+- Obtain independent linguist review of proposed grammar and Latin examples.
+- Validate ontology references, taxonomic source snapshots and units; extend the human comprehension test set.
+- Reconcile PR ancestry before merging either draft.
+- After Q279 dependencies permit, implement one small 2D physics scenario against existing action, collision, snapshot and replay contracts.
+- Add an editor/game package only after Q283's existing schema gap analysis.
