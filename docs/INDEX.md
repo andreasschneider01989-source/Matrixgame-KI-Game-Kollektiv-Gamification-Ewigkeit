@@ -46,6 +46,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
 - [Consciousness simulator review and plan](CONSCIOUSNESS_SIMULATOR_V014_REVIEW_AND_V015_PLAN.md) — Review und Vorschläge, nicht automatisch implementiert.
 
+## Mathematik-Training und Highscores
+
+- [Mathematik-Highscores: Mixed Multiplikation und Basen](highscores/MATHEMATICS_MIXED_MULTIPLICATION_BASES_2026-12-25.md) — vollständiger Lauf vom 25.12.2026 mit 37/37 korrekten Multiplikationen, 36 separaten Basiswechsel-Prompts, Score-Verlauf und Datenqualitätsregeln.
+
 ## Forschung und konkrete Artefakte
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.

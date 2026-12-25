@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:protocol:math-training-run:1.0.0",
+  "title": "Matrixgame Mathematics Training Run",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "date",
+    "source",
+    "activity",
+    "comparison",
+    "normalization_notes",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "player": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "type",
+        "capture_date"
+      ],
+      "properties": {
+        "type": {
+          "const": "user_supplied_transcript"
+        },
+        "capture_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "timestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "activity": {
+      "type": "object",
+      "required": [
+        "category",
+        "conversion_prompt_count",
+        "multiplication_task_count",
+        "correct_task_count",
+        "accuracy",
+        "highest_displayed_points",
+        "displayed_points_sequence",
+        "points_are_cumulative"
+      ],
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "task_family": {
+          "type": "string"
+        },
+        "level": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "question_number_note": {
+          "type": "string"
+        },
+        "conversion_prompt_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "multiplication_task_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "correct_task_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "incorrect_task_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "highest_displayed_points": {
+          "type": "number"
+        },
+        "lowest_displayed_points": {
+          "type": "number"
+        },
+        "displayed_points_sequence": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "points_are_cumulative": {
+          "const": false
+        },
+        "score_interpretation": {
+          "type": "string"
+        },
+        "score_reset_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "highest_score_task_sequence": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "previous_mixed_run_highest_visible_points",
+        "latest_run_highest_visible_points",
+        "current_category_record_after_this_run",
+        "result"
+      ],
+      "properties": {
+        "previous_mixed_run_highest_visible_points": {
+          "type": "number"
+        },
+        "previous_record_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "latest_run_highest_visible_points": {
+          "type": "number"
+        },
+        "current_category_record_after_this_run": {
+          "type": "number"
+        },
+        "result": {
+          "type": "string"
+        },
+        "threshold_reference_points": {
+          "type": "number"
+        },
+        "gap_to_threshold_points": {
+          "type": "number"
+        },
+        "comparability_note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "normalization_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sequence",
+          "question_number",
+          "base_prompts_before",
+          "operands",
+          "expression",
+          "answer_given",
+          "mathematically_correct_answer",
+          "correctness_label",
+          "is_correct",
+          "displayed_points_after"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "question_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "base_prompts_before": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "decimal_value",
+                "from_base",
+                "to_base",
+                "source_display"
+              ],
+              "properties": {
+                "decimal_value": {
+                  "type": "string"
+                },
+                "from_base": {
+                  "const": 10
+                },
+                "to_base": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 36
+                },
+                "source_display": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "operands": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "expression": {
+            "type": "string"
+          },
+          "answer_given": {
+            "type": "integer"
+          },
+          "mathematically_correct_answer": {
+            "type": "integer"
+          },
+          "correctness_label": {
+            "type": "string"
+          },
+          "is_correct": {
+            "type": "boolean"
+          },
+          "displayed_points_after": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
