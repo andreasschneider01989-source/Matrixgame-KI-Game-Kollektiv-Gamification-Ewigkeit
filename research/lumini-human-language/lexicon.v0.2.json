@@ -1,0 +1,1813 @@
+{
+  "schema_version": "matrixgame.lumini.lexicon/0.2.0-proposal",
+  "status": "EXPERIMENTAL_LEGACY_ROOTS_AND_SENSE_LINKED_TRANSLATIONS",
+  "source_note": "Imports the seven existing project roots and their original glosses without making them canonical. Translation links are sense-level candidates and require linguistic review.",
+  "language_codes": {
+    "lumini": "LUMINI project language",
+    "de": "German",
+    "en": "English",
+    "la": "Latin"
+  },
+  "root_inventory_ref": "roots.v0.1.json",
+  "entries": [
+    {
+      "lexical_entry_id": "lex.lumini.root.lu",
+      "language": "lumini",
+      "lemma": "Lu",
+      "part_of_speech": "other",
+      "morphemes": [
+        {
+          "form": "Lu",
+          "kind": "root",
+          "morpheme_id": "lumini.root.lu",
+          "gloss": "lu.existence | lu.light | lu.information"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.existence",
+          "definition": "Legacy project gloss: Existenz / Sein / existence / being / existentia / esse",
+          "concept_ref": "language.sense.lu.existence",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Polysemous root: the intended sense must be explicitly selected.",
+          "translations": [
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.lu.existence",
+              "sense_id": "lu.existence"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.lu.existence",
+              "sense_id": "lu.existence"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.lu.existence",
+              "sense_id": "lu.existence"
+            }
+          ]
+        },
+        {
+          "sense_id": "lu.light",
+          "definition": "Legacy project gloss: Licht / light / lux",
+          "concept_ref": "language.sense.lu.light",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Polysemous root: the intended sense must be explicitly selected.",
+          "translations": [
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.lu.light",
+              "sense_id": "lu.light"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.lu.light",
+              "sense_id": "lu.light"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.lu.light",
+              "sense_id": "lu.light"
+            }
+          ]
+        },
+        {
+          "sense_id": "lu.information",
+          "definition": "Legacy project gloss: Information / information / informatio",
+          "concept_ref": "language.sense.lu.information",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Polysemous root: the intended sense must be explicitly selected.",
+          "translations": [
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.lu.information",
+              "sense_id": "lu.information"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.lu.information",
+              "sense_id": "lu.information"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.lu.information",
+              "sense_id": "lu.information"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.lumini.root.mi",
+      "language": "lumini",
+      "lemma": "Mi",
+      "part_of_speech": "other",
+      "morphemes": [
+        {
+          "form": "Mi",
+          "kind": "root",
+          "morpheme_id": "lumini.root.mi",
+          "gloss": "mi.relation"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "mi.relation",
+          "definition": "Legacy project gloss: Relation / Verbindung / relation / connection / relatio / nexus",
+          "concept_ref": "language.sense.mi.relation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Legacy root sense; not a canonical natural-language definition.",
+          "translations": [
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.mi.relation",
+              "sense_id": "mi.relation"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.mi.relation",
+              "sense_id": "mi.relation"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.mi.relation",
+              "sense_id": "mi.relation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.lumini.root.na",
+      "language": "lumini",
+      "lemma": "Na",
+      "part_of_speech": "other",
+      "morphemes": [
+        {
+          "form": "Na",
+          "kind": "root",
+          "morpheme_id": "lumini.root.na",
+          "gloss": "na.change_flow"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "na.change_flow",
+          "definition": "Legacy project gloss: Veränderung / Fluss / change / flow / mutatio / fluxus",
+          "concept_ref": "language.sense.na.change_flow",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Legacy root sense; not a canonical natural-language definition.",
+          "translations": [
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.na.change_flow",
+              "sense_id": "na.change_flow"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.na.change_flow",
+              "sense_id": "na.change_flow"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.na.change_flow",
+              "sense_id": "na.change_flow"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.lumini.root.ke",
+      "language": "lumini",
+      "lemma": "Ke",
+      "part_of_speech": "other",
+      "morphemes": [
+        {
+          "form": "Ke",
+          "kind": "root",
+          "morpheme_id": "lumini.root.ke",
+          "gloss": "ke.structure_order"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ke.structure_order",
+          "definition": "Legacy project gloss: Struktur / Ordnung / structure / order / structura / ordo",
+          "concept_ref": "language.sense.ke.structure_order",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Legacy root sense; not a canonical natural-language definition.",
+          "translations": [
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.lumini.root.so",
+      "language": "lumini",
+      "lemma": "So",
+      "part_of_speech": "other",
+      "morphemes": [
+        {
+          "form": "So",
+          "kind": "root",
+          "morpheme_id": "lumini.root.so",
+          "gloss": "so.perception_input"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "so.perception_input",
+          "definition": "Legacy project gloss: Wahrnehmung / Input / perception / input / perceptio / receptio",
+          "concept_ref": "language.sense.so.perception_input",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Legacy root sense; not a canonical natural-language definition.",
+          "translations": [
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.so.perception_input",
+              "sense_id": "so.perception_input"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.so.perception_input",
+              "sense_id": "so.perception_input"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.so.perception_input",
+              "sense_id": "so.perception_input"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.lumini.root.ta",
+      "language": "lumini",
+      "lemma": "Ta",
+      "part_of_speech": "other",
+      "morphemes": [
+        {
+          "form": "Ta",
+          "kind": "root",
+          "morpheme_id": "lumini.root.ta",
+          "gloss": "ta.transformation"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ta.transformation",
+          "definition": "Legacy project gloss: Transformation / transformation / transformatio",
+          "concept_ref": "language.sense.ta.transformation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Legacy root sense; not a canonical natural-language definition.",
+          "translations": [
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.ta.transformation",
+              "sense_id": "ta.transformation"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.ta.transformation",
+              "sense_id": "ta.transformation"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.ta.transformation",
+              "sense_id": "ta.transformation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.lumini.root.ve",
+      "language": "lumini",
+      "lemma": "Ve",
+      "part_of_speech": "other",
+      "morphemes": [
+        {
+          "form": "Ve",
+          "kind": "root",
+          "morpheme_id": "lumini.root.ve",
+          "gloss": "ve.output_manifestation"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ve.output_manifestation",
+          "definition": "Legacy project gloss: Ausgabe / Manifestation / output / manifestation / exitus / manifestatio",
+          "concept_ref": "language.sense.ve.output_manifestation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Legacy root sense; not a canonical natural-language definition.",
+          "translations": [
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.de.lu.existence",
+      "language": "de",
+      "lemma": "Existenz",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "Existenz",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.existence",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.lu.existence",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: Existenz / Sein",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.lu.existence",
+              "sense_id": "lu.existence"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.lu.existence",
+              "sense_id": "lu.existence"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.lu.existence",
+              "sense_id": "lu.existence"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.lu.existence",
+      "language": "en",
+      "lemma": "existence",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "existence",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.existence",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.lu.existence",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: existence / being",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.lu.existence",
+              "sense_id": "lu.existence"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.lu.existence",
+              "sense_id": "lu.existence"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.lu.existence",
+              "sense_id": "lu.existence"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.la.lu.existence",
+      "language": "la",
+      "lemma": "existentia",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "existentia",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.existence",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.lu.existence",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: existentia / esse",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.lu.existence",
+              "sense_id": "lu.existence"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.lu.existence",
+              "sense_id": "lu.existence"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.lu.existence",
+              "sense_id": "lu.existence"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.de.lu.light",
+      "language": "de",
+      "lemma": "Licht",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "Licht",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.light",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.lu.light",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Candidate equivalent; inspect phrase context.",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.lu.light",
+              "sense_id": "lu.light"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.lu.light",
+              "sense_id": "lu.light"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.lu.light",
+              "sense_id": "lu.light"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.lu.light",
+      "language": "en",
+      "lemma": "light",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "light",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.light",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.lu.light",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Candidate equivalent; inspect phrase context.",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.lu.light",
+              "sense_id": "lu.light"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.lu.light",
+              "sense_id": "lu.light"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.lu.light",
+              "sense_id": "lu.light"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.la.lu.light",
+      "language": "la",
+      "lemma": "lux",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "lux",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.light",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.lu.light",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Candidate equivalent; inspect phrase context.",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.lu.light",
+              "sense_id": "lu.light"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.lu.light",
+              "sense_id": "lu.light"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.lu.light",
+              "sense_id": "lu.light"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.de.lu.information",
+      "language": "de",
+      "lemma": "Information",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "Information",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.information",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.lu.information",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Candidate equivalent; inspect phrase context.",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.lu.information",
+              "sense_id": "lu.information"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.lu.information",
+              "sense_id": "lu.information"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.lu.information",
+              "sense_id": "lu.information"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.lu.information",
+      "language": "en",
+      "lemma": "information",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "information",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.information",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.lu.information",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Candidate equivalent; inspect phrase context.",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.lu.information",
+              "sense_id": "lu.information"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.lu.information",
+              "sense_id": "lu.information"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.lu.information",
+              "sense_id": "lu.information"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.la.lu.information",
+      "language": "la",
+      "lemma": "informatio",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "informatio",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "lu.information",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.lu.information",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Candidate equivalent; inspect phrase context.",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.lu.information",
+              "sense_id": "lu.information"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.lu.information",
+              "sense_id": "lu.information"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.lu.information",
+              "sense_id": "lu.information"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.de.mi.relation",
+      "language": "de",
+      "lemma": "Relation",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "Relation",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "mi.relation",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.mi.relation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: Relation / Verbindung",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.mi.relation",
+              "sense_id": "mi.relation"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.mi.relation",
+              "sense_id": "mi.relation"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.mi.relation",
+              "sense_id": "mi.relation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.mi.relation",
+      "language": "en",
+      "lemma": "relation",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "relation",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "mi.relation",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.mi.relation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: relation / connection",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.mi.relation",
+              "sense_id": "mi.relation"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.mi.relation",
+              "sense_id": "mi.relation"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.mi.relation",
+              "sense_id": "mi.relation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.la.mi.relation",
+      "language": "la",
+      "lemma": "relatio",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "relatio",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "mi.relation",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.mi.relation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: relatio / nexus",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.mi.relation",
+              "sense_id": "mi.relation"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.mi.relation",
+              "sense_id": "mi.relation"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.mi.relation",
+              "sense_id": "mi.relation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.de.na.change_flow",
+      "language": "de",
+      "lemma": "Veränderung",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "Veränderung",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "na.change_flow",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.na.change_flow",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: Veränderung / Fluss",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.na.change_flow",
+              "sense_id": "na.change_flow"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.na.change_flow",
+              "sense_id": "na.change_flow"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.na.change_flow",
+              "sense_id": "na.change_flow"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.na.change_flow",
+      "language": "en",
+      "lemma": "change",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "change",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "na.change_flow",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.na.change_flow",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: change / flow",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.na.change_flow",
+              "sense_id": "na.change_flow"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.na.change_flow",
+              "sense_id": "na.change_flow"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.na.change_flow",
+              "sense_id": "na.change_flow"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.la.na.change_flow",
+      "language": "la",
+      "lemma": "mutatio",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "mutatio",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "na.change_flow",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.na.change_flow",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: mutatio / fluxus",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.na.change_flow",
+              "sense_id": "na.change_flow"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.na.change_flow",
+              "sense_id": "na.change_flow"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.na.change_flow",
+              "sense_id": "na.change_flow"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.de.ke.structure_order",
+      "language": "de",
+      "lemma": "Struktur",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "Struktur",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ke.structure_order",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.ke.structure_order",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: Struktur / Ordnung",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.ke.structure_order",
+      "language": "en",
+      "lemma": "structure",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "structure",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ke.structure_order",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.ke.structure_order",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: structure / order",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.la.ke.structure_order",
+      "language": "la",
+      "lemma": "structura",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "structura",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ke.structure_order",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.ke.structure_order",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: structura / ordo",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.ke.structure_order",
+              "sense_id": "ke.structure_order"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.de.so.perception_input",
+      "language": "de",
+      "lemma": "Wahrnehmung",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "Wahrnehmung",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "so.perception_input",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.so.perception_input",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: Wahrnehmung / Input",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.so.perception_input",
+              "sense_id": "so.perception_input"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.so.perception_input",
+              "sense_id": "so.perception_input"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.so.perception_input",
+              "sense_id": "so.perception_input"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.so.perception_input",
+      "language": "en",
+      "lemma": "perception",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "perception",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "so.perception_input",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.so.perception_input",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: perception / input",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.so.perception_input",
+              "sense_id": "so.perception_input"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.so.perception_input",
+              "sense_id": "so.perception_input"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.so.perception_input",
+              "sense_id": "so.perception_input"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.la.so.perception_input",
+      "language": "la",
+      "lemma": "perceptio",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "perceptio",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "so.perception_input",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.so.perception_input",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: perceptio / receptio",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.so.perception_input",
+              "sense_id": "so.perception_input"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.so.perception_input",
+              "sense_id": "so.perception_input"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.so.perception_input",
+              "sense_id": "so.perception_input"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.de.ta.transformation",
+      "language": "de",
+      "lemma": "Transformation",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "Transformation",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ta.transformation",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.ta.transformation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Candidate equivalent; inspect phrase context.",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.ta.transformation",
+              "sense_id": "ta.transformation"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.ta.transformation",
+              "sense_id": "ta.transformation"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.ta.transformation",
+              "sense_id": "ta.transformation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.ta.transformation",
+      "language": "en",
+      "lemma": "transformation",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "transformation",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ta.transformation",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.ta.transformation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Candidate equivalent; inspect phrase context.",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.ta.transformation",
+              "sense_id": "ta.transformation"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.ta.transformation",
+              "sense_id": "ta.transformation"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.ta.transformation",
+              "sense_id": "ta.transformation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.la.ta.transformation",
+      "language": "la",
+      "lemma": "transformatio",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "transformatio",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ta.transformation",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.ta.transformation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Candidate equivalent; inspect phrase context.",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.ta.transformation",
+              "sense_id": "ta.transformation"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.ta.transformation",
+              "sense_id": "ta.transformation"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.ta.transformation",
+              "sense_id": "ta.transformation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.de.ve.output_manifestation",
+      "language": "de",
+      "lemma": "Ausgabe",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "Ausgabe",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ve.output_manifestation",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.ve.output_manifestation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: Ausgabe / Manifestation",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.ve.output_manifestation",
+      "language": "en",
+      "lemma": "output",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "output",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ve.output_manifestation",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.ve.output_manifestation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: output / manifestation",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            },
+            {
+              "language": "la",
+              "lexical_entry_id": "lex.la.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.la.ve.output_manifestation",
+      "language": "la",
+      "lemma": "exitus",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "exitus",
+          "kind": "root",
+          "gloss": "target-language lexical equivalent"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "ve.output_manifestation",
+          "definition": "Sense-linked translation candidate for the legacy LUMINI root; not guaranteed to be contextually interchangeable in every phrase.",
+          "concept_ref": "language.sense.ve.output_manifestation",
+          "domain": [
+            "core-vocabulary"
+          ],
+          "usage_notes": "Additional glosses: exitus / manifestatio",
+          "translations": [
+            {
+              "language": "lumini",
+              "lexical_entry_id": "lex.lumini.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            },
+            {
+              "language": "de",
+              "lexical_entry_id": "lex.de.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            },
+            {
+              "language": "en",
+              "lexical_entry_id": "lex.en.ve.output_manifestation",
+              "sense_id": "ve.output_manifestation"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "ref": "research/lumini-human-language/roots.v0.1.json",
+          "source_type": "user_contribution"
+        },
+        {
+          "ref": "research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md",
+          "source_type": "model_proposal"
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    }
+  ]
+}
