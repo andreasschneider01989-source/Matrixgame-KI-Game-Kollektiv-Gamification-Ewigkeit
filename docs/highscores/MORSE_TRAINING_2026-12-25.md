@@ -31,7 +31,7 @@ Die drei Abschnitte werden anhand eines Fehlers mit anschließendem Neustart auf
 
 | Ereignis | Frage | Richtung | Vorlage | Antwort | Vom Spiel angegebene Lösung |
 |---:|---:|---|---|---|---|
-| 4 | 477 | Alphabet -> Morse | `A` | `.` | `. -` |
+| 4 | 477 | Alphabet -> Morse | `A` | `.` | `.-` |
 | 25 | 158 | Morse -> Alphabet | `..- .--` | `sw` | `UW` |
 
 Lernmuster:
