@@ -23,7 +23,6 @@ All suffixes and syntax remain PROPOSED/EXPERIMENTAL. A passing test checks cons
 ## Integration
 The existing formula compiler, SI dimensional algebra and Model IR remain authoritative for technical models. This language layer creates concepts and semantic roles only; it does not run code or introduce a second compiler.
 
-
 ## v0.2 proposal — concept graph, nomenclature and physics bridge
 
 This is a proposal layer alongside v0.1, not a canonical language release.
@@ -32,8 +31,8 @@ This is a proposal layer alongside v0.1, not a canonical language release.
 - `docs/GRAMMAR_REFINEMENT_V0_2.md`: proposes explicit semantic roles, operator scope, ambiguity handling and measurable flow-resistance indicators.
 - `docs/LUMINI_MATH_PHYSICS_MATRIXGAME_BRIDGE.md`: links ConceptFrames to the existing formula compiler, SI Model IR, simulation contracts, Newtonian test cases and game vertical slices.
 - `schemas/lexicon-concept-entity-v0.2.schema.json`: typed lexical/concept/entity graph contract.
-- `lexicon.v0.2.json`: 7 legacy LUMINI roots and 27 linked German/English/Latin target-language entries, using 9 preserved sense IDs; `Lu` retains three separate senses.
-- `quest_questions.v0.2.json`: 16 bilingual quests for morphology, meanings, English/Latin vocabulary, biology, ontology, number bases, SI units and physics; hints and incorrect answers incur no XP penalty.
+- `lexicon.v0.2.json`: seven legacy LUMINI roots and linked German/English/Latin target-language entries; `Lu` retains three separate senses.
+- `quest_questions.v0.2.json`: bilingual quests for morphology, meanings, English/Latin vocabulary, biology, ontology, number bases, SI units and physics.
 - `schemas/concept-frame-v0.2-proposal.schema.json`: expanded semantic-role, operator, measurement and interpretation contract.
 - `examples/concept-graph-biology-materials.v0.2.json`: taxonomy, lexical senses, measured/labelled properties and typed entity examples.
 - `examples/embedding-analogy.v0.2.json`: distributional analogy demonstration with non-authoritative guardrails.
@@ -47,4 +46,21 @@ python tests/validate_assets.py
 python tests/validate_v02_assets.py
 ```
 
-All v0.2 additions remain PROPOSED / EXPERIMENTAL. A passing validator establishes data consistency only; it does not validate linguistic quality, biological taxonomy beyond the cited source snapshot, physical-model accuracy, or human comprehension.
+All v0.2 additions remain PROPOSED/EXPERIMENTAL. A passing validator establishes data consistency only; it does not validate linguistic quality, biological taxonomy beyond the cited source snapshot, physical-model accuracy, or human comprehension.
+
+## v0.3 proposal — IntentFrame and Collective Language Foundation
+
+- `docs/LUMINI_MATRIXGAME_COLLECTIVE_LANGUAGE_FOUNDATION_V0_3.md`: read-aloud-friendly architecture report, tab-access notes, science foundation, operations vocabulary, tree didactics and phased roadmap.
+- `schemas/intent-frame-v0.1-proposal.schema.json`: typed declarative speech-act and operation request; not executable and not a Matrixgame Action.
+- `examples/intent-frames.v0.1.json`: safe public examples for an explanation request and a simulation preview proposal.
+- `tests/validate_intent_frames.py`: dependency-free project-specific invariants and safety checks.
+
+Run the additional check:
+
+```bash
+python tests/validate_intent_frames.py
+```
+
+The IntentFrame proposal separates a meaning representation (ConceptFrame) from an intended operation. An existing, permission-checked Matrixgame resolver remains responsible for any valid action. No second compiler, game-state schema, quest engine or simulation engine is introduced.
+
+All v0.3 additions remain PROPOSED/EXPERIMENTAL. The invariant validator is not a full JSON Schema validator and does not establish human comprehension or linguistic correctness.
