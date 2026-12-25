@@ -128,9 +128,11 @@ Keep a separate discrete grid model with deterministic level seeds, cell occupan
 
 The repository already has a LUMINI formula compiler/Model IR track, a Java simulation lineage, a Matrixgame protocol, an Infinity Canvas lineage and issues #279/#283 for a first playable shared world and declarative mini-game packages. The first implementation should reuse and connect those pieces. Do not add a second game-state schema, second compiler or second engine before an explicit gap is demonstrated.
 
-Possible external tools, only after an adapter spike:
-- Godot is a complete open-source MIT-licensed 2D/3D game engine; it could provide presentation/editor features, but should not become an accidental duplicate game engine.
-- Rapier and Box2D are candidate physics libraries for measured adapter experiments; choose one only after profiling the existing simulator and comparing determinism, language bindings, licences and required features.
+Possible external tools, only after an adapter spike and a gap analysis:
+- **Godot** is a complete 2D/3D game engine under the MIT licence. It may provide a unified editor, input/display layer and export pipeline. Keep our typed WorldSnapshot/action interfaces authoritative; Godot must not silently become a second source of simulation truth.
+- **Rapier** provides 2D and 3D real-time rigid-body physics, collisions, forces, constraints, contact events and snapshots. Its documentation describes optional cross-platform determinism, Rust core and JavaScript/C/Python bindings; it is Apache-2.0 licensed. Test replay determinism with our exact version, platform and timestep rather than assuming it.
+- **Box2D** is a 2D rigid-body engine written in C17 and distributed under the MIT licence. It is a candidate for a small 2D collision adapter, not for the 3D or semantic layers.
+- Select none until a reproducible benchmark compares the existing Matrixgame collision/grid core against the candidate on API fit, deterministic replay, collision correctness, numerical drift, runtime cost, bindings, licence obligations and maintainability. Keep dependency and attribution manifests in each portable package.
 
 The first deliverable should be a vertical slice and benchmark, not an engine shopping list.
 
@@ -166,3 +168,5 @@ Log the selected action, policy version, seed, search budget and evaluation. An 
 - NASA, Gravity & Mechanics / Rocket Equation: https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/
 - BIPM, SI Brochure: https://www.bipm.org/en/publications/si-brochure
 - Godot official documentation and MIT licence: https://docs.godotengine.org/en/stable/about/introduction.html and https://godotengine.org/license/
+- Rapier documentation and Apache 2.0 licence: https://www.rapier.rs/docs/
+- Box2D documentation and MIT licence: https://box2d.org/documentation/md_faq.html
