@@ -61,3 +61,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Bei Forschungsfragen Beobachtungen, Messwerte, Modelle, Hypothesen, Analogien und Fiktion trennen.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
+
+## Java-Artefakte (V2, 2026-12-22)
+
+- [MatrixGameDemo V2 (Java Swing, 3D-Physik)](../java/MatrixGameDemo-V2/README.md) — verbesserte Runde von `MatrixGameDemo.java` (Original unverändert): 16 Compiler-Fehler behoben, elastische Kollisionen mit Masse/Impuls statt Verschmelzen, angepasste Angriffsreichweiten, 3D-Oblique-Projektion mit Z-Achse, Zoom am Mauszeiger, Geschwindigkeitsvektoren, Tempo-Steuerung, Team-Kills und Ereignis-Log. Headless `SimTest`: 8/8 Checks bestanden. Review über Draft-PR; manueller Swing-Playtest steht noch aus.

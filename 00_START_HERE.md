@@ -20,3 +20,7 @@ This repository is an evolving collection of Matrixgame / Collective AI Game con
 - [`modellierung_des_kollektiven_bewusstseins.py`](modellierung_des_kollektiven_bewusstseins.py): Python model derived from a notebook; its assumptions are not automatically empirically validated.
 
 Historical files may be repetitive and can include speculative claims or sensitive personal information. Verify claims against current code and reliable sources; do not copy private/contact/health details into summaries or indexes. See the [AI reading guide](docs/AI_READING_GUIDE.md).
+
+## MatrixGameDemo V2 (Java, added 2026-12-22)
+
+- [`java/MatrixGameDemo-V2/README.md`](java/MatrixGameDemo-V2/README.md): improved standalone Java Swing prototype based on `MatrixGameDemo.java` (2026-12-21, unchanged). Fixes the original's 16 compile errors, replaces merge-on-collision with elastic mass/impulse collisions, adjusts attack ranges, and adds 3D oblique projection with a Z axis, cursor-centered zoom, velocity vectors, speed controls, team kills and an event log. Includes a headless `SimTest` (8 checks, all passing). Review via draft PR; manual Swing playtest still pending.
