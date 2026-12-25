@@ -55,3 +55,14 @@ Participation and sharing must remain voluntary. Do not automate unsolicited mas
 - **Java learning scores:** read the JSONL ledger and evidence notes. Keep the 2026-12-25 Java 56-point learner report, the 38-point Gemini summary observation and the 2026-12-22 Morse 56-point run as distinct records with their current evidence status.
 
 The v0.2 files are proposals until independently reviewed. A passing schema/data test is not a linguistic, scientific or user-comprehension validation.
+
+## Interoperability and multimodal signals
+
+- Read `research/lumini-human-language/docs/INTEROPERABILITY_AND_RECOVERY_PROTOCOL_V0_1.md` before connecting a new external tool or proposing browser/meeting automation.
+- Reuse the existing ResearchSignal, Knowledge Node / Evidence, ConceptFrame, IntentFrame, Action, Model IR, RunManifest and Event Log contracts. Do not create a second knowledge engine or compiler.
+- Treat GitHub as canonical for versioned project code/schemas/tests; Notion as a readable project cockpit; Google Docs/Drive as source documents; Calendar as event metadata; browser tabs as temporary retrieval surfaces; LLM outputs as attributed proposals.
+- Keep read-only and least-privilege defaults. A connected tool is not blanket permission to write, publish, invite, delete or execute.
+- SignalFrame stores observations (transcript text, timestamps, provider speaker labels, optional measured prosody/gesture cues). ConceptFrame stores interpreted meaning. IntentFrame stores intended operations. These are separate stages.
+- Treat automated speaker attribution as unverified until a human confirms it. Keep affect/emotion labels as INTERPRETATION, HYPOTHESIS or OPEN, never facts or diagnoses.
+- Do not ingest full private browsing history or private meeting transcripts. Use selected sources, explicit permissions, data minimization and source/licence checks.
+- For recovery, checkpoint batches, report partial access, bound retries, require idempotency for writes and preserve the user's open tabs and unsaved content.
