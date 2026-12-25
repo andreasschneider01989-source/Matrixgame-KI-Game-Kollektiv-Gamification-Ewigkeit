@@ -1,0 +1,350 @@
+{
+  "version": "0.2.0-proposal",
+  "concepts": [
+    {
+      "concept_id": "life.cellular_organism",
+      "definition": "A cellular living organism; broad root for the three cellular domains in this example.",
+      "concept_type": "entity_class",
+      "preferred_labels": {
+        "en": "cellular organism",
+        "de": "zellulärer Organismus"
+      },
+      "parent_concepts": [],
+      "attributes": [],
+      "relations": [],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/taxonomy/",
+          "source_type": "primary"
+        }
+      ]
+    },
+    {
+      "concept_id": "taxon.domain.archaea",
+      "definition": "The Archaea domain in the NCBI cellular-organism taxonomy.",
+      "concept_type": "taxon",
+      "preferred_labels": {
+        "en": "Archaea",
+        "de": "Archaeen"
+      },
+      "parent_concepts": [
+        "life.cellular_organism"
+      ],
+      "attributes": [
+        {
+          "property_id": "taxonomy.rank",
+          "datatype": "controlled_term",
+          "value": "domain",
+          "value_status": "modelled"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "subtaxon_of",
+          "target_id": "life.cellular_organism"
+        }
+      ],
+      "epistemic_status": "FACT",
+      "maturity": "REVIEWED",
+      "sources": [
+        {
+          "ref": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/taxonomy/",
+          "source_type": "primary"
+        }
+      ]
+    },
+    {
+      "concept_id": "taxon.domain.bacteria",
+      "definition": "The Bacteria domain; this is a domain-level taxon, not a kingdom parallel to plants, animals or fungi.",
+      "concept_type": "taxon",
+      "preferred_labels": {
+        "en": "Bacteria",
+        "de": "Bakterien"
+      },
+      "parent_concepts": [
+        "life.cellular_organism"
+      ],
+      "attributes": [
+        {
+          "property_id": "taxonomy.rank",
+          "datatype": "controlled_term",
+          "value": "domain",
+          "value_status": "modelled"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "subtaxon_of",
+          "target_id": "life.cellular_organism"
+        }
+      ],
+      "epistemic_status": "FACT",
+      "maturity": "REVIEWED",
+      "sources": [
+        {
+          "ref": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/taxonomy/",
+          "source_type": "primary"
+        }
+      ]
+    },
+    {
+      "concept_id": "taxon.domain.eukaryota",
+      "definition": "The Eukaryota domain, containing eukaryotic lineages such as plants, animals and fungi.",
+      "concept_type": "taxon",
+      "preferred_labels": {
+        "en": "Eukaryota",
+        "de": "Eukaryoten"
+      },
+      "parent_concepts": [
+        "life.cellular_organism"
+      ],
+      "attributes": [
+        {
+          "property_id": "taxonomy.rank",
+          "datatype": "controlled_term",
+          "value": "domain",
+          "value_status": "modelled"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "subtaxon_of",
+          "target_id": "life.cellular_organism"
+        }
+      ],
+      "epistemic_status": "FACT",
+      "maturity": "REVIEWED",
+      "sources": [
+        {
+          "ref": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/taxonomy/",
+          "source_type": "primary"
+        }
+      ]
+    },
+    {
+      "concept_id": "taxon.kingdom.plantae",
+      "definition": "A kingdom-level eukaryotic lineage used as a high-level example; actual taxonomy is source- and version-dependent.",
+      "concept_type": "taxon",
+      "preferred_labels": {
+        "en": "Plantae",
+        "de": "Pflanzen"
+      },
+      "parent_concepts": [
+        "taxon.domain.eukaryota"
+      ],
+      "attributes": [
+        {
+          "property_id": "taxonomy.rank",
+          "datatype": "controlled_term",
+          "value": "kingdom",
+          "value_status": "modelled"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "subtaxon_of",
+          "target_id": "taxon.domain.eukaryota"
+        }
+      ],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/taxonomy/",
+          "source_type": "primary"
+        }
+      ]
+    },
+    {
+      "concept_id": "taxon.kingdom.animalia",
+      "definition": "A kingdom-level eukaryotic lineage used as a high-level example; actual taxonomy is source- and version-dependent.",
+      "concept_type": "taxon",
+      "preferred_labels": {
+        "en": "Animalia",
+        "de": "Tiere"
+      },
+      "parent_concepts": [
+        "taxon.domain.eukaryota"
+      ],
+      "attributes": [
+        {
+          "property_id": "taxonomy.rank",
+          "datatype": "controlled_term",
+          "value": "kingdom",
+          "value_status": "modelled"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "subtaxon_of",
+          "target_id": "taxon.domain.eukaryota"
+        }
+      ],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/taxonomy/",
+          "source_type": "primary"
+        }
+      ]
+    },
+    {
+      "concept_id": "taxon.kingdom.fungi",
+      "definition": "A kingdom-level eukaryotic lineage used as a high-level example; actual taxonomy is source- and version-dependent.",
+      "concept_type": "taxon",
+      "preferred_labels": {
+        "en": "Fungi",
+        "de": "Pilze"
+      },
+      "parent_concepts": [
+        "taxon.domain.eukaryota"
+      ],
+      "attributes": [
+        {
+          "property_id": "taxonomy.rank",
+          "datatype": "controlled_term",
+          "value": "kingdom",
+          "value_status": "modelled"
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "subtaxon_of",
+          "target_id": "taxon.domain.eukaryota"
+        }
+      ],
+      "epistemic_status": "MODEL",
+      "maturity": "EXPERIMENTAL",
+      "sources": [
+        {
+          "ref": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/taxonomy/",
+          "source_type": "primary"
+        }
+      ]
+    }
+  ],
+  "lexical_entries": [
+    {
+      "lexical_entry_id": "lex.de.koenigin",
+      "language": "de",
+      "lemma": "Königin",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "König",
+          "kind": "root",
+          "morpheme_id": "morph.de.koenig.root",
+          "gloss": "royal ruler"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "sense.de.koenigin.royal_ruler",
+          "definition": "A female-coded title or role for a sovereign ruler, depending on the language and historical context.",
+          "concept_ref": "social_role.sovereign_queen",
+          "domain": [
+            "social",
+            "history"
+          ],
+          "examples": [
+            "Die Königin regiert."
+          ],
+          "usage_notes": "Do not treat this lexical or social role as a biological classification."
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.king",
+      "language": "en",
+      "lemma": "king",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "king",
+          "kind": "root"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "sense.en.king.sovereign",
+          "definition": "A monarch or sovereign ruler described by this English lexical sense.",
+          "concept_ref": "social_role.sovereign_king",
+          "domain": [
+            "social",
+            "history"
+          ]
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    },
+    {
+      "lexical_entry_id": "lex.en.queen",
+      "language": "en",
+      "lemma": "queen",
+      "part_of_speech": "noun",
+      "morphemes": [
+        {
+          "form": "queen",
+          "kind": "root"
+        }
+      ],
+      "senses": [
+        {
+          "sense_id": "sense.en.queen.sovereign",
+          "definition": "A monarch or sovereign ruler described by this English lexical sense.",
+          "concept_ref": "social_role.sovereign_queen",
+          "domain": [
+            "social",
+            "history"
+          ]
+        }
+      ],
+      "maturity": "EXPERIMENTAL"
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "entity.sample.colour-chip.001",
+      "concept_ref": "material.sample.colour_chip",
+      "labels": {
+        "en": "sample colour chip",
+        "de": "Farbmuster"
+      },
+      "attributes": [
+        {
+          "property_id": "visual.colour.label",
+          "datatype": "controlled_term",
+          "value": "red",
+          "value_status": "observed"
+        },
+        {
+          "property_id": "visual.colour.coordinates",
+          "datatype": "object",
+          "value": {
+            "space": "CIELAB",
+            "L_star": 52,
+            "a_star": 48,
+            "b_star": 35,
+            "illuminant": "D65",
+            "observer": "2_degree"
+          },
+          "method": "illustrative example only; not a physical measurement",
+          "value_status": "modelled"
+        },
+        {
+          "property_id": "physical.mass",
+          "datatype": "quantity",
+          "value": 12.5,
+          "unit": "g",
+          "value_status": "measured",
+          "source_ref": "measurement:example-only"
+        }
+      ],
+      "relations": []
+    }
+  ]
+}
