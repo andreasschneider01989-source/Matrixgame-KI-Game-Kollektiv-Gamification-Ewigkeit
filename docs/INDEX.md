@@ -27,6 +27,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Von Anonymous zur verantwortlichen kollektiven Intelligenz](../research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md) — historische Einordnung, Hydra-Governance, Zero Trust, LUMINI-Anschluss und sichere Entwicklungsquests.
 - [LUMINI Compiler and Simulation](LUMINI_COMPILER_SIMULATION_AND_CAREER_ENGINE_2026-11-07.md) — Entwurf für typisierte Modelle und reproduzierbare Simulationen.
 - [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) — ausführbarer Formel-Compiler 0.1 mit AST, SI-Dimensionsanalyse, Model IR, CLI, Tests und klaren Grenzen.
+- [LUMINI Human Language Layer v0.1](LUMINI_HUMAN_LANGUAGE_LAYER_V0_1_0.md) — experimentelle menschlich lesbare Wurzeln, Wortbildung, SVO-Grammatik, ConceptFrame-Brücke, Übersetzungen und nicht-punitive Lernquests; getrennt vom Formel-Compiler.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
