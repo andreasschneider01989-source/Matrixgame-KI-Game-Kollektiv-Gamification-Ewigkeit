@@ -429,7 +429,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.lu.existence",
+              "lexical_entry_id": "lex.lumini.root.lu",
               "sense_id": "lu.existence"
             },
             {
@@ -481,7 +481,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.lu.existence",
+              "lexical_entry_id": "lex.lumini.root.lu",
               "sense_id": "lu.existence"
             },
             {
@@ -533,7 +533,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.lu.existence",
+              "lexical_entry_id": "lex.lumini.root.lu",
               "sense_id": "lu.existence"
             },
             {
@@ -585,7 +585,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.lu.light",
+              "lexical_entry_id": "lex.lumini.root.lu",
               "sense_id": "lu.light"
             },
             {
@@ -637,7 +637,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.lu.light",
+              "lexical_entry_id": "lex.lumini.root.lu",
               "sense_id": "lu.light"
             },
             {
@@ -689,7 +689,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.lu.light",
+              "lexical_entry_id": "lex.lumini.root.lu",
               "sense_id": "lu.light"
             },
             {
@@ -741,7 +741,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.lu.information",
+              "lexical_entry_id": "lex.lumini.root.lu",
               "sense_id": "lu.information"
             },
             {
@@ -793,7 +793,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.lu.information",
+              "lexical_entry_id": "lex.lumini.root.lu",
               "sense_id": "lu.information"
             },
             {
@@ -845,7 +845,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.lu.information",
+              "lexical_entry_id": "lex.lumini.root.lu",
               "sense_id": "lu.information"
             },
             {
@@ -897,7 +897,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.mi.relation",
+              "lexical_entry_id": "lex.lumini.root.mi",
               "sense_id": "mi.relation"
             },
             {
@@ -949,7 +949,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.mi.relation",
+              "lexical_entry_id": "lex.lumini.root.mi",
               "sense_id": "mi.relation"
             },
             {
@@ -1001,7 +1001,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.mi.relation",
+              "lexical_entry_id": "lex.lumini.root.mi",
               "sense_id": "mi.relation"
             },
             {
@@ -1053,7 +1053,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.na.change_flow",
+              "lexical_entry_id": "lex.lumini.root.na",
               "sense_id": "na.change_flow"
             },
             {
@@ -1105,7 +1105,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.na.change_flow",
+              "lexical_entry_id": "lex.lumini.root.na",
               "sense_id": "na.change_flow"
             },
             {
@@ -1157,7 +1157,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.na.change_flow",
+              "lexical_entry_id": "lex.lumini.root.na",
               "sense_id": "na.change_flow"
             },
             {
@@ -1209,7 +1209,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.ke.structure_order",
+              "lexical_entry_id": "lex.lumini.root.ke",
               "sense_id": "ke.structure_order"
             },
             {
@@ -1261,7 +1261,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.ke.structure_order",
+              "lexical_entry_id": "lex.lumini.root.ke",
               "sense_id": "ke.structure_order"
             },
             {
@@ -1313,7 +1313,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.ke.structure_order",
+              "lexical_entry_id": "lex.lumini.root.ke",
               "sense_id": "ke.structure_order"
             },
             {
@@ -1365,7 +1365,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.so.perception_input",
+              "lexical_entry_id": "lex.lumini.root.so",
               "sense_id": "so.perception_input"
             },
             {
@@ -1417,7 +1417,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.so.perception_input",
+              "lexical_entry_id": "lex.lumini.root.so",
               "sense_id": "so.perception_input"
             },
             {
@@ -1469,7 +1469,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.so.perception_input",
+              "lexical_entry_id": "lex.lumini.root.so",
               "sense_id": "so.perception_input"
             },
             {
@@ -1521,7 +1521,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.ta.transformation",
+              "lexical_entry_id": "lex.lumini.root.ta",
               "sense_id": "ta.transformation"
             },
             {
@@ -1573,7 +1573,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.ta.transformation",
+              "lexical_entry_id": "lex.lumini.root.ta",
               "sense_id": "ta.transformation"
             },
             {
@@ -1625,7 +1625,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.ta.transformation",
+              "lexical_entry_id": "lex.lumini.root.ta",
               "sense_id": "ta.transformation"
             },
             {
@@ -1677,7 +1677,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.ve.output_manifestation",
+              "lexical_entry_id": "lex.lumini.root.ve",
               "sense_id": "ve.output_manifestation"
             },
             {
@@ -1729,7 +1729,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.ve.output_manifestation",
+              "lexical_entry_id": "lex.lumini.root.ve",
               "sense_id": "ve.output_manifestation"
             },
             {
@@ -1781,7 +1781,7 @@
           "translations": [
             {
               "language": "lumini",
-              "lexical_entry_id": "lex.lumini.ve.output_manifestation",
+              "lexical_entry_id": "lex.lumini.root.ve",
               "sense_id": "ve.output_manifestation"
             },
             {
