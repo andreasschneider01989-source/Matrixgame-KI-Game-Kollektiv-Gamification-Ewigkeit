@@ -1,0 +1,66 @@
+name: Gravity Lab Java
+
+on:
+  push:
+    branches:
+      - "feat/gravity-lab-infinity-canvas-2026-12-17"
+    paths:
+      - ".github/workflows/gravity-lab-java.yml"
+      - "src/main/java/de/matrixgame/gravity/**"
+      - "src/test/java/de/matrixgame/gravity/**"
+      - "scripts/build-gravity-lab.sh"
+      - "scripts/check-gravity-canvas.js"
+      - "web/index.html"
+      - "web/data/gravity-demo.json"
+      - "docs/GRAVITY_LAB_0_1_2026-12-17.md"
+      - "matrixgame-protocol/gravity-world-snapshot-v1.schema.json"
+  pull_request:
+    paths:
+      - ".github/workflows/gravity-lab-java.yml"
+      - "src/main/java/de/matrixgame/gravity/**"
+      - "src/test/java/de/matrixgame/gravity/**"
+      - "scripts/build-gravity-lab.sh"
+      - "scripts/check-gravity-canvas.js"
+      - "web/index.html"
+      - "web/data/gravity-demo.json"
+      - "docs/GRAVITY_LAB_0_1_2026-12-17.md"
+      - "matrixgame-protocol/gravity-world-snapshot-v1.schema.json"
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sparse checkout of Gravity Lab inputs only
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/gravity-lab-java.yml
+            /scripts/build-gravity-lab.sh
+            /scripts/check-gravity-canvas.js
+            /src/main/java/de/matrixgame/gravity/
+            /src/test/java/de/matrixgame/gravity/
+            /web/index.html
+            /web/data/gravity-demo.json
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "11"
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Compile, test and export the reproducible Gravity Lab fixture
+        run: |
+          chmod +x scripts/build-gravity-lab.sh
+          ./scripts/build-gravity-lab.sh
+      - name: Validate Gravity Canvas JavaScript and JSON fixture
+        run: node scripts/check-gravity-canvas.js
+      - name: Upload Canvas fixture
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: gravity-lab-world-snapshot
+          path: web/data/gravity-demo.json
