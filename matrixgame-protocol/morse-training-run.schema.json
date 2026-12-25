@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:protocol:morse-training-run:1.0.0",
+  "title": "Matrixgame Morse Training Run",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "date",
+    "source",
+    "activity",
+    "sessions",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "player": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "type",
+        "capture_date",
+        "timezone",
+        "timestamp_representation"
+      ],
+      "properties": {
+        "type": {
+          "const": "user_supplied_transcript"
+        },
+        "capture_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "timestamp_representation": {
+          "const": "Unix epoch milliseconds"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "activity": {
+      "type": "object",
+      "required": [
+        "category",
+        "event_count",
+        "correct_count",
+        "incorrect_count",
+        "accuracy",
+        "session_count",
+        "highest_displayed_points",
+        "highest_score_session_id"
+      ],
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alphabet_profile": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "correct_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "incorrect_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "session_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "highest_displayed_points": {
+          "type": "number"
+        },
+        "highest_score_session_id": {
+          "type": "string"
+        },
+        "highest_score_question_number": {
+          "type": "integer"
+        },
+        "score_basis": {
+          "type": "string"
+        },
+        "prior_morse_record": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "first_timestamp_utc",
+          "last_timestamp_utc",
+          "duration_ms",
+          "question_count",
+          "correct_count",
+          "incorrect_count",
+          "maximum_displayed_points"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "boundary_basis": {
+            "type": "string"
+          },
+          "first_timestamp_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_timestamp_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "question_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "correct_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "incorrect_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maximum_displayed_points": {
+            "type": "number"
+          },
+          "end_observation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sequence",
+          "session_id",
+          "question_number",
+          "timestamp_epoch_ms",
+          "timestamp_utc",
+          "rest_time_ms",
+          "direction",
+          "prompt",
+          "answer",
+          "correctness",
+          "points_after"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "question_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "timestamp_epoch_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timestamp_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rest_time_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "direction": {
+            "enum": [
+              "Morse -> Alphabet",
+              "Alphabet -> Morse"
+            ]
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "correctness": {
+            "enum": [
+              "correct",
+              "incorrect"
+            ]
+          },
+          "points_after": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "expected_answer_from_game": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
