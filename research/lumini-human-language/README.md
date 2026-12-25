@@ -32,6 +32,7 @@ This is a proposal layer alongside v0.1, not a canonical language release.
 - `docs/GRAMMAR_REFINEMENT_V0_2.md`: proposes explicit semantic roles, operator scope, ambiguity handling and measurable flow-resistance indicators.
 - `docs/LUMINI_MATH_PHYSICS_MATRIXGAME_BRIDGE.md`: links ConceptFrames to the existing formula compiler, SI Model IR, simulation contracts, Newtonian test cases and game vertical slices.
 - `schemas/lexicon-concept-entity-v0.2.schema.json`: typed lexical/concept/entity graph contract.
+- `lexicon.v0.2.json`: 7 legacy LUMINI roots and 27 linked German/English/Latin target-language entries, using 9 preserved sense IDs; `Lu` retains three separate senses.
 - `schemas/concept-frame-v0.2-proposal.schema.json`: expanded semantic-role, operator, measurement and interpretation contract.
 - `examples/concept-graph-biology-materials.v0.2.json`: taxonomy, lexical senses, measured/labelled properties and typed entity examples.
 - `examples/embedding-analogy.v0.2.json`: distributional analogy demonstration with non-authoritative guardrails.
