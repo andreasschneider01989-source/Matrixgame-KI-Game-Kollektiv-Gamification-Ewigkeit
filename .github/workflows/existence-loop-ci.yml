@@ -1,0 +1,54 @@
+name: Existence Loop and Evaluation Integrity
+
+on:
+  push:
+    branches:
+      - feature/existence-loop-decision-core-2026-12-22
+  pull_request:
+    paths:
+      - 'src/main/java/de/matrixgame/collective/ExistenceLoopCore.java'
+      - 'src/main/java/de/matrixgame/collective/EvaluationReceipt.java'
+      - 'tests/java/de/matrixgame/collective/**'
+      - 'examples/java/de/matrixgame/collective/**'
+      - '.github/workflows/existence-loop-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  java11:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The repository contains legacy root-level filenames that exceed
+          # common filesystem component limits. This job only needs these
+          # dedicated source/test/demo trees, so checkout is deliberately sparse.
+          sparse-checkout: |
+            /src/main/java/de/matrixgame/collective/
+            /tests/java/de/matrixgame/collective/
+            /examples/java/de/matrixgame/collective/
+          sparse-checkout-cone-mode: false
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Strict Java 11 compilation
+        run: |
+          set -euo pipefail
+          mkdir -p build/existence-loop
+          javac --release 11 -Xlint:all -Werror -d build/existence-loop \
+            src/main/java/de/matrixgame/collective/ExistenceLoopCore.java \
+            src/main/java/de/matrixgame/collective/EvaluationReceipt.java \
+            tests/java/de/matrixgame/collective/ExistenceLoopSelfTest.java \
+            tests/java/de/matrixgame/collective/EvaluationReceiptSelfTest.java \
+            examples/java/de/matrixgame/collective/ExistenceLoopDemo.java
+      - name: Run deterministic tests
+        run: |
+          set -euo pipefail
+          java -cp build/existence-loop de.matrixgame.collective.ExistenceLoopSelfTest
+          java -cp build/existence-loop de.matrixgame.collective.EvaluationReceiptSelfTest
+      - name: Run demonstration
+        run: java -cp build/existence-loop de.matrixgame.collective.ExistenceLoopDemo
