@@ -43,3 +43,15 @@ Participation and sharing must remain voluntary. Do not automate unsolicited mas
 3. Status (implemented, tested, proposed, historical, hypothesis, or unknown)
 4. Evidence and limits
 5. Next verification step
+
+
+## Domain-specific routing for LUMINI and Matrixgame
+
+- **LUMINI language / dictionary / morphology / translation / ambiguity:** read the v0.1 README and then the v0.2 Concept Graph and Grammar Refinement documents. Keep lexical entries, lexical senses, concepts, entities and embeddings distinct.
+- **Biology / taxonomy / material / colour:** use the typed concept graph and source-linked examples. Preserve taxonomic rank and source version; do not make Bacteria a kingdom alongside plants, animals and fungi. Do not equate biological traits, grammatical gender and social roles.
+- **Word vectors / analogy:** use embeddings for candidate retrieval and approximate associations only. Do not use vector arithmetic as a definition, causal proof or inference about an individual's attributes.
+- **Mathematics / physics / Newton / N-body / spacecraft:** read the LUMINI Math-Physics-Matrixgame bridge and the existing formula-compiler / Model IR sources. Do not create a second compiler or physics engine; verify registered engine contracts and SI dimensions first.
+- **Spaceship / Boulder Dash / mini-game editor:** inspect Issues #279 and #283, their parent dependencies, Input Action Map, WorldSnapshot and existing collision/grid cores before implementation. Use the existing logical action interface and read-only Canvas boundary.
+- **Java learning scores:** read the JSONL ledger and evidence notes. Keep the 2026-12-25 Java 56-point learner report, the 38-point Gemini summary observation and the 2026-12-22 Morse 56-point run as distinct records with their current evidence status.
+
+The v0.2 files are proposals until independently reviewed. A passing schema/data test is not a linguistic, scientific or user-comprehension validation.
