@@ -64,6 +64,9 @@ In the inspected sources, the high-score table is an in-memory array; no durable
 - [Training sessions — CSV](../data/ai_game_training/training_sessions.csv)
 - [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md)
 
+- Validator: [validate_training_ledger.py](../data/ai_game_training/validate_training_ledger.py)
+- CI: [training-ledger-validation.yml](../.github/workflows/training-ledger-validation.yml)
+
 ## Next verification quest
 
 **`quest.math.lumini.mixed.50`**
