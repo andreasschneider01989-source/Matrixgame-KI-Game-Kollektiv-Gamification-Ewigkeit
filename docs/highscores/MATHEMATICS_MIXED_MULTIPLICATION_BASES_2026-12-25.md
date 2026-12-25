@@ -70,7 +70,7 @@ Angezeigte Punktestände in Originalreihenfolge:
 
 `7.0, 14.0, 20.0, 23.0, 7.0, 11.0, 17.0, 25.0, 34.0, 1.0, 13.0, 18.0, 23.0, 27.0, 8.0, 15.0, 21.0, 29.0, 38.0, 2.0, 5.0, 17.0, 2.0, 8.0, 14.0, 19.0, 35.0, 36.0, 1.0, 9.0, 14.0, 7.0, 12.0, 21.0, 24.0, 8.0, 11.0`
 
-Der Punktestand springt mehrfach zurück. Deshalb werden die Werte **nicht addiert** und die Rücksprünge nicht ohne zusätzliche Lauf-/Sitzungskennungen als sichere Sitzungsgrenzen ausgelegt. Im bereitgestellten Ausschnitt gibt es keine Zeitstempel, Laufdauer und keine explizite Abschlusszeile.
+Der Punktestand springt **8-mal** zurück. Der Höchstwert 38,0 erscheint bei Aufgabe 19.  Deshalb werden die Werte **nicht addiert** und die Rücksprünge nicht ohne zusätzliche Lauf-/Sitzungskennungen als sichere Sitzungsgrenzen ausgelegt. Im bereitgestellten Ausschnitt gibt es keine Zeitstempel, Laufdauer und keine explizite Abschlusszeile.
 
 **Prüfergebnis:** Alle 37 Produkte stimmen mit den eingetragenen Antworten überein. Das wurde unabhängig aus den beiden Operanden nachgerechnet.
 
@@ -78,6 +78,7 @@ Der Punktestand springt mehrfach zurück. Deshalb werden die Werte **nicht addie
 
 - Maschinenlesbarer Datensatz: [2026-12-25-mixed-multiplication-bases.json](../../data/highscores/mathematics/2026-12-25-mixed-multiplication-bases.json)
 - Datenvertrag: [math-training-run.schema.json](../../matrixgame-protocol/math-training-run.schema.json)
+- Prüfer ohne Zusatzbibliotheken: [validate_math_training_run.py](../../scripts/validate_math_training_run.py)
 - Historische Code-/Projektgrundlage: [NewLuminiMatrixgameJavaAndreasKIGameMathematik.txt](../../NewLuminiMatrixgameJavaAndreasKIGameMathematik.txt)
 - Ältere Highscore-Dokumentation: [HighscoreUpdateMatrixgameMathe1Andreas10420262159](../../HighscoreUpdateMatrixgameMathe1Andreas10420262159)
 
