@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/research/lumini-human-language/schemas/signal-frame-v0.1-proposal.schema.json",
+  "title": "LUMINI SignalFrame",
+  "description": "A provenance-aware record of observed text/audio/video signals before semantic interpretation. This schema does not authorize recording or identify people.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "captured_at", "source", "modalities", "segments", "epistemic_status", "data_classification", "consent", "provenance"],
+  "properties": {
+    "schema_version": { "const": "matrixgame.lumini.signal-frame/0.1.0-proposal" },
+    "id": { "type": "string", "minLength": 1 },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["system", "kind", "content_status"],
+      "properties": {
+        "system": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["meeting_transcript", "audio_transcript", "video_observation", "typed_text", "other"] },
+        "resource_ref": { "type": ["string", "null"] },
+        "content_status": { "enum": ["FULL", "PARTIAL", "METADATA_ONLY", "UNAVAILABLE"] },
+        "language_tag": { "type": ["string", "null"] }
+      }
+    },
+    "modalities": { "type": "array", "items": { "enum": ["TEXT", "AUDIO", "PROSODY", "VIDEO", "GESTURE"] }, "uniqueItems": true, "minItems": 1 },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["segment_id", "kind", "start_ms", "end_ms"],
+        "properties": {
+          "segment_id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["TRANSCRIPT", "PROSODY_OBSERVATION", "GESTURE_OBSERVATION", "OTHER_OBSERVATION"] },
+          "start_ms": { "type": "integer", "minimum": 0 },
+          "end_ms": { "type": "integer", "minimum": 0 },
+          "speaker_ref": { "type": ["string", "null"] },
+          "speaker_attribution": { "enum": ["UNATTRIBUTED", "PROVIDER_ASSIGNED", "HUMAN_CONFIRMED", "ANONYMIZED", "UNKNOWN"] },
+          "text": { "type": "string", "maxLength": 5000 },
+          "observation": { "type": "string", "maxLength": 2000 },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["name", "value", "unit", "method"],
+              "properties": {
+                "name": { "type": "string" },
+                "value": { "type": "number" },
+                "unit": { "type": "string" },
+                "method": { "type": "string" }
+              }
+            }
+          },
+          "correction_of": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "interpretations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["interpretation_id", "label", "status", "based_on", "method"],
+        "properties": {
+          "interpretation_id": { "type": "string" },
+          "label": { "type": "string", "maxLength": 160 },
+          "status": { "enum": ["INTERPRETATION", "HYPOTHESIS", "OPEN"] },
+          "based_on": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "method": { "type": "string" },
+          "model_version": { "type": ["string", "null"] },
+          "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "epistemic_status": { "enum": ["OBSERVATION", "INTERPRETATION", "HYPOTHESIS", "OPEN"] },
+    "data_classification": { "enum": ["PUBLIC", "INTERNAL", "PRIVATE", "SENSITIVE"] },
+    "consent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["capture", "transcription", "redistribution"],
+      "properties": {
+        "capture": { "enum": ["CONFIRMED", "NOT_REQUIRED", "NOT_CONFIRMED", "REVOKED", "UNKNOWN"] },
+        "transcription": { "enum": ["CONFIRMED", "NOT_REQUIRED", "NOT_CONFIRMED", "REVOKED", "UNKNOWN"] },
+        "redistribution": { "enum": ["CONFIRMED", "NOT_ALLOWED", "NOT_CONFIRMED", "REVOKED", "UNKNOWN"] },
+        "evidence_ref": { "type": ["string", "null"] }
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_ref", "parser", "created_at"],
+      "properties": {
+        "source_ref": { "type": "string", "minLength": 1 },
+        "parser": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "source_version": { "type": ["string", "null"] }
+      }
+    },
+    "human_review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["NOT_REVIEWED", "REVIEWED", "CORRECTED", "REJECTED"] },
+        "review_notes": { "type": "string", "maxLength": 2000 }
+      }
+    }
+  }
+}

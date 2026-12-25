@@ -1,0 +1,49 @@
+name: LUMINI human language layer
+
+on:
+  pull_request:
+    paths:
+      - "research/lumini-human-language/**"
+      - "docs/LUMINI_HUMAN_LANGUAGE_LAYER_V0_1_0.md"
+      - "docs/LUMINI_LANGUAGE_COMPUTING_BRIDGE_V0_1.md"
+      - ".github/workflows/lumini-human-language.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "research/lumini-human-language/**"
+      - "docs/LUMINI_HUMAN_LANGUAGE_LAYER_V0_1_0.md"
+      - "docs/LUMINI_LANGUAGE_COMPUTING_BRIDGE_V0_1.md"
+      - ".github/workflows/lumini-human-language.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-language-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # Legacy root-level filenames exceed Linux filesystem limits.
+          # Only the language assets and their workflow are needed here.
+          sparse-checkout: |
+            /research/lumini-human-language/
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate experimental language records
+        run: python research/lumini-human-language/tests/validate_assets.py
+      - name: Validate concept graph and cross-domain examples
+        run: python research/lumini-human-language/tests/validate_v02_assets.py
+      - name: Validate IntentFrame examples and safety invariants
+        run: python research/lumini-human-language/tests/validate_intent_frames.py
+      - name: Validate interoperability registry and SignalFrame examples
+        run: python research/lumini-human-language/tests/validate_interop_assets.py
+      - name: Validate Language Loop, multilingual seed, quests and SQL projection
+        run: python research/lumini-human-language/tests/validate_language_loop_assets.py

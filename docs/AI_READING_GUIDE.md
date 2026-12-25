@@ -43,3 +43,36 @@ Participation and sharing must remain voluntary. Do not automate unsolicited mas
 3. Status (implemented, tested, proposed, historical, hypothesis, or unknown)
 4. Evidence and limits
 5. Next verification step
+
+
+## Domain-specific routing for LUMINI and Matrixgame
+
+- **LUMINI language / dictionary / morphology / translation / ambiguity:** read the v0.1 README and then the v0.2 Concept Graph and Grammar Refinement documents. Keep lexical entries, lexical senses, concepts, entities and embeddings distinct.
+- **Biology / taxonomy / material / colour:** use the typed concept graph and source-linked examples. Preserve taxonomic rank and source version; do not make Bacteria a kingdom alongside plants, animals and fungi. Do not equate biological traits, grammatical gender and social roles.
+- **Word vectors / analogy:** use embeddings for candidate retrieval and approximate associations only. Do not use vector arithmetic as a definition, causal proof or inference about an individual's attributes.
+- **Mathematics / physics / Newton / N-body / spacecraft:** read the LUMINI Math-Physics-Matrixgame bridge and the existing formula-compiler / Model IR sources. Do not create a second compiler or physics engine; verify registered engine contracts and SI dimensions first.
+- **Spaceship / Boulder Dash / mini-game editor:** inspect Issues #279 and #283, their parent dependencies, Input Action Map, WorldSnapshot and existing collision/grid cores before implementation. Use the existing logical action interface and read-only Canvas boundary.
+- **Java learning scores:** read the JSONL ledger and evidence notes. Keep the 2026-12-25 Java 56-point learner report, the 38-point Gemini summary observation and the 2026-12-22 Morse 56-point run as distinct records with their current evidence status.
+
+The v0.2 files are proposals until independently reviewed. A passing schema/data test is not a linguistic, scientific or user-comprehension validation.
+
+## Interoperability and multimodal signals
+
+- Read `research/lumini-human-language/docs/INTEROPERABILITY_AND_RECOVERY_PROTOCOL_V0_1.md` before connecting a new external tool or proposing browser/meeting automation.
+- Reuse the existing ResearchSignal, Knowledge Node / Evidence, ConceptFrame, IntentFrame, Action, Model IR, RunManifest and Event Log contracts. Do not create a second knowledge engine or compiler.
+- Treat GitHub as canonical for versioned project code/schemas/tests; Notion as a readable project cockpit; Google Docs/Drive as source documents; Calendar as event metadata; browser tabs as temporary retrieval surfaces; LLM outputs as attributed proposals.
+- Keep read-only and least-privilege defaults. A connected tool is not blanket permission to write, publish, invite, delete or execute.
+- SignalFrame stores observations (transcript text, timestamps, provider speaker labels, optional measured prosody/gesture cues). ConceptFrame stores interpreted meaning. IntentFrame stores intended operations. These are separate stages.
+- Treat automated speaker attribution as unverified until a human confirms it. Keep affect/emotion labels as INTERPRETATION, HYPOTHESIS or OPEN, never facts or diagnoses.
+- Do not ingest full private browsing history or private meeting transcripts. Use selected sources, explicit permissions, data minimization and source/licence checks.
+- For recovery, checkpoint batches, report partial access, bound retries, require idempotency for writes and preserve the user's open tabs and unsaved content.
+- For historical LUMINI documents and the 2025 → July 2026 language/axiom progression, read `../research/lumini-human-language/docs/HISTORICAL_LUMINI_SOURCE_SYNTHESIS_2026-12-25.md`. Respect each source's access status; titles and outlines are not substitutes for complete text. Do not silently merge axiom revisions or treat project definitions as physical laws.
+
+## Language Loop, multilingual text and signal bridge
+
+- Read `research/lumini-human-language/docs/LANGUAGE_LOOP_RECOVERY_AND_NONREGRESSION_V0_1.md` before changing prompts or language rules. Preserve natural-language baselines and require regression tests.
+- Read `research/lumini-human-language/docs/MULTIMODAL_PHONETIC_AND_NEURAL_SIGNAL_BRIDGE_V0_1.md` before representing IPA, Morse, audio, prosody, model activations or biological measurements.
+- The four-language seed is experimental. Preserve Romanian diacritics and sense-level translation distinctions.
+- Read `research/lumini-human-language/docs/RELATIONAL_SQL_PROJECTION_AND_EVENT_LEDGER_V0_1.md` before designing SQL storage. It maps existing JSON contracts to a local relational projection; it is not a second canonical knowledge engine.
+- Never execute arbitrary SQL or code produced from natural-language prompts. Use reviewed, parameterized query templates and explicit permission gates.
+- Keep model activations, EEG/MEG/fMRI, subjective experience, metaphor and spiritual claims in distinct evidence lanes. Do not infer emotion, belief, health or consciousness from voice or feature vectors.

@@ -1,0 +1,69 @@
+{
+  "schema_version": "matrixgame.lumini.signal-frame/0.1.0-proposal",
+  "id": "signalframe.synthetic.meeting.001",
+  "captured_at": "2026-12-25T20:00:00+01:00",
+  "source": {
+    "system": "synthetic_example",
+    "kind": "meeting_transcript",
+    "resource_ref": null,
+    "content_status": "FULL",
+    "language_tag": "en"
+  },
+  "modalities": ["TEXT", "AUDIO"],
+  "segments": [
+    {
+      "segment_id": "segment_001",
+      "kind": "TRANSCRIPT",
+      "start_ms": 4120,
+      "end_ms": 6800,
+      "speaker_ref": "spk_02",
+      "speaker_attribution": "PROVIDER_ASSIGNED",
+      "text": "Let's compare both models.",
+      "observation": "Synthetic example transcript text.",
+      "features": [],
+      "correction_of": null
+    },
+    {
+      "segment_id": "segment_002",
+      "kind": "PROSODY_OBSERVATION",
+      "start_ms": 4120,
+      "end_ms": 6800,
+      "speaker_ref": "spk_02",
+      "speaker_attribution": "PROVIDER_ASSIGNED",
+      "text": "",
+      "observation": "No prosody values supplied in this example.",
+      "features": [],
+      "correction_of": null
+    }
+  ],
+  "interpretations": [
+    {
+      "interpretation_id": "interpretation_001",
+      "label": "possible_uncertainty",
+      "status": "HYPOTHESIS",
+      "based_on": ["segment_001"],
+      "method": "illustrative_hypothesis_only",
+      "model_version": null,
+      "confidence": null,
+      "limitations": ["Not a fact about the speaker.", "No emotion or psychological state can be concluded from this transcript alone."]
+    }
+  ],
+  "epistemic_status": "OBSERVATION",
+  "data_classification": "PUBLIC",
+  "consent": {
+    "capture": "NOT_REQUIRED",
+    "transcription": "NOT_REQUIRED",
+    "redistribution": "CONFIRMED",
+    "evidence_ref": null
+  },
+  "provenance": {
+    "source_ref": "synthetic://matrixgame/example/meeting-001",
+    "parser": "synthetic-example/0.1.0",
+    "created_at": "2026-12-25T20:00:00+01:00",
+    "source_version": "0.1.0"
+  },
+  "human_review": {
+    "status": "NOT_REVIEWED",
+    "review_notes": "Entirely synthetic example; not a real meeting or participant."
+  }
+}

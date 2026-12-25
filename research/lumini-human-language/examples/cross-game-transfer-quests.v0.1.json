@@ -1,0 +1,178 @@
+{
+  "schema_version": "0.1.0",
+  "status": "PROPOSED",
+  "title": "Cross-Game Transfer Quest Pack",
+  "description": "Reusable learning quests across strategy, logic, grid, sandbox and science simulators. All prompts are bilingual; game-specific legality remains with each adapter.",
+  "scoring_policy": {
+    "correct": 10,
+    "verified_explanation": 5,
+    "successful_transfer": 15,
+    "helpful_review": 5,
+    "hint_penalty": 0,
+    "incorrect_attempt_penalty": 0,
+    "speed_bonus": false
+  },
+  "quests": [
+    {
+      "id": "XG-001",
+      "concept": "graph_connectivity",
+      "domains": [
+        "go",
+        "tak",
+        "network"
+      ],
+      "prompt_de": "Erkläre, wann mehrere Punkte oder Gebiete zusammenhängend sind. Zeige das in zwei unterschiedlichen Spielen.",
+      "prompt_en": "Explain when points or regions are connected. Demonstrate it in two different games.",
+      "task": "Compare a Go group, a Tak connection and a generic graph.",
+      "success": [
+        "Correctly identifies vertices and edges or game-specific connection rules",
+        "Distinguishes domain rules from the shared graph concept",
+        "Transfers the explanation to a new graph"
+      ],
+      "transfer": "Identify connectivity in a communication network.",
+      "hint": "Draw the states as graphs.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "XG-002",
+      "concept": "search_and_planning",
+      "domains": [
+        "chess",
+        "2d_grid",
+        "spaceship"
+      ],
+      "prompt_de": "Vergleiche Suchbäume in Schach mit Routenplanung im Raster. Was ist gleich, was ist anders?",
+      "prompt_en": "Compare search trees in chess with route planning on a grid. What is shared and what differs?",
+      "task": "Explain state, action, successor, cost and goal.",
+      "success": [
+        "Defines a state and legal successor",
+        "Explains why minimax differs from shortest path",
+        "Chooses an appropriate baseline algorithm"
+      ],
+      "transfer": "Plan a route through a resource-limited sandbox.",
+      "hint": "Separate adversarial choices from path costs.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "XG-003",
+      "concept": "constraint_satisfaction",
+      "domains": [
+        "sudoku",
+        "scheduling",
+        "configuration"
+      ],
+      "prompt_de": "Löse ein Sudoku-ähnliches Problem und übertrage die Nebenbedingungen auf eine Terminplanung.",
+      "prompt_en": "Solve a Sudoku-like problem and transfer its constraints to scheduling.",
+      "task": "List variables, domains and constraints; eliminate impossible assignments.",
+      "success": [
+        "Identifies variables and domains",
+        "Applies valid constraint propagation",
+        "Explains whether a solution is unique or underdetermined"
+      ],
+      "transfer": "Schedule three tasks with resource conflicts.",
+      "hint": "A candidate value is removed only when a stated constraint forbids it.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "XG-004",
+      "concept": "conservation_laws",
+      "domains": [
+        "n_body",
+        "spaceship",
+        "physics"
+      ],
+      "prompt_de": "Untersuche Impuls oder Energie in einer Simulation und erkläre, wann die Größe erhalten bleibt.",
+      "prompt_en": "Inspect momentum or energy in a simulation and explain when the quantity is conserved.",
+      "task": "Compare an isolated system with a system receiving external thrust.",
+      "success": [
+        "Names the system boundary",
+        "Distinguishes internal from external forces",
+        "Reports units and numerical drift"
+      ],
+      "transfer": "Explain a collision in a grid-world with a simplified physics model.",
+      "hint": "First define the system and assumptions.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "XG-005",
+      "concept": "feedback_control",
+      "domains": [
+        "spaceship",
+        "earthmaker",
+        "sandbox"
+      ],
+      "prompt_de": "Vergleiche einen Regelkreis für ein Raumschiff mit einer Rückkopplung in einem Ökosystem.",
+      "prompt_en": "Compare a spacecraft control loop with feedback in an ecosystem.",
+      "task": "Identify sensor, target, controller, action, delay and disturbance.",
+      "success": [
+        "Correctly maps feedback components",
+        "Identifies delay or overshoot risk",
+        "Distinguishes analogy from physical equivalence"
+      ],
+      "transfer": "Design a feedback loop for water storage.",
+      "hint": "Draw the loop and mark the delay.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "XG-006",
+      "concept": "evidence_and_uncertainty",
+      "domains": [
+        "infinity_canvas",
+        "earthmaker",
+        "world_memory"
+      ],
+      "prompt_de": "Unterscheide Messung, Quelle, Behauptung, Modellannahme und Prognose.",
+      "prompt_en": "Distinguish measurement, source, claim, model assumption and forecast.",
+      "task": "Classify five evidence cards and identify missing provenance.",
+      "success": [
+        "Separates observation from interpretation",
+        "Records source and method",
+        "States uncertainty and a possible falsifier"
+      ],
+      "transfer": "Review a historical event forecast.",
+      "hint": "Ask what was directly observed and by whom.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "XG-007",
+      "concept": "resource_loops",
+      "domains": [
+        "boulderdash",
+        "minecraft_sandbox",
+        "earthmaker"
+      ],
+      "prompt_de": "Analysiere einen Ressourcen-Kreislauf: Entnahme, Verbrauch, Regeneration und Engpass.",
+      "prompt_en": "Analyze a resource loop: extraction, consumption, regeneration and bottleneck.",
+      "task": "Build a stock-flow diagram and predict depletion under two policies.",
+      "success": [
+        "Separates stocks from flows",
+        "Identifies feedback and delays",
+        "Uses units and a reproducible scenario seed"
+      ],
+      "transfer": "Apply the model to soil, water or mineral resources.",
+      "hint": "Track quantities over time, not only inventory snapshots.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "XG-008",
+      "concept": "explanation_and_calibration",
+      "domains": [
+        "alphazero",
+        "chess",
+        "go",
+        "all"
+      ],
+      "prompt_de": "Vergleiche eine KI-Aktion mit einer begründeten Erklärung und prüfe, ob die angegebene Sicherheit kalibriert ist.",
+      "prompt_en": "Compare an AI action with a reasoned explanation and test whether its confidence is calibrated.",
+      "task": "Collect predictions, outcomes and explanations across a fixed evaluation set.",
+      "success": [
+        "Separates action quality from explanation quality",
+        "Computes a calibration metric on sufficient data",
+        "Keeps baseline and held-out tasks separate"
+      ],
+      "transfer": "Evaluate an agent in an unfamiliar grid task.",
+      "hint": "A confident answer can still be wrong.",
+      "status": "PROPOSED"
+    }
+  ]
+}

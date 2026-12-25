@@ -1,0 +1,36 @@
+{
+  "record_type": "embedding_analogy_example",
+  "status": "ILLUSTRATIVE_NOT_AUTHORITATIVE",
+  "model": "unspecified_distributional_embedding",
+  "operations": [
+    {
+      "positive": [
+        "king",
+        "woman"
+      ],
+      "negative": [
+        "man"
+      ],
+      "expected_analogy_target": "queen",
+      "symbolic": "vector(king) - vector(man) + vector(woman) ≈ vector(queen)"
+    },
+    {
+      "positive": [
+        "queen",
+        "man"
+      ],
+      "negative": [
+        "woman"
+      ],
+      "expected_analogy_target": "king",
+      "symbolic": "vector(queen) - vector(woman) + vector(man) ≈ vector(king)"
+    }
+  ],
+  "interpretation": "An approximate distributional relation learned from co-occurrence patterns in a particular corpus/model. It is not a definition, proof, universal rule or reliable inference about real people.",
+  "guardrails": [
+    "Never use an embedding analogy as a source of biological sex, gender identity or an individual's properties.",
+    "Keep grammatical gender, social roles and biological traits as distinct concept/property systems.",
+    "Store model name, version, corpus, language and licence before any real vector result is compared.",
+    "Use symbolic definitions, typed relationships and evidence for claims; use embeddings only for retrieval and candidate ranking."
+  ]
+}

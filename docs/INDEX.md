@@ -27,6 +27,14 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Von Anonymous zur verantwortlichen kollektiven Intelligenz](../research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md) — historische Einordnung, Hydra-Governance, Zero Trust, LUMINI-Anschluss und sichere Entwicklungsquests.
 - [LUMINI Compiler and Simulation](LUMINI_COMPILER_SIMULATION_AND_CAREER_ENGINE_2026-11-07.md) — Entwurf für typisierte Modelle und reproduzierbare Simulationen.
 - [LUMINI Formula Compiler MVP](LUMINI_FORMULA_COMPILER_MVP_2026-11-23.md) — ausführbarer Formel-Compiler 0.1 mit AST, SI-Dimensionsanalyse, Model IR, CLI, Tests und klaren Grenzen.
+- [LUMINI Human Language Layer v0.1](LUMINI_HUMAN_LANGUAGE_LAYER_V0_1_0.md) — experimentelle menschlich lesbare Wurzeln, Wortbildung, SVO-Grammatik, ConceptFrame-Brücke, Übersetzungen und nicht-punitive Lernquests; getrennt vom Formel-Compiler.
+- [LUMINI Concept Graph and Scientific Nomenclature v0.2](../research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md) — experimentelle Lexikon-/Sense-/Concept-/Entity-Trennung, typisierte Eigenschaften, biologische Taxonomie und Vektoren als nicht-autoritative Ähnlichkeitshilfe.
+- [LUMINI Grammar Refinement v0.2](../research/lumini-human-language/docs/GRAMMAR_REFINEMENT_V0_2.md) — explizite semantische Rollen, Operator-Scope, Ambiguitätsbehandlung, ConceptFrame-Erweiterung und messbarer Flusswiderstand.
+- [LUMINI × Mathematics × Physics × Matrixgame](../research/lumini-human-language/docs/LUMINI_MATH_PHYSICS_MATRIXGAME_BRIDGE.md) — Anschluss an den bestehenden Formelcompiler, SI-Model-IR, Newton-Mechanik, Erhaltungstests und 2D-/3D-Spielprototypen.
+- [LUMINI Matrixgame Collective Language Foundation v0.3](../research/lumini-human-language/docs/LUMINI_MATRIXGAME_COLLECTIVE_LANGUAGE_FOUNDATION_V0_3.md) — vorlesefreundlicher Bericht mit IntentFrame, Operationsvokabular, Basiswissenschaften, Open-Source-Standards, Baumdidaktik und Umsetzungsplan.
+- [LUMINI IntentFrame schema](../research/lumini-human-language/schemas/intent-frame-v0.1-proposal.schema.json) — experimenteller, deklarativer Sprechakt-/Operationsvertrag; kein ausführbarer Befehl.
+- [LUMINI Lexicon v0.2](../research/lumini-human-language/lexicon.v0.2.json) — mehrsprachige Sense-IDs und kontrollierte DE/EN/LA-Übersetzungskandidaten für die sieben Projektwurzeln.
+- [LUMINI Quests v0.2](../research/lumini-human-language/quest_questions.v0.2.json) — 16 zweisprachige Lernquests zu Sprache, Latein, Biologie, Mathematik und Physik.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
@@ -61,3 +69,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Bei Forschungsfragen Beobachtungen, Messwerte, Modelle, Hypothesen, Analogien und Fiktion trennen.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
+
+- [LUMINI Interoperability, Multimodal Signals and Recovery v0.1](../research/lumini-human-language/docs/INTEROPERABILITY_AND_RECOVERY_PROTOCOL_V0_1.md) — proposed adapter boundaries for Notion, GitHub, Google Docs/Meet/Calendar, browser, LLM and offline work; SignalFrame; least privilege; task-level friction and recovery.
+- [Adapter Capability Registry schema](../research/lumini-human-language/schemas/adapter-capability-registry-v0.1.schema.json) and [example](../research/lumini-human-language/examples/adapter-capability-registry.v0.1.json) — descriptive availability and operation boundaries, not permissions.
+- [SignalFrame schema](../research/lumini-human-language/schemas/signal-frame-v0.1-proposal.schema.json) and [synthetic meeting example](../research/lumini-human-language/examples/signal-frame-meeting.v0.1.json) — separate observed transcript, attribution, prosody, gesture and uncertain interpretation.
+
+- [Historical LUMINI source synthesis — 25.12.2026](../research/lumini-human-language/docs/HISTORICAL_LUMINI_SOURCE_SYNTHESIS_2026-12-25.md) — dated, access-qualified synthesis of historical LUMINI epochs, axiom-version differences, number bases, chemistry route and reusable quests.
