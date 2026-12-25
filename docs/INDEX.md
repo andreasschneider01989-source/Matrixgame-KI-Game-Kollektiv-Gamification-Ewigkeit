@@ -69,3 +69,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Bei Forschungsfragen Beobachtungen, Messwerte, Modelle, Hypothesen, Analogien und Fiktion trennen.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
+
+- [LUMINI Interoperability, Multimodal Signals and Recovery v0.1](../research/lumini-human-language/docs/INTEROPERABILITY_AND_RECOVERY_PROTOCOL_V0_1.md) — proposed adapter boundaries for Notion, GitHub, Google Docs/Meet/Calendar, browser, LLM and offline work; SignalFrame; least privilege; task-level friction and recovery.
+- [Adapter Capability Registry schema](../research/lumini-human-language/schemas/adapter-capability-registry-v0.1.schema.json) and [example](../research/lumini-human-language/examples/adapter-capability-registry.v0.1.json) — descriptive availability and operation boundaries, not permissions.
+- [SignalFrame schema](../research/lumini-human-language/schemas/signal-frame-v0.1-proposal.schema.json) and [synthetic meeting example](../research/lumini-human-language/examples/signal-frame-meeting.v0.1.json) — separate observed transcript, attribution, prosody, gesture and uncertain interpretation.
