@@ -12,6 +12,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Laufende Entwicklung und Kontinuität
 
 - [Development Orchestration & Continuity](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — lebender Arbeitsplan für menschliche und KI-Entwicklungssitzungen: Lesereihenfolge, Prioritäten, PR-Abhängigkeiten, Definition of Done und Fortschrittsprotokoll.
+- [Infinity Canvas — Economy & Technology v0.3](../simulations/infinity-canvas-java/v0.3/README.md) — Java/Swing-RTS-Prototyp mit Ressourcenwirtschaft, Produktionsketten, Forschung, Diplomatie, Spielersteuerung und überprüften Bilanztests; Roadmap bis v0.9.
 
 ## Architektur und Zusammenarbeit
 
