@@ -22,3 +22,27 @@ All suffixes and syntax remain PROPOSED/EXPERIMENTAL. A passing test checks cons
 
 ## Integration
 The existing formula compiler, SI dimensional algebra and Model IR remain authoritative for technical models. This language layer creates concepts and semantic roles only; it does not run code or introduce a second compiler.
+
+
+## v0.2 proposal — concept graph, nomenclature and physics bridge
+
+This is a proposal layer alongside v0.1, not a canonical language release.
+
+- `docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md`: separates morphemes, model tokens, lexical senses, concepts, entities, typed properties and embeddings.
+- `docs/GRAMMAR_REFINEMENT_V0_2.md`: proposes explicit semantic roles, operator scope, ambiguity handling and measurable flow-resistance indicators.
+- `docs/LUMINI_MATH_PHYSICS_MATRIXGAME_BRIDGE.md`: links ConceptFrames to the existing formula compiler, SI Model IR, simulation contracts, Newtonian test cases and game vertical slices.
+- `schemas/lexicon-concept-entity-v0.2.schema.json`: typed lexical/concept/entity graph contract.
+- `schemas/concept-frame-v0.2-proposal.schema.json`: expanded semantic-role, operator, measurement and interpretation contract.
+- `examples/concept-graph-biology-materials.v0.2.json`: taxonomy, lexical senses, measured/labelled properties and typed entity examples.
+- `examples/embedding-analogy.v0.2.json`: distributional analogy demonstration with non-authoritative guardrails.
+- `examples/math-physics-concept-frames.v0.1.json`: arithmetic, base conversion and kinematics frame examples.
+- `tests/validate_v02_assets.py`: dependency-free cross-reference and data-invariant checks.
+
+Run both validators:
+
+```bash
+python tests/validate_assets.py
+python tests/validate_v02_assets.py
+```
+
+All v0.2 additions remain PROPOSED / EXPERIMENTAL. A passing validator establishes data consistency only; it does not validate linguistic quality, biological taxonomy beyond the cited source snapshot, physical-model accuracy, or human comprehension.
