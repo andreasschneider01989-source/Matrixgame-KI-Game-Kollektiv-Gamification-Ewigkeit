@@ -77,3 +77,25 @@ SignalFrame is upstream of ConceptFrame and IntentFrame: observed data → inter
 All v0.4 interoperability additions remain PROPOSED / EXPERIMENTAL. They do not install extensions, connect calendars, grant scopes, capture meetings or execute actions.
 
 - `docs/HISTORICAL_LUMINI_SOURCE_SYNTHESIS_2026-12-25.md`: source-access-qualified synthesis of the 2025 epoch outline, July 2026 axiom revisions, number-base/prime research headings, chemistry/IUPAC destination and reusable quest progression.
+
+## v0.5 proposal — Language Loop recovery, multilingual seed, SQL projection and signal research
+
+- `docs/LANGUAGE_LOOP_RECOVERY_AND_NONREGRESSION_V0_1.md`: historical Language Loop failure report, hypotheses to test, scope boundaries and natural-language non-regression suite.
+- `docs/MULTIMODAL_PHONETIC_AND_NEURAL_SIGNAL_BRIDGE_V0_1.md`: phonetics, IPA, audio measurements, Morse, Unicode, MP3, LLM activations and biological neuroscience as separate layers.
+- `docs/RELATIONAL_SQL_PROJECTION_AND_EVENT_LEDGER_V0_1.md`: reuse of historical SQL ideas and mapping to the existing Matrixgame contracts.
+- `examples/lexicon-seed-de-en-la-ro.v0.1.json`: 4-language teaching seed with Romanian diacritics; all entries require linguistic review.
+- `examples/language-signal-quests.v0.1.json`: non-punitive bilingual tasks for language recovery, phonetics, encodings, SQL and neural-signal interpretation.
+- `sql/matrixgame_knowledge_projection.v0.1.sql`: proposed SQLite projection with foreign keys, event provenance and append-only quest events.
+- `tests/validate_language_loop_assets.py`: dependency-free checks for legacy-root preservation, multilingual seed structure, non-punitive quests and SQL invariants.
+
+Run the complete proposal checks:
+
+```bash
+python tests/validate_assets.py
+python tests/validate_v02_assets.py
+python tests/validate_intent_frames.py
+python tests/validate_interop_assets.py
+python tests/validate_language_loop_assets.py
+```
+
+The new dictionary and grammar are proposals, not reviewed translations. The SQL schema is a projection; JSON contracts remain authoritative. Acoustic and neural measurements require consent, modality-specific methods and independent expert review. All v0.5 assets remain PROPOSED / EXPERIMENTAL.

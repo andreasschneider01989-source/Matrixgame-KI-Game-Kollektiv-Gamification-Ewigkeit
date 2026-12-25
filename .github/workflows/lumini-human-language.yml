@@ -45,3 +45,5 @@ jobs:
         run: python research/lumini-human-language/tests/validate_intent_frames.py
       - name: Validate interoperability registry and SignalFrame examples
         run: python research/lumini-human-language/tests/validate_interop_assets.py
+      - name: Validate Language Loop, multilingual seed, quests and SQL projection
+        run: python research/lumini-human-language/tests/validate_language_loop_assets.py

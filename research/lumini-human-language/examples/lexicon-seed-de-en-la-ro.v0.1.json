@@ -1,0 +1,588 @@
+{
+  "schema_version": "matrixgame.language.seed-lexicon/0.1.0-proposal",
+  "status": "PROPOSED_REQUIRES_NATIVE_AND_CLASSICAL_LANGUAGE_REVIEW",
+  "note": "Teaching seed only. This file supplements rather than replaces lexicon.v0.2.json and the stable LUMINI root inventory. Glosses are lemma-level candidates, not context-complete translations.",
+  "language_tags": {
+    "de": "German",
+    "en": "English",
+    "la": "Latin",
+    "ro": "Romanian"
+  },
+  "language_profiles": {
+    "de": {
+      "family": "Germanic",
+      "grammar_outline": [
+        "articles and grammatical gender",
+        "four cases",
+        "noun/adjective/article agreement",
+        "verb position and clause word order"
+      ],
+      "review_status": "OUTLINE_ONLY"
+    },
+    "en": {
+      "family": "Germanic",
+      "grammar_outline": [
+        "relatively analytic nominal morphology",
+        "canonical subject-verb-object order",
+        "auxiliaries for tense/aspect/mood and questions"
+      ],
+      "review_status": "OUTLINE_ONLY"
+    },
+    "la": {
+      "family": "Italic / Latin",
+      "grammar_outline": [
+        "inflected nouns with six commonly taught cases",
+        "agreement and verb conjugation",
+        "relatively flexible constituent order"
+      ],
+      "review_status": "OUTLINE_ONLY_CLASSICAL_USAGE_REVIEW_REQUIRED"
+    },
+    "ro": {
+      "family": "Romance",
+      "grammar_outline": [
+        "masculine/feminine/neuter noun classes",
+        "definite article commonly suffixed to the noun",
+        "case forms and productive verb inflection",
+        "preserve Romanian diacritics"
+      ],
+      "review_status": "OUTLINE_ONLY_NATIVE_REVIEW_REQUIRED"
+    }
+  },
+  "entries": [
+    {
+      "concept_id": "language.existence",
+      "sense_id": "seed.existence",
+      "part_of_speech": "noun",
+      "lumini_root_id": "lumini.root.lu",
+      "translations": {
+        "de": {
+          "lemma": "Existenz",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "existence"
+        },
+        "la": {
+          "lemma": "existentia",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "existență",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.relation",
+      "sense_id": "seed.relation",
+      "part_of_speech": "noun",
+      "lumini_root_id": "lumini.root.mi",
+      "translations": {
+        "de": {
+          "lemma": "Relation",
+          "alternatives": [
+            "Beziehung"
+          ],
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "relation"
+        },
+        "la": {
+          "lemma": "relatio",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "relație",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.change",
+      "sense_id": "seed.change",
+      "part_of_speech": "noun",
+      "lumini_root_id": "lumini.root.na",
+      "translations": {
+        "de": {
+          "lemma": "Veränderung",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "change"
+        },
+        "la": {
+          "lemma": "mutatio",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "schimbare",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.structure",
+      "sense_id": "seed.structure",
+      "part_of_speech": "noun",
+      "lumini_root_id": "lumini.root.ke",
+      "translations": {
+        "de": {
+          "lemma": "Struktur",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "structure"
+        },
+        "la": {
+          "lemma": "structura",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "structură",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.perception",
+      "sense_id": "seed.perception",
+      "part_of_speech": "noun",
+      "lumini_root_id": "lumini.root.so",
+      "translations": {
+        "de": {
+          "lemma": "Wahrnehmung",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "perception"
+        },
+        "la": {
+          "lemma": "perceptio",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "percepție",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.transformation",
+      "sense_id": "seed.transformation",
+      "part_of_speech": "noun",
+      "lumini_root_id": "lumini.root.ta",
+      "translations": {
+        "de": {
+          "lemma": "Transformation",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "transformation"
+        },
+        "la": {
+          "lemma": "transformatio",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "transformare",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.output",
+      "sense_id": "seed.output",
+      "part_of_speech": "noun",
+      "lumini_root_id": "lumini.root.ve",
+      "translations": {
+        "de": {
+          "lemma": "Ausgabe",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "output"
+        },
+        "la": {
+          "lemma": "exitus",
+          "gender": "masculine"
+        },
+        "ro": {
+          "lemma": "ieșire",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.word",
+      "sense_id": "seed.word",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Wort",
+          "gender": "neuter"
+        },
+        "en": {
+          "lemma": "word"
+        },
+        "la": {
+          "lemma": "verbum",
+          "gender": "neuter"
+        },
+        "ro": {
+          "lemma": "cuvânt",
+          "gender": "neuter"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.language",
+      "sense_id": "seed.language",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Sprache",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "language"
+        },
+        "la": {
+          "lemma": "lingua",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "limbă",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.sound",
+      "sense_id": "seed.sound",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Laut",
+          "alternatives": [
+            "Klang"
+          ],
+          "gender": "masculine"
+        },
+        "en": {
+          "lemma": "sound"
+        },
+        "la": {
+          "lemma": "sonus",
+          "gender": "masculine"
+        },
+        "ro": {
+          "lemma": "sunet",
+          "gender": "neuter"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.sign",
+      "sense_id": "seed.sign",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Zeichen",
+          "gender": "neuter"
+        },
+        "en": {
+          "lemma": "sign"
+        },
+        "la": {
+          "lemma": "signum",
+          "gender": "neuter"
+        },
+        "ro": {
+          "lemma": "semn",
+          "gender": "neuter"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.number",
+      "sense_id": "seed.number",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Zahl",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "number"
+        },
+        "la": {
+          "lemma": "numerus",
+          "gender": "masculine"
+        },
+        "ro": {
+          "lemma": "număr",
+          "gender": "neuter"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.time",
+      "sense_id": "seed.time",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Zeit",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "time"
+        },
+        "la": {
+          "lemma": "tempus",
+          "gender": "neuter"
+        },
+        "ro": {
+          "lemma": "timp",
+          "gender": "neuter"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.energy",
+      "sense_id": "seed.energy",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Energie",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "energy"
+        },
+        "la": {
+          "lemma": "energia",
+          "gender": "feminine",
+          "usage_note": "Late/technical Latin candidate; verify target period/register."
+        },
+        "ro": {
+          "lemma": "energie",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.knowledge",
+      "sense_id": "seed.knowledge",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Wissen",
+          "gender": "neuter"
+        },
+        "en": {
+          "lemma": "knowledge"
+        },
+        "la": {
+          "lemma": "scientia",
+          "gender": "feminine",
+          "usage_note": "Often knowledge/science; select sense by context."
+        },
+        "ro": {
+          "lemma": "cunoaștere",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.question",
+      "sense_id": "seed.question",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Frage",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "question"
+        },
+        "la": {
+          "lemma": "quaestio",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "întrebare",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.answer",
+      "sense_id": "seed.answer",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Antwort",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "answer"
+        },
+        "la": {
+          "lemma": "responsum",
+          "gender": "neuter"
+        },
+        "ro": {
+          "lemma": "răspuns",
+          "gender": "neuter"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.memory",
+      "sense_id": "seed.memory",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Gedächtnis",
+          "gender": "neuter"
+        },
+        "en": {
+          "lemma": "memory"
+        },
+        "la": {
+          "lemma": "memoria",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "memorie",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.life",
+      "sense_id": "seed.life",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Leben",
+          "gender": "neuter"
+        },
+        "en": {
+          "lemma": "life"
+        },
+        "la": {
+          "lemma": "vita",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "viață",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.cause",
+      "sense_id": "seed.cause",
+      "part_of_speech": "noun",
+      "translations": {
+        "de": {
+          "lemma": "Ursache",
+          "gender": "feminine"
+        },
+        "en": {
+          "lemma": "cause"
+        },
+        "la": {
+          "lemma": "causa",
+          "gender": "feminine"
+        },
+        "ro": {
+          "lemma": "cauză",
+          "gender": "feminine"
+        }
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "concept_id": "language.learn",
+      "sense_id": "seed.learn",
+      "part_of_speech": "verb",
+      "translations": {
+        "de": {
+          "lemma": "lernen"
+        },
+        "en": {
+          "lemma": "to learn"
+        },
+        "la": {
+          "lemma": "discere"
+        },
+        "ro": {
+          "lemma": "a învăța"
+        }
+      },
+      "review_status": "PROPOSED"
+    }
+  ],
+  "phrase_maps": [
+    {
+      "id": "phrase.seed.relation-changes-structure.present",
+      "lumini": "Mi-a Na-o Ke-a.",
+      "semantic_frame": {
+        "subject": "language.relation",
+        "predicate": "language.change",
+        "object": "language.structure",
+        "tense": "present",
+        "polarity": "positive",
+        "mood": "statement"
+      },
+      "translations": {
+        "de": "Die Relation verändert die Struktur.",
+        "en": "The relation changes the structure.",
+        "la": "Relatio structuram mutat.",
+        "ro": "Relația schimbă structura."
+      },
+      "review_status": "PROPOSED"
+    },
+    {
+      "id": "phrase.seed.relation-changed-structure.past",
+      "lumini": "Mi-a Na-o-t Ke-a.",
+      "semantic_frame": {
+        "subject": "language.relation",
+        "predicate": "language.change",
+        "object": "language.structure",
+        "tense": "past",
+        "polarity": "positive",
+        "mood": "statement"
+      },
+      "translations": {
+        "de": "Die Relation veränderte die Struktur.",
+        "en": "The relation changed the structure.",
+        "la": "Relatio structuram mutavit.",
+        "ro": "Relația a schimbat structura."
+      },
+      "review_status": "PROPOSED"
+    }
+  ]
+}

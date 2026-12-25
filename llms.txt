@@ -61,3 +61,20 @@ For integrations, adapters, recovery, browser/Google Workspace/Notion/GitHub bou
 Reuse `matrixgame-protocol/research-signal.schema.json` for source discovery. SignalFrame records raw observations; ConceptFrame records meaning; IntentFrame records a requested operation. Do not equate transcript speaker labels with verified identity or emotion interpretations with facts. Use read-only, least-privilege access by default; human approval is required for public or consequential writes. Do not export private transcripts, calendar entries or personal data into public artifacts.
 
 For historical LUMINI source provenance, epoch progression, axiom-version differences and source access limits, read `research/lumini-human-language/docs/HISTORICAL_LUMINI_SOURCE_SYNTHESIS_2026-12-25.md`. It distinguishes full/partial/heading-only/inaccessible sources and records ideas as historical proposals rather than canonical facts.
+
+## Language Loop, multilingual text and multimodal signals
+
+Before changing language prompts, grammar or tokenization, read:
+- `research/lumini-human-language/docs/LANGUAGE_LOOP_RECOVERY_AND_NONREGRESSION_V0_1.md`
+- `research/lumini-human-language/docs/MULTIMODAL_PHONETIC_AND_NEURAL_SIGNAL_BRIDGE_V0_1.md`
+- `research/lumini-human-language/examples/lexicon-seed-de-en-la-ro.v0.1.json`
+
+Use the four-language seed as an experimental teaching asset only. Preserve the existing seven roots and the three `Lu` senses. Never let a LUMINI instruction replace natural-language grammars. Separate Unicode code points, UTF-8 bytes, graphemes, IPA symbols, Morse signals, compiler tokens and model-specific token IDs.
+
+For relational storage, read:
+- `research/lumini-human-language/docs/RELATIONAL_SQL_PROJECTION_AND_EVENT_LEDGER_V0_1.md`
+- `research/lumini-human-language/sql/matrixgame_knowledge_projection.v0.1.sql`
+
+Treat the SQL database as a queryable projection of the existing JSON contracts, not a replacement knowledge engine. Use parameterized query templates, explicit transactions, foreign-key checks and append-only event corrections. Never execute raw LLM-generated SQL or publish private transcript/voice/neural data.
+
+Keep artificial model activations, biological neuroscience measurements, subjective experiences, metaphors and spiritual traditions in distinct evidence lanes. Agreement between models, numerical scores or a feature vector does not establish truth or consciousness.

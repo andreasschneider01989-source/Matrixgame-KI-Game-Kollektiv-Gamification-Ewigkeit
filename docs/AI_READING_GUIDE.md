@@ -66,5 +66,13 @@ The v0.2 files are proposals until independently reviewed. A passing schema/data
 - Treat automated speaker attribution as unverified until a human confirms it. Keep affect/emotion labels as INTERPRETATION, HYPOTHESIS or OPEN, never facts or diagnoses.
 - Do not ingest full private browsing history or private meeting transcripts. Use selected sources, explicit permissions, data minimization and source/licence checks.
 - For recovery, checkpoint batches, report partial access, bound retries, require idempotency for writes and preserve the user's open tabs and unsaved content.
-
 - For historical LUMINI documents and the 2025 → July 2026 language/axiom progression, read `../research/lumini-human-language/docs/HISTORICAL_LUMINI_SOURCE_SYNTHESIS_2026-12-25.md`. Respect each source's access status; titles and outlines are not substitutes for complete text. Do not silently merge axiom revisions or treat project definitions as physical laws.
+
+## Language Loop, multilingual text and signal bridge
+
+- Read `research/lumini-human-language/docs/LANGUAGE_LOOP_RECOVERY_AND_NONREGRESSION_V0_1.md` before changing prompts or language rules. Preserve natural-language baselines and require regression tests.
+- Read `research/lumini-human-language/docs/MULTIMODAL_PHONETIC_AND_NEURAL_SIGNAL_BRIDGE_V0_1.md` before representing IPA, Morse, audio, prosody, model activations or biological measurements.
+- The four-language seed is experimental. Preserve Romanian diacritics and sense-level translation distinctions.
+- Read `research/lumini-human-language/docs/RELATIONAL_SQL_PROJECTION_AND_EVENT_LEDGER_V0_1.md` before designing SQL storage. It maps existing JSON contracts to a local relational projection; it is not a second canonical knowledge engine.
+- Never execute arbitrary SQL or code produced from natural-language prompts. Use reviewed, parameterized query templates and explicit permission gates.
+- Keep model activations, EEG/MEG/fMRI, subjective experience, metaphor and spiritual claims in distinct evidence lanes. Do not infer emotion, belief, health or consciousness from voice or feature vectors.
