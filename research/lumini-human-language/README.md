@@ -64,3 +64,14 @@ python tests/validate_intent_frames.py
 The IntentFrame proposal separates a meaning representation (ConceptFrame) from an intended operation. An existing, permission-checked Matrixgame resolver remains responsible for any valid action. No second compiler, game-state schema, quest engine or simulation engine is introduced.
 
 All v0.3 additions remain PROPOSED/EXPERIMENTAL. The invariant validator is not a full JSON Schema validator and does not establish human comprehension or linguistic correctness.
+
+## v0.4 proposal — interoperability, multimodal signals and recovery
+
+- `docs/INTEROPERABILITY_AND_RECOVERY_PROTOCOL_V0_1.md`: adapter boundaries for GitHub, Notion, Google Docs/Drive, Meet, Calendar, browser tabs, LLM providers and local/offline storage; source-of-record responsibilities; least-privilege permissions; idempotent retry and recovery.
+- `schemas/adapter-capability-registry-v0.1.schema.json` and `examples/adapter-capability-registry.v0.1.json`: machine-readable adapter inventory; descriptive only, not an authorization grant.
+- `schemas/signal-frame-v0.1-proposal.schema.json` and `examples/signal-frame-meeting.v0.1.json`: synthetic multimodal signal record that separates transcript, speaker attribution, measured prosody, gesture observations and uncertain interpretations.
+- `tests/validate_interop_assets.py`: dependency-free project-specific invariant checks.
+
+SignalFrame is upstream of ConceptFrame and IntentFrame: observed data → interpreted meaning → intended operation. A transcript or provider speaker label is not automatically a verified identity; affect labels remain interpretations/hypotheses. Private meeting data must not be copied to public examples.
+
+All v0.4 interoperability additions remain PROPOSED / EXPERIMENTAL. They do not install extensions, connect calendars, grant scopes, capture meetings or execute actions.
