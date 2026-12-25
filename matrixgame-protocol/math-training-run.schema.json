@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://matrixgame.example/schemas/math-training-run.schema.json",
+  "$id": "urn:matrixgame:protocol:math-training-run:1.0.0",
   "title": "Matrixgame Mathematics Training Run",
   "type": "object",
   "required": [
@@ -120,6 +120,14 @@
         },
         "score_interpretation": {
           "type": "string"
+        },
+        "score_reset_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "highest_score_task_sequence": {
+          "type": "integer",
+          "minimum": 1
         }
       },
       "additionalProperties": true
