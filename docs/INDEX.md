@@ -41,6 +41,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Lernen und soziale Gestaltung
 
 - [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md) — Vorschläge für freiwillige Lernmechaniken.
+- [Der Baum der Signalwege — Neurotransmitter, ADHS, Suchtmedizin und Recovery-Quests](NEUROTRANSMITTER_ADHD_SUBSTANCE_AND_RECOVERY_QUEST_2026-12-25.md) — Transkriptanalyse, pharmakologische Korrekturen und sichere Mikro-Quests für ADHS, Suchtmedizin, Psychologie und Recovery.
 - [Collective AI Accessibility](COLLECTIVE_AI_ACCESSIBILITY_AND_GLOBAL_PARTICIPATION.md) — Zugänglichkeit und Teilnahme.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
 - [Consciousness simulator review and plan](CONSCIOUSNESS_SIMULATOR_V014_REVIEW_AND_V015_PLAN.md) — Review und Vorschläge, nicht automatisch implementiert.
