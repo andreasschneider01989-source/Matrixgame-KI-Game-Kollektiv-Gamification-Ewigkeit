@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/main/matrixgame-protocol/gaia-spatial-world-bundle.schema.json",
+  "title": "Matrixgame Gaia Spatial World Bundle 0.1.0",
+  "description": "Versioned JSON contract for a synthetic 2D landscape and its spatial water/carbon/evolution snapshots.",
+  "type": "object",
+  "required": ["schema_id", "schema_version", "meta", "map", "scenarios"],
+  "properties": {
+    "schema_id": {"const": "matrixgame.gaia_spatial_world.bundle"},
+    "schema_version": {"const": "0.1.0"},
+    "meta": {
+      "type": "object",
+      "required": ["epistemic_status", "scientific_validation", "field_validation", "units", "note"],
+      "properties": {
+        "epistemic_status": {"enum": ["MODEL", "HYPOTHESIS", "SCENARIO"]},
+        "scientific_validation": {"enum": ["NOT_PERFORMED", "REVIEW_REQUIRED", "PASS", "FAIL"]},
+        "field_validation": {"enum": ["NOT_PERFORMED", "REVIEW_REQUIRED", "PASS", "FAIL"]},
+        "units": {"type": "object"},
+        "note": {"type": "string"}
+      }
+    },
+    "map": {
+      "type": "object",
+      "required": ["width", "height", "elevation", "biomes", "biome_names"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 8, "maximum": 96},
+        "height": {"type": "integer", "minimum": 8, "maximum": 72},
+        "elevation": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}},
+        "biomes": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 4}},
+        "biome_names": {"type": "object"}
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["scenario_id", "run_id", "seed", "days", "parameters", "snapshots", "validation"],
+        "properties": {
+          "scenario_id": {"type": "string"},
+          "run_id": {"type": "string"},
+          "seed": {"type": "integer", "minimum": 0},
+          "days": {"type": "integer", "minimum": 1},
+          "parameters": {"type": "object"},
+          "snapshots": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["day", "soil_water_mm", "surface_water_mm", "grass_carbon_g_m2", "fungal_carbon_g_m2", "soil_carbon_g_m2", "drought_allele_frequency", "flow_dx", "flow_dy", "flow_strength_mm", "metrics"],
+              "properties": {
+                "day": {"type": "integer", "minimum": 0},
+                "soil_water_mm": {"type": "array", "items": {"type": "number", "minimum": 0}},
+                "surface_water_mm": {"type": "array", "items": {"type": "number", "minimum": 0}},
+                "grass_carbon_g_m2": {"type": "array", "items": {"type": "number", "minimum": 0}},
+                "shrub_carbon_g_m2": {"type": "array", "items": {"type": "number", "minimum": 0}},
+                "tree_carbon_g_m2": {"type": "array", "items": {"type": "number", "minimum": 0}},
+                "fungal_carbon_g_m2": {"type": "array", "items": {"type": "number", "minimum": 0}},
+                "litter_carbon_g_m2": {"type": "array", "items": {"type": "number", "minimum": 0}},
+                "soil_carbon_g_m2": {"type": "array", "items": {"type": "number", "minimum": 0}},
+                "nutrient_index": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}},
+                "drought_allele_frequency": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}},
+                "flow_dx": {"type": "array", "items": {"type": "number", "minimum": -1, "maximum": 1}},
+                "flow_dy": {"type": "array", "items": {"type": "number", "minimum": -1, "maximum": 1}},
+                "flow_strength_mm": {"type": "array", "items": {"type": "number", "minimum": 0}},
+                "metrics": {"type": "object"}
+              }
+            }
+          },
+          "validation": {
+            "type": "object",
+            "required": ["mass_balance", "max_abs_water_balance_residual_mm", "max_abs_carbon_balance_residual_g_c_m2", "empirical_validation", "field_validation"],
+            "properties": {
+              "mass_balance": {"enum": ["PASS", "FAIL"]},
+              "max_abs_water_balance_residual_mm": {"type": "number", "minimum": 0},
+              "max_abs_carbon_balance_residual_g_c_m2": {"type": "number", "minimum": 0},
+              "empirical_validation": {"enum": ["NOT_PERFORMED", "REVIEW_REQUIRED", "PASS", "FAIL"]},
+              "field_validation": {"enum": ["NOT_PERFORMED", "REVIEW_REQUIRED", "PASS", "FAIL"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

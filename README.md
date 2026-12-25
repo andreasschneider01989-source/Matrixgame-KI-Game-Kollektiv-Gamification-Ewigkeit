@@ -107,6 +107,45 @@ A working, deliberately limited compiler is now available in `lumini_compiler/`.
 
 Quick start: `python -m pip install -e .`, then `lumini check examples/lumini/earth_surface_gravity.lumini` and `lumini run examples/lumini/earth_surface_gravity.lumini`.
 
+
+## Gaia Commons — first executable ecological micro-model
+
+A small Python prototype now connects the existing LUMINI formula compiler to a versioned JSON result and a standalone browser canvas. It is a dryland-biocrust learning model, not a calibrated forecast or complete biosphere simulator.
+
+- [Gaia Commons specification, ecology research and architecture](docs/PLANETARY_HEALTH_DASHBOARD_GAIA_V0_1.md)
+- [Python model package](gaia_microcosm/README.md)
+- [Run instructions](examples/gaia/README.md)
+- [Versioned run schema](matrixgame-protocol/gaia-microcosm-run.schema.json)
+- [Browser Infinite Canvas viewer](web/gaia-canvas/index.html)
+
+Quick start:
+```bash
+python -m pip install -e .
+python -m lumini_compiler check examples/gaia/biocrust_parameters.lumini
+python -m gaia_microcosm --days 28 --seed 42 --lumini-parameters examples/gaia/biocrust_parameters.lumini --output build/gaia/biocrust_run.json
+pytest -q tests/test_gaia_microcosm.py
+```
+
+Open `web/gaia-canvas/index.html`, choose **JSON-Lauf laden**, and load the generated run file. Google Colab is optional; the same source remains in GitHub.
+
+
+### Gaia Spatial World Lab — 2D ecosystem evolution
+
+The spatial prototype adds a synthetic 2D habitat mosaic with local surface-water transport, infiltration, evaporation, transpiration, vegetation/fungal/decomposer carbon pools, a nutrient-availability proxy and a local drought-adaptation allele-frequency field. It produces baseline, drought and wetter scenario runs from the same initial grid. Water and carbon budgets are checked for every run.
+
+- [Spatial World Lab guide](web/gaia-canvas/README.md)
+- [Browser viewer](web/gaia-canvas/world.html)
+- [Spatial model and CLI](gaia_microcosm/spatial.py)
+
+Generate a bundle and load it with the viewer:
+```bash
+gaia-world --width 36 --height 24 --days 32 --seed 42 --output build/gaia/spatial_world.json
+```
+
+Open `web/gaia-canvas/world.html` through a local static server, or use the self-contained HTML demo package when opening a file directly. The NASA MODIS reference image and user-added photos are separate from the synthetic model grid; they are not silently treated as calibration data.
+
+
+
 ## LUMINI Idea Inbox, compiler filters and multilingual interoperability — 11 November 2026
 
 A specification for preserving raw ideas, tracing transparent compiler filters, separating evidence from models and hypotheses, proposing causal graphs, routing ideas into quests or code modules, and translating a shared semantic model into multiple natural languages and programming targets. Includes multi-LLM proposal/review roles, privacy and provenance rules, and a staged Java MVP. This is a design, not an implemented compiler.

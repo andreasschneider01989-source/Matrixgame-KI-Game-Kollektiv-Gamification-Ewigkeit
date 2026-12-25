@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/main/matrixgame-protocol/gaia-microcosm-run.schema.json",
+  "title": "Matrixgame Gaia Microcosm Run 0.1.0",
+  "description": "Versioned JSON contract for Python Gaia micro-model output and future Java/browser adapters.",
+  "type": "object",
+  "required": ["schema_id", "schema_version", "meta", "parameters", "snapshots", "validation"],
+  "properties": {
+    "schema_id": {"const": "matrixgame.gaia_microcosm.run"},
+    "schema_version": {"const": "0.1.0"},
+    "meta": {
+      "type": "object",
+      "required": ["run_id", "model_id", "model_version", "epistemic_status", "implementation_status", "seed", "days", "units", "scientific_validation", "field_validation"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "model_id": {"type": "string"},
+        "model_version": {"type": "string"},
+        "epistemic_status": {"enum": ["FACT", "MODEL", "HYPOTHESIS", "OPEN", "FICTION"]},
+        "implementation_status": {"type": "string"},
+        "scientific_validation": {"enum": ["NOT_PERFORMED", "REVIEW_REQUIRED", "PASS", "FAIL"]},
+        "field_validation": {"enum": ["NOT_PERFORMED", "REVIEW_REQUIRED", "PASS", "FAIL"]},
+        "seed": {"type": "integer", "minimum": 0},
+        "days": {"type": "integer", "minimum": 1, "maximum": 3650},
+        "biome_scenario": {"type": "string"},
+        "units": {"type": "object"},
+        "note": {"type": "string"}
+      }
+    },
+    "parameters": {"type": "object", "additionalProperties": {"type": "number"}},
+    "snapshots": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["tick", "water_mm", "cyanobacteria_biomass_c_g_m2", "fungal_biomass_c_g_m2", "eps_carbon_g_m2", "detritus_carbon_g_m2", "total_carbon_g_m2", "moisture_fraction", "fluxes", "checks"],
+        "properties": {
+          "tick": {"type": "integer", "minimum": 0},
+          "water_mm": {"type": "number", "minimum": 0},
+          "cyanobacteria_biomass_c_g_m2": {"type": "number", "minimum": 0},
+          "fungal_biomass_c_g_m2": {"type": "number", "minimum": 0},
+          "eps_carbon_g_m2": {"type": "number", "minimum": 0},
+          "detritus_carbon_g_m2": {"type": "number", "minimum": 0},
+          "total_carbon_g_m2": {"type": "number", "minimum": 0},
+          "moisture_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+          "fluxes": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+          "checks": {"type": "object", "properties": {"water_balance_residual_mm": {"type": "number"}, "carbon_balance_residual_g_m2": {"type": "number"}}}
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["mass_balance", "max_abs_water_balance_residual_mm", "max_abs_carbon_balance_residual_g_m2", "empirical_validation"],
+      "properties": {
+        "mass_balance": {"enum": ["PASS", "FAIL"]},
+        "max_abs_water_balance_residual_mm": {"type": "number", "minimum": 0},
+        "max_abs_carbon_balance_residual_g_m2": {"type": "number", "minimum": 0},
+        "empirical_validation": {"enum": ["NOT_PERFORMED", "REVIEW_REQUIRED", "PASS", "FAIL"]}
+      }
+    }
+  }
+}
