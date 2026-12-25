@@ -46,6 +46,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
 - [Consciousness simulator review and plan](CONSCIOUSNESS_SIMULATOR_V014_REVIEW_AND_V015_PLAN.md) — Review und Vorschläge, nicht automatisch implementiert.
 
+## Morse, Codierung und Signalbäume
+
+- [Morse-Training: Highscore-Protokoll 25.12.2026](highscores/MORSE_TRAINING_2026-12-25.md) — 83 Ereignisse, drei rekonstruierte Läufe, 81 korrekte Antworten und ein sichtbarer Höchststand von 58 Punkten; JSON, Schema und Validator.
+
 ## Mathematik-Training und Highscores
 
 - [Mathematik-Highscores: Mixed Multiplikation und Basen](highscores/MATHEMATICS_MIXED_MULTIPLICATION_BASES_2026-12-25.md) — vollständiger Lauf vom 25.12.2026 mit 37/37 korrekten Multiplikationen, 36 separaten Basiswechsel-Prompts, Score-Verlauf und Datenqualitätsregeln.
