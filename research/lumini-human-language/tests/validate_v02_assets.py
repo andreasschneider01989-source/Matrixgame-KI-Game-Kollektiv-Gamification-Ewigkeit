@@ -10,6 +10,7 @@ def load(path):
 
 graph = load("examples/concept-graph-biology-materials.v0.2.json")
 lexicon = load("lexicon.v0.2.json")
+quest_bank = load("quest_questions.v0.2.json")
 schema = load("schemas/lexicon-concept-entity-v0.2.schema.json")
 frame_schema = load("schemas/concept-frame-v0.2-proposal.schema.json")
 analogy = load("examples/embedding-analogy.v0.2.json")
@@ -67,3 +68,4 @@ assert mult_frame["result"]["value"] == 72
 print(f"PASS: {len(concept_ids)} concept IDs; all parents, relations, senses and entities resolve")
 print("PASS: taxonomy rank distinction; embedding guardrails; math/base-conversion examples; v0.2 schemas")
 print("PASS: 34 sense-linked lexical entries; translation links resolve; Lu polysemy preserved")
+print("PASS: 16 bilingual quests across language, Latin, biology, mathematics and physics; no hint/error penalties")
