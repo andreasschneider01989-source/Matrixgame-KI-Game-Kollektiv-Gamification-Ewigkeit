@@ -1,6 +1,6 @@
 # Matrixgame Development Orchestration & Continuity
 
-**Living document · Version 1.0 · Updated 2026-12-03**  
+**Living document · Version 1.0 · Updated 2026-12-19**  
 **Purpose:** durable hand-off and execution map for human contributors and AI coding agents working on Matrixgame, Collective AI Games, Infinity Canvas and reusable simulation modules.
 
 This file is the repository's operational source of truth for the next development sequence. It is not a claim that planned modules are implemented. Always verify current GitHub issue, PR and CI state before acting.
@@ -170,3 +170,41 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+
+### 2026-12-19 — User-authorized isolated Farm Patch reference slice
+
+- The user explicitly requested the first reproducible regenerative-farm simulation. To avoid disturbing the existing P0/P1 stack, the work is isolated on `feature/evolution-lab-farm-patch-v0-1-2026-12-19`; no parent PR branch, default-branch file or merge state was changed.
+- Added a one-season, one-patch model in Python and a matching Java 11 implementation. Both consume the same synthetic CSV scenario with three management plans.
+- The model reports root-zone water, mineral N, available P, soil organic carbon, runoff, drainage, ET, biomass/harvest/residues, nutrient uptake/leaching and four balance residuals.
+- Added Python edge/balance tests, an executable dependency-free Java check runner, Java reference output, Python output, and a RunManifest JSON file.
+- Local validation: `python -m pytest -q` on the isolated prototype reported **9 passed**; Java sources compiled with `javac --release 11`; the Java runner checked all three scenario rows and all four balance residuals; Python and Java outputs matched to the test tolerance.
+- Scientific boundary: every input coefficient is labelled synthetic and uncalibrated. Harvest is dry biomass, not grain yield. Biological N fixation is represented as an explicit net-input proxy; leaching and decomposition are simplified. Zero mass-balance residuals establish bookkeeping consistency only, not predictive validity.
+- The existing PR chain #168–#177 remains open and untouched; the manual Infinity Canvas smoke test is still outstanding. This prototype is not yet integrated with Causal State Engine, WorldSnapshot or Infinity Canvas.
+- Next evidence step: replace the synthetic inputs with a sourced local weather series and a documented soil profile, then introduce within-season time steps and sensitivity/uncertainty analysis before adding Canvas presentation.
+
+
+- Opened draft [PR #275 — Reproducible Farm Patch v0.1](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/275), 14 changed files. Live metadata confirms it is open/draft and mergeable against main; no Actions run or combined status was returned at the time of this check. Do not merge until review, CI policy and the existing P0/P1 sequencing are deliberately reconciled.
+
+
+### 2026-12-19 — Evidence-to-Simulation and Input–Operation–Output contract
+
+- Extended the isolated Farm Patch branch with an ERA5 daily snapshot for Darmstadt and Frankfurt, a source registry, metadata manifest and validated weather normalizer. The committed values are gridded reanalysis, not direct DWD station observations; the DWD station ZIP payload remains pending ingestion.
+- Added [Input–Operation–Output Architecture v0.1](INPUT_OPERATION_OUTPUT_ARCHITECTURE_V01_2026-12-19.md), the JSON Schema `matrixgame-protocol/iop-run.schema.json`, an example run and tested Python primitives in `matrixgame_science/iop.py`.
+- The IOO input vector keeps environmental, satellite, field, knowledge, human-report and user-feedback streams distinct. Unit, time, spatial support, provenance, privacy and rights metadata are first-class fields.
+- The operation layer has explicit quality gates, alignment, fusion, model/evaluation and decision stages. Pareto review supports mixed maximize/minimize objectives and constraints but does not choose a winner automatically.
+- Outcome evaluation has bias, MAE and RMSE helpers. Operation updates remain versioned proposals that must pass benchmarks and human review; no silent self-modification or hidden telemetry is introduced.
+- The user framing of external data as an extension of natural perception is preserved as the design impulse. Human perception and preferences are useful inputs but do not become sensor facts.
+- The existing P0/P1 PR ancestry and manual Infinity Canvas smoke-test priorities remain unchanged. The IOO contract is additive and isolated in PR #275; it is not yet a deployed service or integrated Canvas UI.
+- CI on the latest implementation head must pass before this slice is reported as tested. Continue first with DWD daily observations versus ERA5, then one measured soil profile and one scoped satellite layer.
+
+
+### 2026-12-19 — Satellite catalogue input and IOO perception extension
+
+- Added `matrixgame_science/satellite_catalog.py` and focused tests to query the allow-listed Copernicus Data Space STAC v1 catalogue, validate Sentinel-2 L2A metadata, retain acquisition time/cloud percentage/product URL and validate pagination links.
+- Captured a Darmstadt test-area scene index: 56 Sentinel-2 L2A catalogue records for 1 Apr–30 Sep 2025, 14 with tile-level cloud cover <=20%; verified one scene's red/NIR 10-metre bands and 20-metre SCL metadata. No raster pixels or NDVI values were ingested.
+- Registered NASA SMAP L3 daily surface-soil-moisture retrievals and SMAP L4 surface/root-zone analysis as different evidence classes; neither is yet ingested. L4 is a data-assimilation/model product, not a direct observation.
+- Updated the IOO example with a satellite catalogue signal while retaining the calibration gate as blocked. External observations, model estimates, simulations, human reports and user feedback remain separate signal types.
+- CI discovered two integration defects after the first IOO/satellite pass: the Python sparse checkout omitted `matrixgame-protocol/`, and one test expected the wrong allow-list error wording. These were corrected; rerun the complete Python Actions suite on the current head before reporting validation complete.
+- The Sentinel fetch script's output newline handling was corrected. Its catalogue refresh is metadata-only; image-band access remains OIDC-authenticated and is a later task.
+- Next: confirm green CI, then ingest DWD historical station observations and one appropriately located measured HLNUG/LUCAS soil profile; after that, retrieve one Sentinel raster with authorized access, apply SCL masks and derive field-polygon reflectance/NDVI.

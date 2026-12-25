@@ -1,0 +1,487 @@
+{
+  "schema_version": "matrixgame.sentinel-scene-index.v0.1",
+  "retrieved_at": "2026-12-19T07:15:00+01:00",
+  "provider": "Copernicus Data Space Ecosystem",
+  "collection_id": "sentinel-2-l2a",
+  "evidence_class": "satellite_product_catalogue_metadata",
+  "catalogue_api": "https://stac.dataspace.copernicus.eu/v1/",
+  "search_endpoint": "https://stac.dataspace.copernicus.eu/v1/search",
+  "query": {
+    "bbox_wgs84": [
+      8.66,
+      49.87,
+      8.7,
+      49.9
+    ],
+    "datetime": "2025-04-01T00:00:00Z/2025-09-30T23:59:59Z",
+    "limit": 100,
+    "requested_fields": [
+      "id",
+      "properties.datetime",
+      "properties.eo:cloud_cover",
+      "properties.platform"
+    ],
+    "query_url": "https://stac.dataspace.copernicus.eu/v1/search?collections=sentinel-2-l2a&bbox=8.66%2C49.87%2C8.70%2C49.90&datetime=2025-04-01T00%3A00%3A00Z%2F2025-09-30T23%3A59%3A59Z&limit=100&fields=id%2Cproperties.datetime%2Cproperties.eo%3Acloud_cover%2Cproperties.platform",
+    "next_page_available": false
+  },
+  "matching_scene_count": 56,
+  "scene_count_cloud_cover_le_20pct": 14,
+  "scenes": [
+    {
+      "scene_id": "S2B_MSIL2A_20250930T102739_N0511_R108_T32UMA_20250930T142814",
+      "acquired_at": "2025-09-30T10:27:39.024000Z",
+      "cloud_cover_pct": 75.98,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250930T102739_N0511_R108_T32UMA_20250930T142814"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250927T103041_N0511_R108_T32UMA_20250927T154914",
+      "acquired_at": "2025-09-27T10:30:41.024000Z",
+      "cloud_cover_pct": 95.56,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250927T103041_N0511_R108_T32UMA_20250927T154914"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250925T102811_N0511_R108_T32UMA_20250925T154059",
+      "acquired_at": "2025-09-25T10:28:11.025000Z",
+      "cloud_cover_pct": 99.99,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250925T102811_N0511_R108_T32UMA_20250925T154059"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250920T102619_N0511_R108_T32UMA_20250920T142941",
+      "acquired_at": "2025-09-20T10:26:19.024000Z",
+      "cloud_cover_pct": 9.897862,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250920T102619_N0511_R108_T32UMA_20250920T142941"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250917T102711_N0511_R108_T32UMA_20250917T143314",
+      "acquired_at": "2025-09-17T10:27:11.024000Z",
+      "cloud_cover_pct": 87.258542,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250917T102711_N0511_R108_T32UMA_20250917T143314"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250915T103041_N0511_R108_T32UMA_20250915T174614",
+      "acquired_at": "2025-09-15T10:30:41.025000Z",
+      "cloud_cover_pct": 46.021554,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250915T103041_N0511_R108_T32UMA_20250915T174614"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250910T102559_N0511_R108_T32UMA_20250910T130748",
+      "acquired_at": "2025-09-10T10:25:59.024000Z",
+      "cloud_cover_pct": 100,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250910T102559_N0511_R108_T32UMA_20250910T130748"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250907T103031_N0511_R108_T32UMA_20250907T142815",
+      "acquired_at": "2025-09-07T10:30:31.024000Z",
+      "cloud_cover_pct": 65.47035,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250907T103031_N0511_R108_T32UMA_20250907T142815"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250905T103041_N0511_R108_T32UMA_20250905T160713",
+      "acquired_at": "2025-09-05T10:30:41.025000Z",
+      "cloud_cover_pct": 66.544533,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250905T103041_N0511_R108_T32UMA_20250905T160713"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250831T102559_N0511_R108_T32UMA_20250831T143825",
+      "acquired_at": "2025-08-31T10:25:59.024000Z",
+      "cloud_cover_pct": 73.338789,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250831T102559_N0511_R108_T32UMA_20250831T143825"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250828T102701_N0511_R108_T32UMA_20250828T125119",
+      "acquired_at": "2025-08-28T10:27:01.024000Z",
+      "cloud_cover_pct": 99.902612,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250828T102701_N0511_R108_T32UMA_20250828T125119"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250826T103051_N0511_R108_T32UMA_20250827T091516",
+      "acquired_at": "2025-08-26T10:30:51.025000Z",
+      "cloud_cover_pct": 36.720774,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250826T103051_N0511_R108_T32UMA_20250827T091516"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250821T102559_N0511_R108_T32UMA_20250821T125116",
+      "acquired_at": "2025-08-21T10:25:59.025000Z",
+      "cloud_cover_pct": 47.986186,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250821T102559_N0511_R108_T32UMA_20250821T125116"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250818T103041_N0511_R108_T32UMA_20250818T143613",
+      "acquired_at": "2025-08-18T10:30:41.024000Z",
+      "cloud_cover_pct": 1.23985,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250818T103041_N0511_R108_T32UMA_20250818T143613"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250816T103041_N0511_R108_T32UMA_20250816T161514",
+      "acquired_at": "2025-08-16T10:30:41.025000Z",
+      "cloud_cover_pct": 45.415685,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250816T103041_N0511_R108_T32UMA_20250816T161514"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147",
+      "acquired_at": "2025-08-11T10:25:59.024Z",
+      "cloud_cover_pct": 0.004353,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250808T102701_N0511_R108_T32UMA_20250808T123121",
+      "acquired_at": "2025-08-08T10:27:01.024Z",
+      "cloud_cover_pct": 34.903461,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250808T102701_N0511_R108_T32UMA_20250808T123121"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250806T102621_N0511_R108_T32UMA_20250806T144014",
+      "acquired_at": "2025-08-06T10:26:21.025Z",
+      "cloud_cover_pct": 75.207156,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250806T102621_N0511_R108_T32UMA_20250806T144014"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250801T102559_N0511_R108_T32UMA_20250801T143305",
+      "acquired_at": "2025-08-01T10:25:59.032Z",
+      "cloud_cover_pct": 66.196489,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250801T102559_N0511_R108_T32UMA_20250801T143305"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250729T103041_N0511_R108_T32UMA_20250729T142318",
+      "acquired_at": "2025-07-29T10:30:41.024Z",
+      "cloud_cover_pct": 67.233193,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250729T103041_N0511_R108_T32UMA_20250729T142318"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250727T103051_N0511_R108_T32UMA_20250727T145615",
+      "acquired_at": "2025-07-27T10:30:51.024Z",
+      "cloud_cover_pct": 91.283876,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250727T103051_N0511_R108_T32UMA_20250727T145615"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250722T102559_N0511_R108_T32UMA_20250722T143017",
+      "acquired_at": "2025-07-22T10:25:59.024Z",
+      "cloud_cover_pct": 52.905494,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250722T102559_N0511_R108_T32UMA_20250722T143017"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250719T102701_N0511_R108_T32UMA_20250719T161513",
+      "acquired_at": "2025-07-19T10:27:01.024Z",
+      "cloud_cover_pct": 51.71681,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250719T102701_N0511_R108_T32UMA_20250719T161513"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250717T103051_N0511_R108_T32UMA_20250717T155618",
+      "acquired_at": "2025-07-17T10:30:51.025Z",
+      "cloud_cover_pct": 52.087927,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250717T103051_N0511_R108_T32UMA_20250717T155618"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250712T102559_N0511_R108_T32UMA_20250712T130944",
+      "acquired_at": "2025-07-12T10:25:59.024Z",
+      "cloud_cover_pct": 88.825887,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250712T102559_N0511_R108_T32UMA_20250712T130944"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250709T103041_N0511_R108_T32UMA_20250709T173113",
+      "acquired_at": "2025-07-09T10:30:41.024Z",
+      "cloud_cover_pct": 94.206434,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250709T103041_N0511_R108_T32UMA_20250709T173113"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250707T103051_N0511_R108_T32UMA_20250707T154215",
+      "acquired_at": "2025-07-07T10:30:51.025Z",
+      "cloud_cover_pct": 98.973489,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250707T103051_N0511_R108_T32UMA_20250707T154215"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250702T102559_N0511_R108_T32UMA_20250702T124602",
+      "acquired_at": "2025-07-02T10:25:59.024Z",
+      "cloud_cover_pct": 4.397679,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250702T102559_N0511_R108_T32UMA_20250702T124602"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250629T102701_N0511_R108_T32UMA_20250629T143707",
+      "acquired_at": "2025-06-29T10:27:01.024Z",
+      "cloud_cover_pct": 2.567181,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250629T102701_N0511_R108_T32UMA_20250629T143707"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250627T103041_N0511_R108_T32UMA_20250627T155455",
+      "acquired_at": "2025-06-27T10:30:41.025Z",
+      "cloud_cover_pct": 99.041873,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250627T103041_N0511_R108_T32UMA_20250627T155455"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250622T102559_N0511_R108_T32UMA_20250622T124912",
+      "acquired_at": "2025-06-22T10:25:59.024Z",
+      "cloud_cover_pct": 28.713861,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250622T102559_N0511_R108_T32UMA_20250622T124912"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250619T103041_N0511_R108_T32UMA_20250619T160201",
+      "acquired_at": "2025-06-19T10:30:41.024Z",
+      "cloud_cover_pct": 2.208961,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250619T103041_N0511_R108_T32UMA_20250619T160201"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250617T102621_N0511_R108_T32UMA_20250617T142916",
+      "acquired_at": "2025-06-17T10:26:21.025Z",
+      "cloud_cover_pct": 26.331013,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250617T102621_N0511_R108_T32UMA_20250617T142916"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250612T102559_N0511_R108_T32UMA_20250612T131505",
+      "acquired_at": "2025-06-12T10:25:59.024Z",
+      "cloud_cover_pct": 11.620738,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250612T102559_N0511_R108_T32UMA_20250612T131505"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250609T102701_N0511_R108_T32UMA_20250609T123015",
+      "acquired_at": "2025-06-09T10:27:01.024Z",
+      "cloud_cover_pct": 59.950662,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250609T102701_N0511_R108_T32UMA_20250609T123015"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250607T102621_N0511_R108_T32UMA_20250607T161214",
+      "acquired_at": "2025-06-07T10:26:21.025Z",
+      "cloud_cover_pct": 81.274515,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250607T102621_N0511_R108_T32UMA_20250607T161214"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250602T102559_N0511_R108_T32UMA_20250602T124635",
+      "acquired_at": "2025-06-02T10:25:59.024Z",
+      "cloud_cover_pct": 99.827468,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250602T102559_N0511_R108_T32UMA_20250602T124635"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250530T103041_N0511_R108_T32UMA_20250530T142711",
+      "acquired_at": "2025-05-30T10:30:41.024Z",
+      "cloud_cover_pct": 48.560336,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250530T103041_N0511_R108_T32UMA_20250530T142711"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250528T102621_N0511_R108_T32UMA_20250528T143128",
+      "acquired_at": "2025-05-28T10:26:21.025Z",
+      "cloud_cover_pct": 97.970849,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250528T102621_N0511_R108_T32UMA_20250528T143128"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250523T102559_N0511_R108_T32UMA_20250523T131911",
+      "acquired_at": "2025-05-23T10:25:59.024Z",
+      "cloud_cover_pct": 66.550076,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250523T102559_N0511_R108_T32UMA_20250523T131911"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250520T102701_N0511_R108_T32UMA_20250520T161912",
+      "acquired_at": "2025-05-20T10:27:01.024Z",
+      "cloud_cover_pct": 13.799004,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250520T102701_N0511_R108_T32UMA_20250520T161912"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250520T102701_N0511_R108_T32UMA_20250520T142814",
+      "acquired_at": "2025-05-20T10:27:01.024Z",
+      "cloud_cover_pct": 37.974361,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250520T102701_N0511_R108_T32UMA_20250520T142814"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250518T102621_N0511_R108_T32UMA_20250518T142556",
+      "acquired_at": "2025-05-18T10:26:21.025Z",
+      "cloud_cover_pct": 71.198452,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250518T102621_N0511_R108_T32UMA_20250518T142556"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250513T102559_N0511_R108_T32UMA_20250513T132211",
+      "acquired_at": "2025-05-13T10:25:59.024Z",
+      "cloud_cover_pct": 1.331499,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250513T102559_N0511_R108_T32UMA_20250513T132211"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250510T103031_N0511_R108_T32UMA_20250510T122916",
+      "acquired_at": "2025-05-10T10:30:31.024Z",
+      "cloud_cover_pct": 0.009177,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250510T103031_N0511_R108_T32UMA_20250510T122916"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250508T102621_N0511_R108_T32UMA_20250508T155603",
+      "acquired_at": "2025-05-08T10:26:21.025Z",
+      "cloud_cover_pct": 31.122923,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250508T102621_N0511_R108_T32UMA_20250508T155603"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250503T102559_N0511_R108_T32UMA_20250503T132157",
+      "acquired_at": "2025-05-03T10:25:59.024Z",
+      "cloud_cover_pct": 87.129825,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250503T102559_N0511_R108_T32UMA_20250503T132157"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250430T102701_N0511_R108_T32UMA_20250430T190517",
+      "acquired_at": "2025-04-30T10:27:01.024Z",
+      "cloud_cover_pct": 6.72745,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250430T102701_N0511_R108_T32UMA_20250430T190517"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250428T103051_N0511_R108_T32UMA_20250428T160914",
+      "acquired_at": "2025-04-28T10:30:51.024Z",
+      "cloud_cover_pct": 7.450188,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250428T103051_N0511_R108_T32UMA_20250428T160914"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250423T102559_N0511_R108_T32UMA_20250423T124710",
+      "acquired_at": "2025-04-23T10:25:59.024Z",
+      "cloud_cover_pct": 72.703379,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250423T102559_N0511_R108_T32UMA_20250423T124710"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250420T103041_N0511_R108_T32UMA_20250420T202912",
+      "acquired_at": "2025-04-20T10:30:41.024Z",
+      "cloud_cover_pct": 14.533648,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250420T103041_N0511_R108_T32UMA_20250420T202912"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250418T103041_N0511_R108_T32UMA_20250418T160655",
+      "acquired_at": "2025-04-18T10:30:41.025Z",
+      "cloud_cover_pct": 99.859512,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250418T103041_N0511_R108_T32UMA_20250418T160655"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250413T102559_N0511_R108_T32UMA_20250413T124909",
+      "acquired_at": "2025-04-13T10:25:59.024Z",
+      "cloud_cover_pct": 98.288065,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250413T102559_N0511_R108_T32UMA_20250413T124909"
+    },
+    {
+      "scene_id": "S2A_MSIL2A_20250410T102701_N0511_R108_T32UMA_20250410T192914",
+      "acquired_at": "2025-04-10T10:27:01.024Z",
+      "cloud_cover_pct": 99.97164,
+      "platform": "sentinel-2a",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250410T102701_N0511_R108_T32UMA_20250410T192914"
+    },
+    {
+      "scene_id": "S2C_MSIL2A_20250408T103051_N0511_R108_T32UMA_20250408T161415",
+      "acquired_at": "2025-04-08T10:30:51.025Z",
+      "cloud_cover_pct": 34.04133,
+      "platform": "sentinel-2c",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2C_MSIL2A_20250408T103051_N0511_R108_T32UMA_20250408T161415"
+    },
+    {
+      "scene_id": "S2B_MSIL2A_20250403T102559_N0511_R108_T32UMA_20250403T132133",
+      "acquired_at": "2025-04-03T10:25:59.024Z",
+      "cloud_cover_pct": 6.690095,
+      "platform": "sentinel-2b",
+      "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250403T102559_N0511_R108_T32UMA_20250403T132133"
+    }
+  ],
+  "example_scene": {
+    "scene_id": "S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147",
+    "acquired_at": "2025-08-11T10:25:59.024Z",
+    "cloud_cover_pct": 0.004353,
+    "product_metadata_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20250811T102559_N0511_R108_T32UMA_20250811T131147",
+    "assets": [
+      {
+        "asset": "B04_10m",
+        "title": "Red (band 4) - 10m",
+        "ground_sample_distance_m": 10,
+        "media_type": "image/jp2",
+        "roles": [
+          "data",
+          "reflectance",
+          "sampling:original",
+          "gsd:10m"
+        ],
+        "alternate_https_available": true,
+        "https_auth_refs": [
+          "oidc"
+        ]
+      },
+      {
+        "asset": "B08_10m",
+        "title": "NIR 1 (band 8) - 10m",
+        "ground_sample_distance_m": 10,
+        "media_type": "image/jp2",
+        "roles": [
+          "data",
+          "reflectance",
+          "sampling:original",
+          "gsd:10m"
+        ],
+        "alternate_https_available": true,
+        "https_auth_refs": [
+          "oidc"
+        ]
+      },
+      {
+        "asset": "SCL_20m",
+        "title": "Scene classification map (SCL) - 20m",
+        "ground_sample_distance_m": 20,
+        "media_type": "image/jp2",
+        "roles": [
+          "data",
+          "sampling:original",
+          "gsd:20m"
+        ],
+        "alternate_https_available": true,
+        "https_auth_refs": [
+          "oidc"
+        ]
+      }
+    ],
+    "access_note": "Public product and asset metadata were retrieved; the product asset HTTPS alternatives list OIDC authentication. Raster pixels were not downloaded."
+  },
+  "interpretation_limits": [
+    "This is a product-catalogue metadata snapshot, not an extracted satellite pixel time series.",
+    "eo:cloud_cover is a product/tile-level percentage, not a local field-polygon cloud fraction.",
+    "The SCL asset must be used to screen local clouds, shadows, snow and invalid pixels before calculating indices.",
+    "Surface reflectance and NDVI are not direct measurements of crop yield, biomass or soil moisture.",
+    "A field boundary and pixel-footprint aggregation rule are needed before field-level linkage."
+  ],
+  "licence_reference": "https://documentation.dataspace.copernicus.eu/General/TermsAndConditions.html"
+}

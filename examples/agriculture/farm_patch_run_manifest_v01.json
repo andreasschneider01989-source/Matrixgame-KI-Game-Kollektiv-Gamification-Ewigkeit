@@ -1,0 +1,34 @@
+{
+  "schema_version": "matrixgame.run-manifest.farm-patch.v0.1",
+  "run_id": "farm-patch-synthetic-v01-seedless",
+  "scenario_id": "farm-patch-season-001",
+  "source_status": "SYNTHETIC_ILLUSTRATIVE_NOT_CALIBRATED",
+  "model": "FarmPatchModel v0.1 seasonal aggregate",
+  "model_status": "EXPLORATORY_MODEL_NOT_CALIBRATED",
+  "randomness": "none; deterministic; no random seed required",
+  "input_file": "farm_patch_synthetic_v01.csv",
+  "output_file": "farm_patch_results_v01.csv",
+  "management_plans": [
+    "baseline",
+    "soil_cover_reduced_disturbance",
+    "diversified_legume_rotation"
+  ],
+  "objective_directions": {
+    "maximize": [
+      "harvestable_biomass_kg_dm_ha",
+      "soil_carbon_change_kg_c_ha"
+    ],
+    "minimize": [
+      "n_leached_kg_ha",
+      "p_leached_kg_ha",
+      "runoff_mm"
+    ]
+  },
+  "limitations": [
+    "one aggregated season; no within-season weather sequence",
+    "no spatial heterogeneity, crop phenology, roots, pests or microbial guilds",
+    "net biological nitrogen input is an explicit pool-level proxy",
+    "leaching and carbon decomposition coefficients are synthetic and uncalibrated",
+    "harvestable biomass is dry matter, not grain yield or nutrition"
+  ]
+}
