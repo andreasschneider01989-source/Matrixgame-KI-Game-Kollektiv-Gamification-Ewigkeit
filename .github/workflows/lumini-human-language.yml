@@ -41,3 +41,5 @@ jobs:
         run: python research/lumini-human-language/tests/validate_assets.py
       - name: Validate concept graph and cross-domain examples
         run: python research/lumini-human-language/tests/validate_v02_assets.py
+      - name: Validate IntentFrame examples and safety invariants
+        run: python research/lumini-human-language/tests/validate_intent_frames.py
