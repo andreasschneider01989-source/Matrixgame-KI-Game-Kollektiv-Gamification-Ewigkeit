@@ -1,0 +1,50 @@
+{
+  "module_id": "matrixgame.earth.atmosphere.surface-energy",
+  "module_version": "0.1.0",
+  "manifest_format_version": 1,
+  "title": "Moist air psychrometrics and local surface-energy exchange",
+  "implementation_status": "PROTOTYPE",
+  "epistemic_status": "MODEL",
+  "language": "java",
+  "java_release": 11,
+  "external_dependencies": [],
+  "entrypoints": {
+    "psychrometrics": "de.matrixgame.environment.MoistAir",
+    "surface_state": "de.matrixgame.environment.SurfaceState",
+    "surface_forcing": "de.matrixgame.environment.SurfaceForcing",
+    "surface_step": "de.matrixgame.environment.SurfaceEnergyBalance.advance"
+  },
+  "units": {
+    "temperature": "degC",
+    "pressure": "Pa",
+    "vapour_density": "kg m-3",
+    "specific_humidity": "kg kg-1",
+    "shortwave_and_longwave_flux": "W m-2",
+    "heat_capacity": "J m-2 K-1",
+    "water_storage": "kg m-2",
+    "evaporation_depth_equivalent": "mm"
+  },
+  "equations": [
+    "WMO saturation vapour pressure over water and ice",
+    "Ideal-gas partial-density moist-air mixture",
+    "Bulk-aerodynamic surface evaporation parameterization",
+    "Local explicit surface energy balance"
+  ],
+  "limits": {
+    "surface_time_step_seconds_max": 3600,
+    "water_saturation_temperature_c": [-45, 60],
+    "ice_saturation_temperature_c": [-65, 0],
+    "horizontal_transport": "NOT_IMPLEMENTED",
+    "vertical_convection": "NOT_IMPLEMENTED",
+    "cloud_microphysics": "NOT_IMPLEMENTED",
+    "precipitation": "NOT_IMPLEMENTED",
+    "field_calibration": "NOT_PERFORMED"
+  },
+  "validation": {
+    "test_file": "src/test/java/de/matrixgame/environment/EarthSystemsSelfTest.java",
+    "test_count": 13,
+    "build_script": "scripts/build-earth-systems.sh",
+    "empirical_validation": "NOT_PERFORMED"
+  },
+  "documentation": "docs/EARTH_SURFACE_ATMOSPHERE_ENGINE_2026-12-17.md"
+}

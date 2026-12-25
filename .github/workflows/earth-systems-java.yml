@@ -1,0 +1,44 @@
+name: Earth Systems Java
+
+on:
+  push:
+    branches: ["main", "feat/earth-surface-atmosphere-2026-12-17"]
+    paths:
+      - ".github/workflows/earth-systems-java.yml"
+      - "src/main/java/de/matrixgame/environment/**"
+      - "src/test/java/de/matrixgame/environment/**"
+      - "scripts/build-earth-systems.sh"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/earth-systems-java.yml"
+      - "src/main/java/de/matrixgame/environment/**"
+      - "src/test/java/de/matrixgame/environment/**"
+      - "scripts/build-earth-systems.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out only Earth Systems Java inputs
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/earth-systems-java.yml
+            /src/main/java/de/matrixgame/environment/
+            /src/test/java/de/matrixgame/environment/
+            /scripts/build-earth-systems.sh
+      - name: Set up Java 11
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "11"
+      - name: Build, test and run synthetic demo
+        run: |
+          chmod +x scripts/build-earth-systems.sh
+          ./scripts/build-earth-systems.sh
