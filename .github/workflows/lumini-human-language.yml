@@ -39,3 +39,5 @@ jobs:
           python-version: "3.12"
       - name: Validate experimental language records
         run: python research/lumini-human-language/tests/validate_assets.py
+      - name: Validate concept graph and cross-domain examples
+        run: python research/lumini-human-language/tests/validate_v02_assets.py
