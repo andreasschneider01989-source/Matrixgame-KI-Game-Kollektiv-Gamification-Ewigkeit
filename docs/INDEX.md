@@ -31,6 +31,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Concept Graph and Scientific Nomenclature v0.2](../research/lumini-human-language/docs/CONCEPT_GRAPH_AND_NOMENCLATURE_V0_2.md) — experimentelle Lexikon-/Sense-/Concept-/Entity-Trennung, typisierte Eigenschaften, biologische Taxonomie und Vektoren als nicht-autoritative Ähnlichkeitshilfe.
 - [LUMINI Grammar Refinement v0.2](../research/lumini-human-language/docs/GRAMMAR_REFINEMENT_V0_2.md) — explizite semantische Rollen, Operator-Scope, Ambiguitätsbehandlung, ConceptFrame-Erweiterung und messbarer Flusswiderstand.
 - [LUMINI × Mathematics × Physics × Matrixgame](../research/lumini-human-language/docs/LUMINI_MATH_PHYSICS_MATRIXGAME_BRIDGE.md) — Anschluss an den bestehenden Formelcompiler, SI-Model-IR, Newton-Mechanik, Erhaltungstests und 2D-/3D-Spielprototypen.
+- [LUMINI Lexicon v0.2](../research/lumini-human-language/lexicon.v0.2.json) — mehrsprachige Sense-IDs und kontrollierte DE/EN/LA-Übersetzungskandidaten für die sieben Projektwurzeln.
+- [LUMINI Quests v0.2](../research/lumini-human-language/quest_questions.v0.2.json) — 16 zweisprachige Lernquests zu Sprache, Latein, Biologie, Mathematik und Physik.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
