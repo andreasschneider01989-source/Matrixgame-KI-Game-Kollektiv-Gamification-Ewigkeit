@@ -31,6 +31,7 @@ The inspected Java source uses these thresholds:
 | 2026-12-22 | Morse training — run 2 | **55** | Unerreichbar! (55 correct, 1 subsequent error; 4:36.682) |
 | 2026-12-22 | Morse training — run 3 | **56** | Unerreichbar! (56 correct, 1 subsequent error; 4:02.015) |
 | 2026-12-25 | Java MatheFürLumini — reported run | **56 reported** | Unerreichbar! reported by learner; transcript partial and matching terminal 56-point closure not isolated |
+| 2026-12-25 | Java mixed-maths — Gemini summary only | **38 highest visible** | Secondary summary only; raw Google Doc/console not retrieved |
 
 The September results (34, 44, 53) are preserved from the archived Matrixgame report dated 2026-09-20. Its 53-point result is a historical achievement in **MatheFürLumini3**, not a result from the December games.
 
@@ -150,3 +151,11 @@ The reported task families include powers and roots, fractions, arithmetic, bina
 This Java mathematics result is separate from the Morse-training run that reached 56 points on 2026-12-22. Scores across the two games must not be merged or compared as one leaderboard.
 
 **Verification quest:** capture one uninterrupted Java run from a fresh start through its final summary, record the exact class/build hash and each question/score event, then reconcile the score counter with the running source. Keep the 56-point report visible in the history while its terminal provenance remains open.
+
+### 12a. Separate mixed-maths observation — Gemini summary only
+
+A separate connected Gemini project-chat summary dated 2026-12-25 reports a mixed mathematics run with **38 as the highest displayed score**, **37/37 multiplication items** and **36 base-conversion items**; it also mentions eight downward score changes in the display.
+
+The original Google Doc and raw console transcript were not directly readable through the browser integration in this session. This record therefore uses `highest_visible_score_points=38`, `completion_status=partial_transcript`, `terminal_rating_basis=not_observed` and `source_match_confidence=secondary_summary_only`. The 37/37 item count is reported by the summary, not independently recalculated from raw lines.
+
+Keep this observation separate from the Qwen user-reported 56-point Java maths claim and from the Morse 56-point run. The available evidence does not establish that these are the same build, session or scoring system.
