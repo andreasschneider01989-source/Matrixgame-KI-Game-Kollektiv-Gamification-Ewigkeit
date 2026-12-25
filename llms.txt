@@ -59,3 +59,5 @@ For integrations, adapters, recovery, browser/Google Workspace/Notion/GitHub bou
 - `research/lumini-human-language/examples/signal-frame-meeting.v0.1.json`
 
 Reuse `matrixgame-protocol/research-signal.schema.json` for source discovery. SignalFrame records raw observations; ConceptFrame records meaning; IntentFrame records a requested operation. Do not equate transcript speaker labels with verified identity or emotion interpretations with facts. Use read-only, least-privilege access by default; human approval is required for public or consequential writes. Do not export private transcripts, calendar entries or personal data into public artifacts.
+
+For historical LUMINI source provenance, epoch progression, axiom-version differences and source access limits, read `research/lumini-human-language/docs/HISTORICAL_LUMINI_SOURCE_SYNTHESIS_2026-12-25.md`. It distinguishes full/partial/heading-only/inaccessible sources and records ideas as historical proposals rather than canonical facts.
