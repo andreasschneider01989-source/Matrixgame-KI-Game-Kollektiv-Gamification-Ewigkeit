@@ -60,6 +60,29 @@ def main() -> None:
         assert item["xp"] >= 0
         assert item["success_criteria"]
 
+    cross_game = load_json(ROOT / "examples" / "cross-game-transfer-quests.v0.1.json")
+    cross_quests = cross_game["quests"]
+    cross_ids = [item["id"] for item in cross_quests]
+    assert len(cross_ids) == len(set(cross_ids))
+    assert len(cross_quests) >= 8
+    assert cross_game["status"] == "PROPOSED"
+    scoring = cross_game["scoring_policy"]
+    assert scoring["hint_penalty"] == 0
+    assert scoring["incorrect_attempt_penalty"] == 0
+    assert scoring["speed_bonus"] is False
+    for item in cross_quests:
+        assert item["prompt_de"] and item["prompt_en"]
+        assert item["status"] == "PROPOSED"
+        assert item["domains"]
+        assert item["success"]
+        assert item["transfer"]
+    expected_concepts = {
+        "graph_connectivity", "search_and_planning", "constraint_satisfaction",
+        "conservation_laws", "feedback_control", "evidence_and_uncertainty",
+        "resource_loops", "explanation_and_calibration",
+    }
+    assert {item["concept"] for item in cross_quests} == expected_concepts
+
     sql = (ROOT / "sql" / "matrixgame_knowledge_projection.v0.1.sql").read_text(encoding="utf-8")
     sql_upper = re.sub(r"\s+", " ", sql.upper())
     required_tables = [
