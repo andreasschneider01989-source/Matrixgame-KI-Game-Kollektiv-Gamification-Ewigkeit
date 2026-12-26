@@ -15,7 +15,7 @@ Open `synapse_signal_lab_v0_1.html` in a current desktop browser. It has no buil
 1. **Signalwege:** schematic pathways for baseline synaptic transmission, methylphenidate, amphetamine, bupropion and risperidone.
 2. **Molecule cards:** neutral parent-compound formulas, salt-form caveats, selected mechanism notes and non-exhaustive safety/interactions.
 3. **Learning quest NQ-01:** four fixed knowledge-check questions with explanations and voluntary scoring.
-4. **Transcript → Model IR:** local text segmentation, heuristic node-type suggestions, manual evidence-status review, explicit approval flags, and JSON export.
+4. **Transcript → Model IR:** local text segmentation, source URL and per-segment timestamp fields, heuristic node-type suggestions, separate claim-verification and rendering-approval flags, and JSON export.
 
 ## Scientific and safety boundary
 
@@ -36,6 +36,8 @@ Open `synapse_signal_lab_v0_1.html` in a current desktop browser. It has no buil
 - `executable: false`
 - `claimsVerified: false`
 - `approvedForRendering: false` until manually checked
+- `sourceUrl` plus optional per-segment `sourceTimestamp` preserve traceability
+- `claimsVerified` is a separate manual review state; changing `evidenceStatus` alone does not verify a claim
 
 Future adapters may compile reviewed nodes to a read-only knowledge graph, quest, diagram or simulation input. The renderer must remain separate from the canonical model and must not perform clinical or external actions.
 
