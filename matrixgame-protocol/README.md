@@ -8,6 +8,8 @@ This folder contains the first portable interface for Matrixgame and Collective 
 - `game-state.schema.json` – JSON Schema contract for shared game state.
 - `game-state.example.json` – example state that clients and AI agents can load.
 - `engine.js` – deterministic JavaScript functions for validating state, calculating a transparent game indicator, and applying basic state changes.
+- `simulation-bridge.schema.json` – portable WorldSnapshot, ActionEnvelope and ActionReceipt contract.
+- `simulation-bridge.js` – dependency-free JavaScript adapter for validating snapshots, bounding tick advancement and gating action dispatch.
 
 ## Quick local test
 
@@ -47,3 +49,8 @@ Build a small HTTP API around the deterministic engine, then connect:
 4. a shared event log with human-confirmed consequential actions.
 
 The protocol should remain versioned and backward-compatible where practical.
+
+
+## Simulation Bridge v0.1
+
+See `../docs/SIMULATION_BRIDGE_V0_1.md` for the cross-engine snapshot and action contract, engine timing semantics, tests, limitations and the next integration quests. The bridge is a local library seam; it is not a network multiplayer service and does not connect external language-model providers.
