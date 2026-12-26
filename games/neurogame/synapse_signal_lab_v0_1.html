@@ -99,15 +99,15 @@ footer{border-top:1px solid var(--line);padding-top:18px;margin-top:28px;color:v
       <div class="factgrid" style="margin-top:14px">
         <article class="card">
           <span class="pill fact">Methylphenidat</span><h3>Methylphenidat</h3><div class="formula">C₁₄H₁₉NO₂</div><p class="small">Freie Base · PubChem. Ritalin-Präparate können Methylphenidat-Hydrochlorid enthalten.</p><p><strong>Wirkprinzip:</strong> vor allem DAT/NET-Wiederaufnahmehemmung.</p>
-          <strong>Risiken / Überwachung</strong><ul class="risklist"><li>Schlaf- und Appetitveränderungen.</li><li>Puls- und Blutdruckanstieg.</li><li>Selten neue oder verstärkte manische bzw. psychotische Symptome.</li><li>Missbrauchs- und Weitergaberisiko beachten.</li></ul>
+          <strong>Risiken / Überwachung</strong><ul class="risklist"><li>Schlaf- und Appetitveränderungen.</li><li>Puls- und Blutdruckanstieg.</li><li>Selten neue oder verstärkte manische bzw. psychotische Symptome; bei einer akuten psychotischen/manischen Episode muss die ADHS-Medikation fachärztlich neu bewertet werden.</li><li>Missbrauchs- und Weitergaberisiko beachten.</li></ul>
         </article>
         <article class="card">
-          <span class="pill fact">Bupropion</span><h3>Bupropion</h3><div class="formula">C₁₃H₁₈ClNO</div><p class="small">Freie Base · PubChem. Elontril/Zyban-Produkte enthalten Bupropion-Hydrochlorid.</p><p><strong>Wirkprinzip:</strong> Noradrenalin-/Dopamin-Wiederaufnahmehemmung; genaue Wirkweise bei Rauchentwöhnung nicht abschließend geklärt.</p>
-          <strong>Risiken / Überwachung</strong><ul class="risklist"><li>Krampfanfallrisiko ist dosisabhängig; bestimmte Vorerkrankungen und Entzugssituationen erhöhen es.</li><li>Schlaflosigkeit, Unruhe oder Blutdruckanstieg möglich.</li><li>Psychotische oder manische Symptome wurden berichtet.</li><li>Hemmt CYP2D6 und kann dadurch andere Medikamente beeinflussen.</li></ul>
+          <span class="pill fact">Bupropion</span><h3>Bupropion</h3><div class="formula">C₁₃H₁₈ClNO</div><p class="small">Freie Base · PubChem. Elontril/Zyban-Produkte enthalten Bupropion-Hydrochlorid.</p><p><strong>Wirkprinzip:</strong> Noradrenalin-/Dopamin-Wiederaufnahmehemmung; eine zusätzliche Hemmung nikotinischer Acetylcholinrezeptoren wird in der Forschung diskutiert. Der genaue Mechanismus der Rauchentwöhnung ist nicht abschließend geklärt.</p><p class="small"><strong>Einordnung:</strong> In Deutschland ist Elontril zur Behandlung depressiver Episoden zugelassen, Zyban zur Tabakentwöhnung; eine ADHS-Verwendung wäre off-label und eine individuelle ärztliche Entscheidung.</p>
+          <strong>Risiken / Überwachung</strong><ul class="risklist"><li>Krampfanfallrisiko ist dosisabhängig. Anfallsanamnese, bestimmte Essstörungen, Kopfverletzungen, Alkoholmissbrauch sowie abrupter Alkohol-/Benzodiazepinentzug können wichtige Gegenanzeigen oder Risikofaktoren sein.</li><li>Schlaflosigkeit, Unruhe oder Blutdruckanstieg möglich.</li><li>Psychotische oder manische Symptome wurden berichtet.</li><li>Hemmt CYP2D6 und kann dadurch andere Medikamente beeinflussen.</li></ul>
         </article>
         <article class="card">
           <span class="pill fact">Risperidon</span><h3>Risperidon</h3><div class="formula">C₂₃H₂₇FN₄O₂</div><p class="small">Freie Verbindung · PubChem; enthält Fluor. Nicht mit Bupropions Chlor verwechseln.</p><p><strong>Wirkprinzip:</strong> vor allem Antagonismus an D₂- und 5‑HT₂A-Rezeptoren.</p>
-          <strong>Risiken / Überwachung</strong><ul class="risklist"><li>Prolaktinerhöhung.</li><li>Bewegungsstörungen / extrapyramidale Symptome.</li><li>Gewicht und Stoffwechselwerte können sich verändern.</li><li>Wirkstoffspiegel können durch CYP2D6-Hemmer beeinflusst werden.</li></ul>
+          <strong>Risiken / Überwachung</strong><ul class="risklist"><li>Prolaktinerhöhung.</li><li>Bewegungsstörungen / extrapyramidale Symptome.</li><li>Gewicht und Stoffwechselwerte können sich verändern; außerdem sind Sedierung und orthostatische Beschwerden möglich.</li><li>Wirkstoffspiegel können durch CYP2D6-Hemmer beeinflusst werden.</li></ul>
         </article>
       </div>
     </div>
@@ -133,6 +133,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;margin-top:28px;color:v
       <h2>Quest TX-01 · Transcript → Model IR</h2>
       <p>Der nächste Entwicklungsschritt nach einem Transkript ist nicht, den Text direkt in ausführbaren Code umzuwandeln. Erst entsteht eine überprüfbare Zwischenrepräsentation (IR): Segmente, Zeitstempel, Sprecher, Aussagen, Metaphern, Ereignisse und Quellen. Danach können bestätigte Knoten in Lernkarten, Graphen oder Simulationen überführt werden.</p>
       <div class="field"><label for="sourceTitle">Titel / Quelle (optional)</label><input id="sourceTitle" type="text" placeholder="z. B. Vorlesung: Synaptische Übertragung" style="padding:10px;border-radius:9px;background:#0d1729;color:var(--ink);border:1px solid var(--line)"></div>
+      <div class="field"><label for="sourceUrl">Quell-URL (optional)</label><input id="sourceUrl" type="url" placeholder="https://…" style="padding:10px;border-radius:9px;background:#0d1729;color:var(--ink);border:1px solid var(--line)"></div>
       <div class="field"><label for="transcriptInput">Transkripttext</label><textarea id="transcriptInput" placeholder="Füge einige Absätze oder Transkriptzeilen ein. Private oder sensible Inhalte nicht in öffentliche Exporte übernehmen."></textarea></div>
       <div class="actions"><button class="primary" id="analyzeTranscript">In Segmente gliedern</button><button class="secondary" id="clearTranscript">Leeren</button></div>
       <p class="small">Die Einordnung ist eine lokale Wortmuster-Heuristik, keine KI-Faktenprüfung. Jeder Knoten startet als UNGEPRÜFT und muss redaktionell geprüft werden.</p>
@@ -163,6 +164,8 @@ Replay + provenance + regression tests</div><p class="small">Der Renderer ist ei
       <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/5073" target="_blank" rel="noopener">PubChem · Risperidon</a> – Summenformel der Grundverbindung.</li>
       <li><a href="https://www.fachinfo.de/fi/pdf/015153" target="_blank" rel="noopener">Ritalin Adult · Fachinformation</a> – Indikation, Monitoring und Warnhinweise.</li>
       <li><a href="https://www.medicines.org.uk/emc/medicine/2948" target="_blank" rel="noopener">Zyban · Summary of Product Characteristics</a> – Bupropion, Krampfanfallrisiko, CYP2D6 und Wechselwirkungen.</li>
+      <li><a href="https://www.fachinfo.de/fi/pdf/010164" target="_blank" rel="noopener">Elontril · Fachinformation</a> – zugelassene Indikation, Krampfanfall- und neuropsychiatrische Warnhinweise.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10317506/" target="_blank" rel="noopener">Bupropion-mediated effects review</a> – mögliche nikotinische Rezeptorwirkung; Mechanismus nicht abschließend geklärt.</li>
       <li><a href="https://static.janssen-emea.com/sites/default/files/Germany/SMPC/DE-PL-0041.pdf" target="_blank" rel="noopener">Risperdal · Fachinformation</a> – Rezeptorprofil und Nebenwirkungen.</li>
       <li><a href="https://www.nice.org.uk/guidance/ng87/chapter/recommendations" target="_blank" rel="noopener">NICE NG87 · Empfehlung 1.7.19</a> – Vorgehen bei akuter psychotischer oder manischer Episode unter ADHS-Medikation.</li>
     </ul>
@@ -233,8 +236,10 @@ function classify(text){for(const c of categories){if(c.re.test(text))return c.i
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function analyze(){
  const raw=$('transcriptInput').value.trim();if(!raw){$('segmentArea').textContent='Bitte zuerst Text einfügen.';compiledIR=null;$('exportIR').disabled=true;return;}
+ let sourceUrl=$('sourceUrl').value.trim()||null;
+ if(sourceUrl){try{sourceUrl=new URL(sourceUrl).href;}catch{$('segmentArea').textContent='Bitte eine gültige Quell-URL eingeben oder das Feld leeren.';compiledIR=null;$('exportIR').disabled=true;return;}}
  const chunks=raw.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);
- compiledIR={schemaVersion:'matrixgame.transcript-ir/0.1',sourceTitle:$('sourceTitle').value.trim()||'Unbenannte Quelle',createdAt:new Date().toISOString(),pipeline:'heuristic-local-segmentation',reviewRequired:true,executable:false,segments:chunks.map((text,i)=>({segmentId:`SEG-${String(i+1).padStart(3,'0')}`,order:i+1,text,nodeType:classify(text),evidenceStatus:'UNREVIEWED',sourceTimestamp:null,claimsVerified:false,approvedForRendering:false}))};
+ compiledIR={schemaVersion:'matrixgame.transcript-ir/0.1',sourceTitle:$('sourceTitle').value.trim()||'Unbenannte Quelle',sourceUrl,createdAt:new Date().toISOString(),pipeline:'heuristic-local-segmentation',reviewRequired:true,executable:false,segments:chunks.map((text,i)=>({segmentId:`SEG-${String(i+1).padStart(3,'0')}`,order:i+1,text,nodeType:classify(text),evidenceStatus:'UNREVIEWED',sourceTimestamp:null,claimsVerified:false,approvedForRendering:false}))};
  $('segmentArea').innerHTML='';
  compiledIR.segments.forEach((seg,i)=>{
   const box=document.createElement('div');box.className='segment';
@@ -243,18 +248,22 @@ function analyze(){
   const typ=document.createElement('select');typ.setAttribute('aria-label',`Segmenttyp ${i+1}`);
   [['claim','Behauptung / Aussage'],['definition','Definition / Mechanismus'],['instruction','Handlungsanweisung'],['metaphor','Metapher / Narrativ'],['event','Ereignis / Beispiel'],['hypothesis','Hypothese'],['question','Frage']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;if(v===seg.nodeType)o.selected=true;typ.appendChild(o);});
   typ.addEventListener('change',()=>compiledIR.segments[i].nodeType=typ.value);head.appendChild(typ);
+  const timestamp=document.createElement('input');timestamp.type='text';timestamp.placeholder='Zeit mm:ss';timestamp.setAttribute('aria-label',`Zeitstempel ${i+1}`);timestamp.style.cssText='width:92px;background:#0c1729;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px';timestamp.addEventListener('input',()=>compiledIR.segments[i].sourceTimestamp=timestamp.value.trim()||null);head.appendChild(timestamp);
   const status=document.createElement('select');status.setAttribute('aria-label',`Evidenzstatus ${i+1}`);
   [['UNREVIEWED','Ungeprüft'],['FACT','FACT'],['MODEL','MODEL'],['HYPOTHESIS','HYPOTHESIS'],['OPEN','OPEN'],['FICTION','FICTION']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;status.appendChild(o);});
   status.addEventListener('change',()=>{compiledIR.segments[i].evidenceStatus=status.value;});head.appendChild(status);
+  const verified=document.createElement('label');verified.className='small';const verifyCheck=document.createElement('input');verifyCheck.type='checkbox';verifyCheck.addEventListener('change',()=>compiledIR.segments[i].claimsVerified=verifyCheck.checked);verified.append(verifyCheck,document.createTextNode(' Aussage anhand Quelle geprüft'));head.appendChild(verified);
   const approved=document.createElement('label');approved.className='small';const check=document.createElement('input');check.type='checkbox';check.addEventListener('change',()=>compiledIR.segments[i].approvedForRendering=check.checked);approved.append(check,document.createTextNode(' freigegeben für Lernvisualisierung'));head.appendChild(approved);
   const body=document.createElement('p');body.textContent=seg.text;box.append(head,body);$('segmentArea').appendChild(box);
  });
  $('exportIR').disabled=false;
 }
 $('analyzeTranscript').addEventListener('click',analyze);
-$('clearTranscript').addEventListener('click',()=>{$('transcriptInput').value='';$('segmentArea').textContent='';compiledIR=null;$('exportIR').disabled=true;});
+$('clearTranscript').addEventListener('click',()=>{$('transcriptInput').value='';$('sourceTitle').value='';$('sourceUrl').value='';$('segmentArea').textContent='';compiledIR=null;$('exportIR').disabled=true;});
 $('exportIR').addEventListener('click',()=>{
  if(!compiledIR)return;
+ const invalidTime=compiledIR.segments.find(seg=>seg.sourceTimestamp && !/^(?:\d{1,2}:)?\d{1,2}:\d{2}$/.test(seg.sourceTimestamp));
+ if(invalidTime){$('segmentArea').textContent=`Ungültiger Zeitstempel bei ${invalidTime.segmentId}. Bitte mm:ss oder hh:mm:ss verwenden.`;return;}
  const data=JSON.stringify(compiledIR,null,2);const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='matrixgame-transcript-ir.json';a.click();URL.revokeObjectURL(url);
 });
 </script>
