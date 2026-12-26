@@ -15,6 +15,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Architektur und Zusammenarbeit
 
+- [AI Work Routing & Resource Allocation](AI_WORK_ROUTING_AND_RESOURCE_ALLOCATION.md) — vorgeschlagener Arbeitsvertrag für Multi-Modell-/Multi-Tab-Aufgaben, Kontextübergabe, Ressourcenbudgets, Rechte und Prüfungen.
+- [AI WorkPacket Schema](../matrixgame-protocol/work-packet.schema.json) — versioniertes JSON-Schema für abgegrenzte KI-/Menschen-Arbeitspakete.
+
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
