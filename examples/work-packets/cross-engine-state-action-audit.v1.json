@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.1.0",
+  "work_packet_id": "WP-20261226-001",
+  "created_at": "2026-12-26T03:22:00Z",
+  "title": "Cross-engine state and action interface audit",
+  "objective": "Prepare a read-only comparison of the existing Gravity Lab and Strategy Lab contracts so future unit, object and agent interactions can reuse stable interfaces instead of creating parallel state models.",
+  "work_type": "review",
+  "priority": "P5",
+  "execution_lane": "sequential_dependency",
+  "status": "proposed",
+  "assignee": {
+    "kind": "unassigned",
+    "role": "reviewer"
+  },
+  "context": {
+    "summary": "Use the existing project architecture and tracked Gravity Lab / Strategy Lab work. This packet is a proposed future task and must not interrupt the current P0/P1 pull-request sequence.",
+    "references": [
+      {
+        "kind": "repository_file",
+        "ref": "docs/MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md",
+        "purpose": "Existing model and interface boundaries",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/269",
+        "purpose": "Gravity Lab integration target",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/270",
+        "purpose": "Strategy Lab integration target",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/272",
+        "purpose": "Evidence-aware world-model bridge",
+        "data_classification": "public"
+      }
+    ],
+    "excluded_context": [
+      "Private conversations and personal records",
+      "Unreviewed source code not yet present in the repository"
+    ]
+  },
+  "capability_requirements": [
+    "repository_read",
+    "source_read",
+    "schema_validation"
+  ],
+  "budget": {
+    "enforcement": "advisory",
+    "max_parallel_workers": 1,
+    "estimated_token_band": "small",
+    "estimated_cost_band": "low",
+    "max_tool_calls": 12,
+    "max_elapsed_minutes": 30,
+    "max_changed_files": 0,
+    "max_external_requests": 0,
+    "notes": "Read-only review. These are local planning limits, not provider-enforced compute or billing quotas."
+  },
+  "permissions": {
+    "allowed_actions": [
+      "read_sources"
+    ],
+    "human_approval_required_for": [
+      "write_to_default_branch",
+      "merge_pull_request",
+      "publish_release",
+      "deploy",
+      "delete_or_rewrite_data",
+      "modify_permissions",
+      "external_contact",
+      "publish_personal_data",
+      "add_dependency_with_license_or_security_impact"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "pull_request",
+      "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177",
+      "relation": "blocks"
+    },
+    {
+      "kind": "issue",
+      "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/269",
+      "relation": "informs"
+    },
+    {
+      "kind": "issue",
+      "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/270",
+      "relation": "informs"
+    }
+  ],
+  "deliverables": [
+    {
+      "kind": "review_report",
+      "description": "A concise comparison of UnitState, ObjectState, Action, Transition, Event and WorldSnapshot contracts, with reuse opportunities and unresolved gaps."
+    }
+  ],
+  "acceptance_criteria": [
+    "The report cites exact repository files, schemas, issues or pull requests.",
+    "Existing implementations are distinguished from proposals and missing interfaces.",
+    "No duplicate physics engine, quest tracker, knowledge schema or project tracker is proposed.",
+    "The report identifies which interface changes must remain blocked until the current P0/P1 work is integrated.",
+    "No source files are modified by this read-only packet."
+  ],
+  "verification": {
+    "status": "not_run",
+    "checks": [],
+    "known_gaps": [
+      "This is a proposed packet, not an executed review.",
+      "The Qwen local source files are not included; any future comparison requires an authorized source hand-off."
+    ]
+  },
+  "privacy": {
+    "data_classification": "public",
+    "publishable": true,
+    "personal_data_minimized": true,
+    "notes": "Contains only public repository references and a generic task description."
+  }
+}
