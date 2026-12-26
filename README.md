@@ -58,6 +58,7 @@ The Universal Knowledge Engine documentation connects scientific knowledge, pers
 - [Knowledge Node and Evidence Schema](docs/KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md)
 - [Physics A–Z Atlas](docs/PHYSICS_AZ_ATLAS.md)
 - [Learning Quests and Responsible Gamification](docs/LEARNING_QUESTS_AND_GAMIFICATION.md)
+- [Neurobiology, Healthspan, AI-for-Science and Astrobiology — 2026-12-22 research brief](research/MATRIXGAME_NEUROBIOLOGY_HEALTHSPAN_ASTROBIOLOGY_2026-12-22.md) — dated evidence review and testable Matrixgame quests.
 - [Interplanetary Knowledge Network](docs/INTERPLANETARY_KNOWLEDGE_NETWORK.md)
 - [Proton–electron mass ratio and 2D shell-exchange research](docs/RESEARCH_PROTON_ELECTRON_RATIO_AND_2D_SHELL_EXCHANGE.md)
 - [Planet Earth — Habitability and Evolution Project](docs/PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md)
