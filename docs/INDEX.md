@@ -13,6 +13,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 - [Development Orchestration & Continuity](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — lebender Arbeitsplan für menschliche und KI-Entwicklungssitzungen: Lesereihenfolge, Prioritäten, PR-Abhängigkeiten, Definition of Done und Fortschrittsprotokoll.
 
+- [Matrixgame Collective RTS Lab — Savepoint v0.8.0](savepoints/MATRIXGAME_COLLECTIVE_RTS_V0_8.md) — manuell spielgetestetes RTS-Basisspiel, Gruppenfeuer/-bewegung, stabile Eingabeverträge, kopierbarer HTML-Quelltext und nächste Infinity-Canvas-Quest.
+
 ## Architektur und Zusammenarbeit
 
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
