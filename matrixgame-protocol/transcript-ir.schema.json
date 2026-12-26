@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:transcript-ir:0.1",
+  "title": "Matrixgame Transcript Intermediate Representation",
+  "description": "A provenance-preserving, non-executable intermediate representation for transcript segments and human-reviewed knowledge nodes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sourceTitle", "createdAt", "pipeline", "reviewRequired", "executable", "segments"],
+  "properties": {
+    "schemaVersion": {"const": "matrixgame.transcript-ir/0.1"},
+    "sourceTitle": {"type": "string", "minLength": 1, "maxLength": 500},
+    "sourceUrl": {"type": ["string", "null"], "format": "uri"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "pipeline": {"enum": ["heuristic-local-segmentation", "human-curated", "reviewed-import"]},
+    "reviewRequired": {"const": true},
+    "executable": {"const": false},
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["segmentId", "order", "text", "nodeType", "evidenceStatus", "sourceTimestamp", "claimsVerified", "approvedForRendering"],
+        "properties": {
+          "segmentId": {"type": "string", "pattern": "^SEG-[0-9]{3,}$"},
+          "order": {"type": "integer", "minimum": 1},
+          "text": {"type": "string", "minLength": 1, "maxLength": 20000},
+          "speaker": {"type": ["string", "null"], "maxLength": 200},
+          "nodeType": {"enum": ["claim", "definition", "instruction", "metaphor", "event", "hypothesis", "question"]},
+          "evidenceStatus": {"enum": ["UNREVIEWED", "FACT", "MODEL", "HYPOTHESIS", "OPEN", "FICTION"]},
+          "sourceTimestamp": {"type": ["string", "null"], "pattern": "^(?:[0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}$"},
+          "claimsVerified": {"type": "boolean"},
+          "approvedForRendering": {"type": "boolean"},
+          "sourceRefs": {"type": "array", "items": {"type": "string", "format": "uri"}, "uniqueItems": true}
+        }
+      }
+    }
+  }
+}

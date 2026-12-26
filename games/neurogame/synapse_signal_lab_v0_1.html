@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interaktives, evidenzbewusstes Lernlabor zu Synapsen, Neurotransmitter-Mechanismen und Arzneimittelwissen. Keine medizinische Entscheidungssoftware.">
+<title>Matrixgame · Synapse Signal Lab v0.1</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131d32;--panel2:#182540;--ink:#eef3ff;--muted:#a9b8d2;--line:#344563;--cyan:#68d7e8;--gold:#ffcf74;--rose:#f18fa9;--mint:#9ae6bd;--violet:#c3a6ff;--red:#ff9c9c;--shadow:0 12px 32px #0005;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#1b2c4b 0,transparent 35%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:26px max(18px,calc((100vw - 1120px)/2)) 18px;border-bottom:1px solid var(--line);background:#0b1020dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);font-weight:750}h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:.25rem 0 .45rem}header p{margin:0;color:var(--muted);max-width:850px}
+main{max-width:1120px;margin:0 auto;padding:20px 18px 56px}.notice{border:1px solid #876d3b;background:#2c2518;color:#ffe4ae;border-radius:12px;padding:12px 15px;margin:0 0 20px;font-size:.93rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tab{background:#17243a;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:9px 15px;cursor:pointer;font:inherit}.tab[aria-selected="true"]{border-color:var(--cyan);background:#153449;box-shadow:0 0 0 1px #68d7e855 inset}.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns: minmax(0,1.35fr) minmax(260px,.8fr);gap:16px}.card{background:linear-gradient(160deg,#17243b,#111a2c);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h2,.card h3{margin:.05rem 0 .55rem}.card p{color:var(--muted);margin:.4rem 0}.muted{color:var(--muted)}.small{font-size:.86rem}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:.75rem;color:var(--muted);margin:2px}.pill.fact{color:var(--mint);border-color:#447a62}.pill.model{color:var(--cyan);border-color:#39768a}.pill.open{color:var(--gold);border-color:#876d3b}.pill.fiction{color:var(--violet);border-color:#765a9a}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.choice{border:1px solid var(--line);background:#101a2d;color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;font:inherit}.choice[aria-pressed="true"]{border-color:var(--cyan);background:#16354a}.choice:hover,.tab:hover{border-color:var(--cyan)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.synapse{width:100%;height:auto;display:block;background:linear-gradient(180deg,#0d1930,#111d30);border:1px solid #344563;border-radius:13px;margin:12px 0}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--gold)}.pathway h3{font-size:1.12rem}.callout{border-left:3px solid var(--cyan);padding:8px 12px;background:#10253a;border-radius:0 9px 9px 0;margin-top:12px}.risk{border-left:3px solid var(--rose);padding:8px 12px;background:#2a1c2a;border-radius:0 9px 9px 0;margin-top:10px}.factgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.molecule{font-size:1.16rem;font-weight:750;color:#fff;letter-spacing:.015em}.formula{font-size:1.05rem;color:var(--gold);font-variant-numeric:tabular-nums}.risklist{padding-left:19px;color:var(--muted);margin:.35rem 0}.risklist li{margin:.22rem 0}
+.question{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#111b2d}.answers{display:flex;flex-wrap:wrap;gap:8px}.feedback{min-height:1.6em;font-weight:650;margin-top:8px}.correct{color:var(--mint)}.incorrect{color:var(--red)}
+textarea{width:100%;min-height:175px;resize:vertical;border-radius:12px;padding:12px;background:#0d1729;color:var(--ink);border:1px solid var(--line);font:inherit}.field{display:grid;gap:6px;margin:10px 0}.field label{color:var(--muted);font-size:.9rem}.primary{background:#16485b;border:1px solid #3c9caf;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}.secondary{background:#19243a;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}.segment{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:9px 0;background:#101a2b}.segmenthead{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.segment select{background:#0c1729;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.code{background:#0b1525;border:1px solid var(--line);border-radius:9px;padding:12px;white-space:pre-wrap;overflow:auto;color:#dce7ff;font: .84rem ui-monospace,SFMono-Regular,Consolas,monospace}
+footer{border-top:1px solid var(--line);padding-top:18px;margin-top:28px;color:var(--muted);font-size:.88rem}a{color:var(--cyan)}.source-list{padding-left:19px}.source-list li{margin:7px 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.factgrid{grid-template-columns:1fr}.card{padding:15px}header{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Matrixgame · Lernlabor · v0.1</div>
+  <h1>Synapse Signal Lab</h1>
+  <p>Signalwege verstehen, Wirkstoffe unterscheiden und Aussagen aus Transkripten in überprüfbare Wissensknoten übersetzen.</p>
+</header>
+<main>
+  <div class="notice"><strong>Wichtige Grenze:</strong> Dies ist ein Lern- und Visualisierungsprototyp, keine Diagnose- oder Therapie-Software. Er berechnet keine Dosis, empfiehlt keine Kombination und ersetzt kein Arztgespräch. Medikamente niemals eigenmächtig beginnen, kombinieren, absetzen oder verändern.</div>
+  <nav class="tabs" aria-label="Lernlabor Bereiche">
+    <button class="tab" data-view="signals" aria-selected="true">1 · Signalwege</button>
+    <button class="tab" data-view="molecules" aria-selected="false">2 · Moleküle & Risiken</button>
+    <button class="tab" data-view="quiz" aria-selected="false">3 · Lernquest</button>
+    <button class="tab" data-view="compiler" aria-selected="false">4 · Transcript → IR</button>
+  </nav>
+
+  <section class="view active" id="signals">
+    <div class="grid">
+      <article class="card">
+        <h2>Welche Station des Signalwegs wird verändert?</h2>
+        <p>Wähle einen Mechanismus. Die Zeichnung ist schematisch und nicht maßstabsgetreu.</p>
+        <div class="choices" id="drugChoices" aria-label="Signalweg wählen"></div>
+        <svg class="synapse" viewBox="0 0 720 380" role="img" aria-labelledby="synTitle synDesc">
+          <title id="synTitle">Schematische Synapse</title>
+          <desc id="synDesc">Präsynaptisches Endknöpfchen, synaptischer Spalt, Rezeptoren und Wiederaufnahme-Transporter. Die Beschriftung ändert sich je nach ausgewähltem Wirkmechanismus.</desc>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#68d7e8"/></marker>
+            <marker id="goldArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#ffcf74"/></marker>
+          </defs>
+          <rect x="30" y="24" width="660" height="115" rx="25" fill="#263a5b" stroke="#6e8eb9" stroke-width="2"/>
+          <text x="52" y="54" fill="#eaf2ff" font-size="17" font-weight="700">Präsynaptisches Endknöpfchen</text>
+          <g id="vesicles"><circle cx="180" cy="92" r="17" fill="#425c87" stroke="#a9c5ed"/><circle cx="180" cy="92" r="6" fill="#ffcf74"/><circle cx="260" cy="92" r="17" fill="#425c87" stroke="#a9c5ed"/><circle cx="260" cy="92" r="6" fill="#ffcf74"/><circle cx="340" cy="92" r="17" fill="#425c87" stroke="#a9c5ed"/><circle cx="340" cy="92" r="6" fill="#ffcf74"/></g>
+          <path d="M30 147 H690" stroke="#8a9dbb" stroke-width="5"/>
+          <text x="52" y="178" fill="#b7c8e5" font-size="15">Synaptischer Spalt</text>
+          <g id="transmitters" fill="#ffcf74"><circle cx="170" cy="197" r="7"/><circle cx="220" cy="220" r="7"/><circle cx="295" cy="190" r="7"/><circle cx="400" cy="216" r="7"/><circle cx="488" cy="194" r="7"/></g>
+          <path id="releaseArrow" d="M350 127 V178" stroke="#68d7e8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+          <g id="transporter">
+            <rect x="555" y="118" width="62" height="72" rx="12" fill="#29435e" stroke="#68d7e8" stroke-width="2"/>
+            <path d="M575 129 V176 M597 129 V176" stroke="#bceef5" stroke-width="5" stroke-linecap="round"/>
+            <text x="586" y="210" fill="#bceef5" font-size="13" text-anchor="middle">DAT / NET</text>
+            <path id="reuptakeArrow" d="M586 225 V110" stroke="#68d7e8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+          </g>
+          <path d="M30 248 H690" stroke="#8a9dbb" stroke-width="5"/>
+          <rect x="30" y="255" width="660" height="100" rx="22" fill="#1f4a49" stroke="#77c7ac" stroke-width="2"/>
+          <text x="52" y="285" fill="#e7fff5" font-size="17" font-weight="700">Postsynaptische Membran</text>
+          <g id="receptors">
+            <path d="M260 250 v-18 q0 -14 14 -14 q14 0 14 14 v18" fill="#74bca7" stroke="#b8f0da" stroke-width="2"/>
+            <path d="M390 250 v-18 q0 -14 14 -14 q14 0 14 14 v18" fill="#74bca7" stroke="#b8f0da" stroke-width="2"/>
+            <text x="345" y="330" fill="#d5f8e9" font-size="14" text-anchor="middle">Rezeptoren</text>
+          </g>
+          <text x="52" y="370" fill="#8fa4c5" font-size="11">Illustration: keine gemessenen Konzentrationen, keine Dosis- oder Wirkstärken-Skala.</text>
+          <g id="blockedMark" display="none"><path d="M548 144 L625 186 M625 144 L548 186" stroke="#ff9c9c" stroke-width="8" stroke-linecap="round"/><text x="638" y="151" fill="#ffb5b5" font-size="12" text-anchor="end">gehemmt</text></g>
+          <g id="receptorBlock" display="none"><path d="M250 213 L290 247 M290 213 L250 247 M380 213 L420 247 M420 213 L380 247" stroke="#ff9c9c" stroke-width="7" stroke-linecap="round"/></g>
+          <g id="reverseFlow" display="none"><path d="M470 175 C470 95 465 80 420 75" stroke="#ffcf74" stroke-width="4" stroke-dasharray="7 6" fill="none" marker-end="url(#goldArrow)"/><text x="485" y="91" fill="#ffdf9a" font-size="13">Transporter-Prozesse</text></g>
+        </svg>
+        <div class="legend"><span><i class="dot"></i>Botenstoff (symbolisch)</span><span>↥ Freisetzung</span><span>↻ Wiederaufnahme</span><span>⊘ Blockade</span></div>
+      </article>
+      <aside class="card pathway">
+        <span class="pill model" id="mechanismTag">MODEL · Lernschema</span>
+        <h3 id="mechanismTitle">Normale Signalübertragung</h3>
+        <p id="mechanismText"></p>
+        <div class="callout"><strong>Was du dir merken solltest</strong><p id="mechanismTakeaway"></p></div>
+        <div class="risk"><strong>Interpretationsgrenze</strong><p id="mechanismLimit"></p></div>
+      </aside>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Eine wichtige Korrektur zur „Entscheidung“ der Neuronen</h3>
+      <p>Neuronen entscheiden nicht bewusst, ob sie einen Botenstoff annehmen. Rezeptorbindung, elektrische Aktivität und intrazelluläre Signalwege verändern die Wahrscheinlichkeit, dass ein Signal weitergegeben wird. Synaptische Plastizität hängt von Aktivitätsmustern, Zeitbeziehungen und molekularen Prozessen ab – nicht einfach davon, dass ein Transmitter möglichst lange im Spalt bleibt.</p>
+      <span class="pill fact">FACT · biologische Grundidee</span> <span class="pill open">OPEN · konkrete Lernwirkung ist komplex</span>
+    </div>
+  </section>
+
+  <section class="view" id="molecules">
+    <div class="card">
+      <h2>Molekülkarten: Formel ist nicht Wirkmechanismus</h2>
+      <p>Die angegebenen Summenformeln beziehen sich auf die neutralen Grundverbindungen (freie Base), nicht automatisch auf die Salzform in einer Tablette. Ein Halogenatom allein sagt nichts Verlässliches über therapeutische Wirkung oder Giftigkeit aus.</p>
+      <div class="factgrid" style="margin-top:14px">
+        <article class="card">
+          <span class="pill fact">Methylphenidat</span><h3>Methylphenidat</h3><div class="formula">C₁₄H₁₉NO₂</div><p class="small">Freie Base · PubChem. Ritalin-Präparate können Methylphenidat-Hydrochlorid enthalten.</p><p><strong>Wirkprinzip:</strong> vor allem DAT/NET-Wiederaufnahmehemmung.</p>
+          <strong>Risiken / Überwachung</strong><ul class="risklist"><li>Schlaf- und Appetitveränderungen.</li><li>Puls- und Blutdruckanstieg.</li><li>Selten neue oder verstärkte manische bzw. psychotische Symptome; bei einer akuten psychotischen/manischen Episode muss die ADHS-Medikation fachärztlich neu bewertet werden.</li><li>Missbrauchs- und Weitergaberisiko beachten.</li></ul>
+        </article>
+        <article class="card">
+          <span class="pill fact">Bupropion</span><h3>Bupropion</h3><div class="formula">C₁₃H₁₈ClNO</div><p class="small">Freie Base · PubChem. Elontril/Zyban-Produkte enthalten Bupropion-Hydrochlorid.</p><p><strong>Wirkprinzip:</strong> Noradrenalin-/Dopamin-Wiederaufnahmehemmung; eine zusätzliche Hemmung nikotinischer Acetylcholinrezeptoren wird in der Forschung diskutiert. Der genaue Mechanismus der Rauchentwöhnung ist nicht abschließend geklärt.</p><p class="small"><strong>Einordnung:</strong> Elontril ist in Deutschland zur Behandlung depressiver Episoden zugelassen. Bupropion wurde unter Zyban zur Tabakentwöhnung eingesetzt; die aktuelle Marktverfügbarkeit ist eingeschränkt, und eine deutsche S2k-Leitlinie beschreibt die Anwendung zur Tabakentwöhnung 2026 als Off-Label-Use. Eine ADHS-Verwendung ist ebenfalls off-label; die Evidenz ist begrenzter als für etablierte ADHS-Medikamente.</p>
+          <strong>Risiken / Überwachung</strong><ul class="risklist"><li>Krampfanfallrisiko ist dosisabhängig. Anfallsanamnese, bestimmte Essstörungen, Kopfverletzungen, Alkoholmissbrauch sowie abrupter Alkohol-/Benzodiazepinentzug können wichtige Gegenanzeigen oder Risikofaktoren sein.</li><li>Schlaflosigkeit, Unruhe oder Blutdruckanstieg möglich.</li><li>Psychotische oder manische Symptome wurden berichtet.</li><li>Hemmt CYP2D6 und kann dadurch andere Medikamente beeinflussen.</li></ul>
+        </article>
+        <article class="card">
+          <span class="pill fact">Risperidon</span><h3>Risperidon</h3><div class="formula">C₂₃H₂₇FN₄O₂</div><p class="small">Freie Verbindung · PubChem; enthält Fluor. Nicht mit Bupropions Chlor verwechseln.</p><p><strong>Wirkprinzip:</strong> vor allem Antagonismus an D₂- und 5‑HT₂A-Rezeptoren.</p>
+          <strong>Risiken / Überwachung</strong><ul class="risklist"><li>Prolaktinerhöhung.</li><li>Bewegungsstörungen / extrapyramidale Symptome.</li><li>Gewicht und Stoffwechselwerte können sich verändern; außerdem sind Sedierung und orthostatische Beschwerden möglich.</li><li>Wirkstoffspiegel können durch CYP2D6-Hemmer beeinflusst werden.</li></ul>
+        </article>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <article class="card"><h3>Bupropion + Risperidon: relevante Interaktionsfrage</h3><p>Bupropion hemmt CYP2D6. Risperidon wird unter anderem über CYP2D6 verstoffwechselt. Fachinformationen nennen Risperidon ausdrücklich als mögliches Interaktionsmedikament. Das bedeutet nicht, dass die Kombination grundsätzlich verboten ist, aber sie gehört vorab in die ärztliche und pharmazeutische Prüfung.</p><span class="pill fact">FACT · Stoffwechselweg</span></article>
+      <article class="card"><h3>Bupropion + Methylphenidat</h3><p>Beide beeinflussen Katecholamin-Systeme. Bupropion kann die Krampfschwelle senken; bei Kombinationen mit anderen Wirkstoffen, die das Anfallsrisiko beeinflussen, ist besondere ärztliche Prüfung nötig. Keine Selbstkombination.</p><span class="pill open">OPEN · individuelles Risiko</span></article>
+      <article class="card"><h3>Methylphenidat + Risperidon</h3><p>Die Risperidon-Fachinformation beschreibt ein mögliches Risiko extrapyramidaler Symptome bei gleichzeitiger Anwendung mit Psychostimulanzien wie Methylphenidat, insbesondere wenn eine oder beide Behandlungen verändert werden. Das ist eine konkrete Frage für die ärztliche Prüfung, keine pauschale Aussage, dass jede Kombination verboten wäre.</p><span class="pill fact">FACT · Fachinformation</span></article>
+    </div>
+    <div class="risk" style="margin-top:16px"><strong>Ganz wichtig:</strong> Risperidon ist kein allgemeines Gegenmittel bei zu viel Methylphenidat oder Amphetamin. Es neutralisiert weder die Substanz noch ersetzt es eine Notfallbeurteilung. Bei Überdosierung, Brustschmerz, Atemnot, Krampfanfall, starker Verwirrung oder psychotischen Symptomen medizinische Hilfe holen; bei akuter schwerer Gefahr 112.</div>
+  </section>
+
+  <section class="view" id="quiz">
+    <div class="card">
+      <h2>Quest NQ-01 · Synapsen-Kompass</h2>
+      <p>Vier Fragen. Punkte gibt es nur für korrektes Verständnis – niemals für Medikamenteneinnahme, Abstinenz oder einen bestimmten Behandlungsweg.</p>
+      <div id="quizArea"></div>
+      <div class="callout"><strong>Quest-Regel:</strong><p id="scoreText">Noch keine Antworten ausgewertet.</p></div>
+      <div class="actions"><button class="secondary" id="resetQuiz">Runde zurücksetzen</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="compiler">
+    <div class="card">
+      <h2>Quest TX-01 · Transcript → Model IR</h2>
+      <p>Der nächste Entwicklungsschritt nach einem Transkript ist nicht, den Text direkt in ausführbaren Code umzuwandeln. Erst entsteht eine überprüfbare Zwischenrepräsentation (IR): Segmente, Zeitstempel, Sprecher, Aussagen, Metaphern, Ereignisse und Quellen. Danach können bestätigte Knoten in Lernkarten, Graphen oder Simulationen überführt werden.</p>
+      <div class="field"><label for="sourceTitle">Titel / Quelle (optional)</label><input id="sourceTitle" type="text" placeholder="z. B. Vorlesung: Synaptische Übertragung" style="padding:10px;border-radius:9px;background:#0d1729;color:var(--ink);border:1px solid var(--line)"></div>
+      <div class="field"><label for="sourceUrl">Quell-URL (optional)</label><input id="sourceUrl" type="url" placeholder="https://…" style="padding:10px;border-radius:9px;background:#0d1729;color:var(--ink);border:1px solid var(--line)"></div>
+      <div class="field"><label for="transcriptInput">Transkripttext</label><textarea id="transcriptInput" placeholder="Füge einige Absätze oder Transkriptzeilen ein. Private oder sensible Inhalte nicht in öffentliche Exporte übernehmen."></textarea></div>
+      <div class="actions"><button class="primary" id="analyzeTranscript">In Segmente gliedern</button><button class="secondary" id="clearTranscript">Leeren</button></div>
+      <p class="small">Die Einordnung ist eine lokale Wortmuster-Heuristik, keine KI-Faktenprüfung. Jeder Knoten startet als UNGEPRÜFT und muss redaktionell geprüft werden.</p>
+      <div id="segmentArea" aria-live="polite"></div>
+      <div class="actions"><button class="primary" id="exportIR" disabled>Model IR als JSON exportieren</button></div>
+      <div class="risk"><strong>Compiler-Sicherheitsregel:</strong> Medizinische Behauptungen werden niemals automatisch zu Behandlungsanweisungen. Es gibt keinen ausführbaren Code-Export aus Rohtranskripten. Nur überprüfte, freigegebene Lernobjekte dürfen später in Visualisierungen oder Quizfragen gelangen.</div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Vorgeschlagene Compiler-Pipeline</h3><div class="code">Transcript + source metadata
+        ↓
+Timed Segment IR (text, speaker, timestamp)
+        ↓
+Typed Nodes (claim / definition / event / metaphor / hypothesis / instruction)
+        ↓
+Evidence Review (FACT / MODEL / HYPOTHESIS / OPEN / FICTION)
+        ↓
+Human-approved Knowledge Graph
+        ↓
+Safe Renderer (cards, graph, quiz, toy simulation)
+        ↓
+Replay + provenance + regression tests</div><p class="small">Der Renderer ist eine Ansicht. Er darf keine medizinischen Daten verändern und keine externe Aktion auslösen.</p></div>
+  </section>
+
+  <footer>
+    <strong>Quellen / fachliche Orientierung</strong>
+    <ul class="source-list">
+      <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/methylphenidate" target="_blank" rel="noopener">PubChem · Methylphenidat</a> – Summenformel der Grundverbindung.</li>
+      <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/bupropion" target="_blank" rel="noopener">PubChem · Bupropion</a> – Summenformel der Grundverbindung.</li>
+      <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/5073" target="_blank" rel="noopener">PubChem · Risperidon</a> – Summenformel der Grundverbindung.</li>
+      <li><a href="https://www.fachinfo.de/fi/pdf/015153" target="_blank" rel="noopener">Ritalin Adult · Fachinformation</a> – Indikation, Monitoring und Warnhinweise.</li>
+      <li><a href="https://www.medicines.org.uk/emc/medicine/2948" target="_blank" rel="noopener">Zyban · Summary of Product Characteristics</a> – Bupropion, Krampfanfallrisiko, CYP2D6 und Wechselwirkungen.</li>
+      <li><a href="https://www.fachinfo.de/fi/pdf/010164" target="_blank" rel="noopener">Elontril · Fachinformation</a> – zugelassene Indikation, Krampfanfall- und neuropsychiatrische Warnhinweise.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10317506/" target="_blank" rel="noopener">Bupropion-mediated effects review</a> – mögliche nikotinische Rezeptorwirkung; Mechanismus nicht abschließend geklärt.</li>
+      <li><a href="https://www.gelbe-liste.de/wirkstoffe/Bupropion_47308" target="_blank" rel="noopener">Gelbe Liste · Bupropion</a> – deutsche Indikationen und aktuelle Marktverfügbarkeit.</li>
+      <li><a href="https://register.awmf.org/assets/guidelines/020-006l_S2k_Fachaerztliche-Diagnostik-Therapie-COPD_2026-03_1.pdf#page=60" target="_blank" rel="noopener">AWMF S2k-Leitlinie 2026</a> – Einordnung von Bupropion bei Tabakentwöhnung.</li>
+      <li><a href="https://static.janssen-emea.com/sites/default/files/Germany/SMPC/DE-PL-0041.pdf" target="_blank" rel="noopener">Risperdal · Fachinformation</a> – Rezeptorprofil und Nebenwirkungen.</li>
+      <li><a href="https://www.nice.org.uk/guidance/ng87/chapter/recommendations" target="_blank" rel="noopener">NICE NG87 · Empfehlung 1.7.19</a> – Vorgehen bei akuter psychotischer oder manischer Episode unter ADHS-Medikation.</li>
+    </ul>
+    <p>Prototyp v0.1 · keine externen Bibliotheken · keine Serververbindung · keine Speicherung des eingegebenen Transkripts. Browser-Export erfolgt lokal durch die nutzende Person.</p>
+  </footer>
+</main>
+<script>
+'use strict';
+const SIGNALS = [
+ {id:'baseline',label:'Normale Synapse',title:'Normale Signalübertragung',tag:'MODEL · Lernschema',text:'Ein Transmitter wird aus Vesikeln freigesetzt, bindet vorübergehend an Rezeptoren und wird anschließend unter anderem über Transporter wieder aufgenommen oder enzymatisch abgebaut.',takeaway:'Freisetzung, Rezeptorbindung, Signalantwort und Beendigung des Signals sind getrennte Schritte.',limit:'Die Zeichnung zeigt keine echte Konzentration, keine Zeitkurve und keine individuelle Gehirnaktivität.'},
+ {id:'methylphenidate',label:'Methylphenidat',title:'Wiederaufnahmehemmung (DAT / NET)',tag:'FACT · Fachinformation',text:'Methylphenidat hemmt vor allem Dopamin- und Noradrenalin-Transporter (DAT / NET). Dadurch wird die Wiederaufnahme dieser Botenstoffe vermindert und ihre extrazelluläre Verfügbarkeit kann steigen.',takeaway:'Transporter blockieren ist nicht dasselbe wie die Freisetzung direkt anzutreiben.',limit:'Die genaue Beziehung zwischen Transporterhemmung und klinischer Wirkung ist komplex. Daraus lässt sich weder die passende Behandlung noch eine Dosis ableiten.'},
+ {id:'amphetamine',label:'Amphetamine',title:'Transporter-Substrat und Freisetzungsprozesse',tag:'FACT · pharmakologisches Grundmodell',text:'Amphetamine können als Substrate in Monoamin-Transporter gelangen, vesikuläre Prozesse über VMAT2 beeinflussen und den Transporter-vermittelten Ausstrom von Monoaminen fördern. Das unterscheidet sie von einer reinen Wiederaufnahmehemmung.',takeaway:'Amphetamine wirken nicht bloß durch „Abschalten eines Abbauenzyms“; mehrere Transport- und Speicherprozesse sind beteiligt.',limit:'Illegale Produkte können in Zusammensetzung und Wirkstoffgehalt unbekannt sein. Diese Grafik bewertet weder Reinheit noch individuelle Risiken und ist keine Anleitung zum Konsum.'},
+ {id:'bupropion',label:'Bupropion',title:'Katecholamin-Wiederaufnahmehemmung',tag:'FACT + OPEN · Fachinformation',text:'Bupropion hemmt relativ schwach die neuronale Wiederaufnahme von Noradrenalin und Dopamin und hat nur einen geringen Effekt auf die Serotonin-Wiederaufnahme. Der genaue Mechanismus der Unterstützung bei der Tabakentwöhnung ist nicht abschließend geklärt.',takeaway:'Bupropion ist nicht einfach ein Nikotin-Blocker. Es beeinflusst Katecholamin-Systeme; zusätzliche nikotinische Rezeptorwirkungen werden diskutiert, sind aber nicht die ganze Erklärung.',limit:'Bupropion ist in Deutschland nicht als ADHS-Medikament zugelassen. Verträglichkeit, frühere Nebenwirkungen und Wechselwirkungen offen mit der behandelnden Fachperson besprechen.'},
+ {id:'risperidone',label:'Risperidon',title:'Rezeptor-Antagonismus (D₂ / 5-HT₂A)',tag:'FACT · Fachinformation',text:'Risperidon blockiert vor allem D₂- und 5-HT₂A-Rezeptoren. Es verändert damit die Rezeptorwirkung; es ist kein DAT/NET-Wiederaufnahmehemmer und kein Mittel, das Stimulanzien aus dem Körper entfernt.',takeaway:'Rezeptor-Antagonismus ist eine andere Station als Wiederaufnahmehemmung oder Freisetzung.',limit:'Risperidon hat eigene psychiatrische Indikationen und relevante Risiken. Es ist kein allgemeines Gegenmittel bei Stimulanzien-Überdosierung und keine eigenständige ADHS-Alternative.'}
+];
+const $ = (id)=>document.getElementById(id);
+let activeSignal='baseline';
+function setSignal(id){
+ const s=SIGNALS.find(x=>x.id===id); if(!s)return; activeSignal=id;
+ document.querySelectorAll('#drugChoices button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.signal===id)));
+ $('mechanismTag').textContent=s.tag; $('mechanismTitle').textContent=s.title; $('mechanismText').textContent=s.text; $('mechanismTakeaway').textContent=s.takeaway; $('mechanismLimit').textContent=s.limit;
+ $('blockedMark').setAttribute('display',id==='methylphenidate'||id==='bupropion'?'inline':'none');
+ $('reuptakeArrow').setAttribute('display',id==='methylphenidate'||id==='bupropion'?'none':'inline');
+ $('reverseFlow').setAttribute('display',id==='amphetamine'?'inline':'none');
+ $('receptorBlock').setAttribute('display',id==='risperidone'?'inline':'none');
+ $('transporter').setAttribute('opacity',id==='risperidone'?'0.45':'1');
+ $('transmitters').setAttribute('opacity',id==='amphetamine'?'1':'0.85');
+}
+SIGNALS.forEach(s=>{const b=document.createElement('button');b.className='choice';b.textContent=s.label;b.dataset.signal=s.id;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>setSignal(s.id));$('drugChoices').appendChild(b);});
+setSignal('baseline');
+
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===btn.dataset.view));
+}));
+
+const QUESTIONS=[
+ {q:'Was beschreibt Methylphenidat im vereinfachten Wirkmodell am ehesten?',a:['DAT/NET-Wiederaufnahmehemmung','D₂-Rezeptorblockade','Opioidrezeptor-Aktivierung'],correct:0,why:'Richtig: vor allem DAT/NET werden gehemmt; die Wiederaufnahme von Dopamin und Noradrenalin sinkt.'},
+ {q:'Was ist ein zentraler Unterschied von Amphetaminen gegenüber Methylphenidat?',a:['Amphetamine können Transporter-vermittelten Ausstrom und vesikuläre Prozesse fördern.','Amphetamine blockieren ausschließlich D₂-Rezeptoren.','Amphetamine wirken ausschließlich über Adenosin.'],correct:0,why:'Richtig: Amphetamine sind Transporter-Substrate und greifen zusätzlich in vesikuläre Prozesse ein.'},
+ {q:'Welche Aussage zu Bupropion ist am vorsichtigsten formuliert?',a:['Die genaue Wirkweise der Rauchentwöhnung ist nicht vollständig geklärt.','Es blockiert ausschließlich Nikotin und hat keine anderen Wirkungen.','Es ist ein zugelassenes Standard-ADHS-Medikament in Deutschland.'],correct:0,why:'Richtig: Bupropion hemmt die Wiederaufnahme von Noradrenalin und Dopamin; die genaue Rauchentwöhnungswirkung ist nicht vollständig geklärt.'},
+ {q:'Warum ist Risperidon kein allgemeines Gegenmittel bei einer Stimulanzien-Überdosierung?',a:['Es wirkt vor allem an Rezeptoren und entfernt/neutralisiert den Stimulans-Wirkstoff nicht.','Es spaltet Amphetamin chemisch im Blut auf.','Es ersetzt automatisch eine Notfallbeurteilung.'],correct:0,why:'Richtig: Risperidon hat einen anderen Wirkmechanismus und ist kein Antidot. Eine Überdosierung braucht medizinische Beurteilung.'}
+];
+let answers=Array(QUESTIONS.length).fill(null);
+function renderQuiz(){
+ $('quizArea').innerHTML='';
+ QUESTIONS.forEach((q,i)=>{
+  const box=document.createElement('div');box.className='question';
+  const h=document.createElement('h3');h.textContent=`${i+1}. ${q.q}`;box.appendChild(h);
+  const opts=document.createElement('div');opts.className='answers';
+  q.a.forEach((a,j)=>{const b=document.createElement('button');b.className='choice';b.textContent=a;b.disabled=answers[i]!==null;b.addEventListener('click',()=>{answers[i]=j;renderQuiz();});opts.appendChild(b);});box.appendChild(opts);
+  if(answers[i]!==null){const f=document.createElement('div');f.className='feedback '+(answers[i]===q.correct?'correct':'incorrect');f.textContent=(answers[i]===q.correct?'✓ ':'↻ ')+q.why;box.appendChild(f);}
+  $('quizArea').appendChild(box);
+ });
+ const done=answers.filter(x=>x!==null).length,score=answers.reduce((n,a,i)=>n+(a===QUESTIONS[i].correct?1:0),0);
+ $('scoreText').textContent=done===0?'Noch keine Antworten ausgewertet.':`${done}/${QUESTIONS.length} Fragen beantwortet · ${score} Lernpunkte von ${QUESTIONS.length} möglich. ${done===QUESTIONS.length?'Runde abgeschlossen. Lies auch die Erklärungen zu den Antworten.':'Du kannst jederzeit weitermachen.'}`;
+}
+$('resetQuiz').addEventListener('click',()=>{answers=Array(QUESTIONS.length).fill(null);renderQuiz();});
+renderQuiz();
+
+let compiledIR=null;
+const categories=[
+ {id:'definition',label:'Definition / Mechanismus',re:/\b(ist|bedeutet|wirkt|hemmt|blockiert|bindet|rezeptor|transporter|dopamin|noradrenalin|synapse|neurotransmitter)\b/i},
+ {id:'instruction',label:'Handlungsanweisung',re:/\b(muss|sollte|nimm|nehmen sie|absetzen|beginne|dosier|kombinier|vermeide)\b/i},
+ {id:'metaphor',label:'Metapher / Narrativ',re:/\b(göttlich|heilig|frequenz|erwachen|schicksal|auserwählt|tempel|seele|teufel|energiefluss)\b/i},
+ {id:'event',label:'Ereignis / Beispiel',re:/\b(dann|danach|anschließend|gestern|heute|zuerst|später|beispiel|ereignis)\b/i}
+];
+function classify(text){for(const c of categories){if(c.re.test(text))return c.id;}return 'claim';}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function analyze(){
+ const raw=$('transcriptInput').value.trim();if(!raw){$('segmentArea').textContent='Bitte zuerst Text einfügen.';compiledIR=null;$('exportIR').disabled=true;return;}
+ let sourceUrl=$('sourceUrl').value.trim()||null;
+ if(sourceUrl){try{sourceUrl=new URL(sourceUrl).href;}catch{$('segmentArea').textContent='Bitte eine gültige Quell-URL eingeben oder das Feld leeren.';compiledIR=null;$('exportIR').disabled=true;return;}}
+ const chunks=raw.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);
+ compiledIR={schemaVersion:'matrixgame.transcript-ir/0.1',sourceTitle:$('sourceTitle').value.trim()||'Unbenannte Quelle',sourceUrl,createdAt:new Date().toISOString(),pipeline:'heuristic-local-segmentation',reviewRequired:true,executable:false,segments:chunks.map((text,i)=>({segmentId:`SEG-${String(i+1).padStart(3,'0')}`,order:i+1,text,nodeType:classify(text),evidenceStatus:'UNREVIEWED',sourceTimestamp:null,claimsVerified:false,approvedForRendering:false}))};
+ $('segmentArea').innerHTML='';
+ compiledIR.segments.forEach((seg,i)=>{
+  const box=document.createElement('div');box.className='segment';
+  const head=document.createElement('div');head.className='segmenthead';
+  const id=document.createElement('strong');id.textContent=seg.segmentId;head.appendChild(id);
+  const typ=document.createElement('select');typ.setAttribute('aria-label',`Segmenttyp ${i+1}`);
+  [['claim','Behauptung / Aussage'],['definition','Definition / Mechanismus'],['instruction','Handlungsanweisung'],['metaphor','Metapher / Narrativ'],['event','Ereignis / Beispiel'],['hypothesis','Hypothese'],['question','Frage']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;if(v===seg.nodeType)o.selected=true;typ.appendChild(o);});
+  typ.addEventListener('change',()=>compiledIR.segments[i].nodeType=typ.value);head.appendChild(typ);
+  const timestamp=document.createElement('input');timestamp.type='text';timestamp.placeholder='Zeit mm:ss';timestamp.setAttribute('aria-label',`Zeitstempel ${i+1}`);timestamp.style.cssText='width:92px;background:#0c1729;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px';timestamp.addEventListener('input',()=>compiledIR.segments[i].sourceTimestamp=timestamp.value.trim()||null);head.appendChild(timestamp);
+  const status=document.createElement('select');status.setAttribute('aria-label',`Evidenzstatus ${i+1}`);
+  [['UNREVIEWED','Ungeprüft'],['FACT','FACT'],['MODEL','MODEL'],['HYPOTHESIS','HYPOTHESIS'],['OPEN','OPEN'],['FICTION','FICTION']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;status.appendChild(o);});
+  status.addEventListener('change',()=>{compiledIR.segments[i].evidenceStatus=status.value;});head.appendChild(status);
+  const verified=document.createElement('label');verified.className='small';const verifyCheck=document.createElement('input');verifyCheck.type='checkbox';verifyCheck.addEventListener('change',()=>compiledIR.segments[i].claimsVerified=verifyCheck.checked);verified.append(verifyCheck,document.createTextNode(' Aussage anhand Quelle geprüft'));head.appendChild(verified);
+  const approved=document.createElement('label');approved.className='small';const check=document.createElement('input');check.type='checkbox';check.addEventListener('change',()=>compiledIR.segments[i].approvedForRendering=check.checked);approved.append(check,document.createTextNode(' freigegeben für Lernvisualisierung'));head.appendChild(approved);
+  const body=document.createElement('p');body.textContent=seg.text;box.append(head,body);$('segmentArea').appendChild(box);
+ });
+ $('exportIR').disabled=false;
+}
+$('analyzeTranscript').addEventListener('click',analyze);
+$('clearTranscript').addEventListener('click',()=>{$('transcriptInput').value='';$('sourceTitle').value='';$('sourceUrl').value='';$('segmentArea').textContent='';compiledIR=null;$('exportIR').disabled=true;});
+$('exportIR').addEventListener('click',()=>{
+ if(!compiledIR)return;
+ const invalidTime=compiledIR.segments.find(seg=>seg.sourceTimestamp && !/^(?:\d{1,2}:)?\d{1,2}:\d{2}$/.test(seg.sourceTimestamp));
+ if(invalidTime){$('segmentArea').textContent=`Ungültiger Zeitstempel bei ${invalidTime.segmentId}. Bitte mm:ss oder hh:mm:ss verwenden.`;return;}
+ const data=JSON.stringify(compiledIR,null,2);const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='matrixgame-transcript-ir.json';a.click();URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
