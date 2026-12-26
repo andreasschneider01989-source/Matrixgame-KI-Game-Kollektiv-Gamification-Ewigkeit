@@ -14,7 +14,8 @@ const required = [
   'C₁₄H₁₉NO₂', 'C₁₃H₁₈ClNO', 'C₂₃H₂₇FN₄O₂',
   'DAT / NET', 'VMAT2', 'CYP2D6', 'UNREVIEWED',
   'executable:false', 'claimsVerified:false', 'approvedForRendering:false',
-  'keine Dosis', 'kein allgemeines Gegenmittel', 'Quelle'
+  'keine Dosis', 'kein allgemeines Gegenmittel', 'Quelle',
+  'Methylphenidat + Risperidon', 'extrapyramidaler Symptome'
 ];
 for (const token of required) {
   if (!html.includes(token)) throw new Error('Missing expected content: ' + token);
