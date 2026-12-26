@@ -22,6 +22,18 @@ The operational roadmap for future human and AI-assisted development sessions is
 
 - [Development Orchestration & Continuity](docs/DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — session-start reading order, priority and dependency map, autonomous execution boundaries, definition of done, and progress log. Future AI contributors should read this document before selecting work and refresh it after each completed development slice.
 
+## Verified playable baseline — Matrixgame Collective RTS Lab v0.8
+
+A manually playtested browser RTS minigame now provides coordinated group fire, group movement, RTS orders, and direct pilot combat. Treat this as a preserved baseline for future camera/Infinity Canvas work.
+
+- [Game entry point and controls](games/collective-rts/README.md)
+- [Savepoint v0.8.0](docs/savepoints/MATRIXGAME_COLLECTIVE_RTS_V0_8.md)
+- [Machine-readable savepoint manifest](games/collective-rts/savepoints/v0.8/manifest.json)
+- [Playable HTML](games/collective-rts/matrixgame_collective_rts_lab_v0_8.html)
+- [Plain-text HTML source](games/collective-rts/source/matrixgame_collective_rts_lab_v0_8.html.txt)
+- [Next quest: Infinity Canvas zoom/camera — Issue #314](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/314)
+- Implementation and review: [PR #313](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/313)
+
 ## Development Vision
 
 The long-term goal is to transform the most useful existing Java implementations, prototypes, and ideas into a modular, extensible, and maintainable simulation framework.
