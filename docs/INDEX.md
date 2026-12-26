@@ -31,6 +31,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
+- [Simulation Bridge v0.1](SIMULATION_BRIDGE_V0_1.md) — versionierter Snapshot-/Action-/Receipt-Vertrag, wiederverwendbarer JavaScript-Adapter und Teststatus.
 - [Transparent Assistance Protocol](TRANSPARENT_ASSISTANCE_PROTOCOL.md) — Status, Gründe und sichere Alternativen bei vollständiger, teilweiser oder blockierter KI-Hilfe.
 
 ## Fragment 6 – Kontinuität und Synthese
