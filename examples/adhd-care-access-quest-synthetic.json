@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "quest_id": "SYNTHETIC-ADHD-001",
+  "data_mode": "SYNTHETIC_DEMO",
+  "status": "WAITING",
+  "current_stage": "ACCESS",
+  "stage_records": [
+    {
+      "stage": "INTAKE",
+      "state": "CONFIRMED",
+      "blocker": "NONE",
+      "source_refs": []
+    },
+    {
+      "stage": "ACCESS",
+      "state": "WAITING",
+      "blocker": "APPOINTMENT",
+      "source_refs": []
+    },
+    {
+      "stage": "DIAGNOSTIC_REVIEW",
+      "state": "NOT_STARTED",
+      "blocker": "NONE",
+      "source_refs": []
+    },
+    {
+      "stage": "CONTEXT_REVIEW",
+      "state": "NOT_STARTED",
+      "blocker": "NONE",
+      "source_refs": []
+    },
+    {
+      "stage": "OPTIONS",
+      "state": "NOT_STARTED",
+      "blocker": "NONE",
+      "source_refs": []
+    },
+    {
+      "stage": "SHARED_DECISION",
+      "state": "NOT_STARTED",
+      "blocker": "NONE",
+      "source_refs": []
+    },
+    {
+      "stage": "TREATMENT_START",
+      "state": "NOT_STARTED",
+      "blocker": "NONE",
+      "source_refs": []
+    },
+    {
+      "stage": "FOLLOW_UP",
+      "state": "NOT_STARTED",
+      "blocker": "NONE",
+      "source_refs": []
+    }
+  ],
+  "patient_reported_goals": [
+    {
+      "goal_id": "GOAL-001",
+      "description": "Improve day-to-day task completion with an agreed support plan.",
+      "measure_type": "TASK_COMPLETION"
+    }
+  ],
+  "options_discussed": [],
+  "decision_status": "NOT_YET_DISCUSSED",
+  "next_action": {
+    "action_type": "REQUEST_APPOINTMENT",
+    "owner": "USER",
+    "description": "Clarify the next available assessment appointment and required documents.",
+    "human_approval_required": true
+  },
+  "milestones": [
+    {
+      "milestone_id": "QUESTION_LIST_PREPARED",
+      "state": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "DOCUMENTS_ORGANIZED",
+      "state": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "APPOINTMENT_CONFIRMED",
+      "state": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "OPTIONS_EXPLAINED",
+      "state": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "CARE_PLAN_RECORDED",
+      "state": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "FOLLOW_UP_SCHEDULED",
+      "state": "NOT_STARTED"
+    },
+    {
+      "milestone_id": "PROCESS_BLOCKER_CLARIFIED",
+      "state": "NOT_STARTED"
+    }
+  ],
+  "source_refs": [],
+  "privacy_note": "Synthetic example only. Never put personal health information into the public repository."
+}
