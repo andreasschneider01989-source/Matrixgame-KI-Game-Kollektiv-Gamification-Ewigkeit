@@ -1,0 +1,102 @@
+{
+ "mode": "tower_defense",
+ "world_final": {
+  "mode": "tower_defense",
+  "wave": 2,
+  "wallet": 24,
+  "base_hp": 100.0,
+  "enemies": 2,
+  "towers": 3,
+  "events_recent": [
+   {
+    "t": "attack",
+    "from": "w2e3",
+    "to": "tower2",
+    "weapon": "sword",
+    "damage": 0.0,
+    "hit": false,
+    "target_hp": 955.8
+   },
+   {
+    "t": "attack",
+    "from": "tower0",
+    "to": "w2e2",
+    "weapon": "tower_arrow",
+    "damage": 10.12,
+    "hit": true,
+    "target_hp": 3.66
+   },
+   {
+    "t": "attack",
+    "from": "tower1",
+    "to": "w2e2",
+    "weapon": "tower_arrow",
+    "damage": 9.2,
+    "hit": true,
+    "target_hp": 0.0
+   },
+   {
+    "t": "attack",
+    "from": "tower2",
+    "to": "w2e4",
+    "weapon": "tower_arrow",
+    "damage": 7.6,
+    "hit": true,
+    "target_hp": 52.4
+   },
+   {
+    "t": "attack",
+    "from": "w2e3",
+    "to": "tower2",
+    "weapon": "sword",
+    "damage": 10.8,
+    "hit": true,
+    "target_hp": 945.0
+   },
+   {
+    "t": "attack",
+    "from": "w2e4",
+    "to": "tower2",
+    "weapon": "sword",
+    "damage": 10.8,
+    "hit": true,
+    "target_hp": 934.2
+   },
+   {
+    "t": "attack",
+    "from": "tower0",
+    "to": "w2e4",
+    "weapon": "tower_arrow",
+    "damage": 10.12,
+    "hit": true,
+    "target_hp": 42.28
+   },
+   {
+    "t": "attack",
+    "from": "w2e4",
+    "to": "tower2",
+    "weapon": "sword",
+    "damage": 10.8,
+    "hit": true,
+    "target_hp": 923.4
+   }
+  ]
+ },
+ "player": {
+  "player_id": "demo-agent",
+  "display_name": "",
+  "total_xp": 0,
+  "streak_days": 0,
+  "last_active_day": "",
+  "unlocked": [],
+  "stats": {
+   "buildings": 3,
+   "actions": 60,
+   "ticks": 57
+  },
+  "quests": [],
+  "metrics": {},
+  "level": 1
+ },
+ "ledger_entries": 60
+}

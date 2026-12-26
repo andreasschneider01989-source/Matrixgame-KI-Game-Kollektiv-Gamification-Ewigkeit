@@ -1,0 +1,30 @@
+{
+ "mode": "settler",
+ "world_final": {
+  "mode": "settler",
+  "tick": 60,
+  "population": 3,
+  "inventory": {},
+  "stations": [
+   "hand"
+  ],
+  "claimed": 0,
+  "buildings": []
+ },
+ "player": {
+  "player_id": "demo-agent",
+  "display_name": "",
+  "total_xp": 0,
+  "streak_days": 0,
+  "last_active_day": "",
+  "unlocked": [],
+  "stats": {
+   "ticks": 60,
+   "actions": 60
+  },
+  "quests": [],
+  "metrics": {},
+  "level": 1
+ },
+ "ledger_entries": 60
+}

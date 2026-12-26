@@ -1,0 +1,152 @@
+{
+ "mode": "melee_skirmish",
+ "world_final": {
+  "mode": "melee_skirmish",
+  "round": 60,
+  "alive": {
+   "0": 4,
+   "1": 2
+  },
+  "units": [
+   {
+    "unit_id": "t0_2",
+    "archetype": "infantry",
+    "team": 0,
+    "hp": 115.0,
+    "max_hp": 115.0,
+    "attack": 1.1,
+    "defense": 0.0,
+    "speed": 1.6,
+    "weapon": "sword",
+    "morale": 0.88,
+    "xp": 5,
+    "level": 2,
+    "position": [
+     3.0,
+     -0.2600896669038415
+    ],
+    "statuses": [],
+    "alive": true
+   },
+   {
+    "unit_id": "t0_3",
+    "archetype": "archer",
+    "team": 0,
+    "hp": 50.0,
+    "max_hp": 115.0,
+    "attack": 1.1,
+    "defense": 0.0,
+    "speed": 1.2,
+    "weapon": "bow",
+    "morale": 0.47,
+    "xp": 12,
+    "level": 2,
+    "position": [
+     6.6000000000000005,
+     0.20784007719238895
+    ],
+    "statuses": [],
+    "alive": true
+   },
+   {
+    "unit_id": "t0_4",
+    "archetype": "infantry",
+    "team": 0,
+    "hp": 132.25,
+    "max_hp": 132.25,
+    "attack": 1.21,
+    "defense": 0.0,
+    "speed": 1.6,
+    "weapon": "sword",
+    "morale": 1.0,
+    "xp": 22,
+    "level": 3,
+    "position": [
+     4.4456898233103015,
+     -0.12819062685134086
+    ],
+    "statuses": [],
+    "alive": true
+   },
+   {
+    "unit_id": "t0_5",
+    "archetype": "archer",
+    "team": 0,
+    "hp": 100.0,
+    "max_hp": 100.0,
+    "attack": 1.0,
+    "defense": 0.0,
+    "speed": 1.2,
+    "weapon": "bow",
+    "morale": 1.0,
+    "xp": 44,
+    "level": 1,
+    "position": [
+     11.0,
+     -0.8689422815203738
+    ],
+    "statuses": [],
+    "alive": true
+   },
+   {
+    "unit_id": "t1_2",
+    "archetype": "infantry",
+    "team": 1,
+    "hp": 132.25,
+    "max_hp": 132.25,
+    "attack": 1.21,
+    "defense": 0.0,
+    "speed": 1.6,
+    "weapon": "sword",
+    "morale": 1.0,
+    "xp": 10,
+    "level": 3,
+    "position": [
+     3.0,
+     -0.4812919713439847
+    ],
+    "statuses": [],
+    "alive": true
+   },
+   {
+    "unit_id": "t1_5",
+    "archetype": "archer",
+    "team": 1,
+    "hp": 29.75,
+    "max_hp": 115.0,
+    "attack": 1.1,
+    "defense": 0.0,
+    "speed": 1.2,
+    "weapon": "bow",
+    "morale": 0.35,
+    "xp": 27,
+    "level": 2,
+    "position": [
+     11.0,
+     -0.05947298495510411
+    ],
+    "statuses": [],
+    "alive": true
+   }
+  ],
+  "winner": null
+ },
+ "player": {
+  "player_id": "demo-agent",
+  "display_name": "",
+  "total_xp": 150,
+  "streak_days": 0,
+  "last_active_day": "",
+  "unlocked": [
+   "strategist"
+  ],
+  "stats": {
+   "decisions": 60,
+   "actions": 60
+  },
+  "quests": [],
+  "metrics": {},
+  "level": 2
+ },
+ "ledger_entries": 60
+}
