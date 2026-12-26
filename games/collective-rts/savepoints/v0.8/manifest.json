@@ -1,0 +1,79 @@
+{
+  "manifest_version": "1.0.0",
+  "savepoint_id": "matrixgame-collective-rts-v0.8",
+  "created_date": "2026-12-26",
+  "status": "user-playtested-baseline",
+  "game": {
+    "name": "Matrixgame Collective RTS Lab",
+    "version": "0.8.0",
+    "runtime": "single-file HTML, UTF-8, Canvas 2D, inline JavaScript",
+    "snapshot_api": "MatrixgameRTS / WorldSnapshot v0.8.0"
+  },
+  "artifacts": {
+    "playable_html": "games/collective-rts/matrixgame_collective_rts_lab_v0_8.html",
+    "plain_text_source": "games/collective-rts/source/matrixgame_collective_rts_lab_v0_8.html.txt",
+    "folder_readme": "games/collective-rts/README.md",
+    "savepoint_document": "docs/savepoints/MATRIXGAME_COLLECTIVE_RTS_V0_8.md",
+    "adapter_test": "games/collective-rts/tests/adapter-v0.8.cjs",
+    "reusable_selection_module": "matrixgame-core/collective-rts/selection/"
+  },
+  "github": {
+    "implementation_pr": 313,
+    "control_issue": 310,
+    "next_quest_issue": 314,
+    "implementation_branch": "feature/rts-selection-v0-5-2026-12-26",
+    "savepoint_branch": "savepoint/matrixgame-collective-rts-v0.8-2026-12-26",
+    "main_merged": false
+  },
+  "controls": [
+    "friendly-left-click-select-and-pilot",
+    "own-building-click-selects-building",
+    "combat-group-left-click-volley",
+    "combat-group-left-hold-repeat-fire-with-per-unit-cooldowns",
+    "selected-group-wasd-movement",
+    "selected-group-right-click-move-attack-harvest",
+    "single-pilot-space-melee",
+    "visible-manual-and-autonomous-sword-animation",
+    "rectangle-and-double-click-role-selection",
+    "escape-explicit-deselect"
+  ],
+  "verification": {
+    "adapter_tests": {
+      "passed": 17,
+      "failed": 0,
+      "source": "PR #313 v0.8 verification record"
+    },
+    "javascript_syntax": "passed",
+    "owner_playtest": "positive; owner described v0.8 as a well-controllable working minigame and requested a stable savepoint",
+    "desktop_visual_browser_test": "not completed"
+  },
+  "preservation_rules": [
+    "Do not overwrite the v0.8 baseline.",
+    "Implement zoom, pan, Infinity Canvas integration and new modes on separate feature branches.",
+    "Every input change must preserve the stable group-fire, group-WASD, right-click, pilot-lock and selection contract.",
+    "Views and overlays must not mutate canonical world state.",
+    "Keep HTML distributable; extract tested modules incrementally rather than performing a broad rewrite."
+  ],
+  "next_quests": [
+    {
+      "issue": 314,
+      "title": "Infinity Canvas Zoom, Camera and World Viewport"
+    },
+    {
+      "title": "Contextual production UI",
+      "status": "planned"
+    },
+    {
+      "title": "AI difficulty profiles and reproducible training",
+      "status": "planned"
+    },
+    {
+      "title": "Human versus Human local play",
+      "status": "planned"
+    },
+    {
+      "title": "Cross-game action, replay and metrics adapters",
+      "status": "planned"
+    }
+  ]
+}
