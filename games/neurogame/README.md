@@ -45,7 +45,7 @@ Future adapters may compile reviewed nodes to a read-only knowledge graph, quest
 
 - PubChem compound records for methylphenidate, bupropion and risperidone (parent-compound formulae).
 - Ritalin Adult Fachinformation (methylphenidate indication, monitoring and psychiatric warnings).
-- Zyban Summary of Product Characteristics (bupropion pharmacology, dose-dependent seizure risk, CYP2D6 inhibition and interactions).
+- Zyban / Elontril product information (bupropion pharmacology, dose-dependent seizure risk, CYP2D6 inhibition and interactions), plus 2026 German sources on current market availability and off-label smoking-cessation use.
 - Risperdal Fachinformation (receptor pharmacology and safety information).
 - NICE ADHD guideline NG87, recommendation 1.7.19 (acute psychotic/manic episode and ADHD medication review).
 
