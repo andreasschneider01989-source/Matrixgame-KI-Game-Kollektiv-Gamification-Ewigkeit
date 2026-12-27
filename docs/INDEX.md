@@ -15,6 +15,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Architektur und Zusammenarbeit
 
+- [Collective Escalation & Intelligence Network v0.1](COLLECTIVE_ESCALATION_INTELLIGENCE_NETWORK_V0_1.md) — mehrstufige Fallweiterleitung, unabhängige Prüfung, scoped Agenten, simulierte Verfahrenslabore, Plattform-Adapter und Opportunity-Pipeline.
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
