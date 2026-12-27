@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/contribution-karma-event.schema.json",
+  "title": "Matrixgame Verified Contribution Karma Event",
+  "description": "Evidence-linked contribution reward. This schema has no event type for silence, refusal, pausing, rest, relationship status or intimate activity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contribution_event_id",
+    "contributor_ref",
+    "contribution_type",
+    "artifact_uri",
+    "evidence_status",
+    "reviewed_at",
+    "award",
+    "visibility"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "contribution_event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "contributor_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "User-controlled pseudonymous reference; no direct personal identifier."
+    },
+    "contribution_type": {
+      "enum": [
+        "clear_reproducible_question",
+        "sourced_synthesis",
+        "reproducible_test",
+        "accepted_accessibility_or_docs",
+        "reviewed_code_or_model",
+        "independent_reproduction",
+        "accepted_release_contribution"
+      ]
+    },
+    "artifact_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "evidence_status": {
+      "const": "human_reviewed"
+    },
+    "review_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "award": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ledger",
+        "amount",
+        "unit",
+        "value_class",
+        "ruleset_version"
+      ],
+      "properties": {
+        "ledger": {
+          "const": "contribution_xp"
+        },
+        "amount": {
+          "enum": [
+            5,
+            10,
+            15,
+            20,
+            25
+          ]
+        },
+        "unit": {
+          "const": "XP"
+        },
+        "value_class": {
+          "const": "GAME"
+        },
+        "ruleset_version": {
+          "type": "string",
+          "pattern": "^matrixgame-karma-[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "visibility": {
+      "enum": [
+        "private",
+        "public_artifact_link_only"
+      ],
+      "default": "private"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

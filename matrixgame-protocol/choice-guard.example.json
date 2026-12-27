@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "interaction_id": "CHOICE-20261227-0001",
+  "interaction_type": "subscription_offer",
+  "created_at": "2026-12-27T16:19:00+01:00",
+  "visibility": "private",
+  "source_status": "user_supplied",
+  "agent_permission": "summarize",
+  "offer": {
+    "product_name": "Example AI service",
+    "trial_days": 14,
+    "trial_price_minor": 0,
+    "currency": "EUR",
+    "payment_method_required": true,
+    "auto_renew": true,
+    "renewal_price_minor": 1999,
+    "renewal_interval": "monthly",
+    "first_charge_at": "2027-01-10T00:00:00+01:00",
+    "cancellation_method": "Account settings; confirm cancellation receipt",
+    "cancellation_url": "https://example.org/cancel",
+    "terms_url": "https://example.org/terms",
+    "source_status": "user_supplied"
+  },
+  "pressure_flags": [],
+  "human_decision": "not_decided",
+  "decision_actor": "none",
+  "retention": "session_only"
+}

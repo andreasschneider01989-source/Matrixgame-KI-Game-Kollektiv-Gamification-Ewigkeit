@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/agent-grant.schema.json",
+  "title": "Matrixgame Scoped Agent Grant",
+  "description": "Explicit, resource-scoped, time-limited permission for a personal agent. Consequential actions are not granted by this record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "grant_id",
+    "owner_ref",
+    "agent_id",
+    "resource_scope",
+    "capabilities",
+    "granted_at",
+    "expires_at",
+    "revocable",
+    "human_approval_required"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "grant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "owner_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "resource_scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "description": "Specific user-selected resources or account scopes; no wildcard all-account scope."
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "summarize_selected_content",
+          "classify_selected_events",
+          "research_public_sources",
+          "draft_response",
+          "prepare_escalation_bundle",
+          "suggest_route",
+          "propose_calendar_slot",
+          "run_local_tests",
+          "send_user_approved_message"
+        ]
+      }
+    },
+    "granted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revoked": {
+      "type": "boolean",
+      "default": false
+    },
+    "revoked_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "revocable": {
+      "const": true
+    },
+    "human_approval_required": {
+      "const": true
+    },
+    "platform_connector": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "rate_limit_per_hour": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 30
+    },
+    "visibility": {
+      "enum": [
+        "private",
+        "shared_opt_in"
+      ],
+      "default": "private"
+    }
+  }
+}

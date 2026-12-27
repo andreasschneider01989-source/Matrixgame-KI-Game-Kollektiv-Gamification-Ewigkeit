@@ -15,7 +15,7 @@ Hypothese -> Simulation -> Experiment -> Messung -> Ergebnis (mit PAL-Status) ->
 Voraussetzung: Java 21 (keine weiteren Abhängigkeiten).
 
 ```bash
-bash test.sh     # baut und führt Core-, Planner-, Routine- und Physikchecks aus
+bash test.sh     # baut und führt Core-, Planner-, Routine-, Physik- und Eskalationschecks aus
 bash run.sh 200  # Arena mit 200 Seeds, schreibt results/ARENA.md
 java -cp out matrixgame.planning.ProjectPlannerDemo # zeigt Quest-Rangfolge mit synthetischen Daten
 java -cp out matrixgame.planning.GentleRoutineApp # öffnet die lokale Routineansicht
@@ -38,6 +38,7 @@ und `./run-routine.ps1`. `./build.ps1` kompiliert alle Java-Dateien mit dem inst
 | `planning.ProjectPlanner` | User Story → kausale IO-Schritte → Akzeptanztests → Zeitbox → Prognose → Ergebnis |
 | `planning.GentleRoutineApp` | lokale, freiwillige nächste Schritte mit Pause, skip ohne Strafscore und manueller Prognose |
 | `physics.GravityLawBaseline` | bedingte radiale Fluss-Baseline für verschiedene Raumdimensionen |
+| `escalation.EscalationRouter` | deterministische Fallweiterleitung mit Fach-, Rechte-, Sicherheits- und Interessenkonflikt-Gates; menschliche Entscheidungsrechte bleiben erhalten |
 
 Das erste Szenario (`src/matrixgame/commons`) ist eine **Allmende** (Tragedy of the Commons) mit
 vier Entscheidungsalgorithmen: `GreedyAgent`, `RandomAgent`, `ReciprocatorAgent` und `NMaxMaxAgent`

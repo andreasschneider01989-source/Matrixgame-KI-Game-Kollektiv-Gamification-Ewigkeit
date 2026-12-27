@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/escalation-case.schema.json",
+  "title": "Matrixgame Escalation Case",
+  "description": "Privacy-minimizing routing record. Store only redacted summaries and references; not full private messages or sensitive personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "domain",
+    "created_at",
+    "impact_level",
+    "complexity_level",
+    "uncertainty_level",
+    "current_tier",
+    "status",
+    "visibility",
+    "human_decision_required"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "domain": {
+      "enum": [
+        "GENERAL",
+        "TECHNICAL",
+        "PLATFORM_ACCOUNT",
+        "EDUCATION",
+        "EMPLOYMENT",
+        "CONSUMER",
+        "LEGAL",
+        "HEALTH",
+        "SAFETY",
+        "RESEARCH"
+      ]
+    },
+    "title_redacted": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "summary_redacted": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "private_record_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500,
+      "description": "Optional pointer to encrypted, user-controlled storage outside the public repository."
+    },
+    "impact_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "complexity_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "uncertainty_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "safety_critical": {
+      "type": "boolean",
+      "default": false
+    },
+    "rights_impact": {
+      "type": "boolean",
+      "default": false
+    },
+    "conflict_of_interest": {
+      "type": "boolean",
+      "default": false
+    },
+    "current_tier": {
+      "enum": [
+        "PERSONAL_AGENT",
+        "FRONTLINE",
+        "SPECIALIST",
+        "TEAM_LEAD",
+        "EXECUTIVE_REVIEW",
+        "INDEPENDENT_REVIEW",
+        "EXTERNAL_REVIEW"
+      ]
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "IN_REVIEW",
+        "PARTIALLY_RESOLVED",
+        "RESOLVED",
+        "APPEALED",
+        "WITHDRAWN",
+        "NO_FURTHER_INTERNAL_REVIEW"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "UNRESOLVED",
+        "PARTIALLY_RESOLVED",
+        "RESOLVED",
+        "APPEAL_REQUESTED",
+        "CONFLICT_OF_INTEREST"
+      ]
+    },
+    "evidence_references": {
+      "type": "array",
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "review_history": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "tier",
+          "outcome",
+          "recorded_at",
+          "human_reviewed"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "tier": {
+            "enum": [
+              "PERSONAL_AGENT",
+              "FRONTLINE",
+              "SPECIALIST",
+              "TEAM_LEAD",
+              "EXECUTIVE_REVIEW",
+              "INDEPENDENT_REVIEW",
+              "EXTERNAL_REVIEW"
+            ]
+          },
+          "reviewer_ref": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "outcome": {
+            "enum": [
+              "UNRESOLVED",
+              "PARTIALLY_RESOLVED",
+              "RESOLVED",
+              "APPEAL_REQUESTED",
+              "CONFLICT_OF_INTEREST"
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "evidence_references": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "human_reviewed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "human_decision_required": {
+      "const": true
+    },
+    "independent_review_available": {
+      "type": "boolean"
+    },
+    "visibility": {
+      "enum": [
+        "private",
+        "shared_opt_in"
+      ],
+      "default": "private"
+    },
+    "created_by_ref": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+name: Choice Guard
+
+on:
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "matrixgame-protocol/choice-guard.*"
+      - "matrixgame-protocol/communication-coordination.*"
+      - "matrixgame-protocol/motivation-quest.*"
+      - "matrixgame-protocol/contribution-karma-event.*"
+      - "matrixgame-protocol/escalation-case.*"
+      - "matrixgame-protocol/agent-grant.*"
+      - "matrixgame-protocol/escalation-network.sql"
+      - "matrixgame-protocol/escalation_router.py"
+      - "matrixgame-protocol/test_escalation_router.py"
+      - "matrixgame-core/matrixgame-core/src/**"
+      - "matrixgame-core/matrixgame-core/test/**"
+      - ".github/workflows/choice-guard.yml"
+  push:
+    branches: [ "main" ]
+    paths:
+      - "matrixgame-protocol/choice-guard.*"
+      - "matrixgame-protocol/escalation-network.sql"
+      - "matrixgame-protocol/communication-coordination.*"
+      - "matrixgame-protocol/motivation-quest.*"
+      - "matrixgame-protocol/contribution-karma-event.*"
+      - "matrixgame-protocol/escalation-case.*"
+      - "matrixgame-protocol/agent-grant.*"
+      - "matrixgame-protocol/escalation_router.py"
+      - "matrixgame-protocol/test_escalation_router.py"
+      - "matrixgame-core/matrixgame-core/src/**"
+      - "matrixgame-core/matrixgame-core/test/**"
+      - ".github/workflows/choice-guard.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /matrixgame-protocol/choice-guard.js
+            /matrixgame-protocol/choice-guard.test.js
+            /matrixgame-protocol/choice-guard.schema.json
+            /matrixgame-protocol/choice-guard.example.json
+            /matrixgame-protocol/communication-coordination.schema.json
+            /matrixgame-protocol/communication-coordination.example.json
+            /matrixgame-protocol/motivation-quest.schema.json
+            /matrixgame-protocol/motivation-quest.example.json
+            /matrixgame-protocol/contribution-karma-event.schema.json
+            /matrixgame-protocol/contribution-karma-event.example.json
+            /matrixgame-protocol/escalation_router.py
+            /matrixgame-protocol/test_escalation_router.py
+            /matrixgame-protocol/escalation-case.schema.json
+            /matrixgame-protocol/escalation-case.example.json
+            /matrixgame-protocol/agent-grant.schema.json
+            /matrixgame-protocol/agent-grant.example.json
+            /matrixgame-protocol/escalation-network.sql
+            /matrixgame-core/matrixgame-core/src/
+            /matrixgame-core/matrixgame-core/test/
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run deterministic Choice Guard tests
+        run: node --test matrixgame-protocol/choice-guard.test.js
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile Matrix Core and run escalation self-check
+        run: |
+          mkdir -p /tmp/matrix-core-out
+          javac --release 21 -Xlint:all -d /tmp/matrix-core-out $(find matrixgame-core/matrixgame-core/src matrixgame-core/matrixgame-core/test -name "*.java")
+          java -ea -cp /tmp/matrix-core-out matrixgame.escalation.EscalationRouterSelfCheck
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Python escalation and tribunal tests
+        run: |
+          cd matrixgame-protocol
+          python -m unittest -v test_escalation_router.py
+      - name: Smoke-test SQLite schema
+        run: |
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          connection = sqlite3.connect(":memory:")
+          connection.executescript(Path("matrixgame-protocol/escalation-network.sql").read_text())
+          names = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+          expected = {"escalation_case", "escalation_event", "agent_grant", "knowledge_idea", "contribution_record", "simulated_review"}
+          assert expected <= names, (expected, names)
+          print("SQLite escalation schema: valid")
+          PY
+      - name: Validate JSON Schema and example
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install jsonschema
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator, FormatChecker
+
+          pairs = [
+              ("choice-guard.schema.json", "choice-guard.example.json"),
+              ("communication-coordination.schema.json", "communication-coordination.example.json"),
+              ("motivation-quest.schema.json", "motivation-quest.example.json"),
+              ("contribution-karma-event.schema.json", "contribution-karma-event.example.json"),
+              ("escalation-case.schema.json", "escalation-case.example.json"),
+              ("agent-grant.schema.json", "agent-grant.example.json"),
+          ]
+          for schema_name, example_name in pairs:
+              schema = json.loads(Path("matrixgame-protocol", schema_name).read_text())
+              example = json.loads(Path("matrixgame-protocol", example_name).read_text())
+              Draft202012Validator.check_schema(schema)
+              Draft202012Validator(schema, format_checker=FormatChecker()).validate(example)
+              print(f"{schema_name}: schema and example valid")
+          PY

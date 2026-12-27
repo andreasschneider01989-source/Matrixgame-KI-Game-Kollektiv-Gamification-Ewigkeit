@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/choice-guard.schema.json",
+  "title": "Matrixgame Choice Guard Interaction Record",
+  "description": "A private-by-default record for reviewing offers and interactions. It never authorizes an agent to accept, pay, subscribe, or send messages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "interaction_id",
+    "interaction_type",
+    "created_at",
+    "visibility",
+    "agent_permission",
+    "human_decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "interaction_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "interaction_type": {
+      "enum": [
+        "subscription_offer",
+        "interpersonal_message",
+        "work_offer",
+        "learning_quest",
+        "general_request"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "visibility": {
+      "enum": [
+        "private",
+        "shared_opt_in"
+      ],
+      "default": "private"
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "source_status": {
+      "enum": [
+        "provider_terms_verified",
+        "user_supplied",
+        "unverified",
+        "unknown"
+      ],
+      "default": "unknown"
+    },
+    "message_text": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "agent_permission": {
+      "enum": [
+        "none",
+        "summarize",
+        "draft_only"
+      ],
+      "default": "none"
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product_name",
+        "trial_days",
+        "trial_price_minor",
+        "currency",
+        "payment_method_required",
+        "auto_renew",
+        "terms_url"
+      ],
+      "properties": {
+        "product_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "trial_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "trial_price_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "payment_method_required": {
+          "type": "boolean"
+        },
+        "auto_renew": {
+          "type": "boolean"
+        },
+        "renewal_price_minor": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "renewal_interval": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "weekly",
+            "monthly",
+            "quarterly",
+            "yearly",
+            "other",
+            null
+          ]
+        },
+        "first_charge_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "cancellation_method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "cancellation_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "terms_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_status": {
+          "enum": [
+            "provider_terms_verified",
+            "user_supplied",
+            "unverified",
+            "unknown"
+          ],
+          "default": "unknown"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "auto_renew": {
+                "const": true
+              }
+            },
+            "required": [
+              "auto_renew"
+            ]
+          },
+          "then": {
+            "required": [
+              "renewal_price_minor",
+              "renewal_interval",
+              "first_charge_at",
+              "cancellation_method"
+            ]
+          }
+        }
+      ]
+    },
+    "pressure_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "urgency",
+          "scarcity",
+          "guilt",
+          "authority_pressure",
+          "unclear_price",
+          "unclear_renewal",
+          "unclear_cancellation",
+          "repeated_prompt"
+        ]
+      }
+    },
+    "human_decision": {
+      "enum": [
+        "not_decided",
+        "request_information",
+        "defer",
+        "decline",
+        "accept_after_review"
+      ]
+    },
+    "decision_actor": {
+      "enum": [
+        "human_user",
+        "none"
+      ],
+      "default": "none"
+    },
+    "review_notes_private": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "retention": {
+      "enum": [
+        "session_only",
+        "user_saved",
+        "delete_after_review"
+      ],
+      "default": "session_only"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "interaction_type": {
+            "const": "subscription_offer"
+          }
+        },
+        "required": [
+          "interaction_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "offer"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "human_decision": {
+            "const": "accept_after_review"
+          }
+        },
+        "required": [
+          "human_decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision_actor": {
+            "const": "human_user"
+          }
+        }
+      }
+    }
+  ]
+}

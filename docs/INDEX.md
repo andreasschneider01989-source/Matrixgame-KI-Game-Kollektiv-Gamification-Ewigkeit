@@ -15,11 +15,16 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Architektur und Zusammenarbeit
 
+- [Collective Escalation & Intelligence Network v0.1](COLLECTIVE_ESCALATION_INTELLIGENCE_NETWORK_V0_1.md) — mehrstufige Fallweiterleitung, unabhängige Prüfung, scoped Agenten, simulierte Verfahrenslabore, Plattform-Adapter und Opportunity-Pipeline.
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
 - [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) — dauerhafter Ablauf, um neue Videos, Tabs und Ideen zu erfassen, zu prüfen und an vorhandene Quests zu routen, ohne automatisch neue Projekte zu starten.
 - [Research Signal Schema](../matrixgame-protocol/research-signal.schema.json) — maschinenlesbarer Quellen-/Claim-/Crosslink-/Routing-Vertrag.
+- [Communication Coordination Schema](../matrixgame-protocol/communication-coordination.schema.json) — privater, consent-basierter Vertrag für Kommunikationspräferenzen, Empfangsbestätigungen, Vereinbarungen und widerrufbare Agenten-Delegation; kein Antwortgeschwindigkeits-Score.
+- [Choice Guard Schema](../matrixgame-protocol/choice-guard.schema.json) — strukturierter Datensatz zur Prüfung von Testangeboten und menschlichen Entscheidungen; ohne automatisierte Annahme.
+- [Motivation Quest Schema](../matrixgame-protocol/motivation-quest.schema.json) — benutzergewählte Lernquests mit Pausen-, Erholungs- und Autonomieschutz.
+- [Contribution Karma Event Schema](../matrixgame-protocol/contribution-karma-event.schema.json) — pseudonyme, menschlich geprüfte und evidenzgebundene XP-Beiträge; keine Bewertung von Schweigen oder Beziehungen.
 - [YouTube Signal Batch 19.12.2026](../research/inbox/2026-12-19-youtube-signal-batch.md) — vorlesefreundliche Auswertung der geöffneten Videothemen mit Quellenstatus und Verknüpfungen zu bestehenden Matrixgame-Quests.
 - [Life, Agriculture and Astrobiology Signal Batch 19.12.2026](../research/inbox/2026-12-19-life-agriculture-astrobiology-video-batch.md) — aktuelle offene Tabs, Transkript-/Kommentarstatus, Wissenschaftsquellen und Routing zur Evolution-Lab-Quest.
 - [Matrixgame × Geodesic Observer — Collaboration, Impact and Funding Readiness](MATRIXGAME_GEODESIC_COLLABORATION_IMPACT_AND_FUNDING_READINESS_2026-12-18.md) — Vergleich beider Forschungsarchitekturen, Proof-to-Simulation-Plan, verantwortliche Open-Source-Kollaboration und Förder-/Supportpfade (Snapshot 18.12.2026).
@@ -40,6 +45,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Lernen und soziale Gestaltung
 
+- [Opt-in Contribution & Social Karma Ledger v0.1](OPT_IN_CONTRIBUTION_AND_SOCIAL_KARMA_LEDGER_V0_1.md) — Vorschlag für getrennte Ressourcen-, Beitrags-, Skill-, Kooperations- und private Reflexions-Ledger; mit Datenschutz-, Consent- und Anti-Punishment-Regeln.
+- [Interaction, Motivation & Choice Guard v0.1](INTERACTION_MOTIVATION_CHOICE_GUARD_V0_1.md) — Entscheidungsunterstützung gegen Abo-Fallen und Druckmechaniken, mit Kommunikationsagenten-, Motivations- und Karma-Regeln sowie lokalem JS-Prototyp.
 - [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md) — Vorschläge für freiwillige Lernmechaniken.
 - [Collective AI Accessibility](COLLECTIVE_AI_ACCESSIBILITY_AND_GLOBAL_PARTICIPATION.md) — Zugänglichkeit und Teilnahme.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
