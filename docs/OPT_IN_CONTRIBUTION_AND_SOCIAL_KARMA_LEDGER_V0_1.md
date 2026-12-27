@@ -89,6 +89,8 @@ An AI agent may help a participant:
 
 An agent must not impersonate a person, send messages without explicit authorization, infer consent from silence, negotiate on behalf of another person without their opt-in, or disclose private context. A shared mediation agent requires informed opt-in from every participant, visible attribution, and a way to stop the process.
 
+The machine-readable coordination contract is [communication-coordination.schema.json](../matrixgame-protocol/communication-coordination.schema.json), with a private request example in [communication-coordination.example.json](../matrixgame-protocol/communication-coordination.example.json). It records coordination metadata only. It has no response-speed score, no non-response penalty, and no capability to compel a reply. Agent delegation is scoped, time-limited, revocable, off by default, and requires human review before sending a message.
+
 ## 7. Currency and resource exchange: staged approach
 
 **MVP:** non-transferable, non-redeemable game XP and simulated credits only. Label every value as `REAL`, `ESTIMATE`, or `GAME`; include unit, source, timestamp, and calculation version. Never imply that simulated credits represent provider compute, money, or a claim on another person's labour.
