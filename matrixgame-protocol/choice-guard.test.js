@@ -84,3 +84,29 @@ test("external actions are never automated", () => {
   assert.equal(report.automatic_external_action, false);
   assert.equal(report.offer_review.agent_may_accept, false);
 });
+
+test("reusable engine classes expose the same deterministic rules", () => {
+  const engine = new guard.ChoiceGuardEngine();
+  const coordinator = new guard.CommunicationCoordinator();
+  const motivation = new guard.MotivationProtocol();
+  const ledger = new guard.ContributionKarmaLedger();
+
+  assert.equal(engine.assessOffer(completeOffer).status, "READY_FOR_HUMAN_REVIEW");
+  assert.equal(coordinator.transition("pending", "decline").state, "declined");
+  assert.equal(motivation.assessQuest({
+    goal: "Complete one test",
+    user_chosen: true,
+    clear_stop_option: true,
+    breaks_allowed: true,
+    no_penalty_for_pause: true,
+    streak_penalty: false,
+    variable_reward_pressure: false,
+    observable_success_criterion: "One passing test"
+  }).status, "AUTONOMY_SUPPORTING_DRAFT");
+  assert.equal(ledger.award({
+    kind: "reproducible_test",
+    evidence_status: "human_reviewed",
+    artifact_uri: "https://github.com/example/project/pull/42"
+  }).xp, 15);
+});
+
