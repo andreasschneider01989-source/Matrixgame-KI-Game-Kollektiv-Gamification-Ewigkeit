@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test');const assert=require('node:assert/strict');
+const M=require('../src/neuro-model.js');
+test('STDP sign follows pair order',()=>{assert.ok(M.pairStdpDelta(10)>0);assert.ok(M.pairStdpDelta(-10)<0);assert.equal(M.pairStdpDelta(0),0);});
+test('three-factor update needs eligibility and a teaching signal',()=>{assert.equal(M.applyThreeFactorUpdate(.5,.6,0,.1).delta,0);assert.ok(M.applyThreeFactorUpdate(.5,.6,1,.1).delta>0);assert.ok(M.applyThreeFactorUpdate(.5,.6,-1,.1).delta<0);});
+test('weight is bounded',()=>{assert.equal(M.applyThreeFactorUpdate(.99,1,1,1).weight,1);});
+test('TD error tracks better/worse outcome',()=>{assert.equal(M.temporalDifferenceError(.9,.5),.4);assert.equal(M.temporalDifferenceError(.1,.5),-.4);});
+test('coactivity worked example',()=>{const r=M.coincidenceTeachingExample(.8,.75,.9,.5,.15);assert.ok(Math.abs(r.weightDelta-.036)<1e-12);});
+test('receptor context gives sign; transmitter label alone is not hardcoded',()=>{const n=new M.NeuroNetwork();n.addNeuron({id:'a',threshold:.5,leak:0});n.addNeuron({id:'b',threshold:99,leak:0});n.addSynapse({id:'ab',preId:'a',postId:'b',transmitter:'GABA',receptor:{sign:1},weight:.5,clearanceTau:100});n.step({a:1});assert.ok(n.step().currents.b>0);});
+test('spike releases transmitter with MODEL provenance',()=>{const n=new M.NeuroNetwork();n.addNeuron({id:'a',threshold:.5,leak:0});n.addNeuron({id:'b',threshold:99,leak:0});n.addSynapse({id:'ab',preId:'a',postId:'b'});assert.ok(n.step({a:1}).events.some(e=>e.type==='TRANSMITTER_RELEASE'&&e.epistemicStatus==='MODEL'));});
+test('decision value update',()=>{const a=new M.DecisionAgent(['practice','rest'],.5);assert.equal(a.update('practice',.9,.2).newValue,.58);});
