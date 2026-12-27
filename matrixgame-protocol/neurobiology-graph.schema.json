@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/neurobiology-graph-v0.1.json",
+  "title": "Matrixgame Neurobiology Graph v0.1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "graphId",
+    "nodes",
+    "edges",
+    "epistemicPolicy"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "matrixgame.neurobiology-graph/0.1"
+    },
+    "graphId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "epistemicPolicy": {
+      "type": "object",
+      "required": [
+        "evidenceStatuses",
+        "noAutomaticValidation"
+      ],
+      "properties": {
+        "evidenceStatuses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "noAutomaticValidation": {
+          "const": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "epistemicStatus"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9._:-]+$"
+        },
+        "kind": {
+          "enum": [
+            "NEURON",
+            "SYNAPSE",
+            "TRANSMITTER",
+            "RECEPTOR",
+            "TRANSPORTER",
+            "ENZYME",
+            "GLIA",
+            "ION_CHANNEL",
+            "CIRCUIT",
+            "BEHAVIOUR",
+            "INTERVENTION",
+            "MODEL_VARIABLE",
+            "OUTCOME"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chemicalClass": {
+          "type": "string"
+        },
+        "receptorFamily": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "functionalRole": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceLevel": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2_CORROBORATION_CANDIDATE",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        "epistemicStatus": {
+          "enum": [
+            "SOURCE_ASSERTION",
+            "FACT_REVIEWED",
+            "MODEL",
+            "HYPOTHESIS",
+            "OPEN",
+            "FICTION"
+          ]
+        },
+        "reviewNotes": {
+          "type": "string"
+        },
+        "realWorldTruth": {
+          "enum": [
+            "NOT_ESTABLISHED",
+            "SUPPORTED_WITH_SCOPE",
+            "ESTABLISHED_WITH_SCOPE",
+            "NOT_APPLICABLE"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "from",
+        "to",
+        "relation",
+        "epistemicStatus"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "RELEASES",
+            "BINDS",
+            "ACTIVATES",
+            "INHIBITS",
+            "REUPTAKES",
+            "DEGRADES",
+            "CLEARS_VIA_GLIA",
+            "CO_RELEASES",
+            "MODULATES",
+            "PROJECTS_TO",
+            "INTEGRATES_WITH",
+            "PLASTICITY_DEPENDS_ON",
+            "PROPOSES_CAUSAL_LINK"
+          ]
+        },
+        "mechanism": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidenceLevel": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2_CORROBORATION_CANDIDATE",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        "epistemicStatus": {
+          "enum": [
+            "SOURCE_ASSERTION",
+            "FACT_REVIEWED",
+            "MODEL",
+            "HYPOTHESIS",
+            "OPEN",
+            "FICTION"
+          ]
+        },
+        "humanReviewed": {
+          "type": "boolean"
+        },
+        "causalModelRef": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "timeIndex",
+        "epistemicStatus"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "ACTION_POTENTIAL_ARRIVAL",
+            "CALCIUM_ENTRY",
+            "VESICLE_FUSION",
+            "TRANSMITTER_RELEASE",
+            "RECEPTOR_RESPONSE",
+            "POSTSYNAPTIC_INTEGRATION",
+            "SIGNAL_CLEARANCE",
+            "PLASTICITY_UPDATE",
+            "DECISION",
+            "OUTCOME"
+          ]
+        },
+        "timeIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "participantIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "state": {
+          "type": "object"
+        },
+        "dimensionlessToyValues": {
+          "type": "boolean"
+        },
+        "epistemicStatus": {
+          "enum": [
+            "SOURCE_ASSERTION",
+            "FACT_REVIEWED",
+            "MODEL",
+            "HYPOTHESIS",
+            "OPEN",
+            "FICTION"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
