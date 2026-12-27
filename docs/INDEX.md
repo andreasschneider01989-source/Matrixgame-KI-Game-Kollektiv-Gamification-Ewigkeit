@@ -40,6 +40,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Lernen und soziale Gestaltung
 
+- [Opt-in Contribution & Social Karma Ledger v0.1](OPT_IN_CONTRIBUTION_AND_SOCIAL_KARMA_LEDGER_V0_1.md) — Vorschlag für getrennte Ressourcen-, Beitrags-, Skill-, Kooperations- und private Reflexions-Ledger; mit Datenschutz-, Consent- und Anti-Punishment-Regeln.
 - [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md) — Vorschläge für freiwillige Lernmechaniken.
 - [Collective AI Accessibility](COLLECTIVE_AI_ACCESSIBILITY_AND_GLOBAL_PARTICIPATION.md) — Zugänglichkeit und Teilnahme.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
