@@ -194,7 +194,7 @@ Social reflection remains private by default and describes the user's own experi
 
 This is an interface sketch for future adapters; the runnable MVP is CommonJS JavaScript in `choice-guard.js`.
 
-The runnable module exports four stateless classes:
+The runnable module exports four stateless classes. Persistent record shapes are defined separately in [choice-guard.schema.json](../matrixgame-protocol/choice-guard.schema.json), [motivation-quest.schema.json](../matrixgame-protocol/motivation-quest.schema.json), and [contribution-karma-event.schema.json](../matrixgame-protocol/contribution-karma-event.schema.json).
 
 ~~~javascript
 const {
