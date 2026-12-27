@@ -114,6 +114,15 @@ public final class StrategyAndGoSelfCheck {
         require(game.legalActions(state).contains(result.action()), "MCTS action belongs to legal action set");
         require(result.iterations() == 40, "MCTS uses requested iteration budget");
         require(result.predictedUtilities().size() == 3, "MCTS preserves the multiplayer utility vector");
+        DecisionTrace trace = DecisionTrace.capture(
+                "test-run", "turn-0", Instant.parse("2026-12-27T18:00:00Z"),
+                "multiplayer-go", "rules-v0.1", 0, 42L, 2, game, state, result);
+        require(trace.legalActionKeys().contains(trace.selectedActionKey()),
+                "decision trace preserves the legal action set and selected action");
+        require(trace.stateKeyBefore().equals(game.stateKey(state)),
+                "decision trace pins the exact pre-move state key");
+        require(trace.searchStats().nodesVisited() > 0,
+                "decision trace exposes rollout/search counters; node count remains available");
     }
 
     private static void require(boolean condition, String message) {
