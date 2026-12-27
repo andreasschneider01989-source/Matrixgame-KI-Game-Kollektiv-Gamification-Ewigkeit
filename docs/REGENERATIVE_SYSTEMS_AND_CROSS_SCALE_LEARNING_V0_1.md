@@ -160,7 +160,7 @@ Do not create a second knowledge graph, formula compiler, research inbox or univ
 
 ## 10. Training data and learning quests
 
-Build teaching material as **small, labeled examples**, not as a dump of user conversations:
+Build teaching material as **small, labeled examples**, not as a dump of user conversations. A reusable six-record synthetic JSONL fixture now lives at `matrixgame-protocol/cross-scale-training-examples.jsonl`, validated against `matrixgame-protocol/cross-scale-training-example.schema.json`. GitHub Actions validates each record. These are transparent instructional fixtures, not a validated scientific corpus or an automatically suitable fine-tuning dataset.
 
 1. a synthetic molecular interaction graph (charges, geometry, solvent context, bond/interaction type);
 2. a synthetic cell-cycle state machine (damage detected → pause → repair result → continue or stop);
