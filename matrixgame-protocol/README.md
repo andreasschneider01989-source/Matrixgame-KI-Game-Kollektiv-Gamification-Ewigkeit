@@ -17,12 +17,13 @@ This folder contains portable interfaces and local reference prototypes for Matr
 - `regenerative-state.schema.json` / `regenerative-state.example.json` – static model references plus dynamic event/snapshot contract.
 - `regenerative-state.sql` – SQLite reference tables for model manifests, runtime aggregates/events, snapshots, validation runs and checkpoints.
 - `regenerative_loop.py` / `test_regenerative_loop.py` – append-only in-memory event journal, deterministic replay, snapshots and pure checkpoint routing.
+- `cross-scale-training-example.schema.json` / `cross-scale-training-examples.jsonl` – six source-labelled synthetic teaching fixtures for molecular, cellular, psychological, statistical, social and simulation concepts.
 - `game-state.example.json`, `engine.js` – example state and deterministic local functions.
 - Matrix Core Java 21 adds `matrixgame.escalation.EscalationRouter` with a dependency-free self-check.
 
 ## Quick local tests
 
-Requires Python 3.10+ and Node.js 18+ for the existing JavaScript prototype.
+Requires Python 3.10+ and Node.js 18+ for the existing JavaScript prototype. The Python event-journal module has no runtime third-party dependencies.
 
 From this folder:
 
@@ -32,7 +33,26 @@ python -m unittest -v test_escalation_router.py
 python -m unittest -v test_regenerative_loop.py
 ```
 
-The example event-journal module has no runtime third-party dependencies.
+Validate the synthetic JSONL teaching fixtures from this folder after installing `jsonschema`:
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+from jsonschema import Draft202012Validator, FormatChecker
+
+schema = json.loads(Path("cross-scale-training-example.schema.json").read_text())
+Draft202012Validator.check_schema(schema)
+validator = Draft202012Validator(schema, format_checker=FormatChecker())
+rows = Path("cross-scale-training-examples.jsonl").read_text().splitlines()
+for line_number, line in enumerate(rows, start=1):
+    if line.strip():
+        validator.validate(json.loads(line))
+print(f"{len(rows)} synthetic learning examples validated")
+PY
+```
+
+These fixtures are instructional examples, not a validated scientific corpus or an automatically suitable fine-tuning dataset. Preserve their source status and common-misconception fields when reusing them.
 
 ## Static versus dynamic state
 
