@@ -103,3 +103,19 @@ These findings inform design choices; they do not prove that the Matrixgame impl
 6. **Cross-task quest router:** one optional short cognitive task plus one strategy task; never force both into every daily routine.
 
 Connect these tasks to Strategy Lab issue #270 and the Matrixgame Quest Hub #300. Do not fork another source of truth.
+
+
+## Storage split: static definitions vs. dynamic play
+
+Keep the Git repository as the versioned source for **static, shareable artifacts**: engine code, rule profiles, schema versions, synthetic benchmark boards, deterministic test vectors, and documentation. Do not commit private daily scores, real acquaintance profiles, conversations, or personal medical/social data.
+
+For local play, use a per-run append-only journal under `%USERPROFILE%/.matrixgame/runs/<run-id>/` (Windows) or `~/.matrixgame/runs/<run-id>/` (Linux/macOS):
+
+- `manifest.json`: game/ruleset version, engine build, algorithm/profile, seed, player slots (pseudonymous), initial state hash, start timestamp, and storage schema version.
+- `events.jsonl`: ordered turn/decision events with before/after state hashes, actor index, legal-action keys, selected action, predicted utility vector, search budget/statistics, and timestamp.
+- `snapshots/<turn>.json`: optional serialized engine state at the initial position and periodic checkpoints. The engine is authoritative; event replay and snapshot hash must agree.
+- `result.json`: terminal utility vector, scoring ruleset, run duration, and replay-validation status.
+
+Write each event atomically (temporary file then rename), preserve the original event, and create a new correction event rather than silently rewriting history. A stable run ID, monotonic turn index, ruleset version and deterministic seed make replays auditable. Keep local sessions local by default. A future sync adapter needs explicit opt-in, encryption, scoped credentials, deletion/export support, and a private store; public GitHub is not a suitable repository for raw personal play histories.
+
+For face/name/context training, synthetic character cards are the public test fixture. Real acquaintance information must remain private and should not include a copied conversation transcript. Store only the minimum fields needed for the exercise and allow deletion. Aggregate cognitive results by attempt (accuracy, hit/miss/false-alarm counts, median response latency, lag, stimulus count, seed, and voluntary difficulty) without interpreting them as a clinical diagnosis or a global IQ score.
