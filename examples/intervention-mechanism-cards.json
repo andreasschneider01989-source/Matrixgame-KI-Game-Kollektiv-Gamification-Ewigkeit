@@ -1,0 +1,11 @@
+{
+ "catalogVersion":"matrixgame.intervention-mechanism-cards/0.1",
+ "status":"EDUCATIONAL_ONLY_REQUIRES_CLINICAL_REVIEW",
+ "policy":"Mechanisms only; no doses, administration, sourcing, conversion, personal recommendations or effect prediction.",
+ "cards":[
+  {"id":"MED.MPH","name":"Methylphenidate","class":"prescription psychostimulant","mechanism":["DAT inhibition","NET inhibition","reduced reuptake in relevant neural systems"],"clinicalScope":"clinician-managed ADHD treatment after assessment","riskBoundary":"individual benefit/risk review and follow-up; not a self-directed substitute for illicit stimulants"},
+  {"id":"MED.AMPHETAMINE_CLASS","name":"Amphetamine-class stimulants","class":"stimulant class","mechanism":["transporter-substrate actions","can alter transporter directionality and vesicular handling","mechanistically distinct from methylphenidate"],"clinicalScope":"compound- and indication-specific clinician-managed use only","riskBoundary":"no dose conversion or non-medical use instructions"},
+  {"id":"MED.ATOMOXETINE","name":"Atomoxetine","class":"non-stimulant ADHD medicine","mechanism":["noradrenaline transporter inhibition"],"clinicalScope":"prescriber evaluates suitability and monitoring","riskBoundary":"not a universal replacement"},
+  {"id":"MED.RISPERIDONE","name":"Risperidone","class":"antipsychotic","mechanism":["antagonist action at D2 receptors","antagonist action at several serotonin receptor families including 5-HT2A"],"clinicalScope":"prescriber evaluates diagnosis, benefits, adverse effects and interactions","riskBoundary":"not a stimulant antidote"}
+ ]
+}
