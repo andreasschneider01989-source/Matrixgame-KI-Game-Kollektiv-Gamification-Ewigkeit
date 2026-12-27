@@ -20,7 +20,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
 - [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) — dauerhafter Ablauf, um neue Videos, Tabs und Ideen zu erfassen, zu prüfen und an vorhandene Quests zu routen, ohne automatisch neue Projekte zu starten.
+- [Regenerative Systems & Cross-Scale Learning v0.1](REGENERATIVE_SYSTEMS_AND_CROSS_SCALE_LEARNING_V0_1.md) — evidenzbewusste Verbindung von molekularer Selbstorganisation, Zellregeneration, Psychologie, sozialen Systemen und emergenten Simulationen; mit Event-Journal, Snapshots, Checkpoints und Datenschutzregeln.
 - [Research Signal Schema](../matrixgame-protocol/research-signal.schema.json) — maschinenlesbarer Quellen-/Claim-/Crosslink-/Routing-Vertrag.
+- [Regenerative State Schema](../matrixgame-protocol/regenerative-state.schema.json) und [SQLite runtime schema](../matrixgame-protocol/regenerative-state.sql) — Verträge für statische Model-Manifestdaten, dynamische Ereignisse, Zustands-Snapshots und Validierungsläufe.
 - [Communication Coordination Schema](../matrixgame-protocol/communication-coordination.schema.json) — privater, consent-basierter Vertrag für Kommunikationspräferenzen, Empfangsbestätigungen, Vereinbarungen und widerrufbare Agenten-Delegation; kein Antwortgeschwindigkeits-Score.
 - [Choice Guard Schema](../matrixgame-protocol/choice-guard.schema.json) — strukturierter Datensatz zur Prüfung von Testangeboten und menschlichen Entscheidungen; ohne automatisierte Annahme.
 - [Motivation Quest Schema](../matrixgame-protocol/motivation-quest.schema.json) — benutzergewählte Lernquests mit Pausen-, Erholungs- und Autonomieschutz.
@@ -35,7 +37,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [LUMINI Model IR schema](../matrixgame-protocol/lumini-model-ir.schema.json) — JSON-Schema-Vertrag für die erste IR-Version.
 - [Cross-disciplinary model architecture and Python MVP](MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md) — Schichtenmodell von Sprache und Mathematik bis zu kollektiven Entscheidungen; Status und nächste Entwicklungsschritte.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
-- [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
+- [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokale Prototypen, kein öffentlicher Multiplayer-Dienst.
 - [Transparent Assistance Protocol](TRANSPARENT_ASSISTANCE_PROTOCOL.md) — Status, Gründe und sichere Alternativen bei vollständiger, teilweiser oder blockierter KI-Hilfe.
 
 ## Fragment 6 – Kontinuität und Synthese
