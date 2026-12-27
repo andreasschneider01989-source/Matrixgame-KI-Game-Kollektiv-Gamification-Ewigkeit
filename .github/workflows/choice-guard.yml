@@ -13,6 +13,9 @@ on:
     branches: [ "main" ]
     paths:
       - "matrixgame-protocol/choice-guard.*"
+      - "matrixgame-protocol/communication-coordination.*"
+      - "matrixgame-protocol/motivation-quest.*"
+      - "matrixgame-protocol/contribution-karma-event.*"
       - ".github/workflows/choice-guard.yml"
 
 permissions:
