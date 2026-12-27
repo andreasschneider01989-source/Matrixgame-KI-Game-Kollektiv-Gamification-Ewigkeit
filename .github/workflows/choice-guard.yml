@@ -20,6 +20,7 @@ on:
     branches: [ "main" ]
     paths:
       - "matrixgame-protocol/choice-guard.*"
+      - "matrixgame-protocol/escalation-network.sql"
       - "matrixgame-protocol/communication-coordination.*"
       - "matrixgame-protocol/motivation-quest.*"
       - "matrixgame-protocol/contribution-karma-event.*"
@@ -77,10 +78,6 @@ jobs:
           mkdir -p /tmp/matrix-core-out
           javac --release 21 -Xlint:all -d /tmp/matrix-core-out $(find matrixgame-core/matrixgame-core/src matrixgame-core/matrixgame-core/test -name "*.java")
           java -ea -cp /tmp/matrix-core-out matrixgame.escalation.EscalationRouterSelfCheck
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
