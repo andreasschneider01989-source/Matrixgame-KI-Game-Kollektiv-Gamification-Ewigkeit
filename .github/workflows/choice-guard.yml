@@ -10,6 +10,7 @@ on:
       - "matrixgame-protocol/contribution-karma-event.*"
       - "matrixgame-protocol/escalation-case.*"
       - "matrixgame-protocol/agent-grant.*"
+      - "matrixgame-protocol/escalation-network.sql"
       - "matrixgame-protocol/escalation_router.py"
       - "matrixgame-protocol/test_escalation_router.py"
       - "matrixgame-core/matrixgame-core/src/**"
@@ -57,6 +58,7 @@ jobs:
             /matrixgame-protocol/escalation-case.example.json
             /matrixgame-protocol/agent-grant.schema.json
             /matrixgame-protocol/agent-grant.example.json
+            /matrixgame-protocol/escalation-network.sql
             /matrixgame-core/matrixgame-core/src/
             /matrixgame-core/matrixgame-core/test/
       - name: Set up Node.js
@@ -87,6 +89,18 @@ jobs:
         run: |
           cd matrixgame-protocol
           python -m unittest -v test_escalation_router.py
+      - name: Smoke-test SQLite schema
+        run: |
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          connection = sqlite3.connect(":memory:")
+          connection.executescript(Path("matrixgame-protocol/escalation-network.sql").read_text())
+          names = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+          expected = {"escalation_case", "escalation_event", "agent_grant", "knowledge_idea", "contribution_record", "simulated_review"}
+          assert expected <= names, (expected, names)
+          print("SQLite escalation schema: valid")
+          PY
       - name: Validate JSON Schema and example
         run: |
           python -m pip install --upgrade pip
