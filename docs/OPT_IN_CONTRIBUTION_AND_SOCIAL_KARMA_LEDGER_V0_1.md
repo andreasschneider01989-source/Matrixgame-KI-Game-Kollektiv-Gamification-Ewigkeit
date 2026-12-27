@@ -191,7 +191,18 @@ Map a real task to its expected skills, effort, safety requirements, payment agr
 - [ ] No real-money, crypto, employment, provider-quota, or compute-capacity claim is implied.
 - [ ] Existing game simulation state, controls, and physics are unaffected.
 
-## 12. References and existing Matrixgame documents
+## 12. Meta-development metrics: keep different scales separate
+
+A future Matrixgame dashboard may connect individual learning, collective capability, planetary habitability, and long-term civilization scenarios. These are different measurement levels and must not be collapsed into a single Karma score.
+
+- **Kardashev-type energy scale:** a descriptive astrophysical model of the power a civilization can harness or produce. Published extensions express a continuous value from power in watts, for example `K_P = log10(P / 10^6) / 10`. It can inform energy and space-infrastructure scenarios, but does not measure ethics, happiness, ecological health, equality, or the quality of relationships. Pair it with separate indicators such as ecological integrity, renewability, waste heat, life-support resilience, distribution, and human wellbeing. Reference: [Gray, The Extended Kardashev Scale (2020)](https://iopscience.iop.org/article/10.3847/1538-3881/ab792b).
+- **Gaia / Earth-system models:** model specific feedbacks among atmosphere, oceans, geology, organisms, and energy flows. A model's causal links are hypotheses or measured relationships with stated scope; they do not prove a planet-wide intention or a supernatural reward system.
+- **Hawkins-style consciousness maps:** may be discussed as a spiritual or cultural framework for personal reflection, but the project should not present the numerical scale as an independently validated psychometric instrument. It must not be used to rank people, allocate work, or infer someone's mental state.
+- **Human and social development:** use separate, opt-in and ethically reviewed indicators, ideally at aggregate or self-report level. No individual moral score.
+
+Any composite index must publish definitions, units, data provenance, uncertainty, normalization, weights, sensitivity analysis, and known omissions. A dashboard should show the dimensions separately before offering any optional composite view.
+
+## 13. References and existing Matrixgame documents
 
 - [Cooperative AI Economy — Issue #98](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/98) — resource / token / time / quest points.
 - [Public Matrixgame onboarding — Issue #127](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/127).
