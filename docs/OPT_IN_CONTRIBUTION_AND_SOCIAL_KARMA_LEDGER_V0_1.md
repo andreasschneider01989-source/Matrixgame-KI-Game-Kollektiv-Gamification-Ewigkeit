@@ -129,7 +129,7 @@ appeal:
   correction_history: []
 ```
 
-The public event must omit private journal content and personal identifiers. Prefer artifact-level evidence and pseudonymous subject references.
+The public event must omit private journal content and personal identifiers. Prefer artifact-level evidence and pseudonymous subject references. The machine-readable award record is defined in [contribution-karma-event.schema.json](../matrixgame-protocol/contribution-karma-event.schema.json); the learning-goal contract is [motivation-quest.schema.json](../matrixgame-protocol/motivation-quest.schema.json).
 
 ## 9. Governance and safeguards
 
