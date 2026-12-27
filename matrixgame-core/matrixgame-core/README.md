@@ -112,3 +112,5 @@ bash test.sh
 Die beiden neuen Selbstchecks sind Bestandteil von `test.sh` / `test.ps1`. Das ausführliche Design, Regeln, Grenzen und nächste Quests stehen in [COGNITIVE_TRAINING_AND_GO_DECISION_LAB_V0_1.md](docs/COGNITIVE_TRAINING_AND_GO_DECISION_LAB_V0_1.md).
 
 **Status:** erster getesteter Referenzschnitt, kein fertiges AlphaZero-System. UCT MCTS nutzt zufällige Rollouts, kein neuronales Policy-/Value-Netz und kein selbstüberwachtes Training. Die Mehrfarben-Go-Regeln sind eine eigene Variante, kein Turnier-Go. Die Gedächtnis-Minispiele liefern Messwerte für ihre konkrete Aufgabe; ein allgemeiner IQ-Anstieg oder Ferntransfer wird nicht behauptet. Visual UI, Editor, undo/redo und persistente Session-UI bleiben Folgequests.
+
+`strategy.DecisionTrace` ist der kompakte auditierbare Entscheidungsdatensatz pro Zug; komplette Zustandsserialisierung bleibt Aufgabe eines Engine-spezifischen Snapshot-Adapters.
