@@ -1,0 +1,121 @@
+{
+  "schema_version": "0.1.0",
+  "aggregate": {
+    "aggregate_id": "demo.resource-network.001",
+    "domain": "game_simulation",
+    "scale": "synthetic_simulation_unit",
+    "data_classification": "PUBLIC_SYNTHETIC",
+    "description": "Synthetic energy-flow example for deterministic event replay; not a model of a real ecosystem or person."
+  },
+  "static_model": {
+    "model_id": "demo.resource-network",
+    "model_version": "0.1.0",
+    "model_status": "PROTOTYPE",
+    "artifact_ref": "git:matrixgame-science/resource-flow-demo@0.1.0",
+    "source_refs": [],
+    "assumptions": [
+      "Resources are represented as arbitrary game units.",
+      "The fixture demonstrates event ordering and replay only."
+    ],
+    "parameter_set_ref": "fixtures/resource-network-seed-42.json"
+  },
+  "runtime": {
+    "last_sequence": 3,
+    "events": [
+      {
+        "event_id": "demo-event-001",
+        "aggregate_id": "demo.resource-network.001",
+        "sequence_number": 1,
+        "event_type": "STATE_INITIALIZED",
+        "occurred_at": "2026-12-27T10:00:00Z",
+        "payload": {
+          "energy": 100,
+          "repair_queue": 0
+        },
+        "schema_version": "0.1.0",
+        "source_ref": null,
+        "idempotency_key": "demo-init-001",
+        "visibility": "PUBLIC"
+      },
+      {
+        "event_id": "demo-event-002",
+        "aggregate_id": "demo.resource-network.001",
+        "sequence_number": 2,
+        "event_type": "RESOURCE_DELTA",
+        "occurred_at": "2026-12-27T10:01:00Z",
+        "payload": {
+          "resource": "energy",
+          "delta": -5
+        },
+        "schema_version": "0.1.0",
+        "source_ref": null,
+        "idempotency_key": "demo-tick-001",
+        "visibility": "PUBLIC"
+      },
+      {
+        "event_id": "demo-event-003",
+        "aggregate_id": "demo.resource-network.001",
+        "sequence_number": 3,
+        "event_type": "CHECKPOINT_PASSED",
+        "occurred_at": "2026-12-27T10:02:00Z",
+        "payload": {
+          "check": "resource_balance",
+          "result": "PASS"
+        },
+        "schema_version": "0.1.0",
+        "source_ref": null,
+        "idempotency_key": "demo-check-001",
+        "visibility": "PUBLIC"
+      }
+    ],
+    "snapshots": [
+      {
+        "aggregate_id": "demo.resource-network.001",
+        "sequence_number": 3,
+        "state": {
+          "energy": 95,
+          "repair_queue": 0
+        },
+        "schema_version": "0.1.0",
+        "code_version": "git:example-commit-sha",
+        "created_at": "2026-12-27T10:02:01Z",
+        "checksum_sha256": null
+      }
+    ],
+    "projection_ref": null,
+    "retention_policy": "Synthetic fixture retained in Git; production event logs belong in a runtime database."
+  },
+  "quality_gates": [
+    {
+      "name": "resource_balance",
+      "passed": true,
+      "recoverable": true,
+      "safety_critical": false,
+      "conflict_of_interest": false,
+      "note": "Synthetic ledger consistency check.",
+      "evidence_refs": []
+    }
+  ],
+  "policy": {
+    "append_only_events": true,
+    "human_approval_for_external_effects": true,
+    "no_automatic_person_scoring": true,
+    "private_data_default": true,
+    "public_repo_may_contain": [
+      "SCHEMAS",
+      "CODE",
+      "DOCUMENTATION",
+      "SYNTHETIC_FIXTURES",
+      "AGGREGATED_NON_SENSITIVE_RESULTS",
+      "MODEL_MANIFESTS"
+    ],
+    "never_publicly_store": [
+      "AUTH_SECRETS",
+      "PRIVATE_HEALTH_RECORDS",
+      "INTIMATE_OR_RELATIONSHIP_LOGS",
+      "PRIVATE_MESSAGES",
+      "THIRD_PARTY_PERSONAL_DATA",
+      "RAW_SENSITIVE_TELEMETRY"
+    ]
+  }
+}
