@@ -194,6 +194,29 @@ Social reflection remains private by default and describes the user's own experi
 
 This is an interface sketch for future adapters; the runnable MVP is CommonJS JavaScript in `choice-guard.js`.
 
+The runnable module exports four stateless classes:
+
+~~~javascript
+const {
+  ChoiceGuardEngine,
+  CommunicationCoordinator,
+  MotivationProtocol,
+  ContributionKarmaLedger
+} = require("./choice-guard");
+
+const choiceGuard = new ChoiceGuardEngine();
+const communication = new CommunicationCoordinator();
+const motivation = new MotivationProtocol();
+const karma = new ContributionKarmaLedger();
+
+choiceGuard.assessOffer(offer);
+choiceGuard.inspectMessage(messageText);
+communication.transition("pending", "acknowledge");
+motivation.assessQuest(quest);
+karma.award(reviewedContribution);
+~~~
+
+
 ~~~typescript
 type HumanDecision =
   | "not_decided"
