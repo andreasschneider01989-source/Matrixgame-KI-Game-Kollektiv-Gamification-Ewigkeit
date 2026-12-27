@@ -20,6 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /matrixgame-protocol/choice-guard.js
+            /matrixgame-protocol/choice-guard.test.js
+            /matrixgame-protocol/choice-guard.schema.json
+            /matrixgame-protocol/choice-guard.example.json
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
