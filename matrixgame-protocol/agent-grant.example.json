@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "grant_id": "AG-20261227-0001",
+  "owner_ref": "local-user",
+  "agent_id": "personal-triage-agent",
+  "resource_scope": [
+    "selected:youtube-comment-notifications"
+  ],
+  "capabilities": [
+    "summarize_selected_content",
+    "classify_selected_events",
+    "draft_response",
+    "suggest_route"
+  ],
+  "granted_at": "2026-12-27T16:30:00+01:00",
+  "expires_at": "2027-01-03T16:30:00+01:00",
+  "revoked": false,
+  "revoked_at": null,
+  "revocable": true,
+  "human_approval_required": true,
+  "platform_connector": "youtube-data-api",
+  "rate_limit_per_hour": 30,
+  "visibility": "private"
+}
