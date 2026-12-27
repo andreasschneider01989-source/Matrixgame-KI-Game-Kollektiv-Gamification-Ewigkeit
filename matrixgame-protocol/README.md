@@ -11,8 +11,13 @@ This folder contains the first portable interface for Matrixgame and Collective 
 - `motivation-quest.schema.json` and `motivation-quest.example.json` – user-chosen learning quest with explicit pause and recovery safeguards.
 - `contribution-karma-event.schema.json` and `contribution-karma-event.example.json` – human-reviewed, evidence-linked GAME XP award; no social non-response score.
 - `choice-guard.js` / `choice-guard.test.js` – deterministic local guard for trial disclosures, pressure cues, contact-state transitions, motivation safeguards, and evidence-based contribution XP. Exports `ChoiceGuardEngine`, `CommunicationCoordinator`, `MotivationProtocol`, and `ContributionKarmaLedger`.
+- `escalation-case.schema.json` / `escalation-case.example.json` – redacted case routing record.
+- `agent-grant.schema.json` / `agent-grant.example.json` – least-privilege, expiring, revocable agent permissions.
+- `escalation-network.sql` – SQLite-compatible schema for cases, review events, agent grants, ideas, contributions and simulated reviews.
+- `escalation_router.py` / `test_escalation_router.py` – Python reference routing model and procedural tribunal simulation.
 - `game-state.example.json` – example state that clients and AI agents can load.
 - `engine.js` – deterministic JavaScript functions for validating state, calculating a transparent game indicator, and applying basic state changes.
+- Matrix Core Java 21 adds `matrixgame.escalation.EscalationRouter` with a dependency-free self-check.
 
 ## Quick local test
 
