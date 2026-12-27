@@ -1,0 +1,191 @@
+{
+  "catalogVersion": "matrixgame.neurotransmitter-catalog/0.1",
+  "status": "STARTER_CATALOG_REQUIRES_DOMAIN_REVIEW",
+  "interpretationWarning": "No transmitter maps one-to-one to an emotion, personality trait, or diagnosis. Effects depend on receptor subtype, cell, circuit, timing, concentration, and state.",
+  "entries": [
+    {
+      "id": "NT.GLU",
+      "name": "Glutamate",
+      "chemicalClass": "amino acid",
+      "typicalRole": "Main fast excitatory transmitter in much of the CNS; central to synaptic plasticity and learning.",
+      "receptors": [
+        "AMPA",
+        "NMDA",
+        "kainate",
+        "metabotropic glutamate receptors"
+      ],
+      "termination": [
+        "neuronal transporters",
+        "astrocytic uptake",
+        "glutamate-glutamine cycle"
+      ],
+      "qualifier": "Excessive glutamatergic activity can be harmful; effects are receptor and circuit dependent."
+    },
+    {
+      "id": "NT.GABA",
+      "name": "GABA",
+      "chemicalClass": "amino-acid derivative",
+      "typicalRole": "Major fast inhibitory transmitter in much of the brain; regulates excitability and network stability.",
+      "receptors": [
+        "GABA-A",
+        "GABA-B"
+      ],
+      "termination": [
+        "GABA transporters",
+        "metabolic degradation"
+      ],
+      "qualifier": "Effect depends partly on chloride gradients and cell state."
+    },
+    {
+      "id": "NT.GLY",
+      "name": "Glycine",
+      "chemicalClass": "amino acid",
+      "typicalRole": "Important inhibitory transmitter in brainstem and spinal cord; also NMDA co-agonist.",
+      "receptors": [
+        "glycine receptor"
+      ],
+      "termination": [
+        "glycine transporters"
+      ],
+      "qualifier": "Not only an inhibitory transmitter."
+    },
+    {
+      "id": "NT.ACh",
+      "name": "Acetylcholine",
+      "chemicalClass": "choline ester",
+      "typicalRole": "Neuromuscular transmission, autonomic signalling, attention and memory modulation.",
+      "receptors": [
+        "nicotinic ionotropic",
+        "muscarinic metabotropic"
+      ],
+      "termination": [
+        "acetylcholinesterase breakdown",
+        "choline recycling"
+      ]
+    },
+    {
+      "id": "NT.DA",
+      "name": "Dopamine",
+      "chemicalClass": "catecholamine / monoamine from tyrosine",
+      "typicalRole": "Modulates motivation, learning, action selection, movement, and reward/threat prediction.",
+      "receptors": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "termination": [
+        "DAT reuptake",
+        "MAO and COMT metabolism"
+      ],
+      "qualifier": "Not simply a happiness chemical; dopamine signalling is heterogeneous."
+    },
+    {
+      "id": "NT.NE",
+      "name": "Noradrenaline / norepinephrine",
+      "chemicalClass": "catecholamine / monoamine from tyrosine",
+      "typicalRole": "Modulates arousal, attention, vigilance and stress responses.",
+      "receptors": [
+        "alpha-1",
+        "alpha-2",
+        "beta-1",
+        "beta-2",
+        "beta-3"
+      ],
+      "termination": [
+        "NET reuptake",
+        "MAO and COMT metabolism"
+      ],
+      "qualifier": "Prefrontal performance often shows state-dependent, non-linear catecholamine effects."
+    },
+    {
+      "id": "NT.5HT",
+      "name": "Serotonin / 5-HT",
+      "chemicalClass": "indolamine / monoamine from tryptophan",
+      "typicalRole": "Modulates mood, sleep, appetite, pain processing, cognition and other functions.",
+      "receptors": [
+        "5-HT1 through 5-HT7 families"
+      ],
+      "termination": [
+        "SERT reuptake",
+        "MAO-A metabolism"
+      ],
+      "qualifier": "Not a simple opposite of dopamine; receptor families have diverse effects."
+    },
+    {
+      "id": "NT.EPI",
+      "name": "Adrenaline / epinephrine",
+      "chemicalClass": "catecholamine",
+      "typicalRole": "Important peripheral sympathetic and hormonal activation signal; less prominent as a CNS transmitter than noradrenaline.",
+      "receptors": [
+        "alpha-adrenoceptors",
+        "beta-adrenoceptors"
+      ]
+    },
+    {
+      "id": "NT.HIS",
+      "name": "Histamine",
+      "chemicalClass": "biogenic amine from histidine",
+      "typicalRole": "Central roles include wakefulness and attention; also peripheral functions.",
+      "receptors": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "id": "NT.PEPTIDE",
+      "name": "Neuropeptides",
+      "chemicalClass": "amino-acid-chain peptides",
+      "typicalRole": "Often slower or longer-lasting modulation; examples include endorphins, enkephalins, substance P, oxytocin and vasopressin.",
+      "receptors": [
+        "peptide-specific receptor families"
+      ],
+      "termination": [
+        "peptidase degradation",
+        "diffusion"
+      ],
+      "qualifier": "Often co-released; intact peptides do not use classic presynaptic reuptake."
+    },
+    {
+      "id": "NT.PURINE",
+      "name": "ATP / adenosine",
+      "chemicalClass": "purine nucleotide / nucleoside",
+      "typicalRole": "Purinergic signalling; adenosine modulates neural activity and sleep pressure.",
+      "receptors": [
+        "P2X",
+        "P2Y",
+        "A1",
+        "A2A",
+        "A2B",
+        "A3"
+      ]
+    },
+    {
+      "id": "NT.NO",
+      "name": "Nitric oxide",
+      "chemicalClass": "gaseous messenger",
+      "typicalRole": "Local non-classical signalling, sometimes retrograde.",
+      "receptors": [
+        "soluble guanylate cyclase"
+      ],
+      "qualifier": "Do not model as a classical vesicle-stored transmitter."
+    },
+    {
+      "id": "NT.ECB",
+      "name": "Endocannabinoids",
+      "chemicalClass": "lipid-derived messengers",
+      "typicalRole": "Often retrograde modulation of presynaptic release; involved in plasticity and other functions.",
+      "receptors": [
+        "CB1",
+        "CB2"
+      ],
+      "termination": [
+        "uptake and enzymatic degradation"
+      ],
+      "qualifier": "Anandamide and 2-AG are examples; distinguish endogenous messengers from plant cannabinoids."
+    }
+  ]
+}
