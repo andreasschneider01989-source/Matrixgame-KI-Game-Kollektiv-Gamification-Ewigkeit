@@ -59,7 +59,8 @@
           "prepare_escalation_bundle",
           "suggest_route",
           "propose_calendar_slot",
-          "run_local_tests"
+          "run_local_tests",
+          "send_user_approved_message"
         ]
       }
     },
