@@ -8,7 +8,9 @@ This folder contains the first portable interface for Matrixgame and Collective 
 - `game-state.schema.json` – JSON Schema contract for shared game state.
 - `communication-coordination.schema.json` and `communication-coordination.example.json` – private-by-default, consent-based coordination preferences, requests, acknowledgements, explicit agreements, and revocable agent delegation.
 - `choice-guard.schema.json` and `choice-guard.example.json` – subscription-offer disclosure and human-decision record.
-- `choice-guard.js` / `choice-guard.test.js` – deterministic local guard for trial disclosures, pressure cues, contact-state transitions, motivation safeguards, and evidence-based contribution XP.
+- `motivation-quest.schema.json` and `motivation-quest.example.json` – user-chosen learning quest with explicit pause and recovery safeguards.
+- `contribution-karma-event.schema.json` and `contribution-karma-event.example.json` – human-reviewed, evidence-linked GAME XP award; no social non-response score.
+- `choice-guard.js` / `choice-guard.test.js` – deterministic local guard for trial disclosures, pressure cues, contact-state transitions, motivation safeguards, and evidence-based contribution XP. Exports `ChoiceGuardEngine`, `CommunicationCoordinator`, `MotivationProtocol`, and `ContributionKarmaLedger`.
 - `game-state.example.json` – example state that clients and AI agents can load.
 - `engine.js` – deterministic JavaScript functions for validating state, calculating a transparent game indicator, and applying basic state changes.
 
