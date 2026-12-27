@@ -15,7 +15,7 @@ Hypothese -> Simulation -> Experiment -> Messung -> Ergebnis (mit PAL-Status) ->
 Voraussetzung: Java 21 (keine weiteren Abhängigkeiten).
 
 ```bash
-bash test.sh     # baut und führt Core-, Planner-, Routine- und Physikchecks aus
+bash test.sh     # baut und führt Core-, Planner-, Routine-, Physik- und Eskalationschecks aus
 bash run.sh 200  # Arena mit 200 Seeds, schreibt results/ARENA.md
 java -cp out matrixgame.planning.ProjectPlannerDemo # zeigt Quest-Rangfolge mit synthetischen Daten
 java -cp out matrixgame.planning.GentleRoutineApp # öffnet die lokale Routineansicht
