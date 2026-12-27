@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "contribution_event_id": "CE-20261227-0001",
+  "contributor_ref": "local-contributor-01",
+  "contribution_type": "reproducible_test",
+  "artifact_uri": "https://github.com/example/project/pull/42",
+  "evidence_status": "human_reviewed",
+  "review_reference": "Review completed against the published acceptance criteria",
+  "reviewed_at": "2026-12-27T16:40:00+01:00",
+  "award": {
+    "ledger": "contribution_xp",
+    "amount": 15,
+    "unit": "XP",
+    "value_class": "GAME",
+    "ruleset_version": "matrixgame-karma-0.1.0"
+  },
+  "visibility": "private",
+  "created_at": "2026-12-27T16:41:00+01:00"
+}
