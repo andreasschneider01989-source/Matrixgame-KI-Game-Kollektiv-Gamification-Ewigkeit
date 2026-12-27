@@ -13,3 +13,7 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & java @javaArgs -ea -cp (Join-Path $PSScriptRoot 'out') matrixgame.physics.GravityLawSelfCheck
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& java @javaArgs -ea -cp (Join-Path $PSScriptRoot 'out') matrixgame.strategy.StrategyAndGoSelfCheck
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& java @javaArgs -ea -cp (Join-Path $PSScriptRoot 'out') matrixgame.cognition.MemoryTrainingSelfCheck
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
