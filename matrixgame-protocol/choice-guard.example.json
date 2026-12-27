@@ -6,7 +6,6 @@
   "visibility": "private",
   "source_status": "user_supplied",
   "agent_permission": "summarize",
-  "explicit_per_message_approval": false,
   "offer": {
     "product_name": "Example AI service",
     "trial_days": 14,
