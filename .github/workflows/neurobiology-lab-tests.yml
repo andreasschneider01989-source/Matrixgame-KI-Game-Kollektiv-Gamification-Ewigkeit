@@ -1,0 +1,41 @@
+name: Neurobiology Lab Checks
+
+on:
+  pull_request:
+    paths:
+      - "src/neuro-model.js"
+      - "tests/**"
+      - "examples/**"
+      - "schemas/**"
+      - "apps/neuroplasticity-decision-lab/**"
+      - ".github/workflows/neurobiology-lab-tests.yml"
+  push:
+    branches:
+      - "feature/neurobiology-engine-v0-2-2026-12-27"
+    paths:
+      - "src/neuro-model.js"
+      - "tests/**"
+      - "examples/**"
+      - "schemas/**"
+      - "apps/neuroplasticity-decision-lab/**"
+      - ".github/workflows/neurobiology-lab-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check src/neuro-model.js
+          node --check tests/neuro-model.test.cjs
+      - name: Run neurobiology unit tests
+        run: node --test tests/neuro-model.test.cjs
+      - name: Parse schema and synthetic fixtures
+        run: |
+          node -e "for (const p of ['schemas/neuro-model.schema.json','schemas/neurobiology-graph.schema.json','examples/neurobiology-graph-v0.2.synthetic.json','examples/intervention-mechanism-cards.json']) JSON.parse(require('fs').readFileSync(p,'utf8')); console.log('JSON parse OK')"

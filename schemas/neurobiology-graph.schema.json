@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Matrixgame Neurobiology Graph v0.2",
+  "type":"object",
+  "required":["schemaVersion","graphId","status","units","nodes","edges"],
+  "properties":{
+    "schemaVersion":{"const":"matrixgame.neurobiology-graph/0.2"},
+    "graphId":{"type":"string","minLength":1},
+    "status":{"enum":["MODEL","SOURCE_ASSERTION","HYPOTHESIS","OPEN"]},
+    "units":{"const":"DIMENSIONLESS_TEACHING_VALUES"},
+    "nodes":{"type":"array","items":{"type":"object","required":["id","kind","label","epistemicStatus"],"properties":{"id":{"type":"string"},"kind":{"enum":["NEURON","SYNAPSE","TRANSMITTER","RECEPTOR","TRANSPORTER","ENZYME","GLIA","CIRCUIT","BEHAVIOUR","INTERVENTION","MODEL_VARIABLE","OUTCOME"]},"label":{"type":"string","minLength":1},"epistemicStatus":{"enum":["FACT_REVIEWED","SOURCE_ASSERTION","MODEL","HYPOTHESIS","OPEN","FICTION"]}},"additionalProperties":false}},
+    "edges":{"type":"array","items":{"type":"object","required":["from","to","relation","epistemicStatus"],"properties":{"from":{"type":"string"},"to":{"type":"string"},"relation":{"enum":["RELEASES","BINDS","ACTIVATES","INHIBITS","REUPTAKES","DEGRADES","CLEARS_VIA_GLIA","CO_RELEASES","MODULATES","PROJECTS_TO","INTEGRATES_WITH","PLASTICITY_DEPENDS_ON","PROPOSES_CAUSAL_LINK"]},"epistemicStatus":{"enum":["FACT_REVIEWED","SOURCE_ASSERTION","MODEL","HYPOTHESIS","OPEN","FICTION"]}},"additionalProperties":false}},
+    "exampleState":{"type":"object"},
+    "notes":{"type":"string"}
+  },
+  "additionalProperties":false
+}

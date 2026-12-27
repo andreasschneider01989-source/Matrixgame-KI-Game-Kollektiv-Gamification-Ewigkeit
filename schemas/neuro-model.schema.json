@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Matrixgame Neuroplasticity Model Snapshot v0.2",
+  "type":"object",
+  "required":["time","neurons","synapses","epistemicStatus","units"],
+  "properties":{
+    "time":{"type":"integer","minimum":0},
+    "neurons":{"type":"array","items":{"type":"object","required":["id","membranePotential","threshold","spikes"],"properties":{"id":{"type":"string"},"membranePotential":{"type":"number"},"threshold":{"type":"number"},"spikes":{"type":"integer","minimum":0}},"additionalProperties":false}},
+    "synapses":{"type":"array","items":{"type":"object","required":["id","preId","postId","transmitter","receptor","weight","concentration","eligibility"],"properties":{"id":{"type":"string"},"preId":{"type":"string"},"postId":{"type":"string"},"transmitter":{"type":"string"},"receptor":{"type":"object","required":["sign","gain"],"properties":{"sign":{"enum":[-1,1]},"gain":{"type":"number","minimum":0}}},"weight":{"type":"number","minimum":0,"maximum":1},"concentration":{"type":"number","minimum":0,"maximum":1},"eligibility":{"type":"number"}},"additionalProperties":false}},
+    "epistemicStatus":{"const":"MODEL"},
+    "units":{"const":"DIMENSIONLESS_TEACHING_VALUES"}
+  },
+  "additionalProperties":false
+}
