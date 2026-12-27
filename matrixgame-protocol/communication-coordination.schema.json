@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/communication-coordination.schema.json",
+  "title": "Matrixgame Communication Coordination Record",
+  "description": "Consent-based, privacy-minimizing coordination metadata. It records preferences and explicit agreements, never human worth or response-speed scores. Silence is ambiguous and never automatically changes a person's status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "record_type",
+    "created_at",
+    "visibility",
+    "participants"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^CC-[A-Z0-9-]{4,80}$"
+    },
+    "record_type": {
+      "enum": [
+        "contact_preference",
+        "contact_request",
+        "acknowledgement",
+        "delegation_grant",
+        "coordination_agreement"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "visibility": {
+      "enum": [
+        "private",
+        "shared_opt_in"
+      ],
+      "default": "private"
+    },
+    "participants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/participant"
+      }
+    },
+    "sharing_consents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/consent"
+      },
+      "uniqueItems": true,
+      "description": "Required for shared_opt_in records; every affected human participant must explicitly consent before sharing."
+    },
+    "contact_preference": {
+      "$ref": "#/$defs/contact_preference"
+    },
+    "contact_request": {
+      "$ref": "#/$defs/contact_request"
+    },
+    "acknowledgement": {
+      "$ref": "#/$defs/acknowledgement"
+    },
+    "delegation_grant": {
+      "$ref": "#/$defs/delegation_grant"
+    },
+    "coordination_agreement": {
+      "$ref": "#/$defs/coordination_agreement"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "contact_preference"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "contact_preference"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "contact_request"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "contact_request"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "acknowledgement"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "acknowledgement"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "delegation_grant"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "delegation_grant"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "record_type": {
+            "const": "coordination_agreement"
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "coordination_agreement"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "visibility": {
+            "const": "shared_opt_in"
+          }
+        },
+        "required": [
+          "visibility"
+        ]
+      },
+      "then": {
+        "required": [
+          "sharing_consents"
+        ],
+        "properties": {
+          "sharing_consents": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participant_id",
+        "role"
+      ],
+      "properties": {
+        "participant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[A-Za-z0-9._:-]+$"
+        },
+        "role": {
+          "enum": [
+            "record_owner",
+            "contact",
+            "mediator_agent",
+            "delegated_agent"
+          ]
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participant_id",
+        "purpose",
+        "granted_at",
+        "revocable"
+      ],
+      "properties": {
+        "participant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "purpose": {
+          "enum": [
+            "share_contact_preferences",
+            "shared_mediation",
+            "share_coordination_agreement"
+          ]
+        },
+        "granted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revocable": {
+          "const": true
+        }
+      }
+    },
+    "contact_preference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preferred_channels",
+        "agent_triage"
+      ],
+      "properties": {
+        "preferred_channels": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "in_app",
+              "email",
+              "sms",
+              "messaging_app",
+              "phone",
+              "in_person",
+              "other"
+            ]
+          }
+        },
+        "review_interval_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720,
+          "description": "Optional self-declared habit or preference only. Not a service-level agreement, duty, deadline, or score."
+        },
+        "communication_mode": {
+          "enum": [
+            "asynchronous",
+            "synchronous",
+            "mixed"
+          ]
+        },
+        "agent_triage": {
+          "enum": [
+            "disabled",
+            "draft_only",
+            "user_approved"
+          ],
+          "description": "Delegation is off by default. User-approved means the owner reviews outgoing messages before sending."
+        },
+        "quiet_hours": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "end": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "timezone": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        },
+        "auto_acknowledge": {
+          "type": "boolean",
+          "default": false,
+          "description": "If enabled by the account owner, can send only a neutral receipt notice; it must not imply agreement or promise a reply."
+        }
+      }
+    },
+    "contact_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "sender_id",
+        "recipient_id",
+        "purpose",
+        "status"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sender_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "recipient_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "purpose": {
+          "enum": [
+            "information",
+            "coordination",
+            "support",
+            "work",
+            "social_invitation",
+            "other"
+          ]
+        },
+        "message_reference": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional pointer to content stored elsewhere with appropriate access controls; do not copy private conversation text into public records."
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "acknowledged",
+            "needs_time",
+            "declined",
+            "withdrawn",
+            "resolved"
+          ],
+          "default": "pending"
+        },
+        "requested_update_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional request, not an obligation unless the recipient explicitly accepts it."
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional expiry for the request; expiry closes the request without assigning blame."
+        }
+      }
+    },
+    "acknowledgement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recipient_id",
+        "status"
+      ],
+      "properties": {
+        "recipient_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "enum": [
+            "received",
+            "need_time",
+            "declined",
+            "referred_to_agent",
+            "resolved"
+          ]
+        },
+        "optional_message": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "self_committed_update_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Only a time the sender explicitly chooses to commit to. It is not inferred by an AI agent."
+        }
+      }
+    },
+    "delegation_grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_id",
+        "agent_id",
+        "scope",
+        "starts_at",
+        "expires_at",
+        "revocable",
+        "human_review_before_send"
+      ],
+      "properties": {
+        "owner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "agent_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "summarize_inbox",
+              "draft_reply",
+              "classify_request",
+              "suggest_calendar_slot",
+              "prepare_shared_mediation"
+            ]
+          }
+        },
+        "starts_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revocable": {
+          "const": true
+        },
+        "human_review_before_send": {
+          "const": true,
+          "description": "An agent may prepare drafts and summaries; it must not send interpersonal messages without the user's explicit per-message approval."
+        },
+        "shared_mediation": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, all human participants must separately opt in to the shared mediator."
+        }
+      }
+    },
+    "coordination_agreement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agreement_id",
+        "next_step",
+        "agreed_by"
+      ],
+      "properties": {
+        "agreement_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "next_step": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "agreed_by": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "review_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "paused",
+            "completed",
+            "cancelled"
+          ],
+          "default": "active"
+        }
+      }
+    }
+  }
+}
