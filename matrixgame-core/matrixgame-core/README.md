@@ -91,3 +91,24 @@ bei erhaltener radialer Flussmenge und Kugelsymmetrie folgt in drei euklidischen
 `I(r) ∝ 1/r²`. Die Zählungen `2³=8` und `3³=27` werden als Kombinatorik geführt und nicht als
 physikalischer Beleg. Die offenen Physik-Quests und Annahmen stehen in
 [`docs/PHYSICS_QUESTS.md`](docs/PHYSICS_QUESTS.md).
+
+
+## Cognitive Training, Strategy Search und Mehrspieler-Go v0.1
+
+Neue, engine-neutrale Experimente:
+- `strategy.GameDefinition`: legal actions, immutable transitions, player utilities und stabile State-/Action-Keys.
+- `strategy.SearchAlgorithms`: Minimax/Alpha-Beta, Max^n, Paranoid und seeded UCT Monte-Carlo Tree Search.
+- `go.MultiplayerGo`: explizit gekennzeichnete 2–8-Spieler-Go-Variante mit Gruppen/Freiheiten, Mehrfarben-Schlägen, Suicide-Verbot, positional superko und Area Scoring.
+- `cognition.MemoryTrainingGames`: synthetisches Face/Name/Context-Recall sowie visuelles N-back (lag=4 für four-back).
+
+Lokale Start-/Testbefehle:
+```bash
+bash test.sh
+```
+```powershell
+./test.ps1
+```
+
+Die beiden neuen Selbstchecks sind Bestandteil von `test.sh` / `test.ps1`. Das ausführliche Design, Regeln, Grenzen und nächste Quests stehen in [COGNITIVE_TRAINING_AND_GO_DECISION_LAB_V0_1.md](docs/COGNITIVE_TRAINING_AND_GO_DECISION_LAB_V0_1.md).
+
+**Status:** erster getesteter Referenzschnitt, kein fertiges AlphaZero-System. UCT MCTS nutzt zufällige Rollouts, kein neuronales Policy-/Value-Netz und kein selbstüberwachtes Training. Die Mehrfarben-Go-Regeln sind eine eigene Variante, kein Turnier-Go. Die Gedächtnis-Minispiele liefern Messwerte für ihre konkrete Aufgabe; ein allgemeiner IQ-Anstieg oder Ferntransfer wird nicht behauptet. Visual UI, Editor, undo/redo und persistente Session-UI bleiben Folgequests.
