@@ -331,10 +331,4 @@ public final class SearchAlgorithms {
                 counters.nodes, counters.leaves, counters.pruned, iterations, counters.rolloutPlies);
     }
 
-    private static final class Counters {
-        long nodes;
-        long leaves;
-        long pruned;
-        long rolloutPlies;
-    }
 }
