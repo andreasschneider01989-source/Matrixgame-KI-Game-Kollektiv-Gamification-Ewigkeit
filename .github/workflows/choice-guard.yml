@@ -15,6 +15,8 @@ on:
       - "matrixgame-protocol/regenerative-*"
       - "matrixgame-protocol/regenerative_loop.py"
       - "matrixgame-protocol/test_regenerative_loop.py"
+      - "matrixgame-protocol/cross-scale-training-example.schema.json"
+      - "matrixgame-protocol/cross-scale-training-examples.jsonl"
       - "docs/REGENERATIVE_SYSTEMS_AND_CROSS_SCALE_LEARNING_V0_1.md"
       - "docs/INDEX.md"
       - "matrixgame-core/matrixgame-core/src/**"
@@ -35,6 +37,8 @@ on:
       - "matrixgame-protocol/regenerative-*"
       - "matrixgame-protocol/regenerative_loop.py"
       - "matrixgame-protocol/test_regenerative_loop.py"
+      - "matrixgame-protocol/cross-scale-training-example.schema.json"
+      - "matrixgame-protocol/cross-scale-training-examples.jsonl"
       - "matrixgame-core/matrixgame-core/src/**"
       - "matrixgame-core/matrixgame-core/test/**"
       - ".github/workflows/choice-guard.yml"
@@ -72,6 +76,8 @@ jobs:
             /matrixgame-protocol/regenerative-state.schema.json
             /matrixgame-protocol/regenerative-state.example.json
             /matrixgame-protocol/regenerative-state.sql
+            /matrixgame-protocol/cross-scale-training-example.schema.json
+            /matrixgame-protocol/cross-scale-training-examples.jsonl
             /matrixgame-core/matrixgame-core/src/
             /matrixgame-core/matrixgame-core/test/
       - name: Set up Node.js
@@ -138,4 +144,19 @@ jobs:
               Draft202012Validator.check_schema(schema)
               Draft202012Validator(schema, format_checker=FormatChecker()).validate(example)
               print(f"{schema_name}: schema and example valid")
+
+          training_schema = json.loads(Path("matrixgame-protocol", "cross-scale-training-example.schema.json").read_text())
+          Draft202012Validator.check_schema(training_schema)
+          training_validator = Draft202012Validator(training_schema, format_checker=FormatChecker())
+          training_lines = Path("matrixgame-protocol", "cross-scale-training-examples.jsonl").read_text().splitlines()
+          assert training_lines, "training JSONL must not be empty"
+          for line_number, line in enumerate(training_lines, start=1):
+              if not line.strip():
+                  continue
+              try:
+                  record = json.loads(line)
+              except json.JSONDecodeError as error:
+                  raise AssertionError(f"invalid JSONL at line {line_number}: {error}") from error
+              training_validator.validate(record)
+          print(f"cross-scale-training-examples.jsonl: {len(training_lines)} synthetic records valid")
           PY
