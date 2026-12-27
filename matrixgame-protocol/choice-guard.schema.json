@@ -67,15 +67,9 @@
       "enum": [
         "none",
         "summarize",
-        "draft_only",
-        "user_approved_send"
+        "draft_only"
       ],
       "default": "none"
-    },
-    "explicit_per_message_approval": {
-      "type": "boolean",
-      "const": false,
-      "description": "Stored interaction records do not grant blanket send permission. A separate explicit human approval is required for every outgoing message."
     },
     "offer": {
       "type": "object",
