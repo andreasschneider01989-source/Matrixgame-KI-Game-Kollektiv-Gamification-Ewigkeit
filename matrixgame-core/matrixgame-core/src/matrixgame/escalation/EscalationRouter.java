@@ -65,15 +65,15 @@ public final class EscalationRouter {
             return route(signal, Tier.SPECIALIST, reasons,
                     "The agent may organize information, but a qualified human specialist must assess the matter.");
         }
-        if (signal.rightsImpact() || signal.domain() == Domain.LEGAL) {
-            reasons.add("Potential legal or fundamental-rights impact: skip generic triage.");
-            return route(signal, Tier.SPECIALIST, reasons,
-                    "Route to a qualified human specialist; this workflow does not provide legal advice or decide rights.");
-        }
         if (signal.conflictOfInterest()) {
             reasons.add("Potential conflict of interest: independent review is preferred.");
             return route(signal, Tier.INDEPENDENT_REVIEW, reasons,
                     "Do not route through a person whose impartiality may reasonably be questioned.");
+        }
+        if (signal.rightsImpact() || signal.domain() == Domain.LEGAL) {
+            reasons.add("Potential legal or fundamental-rights impact: skip generic triage.");
+            return route(signal, Tier.SPECIALIST, reasons,
+                    "Route to a qualified human specialist; this workflow does not provide legal advice or decide rights.");
         }
         if (signal.impactLevel() >= 4 && signal.complexityLevel() >= 4) {
             reasons.add("High impact and high complexity: specialist triage avoids repeated frontline transfers.");
