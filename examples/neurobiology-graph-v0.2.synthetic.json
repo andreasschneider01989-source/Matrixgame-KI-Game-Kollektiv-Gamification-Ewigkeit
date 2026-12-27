@@ -1,0 +1,20 @@
+{
+  "schemaVersion":"matrixgame.neurobiology-graph/0.2",
+  "graphId":"SYNTHETIC.SYNAPSE.DEMO.001",
+  "status":"MODEL",
+  "units":"DIMENSIONLESS_TEACHING_VALUES",
+  "nodes":[
+    {"id":"NEURON.A","kind":"NEURON","label":"Neuron A","epistemicStatus":"MODEL"},
+    {"id":"NEURON.B","kind":"NEURON","label":"Neuron B","epistemicStatus":"MODEL"},
+    {"id":"SYNAPSE.AB","kind":"SYNAPSE","label":"A to B synapse","epistemicStatus":"MODEL"},
+    {"id":"NT.GLU","kind":"TRANSMITTER","label":"Glutamate","epistemicStatus":"FACT_REVIEWED"},
+    {"id":"REC.AMPA","kind":"RECEPTOR","label":"AMPA receptor","epistemicStatus":"FACT_REVIEWED"}
+  ],
+  "edges":[
+    {"from":"NEURON.A","to":"SYNAPSE.AB","relation":"RELEASES","epistemicStatus":"MODEL"},
+    {"from":"NT.GLU","to":"REC.AMPA","relation":"BINDS","epistemicStatus":"FACT_REVIEWED"},
+    {"from":"SYNAPSE.AB","to":"NEURON.B","relation":"PROJECTS_TO","epistemicStatus":"MODEL"}
+  ],
+  "exampleState":{"weight":0.5,"eligibility":0.6,"teachingSignal":0.4,"learningRate":0.15,"weightDelta":0.036},
+  "notes":"Synthetic teaching data; not a calibrated physiological model."
+}
