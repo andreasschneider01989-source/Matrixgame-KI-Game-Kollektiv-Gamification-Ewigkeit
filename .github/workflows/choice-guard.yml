@@ -5,6 +5,9 @@ on:
     branches: [ "main" ]
     paths:
       - "matrixgame-protocol/choice-guard.*"
+      - "matrixgame-protocol/communication-coordination.*"
+      - "matrixgame-protocol/motivation-quest.*"
+      - "matrixgame-protocol/contribution-karma-event.*"
       - ".github/workflows/choice-guard.yml"
   push:
     branches: [ "main" ]
@@ -27,6 +30,12 @@ jobs:
             /matrixgame-protocol/choice-guard.test.js
             /matrixgame-protocol/choice-guard.schema.json
             /matrixgame-protocol/choice-guard.example.json
+            /matrixgame-protocol/communication-coordination.schema.json
+            /matrixgame-protocol/communication-coordination.example.json
+            /matrixgame-protocol/motivation-quest.schema.json
+            /matrixgame-protocol/motivation-quest.example.json
+            /matrixgame-protocol/contribution-karma-event.schema.json
+            /matrixgame-protocol/contribution-karma-event.example.json
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -46,9 +55,16 @@ jobs:
           from pathlib import Path
           from jsonschema import Draft202012Validator, FormatChecker
 
-          schema = json.loads(Path("matrixgame-protocol/choice-guard.schema.json").read_text())
-          example = json.loads(Path("matrixgame-protocol/choice-guard.example.json").read_text())
-          Draft202012Validator.check_schema(schema)
-          Draft202012Validator(schema, format_checker=FormatChecker()).validate(example)
-          print("Choice Guard schema and example: valid")
+          pairs = [
+              ("choice-guard.schema.json", "choice-guard.example.json"),
+              ("communication-coordination.schema.json", "communication-coordination.example.json"),
+              ("motivation-quest.schema.json", "motivation-quest.example.json"),
+              ("contribution-karma-event.schema.json", "contribution-karma-event.example.json"),
+          ]
+          for schema_name, example_name in pairs:
+              schema = json.loads(Path("matrixgame-protocol", schema_name).read_text())
+              example = json.loads(Path("matrixgame-protocol", example_name).read_text())
+              Draft202012Validator.check_schema(schema)
+              Draft202012Validator(schema, format_checker=FormatChecker()).validate(example)
+              print(f"{schema_name}: schema and example valid")
           PY
