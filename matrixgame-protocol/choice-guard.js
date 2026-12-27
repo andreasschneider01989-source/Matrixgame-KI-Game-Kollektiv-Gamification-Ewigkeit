@@ -186,6 +186,38 @@ function createInteractionGuardReport(input) {
   };
 }
 
+class ChoiceGuardEngine {
+  assessOffer(offer) {
+    return assessOffer(offer);
+  }
+
+  inspectMessage(text) {
+    return detectPressureSignals(text);
+  }
+
+  inspectInteraction(input) {
+    return createInteractionGuardReport(input);
+  }
+}
+
+class CommunicationCoordinator {
+  transition(currentState, explicitEvent) {
+    return transitionContactState(currentState, explicitEvent);
+  }
+}
+
+class MotivationProtocol {
+  assessQuest(quest) {
+    return assessMotivationQuest(quest);
+  }
+}
+
+class ContributionKarmaLedger {
+  award(event) {
+    return awardContributionXp(event);
+  }
+}
+
 module.exports = {
   CONTACT_TRANSITIONS,
   XP_RULES,
@@ -194,5 +226,9 @@ module.exports = {
   transitionContactState,
   awardContributionXp,
   assessMotivationQuest,
-  createInteractionGuardReport
+  createInteractionGuardReport,
+  ChoiceGuardEngine,
+  CommunicationCoordinator,
+  MotivationProtocol,
+  ContributionKarmaLedger
 };
