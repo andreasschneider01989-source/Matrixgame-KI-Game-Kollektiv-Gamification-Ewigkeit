@@ -1,6 +1,6 @@
 # Matrixgame discovery cycle
 
-- Generated: `2026-12-23T18:12:03+00:00`
+- Generated: `2026-12-27T19:31:05+00:00`
 - Repository: `andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit`
 - Candidate quests: **111**
 - Research leads: **25**
@@ -164,12 +164,6 @@
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-15` — \[Earth Project\] Build the first evidence-based habitability simulator and regional learning quests
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/15
-- Evidence: E1; readiness: `needs_review`
-- Acceptance test: needs a measurable definition
-- Timebox and completion probability: **not estimated**
-
 ### `github-issue-150` — LIFE Quest 013 — Deterministic Multi-Round Survival Simulation
 - Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/150
 - Evidence: E1; readiness: `needs_review`
@@ -200,12 +194,6 @@
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-16` — \[Collective AI\] Build an accessible idea-to-quest pipeline and participation observatory
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/16
-- Evidence: E1; readiness: `needs_review`
-- Acceptance test: needs a measurable definition
-- Timebox and completion probability: **not estimated**
-
 ### `github-issue-160` — LIFE Quest 017 — Structured Algorithm Proposals & Agent Critique
 - Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/160
 - Evidence: E1; readiness: `needs_review`
@@ -230,12 +218,6 @@
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-17` — \[Personal Learning Loop\] Harden v0.14 and implement v0.15 feedback calibration
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/17
-- Evidence: E1; readiness: `needs_review`
-- Acceptance test: needs a measurable definition
-- Timebox and completion probability: **not estimated**
-
 ### `github-issue-176` — \[Infinity Canvas\] Import causal traces and inspect time-indexed causal graphs
 - Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/176
 - Evidence: E1; readiness: `needs_review`
@@ -250,12 +232,6 @@
 
 ### `github-issue-179` — \[Infinity Canvas\] Add contextual runtime help and mission panel
 - Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/179
-- Evidence: E1; readiness: `needs_review`
-- Acceptance test: needs a measurable definition
-- Timebox and completion probability: **not estimated**
-
-### `github-issue-18` — \[Safety & Wellbeing\] Self-determination, psychiatric safety and ADHD/SUD evidence
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/18
 - Evidence: E1; readiness: `needs_review`
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
@@ -320,12 +296,6 @@
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-21` — \[Research & Design\] Human flourishing without coercion: birth safety, wellbeing and Brave New World
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/21
-- Evidence: E1; readiness: `needs_review`
-- Acceptance test: needs a measurable definition
-- Timebox and completion probability: **not estimated**
-
 ### `github-issue-211` — Q211 — Build a sourced material dataset and validate physical models
 - Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/211
 - Evidence: E1; readiness: `needs_review`
@@ -340,12 +310,6 @@
 
 ### `github-issue-219` — Q219 — Human–AI–Biosphere Continuity: cognitive interfaces, sensor mesh and digital legacy
 - Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/219
-- Evidence: E1; readiness: `needs_review`
-- Acceptance test: needs a measurable definition
-- Timebox and completion probability: **not estimated**
-
-### `github-issue-22` — \[Engineering\] LUMINI compiler, verified simulation engines and career scenario lab
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22
 - Evidence: E1; readiness: `needs_review`
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
@@ -382,12 +346,6 @@
 
 ### `github-issue-235` — \[Human Flourishing / Quest\] Build a rights-preserving Human+ roadmap
 - Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/235
-- Evidence: E1; readiness: `needs_review`
-- Acceptance test: needs a measurable definition
-- Timebox and completion probability: **not estimated**
-
-### `github-issue-24` — \[Design\] Positive Change Lab: voluntary, evidence-aware micro-experiments
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/24
 - Evidence: E1; readiness: `needs_review`
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
@@ -458,12 +416,6 @@
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-27` — \[KIM\] Build cross-platform knowledge ingestion and discussion bridge
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/27
-- Evidence: E1; readiness: `needs_review`
-- Acceptance test: needs a measurable definition
-- Timebox and completion probability: **not estimated**
-
 ### `github-issue-270` — \[Strategy Lab\] Reusable game search, multiplayer Go and hypothesis Sudoku
 - Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/270
 - Evidence: E1; readiness: `needs_review`
@@ -500,12 +452,6 @@
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-28` — Recover and audit the original 2021 GravitySim Java archive
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/28
-- Evidence: E1; readiness: `needs_review`
-- Acceptance test: needs a measurable definition
-- Timebox and completion probability: **not estimated**
-
 ### `github-issue-280` — Q280 — Evidence-aware neurotransmitter and psychopharmacology learning simulator
 - Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/280
 - Evidence: E1; readiness: `needs_review`
@@ -536,20 +482,74 @@
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-34` — \[Engineering\] BoulderDash fairness, Minimax/Alpha-Beta and two-stage LUMINI pipeline
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/34
+### `github-issue-300` — Q00 — Matrixgame Quest Hub: Open-Source Integration & Daily Realization
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/300
 - Evidence: E1; readiness: `needs_review`
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-38` — Roadmap: Strategische Evolution, Tower Defense und Infinity Grid
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/38
+### `github-issue-301` — Q11 — CI & Repository Hygiene: Checkout-safe paths, privacy review, and workflow triage
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/301
 - Evidence: E1; readiness: `needs_review`
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-46` — MACHX Second Earth Quest 007 — Persistent Scene & Continuous Camera Pilot
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/46
+### `github-issue-306` — \[Grid Physics\] Extend round-body contacts: spin, deformation, projectiles & Canvas
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/306
+- Evidence: E1; readiness: `needs_review`
+- Acceptance test: needs a measurable definition
+- Timebox and completion probability: **not estimated**
+
+### `github-issue-307` — \[Playable Lab\] Build a direct-control 2D Arena Fight & Survival prototype
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/307
+- Evidence: E1; readiness: `needs_review`
+- Acceptance test: needs a measurable definition
+- Timebox and completion probability: **not estimated**
+
+### `github-issue-308` — \[Master Quest\] Connect Matrixgame RTS economy, tactical combat & physics detail layers
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/308
+- Evidence: E1; readiness: `needs_review`
+- Acceptance test: needs a measurable definition
+- Timebox and completion probability: **not estimated**
+
+### `github-issue-310` — \[Control & Agents\] Per-unit Human/AI control profiles and RTS command routing
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/310
+- Evidence: E1; readiness: `needs_review`
+- Acceptance test: needs a measurable definition
+- Timebox and completion probability: **not estimated**
+
+### `github-issue-312` — Q-BRIDGE-01: Add bounded RTS agent actions to the simulation bridge
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/312
+- Evidence: E1; readiness: `needs_review`
+- Acceptance test: needs a measurable definition
+- Timebox and completion probability: **not estimated**
+
+### `github-issue-314` — RTS v0.8 Savepoint → Infinity Canvas Zoom, Camera and World Viewport
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/314
+- Evidence: E1; readiness: `needs_review`
+- Acceptance test: needs a measurable definition
+- Timebox and completion probability: **not estimated**
+
+### `github-issue-319` — EDU-001 — Fair education access and adaptive qualification pathways
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/319
+- Evidence: E1; readiness: `needs_review`
+- Acceptance test: needs a measurable definition
+- Timebox and completion probability: **not estimated**
+
+### `github-issue-320` — COMMS-001 — Consent-based asynchronous communication workflow MVP
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/320
+- Evidence: E1; readiness: `needs_review`
+- Acceptance test: needs a measurable definition
+- Timebox and completion probability: **not estimated**
+
+### `github-issue-321` — CHOICE-001 — Productize the consent-aware Choice Guard
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/321
+- Evidence: E1; readiness: `needs_review`
+- Acceptance test: needs a measurable definition
+- Timebox and completion probability: **not estimated**
+
+### `github-issue-322` — ESC-001 — Validate collective escalation, independent review and agent routing
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/322
 - Evidence: E1; readiness: `needs_review`
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
@@ -676,26 +676,26 @@
 
 ## Research leads
 
-- [FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation](https://arxiv.org) — Zhiyang Chen, Fan Long, Zhendong Su; query `compiler_and_language_models`; E1 lead
-- [MarkFuse: Language-Agnostic Synthesis of Fused Kernels from Declarative Markdown Expressions](https://arxiv.org) — Harsh Kumar; query `compiler_and_language_models`; E1 lead
-- [The sparsest squid: an extremal principle that selects the Ising model in two and three dimensions](https://arxiv.org) — Nikos Irges; query `inverse_square_physics`; E1 lead
-- [When LLMs Are the Compiler: Evaluating the Faithfulness of LLM-Generated Prompt Maps](https://arxiv.org) — Tobias Kiecker, Cedric Richter, Lars Grunske; query `compiler_and_language_models`; E1 lead
+- [Strategic UAV Traffic Management For Inter-Operator Systems](https://arxiv.org) — Yan-Wei Chen, Li-Hsing Yen, K. I. Wong; query `cooperative_multi_agent_systems`; E1 lead
+- [Approximate Sampling Hardness of Ising Spin Dynamics at Polynomially Short Times](https://arxiv.org) — Minhyeok Kang, Joonsuk Huh; query `inverse_square_physics`; E1 lead
+- [DeRTL: Decoupling Design Reasoning from Implementation for Agentic RTL Generation](https://arxiv.org) — Yan Tan, Xiangchen Meng, Zijun Jiang, Yangdi Lyu; query `compiler_and_language_models`; E1 lead
+- [eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs](https://arxiv.org) — Runjing Song, Mengxiao Liu, Jiapeng Tang, Junfeng Bao, Bohao Xing, Ping Wu, Yueping Wang, Mingliang Ji; query `compiler_and_language_models`; E1 lead
+- [Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory](https://arxiv.org) — Cheng Liu, Xingyu Li, Xiaolei Liu; query `compiler_and_language_models`; E1 lead
+- [A Survey on Knowledge Distillation of Vision-Language Models](https://arxiv.org) — Hoang Tran Vuong, Dat Dao, Pham Khanh Chi, Minh-Phuc Truong, Quyen Tran, Linh Ngo Van, Thien Huu Nguyen, Thanh-Toan Do; query `compiler_and_language_models`; E1 lead
+- [Scale-Invariant Geodesic Design of Adiabatic Dielectric Waveguide Edge Couplers](https://arxiv.org) — Wenfeng Wang, Haoyang Fu, Xinyu Tan, Jiang Zhao, Kuang Peng, Jun Zhang; query `inverse_square_physics`; E1 lead
+- [Gap-Agnostic Ground-State Preparation via Quantum Bandits](https://arxiv.org) — Mohsen Heidari, Mehrdad Moharrami, Alireza Tavakoli, Qin Zhang; query `inverse_square_physics`; E1 lead
+- [Estimating Vadose-Zone Porosity and Volumetric Water Content Using Implicit Joint Full Waveform Inversion of Seismic and GPR Data](https://arxiv.org) — Lei Liu, Chao Song, Hang Geng, Jing Li, Cai Liu; query `inverse_square_physics`; E1 lead
+- [CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data](https://arxiv.org) — Yuyang Sun, Tianjie Ju, Xiaotian Wang, Hao Fei; query `software_project_planning`; E1 lead
+- [Photon-correlation nanoscopy with multicore fibre bundles](https://arxiv.org) — Ayo Fadahunsi, Oliver Kirkpatrick, Qiang Sun, Shuo Li, Bill Moran, Allison N. Kealy, Andrew D. Greentree; query `inverse_square_physics`; E1 lead
+- [CAMSPER: a governed agentic AI platform for data-intensive science](https://arxiv.org) — A. Molaeinezhad, M. Riello, N. A. Walton, R. Daniels, F. De Angeli, E. A. González-Solares, D. Bressan, G. D'Ago; query `software_project_planning`; E1 lead
+- [From Audio to Editable Code: Bi-Level Neuro-Symbolic Synthesis of Audio DSP Programs](https://arxiv.org) — Zhengyang Ma; query `compiler_and_language_models`; E1 lead
+- [WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model](https://arxiv.org) — Guangyang Wu, Zhibin Qin, Wenting Luan, Xiufeng Song, Wenzhen Li, Xinchao Wang, Yongbin Zheng, Xiaohong Liu; query `software_project_planning`; E1 lead
+- [Social Lens: Simulating and Benchmarking the Social Behavior of Language Models in Social Deduction Games](https://arxiv.org) — Rishabh Patil, Nitesh Sarode, Pritish Uplavikar, Shubham Chakrawar; query `cooperative_multi_agent_systems`; E1 lead
 - [Multi-Domain Scenario Specification and Simulation](https://arxiv.org) — Mihaela-Larisa Clement, Ezio Bartocci, Michele Chiari, Alessio Gambi, Cristinel Mateis, Dejan Nickovic, Benjamin Rainer; query `cooperative_multi_agent_systems`; E1 lead
-- [What is a robust stochastic volatility model? Measure changes, martingality and a common pricing method](https://arxiv.org) — Artur Sepp, Parviz Rakhmonov; query `inverse_square_physics`; E1 lead
-- [Social Deduction Games for LLM Social Skills Improvement](https://arxiv.org) — Kaikai Li, Bingbing Xu, Nuoyan Lyu, Yu Zhao, Bin Xie, Rongxin Chen, JiaTang Luo, Huawei Shen; query `compiler_and_language_models`; E1 lead
-- [ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master](https://arxiv.org) — Yufan Du, Xuanfei Ren, Shaojie Xiang, Jason Cong; query `compiler_and_language_models`; E1 lead
 - [Quiet Multi-Agent Systems via Predictive World Modeling and Selective Communications](https://arxiv.org) — Anthony Goeckner, Justin Yao Liu, Zhian Ruan, Alessandro Pinto, Qi Zhu; query `cooperative_multi_agent_systems`; E1 lead
 - [MARVEL: Safe and Resilient Multi-Agent Reinforcement Learning under Actuator-Side Attacks](https://arxiv.org) — Keshawn Smith, Mohamadamin Rajabinezhad, Shan Zuo; query `cooperative_multi_agent_systems`; E1 lead
-- [Predicting the Power-Law Tail of Tunneling Decay from the Resonance Width](https://arxiv.org) — Tinglong Feng; query `inverse_square_physics`; E1 lead
-- [Heat-driven capillarity beyond phase coexistence](https://arxiv.org) — Bonan Xu, Huiyuan Tian, Chihyung Wen; query `inverse_square_physics`; E1 lead
-- [Anisotropic ghosts in cosmological and quasitopological gravities](https://arxiv.org) — Carlos Pastor-Marcos; query `inverse_square_physics`; E1 lead
-- [PeerCoT: Structured Multi-Agent Chain-of-Thought Collaboration for Error Localization in LLM Reasoning](https://arxiv.org) — Isha Chaturvedi, Rhys Llewellyn-Jones, Sage Rain Schaffer; query `cooperative_multi_agent_systems`; E1 lead
-- [Semantic dynamics of LLM agent populations as an early warning of hidden cooperation](https://arxiv.org) — Andrey Seryakov, Max Gordeev, Ivan Lyaptsev; query `cooperative_multi_agent_systems`; E1 lead
 - [Phase-specific evaluation of Virtual Preparation and Commissioning - Two industrial cases](https://arxiv.org) — Anton Albo, Martin Fabian; query `software_project_planning`; E1 lead
 - [Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design](https://arxiv.org) — Ruirong Huang, Zhe Ou, Jienan Chen, Zihan Wang, Renjie Zhao; query `software_project_planning`; E1 lead
-- [SoK: A Claim-Level Evidence Map of LLM-Assisted Vulnerability Discovery and Its Transfer Limits](https://arxiv.org) — Thorsten Weber; query `software_project_planning`; E1 lead
-- [Less Is More: Modern General Agent Paradigm](https://arxiv.org) — Zhai Wenjia; query `software_project_planning`; E1 lead
-- [Explicit Context-Driven Development: From Vibe Coding to Verifiable Workflows in AI-Augmented Software Engineering](https://arxiv.org) — Murat Karakaya; query `software_project_planning`; E1 lead
 - [Language Learning through Immersive Multi-User Gamification](https://arxiv.org) — Rosalina Ribeiro Silva, Zichen Feng, Rikard Olajos, Tim Rolff; query `gamified_learning_and_training`; E1 lead
 - [WIP: DBWorkout: A Gamified SQL Practice Platform to Support Formative Learning in Database Courses](https://arxiv.org) — Sehrish Basir Nizamani, Deepika Devaraj, Tien Nguyen, Khyati Goyal, Saad Nizamani, Sally Hamouda, Jaren Goldberg; query `gamified_learning_and_training`; E1 lead
 - [From Early Participation to Later Completion: Evidence from a Large-Scale Self-Paced Learning Programme](https://arxiv.org) — Sakshi Sharma, Pavani Ayinampudi, Aditya B. M. V., Jinal Gupta, Prakash Hegade, Rohit Sharma, Meenakshi V, S. R. S. Iyengar; query `gamified_learning_and_training`; E1 lead
