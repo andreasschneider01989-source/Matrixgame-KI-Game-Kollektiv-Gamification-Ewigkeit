@@ -203,3 +203,135 @@ Acceptance requires that a contributor can reproduce the example, run tests, ins
 ---
 
 *Wissen verbinden. Unterschiede bewahren. Zustände reproduzierbar machen. Menschen Autonomie lassen. Systeme reparierbar bauen.*
+
+
+## 13. Matrixgame-wide synthesis from the current research workspace
+
+**Scope of this addendum (2026-12-27):** I inspected the accessible project-related browser tabs, selected transcript excerpts, the visible outline of the long-running Matrixgame journal, current repository contracts and the related Knowledge Forge notes. The journal tab exposed an outline rather than its complete body. ChatGPT pages were blocked by the browser's access policy. Private messaging and social-network tabs were intentionally excluded. This is therefore a source-bounded synthesis, not a claim that every historical conversation or open tab was completely read.
+
+### 13.1 The cross-scale map
+
+The most useful unifying structure is not one giant theory. It is a set of domain-specific models connected by explicit, typed interfaces:
+
+| Layer | Questions | Matrixgame connection |
+|---|---|---|
+| Logic and mathematics | What follows from definitions, axioms, constraints and units? | LUMINI compiler, Model IR, Cognitive Lab, proof/model review quests |
+| Information and language | How are observations encoded, concepts named and instructions interpreted? | LUMINI human-language layer, SignalFrame, ConceptFrame, Research Signal |
+| Physics and chemistry | What states, interactions, conservation laws and boundary conditions apply? | Gravity Lab, Chemistry Lab, Grid Physics, Run Manifest |
+| Molecular and cellular biology | How do molecular interactions, gene expression, energy conversion and cell-state transitions work? | Molecular/cell model adapters, regenerative-state protocol |
+| Organisms and ecosystems | How do resources, energy, habitats, adaptation and recovery interact across time? | Evolution Lab, Gaia Commons, Life & Energy, ecological resource ledgers |
+| Cognition and learning | How do attention, retrieval, feedback, memory and transfer support a task? | Knowledge Forge, Training Ledger, Cognitive Lab, Learning Quests |
+| Social and collective systems | How do consent, trust, roles, cooperation and governance shape shared outcomes? | CollectiveNodes, Choice Guard, Communication Coordinator, contribution review |
+| Games and AI systems | How can humans and agents act under the same rules and learn from comparable outcomes? | Q279 shared world, Infinity Canvas, Go Strategy Lab, tactical and evolution agents |
+
+The layers are connected, but not interchangeable. An energy budget in a cell, compute budget in an AI agent, attention budget in a learner and resource budget in an ecosystem may be compared as *design abstractions*; their physical units and causal mechanisms must not be conflated.
+
+### 13.2 A single knowledge-to-play pipeline
+
+Use existing Matrixgame contracts to connect research, models, code, runs and teaching:
+
+`ResearchSignal → SourceObservation → Claim / Evidence → ConceptFrame → ModelManifest / Model IR → Engine Adapter → RunManifest + EventJournal → Validation / Review → Learning Quest → New ResearchSignal`
+
+This is a proposed routing of existing records, not a new parallel database or compiler. Each stage should preserve stable IDs and provenance. A research item may be archived, challenged or routed to an existing issue without automatically becoming a project or changing implementation priorities.
+
+**Causal and logical relation discipline**
+
+Use different relation semantics rather than a generic arrow called `causes`:
+
+- `derived_from`, `supports`, `contradicts`, `part_of`, `requires`, `implemented_as`, and `tested_by` connect provenance, logical dependency and software implementation.
+- `state_transition` describes a deterministic or rule-governed software state change.
+- `causes_within_model` is permitted only when the model, variables, parameters, time scale and boundary conditions are explicit.
+- An empirical causal claim requires suitable study design, temporal ordering, confounder analysis and evidence appropriate to the domain.
+- `analogy_to` marks a useful design comparison that is **not** evidence of shared mechanism.
+
+For example, a cell-cycle checkpoint and a software validation gate can inspire similar pause/repair/stop patterns. This is an engineering analogy, not a claim that software and cells repair themselves by the same biological process. Likewise, a simulated relationship between two variables is not proof of real-world causation.
+
+### 13.3 Concrete science connections from the accessible tabs
+
+**Cellular energy and system budgets.** The accessible biology transcripts followed glucose through glycolysis and oxygen through mitochondrial respiration. The standard teaching chain is: glycolysis occurs in the cytosol and yields, per glucose, two pyruvate, net two ATP and two NADH; subsequent aerobic metabolism transfers electrons through the respiratory chain, builds a proton gradient and uses ATP synthase for oxidative phosphorylation. Oxygen is the terminal electron acceptor in the aerobic electron transport chain. Use OpenStax as the checked instructional reference, not a video transcript alone: [Glycolysis](https://openstax.org/books/biology-2e/pages/7-2-glycolysis), [Oxidative Phosphorylation](https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation) and [Regulation of Cellular Respiration](https://openstax.org/books/biology-2e/pages/7-7-regulation-of-cellular-respiration).
+
+**Molecular information and cellular function.** The genome and molecular-biology tabs provide a natural learning path from DNA sequence and regulation, through transcription and RNA, to protein structure, molecular recognition and cell function. The model must preserve intervening processes and context: sequence alone does not determine every phenotype, and molecular recognition is not explained by charge complementarity alone. Link the path to the existing chemistry, molecular-interaction and biology work rather than flattening it into one universal formula.
+
+**Synthetic-cell engineering.** The University of Minnesota reported SpudCell on 1 July 2026: a chemically assembled synthetic cell system with genome replication, resource uptake, growth and division. The university account describes a 90-kbp genome split across seven plasmids and emphasizes that substantial engineering and standardization work remains. The associated bioRxiv paper is a preprint; treat the result as an important proof-of-concept, not as a mature, self-sufficient organism or a deployed medical technology. Sources: [University of Minnesota research brief](https://twin-cities.umn.edu/news-events/worlds-first-synthetic-cell-complete-life-cycle-could-revolutionize-biological) and [the preprint](https://www.biorxiv.org/content/10.64898/2026.07.01.735724v1).
+
+**Life-cycle reversal and regeneration.** A Cell paper published 10 December 2026 investigated reverse development in the hydrozoan *Turritopsis dohrnii*. Its abstract reports somatic-cell transdifferentiation and coordinated genome/epigenome/transcriptome reprogramming during the reverse life cycle. This is a species-specific biological finding. It does not show that humans can reproduce the process, reverse organismal aging or obtain a clinical treatment from it. Reference: [PubMed record, Cell (2026), DOI 10.1016/j.cell.2026.10.048](https://pubmed.ncbi.nlm.nih.gov/43166466/). The open video about the “immortal jellyfish” is a learning prompt; the paper is the more suitable scientific source.
+
+**Learning science.** A 2026 three-level meta-analysis of 53 classroom studies and 7,303 learners reported average effects for retrieval practice, distributed practice and interleaving, while also finding meaningful moderators. The practical conclusion is not “one teaching method fits everyone”; it is to use retrieval, spacing and mixed practice when the underlying cognitive task and feedback support them, then measure delayed retention and transfer. Reference: [Meta-analysis in Educational Psychology Review (2026)](https://link.springer.com/article/10.1007/s10648-026-10225-5); background review: [The science of effective learning with spacing and retrieval practice](https://www.nature.com/articles/s44159-022-00089-1).
+
+The accessible “Human 2.0” video is best treated as a scenario horizon for electronics, programmable biology and AI—not as evidence that any particular enhancement will be safe, effective, affordable or available by a predicted year. Future technology quests should store probability, source date, uncertainty, trial stage and counterevidence separately.
+
+### 13.4 Cross-project combinations worth testing
+
+1. **Energy Relay Quest:** teach glucose → glycolysis → pyruvate → respiratory chain → ATP with a visual flow ledger. Learners predict where a process occurs, track matter and energy separately, then explain why ATP is a usable transfer currency rather than a free energy source.
+2. **Cell Checkpoint ↔ Software Gate:** compare cell-cycle quality-control states with Matrixgame validation states. Label the connection `analogy_to`; test pause, repairable error, unrecoverable error, review and safe-stop transitions in the existing regenerative event journal.
+3. **Genome-to-Function Quest:** connect sequence, transcription, translation and protein function to the existing LUMINI concept/term pipeline and Chemistry Lab. Require one source, a counterexample and explicit uncertainty before accepting a factual claim.
+4. **Regeneration-to-Ecology Quest:** relate cellular repair, organism recovery and ecological resilience through domain-specific models of resource budgets, feedback and time scales. Do not equate cellular regeneration with ecosystem restoration; test each system with its own variables.
+5. **Human + AI Strategy Lab:** use the existing Go/strategy draft as a controlled comparison of human, baseline-policy and self-play agents. Match legal actions, observations, rules, seeds and compute budgets; report distributions and explanatory traces rather than a universal intelligence ranking.
+6. **Knowledge Forge → Playable World:** turn a verified concept into a small quest that runs inside the first shared Matrixgame world. The learner predicts, acts, observes the state change, checks the run and explains the result.
+7. **Earth Systems Lab:** connect chemistry, energy, atmosphere, water, soil, biodiversity and resource-flow ledgers through adapters. Track conservation and ecological outcomes separately from game score and use dated, licensed data only when real-world values are imported.
+
+### 13.5 Didactic progression and feedback
+
+A reusable learning loop should be:
+
+1. Observe one concrete phenomenon or game state.
+2. Retrieve an answer or prediction before showing the explanation.
+3. Give short, kind corrective feedback and a worked example when needed.
+4. Practice a near-neighbour problem and later a spaced retrieval.
+5. Interleave related concepts when comparison is part of the learning objective.
+6. Transfer the concept to a new context, simulation or strategic decision.
+7. Ask the learner to explain what changed, what remains uncertain and what they want to explore next.
+
+Rewards should recognize verified explanations, reproducible experiments, useful counterexamples, corrections and peer-reviewed contributions—not only speed, streaks, agreement or volume. Hints, mistakes, pauses and rest should not create penalties. Social participation remains opt-in; non-response is not consent and is not a negative score. XP is a game feedback signal, never a measure of a person's worth, health, IQ or general intelligence.
+
+### 13.6 Collective intelligence: roles and boundaries
+
+A useful division of work is:
+
+- **Researcher:** finds sources and records date, licensing, context and method.
+- **Skeptical reviewer:** searches for counterevidence, hidden assumptions and alternative explanations.
+- **Model builder:** creates a domain-bounded model with typed variables, units and assumptions.
+- **Implementer:** connects the model to an existing engine or client through a reviewed adapter.
+- **Tester:** checks invariants, negative cases, determinism and replay.
+- **Teacher:** builds accessible recall, explanation and transfer tasks.
+- **Archivist:** preserves stable IDs, provenance, decisions and reproducible artifacts.
+- **Human maintainer/governor:** approves merges, external side effects, scope changes and consequential decisions.
+
+AI agents can draft, analyze, propose and test within scoped permissions. They should not independently publish, change accounts, contact people, spend money, alter private records or merge high-impact changes without explicit approval.
+
+### 13.7 Development routing: reuse the current project spine
+
+| Priority | Existing anchor | Integration decision |
+|---|---|---|
+| P0 | Current dependency chains and draft PRs | Inspect branch ancestry, changed files, human review and CI before merge; keep the present PR #323 in Draft. |
+| P1 | [Q279 — first playable shared world](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/279) | Stabilize one small deterministic 2D scenario. Human and AI use the same validated logical action contract; simulation owns state; Canvas reads versioned snapshots. |
+| P1 | [Issue #22 — LUMINI compiler and Model IR](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22) | Continue one compiler/model pipeline. Keep human language, concept representation, compiler lexer, model DSL and executable runtime distinct. |
+| P1 | [PR #248 — Run Manifest adapter](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/248) and [PR #311 — Simulation Bridge](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/311) | Preserve run provenance, seed, versions, units, validation status and output hashes. Software success must not be reported as scientific validation. |
+| P2 | [PR #304 — Knowledge Forge](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/304), [PR #291 — Training Ledger](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/291), [PR #293 — Cognitive Lab](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/293) | Connect learning records through explicit adapters; preserve source-specific formats and do not claim these separate prototypes are already integrated. |
+| P2 | [Q283 — declarative mini-game editor](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/283) | Start only after Q279 and its Canvas/input/snapshot dependencies. Reuse typed blocks and reject arbitrary imported code. |
+| P2 | [PR #324 — Go Strategy Lab](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/324) | Treat as a parallel learning/game module; link it through common experiment, action and evidence contracts rather than copying its engine. |
+
+### 13.8 Evaluation without a universal score
+
+Report a vector of task-specific measures:
+
+- **Evidence quality:** source traceability, independent corroboration, counterevidence and provenance completeness.
+- **Model quality:** dimensional consistency, assumptions, calibration, sensitivity and agreement with appropriate reference cases.
+- **Software quality:** tests, deterministic replay, schema validity, reproducible build and recovery behavior.
+- **Learning quality:** immediate and delayed retrieval, explanation quality, transfer to a novel example and learner-chosen goal completion.
+- **Collective quality:** cooperation outcomes and their distribution, accessibility, voluntary participation and equitable contribution opportunities.
+- **Regenerative quality:** domain-specific resource balance, recovery, ecological impact and long-horizon resilience.
+
+Do not collapse these into one IQ, consciousness, morality, human-value or general-capability score. Report weights and trade-offs only for a named game scenario, with a transparent explanation of why those weights were chosen.
+
+### 13.9 Immediate next experiments
+
+- [ ] Add one cross-scale teaching fixture for cellular energy and one for the difference between biological regeneration and software recovery, using existing labels and source provenance.
+- [ ] Add an explicit relation-semantics note to the existing causal graph / Knowledge Node work before any new graph schema is proposed.
+- [ ] Make Q279's shared 2D slice the first integrated demonstration: prediction → action → event → snapshot → replay → explanation.
+- [ ] Add delayed-recall and transfer checkpoints to one Knowledge Forge quest and compare more than one schedule; preserve individual privacy.
+- [ ] Connect one ecology/resource-flow example only after units, boundaries and real-data provenance are declared.
+- [ ] Review the existing LUMINI, Run Manifest, training and game-editor PRs for branch ancestry and duplicate interfaces before merging.
+
+**Exit criterion:** a contributor can follow a source to a claim, claim to a bounded model, model to a reproducible run, run to a reviewed result and result to a useful learning quest—without losing provenance, confusing analogy with causation, exposing private information or creating a second engine.
+
