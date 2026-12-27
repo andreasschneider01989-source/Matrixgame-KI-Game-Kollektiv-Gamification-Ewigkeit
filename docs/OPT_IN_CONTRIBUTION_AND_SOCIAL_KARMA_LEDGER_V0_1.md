@@ -193,7 +193,7 @@ Map a real task to its expected skills, effort, safety requirements, payment agr
 
 ## 12. References and existing Matrixgame documents
 
-- [Cooperative AI Economy — Issue #98](../README.md) — resource / token / time / quest points.
+- [Cooperative AI Economy — Issue #98](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/98) — resource / token / time / quest points.
 - [Public Matrixgame onboarding — Issue #127](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/127).
 - [Collective AI & Human Contributions — Issue #58](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/58).
 - [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md).
