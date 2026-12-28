@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1",
+  "id": "XG-009",
+  "status": "PROPOSED",
+  "title": "Route reasoning across Grid and Canvas",
+  "objective": "Transfer weighted shortest-path reasoning between a tile grid and a graph projection.",
+  "domains": [
+    "grid_2d",
+    "infinity_canvas_graph"
+  ],
+  "prerequisites": [
+    "basic_coordinates",
+    "addition_of_costs"
+  ],
+  "task": {
+    "kind": "weighted_pathfinding",
+    "prompt_de": "Finde einen Weg mit minimalen Gesamtkosten. Erkläre, warum der Weg mit den wenigsten Schritten nicht immer der günstigste ist.",
+    "prompt_en": "Find a route with minimum total cost. Explain why the route with the fewest steps is not always the cheapest.",
+    "instances": [
+      {
+        "domain": "grid_2d",
+        "instance_id": "grid-demo-01",
+        "input_ref": "examples/route-transfer-fixture.v0.1.json#/grid",
+        "seed": 42
+      },
+      {
+        "domain": "infinity_canvas_graph",
+        "instance_id": "canvas-demo-01",
+        "input_ref": "examples/route-transfer-fixture.v0.1.json#/canvas",
+        "seed": 42
+      }
+    ]
+  },
+  "hints": [
+    {
+      "level": 1,
+      "text_de": "Addiere die Kosten jeder betretenen Zelle beziehungsweise jeder Kante.",
+      "text_en": "Add the cost of each entered cell or traversed edge."
+    },
+    {
+      "level": 2,
+      "text_de": "Vergleiche Gesamtkosten, nicht nur die Anzahl der Schritte.",
+      "text_en": "Compare total cost, not only the number of steps."
+    }
+  ],
+  "success": {
+    "task_success": true,
+    "transfer_success": true,
+    "explanation_required": true,
+    "minimum_explanation_points": 2
+  },
+  "scoring_policy": {
+    "hint_penalty": 0,
+    "incorrect_attempt_penalty": 0,
+    "speed_bonus": false,
+    "metrics": [
+      "task_success",
+      "rule_correctness",
+      "explanation_quality",
+      "transfer_success",
+      "calibration_error",
+      "robustness",
+      "compute_cost"
+    ]
+  },
+  "provenance": {
+    "source_refs": [
+      "docs/VERTICAL_SLICE_GRID_CANVAS_V0_1.md"
+    ],
+    "review_status": "UNREVIEWED"
+  }
+}
