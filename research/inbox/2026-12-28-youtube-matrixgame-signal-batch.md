@@ -228,6 +228,21 @@ Eine gute Ordnung wäre:
 
 Sensationalistische Titel, politische Kommentare und militärische Vergleiche sind nicht automatisch bestätigte Tatsachen. Für aktuelle Ereignisse müssen Originalmeldungen, unabhängige Berichte und Ereignisdatum getrennt dokumentiert werden.
 
+### Sichtbare zusätzliche Lern-Tabs
+
+In der offenen Tab-Liste waren außerdem folgende Lern- und Wissenschaftsthemen zu erkennen:
+
+- **Informatik:** „4 Years of Computer Science Degree in 4 Hours – Full Course“.
+- **Mathematik für KI:** „Mathematics for Machine Learning | Full Visual Course“.
+- **Chemie und Biologie:** ein vollständiger Chemie-Kurs, Zellatmung, menschliches Genom, menschlicher Körper, Evolutions-/Lebenspfade und die unsterbliche Qualle.
+- **Neurobiologie und Kognition:** „Das menschliche Bewusstsein – Eine Reise in unser Gehirn“ sowie ein Überblick über biologische und neurowissenschaftliche Durchbrüche 2026.
+- **Astronomie:** „Was ist Hannys Voorwerp wirklich?“ und weitere Kosmologie-Themen.
+- **Informatik-/KI-Zukunft:** ein Video über Claude Code und Zukunftsbilder.
+
+Diese Einträge wurden hier anhand von Tab-Titeln und Metadaten erkannt, nicht anhand vollständig geprüfter Vorlesungsinhalte. Sie eignen sich als langfristiger Lern-Backlog, nicht als Pflichtprogramm.
+
+**Sinnvoller Lernpfad:** Mathematik für Machine Learning und Informatik-Grundlagen liefern Werkzeuge für LUMINI, Agenten und Simulationen. Chemie, Zellbiologie, Genetik, Evolution und Neurobiologie können danach über den bestehenden Physics-/Life-to-Biosphere-/Knowledge-Node-Pfad eingebunden werden. Pro Lerneinheit genügt ein klarer Begriff, eine nachvollziehbare Erklärung und eine kleine Testfrage oder ein kleines Codebeispiel.
+
 ## 9. Die stärkste vorhandene Infrastruktur: Infinity Canvas 0.4.9
 
 Der GitHub-Stand enthält bereits eine Struktur, in die diese Signale passen:
