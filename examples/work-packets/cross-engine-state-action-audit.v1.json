@@ -1,0 +1,273 @@
+{
+  "schema_version": "0.1.0",
+  "work_packet_id": "WP-20261226-001",
+  "created_at": "2026-12-26T03:22:00Z",
+  "title": "Canonical state/action/evidence bridge audit",
+  "objective": "Perform a read-only, source-linked audit of existing Matrixgame state, action, observation, event, WorldSnapshot, physics, material and real-data contracts. Identify the smallest backward-compatible bridge for UnitState, ObjectState, Action, Event, WorldSnapshot and RunManifest across Java, Python and HTML. Do not create a parallel engine or modify files.",
+  "work_type": "review",
+  "priority": "P5",
+  "execution_lane": "sequential_dependency",
+  "status": "proposed",
+  "assignee": {
+    "kind": "unassigned",
+    "role": "reviewer"
+  },
+  "context": {
+    "summary": "This is a deferred integration audit for the first shared 2D human/AI play slice. Preserve the current P0/P1 PR sequence. Compare existing main-branch code with the specifically referenced open draft PR branches. The Qwen local source files are not included; do not infer their implementation details.",
+    "references": [
+      {
+        "kind": "repository_file",
+        "ref": "matrixgame-protocol/game-state.schema.json",
+        "purpose": "Existing portable high-level game state contract; distinguish it from physical simulation state.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "repository_file",
+        "ref": "matrixgame-protocol/engine.js",
+        "purpose": "Existing deterministic JavaScript validation, state update and event append behavior.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "repository_file",
+        "ref": "matrixgame-core/matrixgame-core/src/matrixgame/core/Action.java",
+        "purpose": "Existing narrow Java agent action record.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "repository_file",
+        "ref": "matrixgame-core/matrixgame-core/src/matrixgame/core/Observation.java",
+        "purpose": "Existing per-tick observation record.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "repository_file",
+        "ref": "matrixgame-core/matrixgame-core/src/matrixgame/core/World.java",
+        "purpose": "Existing simulation world stepping interface.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "repository_file",
+        "ref": "matrixgame-core/matrixgame-core/src/matrixgame/core/Agent.java",
+        "purpose": "Existing agent decision and learning interface.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "repository_file",
+        "ref": "src/main/java/de/matrixgame/core/Unit.java",
+        "purpose": "Legacy unit state; inspect coupling and missing explicit unit metadata.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "repository_file",
+        "ref": "src/main/java/de/matrixgame/physics/PhysicsEngine.java",
+        "purpose": "Legacy physics and collision behavior; preserve compatibility.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "pull_request",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177",
+        "purpose": "Current P0/P1 causal Canvas dependency-chain checkpoint.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "pull_request",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/205",
+        "purpose": "Open draft Scene Snapshot v0.1 schema and Java reference module.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "pull_request",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/207",
+        "purpose": "Open draft grid physics core.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "pull_request",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/210",
+        "purpose": "Open draft material catalog and build recipe core.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/135",
+        "purpose": "EcoGrid to read-only WorldSnapshot with units, provenance and events.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/147",
+        "purpose": "Perception-gated survival policies and observation-only decisions.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/154",
+        "purpose": "Perception Matrix with explicit, immutable observation channels.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/160",
+        "purpose": "Structured agent proposals and independent critique format.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/162",
+        "purpose": "Portable project knowledge, collaboration and resource coordination.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/200",
+        "purpose": "Real-world DatasetManifest and Observation ingestion pipeline.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/208",
+        "purpose": "Legacy Unit adapter and explicit unit-scale/collision-policy bridge.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/209",
+        "purpose": "Material catalog, snapshot and engine interoperability.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/262",
+        "purpose": "Newtonian simulation validation against JPL Horizons ephemerides.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/267",
+        "purpose": "SI-unit Earth free-fall and impact-event benchmark.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/269",
+        "purpose": "Multi-rate Gravity Lab scenes and common WorldSnapshot.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/270",
+        "purpose": "Reusable strategy-search and game-state contract.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/279",
+        "purpose": "First playable 2D shared human/AI world and common logical action resolver.",
+        "data_classification": "public"
+      },
+      {
+        "kind": "issue",
+        "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/281",
+        "purpose": "Decision-quality and learning-transfer benchmark principles.",
+        "data_classification": "public"
+      }
+    ],
+    "excluded_context": [
+      "Private conversations and personal records",
+      "Unreviewed source code not yet present in the repository"
+    ]
+  },
+  "capability_requirements": [
+    "repository_read",
+    "source_read",
+    "schema_validation"
+  ],
+  "budget": {
+    "enforcement": "advisory",
+    "max_parallel_workers": 1,
+    "estimated_token_band": "medium",
+    "estimated_cost_band": "low",
+    "max_tool_calls": 30,
+    "max_elapsed_minutes": 60,
+    "max_changed_files": 0,
+    "max_external_requests": 0,
+    "notes": "Read-only audit across exact repository files, draft PRs and public issues. Limits are advisory. No source edits, branch writes, live dataset downloads or browser automation."
+  },
+  "permissions": {
+    "allowed_actions": [
+      "read_sources"
+    ],
+    "human_approval_required_for": [
+      "write_to_default_branch",
+      "merge_pull_request",
+      "publish_release",
+      "deploy",
+      "delete_or_rewrite_data",
+      "modify_permissions",
+      "external_contact",
+      "publish_personal_data",
+      "add_dependency_with_license_or_security_impact"
+    ]
+  },
+  "dependencies": [
+    {
+      "kind": "pull_request",
+      "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/177",
+      "relation": "depends_on"
+    },
+    {
+      "kind": "pull_request",
+      "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/205",
+      "relation": "informs"
+    },
+    {
+      "kind": "pull_request",
+      "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/207",
+      "relation": "informs"
+    },
+    {
+      "kind": "pull_request",
+      "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/210",
+      "relation": "informs"
+    },
+    {
+      "kind": "issue",
+      "ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/279",
+      "relation": "informs"
+    }
+  ],
+  "deliverables": [
+    {
+      "kind": "review_report",
+      "description": "A concise comparison of UnitState, ObjectState, Action, Transition, Event and WorldSnapshot contracts, with reuse opportunities and unresolved gaps."
+    }
+  ],
+  "acceptance_criteria": [
+    "Classify each of UnitState, ObjectState, Action, Observation/PerceptionFrame, Event, WorldSnapshot and RunManifest as implemented, proposed, partial or missing, with exact source refs.",
+    "Compare main-branch game-state 1.0 with draft WorldSnapshot 0.1 and explain their distinct responsibilities; identify any field/semantics overlap with issue #135 without inventing a second canonical snapshot.",
+    "Map draft PR #205, PR #207 and PR #210 to issues #208 and #209, including branch status and integration dependencies.",
+    "Define the minimum backward-compatible path for human and AI actions to pass through the same typed validation and state-transition interface.",
+    "Specify event identity, tick/sequence ordering, action reference, provenance, deterministic replay and the boundary between authoritative state and read-only views.",
+    "Map real-data path #200 and physical benchmark paths #262/#267. Distinguish raw measurements, calibrated video-derived estimates, ephemerides/reference solutions, model outputs and forecasts.",
+    "For any video-based measurement proposal, list required camera/time/scale calibration, uncertainty, lawful source/licence, independent labels and train/holdout separation.",
+    "Reuse existing issues #135, #147, #154, #160, #162, #200, #208, #209, #262, #267, #269, #270, #279 and #281 where applicable; propose no duplicate engines or trackers.",
+    "Preserve P0/P1 PR sequencing and require human review for architecture-changing writes, merges or real-world interventions.",
+    "No repository source files are changed by this read-only packet."
+  ],
+  "verification": {
+    "status": "not_run",
+    "checks": [],
+    "known_gaps": [
+      "This is a proposed audit packet, not an executed contract audit.",
+      "Draft PR branches must be inspected at their current head revisions before recommending integration.",
+      "Qwen's local working directory is not available in this repository; a source archive or branch hand-off is required before code-level comparison.",
+      "No local Windows hardware inventory has been captured for local model sizing."
+    ]
+  },
+  "privacy": {
+    "data_classification": "public",
+    "publishable": true,
+    "personal_data_minimized": true,
+    "notes": "Contains only public repository references and a generic task description."
+  }
+}
