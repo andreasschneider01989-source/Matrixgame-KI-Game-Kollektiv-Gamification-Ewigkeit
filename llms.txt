@@ -86,3 +86,17 @@ For gamification, AlphaZero/Minimax/MCTS didactics, chess/Go/Tak/Sudoku, 2D Grid
 - `research/lumini-human-language/examples/cross-game-transfer-quests.v0.1.json`
 
 Reuse the shared learning loop and evidence contracts, but keep domain rules and authoritative engines separate. Do not claim a mode is implemented unless its code and tests are verified. Reward explanation, transfer, calibration and reproducibility—not speed alone.
+
+
+## Cross-game vertical slice (Grid ↔ Infinity Canvas)
+
+For the first executable shared QuestSpec, deterministic pathfinding adapter, run/evidence records and replay-safe event envelope, read:
+- `research/cross-game-vertical-slice/README.md`
+- `research/cross-game-vertical-slice/docs/VERTICAL_SLICE_GRID_CANVAS_V0_1.md`
+- `research/cross-game-vertical-slice/schemas/quest-spec.v0.1.schema.json`
+- `research/cross-game-vertical-slice/schemas/run-record.v0.1.schema.json`
+- `research/cross-game-vertical-slice/schemas/quest-event.v0.1.schema.json`
+- `research/cross-game-vertical-slice/src/route_core.py`
+- `research/cross-game-vertical-slice/tests/test_vertical_slice.py`
+
+This is a PROPOSED reference slice with synthetic fixtures. It does not yet connect to the actual Java BoulderDash state or production Infinity Canvas export. Keep the existing engines and canonical WorldSnapshot/event-log contracts authoritative. Run the tests with `python research/cross-game-vertical-slice/tests/test_vertical_slice.py`.
