@@ -23,7 +23,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Regenerative Systems & Cross-Scale Learning v0.1](REGENERATIVE_SYSTEMS_AND_CROSS_SCALE_LEARNING_V0_1.md) — evidenzbewusste Verbindung von molekularer Selbstorganisation, Zellregeneration, Psychologie, sozialen Systemen und emergenten Simulationen; mit Event-Journal, Snapshots, Checkpoints, synthetischen Lernbeispielen und Datenschutzregeln.
 - [Research Signal Schema](../matrixgame-protocol/research-signal.schema.json) — maschinenlesbarer Quellen-/Claim-/Crosslink-/Routing-Vertrag.
 - [Regenerative State Schema](../matrixgame-protocol/regenerative-state.schema.json) und [SQLite runtime schema](../matrixgame-protocol/regenerative-state.sql) — Verträge für statische Model-Manifestdaten, dynamische Ereignisse, Zustands-Snapshots und Validierungsläufe.
-- [Cross-Scale Training Example Schema](../matrixgame-protocol/cross-scale-training-example.schema.json) und [synthetic JSONL fixtures](../matrixgame-protocol/cross-scale-training-examples.jsonl) — sechs quellenmarkierte, synthetische Lernfälle; keine privaten Chatdaten und kein Fine-Tuning-Datensatz.
+- [Cross-Scale Training Example Schema](../matrixgame-protocol/cross-scale-training-example.schema.json) und [synthetic JSONL fixtures](../matrixgame-protocol/cross-scale-training-examples.jsonl) — 17 quellenmarkierte, synthetische Lernfälle aus sieben Domänen einschließlich Astrophysik/Kosmologie; keine privaten Chatdaten und kein Fine-Tuning-Datensatz.
 - [Communication Coordination Schema](../matrixgame-protocol/communication-coordination.schema.json) — privater, consent-basierter Vertrag für Kommunikationspräferenzen, Empfangsbestätigungen, Vereinbarungen und widerrufbare Agenten-Delegation; kein Antwortgeschwindigkeits-Score.
 - [Choice Guard Schema](../matrixgame-protocol/choice-guard.schema.json) — strukturierter Datensatz zur Prüfung von Testangeboten und menschlichen Entscheidungen; ohne automatisierte Annahme.
 - [Motivation Quest Schema](../matrixgame-protocol/motivation-quest.schema.json) — benutzergewählte Lernquests mit Pausen-, Erholungs- und Autonomieschutz.
@@ -58,6 +58,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Forschung und konkrete Artefakte
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
+- [Astrophysics: Black Holes, Cosmic Flows & Our Moving Solar System](ASTROPHYSICS_COSMIC_FLOWS_AND_BLACK_HOLES_2026-12-28.md) — evidenzbewusste Synthese des gelieferten Transkripts mit aktuellen Ergebnissen zu JWST-Blackholes, primordialen Black-Hole-Hypothesen, Great Attractor, Shapley/Laniakea und kosmischen Referenzrahmen; inklusive Lernquests und Anschluss an Gravity Lab/Model IR.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Life to Biosphere: Evolution and Regenerative Agriculture](LIFE_TO_BIOSPHERE_EVOLUTION_AND_REGENERATIVE_AGRICULTURE_2026-12-19.md) — evidenzbewusste Quest-Spezifikation von präbiotischer Chemie über Ökosysteme und Landwirtschaft bis zu Astrobiologie und geschlossenen Lebenserhaltungssystemen; Status BACKLOG, keine neue Engine.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
