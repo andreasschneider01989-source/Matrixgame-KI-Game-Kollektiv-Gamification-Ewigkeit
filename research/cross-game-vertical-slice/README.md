@@ -3,11 +3,13 @@
 A small, dependency-free reference implementation showing how one route-reasoning QuestSpec can be applied to both a 2D grid and an Infinity Canvas-style graph.
 
 - Design: `docs/VERTICAL_SLICE_GRID_CANVAS_V0_1.md`
-- Contract: `schemas/quest-spec.v0.1.schema.json`
+- Contracts: `schemas/quest-spec.v0.1.schema.json`, `schemas/run-record.v0.1.schema.json`, `schemas/quest-event.v0.1.schema.json`
 - Quest: `examples/route-transfer-quest.v0.1.json`
 - Synthetic fixtures: `examples/route-transfer-fixture.v0.1.json`
 - Shared solver and adapters: `src/route_core.py`
+- Synthetic run record: `examples/route-run-record.v0.1.json` (not a measured human or production run)
 - Tests: `tests/test_vertical_slice.py`
+- CI: `.github/workflows/cross-game-vertical-slice.yml`
 
 Run:
 
