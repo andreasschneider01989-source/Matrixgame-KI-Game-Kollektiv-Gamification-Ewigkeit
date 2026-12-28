@@ -152,7 +152,7 @@ Ein wichtiges Prinzip aus der bestehenden Matrixgame-/Geodesic-Observer-Synthese
 Die YouTube-Benachrichtigung zu Starship meldete den Erfolg, erstmals beide Raketenstufen wieder eingefangen zu haben. Der relevante Flug fand am 21./22. Dezember 2026 statt. SpaceX dokumentiert den Flug offiziell; Associated Press berichtete anschließend über den Meilenstein.
 
 - [SpaceX: Starship Flight 16](https://www.spacex.com/launches/starship-flight-16/)
-- [Associated Press: Bericht über den ersten Double Catch](https://apnews.com/)
+- [Associated Press (über WUSF): erster Double Catch (22. Dezember 2026)](https://www.wusf.org/science-space/2026-12-22/spacex-scores-first-double-catch-of-starship-musk-drive-full-rocket-reusability)
 
 Der Matrixgame-Nutzen liegt weniger in einem einzelnen Raketenmodell als in einem realistischen Systembeispiel:
 
