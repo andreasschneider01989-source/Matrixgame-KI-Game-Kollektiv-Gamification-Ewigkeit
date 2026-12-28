@@ -25,14 +25,23 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run dependency-free vertical slice tests
-        run: python research/cross-game-vertical-slice/tests/test_vertical_slice.py
+        run: |
+          if [ -f research/cross-game-vertical-slice/tests/test_vertical_slice.py ]; then
+            python research/cross-game-vertical-slice/tests/test_vertical_slice.py
+          else
+            echo "Vertical-slice tests arrive in the stacked follow-up PR; skipping on the parent branch."
+          fi
       - name: Validate JSON assets
         run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          root = Path("research/cross-game-vertical-slice")
-          for path in sorted(root.rglob("*.json")):
-              json.loads(path.read_text(encoding="utf-8"))
-              print(f"VALID JSON: {path}")
-          PY
+          if [ -d research/cross-game-vertical-slice ]; then
+            python - <<'PY'
+            import json
+            from pathlib import Path
+            root = Path("research/cross-game-vertical-slice")
+            for path in sorted(root.rglob("*.json")):
+                json.loads(path.read_text(encoding="utf-8"))
+                print(f"VALID JSON: {path}")
+            PY
+          else
+            echo "No vertical-slice JSON assets on this branch yet."
+          fi
