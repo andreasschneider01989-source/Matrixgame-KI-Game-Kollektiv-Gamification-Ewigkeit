@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/quest-event.v0.1.schema.json",
+  "title": "Matrixgame QuestEvent v0.1",
+  "description": "Proposed event envelope for an append-only quest-run ledger. Corrections should be new events that reference the superseded event.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "run_id",
+    "sequence",
+    "event_type",
+    "timestamp",
+    "payload",
+    "provenance"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "event_type": {
+      "enum": [
+        "RUN_STARTED",
+        "OBSERVATION_RECORDED",
+        "PREDICTION_SUBMITTED",
+        "ACTION_PROPOSED",
+        "ACTION_VALIDATED",
+        "ACTION_REJECTED",
+        "SIMULATION_STEP",
+        "HINT_REQUESTED",
+        "ANSWER_SUBMITTED",
+        "EVALUATION_RECORDED",
+        "RUN_COMPLETED",
+        "CORRECTION_RECORDED"
+      ]
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source",
+        "actor"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "actor": {
+          "type": "string"
+        },
+        "supersedes_event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
