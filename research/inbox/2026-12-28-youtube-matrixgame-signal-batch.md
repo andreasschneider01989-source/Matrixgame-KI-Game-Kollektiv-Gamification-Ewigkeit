@@ -42,6 +42,8 @@ Der genaue Zielbeitrag dieses zweiten Likes ließ sich aus der sichtbaren Benach
 
 ### 2.2 Social-Media-Hinweis für das Matrixgame
 
+Im geöffneten YouTube-Player war außerdem eine Playlist mit dem Namen **„Matrixgame - KI Game“** in der Auswahlliste sichtbar, gekennzeichnet als **„Öffentlich • Gemeinsam“**. Das ist konkreter als ein bloßes Konzept: Es gibt bereits eine öffentlich sichtbare, gemeinsam nutzbare Sammelfläche, die als thematischer Eingang für freiwillig beigesteuerte Lern- und Forschungsquellen dienen kann. Eine eigene Playlist-URL wurde in diesem Durchgang nicht ermittelt; ich habe keine Playlist-Einstellungen verändert.
+
 Eine gute Community-Strategie besteht aus drei wiederholbaren Verhaltensweisen:
 
 - eigene Gedanken kurz, verständlich und respektvoll formulieren;
@@ -49,6 +51,8 @@ Eine gute Community-Strategie besteht aus drei wiederholbaren Verhaltensweisen:
 - Menschen nicht als Ressourcen oder Rekrutierungsziele behandeln, sondern freiwillige Zusammenarbeit ermöglichen.
 
 Ein Like darf Freude machen. Eine langfristige Zusammenarbeit entsteht erst durch wiederholte, klare und gegenseitig gewünschte Beiträge.
+
+**Praktischer Vorschlag:** Die bestehende gemeinsame Playlist als freiwillige Research-Signal-Sammlung verwenden. Ein Beitrag sollte idealerweise einen kurzen Grund bekommen: Was kann man daraus lernen? Welche Aussage ist bestätigt? Zu welcher bestehenden Quest passt es? So bleibt die Playlist ein lebendiger Eingang in das Matrixgame, während GitHub die strukturierte Prüfung und Umsetzung übernimmt.
 
 ## 3. Wissenschaftliches Highlight: das 44-Minuten-Signal
 
@@ -164,6 +168,27 @@ Der Matrixgame-Nutzen liegt weniger in einem einzelnen Raketenmodell als in eine
 - Kosten über mehrere Missionen.
 
 **Routing:** BACKLOG / Ressourcen- und Missionsplanung. Ein späterer Demonstrator kann das bestehende Szenario- und Projektplanungsmodell nutzen.
+
+### 6.2 Satellitenkonstellationen und das orbitale Gemeingut
+
+[„Satelliten-Boom im Weltall: Warum niemand Elon Musk stoppt“ – ZDFheute / 3sat Nano](https://www.youtube.com/watch?v=Vt-TkhbVnO8)
+
+Der geöffnete Tab beschreibt die Industrialisierung des erdnahen Orbits, Megakonstellationen, Weltraumrecht, Frequenz- und Umlaufbahnkoordination, Weltraumschrott, Kollisionsvermeidung und mögliche orbital betriebene Rechenzentren. Die Videobeschreibung nennt rund 1,6 Millionen weitere beantragte oder genehmigte Satelliten. Diese Zahl darf nicht als Bestand gestarteter Satelliten verstanden werden.
+
+**Externe Einordnung:** Der OECD-Bericht *The Space Economy at a Glance 2026* beschreibt mehr als zwei Millionen mögliche zukünftige Satelliten in angekündigten Megakonstellationen und regulatorischen Einreichungen. Er weist ausdrücklich darauf hin, dass solche Einreichungen spekulativ sein können, etwa um Frequenzen und Orbitpositionen zu reservieren oder kommerzielle Ambitionen zu signalisieren. Die ESA stellt in ihrem *Space Environment Report 2026* fest, dass stark genutzte Umlaufbahnen voller werden und das Kollisionsrisiko durch nicht ausreichend entfernte Satelliten und Trümmer steigt.
+
+- [OECD – The Space Economy at a Glance 2026](https://www.oecd.org/en/publications/the-space-economy-at-a-glance-2026_cbf9b240-en/full-report/shifting-market-dynamics-in-the-space-economy-concentration-diversification-and-value-creation_6d4bd29d.html)
+- [ESA – Space Environment Report 2026 (14 September 2026)](https://www.esa.int/articles/esa-space-environment-report-2026)
+
+**Wichtige Trennung:** angekündigte Satelliten, Anträge, genehmigte Systeme, gestartete Satelliten und tatsächlich aktive Satelliten sind unterschiedliche Größen. Eine Zahl aus einer regulatorischen Anmeldung ist keine Prognose mit sicherem Eintreten.
+
+**Matrixgame-Quest: Orbital Commons / Space Traffic**
+
+Ein späteres Szenario könnte untersuchen, wie ein begrenzter orbitaler Raum gemeinsam genutzt wird. Parameter wären unter anderem Satellitenzahl, Orbitklassen, Lebensdauer, Ausfallrate, Deorbit-Zeit, Kollisionswarnungen, Ausweichmanöver, Funkfrequenzen, Beobachtungsinteressen der Astronomie und internationale Koordination. Messgrößen wären Kollisionsrisiko, Ausfallwahrscheinlichkeit, Zugänglichkeit, Kosten und langfristige Nachhaltigkeit.
+
+Das ist eine starke Verbindung zur kollektiven Zukunftsgestaltung: Ein einzelner Akteur kann kurzfristig profitieren, während Risiken und Kosten auf alle Nutzer des Orbits wirken. Das lässt sich als Ressourcen- und Governance-Modell untersuchen, ohne eine einzelne politische Position vorzugeben.
+
+**Routing:** BACKLOG / Earth Systems, Ressourcen-Governance und Raumfahrt. Kein neues Repository und keine zweite Simulations-Engine.
 
 ## 7. KI-Kunst und Science-Fiction als Creative Signals
 
