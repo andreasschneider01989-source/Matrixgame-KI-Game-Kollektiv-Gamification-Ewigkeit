@@ -8,6 +8,7 @@ A small, dependency-free reference implementation showing how one route-reasonin
 - Synthetic fixtures: `examples/route-transfer-fixture.v0.1.json`
 - Shared solver and adapters: `src/route_core.py`
 - Synthetic run record: `examples/route-run-record.v0.1.json` (not a measured human or production run)
+- Synthetic ordered event ledger: `examples/route-event-ledger.v0.1.json`
 - Tests: `tests/test_vertical_slice.py`
 - CI: `.github/workflows/cross-game-vertical-slice.yml`
 
