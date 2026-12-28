@@ -1,0 +1,47 @@
+name: Cross-Game Vertical Slice
+
+on:
+  push:
+    paths:
+      - "research/cross-game-vertical-slice/**"
+      - ".github/workflows/cross-game-vertical-slice.yml"
+  pull_request:
+    paths:
+      - "research/cross-game-vertical-slice/**"
+      - ".github/workflows/cross-game-vertical-slice.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run dependency-free vertical slice tests
+        run: |
+          if [ -f research/cross-game-vertical-slice/tests/test_vertical_slice.py ]; then
+            python research/cross-game-vertical-slice/tests/test_vertical_slice.py
+          else
+            echo "Vertical-slice tests arrive in the stacked follow-up PR; skipping on the parent branch."
+          fi
+      - name: Validate JSON assets
+        run: |
+          if [ -d research/cross-game-vertical-slice ]; then
+            python - <<'PY'
+            import json
+            from pathlib import Path
+            root = Path("research/cross-game-vertical-slice")
+            for path in sorted(root.rglob("*.json")):
+                json.loads(path.read_text(encoding="utf-8"))
+                print(f"VALID JSON: {path}")
+            PY
+          else
+            echo "No vertical-slice JSON assets on this branch yet."
+          fi
