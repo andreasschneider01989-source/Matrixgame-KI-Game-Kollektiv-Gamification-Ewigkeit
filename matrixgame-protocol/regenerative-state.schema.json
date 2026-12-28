@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/regenerative-state.schema.json",
+  "title": "Matrixgame Regenerative State and Event Journal",
+  "description": "Portable contract for static model references, dynamic event streams, deterministic snapshots and non-autonomous checkpoint routing. Not a biological, clinical or social prediction model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "aggregate",
+    "static_model",
+    "runtime",
+    "quality_gates",
+    "policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "aggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aggregate_id",
+        "domain",
+        "scale",
+        "data_classification"
+      ],
+      "properties": {
+        "aggregate_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "domain": {
+          "enum": [
+            "molecular",
+            "cellular",
+            "tissue",
+            "organism",
+            "cognition",
+            "individual",
+            "social",
+            "ecological",
+            "collective_ai",
+            "game_simulation",
+            "other"
+          ]
+        },
+        "scale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "data_classification": {
+          "enum": [
+            "PUBLIC_SYNTHETIC",
+            "PRIVATE_NON_SENSITIVE",
+            "RESTRICTED"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "static_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "model_version",
+        "model_status",
+        "artifact_ref",
+        "assumptions"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "model_status": {
+          "enum": [
+            "PLANNED",
+            "PROTOTYPE",
+            "IMPLEMENTED",
+            "TESTED",
+            "VERIFIED"
+          ]
+        },
+        "artifact_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uniqueItems": true,
+          "maxItems": 50
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 50
+        },
+        "parameter_set_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "last_sequence",
+        "events",
+        "snapshots"
+      ],
+      "properties": {
+        "last_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "maxItems": 10000
+        },
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          },
+          "maxItems": 1000
+        },
+        "projection_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "retention_policy": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "quality_gates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/checkpoint"
+      },
+      "maxItems": 100
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "append_only_events",
+        "human_approval_for_external_effects",
+        "no_automatic_person_scoring",
+        "private_data_default"
+      ],
+      "properties": {
+        "append_only_events": {
+          "const": true
+        },
+        "human_approval_for_external_effects": {
+          "const": true
+        },
+        "no_automatic_person_scoring": {
+          "const": true
+        },
+        "private_data_default": {
+          "const": true
+        },
+        "public_repo_may_contain": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "SCHEMAS",
+              "CODE",
+              "DOCUMENTATION",
+              "SYNTHETIC_FIXTURES",
+              "AGGREGATED_NON_SENSITIVE_RESULTS",
+              "MODEL_MANIFESTS"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "never_publicly_store": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "AUTH_SECRETS",
+              "PRIVATE_HEALTH_RECORDS",
+              "INTIMATE_OR_RELATIONSHIP_LOGS",
+              "PRIVATE_MESSAGES",
+              "THIRD_PARTY_PERSONAL_DATA",
+              "RAW_SENSITIVE_TELEMETRY"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "$defs": {
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "aggregate_id",
+        "sequence_number",
+        "event_type",
+        "occurred_at",
+        "payload",
+        "schema_version",
+        "visibility"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "aggregate_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sequence_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "schema_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "visibility": {
+          "enum": [
+            "PUBLIC",
+            "PRIVATE",
+            "RESTRICTED"
+          ]
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aggregate_id",
+        "sequence_number",
+        "state",
+        "schema_version",
+        "code_version",
+        "created_at"
+      ],
+      "properties": {
+        "aggregate_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sequence_number": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "state": {
+          "type": "object"
+        },
+        "schema_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "code_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "checksum_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "passed",
+        "recoverable",
+        "safety_critical",
+        "conflict_of_interest"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "recoverable": {
+          "type": "boolean"
+        },
+        "safety_critical": {
+          "type": "boolean"
+        },
+        "conflict_of_interest": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "maxItems": 30
+        }
+      }
+    }
+  }
+}

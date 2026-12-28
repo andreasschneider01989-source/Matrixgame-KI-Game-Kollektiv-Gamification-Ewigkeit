@@ -1,8 +1,7 @@
-name: Choice Guard
+name: Choice Guard and Regenerative Protocol
 
 on:
   pull_request:
-    branches: [ "main" ]
     paths:
       - "matrixgame-protocol/choice-guard.*"
       - "matrixgame-protocol/communication-coordination.*"
@@ -13,6 +12,13 @@ on:
       - "matrixgame-protocol/escalation-network.sql"
       - "matrixgame-protocol/escalation_router.py"
       - "matrixgame-protocol/test_escalation_router.py"
+      - "matrixgame-protocol/regenerative-*"
+      - "matrixgame-protocol/regenerative_loop.py"
+      - "matrixgame-protocol/test_regenerative_loop.py"
+      - "matrixgame-protocol/cross-scale-training-example.schema.json"
+      - "matrixgame-protocol/cross-scale-training-examples.jsonl"
+      - "docs/REGENERATIVE_SYSTEMS_AND_CROSS_SCALE_LEARNING_V0_1.md"
+      - "docs/INDEX.md"
       - "matrixgame-core/matrixgame-core/src/**"
       - "matrixgame-core/matrixgame-core/test/**"
       - ".github/workflows/choice-guard.yml"
@@ -28,6 +34,11 @@ on:
       - "matrixgame-protocol/agent-grant.*"
       - "matrixgame-protocol/escalation_router.py"
       - "matrixgame-protocol/test_escalation_router.py"
+      - "matrixgame-protocol/regenerative-*"
+      - "matrixgame-protocol/regenerative_loop.py"
+      - "matrixgame-protocol/test_regenerative_loop.py"
+      - "matrixgame-protocol/cross-scale-training-example.schema.json"
+      - "matrixgame-protocol/cross-scale-training-examples.jsonl"
       - "matrixgame-core/matrixgame-core/src/**"
       - "matrixgame-core/matrixgame-core/test/**"
       - ".github/workflows/choice-guard.yml"
@@ -60,6 +71,13 @@ jobs:
             /matrixgame-protocol/agent-grant.schema.json
             /matrixgame-protocol/agent-grant.example.json
             /matrixgame-protocol/escalation-network.sql
+            /matrixgame-protocol/regenerative_loop.py
+            /matrixgame-protocol/test_regenerative_loop.py
+            /matrixgame-protocol/regenerative-state.schema.json
+            /matrixgame-protocol/regenerative-state.example.json
+            /matrixgame-protocol/regenerative-state.sql
+            /matrixgame-protocol/cross-scale-training-example.schema.json
+            /matrixgame-protocol/cross-scale-training-examples.jsonl
             /matrixgame-core/matrixgame-core/src/
             /matrixgame-core/matrixgame-core/test/
       - name: Set up Node.js
@@ -82,23 +100,27 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run Python escalation and tribunal tests
+      - name: Run Python routing and regenerative tests
         run: |
           cd matrixgame-protocol
-          python -m unittest -v test_escalation_router.py
-      - name: Smoke-test SQLite schema
+          python -m unittest -v test_escalation_router.py test_regenerative_loop.py
+      - name: Smoke-test SQLite schemas
         run: |
           python - <<'PY'
           import sqlite3
           from pathlib import Path
-          connection = sqlite3.connect(":memory:")
-          connection.executescript(Path("matrixgame-protocol/escalation-network.sql").read_text())
-          names = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-          expected = {"escalation_case", "escalation_event", "agent_grant", "knowledge_idea", "contribution_record", "simulated_review"}
-          assert expected <= names, (expected, names)
-          print("SQLite escalation schema: valid")
+          checks = {
+              "escalation-network.sql": {"escalation_case", "escalation_event", "agent_grant", "knowledge_idea", "contribution_record", "simulated_review"},
+              "regenerative-state.sql": {"model_manifest", "runtime_aggregate", "runtime_event", "state_snapshot", "validation_run", "checkpoint_result"},
+          }
+          for filename, expected in checks.items():
+              connection = sqlite3.connect(":memory:")
+              connection.executescript(Path("matrixgame-protocol", filename).read_text())
+              names = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+              assert expected <= names, (filename, expected, names)
+              print(f"{filename}: {len(expected)} tables created")
           PY
-      - name: Validate JSON Schema and example
+      - name: Validate JSON Schema and examples
         run: |
           python -m pip install --upgrade pip
           python -m pip install jsonschema
@@ -114,6 +136,7 @@ jobs:
               ("contribution-karma-event.schema.json", "contribution-karma-event.example.json"),
               ("escalation-case.schema.json", "escalation-case.example.json"),
               ("agent-grant.schema.json", "agent-grant.example.json"),
+              ("regenerative-state.schema.json", "regenerative-state.example.json"),
           ]
           for schema_name, example_name in pairs:
               schema = json.loads(Path("matrixgame-protocol", schema_name).read_text())
@@ -121,4 +144,19 @@ jobs:
               Draft202012Validator.check_schema(schema)
               Draft202012Validator(schema, format_checker=FormatChecker()).validate(example)
               print(f"{schema_name}: schema and example valid")
+
+          training_schema = json.loads(Path("matrixgame-protocol", "cross-scale-training-example.schema.json").read_text())
+          Draft202012Validator.check_schema(training_schema)
+          training_validator = Draft202012Validator(training_schema, format_checker=FormatChecker())
+          training_lines = Path("matrixgame-protocol", "cross-scale-training-examples.jsonl").read_text().splitlines()
+          assert training_lines, "training JSONL must not be empty"
+          for line_number, line in enumerate(training_lines, start=1):
+              if not line.strip():
+                  continue
+              try:
+                  record = json.loads(line)
+              except json.JSONDecodeError as error:
+                  raise AssertionError(f"invalid JSONL at line {line_number}: {error}") from error
+              training_validator.validate(record)
+          print(f"cross-scale-training-examples.jsonl: {len(training_lines)} synthetic records valid")
           PY

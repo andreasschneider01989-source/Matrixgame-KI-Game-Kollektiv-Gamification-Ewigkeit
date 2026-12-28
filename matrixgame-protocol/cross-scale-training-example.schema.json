@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/cross-scale-training-example.schema.json",
+  "title": "Matrixgame Cross-Scale Learning Example",
+  "description": "Synthetic, source-labelled instructional example across molecular, cellular, cognitive, social, simulation and astrophysics/cosmology domains. Not a private conversation dump or an automatically validated scientific dataset.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "example_id",
+    "learning_objective",
+    "domain",
+    "epistemic_status",
+    "context",
+    "task",
+    "expected_response",
+    "explanation",
+    "common_misconceptions",
+    "sources",
+    "data_classification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "example_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,100}$"
+    },
+    "learning_objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "domain": {
+      "enum": [
+        "molecular_biophysics",
+        "cell_biology",
+        "psychology",
+        "research_methods",
+        "social_coordination",
+        "simulation_architecture",
+        "astrophysics_cosmology"
+      ]
+    },
+    "epistemic_status": {
+      "enum": [
+        "SOURCE_REPORT",
+        "INDEPENDENTLY_CORROBORATED",
+        "MODEL",
+        "HYPOTHESIS",
+        "OPEN",
+        "DESIGN_RULE"
+      ]
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "expected_response": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "common_misconceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 800
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url",
+          "source_status"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_status": {
+            "enum": [
+              "USER_SUPPLIED_TRANSCRIPT",
+              "USER_SUPPLIED_DESCRIPTION",
+              "PROJECT_DESIGN_REFERENCE",
+              "PRIMARY_OR_OFFICIAL_REFERENCE",
+              "METADATA_ONLY"
+            ]
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 60
+      },
+      "uniqueItems": true,
+      "maxItems": 20
+    },
+    "data_classification": {
+      "const": "SYNTHETIC_PUBLIC"
+    },
+    "privacy_note": {
+      "const": "Contains no personal health data, private messages, intimate records or identifiable third-party data."
+    }
+  }
+}
