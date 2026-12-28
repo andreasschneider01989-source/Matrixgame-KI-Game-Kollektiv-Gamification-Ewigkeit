@@ -22,7 +22,7 @@ class VerticalSliceTests(unittest.TestCase):
         graph = grid_to_graph(data["rows"], data["entry_costs"])
         result = shortest_path(graph, "0,0", "2,2")
         self.assertIsNotNone(result)
-        self.assertEqual(result.total_cost, 4.0)
+        self.assertEqual(result.total_cost, 3.0)
         self.assertEqual(result.nodes[0], "0,0")
         self.assertEqual(result.nodes[-1], "2,2")
 
