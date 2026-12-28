@@ -18,6 +18,7 @@ class VerticalSliceTests(unittest.TestCase):
         cls.fixture = json.loads((ROOT / "examples/route-transfer-fixture.v0.1.json").read_text(encoding="utf-8"))
         cls.quest = json.loads((ROOT / "examples/route-transfer-quest.v0.1.json").read_text(encoding="utf-8"))
         cls.run_record = json.loads((ROOT / "examples/route-run-record.v0.1.json").read_text(encoding="utf-8"))
+        cls.event_ledger = json.loads((ROOT / "examples/route-event-ledger.v0.1.json").read_text(encoding="utf-8"))
 
     def test_quest_is_shared_and_non_punitive(self):
         self.assertEqual(self.quest["id"], "XG-009")
@@ -36,6 +37,13 @@ class VerticalSliceTests(unittest.TestCase):
         self.assertEqual(record["actions"][0]["sequence"], 0)
         self.assertIn("task_success", record["metrics"])
         self.assertTrue(record["provenance"]["source_refs"])
+
+    def test_event_ledger_is_ordered_and_append_only_shaped(self):
+        events = self.event_ledger["events"]
+        self.assertEqual([event["sequence"] for event in events], list(range(len(events))))
+        self.assertEqual(len({event["event_id"] for event in events}), len(events))
+        self.assertTrue(all(event["run_id"] == self.run_record["run_id"] for event in events))
+        self.assertTrue(all(event["provenance"]["source"] for event in events))
 
     def test_grid_shortest_cost(self):
         data = self.fixture["grid"]
