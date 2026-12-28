@@ -16,6 +16,26 @@ class VerticalSliceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.fixture = json.loads((ROOT / "examples/route-transfer-fixture.v0.1.json").read_text(encoding="utf-8"))
+        cls.quest = json.loads((ROOT / "examples/route-transfer-quest.v0.1.json").read_text(encoding="utf-8"))
+        cls.run_record = json.loads((ROOT / "examples/route-run-record.v0.1.json").read_text(encoding="utf-8"))
+
+    def test_quest_is_shared_and_non_punitive(self):
+        self.assertEqual(self.quest["id"], "XG-009")
+        self.assertEqual(set(self.quest["domains"]), {"grid_2d", "infinity_canvas_graph"})
+        self.assertEqual(self.quest["scoring_policy"]["hint_penalty"], 0)
+        self.assertEqual(self.quest["scoring_policy"]["incorrect_attempt_penalty"], 0)
+        self.assertFalse(self.quest["scoring_policy"]["speed_bonus"])
+        self.assertTrue(self.quest["task"]["prompt_de"])
+        self.assertTrue(self.quest["task"]["prompt_en"])
+
+    def test_run_record_has_replay_provenance(self):
+        record = self.run_record
+        self.assertEqual(record["quest_id"], self.quest["id"])
+        self.assertEqual(record["seed"], 42)
+        self.assertTrue(record["input_ref"])
+        self.assertEqual(record["actions"][0]["sequence"], 0)
+        self.assertIn("task_success", record["metrics"])
+        self.assertTrue(record["provenance"]["source_refs"])
 
     def test_grid_shortest_cost(self):
         data = self.fixture["grid"]
