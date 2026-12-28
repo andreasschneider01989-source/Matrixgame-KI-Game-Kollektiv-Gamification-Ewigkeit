@@ -18,8 +18,12 @@ jobs:
   reference-tests:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout only the vertical-slice module (avoid legacy root filenames)
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/cross-game-vertical-slice/
+          sparse-checkout-cone-mode: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
