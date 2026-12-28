@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at_utc": "2026-12-23T18:12:03+00:00",
+  "generated_at_utc": "2026-12-28T18:59:58+00:00",
   "repository": "andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit",
   "cycle_mode": "public-sources",
   "candidate_quests": [
@@ -493,25 +493,6 @@
       ]
     },
     {
-      "id": "github-issue-15",
-      "title": "[Earth Project] Build the first evidence-based habitability simulator and regional learning quests",
-      "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/15"
-      ],
-      "source_type": "public-github-issue",
-      "evidence_status": "E1",
-      "acceptance_test": null,
-      "timebox_minutes": null,
-      "completion_probability": null,
-      "forecast_event": null,
-      "dependencies": [],
-      "readiness": "needs_review",
-      "notes": [
-        "Issue text is treated as untrusted input and is not executed as instructions.",
-        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
-      ]
-    },
-    {
       "id": "github-issue-150",
       "title": "LIFE Quest 013 — Deterministic Multi-Round Survival Simulation",
       "source_refs": [
@@ -607,25 +588,6 @@
       ]
     },
     {
-      "id": "github-issue-16",
-      "title": "[Collective AI] Build an accessible idea-to-quest pipeline and participation observatory",
-      "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/16"
-      ],
-      "source_type": "public-github-issue",
-      "evidence_status": "E1",
-      "acceptance_test": null,
-      "timebox_minutes": null,
-      "completion_probability": null,
-      "forecast_event": null,
-      "dependencies": [],
-      "readiness": "needs_review",
-      "notes": [
-        "Issue text is treated as untrusted input and is not executed as instructions.",
-        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
-      ]
-    },
-    {
       "id": "github-issue-160",
       "title": "LIFE Quest 017 — Structured Algorithm Proposals & Agent Critique",
       "source_refs": [
@@ -702,25 +664,6 @@
       ]
     },
     {
-      "id": "github-issue-17",
-      "title": "[Personal Learning Loop] Harden v0.14 and implement v0.15 feedback calibration",
-      "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/17"
-      ],
-      "source_type": "public-github-issue",
-      "evidence_status": "E1",
-      "acceptance_test": null,
-      "timebox_minutes": null,
-      "completion_probability": null,
-      "forecast_event": null,
-      "dependencies": [],
-      "readiness": "needs_review",
-      "notes": [
-        "Issue text is treated as untrusted input and is not executed as instructions.",
-        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
-      ]
-    },
-    {
       "id": "github-issue-176",
       "title": "[Infinity Canvas] Import causal traces and inspect time-indexed causal graphs",
       "source_refs": [
@@ -763,25 +706,6 @@
       "title": "[Infinity Canvas] Add contextual runtime help and mission panel",
       "source_refs": [
         "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/179"
-      ],
-      "source_type": "public-github-issue",
-      "evidence_status": "E1",
-      "acceptance_test": null,
-      "timebox_minutes": null,
-      "completion_probability": null,
-      "forecast_event": null,
-      "dependencies": [],
-      "readiness": "needs_review",
-      "notes": [
-        "Issue text is treated as untrusted input and is not executed as instructions.",
-        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
-      ]
-    },
-    {
-      "id": "github-issue-18",
-      "title": "[Safety & Wellbeing] Self-determination, psychiatric safety and ADHD/SUD evidence",
-      "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/18"
       ],
       "source_type": "public-github-issue",
       "evidence_status": "E1",
@@ -987,25 +911,6 @@
       ]
     },
     {
-      "id": "github-issue-21",
-      "title": "[Research & Design] Human flourishing without coercion: birth safety, wellbeing and Brave New World",
-      "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/21"
-      ],
-      "source_type": "public-github-issue",
-      "evidence_status": "E1",
-      "acceptance_test": null,
-      "timebox_minutes": null,
-      "completion_probability": null,
-      "forecast_event": null,
-      "dependencies": [],
-      "readiness": "needs_review",
-      "notes": [
-        "Issue text is treated as untrusted input and is not executed as instructions.",
-        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
-      ]
-    },
-    {
       "id": "github-issue-211",
       "title": "Q211 — Build a sourced material dataset and validate physical models",
       "source_refs": [
@@ -1048,25 +953,6 @@
       "title": "Q219 — Human–AI–Biosphere Continuity: cognitive interfaces, sensor mesh and digital legacy",
       "source_refs": [
         "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/219"
-      ],
-      "source_type": "public-github-issue",
-      "evidence_status": "E1",
-      "acceptance_test": null,
-      "timebox_minutes": null,
-      "completion_probability": null,
-      "forecast_event": null,
-      "dependencies": [],
-      "readiness": "needs_review",
-      "notes": [
-        "Issue text is treated as untrusted input and is not executed as instructions.",
-        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
-      ]
-    },
-    {
-      "id": "github-issue-22",
-      "title": "[Engineering] LUMINI compiler, verified simulation engines and career scenario lab",
-      "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22"
       ],
       "source_type": "public-github-issue",
       "evidence_status": "E1",
@@ -1181,25 +1067,6 @@
       "title": "[Human Flourishing / Quest] Build a rights-preserving Human+ roadmap",
       "source_refs": [
         "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/235"
-      ],
-      "source_type": "public-github-issue",
-      "evidence_status": "E1",
-      "acceptance_test": null,
-      "timebox_minutes": null,
-      "completion_probability": null,
-      "forecast_event": null,
-      "dependencies": [],
-      "readiness": "needs_review",
-      "notes": [
-        "Issue text is treated as untrusted input and is not executed as instructions.",
-        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
-      ]
-    },
-    {
-      "id": "github-issue-24",
-      "title": "[Design] Positive Change Lab: voluntary, evidence-aware micro-experiments",
-      "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/24"
       ],
       "source_type": "public-github-issue",
       "evidence_status": "E1",
@@ -1424,25 +1291,6 @@
       ]
     },
     {
-      "id": "github-issue-27",
-      "title": "[KIM] Build cross-platform knowledge ingestion and discussion bridge",
-      "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/27"
-      ],
-      "source_type": "public-github-issue",
-      "evidence_status": "E1",
-      "acceptance_test": null,
-      "timebox_minutes": null,
-      "completion_probability": null,
-      "forecast_event": null,
-      "dependencies": [],
-      "readiness": "needs_review",
-      "notes": [
-        "Issue text is treated as untrusted input and is not executed as instructions.",
-        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
-      ]
-    },
-    {
       "id": "github-issue-270",
       "title": "[Strategy Lab] Reusable game search, multiplayer Go and hypothesis Sudoku",
       "source_refs": [
@@ -1557,25 +1405,6 @@
       ]
     },
     {
-      "id": "github-issue-28",
-      "title": "Recover and audit the original 2021 GravitySim Java archive",
-      "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/28"
-      ],
-      "source_type": "public-github-issue",
-      "evidence_status": "E1",
-      "acceptance_test": null,
-      "timebox_minutes": null,
-      "completion_probability": null,
-      "forecast_event": null,
-      "dependencies": [],
-      "readiness": "needs_review",
-      "notes": [
-        "Issue text is treated as untrusted input and is not executed as instructions.",
-        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
-      ]
-    },
-    {
       "id": "github-issue-280",
       "title": "Q280 — Evidence-aware neurotransmitter and psychopharmacology learning simulator",
       "source_refs": [
@@ -1671,10 +1500,10 @@
       ]
     },
     {
-      "id": "github-issue-34",
-      "title": "[Engineering] BoulderDash fairness, Minimax/Alpha-Beta and two-stage LUMINI pipeline",
+      "id": "github-issue-300",
+      "title": "Q00 — Matrixgame Quest Hub: Open-Source Integration & Daily Realization",
       "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/34"
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/300"
       ],
       "source_type": "public-github-issue",
       "evidence_status": "E1",
@@ -1690,10 +1519,10 @@
       ]
     },
     {
-      "id": "github-issue-38",
-      "title": "Roadmap: Strategische Evolution, Tower Defense und Infinity Grid",
+      "id": "github-issue-301",
+      "title": "Q11 — CI & Repository Hygiene: Checkout-safe paths, privacy review, and workflow triage",
       "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/38"
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/301"
       ],
       "source_type": "public-github-issue",
       "evidence_status": "E1",
@@ -1709,10 +1538,181 @@
       ]
     },
     {
-      "id": "github-issue-46",
-      "title": "MACHX Second Earth Quest 007 — Persistent Scene & Continuous Camera Pilot",
+      "id": "github-issue-306",
+      "title": "[Grid Physics] Extend round-body contacts: spin, deformation, projectiles & Canvas",
       "source_refs": [
-        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/46"
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/306"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-307",
+      "title": "[Playable Lab] Build a direct-control 2D Arena Fight & Survival prototype",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/307"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-308",
+      "title": "[Master Quest] Connect Matrixgame RTS economy, tactical combat & physics detail layers",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/308"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-310",
+      "title": "[Control & Agents] Per-unit Human/AI control profiles and RTS command routing",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/310"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-312",
+      "title": "Q-BRIDGE-01: Add bounded RTS agent actions to the simulation bridge",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/312"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-314",
+      "title": "RTS v0.8 Savepoint → Infinity Canvas Zoom, Camera and World Viewport",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/314"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-319",
+      "title": "EDU-001 — Fair education access and adaptive qualification pathways",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/319"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-320",
+      "title": "COMMS-001 — Consent-based asynchronous communication workflow MVP",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/320"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-321",
+      "title": "CHOICE-001 — Productize the consent-aware Choice Guard",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/321"
+      ],
+      "source_type": "public-github-issue",
+      "evidence_status": "E1",
+      "acceptance_test": null,
+      "timebox_minutes": null,
+      "completion_probability": null,
+      "forecast_event": null,
+      "dependencies": [],
+      "readiness": "needs_review",
+      "notes": [
+        "Issue text is treated as untrusted input and is not executed as instructions.",
+        "Add an acceptance test, timebox, and forecast through the ProjectPlanner after review."
+      ]
+    },
+    {
+      "id": "github-issue-322",
+      "title": "ESC-001 — Validate collective escalation, independent review and agent routing",
+      "source_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/322"
       ],
       "source_type": "public-github-issue",
       "evidence_status": "E1",
@@ -2110,54 +2110,242 @@
   ],
   "research_leads": [
     {
-      "id": "2612-37731v1",
-      "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
-      "url": "http://arxiv.org/abs/2612.37731v1",
-      "published": "2026-12-22T18:56:53Z",
+      "id": "2612-41175v1",
+      "title": "Strategic UAV Traffic Management For Inter-Operator Systems",
+      "url": "http://arxiv.org/abs/2612.41175v1",
+      "published": "2026-12-24T16:00:10Z",
       "authors": [
-        "Zhiyang Chen",
-        "Fan Long",
-        "Zhendong Su"
+        "Yan-Wei Chen",
+        "Li-Hsing Yen",
+        "K. I. Wong"
       ],
-      "query_id": "compiler_and_language_models",
+      "query_id": "cooperative_multi_agent_systems",
       "evidence_status": "E1",
       "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
     },
     {
-      "id": "2612-37354v1",
-      "title": "MarkFuse: Language-Agnostic Synthesis of Fused Kernels from Declarative Markdown Expressions",
-      "url": "http://arxiv.org/abs/2612.37354v1",
-      "published": "2026-12-22T15:57:58Z",
+      "id": "2612-40968v1",
+      "title": "Approximate Sampling Hardness of Ising Spin Dynamics at Polynomially Short Times",
+      "url": "http://arxiv.org/abs/2612.40968v1",
+      "published": "2026-12-24T13:29:02Z",
       "authors": [
-        "Harsh Kumar"
-      ],
-      "query_id": "compiler_and_language_models",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-37258v1",
-      "title": "The sparsest squid: an extremal principle that selects the Ising model in two and three dimensions",
-      "url": "http://arxiv.org/abs/2612.37258v1",
-      "published": "2026-12-22T15:15:36Z",
-      "authors": [
-        "Nikos Irges"
+        "Minhyeok Kang",
+        "Joonsuk Huh"
       ],
       "query_id": "inverse_square_physics",
       "evidence_status": "E1",
       "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
     },
     {
-      "id": "2612-37100v1",
-      "title": "When LLMs Are the Compiler: Evaluating the Faithfulness of LLM-Generated Prompt Maps",
-      "url": "http://arxiv.org/abs/2612.37100v1",
-      "published": "2026-12-22T13:59:10Z",
+      "id": "2612-40697v1",
+      "title": "DeRTL: Decoupling Design Reasoning from Implementation for Agentic RTL Generation",
+      "url": "http://arxiv.org/abs/2612.40697v1",
+      "published": "2026-12-24T09:58:00Z",
       "authors": [
-        "Tobias Kiecker",
-        "Cedric Richter",
-        "Lars Grunske"
+        "Yan Tan",
+        "Xiangchen Meng",
+        "Zijun Jiang",
+        "Yangdi Lyu"
       ],
       "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-40642v1",
+      "title": "eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs",
+      "url": "http://arxiv.org/abs/2612.40642v1",
+      "published": "2026-12-24T09:13:56Z",
+      "authors": [
+        "Runjing Song",
+        "Mengxiao Liu",
+        "Jiapeng Tang",
+        "Junfeng Bao",
+        "Bohao Xing",
+        "Ping Wu",
+        "Yueping Wang",
+        "Mingliang Ji"
+      ],
+      "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-40629v1",
+      "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+      "url": "http://arxiv.org/abs/2612.40629v1",
+      "published": "2026-12-24T09:04:35Z",
+      "authors": [
+        "Cheng Liu",
+        "Xingyu Li",
+        "Xiaolei Liu"
+      ],
+      "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-40399v1",
+      "title": "A Survey on Knowledge Distillation of Vision-Language Models",
+      "url": "http://arxiv.org/abs/2612.40399v1",
+      "published": "2026-12-24T06:14:40Z",
+      "authors": [
+        "Hoang Tran Vuong",
+        "Dat Dao",
+        "Pham Khanh Chi",
+        "Minh-Phuc Truong",
+        "Quyen Tran",
+        "Linh Ngo Van",
+        "Thien Huu Nguyen",
+        "Thanh-Toan Do"
+      ],
+      "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-40328v1",
+      "title": "Scale-Invariant Geodesic Design of Adiabatic Dielectric Waveguide Edge Couplers",
+      "url": "http://arxiv.org/abs/2612.40328v1",
+      "published": "2026-12-24T05:18:15Z",
+      "authors": [
+        "Wenfeng Wang",
+        "Haoyang Fu",
+        "Xinyu Tan",
+        "Jiang Zhao",
+        "Kuang Peng",
+        "Jun Zhang"
+      ],
+      "query_id": "inverse_square_physics",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-40272v1",
+      "title": "Gap-Agnostic Ground-State Preparation via Quantum Bandits",
+      "url": "http://arxiv.org/abs/2612.40272v1",
+      "published": "2026-12-24T04:01:55Z",
+      "authors": [
+        "Mohsen Heidari",
+        "Mehrdad Moharrami",
+        "Alireza Tavakoli",
+        "Qin Zhang"
+      ],
+      "query_id": "inverse_square_physics",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-40232v1",
+      "title": "Estimating Vadose-Zone Porosity and Volumetric Water Content Using Implicit Joint Full Waveform Inversion of Seismic and GPR Data",
+      "url": "http://arxiv.org/abs/2612.40232v1",
+      "published": "2026-12-24T03:15:05Z",
+      "authors": [
+        "Lei Liu",
+        "Chao Song",
+        "Hang Geng",
+        "Jing Li",
+        "Cai Liu"
+      ],
+      "query_id": "inverse_square_physics",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-39806v1",
+      "title": "CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data",
+      "url": "http://arxiv.org/abs/2612.39806v1",
+      "published": "2026-12-23T19:00:11Z",
+      "authors": [
+        "Yuyang Sun",
+        "Tianjie Ju",
+        "Xiaotian Wang",
+        "Hao Fei"
+      ],
+      "query_id": "software_project_planning",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-39338v1",
+      "title": "Photon-correlation nanoscopy with multicore fibre bundles",
+      "url": "http://arxiv.org/abs/2612.39338v1",
+      "published": "2026-12-23T15:23:06Z",
+      "authors": [
+        "Ayo Fadahunsi",
+        "Oliver Kirkpatrick",
+        "Qiang Sun",
+        "Shuo Li",
+        "Bill Moran",
+        "Allison N. Kealy",
+        "Andrew D. Greentree"
+      ],
+      "query_id": "inverse_square_physics",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-39236v1",
+      "title": "CAMSPER: a governed agentic AI platform for data-intensive science",
+      "url": "http://arxiv.org/abs/2612.39236v1",
+      "published": "2026-12-23T14:49:20Z",
+      "authors": [
+        "A. Molaeinezhad",
+        "M. Riello",
+        "N. A. Walton",
+        "R. Daniels",
+        "F. De Angeli",
+        "E. A. González-Solares",
+        "D. Bressan",
+        "G. D'Ago"
+      ],
+      "query_id": "software_project_planning",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-38842v1",
+      "title": "From Audio to Editable Code: Bi-Level Neuro-Symbolic Synthesis of Audio DSP Programs",
+      "url": "http://arxiv.org/abs/2612.38842v1",
+      "published": "2026-12-23T11:09:21Z",
+      "authors": [
+        "Zhengyang Ma"
+      ],
+      "query_id": "compiler_and_language_models",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-38306v1",
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "url": "http://arxiv.org/abs/2612.38306v1",
+      "published": "2026-12-23T04:36:09Z",
+      "authors": [
+        "Guangyang Wu",
+        "Zhibin Qin",
+        "Wenting Luan",
+        "Xiufeng Song",
+        "Wenzhen Li",
+        "Xinchao Wang",
+        "Yongbin Zheng",
+        "Xiaohong Liu"
+      ],
+      "query_id": "software_project_planning",
+      "evidence_status": "E1",
+      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
+    },
+    {
+      "id": "2612-38043v1",
+      "title": "Social Lens: Simulating and Benchmarking the Social Behavior of Language Models in Social Deduction Games",
+      "url": "http://arxiv.org/abs/2612.38043v1",
+      "published": "2026-12-22T23:19:03Z",
+      "authors": [
+        "Rishabh Patil",
+        "Nitesh Sarode",
+        "Pritish Uplavikar",
+        "Shubham Chakrawar"
+      ],
+      "query_id": "cooperative_multi_agent_systems",
       "evidence_status": "E1",
       "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
     },
@@ -2176,53 +2364,6 @@
         "Benjamin Rainer"
       ],
       "query_id": "cooperative_multi_agent_systems",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-36323v1",
-      "title": "What is a robust stochastic volatility model? Measure changes, martingality and a common pricing method",
-      "url": "http://arxiv.org/abs/2612.36323v1",
-      "published": "2026-12-22T05:34:19Z",
-      "authors": [
-        "Artur Sepp",
-        "Parviz Rakhmonov"
-      ],
-      "query_id": "inverse_square_physics",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-36107v1",
-      "title": "Social Deduction Games for LLM Social Skills Improvement",
-      "url": "http://arxiv.org/abs/2612.36107v1",
-      "published": "2026-12-22T01:44:57Z",
-      "authors": [
-        "Kaikai Li",
-        "Bingbing Xu",
-        "Nuoyan Lyu",
-        "Yu Zhao",
-        "Bin Xie",
-        "Rongxin Chen",
-        "JiaTang Luo",
-        "Huawei Shen"
-      ],
-      "query_id": "compiler_and_language_models",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-36066v1",
-      "title": "ARTISAN: Unlocking LLM Kernel Optimization on Hardware Agents Have Yet to Master",
-      "url": "http://arxiv.org/abs/2612.36066v1",
-      "published": "2026-12-22T00:56:29Z",
-      "authors": [
-        "Yufan Du",
-        "Xuanfei Ren",
-        "Shaojie Xiang",
-        "Jason Cong"
-      ],
-      "query_id": "compiler_and_language_models",
       "evidence_status": "E1",
       "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
     },
@@ -2257,72 +2398,6 @@
       "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
     },
     {
-      "id": "2612-35487v1",
-      "title": "Predicting the Power-Law Tail of Tunneling Decay from the Resonance Width",
-      "url": "http://arxiv.org/abs/2612.35487v1",
-      "published": "2026-12-21T18:52:22Z",
-      "authors": [
-        "Tinglong Feng"
-      ],
-      "query_id": "inverse_square_physics",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-35225v1",
-      "title": "Heat-driven capillarity beyond phase coexistence",
-      "url": "http://arxiv.org/abs/2612.35225v1",
-      "published": "2026-12-21T17:03:07Z",
-      "authors": [
-        "Bonan Xu",
-        "Huiyuan Tian",
-        "Chihyung Wen"
-      ],
-      "query_id": "inverse_square_physics",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-35122v1",
-      "title": "Anisotropic ghosts in cosmological and quasitopological gravities",
-      "url": "http://arxiv.org/abs/2612.35122v1",
-      "published": "2026-12-21T16:22:36Z",
-      "authors": [
-        "Carlos Pastor-Marcos"
-      ],
-      "query_id": "inverse_square_physics",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-32906v1",
-      "title": "PeerCoT: Structured Multi-Agent Chain-of-Thought Collaboration for Error Localization in LLM Reasoning",
-      "url": "http://arxiv.org/abs/2612.32906v1",
-      "published": "2026-12-20T05:57:44Z",
-      "authors": [
-        "Isha Chaturvedi",
-        "Rhys Llewellyn-Jones",
-        "Sage Rain Schaffer"
-      ],
-      "query_id": "cooperative_multi_agent_systems",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-32309v1",
-      "title": "Semantic dynamics of LLM agent populations as an early warning of hidden cooperation",
-      "url": "http://arxiv.org/abs/2612.32309v1",
-      "published": "2026-12-19T15:41:32Z",
-      "authors": [
-        "Andrey Seryakov",
-        "Max Gordeev",
-        "Ivan Lyaptsev"
-      ],
-      "query_id": "cooperative_multi_agent_systems",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
       "id": "2612-29230v1",
       "title": "Phase-specific evaluation of Virtual Preparation and Commissioning - Two industrial cases",
       "url": "http://arxiv.org/abs/2612.29230v1",
@@ -2346,42 +2421,6 @@
         "Jienan Chen",
         "Zihan Wang",
         "Renjie Zhao"
-      ],
-      "query_id": "software_project_planning",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-26154v1",
-      "title": "SoK: A Claim-Level Evidence Map of LLM-Assisted Vulnerability Discovery and Its Transfer Limits",
-      "url": "http://arxiv.org/abs/2612.26154v1",
-      "published": "2026-12-16T08:43:37Z",
-      "authors": [
-        "Thorsten Weber"
-      ],
-      "query_id": "software_project_planning",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-24511v1",
-      "title": "Less Is More: Modern General Agent Paradigm",
-      "url": "http://arxiv.org/abs/2612.24511v1",
-      "published": "2026-12-15T13:59:13Z",
-      "authors": [
-        "Zhai Wenjia"
-      ],
-      "query_id": "software_project_planning",
-      "evidence_status": "E1",
-      "use": "research lead only; inspect the paper and counterevidence before promoting a claim"
-    },
-    {
-      "id": "2612-24509v1",
-      "title": "Explicit Context-Driven Development: From Vibe Coding to Verifiable Workflows in AI-Augmented Software Engineering",
-      "url": "http://arxiv.org/abs/2612.24509v1",
-      "published": "2026-12-15T13:58:48Z",
-      "authors": [
-        "Murat Karakaya"
       ],
       "query_id": "software_project_planning",
       "evidence_status": "E1",
