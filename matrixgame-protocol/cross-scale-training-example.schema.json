@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/cross-scale-training-example.schema.json",
   "title": "Matrixgame Cross-Scale Learning Example",
-  "description": "Synthetic, source-labelled instructional example. Not a private conversation dump or an automatically validated scientific dataset.",
+  "description": "Synthetic, source-labelled instructional example across molecular, cellular, cognitive, social, simulation and astrophysics/cosmology domains. Not a private conversation dump or an automatically validated scientific dataset.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -39,7 +39,8 @@
         "psychology",
         "research_methods",
         "social_coordination",
-        "simulation_architecture"
+        "simulation_architecture",
+        "astrophysics_cosmology"
       ]
     },
     "epistemic_status": {
