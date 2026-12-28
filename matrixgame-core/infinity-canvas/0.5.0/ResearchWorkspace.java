@@ -836,9 +836,10 @@ public final class ResearchWorkspace {
             return "newton-baseline".equals(node.id) && !simulationRuns.isEmpty() ? 214 : 126;
         }
         void centerOn(Node node) {
-            cameraX = node.x + 125;
-            cameraY = node.y + 63;
-            zoom = Math.max(zoom, 0.72);
+            // Frame all six cards on entry; normal wheel zoom and panning remain available.
+            cameraX = 1030;
+            cameraY = 1533;
+            zoom = 0.52;
             repaint();
         }
 
