@@ -96,6 +96,7 @@ For the first executable shared QuestSpec, deterministic pathfinding adapter, ru
 - `research/cross-game-vertical-slice/schemas/quest-spec.v0.1.schema.json`
 - `research/cross-game-vertical-slice/schemas/run-record.v0.1.schema.json`
 - `research/cross-game-vertical-slice/schemas/quest-event.v0.1.schema.json`
+- `research/cross-game-vertical-slice/examples/route-event-ledger.v0.1.json`
 - `research/cross-game-vertical-slice/src/route_core.py`
 - `research/cross-game-vertical-slice/tests/test_vertical_slice.py`
 
