@@ -11,6 +11,8 @@ A small, dependency-free reference implementation showing how one route-reasonin
 - Tests: `tests/test_vertical_slice.py`
 - CI: `.github/workflows/cross-game-vertical-slice.yml`
 
+The reference suite currently contains 10 dependency-free checks covering both adapters, deterministic tie-breaking, invalid inputs, non-punitive scoring and run provenance. GitHub Actions repeats these checks and parses every JSON asset in this package.
+
 Run:
 
 ```bash
