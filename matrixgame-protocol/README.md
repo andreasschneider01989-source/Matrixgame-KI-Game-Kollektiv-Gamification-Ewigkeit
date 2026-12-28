@@ -17,7 +17,7 @@ This folder contains portable interfaces and local reference prototypes for Matr
 - `regenerative-state.schema.json` / `regenerative-state.example.json` – static model references plus dynamic event/snapshot contract.
 - `regenerative-state.sql` – SQLite reference tables for model manifests, runtime aggregates/events, snapshots, validation runs and checkpoints.
 - `regenerative_loop.py` / `test_regenerative_loop.py` – append-only in-memory event journal, deterministic replay, snapshots and pure checkpoint routing.
-- `cross-scale-training-example.schema.json` / `cross-scale-training-examples.jsonl` – six source-labelled synthetic teaching fixtures for molecular, cellular, psychological, statistical, social and simulation concepts.
+- `cross-scale-training-example.schema.json` / `cross-scale-training-examples.jsonl` – 17 source-labelled synthetic teaching fixtures across seven domains, including astrophysics/cosmology; no private chat data and not a validated fine-tuning corpus.
 - `game-state.example.json`, `engine.js` – example state and deterministic local functions.
 - Matrix Core Java 21 adds `matrixgame.escalation.EscalationRouter` with a dependency-free self-check.
 
