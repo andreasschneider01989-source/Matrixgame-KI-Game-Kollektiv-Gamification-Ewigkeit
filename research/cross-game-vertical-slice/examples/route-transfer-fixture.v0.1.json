@@ -1,0 +1,73 @@
+{
+  "status": "PROPOSED_SYNTHETIC_FIXTURE",
+  "grid": {
+    "rows": [
+      "S91",
+      "1#1",
+      "111G"
+    ],
+    "entry_costs": {
+      "1": 1,
+      "9": 9,
+      "S": 0,
+      "G": 0
+    },
+    "start": [
+      0,
+      0
+    ],
+    "goal": [
+      2,
+      2
+    ]
+  },
+  "canvas": {
+    "nodes": [
+      "start",
+      "north",
+      "east",
+      "south",
+      "west",
+      "goal"
+    ],
+    "edges": [
+      [
+        "start",
+        "north",
+        9
+      ],
+      [
+        "start",
+        "east",
+        1
+      ],
+      [
+        "east",
+        "south",
+        1
+      ],
+      [
+        "south",
+        "goal",
+        1
+      ],
+      [
+        "north",
+        "goal",
+        1
+      ],
+      [
+        "east",
+        "west",
+        1
+      ],
+      [
+        "west",
+        "goal",
+        8
+      ]
+    ],
+    "start": "start",
+    "goal": "goal"
+  }
+}
