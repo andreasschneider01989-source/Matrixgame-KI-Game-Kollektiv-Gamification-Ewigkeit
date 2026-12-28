@@ -48,6 +48,14 @@ Within a priority, prefer work with high reuse, low risk, clear acceptance crite
 
 ## 4. Current tracked work — verify live before execution
 
+### Verified playable RTS baseline
+
+- **[Matrixgame Collective RTS Lab — Savepoint v0.8.0](savepoints/MATRIXGAME_COLLECTIVE_RTS_V0_8.md)** is the current manually playtested browser-game baseline.
+- Canonical playable artifact: games/collective-rts/matrixgame_collective_rts_lab_v0_8.html; plain-text companion: games/collective-rts/source/matrixgame_collective_rts_lab_v0_8.html.txt.
+- Group fire, group WASD movement, group right-click move/attack/harvest, single-pilot melee animation, rectangle selection and double-click role selection are part of the accepted control contract.
+- Verification recorded in PR #313: 17/17 adapter checks, syntax check passed; full desktop visual browser test remains outstanding. The project owner also confirmed the v0.8 playtest was successful.
+- Preserve the v0.8 artifact. Camera/zoom/Infinity Canvas experiments belong to [Issue #314](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/314) on a separate feature branch. Do not regress or overwrite the savepoint.
+
 ### Foundation and causal graph
 
 | Priority | Item | Current recorded status | Dependency / next action |
@@ -170,3 +178,14 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+
+### 2026-12-26 — Matrixgame Collective RTS v0.8 savepoint
+
+- Consolidated the manually playtested RTS prototype as Savepoint v0.8.0 with a folder README, savepoint report, machine-readable manifest and plain-text HTML source companion.
+- The prototype combines direct combat pilot control with classic RTS selection and orders: coordinated group volleys, per-Unit weapon cooldowns, group WASD movement, right-click movement/attack/harvest, and single-pilot Space melee with visible sword animation.
+- PR #313 records 17/17 adapter checks and a passing JavaScript syntax check. The user manually confirmed the v0.8 playtest was successful. Full desktop visual browser testing is still outstanding.
+- The HTML file is UTF-8 text. The .html.txt companion is provided for text editors and copy/paste workflows; the .html file remains the directly playable artifact.
+- Created [Issue #314 — Infinity Canvas Zoom, Camera and World Viewport](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/314). Preserve v0.8 and implement cursor-anchored zoom and conflict-free camera pan as a separate additive slice.
+- The reusable architecture direction is incremental extraction into World, Unit, Orders, Combat, Production, UI and Render modules, behind language-neutral versioned data contracts. Do not perform a full Java rewrite until those contracts and conformance tests exist.
+- The savepoint is on a dedicated branch and PR #313 remains open against main; no merge is claimed.
