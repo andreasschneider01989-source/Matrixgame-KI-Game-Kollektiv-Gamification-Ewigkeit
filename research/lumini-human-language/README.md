@@ -106,3 +106,14 @@ The new dictionary and grammar are proposals, not reviewed translations. The SQL
 - `examples/cross-game-transfer-quests.v0.1.json`: eight bilingual transfer quests for graph connectivity, search, constraints, conservation, feedback, evidence, resource loops and AI explanation/calibration.
 
 All v0.6 artifacts are PROPOSED. They do not imply that each listed game mode is implemented or integrated. Domain adapters retain their own rules and engines; shared QuestSpec and evidence contracts are reused.
+
+
+## v0.7 proposal — executable cross-game vertical slice
+
+- `../cross-game-vertical-slice/README.md`: small dependency-free reference implementation for a shared route-reasoning quest across a 2D grid and an Infinity Canvas-style graph.
+- `../cross-game-vertical-slice/schemas/quest-spec.v0.1.schema.json`: reusable bilingual QuestSpec contract.
+- `../cross-game-vertical-slice/schemas/run-record.v0.1.schema.json` and `quest-event.v0.1.schema.json`: proposed run evidence and append-only event envelopes.
+- `../cross-game-vertical-slice/src/route_core.py`: deterministic Dijkstra solver and read-only grid/graph adapters.
+- `../cross-game-vertical-slice/tests/test_vertical_slice.py`: dependency-free tests; CI workflow validates the reference slice.
+
+The slice is PROPOSED / REFERENCE and uses synthetic inputs. It does not yet integrate the real Java grid or Canvas application. Existing simulation engines, WorldSnapshot, RunManifest and canonical event storage remain authoritative.

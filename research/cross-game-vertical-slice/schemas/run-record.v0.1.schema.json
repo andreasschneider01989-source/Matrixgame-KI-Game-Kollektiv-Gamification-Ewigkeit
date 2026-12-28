@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/run-record.v0.1.schema.json",
+  "title": "Matrixgame RunRecord v0.1",
+  "description": "Proposed replay and evidence envelope. Canonical WorldSnapshot and event-log schemas remain authoritative when integrated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "quest_id",
+    "quest_version",
+    "status",
+    "mode_id",
+    "adapter_id",
+    "ruleset_id",
+    "seed",
+    "input_ref",
+    "actions",
+    "outcome",
+    "metrics",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quest_id": {
+      "type": "string"
+    },
+    "quest_version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "RECORDED",
+        "REVIEWED",
+        "REJECTED"
+      ]
+    },
+    "mode_id": {
+      "type": "string"
+    },
+    "adapter_id": {
+      "type": "string"
+    },
+    "ruleset_id": {
+      "type": "string"
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "input_ref": {
+      "type": "string"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sequence",
+          "action_type",
+          "payload"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action_type": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "accepted": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "required": [
+        "success",
+        "result_ref"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "result_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "explanation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "integer",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "created_at",
+        "agent_or_user",
+        "source_refs"
+      ],
+      "properties": {
+        "created_at": {
+          "type": "string"
+        },
+        "agent_or_user": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

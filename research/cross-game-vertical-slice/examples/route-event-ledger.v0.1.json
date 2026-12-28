@@ -1,0 +1,75 @@
+{
+  "status": "PROPOSED_SYNTHETIC_EVENT_LEDGER",
+  "run_id": "run-demo-xg009-0001",
+  "events": [
+    {
+      "event_id": "evt-xg009-0001",
+      "run_id": "run-demo-xg009-0001",
+      "sequence": 0,
+      "event_type": "RUN_STARTED",
+      "timestamp": "2026-12-28T00:00:00Z",
+      "payload": {
+        "quest_id": "XG-009",
+        "mode_id": "grid_2d",
+        "seed": 42
+      },
+      "provenance": {
+        "source": "synthetic-fixture",
+        "actor": "reference-example",
+        "supersedes_event_id": null
+      }
+    },
+    {
+      "event_id": "evt-xg009-0002",
+      "run_id": "run-demo-xg009-0001",
+      "sequence": 1,
+      "event_type": "ACTION_PROPOSED",
+      "timestamp": "2026-12-28T00:00:01Z",
+      "payload": {
+        "action": "SOLVE_SHORTEST_PATH",
+        "start": "0,0",
+        "goal": "2,2",
+        "solver": "dijkstra"
+      },
+      "provenance": {
+        "source": "synthetic-fixture",
+        "actor": "reference-solver",
+        "supersedes_event_id": null
+      }
+    },
+    {
+      "event_id": "evt-xg009-0003",
+      "run_id": "run-demo-xg009-0001",
+      "sequence": 2,
+      "event_type": "EVALUATION_RECORDED",
+      "timestamp": "2026-12-28T00:00:02Z",
+      "payload": {
+        "task_success": true,
+        "total_cost": 3,
+        "explanation_quality": null,
+        "transfer_success": null
+      },
+      "provenance": {
+        "source": "synthetic-fixture",
+        "actor": "reference-evaluator",
+        "supersedes_event_id": null
+      }
+    },
+    {
+      "event_id": "evt-xg009-0004",
+      "run_id": "run-demo-xg009-0001",
+      "sequence": 3,
+      "event_type": "RUN_COMPLETED",
+      "timestamp": "2026-12-28T00:00:03Z",
+      "payload": {
+        "success": true,
+        "result_ref": "synthetic-reference-run"
+      },
+      "provenance": {
+        "source": "synthetic-fixture",
+        "actor": "reference-example",
+        "supersedes_event_id": null
+      }
+    }
+  ]
+}

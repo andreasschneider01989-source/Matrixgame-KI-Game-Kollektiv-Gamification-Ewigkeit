@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "run_id": "run-demo-xg009-0001",
+  "quest_id": "XG-009",
+  "quest_version": "0.1",
+  "status": "PROPOSED",
+  "mode_id": "grid_2d",
+  "adapter_id": "grid_to_graph.v0.1",
+  "ruleset_id": "four_neighbor_entry_cost.v0.1",
+  "seed": 42,
+  "input_ref": "examples/route-transfer-fixture.v0.1.json#/grid",
+  "actions": [
+    {
+      "sequence": 0,
+      "action_type": "SOLVE_SHORTEST_PATH",
+      "payload": {
+        "start": "0,0",
+        "goal": "2,2",
+        "algorithm": "dijkstra"
+      },
+      "accepted": null,
+      "evidence_ref": "synthetic-reference-run"
+    }
+  ],
+  "outcome": {
+    "success": true,
+    "result_ref": "synthetic-reference-run",
+    "explanation": "The selected route minimizes the sum of entered-cell costs; it does not merely minimize step count."
+  },
+  "metrics": {
+    "task_success": true,
+    "rule_correctness": true,
+    "explanation_quality": null,
+    "transfer_success": null,
+    "calibration_error": null,
+    "hint_penalty": 0,
+    "incorrect_attempt_penalty": 0,
+    "speed_bonus": false
+  },
+  "provenance": {
+    "created_at": "2026-12-28T00:00:00Z",
+    "agent_or_user": "synthetic-example",
+    "source_refs": [
+      "route-transfer-quest.v0.1.json",
+      "route-transfer-fixture.v0.1.json"
+    ],
+    "reviewer": null
+  }
+}
