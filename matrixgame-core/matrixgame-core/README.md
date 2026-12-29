@@ -121,10 +121,10 @@ Die beiden neuen Selbstchecks sind Bestandteil von `test.sh` / `test.ps1`. Das a
 Ein lokales Browser-Minispiel mit drei beweglichen Wortkästen. Es kombiniert Wortzuordnung, Ein-/Auslagerungsereignisse, Positionswechsel und Abruf der aktuellen Position. Start über apps/multiword-box-lab/index.html; Regeln, Seed und Node-Tests stehen im App-Ordner. Es werden keine persönlichen Antworten automatisch hochgeladen oder in Git committet.
 
 
-## Grid Tactics & Minimax Editor v0.1
+## Grid Tactics AI Lab v0.2
 
-Ein rundenbasierter, editierbarer 2D-Zwei-Team-Prototyp mit unveränderlichen Zuständen und frei konfigurierbaren Unit-Profilen (HP, Schaden, Bewegungs- und Angriffsreichweite). Ein Zug erlaubt eine Bewegung oder einen Angriff. Blockfelder, Manhattan-/Chebyshev-Distanz, optionale Sichtlinien und König-Siegbedingung sind bereits im Regelkern enthalten.
+Ein rundenbasiertes, editierbares 2D-Zwei-Team-Strategiespiel mit unveränderlichen Zuständen, pro Unit konfigurierbarer Aktionsökonomie (Einzelaktion oder Bewegung plus Angriff), markierten Angriffsziele und Unit-Inspektor. Der KI-Kern bietet iterative Minimax-Vertiefung mit Alpha-Beta-Pruning, Zeitlimit und vier Evaluierungsprofilen; Mensch/KI und KI/KI sind getrennt konfigurierbar.
 
-Die lokale Swing-Oberfläche und Startskripte liegen unter [apps/grid-tactics-editor](apps/grid-tactics-editor/README.md). Der generische GameDefinition-Vertrag, Minimax/Alpha-Beta und DecisionTrace werden aus dem Strategy Lab wiederverwendet; es wird kein zweiter Suchalgorithmus eingeführt. Die Architektur und die offenen Grenzen sind in [GRID_TACTICS_AND_MINIMAX_V0_1.md](../../../docs/GRID_TACTICS_AND_MINIMAX_V0_1.md) beschrieben.
+Die lokale Swing-Oberfläche und Startskripte liegen unter [apps/grid-tactics-editor](apps/grid-tactics-editor/README.md). Die neue Suchimplementierung verwendet den generischen GameDefinition-Vertrag und bietet eine auf Grid Tactics zugeschnittene zeitbegrenzte Alpha-Beta-Suche mit austauschbarer Evaluierung. Der side-swapped Tournament-Harness ist eine kleine Vergleichsstichprobe, keine kalibrierte Rangliste. Architektur und Grenzen: [Grid Tactics AI Lab v0.2](../../../docs/GRID_TACTICS_AND_MINIMAX_V0_1.md).
 
-Status: eigenständiger Draft auf PR #324; die Integration in main ist noch nicht erfolgt. Lokale Engine-Selbstchecks und der separate CI-Lauf sind die Abnahmekriterien.
+Status: Erweiterungs-Draft auf dem Grid-Tactics-v0.1-PR; noch nicht gemergt. Die Regressionstests prüfen Aktionsökonomie, Turn-Reset, Suchprofile und den farbgetauschten KI-Vergleich. Die Swing-Oberfläche benötigt weiterhin einen manuellen Windows-/Eclipse-UX-Test.
