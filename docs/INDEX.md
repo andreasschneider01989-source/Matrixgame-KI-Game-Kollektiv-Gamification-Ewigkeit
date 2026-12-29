@@ -47,6 +47,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Forschung und konkrete Artefakte
 
+- [Infinity Canvas 0.5.0 — Cosmic Motion and RTS player controls](../matrixgame-core/infinity-canvas/0.5.0/README.md) — Java Swing simulation, six reference frames, WASD steering, camera navigation and selection; see [control contract](../matrixgame-core/infinity-canvas/0.5.0/CONTROL_SCHEME.md) and review PR #331.
+
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Life to Biosphere: Evolution and Regenerative Agriculture](LIFE_TO_BIOSPHERE_EVOLUTION_AND_REGENERATIVE_AGRICULTURE_2026-12-19.md) — evidenzbewusste Quest-Spezifikation von präbiotischer Chemie über Ökosysteme und Landwirtschaft bis zu Astrobiologie und geschlossenen Lebenserhaltungssystemen; Status BACKLOG, keine neue Engine.
