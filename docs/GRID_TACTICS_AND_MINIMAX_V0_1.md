@@ -10,10 +10,10 @@ Die Teams wechseln sich ab; pro Teamzug wird genau eine Unit aktiviert. Eine Sin
 
 Jede Unit besitzt ein `ActionEconomy`-Profil:
 
-- `SINGLE_ACTION`: genau eine Bewegung oder ein Angriff je Teamzug.
-- `MOVE_AND_ATTACK`: höchstens eine Bewegung und höchstens ein Angriff je Teamzug; beides ist in beliebiger Reihenfolge zulässig.
+- `SINGLE_ACTION`: genau eine Bewegung oder ein Angriff je Unit-Aktivierung.
+- `MOVE_AND_ATTACK`: höchstens eine Bewegung und höchstens ein Angriff je Unit-Aktivierung; beides ist in beliebiger Reihenfolge zulässig.
 
-Der unveränderliche Zustand speichert pro Unit die verbrauchten Rechte. Ein Teamwechsel setzt dieses Budget zurück. Der vollständige Zustandsschlüssel enthält Aktionsnutzung, Team, Boardregeln, Units, Positionen, HP und Terrain.
+Der unveränderliche Zustand speichert die aktive Unit sowie ihre verbrauchten Rechte. Ein Teamwechsel setzt dieses Budget zurück. Solange eine flexible Unit ihre zweite Aktion noch ausführen kann, ist nur diese Unit am Zug. Der vollständige Zustandsschlüssel enthält Aktionsnutzung, aktive Unit, Team, Boardregeln, Units, Positionen, HP und Terrain.
 
 ## 2. Interaktive Oberfläche
 
