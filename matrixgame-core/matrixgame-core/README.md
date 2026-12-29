@@ -91,3 +91,13 @@ bei erhaltener radialer Flussmenge und Kugelsymmetrie folgt in drei euklidischen
 `I(r) ∝ 1/r²`. Die Zählungen `2³=8` und `3³=27` werden als Kombinatorik geführt und nicht als
 physikalischer Beleg. Die offenen Physik-Quests und Annahmen stehen in
 [`docs/PHYSICS_QUESTS.md`](docs/PHYSICS_QUESTS.md).
+
+## Erste Datenstruktur-Schmiede
+
+Der erste Wissensindex-Prototyp liegt in **src/matrixgame/knowledge/**. Er verwendet eine stabile ID als Primärschlüssel sowie PAL- und Tagindizes. Die Tests laufen im normalen Matrix-Core-Testlauf; synthetische Demo:
+
+~~~bash
+java -cp out matrixgame.knowledge.KnowledgeForgeDemo
+~~~
+
+Architektur, Datenstruktur-Trade-offs und Grenzen: [DATA_STRUCTURE_FORGE.md](docs/DATA_STRUCTURE_FORGE.md).
