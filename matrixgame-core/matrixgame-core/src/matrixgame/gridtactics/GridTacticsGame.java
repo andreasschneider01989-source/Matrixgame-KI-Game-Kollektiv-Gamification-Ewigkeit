@@ -1,0 +1,363 @@
+package matrixgame.gridtactics;
+
+import matrixgame.strategy.GameDefinition;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+
+/**
+ * Immutable-state two-team tactics game on a rectangular grid.
+ * Exactly one action (move OR attack) is allowed per turn.
+ */
+public final class GridTacticsGame implements GameDefinition<GridTacticsGame.State, GridTacticsGame.Action> {
+    public enum DistanceMetric { MANHATTAN, CHEBYSHEV }
+    public enum ActionType { MOVE, ATTACK, PASS }
+
+    public record Position(int x, int y) {
+        public Position {
+            if (x < 0 || y < 0) throw new IllegalArgumentException("Grid coordinates must be non-negative.");
+        }
+        @Override public String toString() { return x + "," + y; }
+    }
+
+    public record BoardRules(int width, int height, DistanceMetric distanceMetric,
+                             boolean lineOfSightRequired) {
+        public BoardRules {
+            if (width < 6 || width > 20 || height < 6 || height > 20) {
+                throw new IllegalArgumentException("Board dimensions must be between 6 and 20.");
+            }
+            Objects.requireNonNull(distanceMetric, "distanceMetric");
+        }
+        public int distance(Position a, Position b) {
+            int dx = Math.abs(a.x() - b.x()), dy = Math.abs(a.y() - b.y());
+            return distanceMetric == DistanceMetric.MANHATTAN ? dx + dy : Math.max(dx, dy);
+        }
+        public boolean contains(Position p) { return p.x() < width && p.y() < height; }
+    }
+
+    public record UnitSpec(String archetype, int maxHealth, int damage,
+                           int moveRange, int attackRange, boolean king) {
+        public UnitSpec {
+            if (archetype == null || archetype.isBlank()) throw new IllegalArgumentException("Archetype is required.");
+            archetype = archetype.trim();
+            if (maxHealth < 1 || maxHealth > 999 || damage < 0 || damage > 999
+                    || moveRange < 0 || moveRange > 10 || attackRange < 0 || attackRange > 10) {
+                throw new IllegalArgumentException("Invalid unit stats.");
+            }
+            if (king && maxHealth < 2) throw new IllegalArgumentException("A king needs at least 2 HP.");
+        }
+    }
+
+    public record Unit(String id, int team, Position position, UnitSpec spec, int health) {
+        public Unit {
+            if (id == null || id.isBlank()) throw new IllegalArgumentException("Unit id is required.");
+            if (team != 0 && team != 1) throw new IllegalArgumentException("Team must be 0 or 1.");
+            Objects.requireNonNull(position, "position");
+            Objects.requireNonNull(spec, "spec");
+            if (health < 1 || health > spec.maxHealth()) throw new IllegalArgumentException("Invalid current health.");
+        }
+        public Unit withPosition(Position next) { return new Unit(id, team, next, spec, health); }
+        public Unit withHealth(int next) { return new Unit(id, team, position, spec, next); }
+        public Unit withSpec(UnitSpec next) {
+            return new Unit(id, team, position, next, Math.min(health, next.maxHealth()));
+        }
+    }
+
+    /** Immutable decision state; safe to share with search algorithms. */
+    public static final class State {
+        private final BoardRules rules;
+        private final List<Unit> units;
+        private final Set<Position> blocked;
+        private final int currentPlayer;
+        private final int ply;
+
+        private State(BoardRules rules, List<Unit> units, Set<Position> blocked, int currentPlayer, int ply) {
+            this.rules = Objects.requireNonNull(rules, "rules");
+            if (currentPlayer != 0 && currentPlayer != 1) throw new IllegalArgumentException("Invalid current player.");
+            if (ply < 0) throw new IllegalArgumentException("Ply must be non-negative.");
+            ArrayList<Unit> ordered = new ArrayList<>(Objects.requireNonNull(units, "units"));
+            ordered.sort(Comparator.comparing(Unit::id));
+            HashSet<String> ids = new HashSet<>();
+            HashSet<Position> positions = new HashSet<>();
+            for (Unit unit : ordered) {
+                if (!rules.contains(unit.position())) throw new IllegalArgumentException("Unit outside board: " + unit.id());
+                if (!ids.add(unit.id())) throw new IllegalArgumentException("Duplicate unit id: " + unit.id());
+                if (!positions.add(unit.position())) throw new IllegalArgumentException("Two units occupy " + unit.position());
+            }
+            LinkedHashSet<Position> terrain = new LinkedHashSet<>(Objects.requireNonNull(blocked, "blocked"));
+            for (Position p : terrain) {
+                if (!rules.contains(p)) throw new IllegalArgumentException("Blocked cell outside board: " + p);
+                if (positions.contains(p)) throw new IllegalArgumentException("A blocked cell cannot contain a unit: " + p);
+            }
+            this.units = List.copyOf(ordered);
+            this.blocked = Set.copyOf(terrain);
+            this.currentPlayer = currentPlayer;
+            this.ply = ply;
+        }
+        public BoardRules rules() { return rules; }
+        public List<Unit> units() { return units; }
+        public Set<Position> blocked() { return blocked; }
+        public int currentPlayer() { return currentPlayer; }
+        public int ply() { return ply; }
+        public Unit unit(String id) {
+            for (Unit unit : units) if (unit.id().equals(id)) return unit;
+            return null;
+        }
+        public Unit unitAt(Position p) {
+            for (Unit unit : units) if (unit.position().equals(p)) return unit;
+            return null;
+        }
+        public int unitCount(int team) {
+            int count = 0;
+            for (Unit unit : units) if (unit.team() == team) count++;
+            return count;
+        }
+        public boolean hasKing(int team) {
+            for (Unit unit : units) if (unit.team() == team && unit.spec().king()) return true;
+            return false;
+        }
+    }
+
+    public record Action(ActionType type, String unitId, Position destination, String targetUnitId) {
+        public Action {
+            Objects.requireNonNull(type, "type");
+            if (type != ActionType.PASS && (unitId == null || unitId.isBlank())) {
+                throw new IllegalArgumentException("Unit id is required for this action.");
+            }
+            if (type == ActionType.MOVE && destination == null) throw new IllegalArgumentException("Move destination required.");
+            if (type == ActionType.ATTACK && (targetUnitId == null || targetUnitId.isBlank())) {
+                throw new IllegalArgumentException("Attack target required.");
+            }
+        }
+        public static Action move(String unitId, Position destination) {
+            return new Action(ActionType.MOVE, unitId, destination, null);
+        }
+        public static Action attack(String unitId, String targetUnitId) {
+            return new Action(ActionType.ATTACK, unitId, null, targetUnitId);
+        }
+        public static Action pass() { return new Action(ActionType.PASS, "-", null, null); }
+    }
+
+    public State emptyState(BoardRules rules) { return new State(rules, List.of(), Set.of(), 0, 0); }
+
+    public State newGame(BoardRules rules) {
+        Objects.requireNonNull(rules, "rules");
+        int mid = rules.height() / 2;
+        ArrayList<Unit> units = new ArrayList<>();
+        units.add(unit("A-KING", 0, 1, mid, new UnitSpec("König", 18, 4, 1, 1, true)));
+        units.add(unit("A-INF", 0, 2, Math.max(1, mid - 1), new UnitSpec("Infanterie", 12, 5, 2, 1, false)));
+        units.add(unit("A-ARC", 0, 2, Math.min(rules.height() - 2, mid + 1), new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false)));
+        units.add(unit("A-SCT", 0, 1, Math.max(1, mid - 2), new UnitSpec("Späher", 7, 3, 3, 1, false)));
+        units.add(unit("B-KING", 1, rules.width() - 2, mid, new UnitSpec("König", 18, 4, 1, 1, true)));
+        units.add(unit("B-INF", 1, rules.width() - 3, Math.min(rules.height() - 2, mid + 1), new UnitSpec("Infanterie", 12, 5, 2, 1, false)));
+        units.add(unit("B-ARC", 1, rules.width() - 3, Math.max(1, mid - 1), new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false)));
+        units.add(unit("B-SCT", 1, rules.width() - 2, Math.min(rules.height() - 2, mid + 2), new UnitSpec("Späher", 7, 3, 3, 1, false)));
+        return new State(rules, units, Set.of(), 0, 0);
+    }
+
+    private static Unit unit(String id, int team, int x, int y, UnitSpec spec) {
+        return new Unit(id, team, new Position(x, y), spec, spec.maxHealth());
+    }
+
+    /** Adds a unit while editing. IDs are deterministic and unique within the state. */
+    public State addUnit(State state, int team, Position position, UnitSpec spec) {
+        Objects.requireNonNull(state, "state");
+        if (!state.rules.contains(position) || state.unitAt(position) != null || state.blocked.contains(position)) {
+            throw new IllegalArgumentException("The selected cell is unavailable.");
+        }
+        if (spec.king() && state.hasKing(team)) throw new IllegalArgumentException("Each team can have only one king.");
+        int suffix = 1;
+        String id;
+        do { id = "U" + String.format(java.util.Locale.ROOT, "%03d", suffix++); }
+        while (state.unit(id) != null);
+        ArrayList<Unit> units = new ArrayList<>(state.units);
+        units.add(new Unit(id, team, position, spec, spec.maxHealth()));
+        return copy(state, units, state.blocked, state.currentPlayer, state.ply);
+    }
+
+    public State updateUnitSpec(State state, String unitId, UnitSpec spec) {
+        ArrayList<Unit> units = new ArrayList<>(state.units);
+        int index = indexOf(units, unitId);
+        if (index < 0) throw new IllegalArgumentException("Unknown unit: " + unitId);
+        Unit old = units.get(index);
+        if (spec.king() && !old.spec().king() && state.hasKing(old.team())) {
+            throw new IllegalArgumentException("This team already has a king.");
+        }
+        units.set(index, old.withSpec(spec));
+        return copy(state, units, state.blocked, state.currentPlayer, state.ply);
+    }
+
+    public State moveUnitInEditor(State state, String unitId, Position position) {
+        if (!state.rules.contains(position) || state.blocked.contains(position)) throw new IllegalArgumentException("Cell is unavailable.");
+        if (state.unitAt(position) != null) throw new IllegalArgumentException("Cell is occupied.");
+        ArrayList<Unit> units = new ArrayList<>(state.units);
+        int index = indexOf(units, unitId);
+        if (index < 0) throw new IllegalArgumentException("Unknown unit: " + unitId);
+        units.set(index, units.get(index).withPosition(position));
+        return copy(state, units, state.blocked, state.currentPlayer, state.ply);
+    }
+
+    public State removeUnit(State state, String unitId) {
+        ArrayList<Unit> units = new ArrayList<>(state.units);
+        if (!units.removeIf(unit -> unit.id().equals(unitId))) throw new IllegalArgumentException("Unknown unit: " + unitId);
+        return copy(state, units, state.blocked, state.currentPlayer, state.ply);
+    }
+
+    public State toggleBlocked(State state, Position position) {
+        if (!state.rules.contains(position)) throw new IllegalArgumentException("Cell is outside the board.");
+        if (state.unitAt(position) != null) throw new IllegalArgumentException("Move or remove the unit before blocking this cell.");
+        LinkedHashSet<Position> blocked = new LinkedHashSet<>(state.blocked);
+        if (!blocked.remove(position)) blocked.add(position);
+        return copy(state, state.units, blocked, state.currentPlayer, state.ply);
+    }
+
+    private static int indexOf(List<Unit> units, String id) {
+        for (int i = 0; i < units.size(); i++) if (units.get(i).id().equals(id)) return i;
+        return -1;
+    }
+    private static State copy(State state, List<Unit> units, Set<Position> blocked, int currentPlayer, int ply) {
+        return new State(state.rules, units, blocked, currentPlayer, ply);
+    }
+
+    @Override public int playerCount() { return 2; }
+    @Override public int currentPlayer(State state) { return state.currentPlayer; }
+
+    @Override public List<Action> legalActions(State state) {
+        Objects.requireNonNull(state, "state");
+        if (isTerminal(state)) return List.of();
+        ArrayList<Action> actions = new ArrayList<>();
+        for (Unit unit : state.units) {
+            if (unit.team() != state.currentPlayer) continue;
+            for (Position destination : reachableCells(state, unit)) actions.add(Action.move(unit.id(), destination));
+            if (unit.spec().attackRange() > 0) {
+                for (Unit target : state.units) {
+                    if (target.team() == unit.team()) continue;
+                    if (state.rules.distance(unit.position(), target.position()) <= unit.spec().attackRange()
+                            && hasLineOfSight(state, unit.position(), target.position())) {
+                        actions.add(Action.attack(unit.id(), target.id()));
+                    }
+                }
+            }
+        }
+        if (actions.isEmpty()) actions.add(Action.pass());
+        return List.copyOf(actions);
+    }
+
+    private List<Position> reachableCells(State state, Unit unit) {
+        int maxSteps = unit.spec().moveRange();
+        if (maxSteps == 0) return List.of();
+        int[][] directions = state.rules.distanceMetric() == DistanceMetric.MANHATTAN
+                ? new int[][]{{1,0},{-1,0},{0,1},{0,-1}}
+                : new int[][]{{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}};
+        ArrayDeque<Position> queue = new ArrayDeque<>();
+        java.util.Map<Position, Integer> steps = new java.util.HashMap<>();
+        queue.add(unit.position());
+        steps.put(unit.position(), 0);
+        ArrayList<Position> reachable = new ArrayList<>();
+        while (!queue.isEmpty()) {
+            Position current = queue.removeFirst();
+            int distance = steps.get(current);
+            if (distance >= maxSteps) continue;
+            for (int[] direction : directions) {
+                int nextX = current.x() + direction[0], nextY = current.y() + direction[1];
+                if (nextX < 0 || nextY < 0 || nextX >= state.rules.width() || nextY >= state.rules.height()) continue;
+                Position next = new Position(nextX, nextY);
+                if (state.blocked.contains(next) || steps.containsKey(next) || state.unitAt(next) != null) continue;
+                steps.put(next, distance + 1);
+                queue.addLast(next);
+                reachable.add(next);
+            }
+        }
+        reachable.sort(Comparator.comparingInt(Position::y).thenComparingInt(Position::x));
+        return List.copyOf(reachable);
+    }
+
+    private static boolean hasLineOfSight(State state, Position from, Position to) {
+        if (!state.rules.lineOfSightRequired()) return true;
+        int dx = to.x() - from.x(), dy = to.y() - from.y();
+        if (dx != 0 && dy != 0 && Math.abs(dx) != Math.abs(dy)) return false;
+        int sx = Integer.compare(dx, 0), sy = Integer.compare(dy, 0);
+        int x = from.x() + sx, y = from.y() + sy;
+        while (x != to.x() || y != to.y()) {
+            if (state.blocked.contains(new Position(x, y))) return false;
+            x += sx;
+            y += sy;
+        }
+        return true;
+    }
+
+    @Override public State apply(State state, Action action) {
+        Objects.requireNonNull(action, "action");
+        if (!legalActions(state).contains(action)) throw new IllegalArgumentException("Illegal action: " + actionKey(action));
+        ArrayList<Unit> units = new ArrayList<>(state.units);
+        if (action.type() == ActionType.MOVE) {
+            int index = indexOf(units, action.unitId());
+            units.set(index, units.get(index).withPosition(action.destination()));
+        } else if (action.type() == ActionType.ATTACK) {
+            Unit attacker = state.unit(action.unitId()), target = state.unit(action.targetUnitId());
+            int remaining = target.health() - attacker.spec().damage();
+            if (remaining <= 0) units.removeIf(unit -> unit.id().equals(target.id()));
+            else units.set(indexOf(units, target.id()), target.withHealth(remaining));
+        }
+        return copy(state, units, state.blocked, 1 - state.currentPlayer, state.ply + 1);
+    }
+
+    @Override public boolean isTerminal(State state) { return !state.hasKing(0) || !state.hasKing(1); }
+    public int winner(State state) {
+        boolean team0 = state.hasKing(0), team1 = state.hasKing(1);
+        if (team0 == team1) return -1;
+        return team0 ? 0 : 1;
+    }
+
+    @Override public double[] utilityVector(State state) {
+        if (isTerminal(state)) {
+            int winner = winner(state);
+            if (winner < 0) return new double[]{0.0, 0.0};
+            return winner == 0 ? new double[]{100_000.0, -100_000.0} : new double[]{-100_000.0, 100_000.0};
+        }
+        double score0 = materialScore(state, 0) - materialScore(state, 1);
+        return new double[]{score0, -score0};
+    }
+
+    private static double materialScore(State state, int team) {
+        double score = 0.0;
+        for (Unit unit : state.units) {
+            if (unit.team() != team) continue;
+            UnitSpec spec = unit.spec();
+            double survival = (double) unit.health() / spec.maxHealth();
+            score += spec.king() ? 75.0 * survival + 30.0 : 9.0 * spec.maxHealth() / 10.0 * survival;
+            score += spec.damage() * 1.4 + spec.moveRange() * 1.2 + spec.attackRange() * 1.8;
+        }
+        return score;
+    }
+
+    @Override public String stateKey(State state) {
+        StringBuilder key = new StringBuilder();
+        key.append(state.rules.width()).append('x').append(state.rules.height()).append('|')
+                .append(state.rules.distanceMetric()).append('|').append(state.rules.lineOfSightRequired())
+                .append("|p=").append(state.currentPlayer).append("|ply=").append(state.ply);
+        for (Unit unit : state.units) {
+            key.append("|u:").append(unit.id()).append(':').append(unit.team()).append(':')
+                    .append(unit.position()).append(':').append(unit.health()).append(':')
+                    .append(unit.spec().archetype()).append(':').append(unit.spec().maxHealth()).append(':')
+                    .append(unit.spec().damage()).append(':').append(unit.spec().moveRange()).append(':')
+                    .append(unit.spec().attackRange()).append(':').append(unit.spec().king());
+        }
+        state.blocked.stream().sorted(Comparator.comparingInt(Position::y).thenComparingInt(Position::x))
+                .forEach(p -> key.append("|b:").append(p));
+        return key.toString();
+    }
+
+    @Override public String actionKey(Action action) {
+        return switch (action.type()) {
+            case MOVE -> "M:" + action.unitId() + ":" + action.destination().x() + ":" + action.destination().y();
+            case ATTACK -> "A:" + action.unitId() + ":" + action.targetUnitId();
+            case PASS -> "Z:PASS";
+        };
+    }
+}
