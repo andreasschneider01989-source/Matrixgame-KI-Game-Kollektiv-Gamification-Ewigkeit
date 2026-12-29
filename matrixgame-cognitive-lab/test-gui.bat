@@ -8,6 +8,8 @@ javac --release 17 -encoding UTF-8 -Xlint:all -Werror -d out @sources.txt
 if errorlevel 1 goto error
 java -ea -Dfile.encoding=UTF-8 -cp out matrixgame.learning.quest.ConditionQuestSelfTest
 if errorlevel 1 goto error
+java -ea -Dfile.encoding=UTF-8 -cp out matrixgame.learning.math.MathTrainingSelfTest
+if errorlevel 1 goto error
 java -Djava.awt.headless=true -cp out matrixgame.learning.CognitiveLabSwingApp --smoke
 if errorlevel 1 goto error
 echo GUI-Smoke-Test erfolgreich.
