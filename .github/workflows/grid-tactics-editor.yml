@@ -3,18 +3,18 @@ name: Grid Tactics Editor
 on:
   push:
     paths:
-      - 'matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**'
-      - 'matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**'
-      - 'matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**'
-      - 'matrixgame-core/matrixgame-core/src/matrixgame/strategy/**'
-      - '.github/workflows/grid-tactics-editor.yml'
+      - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
+      - "matrixgame-core/matrixgame-core/src/matrixgame/strategy/**"
+      - ".github/workflows/grid-tactics-editor.yml"
   pull_request:
     paths:
-      - 'matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**'
-      - 'matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**'
-      - 'matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**'
-      - 'matrixgame-core/matrixgame-core/src/matrixgame/strategy/**'
-      - '.github/workflows/grid-tactics-editor.yml'
+      - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
+      - "matrixgame-core/matrixgame-core/src/matrixgame/strategy/**"
+      - ".github/workflows/grid-tactics-editor.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,14 +27,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            matrixgame-core/matrixgame-core/src/matrixgame/strategy
-            matrixgame-core/matrixgame-core/src/matrixgame/gridtactics
-            matrixgame-core/matrixgame-core/test/matrixgame/gridtactics
-            matrixgame-core/matrixgame-core/apps/grid-tactics-editor
+            /matrixgame-core/matrixgame-core/src/matrixgame/strategy/GameDefinition.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/strategy/SearchAlgorithms.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/strategy/DecisionTrace.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsGame.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsEditor.java
+            /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsSelfCheck.java
+            /matrixgame-core/matrixgame-core/apps/grid-tactics-editor/README.md
+            /.github/workflows/grid-tactics-editor.yml
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: "21"
       - name: Compile editor and engine
         working-directory: matrixgame-core/matrixgame-core
         run: |
