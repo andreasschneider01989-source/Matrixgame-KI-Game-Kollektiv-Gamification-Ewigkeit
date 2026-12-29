@@ -386,3 +386,93 @@ Treat any future health-specific record as a private, optional adapter over the 
 - [WHO — Digitally delivered interventions for adults using drugs or with drug use disorders](https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/drug-use-disorders/digitally-delivered-interventions-for-adults-using-drugs-or-with-drug-use-disorders)
 - [BIÖG — Beratungsangebote Sucht](https://www.bioeg.de/service/beratungsangebote/sucht/)
 - [BfR — Giftinformationszentren in Deutschland](https://www.bfr.bund.de/chemikaliensicherheit/nationales-produktregister/giftinformationszentren/)
+
+
+## 15. Future scenario lab — a robust, user-directed future
+
+**Status:** proposed planning model; not a predictor and not a guarantee of individual outcomes.
+
+The purpose of future modelling is not to claim that a person, AI or collective system can control every causal pathway. It is to make desirable futures easier to work toward and adverse futures less damaging, by identifying controllable choices, dependencies, early indicators and reversible responses.
+
+### 15.1 Define a good future without collapsing it into one score
+
+A personal or community future can be explored across separate dimensions:
+- physical and mental health, prevention and access to appropriate human support;
+- recovery, safety, and non-stigmatizing access to care;
+- autonomy, dignity, privacy and freedom from coercion;
+- meaningful relationships, belonging and social support;
+- learning, creativity, competence and meaningful contribution;
+- material and financial resilience;
+- safe and supportive housing, work and digital environments;
+- ecological quality and community resilience.
+
+The person or community defines which dimensions matter and their relative importance. Do not infer values from an account profile, diagnosis, game score or conversation style. Do not publish private health, financial or relationship goals.
+
+### 15.2 Scenario structure
+
+For each chosen horizon (for example 2 weeks, 3 months, 1 year and 3–5 years), record three scenario families:
+
+1. **Steady / reference scenario:** what may happen if current conditions and small repeatable actions continue.
+2. **Opportunity scenario:** what may become possible if helpful opportunities, support and resources arrive.
+3. **Stress scenario:** what may happen if delays, setbacks, low capacity or external shocks occur.
+
+Each scenario contains:
+- desired outcome and what “good enough” means to the person;
+- assumptions and source date;
+- controllable actions versus external conditions;
+- dependencies, constraints and possible side effects;
+- early indicators and observable review points;
+- protective options and fallback plans;
+- reversibility and the human decision owner;
+- confidence category and next review date.
+
+Do not invent numeric probabilities when there is no calibrated historical data. Keep FACT, MODEL, HYPOTHESIS, OPEN and FICTION separate. A modelled scenario is a conditional “what if”, not a forecast of destiny.
+
+### 15.3 Causal map and feedback
+
+Represent causal pathways explicitly:
+
+External conditions → access and support → available choices → chosen actions → intermediate outcomes → reviewed indicators
+
+Add feedback loops only when the mechanism and direction are stated. Consider confounding, delays, resource constraints, side effects and alternative explanations. An observed improvement after an action is a useful signal, not automatically proof that the action caused it.
+
+### 15.4 Robust optimisation
+
+Prefer plans that remain useful across more than one scenario:
+- small, reversible steps before expensive or irreversible commitments;
+- preserve several routes to human help instead of one point of failure;
+- reserve time, energy and financial capacity for recovery and unexpected events;
+- set a stop / pause / ask-for-help condition for high-risk actions;
+- review a plan when new evidence arrives, not merely when optimism or fear changes;
+- maintain privacy, consent and human authority over consequential decisions.
+
+Do not optimize one headline indicator at the expense of another dimension. Show trade-offs rather than hiding them in a composite “wellbeing” value. In multi-objective terms, prefer transparent Pareto comparisons over an opaque total score.
+
+### 15.5 Evaluation
+
+For each chosen indicator, define its unit, source, period, population, owner and limitations. Use a minimal dashboard of user-selected indicators, not a universal happiness or consciousness score. Review whether the plan increased choice, reliability, access to support and capacity to recover from setbacks.
+
+**Safety boundary:** no AI or simulation can guarantee that the future will always develop favourably. The system can help clarify choices and strengthen resilience; real outcomes also depend on other people, institutions, chance and external events. The user remains the decision-maker.
+
+## 16. Browser safe point — source capture and research routing
+
+A browser session is a temporary working surface, not a reliable archive. Before closing tabs, capture source identity, content-access status, relevant claims, privacy class, and links to the existing quest. Do not treat titles as proof of unseen content.
+
+The 29 December 2026 browser snapshot contained 47 open tabs. The private Notion Safe Point records the tab categories and duplicate groups. The snapshot is a navigation aid, not a complete content audit: several Google Docs, private AI conversations, social platforms and authenticated pages could not be read through the available browser permissions. Their contents were not inferred or copied.
+
+### 16.1 Capture policy
+
+- Public sources: preserve URL, title, creator/publisher, date, and whether transcript or only metadata was available.
+- Private documents: keep references in the private workspace; never copy personal health, legal, finance, relationship or message content into a public repository.
+- AI conversation tabs: retain title/context references only where readable; do not bypass access restrictions or use alternate paths to extract blocked conversations.
+- Social, messaging and banking tabs: no message reading, account actions or personal-data export as part of a general tab inventory.
+- Duplicate tabs: group by canonical URL; keep one working copy after the user has verified the saved source.
+- Research source is not an action request: opening a page does not authorize contacting a person, subscribing, posting, purchasing or changing account settings.
+
+### 16.2 Storage and retrieval
+
+Reuse ResearchSignal v1.0, Evidence Node, quest routing and the existing documentation index. A source may be metadata_only, description_only, partial_transcript or full_transcript; a transcript does not independently verify every claim. Route interesting sources to an existing quest or BACKLOG/WATCHLIST. Do not create a new project simply because a tab is interesting.
+
+### 16.3 Browser resource hygiene
+
+For a large session, first save and verify the important references, then close duplicate and completed tabs manually. Do not close financial, medical, legal or communication pages automatically. Do not assume a tab being idle means its underlying task is complete.
