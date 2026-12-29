@@ -402,6 +402,11 @@ public final class GridTacticsEditor extends JFrame {
 
         if (selected == null) {
             if (onCell != null && onCell.team() == state.currentPlayer()) {
+                if (state.activeUnitId() != null && !state.activeUnitId().equals(onCell.id())) {
+                    status.setText("Diese Unit ist bereits aktiviert. Wähle " + state.activeUnitId() + ".");
+                    refresh();
+                    return;
+                }
                 selected = onCell;
                 status.setText("Ausgewählt: " + selected.id() + " — Team " + teamName(state.currentPlayer()));
             } else {
@@ -480,46 +485,67 @@ public final class GridTacticsEditor extends JFrame {
             refresh();
             return;
         }
+
+        // Snapshot the immutable position; search runs off the Swing event thread.
+        final GridTacticsGame.State searchState = state;
+        final int actingTeam = state.currentPlayer();
+        final GridTacticsSearch.EvaluationProfile profile = profileFor(actingTeam);
+        final int depth = (Integer) searchDepth.getValue();
+        final long timeMs = (Integer) searchTimeMs.getValue();
         aiStepScheduled = true;
-        SwingUtilities.invokeLater(() -> {
-            aiStepScheduled = false;
-            if (editorMode || game.isTerminal(state) || !isAi(state.currentPlayer())) return;
-            int actingTeam = state.currentPlayer();
-            GridTacticsSearch.EvaluationProfile profile = profileFor(actingTeam);
-            int depth = (Integer) searchDepth.getValue();
-            long timeMs = (Integer) searchTimeMs.getValue();
-            GridTacticsSearch.SearchResult result;
-            try {
-                result = GridTacticsSearch.search(game, state, depth, timeMs, profile);
-            } catch (RuntimeException ex) {
-                status.setText("KI-Suche fehlgeschlagen: " + ex.getMessage());
-                refresh();
-                return;
+        status.setText("KI Team " + teamName(actingTeam) + " sucht mit " + profile
+                + " (Tiefe " + depth + ", " + timeMs + " ms) …");
+        refresh();
+
+        new SwingWorker<GridTacticsSearch.SearchResult, Void>() {
+            @Override
+            protected GridTacticsSearch.SearchResult doInBackground() {
+                return GridTacticsSearch.search(game, searchState, depth, timeMs, profile);
             }
-            if (result.action() == null) return;
-            GridTacticsGame.Action action = result.action();
-            pushHistory();
-            state = game.apply(state, action);
-            selected = null;
-            consecutiveAiActions++;
-            traceCounter++;
-            searchInfo.setText("<html><b>Letzte KI-Entscheidung</b><br>"
-                    + profile + " · Tiefe " + result.completedDepth() + "/" + depth
-                    + " · " + result.nodesVisited() + " Knoten · " + result.prunedBranches() + " Prunes<br>"
-                    + result.elapsedMillis() + " ms · Heuristik-Tendenz "
-                    + String.format(java.util.Locale.ROOT, "%.1f", result.heuristicTendency())
-                    + "/100" + (result.timedOut() ? " · Zeitlimit erreicht" : "") + "</html>");
-            status.setText("KI Team " + teamName(actingTeam) + ": " + describe(action)
-                    + " | Tiefe " + result.completedDepth() + "/" + depth
-                    + " | " + result.nodesVisited() + " Knoten"
-                    + (game.isTerminal(state) ? " | Team " + teamName(game.winner(state)) + " gewinnt!"
-                    : " | Team " + teamName(state.currentPlayer()) + " ist am Zug."));
-            if (game.isTerminal(state)) {
-                consecutiveAiActions = 0;
+
+            @Override
+            protected void done() {
+                aiStepScheduled = false;
+                // Discard stale calculations after undo, reset, editor changes or another state transition.
+                if (editorMode || state != searchState || game.isTerminal(state)
+                        || state.currentPlayer() != actingTeam || !isAi(state.currentPlayer())) {
+                    refresh();
+                    if (!editorMode && !game.isTerminal(state) && isAi(state.currentPlayer())) runAiIfNeeded();
+                    return;
+                }
+                try {
+                    GridTacticsSearch.SearchResult result = get();
+                    if (result.action() == null) {
+                        status.setText("Die KI hat keine Aktion geliefert.");
+                        refresh();
+                        return;
+                    }
+                    GridTacticsGame.Action action = result.action();
+                    pushHistory();
+                    state = game.apply(state, action);
+                    selected = null;
+                    consecutiveAiActions++;
+                    traceCounter++;
+                    searchInfo.setText("<html><b>Letzte KI-Entscheidung</b><br>"
+                            + profile + " · Tiefe " + result.completedDepth() + "/" + depth
+                            + " · " + result.nodesVisited() + " Knoten · " + result.prunedBranches() + " Prunes<br>"
+                            + result.elapsedMillis() + " ms · Heuristik-Tendenz "
+                            + String.format(java.util.Locale.ROOT, "%.1f", result.heuristicTendency())
+                            + "/100" + (result.timedOut() ? " · Zeitlimit erreicht" : "") + "</html>");
+                    status.setText("KI Team " + teamName(actingTeam) + ": " + describe(action)
+                            + " | Tiefe " + result.completedDepth() + "/" + depth
+                            + " | " + result.nodesVisited() + " Knoten"
+                            + (game.isTerminal(state) ? " | Team " + teamName(game.winner(state)) + " gewinnt!"
+                            : " | Team " + teamName(state.currentPlayer()) + " ist am Zug."));
+                    if (game.isTerminal(state)) consecutiveAiActions = 0;
+                    refresh();
+                    runAiIfNeeded();
+                } catch (Exception ex) {
+                    status.setText("KI-Suche fehlgeschlagen: " + ex.getMessage());
+                    refresh();
+                }
             }
-            refresh();
-            runAiIfNeeded();
-        });
+        }.execute();
     }
 
     private void runBenchmark() {
@@ -564,7 +590,7 @@ public final class GridTacticsEditor extends JFrame {
         return switch (action.type()) {
             case MOVE -> action.unitId() + " bewegt nach " + action.destination();
             case ATTACK -> action.unitId() + " greift " + action.targetUnitId() + " an";
-            case END_TURN -> "Teamzug beendet";
+            case END_TURN -> "Unit-Aktivierung beendet";
             case PASS -> "Keine Aktion möglich — Zug weitergegeben";
         };
     }
