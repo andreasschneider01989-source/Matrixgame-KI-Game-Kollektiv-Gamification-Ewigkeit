@@ -25,6 +25,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /data/highscores/morse/2026-12-29-morse-training.aggregate.json
+            /matrixgame-protocol/training-run-aggregate.schema.json
+            /matrixgame-protocol/training-run-aggregate.js
+            /matrixgame-protocol/training-run-aggregate.test.cjs
+            /scripts/validate_training_run_aggregate.py
+            /scripts/test_training_run_aggregate.py
+            /.github/workflows/training-run-aggregate-validation.yml
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
