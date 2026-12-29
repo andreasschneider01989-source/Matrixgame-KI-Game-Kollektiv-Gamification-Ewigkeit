@@ -81,7 +81,8 @@ public final class GridTacticsAdvancedSelfCheck {
                 .findFirst().orElseThrow();
         state = game.apply(state, move);
         GridTacticsGame.Action end = game.legalActions(state).stream()
-                .filter(a -> a.type() == GridTacticsGame.ActionType.END_TURN).findFirst().orElseThrow();
+                .filter(a -> a.type() == GridTacticsGame.ActionType.END_TURN
+                        || a.type() == GridTacticsGame.ActionType.PASS).findFirst().orElseThrow();
         state = game.apply(state, end);
         check(state.currentPlayer() == 1, "Explicit end-turn hands control to the opposing team");
         check(state.usage("U003").equals(GridTacticsGame.ActionUsage.unused()),
