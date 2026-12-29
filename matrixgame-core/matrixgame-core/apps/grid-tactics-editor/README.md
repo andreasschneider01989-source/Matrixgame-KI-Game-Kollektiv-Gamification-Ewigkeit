@@ -16,10 +16,11 @@ Der Editor arbeitet lokal, ohne Netzwerkzugriff oder Telemetrie.
 ## Spielen
 
 - Team Blau und Team Rot können unabhängig auf Mensch oder KI gestellt werden.
-- Ein Team bleibt am Zug, bis „Teamzug beenden“ gewählt wird.
+- Die Teams wechseln sich ab. Pro Teamzug wird genau eine Unit aktiviert.
 - Jede Unit besitzt ein Aktionsprofil:
-  - **Eine Aktion:** pro Teamzug entweder bewegen oder angreifen.
-  - **Bewegen + Angreifen:** pro Teamzug je eine Bewegung und ein Angriff, in beliebiger Reihenfolge.
+  - **Eine Aktion:** die aktivierte Unit bewegt sich ODER greift an; danach wechselt das Team automatisch.
+  - **Bewegen + Angreifen:** die aktivierte Unit darf einmal bewegen UND einmal angreifen, in beliebiger Reihenfolge. Danach wechselt das Team automatisch.
+  - Bei flexiblen Units kann die zweite Aktion auch ausdrücklich aufgegeben werden. Andere eigene Units dürfen in diesem Zug nicht zwischendurch handeln.
 - Die Demo enthält flexible Fernkämpfer und Späher als Beispiele.
 - Grüne Felder zeigen legale Bewegungsziele der ausgewählten Unit.
 - Rot markierte gegnerische Units können von der ausgewählten Unit angegriffen werden.
@@ -36,6 +37,8 @@ Vier transparente Bewertungsprofile sind verfügbar:
 - **KING_HUNT:** Material plus Angriffsgelegenheiten, Königbedrohungen und Verfolgungsnähe.
 - **MOBILITY:** Material plus legaler Bewegungsraum.
 - **BALANCED:** gewichtete Kombination aus Material, Bedrohungen, Mobilität und Königssicherheit.
+
+Die Suchtiefe zählt Unit-Aktivierungen. Eine flexible Unit mit Bewegung plus Angriff ist damit eine Aktivierung und nicht zwei unabhängige Züge.
 
 Die Anzeige „Heuristik-Tendenz 0–100“ ist eine monotone Skala aus dem Evaluierungswert. Sie ist **keine kalibrierte Gewinnwahrscheinlichkeit**. Eine echte Wahrscheinlichkeit müsste anhand vieler repräsentativer Partien, verschiedener Startstellungen und unabhängiger Testdaten kalibriert werden.
 
