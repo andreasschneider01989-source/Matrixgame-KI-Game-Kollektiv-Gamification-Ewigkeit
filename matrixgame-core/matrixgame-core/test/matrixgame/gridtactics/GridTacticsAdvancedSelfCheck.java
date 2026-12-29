@@ -27,7 +27,8 @@ public final class GridTacticsAdvancedSelfCheck {
         state = game.addUnit(state, 0, new GridTacticsGame.Position(2, 2), skirmisher);
         state = game.addUnit(state, 1, new GridTacticsGame.Position(4, 2),
                 new GridTacticsGame.UnitSpec("Dummy", 8, 0, 0, 0, false));
-        state = game.addUnit(state, 0, new GridTacticsGame.Position(1, 4), soldier());
+        state = game.addUnit(state, 0, new GridTacticsGame.Position(1, 4),
+                new GridTacticsGame.UnitSpec("Support", 7, 2, 1, 1, false));
 
         GridTacticsGame.Action move = game.legalActions(state).stream()
                 .filter(a -> a.type() == GridTacticsGame.ActionType.MOVE
