@@ -263,3 +263,126 @@ A privacy-preserving `RecoveryTrace` may capture: trigger; observed state; hypot
 Measure time-to-recovery, number of steps, recurrence rate, user-reported frustration change and whether recovery required any destructive action. Test first with synthetic browser/search-provider reset scenarios. Do not claim population-level or humanity-wide improvement until independently measured.
 
 **Status:** proposed design addition for review; not yet implemented as a software feature or validated intervention.
+
+
+## 14. Integrated health, substance-use support, toxicology and social resilience
+
+**Status:** PROPOSED design framework for review. This section does not provide diagnosis, treatment instructions or a validated health score. It does not claim that a runtime service or clinical intervention has been deployed.
+
+### 14.1 Core principle — one person, connected domains, no single score
+
+Mental health, brain health, substance use, physical health and social conditions interact. They should be coordinated where useful, but they are not interchangeable and must not be collapsed into one hidden cause or one leaderboard number.
+
+The WHO's 2024 integrated operational framework explicitly connects mental health, brain health and substance use with physical health, well-being and public health. It organizes action across governance, care services, prevention/promotion, and health information and research. The Matrixgame can use that as a systems-design reference, not as evidence that an individual has a particular condition.
+
+Use a connected, multi-domain model:
+
+1. **Physical and neurological health:** symptoms, functioning, sleep, medication questions and clinician-assessed outcomes — each with its own source and limitations.
+2. **Substance use and recovery support:** substance-specific risk, context, prevention, harm reduction, treatment access, continuity, relapse support and personally chosen goals.
+3. **Environmental and toxicological exposure:** identity and chemical form, dose/concentration, route, timing, duration, measured biomarker and actual outcome studied; reuse the existing ExposureRecord proposal in section 12.
+4. **Psychological wellbeing and coping:** self-described distress, attention, motivation, emotional regulation and chosen coping practices. Self-report is not a diagnosis or a measure of a hidden mental force.
+5. **Social health and living conditions:** connection, belonging, safety, housing, financial and service barriers, family/community support, discrimination and access to care.
+6. **Collective and institutional conditions:** service availability, trust, public information quality, stigma, social norms and the ability of institutions to learn from errors.
+
+Keep the domains linked but separately interpretable. A person is not a diagnosis, a substance-use history, a toxicology result, a mood label or a score.
+
+### 14.2 Evidence firewall — distinguish exposure, association and cause
+
+For every health-related claim, preserve the chain:
+
+`Source / observation → defined exposure or context → measurement → proposed mechanism → outcome actually measured → uncertainty / alternatives`
+
+Questions to ask before accepting a causal statement:
+
+- What exactly was measured, in whom, when and using which method?
+- Is the claim about a substance, a dose, a route, a duration, a biomarker, a symptom, a diagnosis or a population-level association?
+- Are confounders, co-exposures, medication interactions, selection effects and reverse causation addressed?
+- Does independent evidence support the finding, and is there meaningful counter-evidence?
+- Is the conclusion limited to the population and outcome actually studied?
+
+Do not infer poisoning, neurological injury, addiction, psychosis or another diagnosis from a general article, a product name, an unusual phrase, a spiritual belief or a single self-report. Association does not by itself establish causation. A measured environmental concentration does not automatically establish an individual's internal dose or clinical harm.
+
+Continue using the repository's existing evidence labels and provenance contracts: source report, independently corroborated claim, interpretation, model, hypothesis, open question, speculation and fiction. Do not create a parallel evidence taxonomy without a schema review.
+
+### 14.3 Non-stigmatizing substance-use support
+
+Use a public-health and person-centred framing. Substance use, risky use, dependence, recovery and abstinence are not moral categories. Avoid demonizing people, groups, medications or substances with blanket labels. Describe the substance and the specific risk; distinguish acute toxicity, longer-term effects, dependence, withdrawal, interactions and social consequences.
+
+A support pathway should be user-directed and consent-based:
+
+1. **Clarify the need:** information, prevention, reducing immediate harm, stopping or reducing use, maintaining recovery, help after a lapse, supporting another person, or discussing a possible exposure.
+2. **Check urgency:** an apparent overdose, severe poisoning or other life-threatening medical emergency requires emergency services, not an AI conversation. In Germany, call 112 for an immediate medical emergency. For a suspected poisoning without clear immediate life threat, use the appropriate regional poison information centre; the BfR maintains the official directory.
+3. **Offer human support options:** qualified addiction counselling, medical assessment, peer support, psychosocial help and, where appropriate, evidence-based treatment. Present options without coercion or shame.
+4. **Support continuity:** with permission, help prepare questions, summarize a person's own notes, find the next service contact, plan a reminder or make a simple follow-up checklist.
+5. **Respect the person's goal:** recovery, abstinence, safer behaviour, stabilization and re-engagement are different goals. Do not assign penalties for lapses or missed check-ins.
+
+Harm reduction is a legitimate health and social response, alongside prevention, treatment, rehabilitation and social reintegration. It does not require endorsing or encouraging drug use. It aims to reduce avoidable harm and keep routes to care open.
+
+### 14.4 Mental strength, reflection and collective consciousness
+
+The Matrixgame may include reflection, values clarification, learning, attention practices, emotional regulation, peer support and other user-chosen coping strategies. Describe their purpose modestly: they may help a person organize thoughts or practise a skill; they do not prove a measurable spiritual force, control external events, replace treatment or establish a hidden diagnosis.
+
+Hawkins-inspired scales and similar spiritual maps remain optional metaphors only. Do not score, diagnose, rank or determine a person's worth with them.
+
+“Collective consciousness” may be retained as a creative metaphor or a research hypothesis. For empirical work, translate it into observable constructs — for example, shared knowledge, social norms, network diffusion, trust, cooperation, participation or group decision quality — and define a measurement method. Do not use it as an established causal explanation for illness, technology failures, wars or individual events.
+
+### 14.5 AI role — support the pathway, never become the clinician
+
+AI can help with:
+- explaining public information in accessible language and identifying the source/date;
+- separating observations, interpretations, models and open hypotheses;
+- preparing appointment questions and summarizing user-provided notes;
+- finding official services and translating service information;
+- creating consent-based reminders, checklists and user-controlled learning quests;
+- helping professionals or service designers review workflows, accessibility and aggregate service gaps.
+
+AI must not independently diagnose, prescribe, set or change medication doses, direct detoxification, recommend chelation, infer a person's clinical state from conversational style, or decide whether someone deserves care. A digital tool must not become a gatekeeper to human support.
+
+The WHO's guidance on large multimodal models for health emphasizes governance and risk management. WHO's evidence page on digitally delivered interventions for adults using drugs says such interventions may be considered only as a conditional recommendation with very-low-certainty evidence; they must not replace other interventions and require informed consent, safety, confidentiality, privacy and security. This is a reason for careful evaluation, not a blanket claim that an AI chatbot is effective treatment.
+
+### 14.6 Privacy, consent and non-punitive design
+
+- Personal health, medication, substance-use and exposure data are private by default and must not enter public ResearchSignals, public fixtures, training data or community dashboards without a separate, explicit and revocable consent process.
+- Public tests use synthetic data only. Do not publish identifiable timelines, diagnoses, locations, family details or private chat excerpts.
+- Minimize collection. Explain purpose, retention, access, export and deletion in plain language.
+- The person can skip, pause, correct, export or delete optional self-tracking without losing access to unrelated features.
+- No public recovery leaderboard, moral score, shame prompt, streak penalty, coercive nudge or ranking by “consciousness”.
+- Human review is required for consequential health-related decisions and for changes to source claims or system policy.
+
+### 14.7 Evaluation — measure system quality, not human worth
+
+Evaluate service and workflow quality rather than assigning a single wellbeing score to people. Candidate measures include:
+- time to reach an appropriate human service;
+- continuity of support and successful hand-offs, where consented and safely aggregated;
+- accessibility, comprehension and user-reported usefulness;
+- preventable adverse events and whether urgent cases were routed correctly;
+- source traceability, correction time and rate of unsupported causal claims;
+- privacy incidents, consent withdrawal handling and unwanted disclosure;
+- whether a user-selected goal was supported without coercion.
+
+Any claimed improvement needs a defined population, baseline, comparison, outcome, measurement period, uncertainty and independent review. A single anecdote or model-generated summary is a design input, not proof of effectiveness.
+
+### 14.8 Matrixgame integration and implementation order
+
+Reuse rather than duplicate:
+- `ResearchSignal` for source capture, evidence state and routing;
+- Knowledge Node / Evidence contracts for claims, provenance and revisions;
+- `ExposureRecord` as the existing toxicology record proposal;
+- `RecoveryTrace` from section 13 for technical repair and de-escalation traces, not as a medical record;
+- existing Quest Router, privacy controls, human review and EventJournal contracts.
+
+Treat any future health-specific record as a private, optional adapter over the existing architecture. Do not create a second health database before data fields, permissions, retention, clinical review and export/deletion behaviour have been specified.
+
+**Implementation sequence:** (1) source and schema audit; (2) synthetic test cases for exposure, substance-related support routing, misinformation and stigma; (3) privacy and consent review; (4) human-factors review with qualified service professionals and people with lived experience; (5) usability and safety testing; (6) only then consider a small opt-in prototype. No automatic clinical action or population-level claim is in scope.
+
+**Success criterion:** the system makes reliable information, human support and reversible next steps easier to reach, while reducing stigma, false certainty, privacy risk and avoidable friction.
+
+### References
+
+- [WHO (2024) — Integrated operational framework for mental health, brain health and substance use](https://www.who.int/publications/i/item/9789240100336)
+- [EUDA — Action framework for health and social responses to drug problems](https://www.euda.europa.eu/publications/mini-guides/action-framework-for-developing-and-implementing-health-and-social-responses-to-drug-problems_en)
+- [EUDA (2025) — Harm reduction equipment and health protection](https://www.euda.europa.eu/news/2025/new-euda-miniguide-underscores-vital-role-harm-reduction-equipment-protecting-health-people-who-use-drugs_fo)
+- [WHO (2025) — Ethics and governance of AI for health: large multimodal models](https://www.who.int/publications/i/item/9789240084759)
+- [WHO — Digitally delivered interventions for adults using drugs or with drug use disorders](https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme/evidence-centre/drug-use-disorders/digitally-delivered-interventions-for-adults-using-drugs-or-with-drug-use-disorders)
+- [BIÖG — Beratungsangebote Sucht](https://www.bioeg.de/service/beratungsangebote/sucht/)
+- [BfR — Giftinformationszentren in Deutschland](https://www.bfr.bund.de/chemikaliensicherheit/nationales-produktregister/giftinformationszentren/)
