@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "project": "Matrixgame Infinity Canvas",
+  "version": "0.5.0",
+  "baseline_version": "0.4.9",
+  "date": "2026-12-29",
+  "status": "IMPLEMENTATION_PROTOTYPE_REVIEW_PENDING",
+  "controls": {
+    "wasd": "Direct steering for the first selected unit owned by the player.",
+    "arrows": "Pan viewport camera.",
+    "mouse_wheel": "Cursor-centred zoom.",
+    "middle_mouse_drag": "Pan viewport camera.",
+    "space_plus_left_drag": "Pan viewport camera.",
+    "left_click": "Select one unit or building.",
+    "left_drag": "Rectangle select units.",
+    "shift_left_click_or_drag": "Add to current selection.",
+    "right_click": "Move selected own units or attack target; place building in build mode.",
+    "f": "Focus camera on first selected unit.",
+    "t": "Toggle camera follow.",
+    "p": "Pause or resume.",
+    "num_1_to_4": "Select Farm, Barracks, Labor, or Tower build mode.",
+    "escape": "Cancel build mode."
+  },
+  "physics_contract": [
+    "Manual input overrides only the desired velocity.",
+    "Existing acceleration and damping remain active.",
+    "Existing movement speed and world boundary constraints remain active.",
+    "Existing energy costs remain active.",
+    "Diagonal input is normalized."
+  ],
+  "verification": {
+    "self_tests_added": [
+      "manual input vector is normalized",
+      "zero input releases steering",
+      "non-finite input is rejected",
+      "manual steering moves a unit through the simulation integrator"
+    ],
+    "github_actions": "PENDING"
+  },
+  "boundaries": [
+    "No new physics law is claimed.",
+    "No network access or personal data collection is added.",
+    "Boulder-Dash grid rules remain separate from continuous RTS movement.",
+    "Multi-unit direct formation control is not implemented.",
+    "Spatial hashing and bounded action-space logic remain future quests."
+  ]
+}
