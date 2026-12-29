@@ -121,6 +121,15 @@ public final class GridTacticsSelfCheck {
                 && a.unitId().equals("U003") && a.targetUnitId().equals("U004")),
                 "Optional line-of-sight rule respects blocking terrain");
 
+        GridTacticsGame.State immobilized = game.emptyState(rules);
+        GridTacticsGame.UnitSpec immobileKing = new GridTacticsGame.UnitSpec("König", 10, 0, 0, 0, true);
+        immobilized = game.addUnit(immobilized, 0, new GridTacticsGame.Position(0, 0), immobileKing);
+        immobilized = game.addUnit(immobilized, 1, new GridTacticsGame.Position(7, 7), immobileKing);
+        List<GridTacticsGame.Action> passOnly = game.legalActions(immobilized);
+        GridTacticsGame.State afterPass = game.apply(immobilized, passOnly.get(0));
+        check(passOnly.size() == 1 && passOnly.get(0).type() == GridTacticsGame.ActionType.PASS
+                && afterPass.currentPlayer() == 1, "A team with no legal action may pass and hand over the turn");
+
         System.out.println("GridTacticsSelfCheck: " + passed + "/" + passed + " checks passed.");
     }
 }
