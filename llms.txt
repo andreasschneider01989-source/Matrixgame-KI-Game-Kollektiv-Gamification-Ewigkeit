@@ -14,6 +14,7 @@ This repository is a changing collection of prototypes, proposals, research note
 - [Knowledge Node and Evidence Schema](docs/KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md): structured claim and evidence model.
 - [Collective Improvement Network](docs/COLLECTIVE_IMPROVEMENT_NETWORK.md): collaboration vision and roadmap.
 - [Learning Quests](docs/LEARNING_QUESTS_AND_GAMIFICATION.md): proposed learning mechanics.
+- [AI-Game Java Training Register](docs/AI_GAME_TRAINING_LEDGER.md): pseudonymous per-game scores, session JSONL, schema, and didactic feedback loop.
 - [Game protocol](matrixgame-protocol/README.md): local prototype and deployment cautions.
 
 ## Selected artifacts
