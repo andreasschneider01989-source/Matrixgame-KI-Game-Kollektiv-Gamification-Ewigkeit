@@ -17,7 +17,7 @@ Voraussetzung ist ein JDK 21 oder neuer. Der Start kompiliert die Quellen im Mat
 3. Vorhandene Units anklicken, ihre Werte ändern und „Unit-Werte übernehmen“ wählen. Im Editor lassen sich Units auch per Auswahl und Klick auf ein leeres Feld versetzen.
 4. „Blockfeld setzen/entfernen“ aktiviert die Terrain-Bearbeitung. Blockfelder beeinflussen Laufwege und können optional auch die Sichtlinie für Angriffe sperren.
 5. „Spiel starten“ beendet die Bearbeitung. Team Blau wird vom Menschen gespielt; Team Rot kann über „Minimax-Gegner“ gesteuert werden.
-6. Zum Bewegen eigene Unit wählen und ein grün markiertes Feld anklicken. Zum Angreifen eigene Unit wählen und anschließend eine gegnerische Unit anklicken.
+6. Zum Bewegen eigene Unit wählen und ein grün markiertes Feld anklicken. Zum Angreifen eigene Unit wählen und anschließend eine gegnerische Unit anklicken. Wenn keine legale Aktion möglich ist, wird die Schaltfläche „Passen“ freigeschaltet.
 
 ## Regeln v0.1
 
