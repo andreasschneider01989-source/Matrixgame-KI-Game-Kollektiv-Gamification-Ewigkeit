@@ -1,6 +1,6 @@
 # Matrixgame discovery cycle
 
-- Generated: `2026-12-28T18:59:58+00:00`
+- Generated: `2026-12-29T19:59:39+00:00`
 - Repository: `andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit`
 - Candidate quests: **111**
 - Research leads: **25**
@@ -554,8 +554,8 @@
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
 
-### `github-issue-58` — Collective AI & Human Contributions — Improvement Protocol Pilot
-- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/58
+### `github-issue-327` — \[Knowledge Preservation / Quest\] Rusty Memories — evidence-aware memory vault and toxicology guardian
+- Source: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/327
 - Evidence: E1; readiness: `needs_review`
 - Acceptance test: needs a measurable definition
 - Timebox and completion probability: **not estimated**
@@ -676,26 +676,26 @@
 
 ## Research leads
 
+- [Error Suppression by Frequency Separation in Perturbative Quantum Simulation](https://arxiv.org) — Kaiyi Guo, Qi Zhao; query `inverse_square_physics`; E1 lead
+- [Internet of Artifacts: An Artifact-Centric Paradigm for Networked Autonomous AI Systems](https://arxiv.org) — Raoul Raftopoulos, Giacomo Morabito; query `cooperative_multi_agent_systems`; E1 lead
+- [Where Should This Agent Go? Path-Directed Testing for LLM Agent Execution](https://arxiv.org) — Jincheng Wang, Min Zheng; query `compiler_and_language_models`; E1 lead
+- [Grant Once, Revoke Everywhere: Cross-Application AI Agent Authorization via On-Chain Credentials](https://arxiv.org) — Ko Fujimura; query `cooperative_multi_agent_systems`; E1 lead
+- [D$^2$Guide: Completion-Aware Agent-Relative Guidance for Cooperative Multi-Robot Search for Multiple Directional Transmitters](https://arxiv.org) — Lyuzhou Ye, Thanh Dat Le, Heng Fan, Yan Huang; query `cooperative_multi_agent_systems`; E1 lead
+- [Charge response and the choice of learning variables in half-filled Hubbard chains](https://arxiv.org) — Victor Zhang; query `inverse_square_physics`; E1 lead
+- [ArchLean: Formally Verified Multi-Resolution Simulation and Auditing for Pre-RTL Computer Architecture](https://arxiv.org) — Zekai Chen, Zhonghao Chen, Taixin Li, Xueqing Li, Huazhong Yang; query `compiler_and_language_models`; E1 lead
+- [Collective Measurement Size in Multiparameter Quantum Sensing](https://arxiv.org) — Tariq Aziz, Augusto Smerzi, Dong Wang; query `inverse_square_physics`; E1 lead
+- [The Newtonian mean-field limit with independent initial data](https://arxiv.org) — Zhen He, Zhiwu Lin; query `inverse_square_physics`; E1 lead
+- [Exact Tension Bounds and the Non-Existence of Regular Coleman--de Luccia Bounces in a Quartic AdS$\_4$ Scalar Model](https://arxiv.org) — M. Naghdi; query `inverse_square_physics`; E1 lead
+- [WIDE: In-Cache Decompression for High-Bandwidth Weight Delivery in LLM Decoding](https://arxiv.org) — Yufei Liu; query `compiler_and_language_models`; E1 lead
+- [Cost or Coverage: Agent Orchestration under Access Scopes](https://arxiv.org) — Ziruo Zhao, Zining Zhu; query `compiler_and_language_models`; E1 lead
+- [Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance](https://arxiv.org) — Jianxing Liu, Wan Huang, Siqi Meng, Yilin Xiao, Yu Liu, Lihong Wang, Xixi Rao, Xiangkun Wang; query `software_project_planning`; E1 lead
+- [BinVulGen: Automatic Generation of Vulnerability Datasets by Certified Injection of Defects Using LLMs](https://arxiv.org) — Sima Arasteh, Pegah Jandaghi, Aaron Portnoy, Mukund Raghothaman, Christophe Hauser; query `compiler_and_language_models`; E1 lead
+- [Where Rewards Lie](https://arxiv.org) — Samridh Aggarwal; query `cooperative_multi_agent_systems`; E1 lead
+- [Security of Subagent Delegation in Coding Agents: Risk Depends on the Model and the Attack](https://arxiv.org) — Veysel Alevcan, Nuno Mateus-Coelho, Luís Miguel Campos; query `software_project_planning`; E1 lead
 - [Strategic UAV Traffic Management For Inter-Operator Systems](https://arxiv.org) — Yan-Wei Chen, Li-Hsing Yen, K. I. Wong; query `cooperative_multi_agent_systems`; E1 lead
-- [Approximate Sampling Hardness of Ising Spin Dynamics at Polynomially Short Times](https://arxiv.org) — Minhyeok Kang, Joonsuk Huh; query `inverse_square_physics`; E1 lead
-- [DeRTL: Decoupling Design Reasoning from Implementation for Agentic RTL Generation](https://arxiv.org) — Yan Tan, Xiangchen Meng, Zijun Jiang, Yangdi Lyu; query `compiler_and_language_models`; E1 lead
-- [eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs](https://arxiv.org) — Runjing Song, Mengxiao Liu, Jiapeng Tang, Junfeng Bao, Bohao Xing, Ping Wu, Yueping Wang, Mingliang Ji; query `compiler_and_language_models`; E1 lead
-- [Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory](https://arxiv.org) — Cheng Liu, Xingyu Li, Xiaolei Liu; query `compiler_and_language_models`; E1 lead
-- [A Survey on Knowledge Distillation of Vision-Language Models](https://arxiv.org) — Hoang Tran Vuong, Dat Dao, Pham Khanh Chi, Minh-Phuc Truong, Quyen Tran, Linh Ngo Van, Thien Huu Nguyen, Thanh-Toan Do; query `compiler_and_language_models`; E1 lead
-- [Scale-Invariant Geodesic Design of Adiabatic Dielectric Waveguide Edge Couplers](https://arxiv.org) — Wenfeng Wang, Haoyang Fu, Xinyu Tan, Jiang Zhao, Kuang Peng, Jun Zhang; query `inverse_square_physics`; E1 lead
-- [Gap-Agnostic Ground-State Preparation via Quantum Bandits](https://arxiv.org) — Mohsen Heidari, Mehrdad Moharrami, Alireza Tavakoli, Qin Zhang; query `inverse_square_physics`; E1 lead
-- [Estimating Vadose-Zone Porosity and Volumetric Water Content Using Implicit Joint Full Waveform Inversion of Seismic and GPR Data](https://arxiv.org) — Lei Liu, Chao Song, Hang Geng, Jing Li, Cai Liu; query `inverse_square_physics`; E1 lead
 - [CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data](https://arxiv.org) — Yuyang Sun, Tianjie Ju, Xiaotian Wang, Hao Fei; query `software_project_planning`; E1 lead
-- [Photon-correlation nanoscopy with multicore fibre bundles](https://arxiv.org) — Ayo Fadahunsi, Oliver Kirkpatrick, Qiang Sun, Shuo Li, Bill Moran, Allison N. Kealy, Andrew D. Greentree; query `inverse_square_physics`; E1 lead
 - [CAMSPER: a governed agentic AI platform for data-intensive science](https://arxiv.org) — A. Molaeinezhad, M. Riello, N. A. Walton, R. Daniels, F. De Angeli, E. A. González-Solares, D. Bressan, G. D'Ago; query `software_project_planning`; E1 lead
-- [From Audio to Editable Code: Bi-Level Neuro-Symbolic Synthesis of Audio DSP Programs](https://arxiv.org) — Zhengyang Ma; query `compiler_and_language_models`; E1 lead
 - [WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model](https://arxiv.org) — Guangyang Wu, Zhibin Qin, Wenting Luan, Xiufeng Song, Wenzhen Li, Xinchao Wang, Yongbin Zheng, Xiaohong Liu; query `software_project_planning`; E1 lead
-- [Social Lens: Simulating and Benchmarking the Social Behavior of Language Models in Social Deduction Games](https://arxiv.org) — Rishabh Patil, Nitesh Sarode, Pritish Uplavikar, Shubham Chakrawar; query `cooperative_multi_agent_systems`; E1 lead
-- [Multi-Domain Scenario Specification and Simulation](https://arxiv.org) — Mihaela-Larisa Clement, Ezio Bartocci, Michele Chiari, Alessio Gambi, Cristinel Mateis, Dejan Nickovic, Benjamin Rainer; query `cooperative_multi_agent_systems`; E1 lead
-- [Quiet Multi-Agent Systems via Predictive World Modeling and Selective Communications](https://arxiv.org) — Anthony Goeckner, Justin Yao Liu, Zhian Ruan, Alessandro Pinto, Qi Zhu; query `cooperative_multi_agent_systems`; E1 lead
-- [MARVEL: Safe and Resilient Multi-Agent Reinforcement Learning under Actuator-Side Attacks](https://arxiv.org) — Keshawn Smith, Mohamadamin Rajabinezhad, Shan Zuo; query `cooperative_multi_agent_systems`; E1 lead
-- [Phase-specific evaluation of Virtual Preparation and Commissioning - Two industrial cases](https://arxiv.org) — Anton Albo, Martin Fabian; query `software_project_planning`; E1 lead
-- [Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design](https://arxiv.org) — Ruirong Huang, Zhe Ou, Jienan Chen, Zihan Wang, Renjie Zhao; query `software_project_planning`; E1 lead
 - [Language Learning through Immersive Multi-User Gamification](https://arxiv.org) — Rosalina Ribeiro Silva, Zichen Feng, Rikard Olajos, Tim Rolff; query `gamified_learning_and_training`; E1 lead
 - [WIP: DBWorkout: A Gamified SQL Practice Platform to Support Formative Learning in Database Courses](https://arxiv.org) — Sehrish Basir Nizamani, Deepika Devaraj, Tien Nguyen, Khyati Goyal, Saad Nizamani, Sally Hamouda, Jaren Goldberg; query `gamified_learning_and_training`; E1 lead
 - [From Early Participation to Later Completion: Evidence from a Large-Scale Self-Paced Learning Programme](https://arxiv.org) — Sakshi Sharma, Pavani Ayinampudi, Aditya B. M. V., Jinal Gupta, Prakash Hegade, Rohit Sharma, Meenakshi V, S. R. S. Iyengar; query `gamified_learning_and_training`; E1 lead
@@ -706,7 +706,7 @@
 
 - [matrixgame-core/PRODUCTION_LOOP.md](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/PRODUCTION_LOOP.md) — 0 linked sources; SHA-256 `ee24723b5f95`
 - [matrixgame-core/RESEARCH_LINKING.md](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/RESEARCH_LINKING.md) — 9 linked sources; SHA-256 `16bde1c78586`
-- [matrixgame-core/matrixgame-core/docs/ROADMAP.md](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/matrixgame-core/docs/ROADMAP.md) — 1 linked sources; SHA-256 `9cccab9d7896`
+- [matrixgame-core/matrixgame-core/docs/ROADMAP.md](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/matrixgame-core/docs/ROADMAP.md) — 1 linked sources; SHA-256 `e8e56d09cf89`
 - [matrixgame-core/matrixgame-core/docs/PROJECT_PLANNER.md](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/matrixgame-core/docs/PROJECT_PLANNER.md) — 0 linked sources; SHA-256 `326784e159e7`
 - [matrixgame-core/matrixgame-core/docs/PHYSICS_QUESTS.md](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/matrixgame-core/docs/PHYSICS_QUESTS.md) — 4 linked sources; SHA-256 `a8dd9608f9c0`
 - [matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/matrixgame-core/infinity-canvas/0.4.9/RESEARCH_CONTEXT.json) — 0 linked sources; SHA-256 `406b327a5af5`
