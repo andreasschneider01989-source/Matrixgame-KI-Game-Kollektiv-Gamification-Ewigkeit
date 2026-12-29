@@ -1,0 +1,34 @@
+name: Matrixgame Training Run Aggregate Validation
+
+on:
+  push:
+    paths:
+      - "data/highscores/**"
+      - "matrixgame-protocol/training-run-aggregate.schema.json"
+      - "scripts/validate_training_run_aggregate.py"
+      - "scripts/test_training_run_aggregate.py"
+      - ".github/workflows/training-run-aggregate-validation.yml"
+  pull_request:
+    paths:
+      - "data/highscores/**"
+      - "matrixgame-protocol/training-run-aggregate.schema.json"
+      - "scripts/validate_training_run_aggregate.py"
+      - "scripts/test_training_run_aggregate.py"
+      - ".github/workflows/training-run-aggregate-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-aggregate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run aggregate contract tests
+        run: python -m unittest discover -s scripts -p "test_training_run_aggregate.py" -v
+      - name: Validate published aggregate
+        run: python scripts/validate_training_run_aggregate.py
