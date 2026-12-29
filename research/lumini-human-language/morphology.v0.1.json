@@ -1,0 +1,133 @@
+{
+  "schema_version": "matrixgame.lumini.morphology/0.1.0",
+  "status": "PROPOSED_EXPERIMENTAL_NOT_CANONICAL",
+  "design_goal": "Transparent, reversible, low-ambiguity word formation for a small shared learning language.",
+  "orthography": {
+    "case": "case-insensitive input; canonical display capitalizes roots",
+    "morpheme_boundary": "hyphen is mandatory in v0.1 teaching notation",
+    "compound_boundary": "tilde is reserved; not active in v0.1"
+  },
+  "derivational_endings": [
+    {
+      "id": "lumini.suffix.noun",
+      "form": "-a",
+      "category": "NOUN",
+      "meaning_de": "Konzept / Ding / Entität",
+      "meaning_en": "concept / thing / entity",
+      "examples": [
+        "Mi-a",
+        "Ke-a",
+        "Ve-a"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "lumini.suffix.adjective",
+      "form": "-e",
+      "category": "ADJECTIVE",
+      "meaning_de": "Eigenschaft / Zustand",
+      "meaning_en": "quality / state",
+      "examples": [
+        "Na-e",
+        "Ke-e"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "lumini.suffix.verb",
+      "form": "-o",
+      "category": "VERB",
+      "meaning_de": "Handlung / Vorgang",
+      "meaning_en": "action / process",
+      "examples": [
+        "Na-o",
+        "Ta-o",
+        "Mi-o"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "lumini.suffix.adverb",
+      "form": "-i",
+      "category": "ADVERB",
+      "meaning_de": "Art und Weise",
+      "meaning_en": "manner / how an action occurs",
+      "examples": [
+        "Na-i"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "lumini.suffix.agent",
+      "form": "-u",
+      "category": "AGENT_NOUN",
+      "meaning_de": "Akteur / Träger einer Funktion",
+      "meaning_en": "agent / bearer of a function",
+      "examples": [
+        "So-u",
+        "Ta-u"
+      ],
+      "status": "PROPOSED"
+    }
+  ],
+  "inflectional_endings": [
+    {
+      "id": "lumini.inflection.plural",
+      "form": "-s",
+      "applies_to": [
+        "NOUN",
+        "AGENT_NOUN"
+      ],
+      "meaning": "plural",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "lumini.inflection.past",
+      "form": "-t",
+      "applies_to": [
+        "VERB"
+      ],
+      "meaning": "past",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "lumini.inflection.future",
+      "form": "-n",
+      "applies_to": [
+        "VERB"
+      ],
+      "meaning": "future",
+      "status": "PROPOSED"
+    }
+  ],
+  "particles": [
+    {
+      "id": "lumini.particle.negation",
+      "form": "no",
+      "position": "immediately_before_verb",
+      "meaning": "negation",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "lumini.particle.question",
+      "form": "ka",
+      "position": "clause_initial",
+      "meaning": "yes_no_question",
+      "status": "PROPOSED"
+    }
+  ],
+  "zero_marking": {
+    "present_tense": "unmarked",
+    "singular": "unmarked",
+    "person_agreement": "not_encoded_in_v0.1",
+    "grammatical_gender": "not_encoded_in_v0.1",
+    "case": "not_encoded_in_v0.1"
+  },
+  "morpheme_order": "ROOT-DERIVATIONAL_ENDING-INFLECTIONAL_ENDING",
+  "notes": [
+    "Derivational endings create a lexical category; inflectional endings add number or tense.",
+    "Only explicitly listed root/category combinations are accepted by the v0.1 teaching prototype.",
+    "The ending system is a proposal to test, not a historically established LUMINI rule.",
+    "No rule is promoted to canonical solely because an AI generated it or because it has a high XP score."
+  ]
+}

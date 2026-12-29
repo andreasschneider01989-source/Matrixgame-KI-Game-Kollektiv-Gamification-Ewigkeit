@@ -1,0 +1,98 @@
+{
+  "schema_version": "matrixgame.lumini.quest-rules/0.1.0",
+  "status": "PROPOSED_GAMIFICATION_RULES",
+  "principle": "XP rewards demonstrated learning steps and contribution quality; XP never determines epistemic truth, human worth, health, or real-world authority.",
+  "xp": {
+    "correct_recall": 10,
+    "correct_transfer": 15,
+    "explanation_in_own_words": 5,
+    "source_or_rule_provenance_added": 10,
+    "independent_review_completed": 15,
+    "counterexample_or_bug_found_and_documented": 10,
+    "verified_fix_or_regression_test": 15,
+    "hint_use_penalty": 0,
+    "incorrect_answer_penalty": 0,
+    "review_after_error_reward": 5
+  },
+  "maturity_gates": [
+    {
+      "id": "G0",
+      "label": "idea captured",
+      "requires": "source or author is identified; status PROPOSED"
+    },
+    {
+      "id": "G1",
+      "label": "internally consistent",
+      "requires": "examples, counterexamples and collision checks"
+    },
+    {
+      "id": "G2",
+      "label": "tests pass",
+      "requires": "automated tests for lexical lookup, morphology and parser output"
+    },
+    {
+      "id": "G3",
+      "label": "human review",
+      "requires": "at least one independent contributor review with source references"
+    },
+    {
+      "id": "G4",
+      "label": "field validated",
+      "requires": "human comprehension/translation trials with recorded sample and scope"
+    }
+  ],
+  "change_effort": [
+    {
+      "id": "C0",
+      "label": "editorial",
+      "description": "spelling, formatting, non-semantic explanation"
+    },
+    {
+      "id": "C1",
+      "label": "lexicon",
+      "description": "add or revise a lexical entry without changing grammar"
+    },
+    {
+      "id": "C2",
+      "label": "morphology",
+      "description": "change affix form or category mapping"
+    },
+    {
+      "id": "C3",
+      "label": "syntax",
+      "description": "change word order or phrase construction rules"
+    },
+    {
+      "id": "C4",
+      "label": "compiler-or-contract",
+      "description": "change tokenization, AST, Model IR, IDs or external interoperability"
+    }
+  ],
+  "dependency_criticality": [
+    {
+      "id": "D0",
+      "label": "style-only"
+    },
+    {
+      "id": "D1",
+      "label": "lexical meaning"
+    },
+    {
+      "id": "D2",
+      "label": "grammar invariant"
+    },
+    {
+      "id": "D3",
+      "label": "cross-module interface"
+    },
+    {
+      "id": "D4",
+      "label": "safety, privacy or scientific-integrity boundary"
+    }
+  ],
+  "rules": [
+    "XP is nonpunitive and never changes claim_status, evidence_level or canonical maturity.",
+    "D4 changes require human review and may never be overridden by schedule or XP.",
+    "C2-C4 changes require migration notes, counterexamples, compatibility tests and an explicit version decision."
+  ]
+}

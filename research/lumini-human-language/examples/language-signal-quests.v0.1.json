@@ -1,0 +1,185 @@
+{
+  "schema_version": "matrixgame.language-signal-quests/0.1.0-proposal",
+  "status": "PROPOSED",
+  "rules": {
+    "correct_xp": 10,
+    "explanation_xp": 5,
+    "transfer_xp": 15,
+    "incorrect_answer_penalty": 0,
+    "hint_penalty": 0,
+    "stopping_penalty": 0
+  },
+  "quests": [
+    {
+      "id": "quest.langloop.scope",
+      "domain": "language-regression",
+      "level": 1,
+      "objective": "Keep LUMINI instructions from replacing ordinary-language grammar.",
+      "prompt_de": "Ordne die Aussage richtig ein: Eine LUMINI-Regel darf automatisch die deutsche Grammatik ersetzen.",
+      "prompt_en": "Classify this statement: A LUMINI rule may automatically replace German grammar.",
+      "task": "Reject the replacement and explain how a language-specific adapter and regression tests should work.",
+      "success_criteria": [
+        "LUMINI is optional and scoped",
+        "German baseline remains intact",
+        "changes require tests and review"
+      ],
+      "xp": 15,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    },
+    {
+      "id": "quest.langloop.roles",
+      "domain": "concept-frame",
+      "level": 1,
+      "objective": "Map the same semantic roles across four target languages.",
+      "prompt_de": "Ordne Subjekt, Prädikat und Objekt im Beispielsatz zu.",
+      "prompt_en": "Map subject, predicate and object in the example sentence.",
+      "task": "Use the relation-changes-structure phrase map and produce one shared ConceptFrame.",
+      "success_criteria": [
+        "subject=relation",
+        "predicate=change",
+        "object=structure",
+        "tense and polarity retained"
+      ],
+      "xp": 15,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    },
+    {
+      "id": "quest.ro.diacritics",
+      "domain": "romanian-orthography",
+      "level": 1,
+      "objective": "Preserve Romanian diacritics across file, database and display layers.",
+      "prompt_de": "Welche Zeichen dürfen in „învățare“, „relație“ und „structură“ nicht stillschweigend entfernt werden?",
+      "prompt_en": "Which characters must not be silently stripped from Romanian words such as “învățare”, “relație” and “structură”?",
+      "task": "Identify the diacritic letters and explain UTF-8 preservation.",
+      "success_criteria": [
+        "ă, â, î, ș, ț remain present",
+        "normalization is recorded",
+        "round-trip is tested"
+      ],
+      "xp": 10,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    },
+    {
+      "id": "quest.encoding.layers",
+      "domain": "encoding",
+      "level": 1,
+      "objective": "Separate code points, UTF-8 bytes, grapheme clusters and model tokens.",
+      "prompt_de": "Erkläre, warum ein sichtbares Zeichen, ein Unicode-Codepoint und ein Token nicht dasselbe sind.",
+      "prompt_en": "Explain why a displayed character, Unicode code point and model token are not the same thing.",
+      "task": "Use ASCII letter A and one Romanian diacritic as comparison cases.",
+      "success_criteria": [
+        "ASCII A is U+0041 and UTF-8 byte 0x41",
+        "Unicode code points are not visual glyphs",
+        "model tokenization is model-specific"
+      ],
+      "xp": 15,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    },
+    {
+      "id": "quest.morse.signal",
+      "domain": "signal-coding",
+      "level": 1,
+      "objective": "Distinguish Morse timing from phonetics and semantic meaning.",
+      "prompt_de": "Erkläre, was Morse kodiert und was Morse nicht direkt kodiert.",
+      "prompt_en": "Explain what Morse encodes and what it does not directly encode.",
+      "task": "Describe dot/dash signal elements and spacing as a character code; contrast with IPA.",
+      "success_criteria": [
+        "Morse is time-coded character encoding",
+        "IPA represents speech sounds",
+        "neither alone determines full sentence meaning"
+      ],
+      "xp": 10,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    },
+    {
+      "id": "quest.ipa.p",
+      "domain": "phonetics",
+      "level": 1,
+      "objective": "Describe a speech sound by articulatory features.",
+      "prompt_de": "Beschreibe [p] phonetisch anhand von Artikulationsort, Artikulationsart und Stimmhaftigkeit.",
+      "prompt_en": "Describe [p] using place, manner and voicing.",
+      "task": "Provide a precise phonetic description and identify it as a sound description rather than meaning.",
+      "success_criteria": [
+        "bilabial",
+        "plosive/stop",
+        "voiceless"
+      ],
+      "xp": 10,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    },
+    {
+      "id": "quest.pitch.formant",
+      "domain": "acoustics",
+      "level": 2,
+      "objective": "Distinguish F0 from formant frequencies.",
+      "prompt_de": "Worin unterscheiden sich Grundfrequenz F0 und Formantfrequenzen?",
+      "prompt_en": "How do fundamental frequency F0 and formant frequencies differ?",
+      "task": "Explain the distinction and list the units and measurement method.",
+      "success_criteria": [
+        "F0 is a periodicity/pitch estimate in Hz",
+        "formants describe resonant spectral structure in Hz",
+        "neither directly labels emotion"
+      ],
+      "xp": 15,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    },
+    {
+      "id": "quest.signal.interpretation",
+      "domain": "epistemics",
+      "level": 2,
+      "objective": "Keep observed signal separate from psychological interpretation.",
+      "prompt_de": "Ein Signal zeigt höhere Lautstärke und schnellere Sprache. Welche Schlussfolgerung ist zulässig?",
+      "prompt_en": "A signal shows higher amplitude and faster speech. What conclusion is justified?",
+      "task": "Record the observations, list confounders and leave emotional interpretation uncertain.",
+      "success_criteria": [
+        "features remain measurements",
+        "emotion is not inferred as fact",
+        "method and uncertainty are recorded"
+      ],
+      "xp": 15,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    },
+    {
+      "id": "quest.sql.foreign-key",
+      "domain": "relational-data",
+      "level": 2,
+      "objective": "Use normalized relations and referential integrity.",
+      "prompt_de": "Warum verweist ein LexicalSense über eine Fremdschlüsselbeziehung auf einen Concept-Datensatz?",
+      "prompt_en": "Why should a LexicalSense reference a Concept record through a foreign key?",
+      "task": "Explain stable IDs, translation candidates and how a broken reference is detected.",
+      "success_criteria": [
+        "sense and concept remain distinct",
+        "foreign key prevents dangling references",
+        "translation is sense-based, not string equality"
+      ],
+      "xp": 15,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    },
+    {
+      "id": "quest.neural.representation",
+      "domain": "neural-models",
+      "level": 3,
+      "objective": "Compare artificial model activations and biological measurements without equating them.",
+      "prompt_de": "Warum sind Layer-Aktivierungen eines LLM keine EEG-Messungen?",
+      "prompt_en": "Why are LLM layer activations not EEG measurements?",
+      "task": "Identify the different systems, units, measurement processes and interpretation limits.",
+      "success_criteria": [
+        "model activations are model-internal tensors",
+        "EEG measures biological electrical potentials",
+        "no direct one-to-one semantic or consciousness inference"
+      ],
+      "xp": 15,
+      "penalty_on_incorrect": 0,
+      "status": "PROPOSED"
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/lumini-lexicon-concept-entity-v0.2.schema.json",
+  "title": "LUMINI Lexicon, Concept and Entity Graph v0.2 (proposal)",
+  "type": "object",
+  "required": [
+    "version",
+    "lexical_entries",
+    "concepts",
+    "entities"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.2.0-proposal"
+    },
+    "lexical_entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lexicalEntry"
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/concept"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]+$"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "ref",
+        "source_type"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "primary",
+            "secondary",
+            "user_contribution",
+            "model_proposal",
+            "dataset"
+          ]
+        },
+        "licence": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "retrieved_on": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
+    "morpheme": {
+      "type": "object",
+      "required": [
+        "form",
+        "kind"
+      ],
+      "properties": {
+        "form": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "root",
+            "derivation",
+            "inflection",
+            "particle",
+            "allomorph"
+          ]
+        },
+        "morpheme_id": {
+          "$ref": "#/$defs/id"
+        },
+        "gloss": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sense": {
+      "type": "object",
+      "required": [
+        "sense_id",
+        "definition",
+        "concept_ref"
+      ],
+      "properties": {
+        "sense_id": {
+          "$ref": "#/$defs/id"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concept_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "usage_notes": {
+          "type": "string"
+        },
+        "translations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "language",
+              "lexical_entry_id",
+              "sense_id"
+            ],
+            "properties": {
+              "language": {
+                "$ref": "#/$defs/language"
+              },
+              "lexical_entry_id": {
+                "$ref": "#/$defs/id"
+              },
+              "sense_id": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "lexicalEntry": {
+      "type": "object",
+      "required": [
+        "lexical_entry_id",
+        "language",
+        "lemma",
+        "part_of_speech",
+        "senses"
+      ],
+      "properties": {
+        "lexical_entry_id": {
+          "$ref": "#/$defs/id"
+        },
+        "language": {
+          "$ref": "#/$defs/language"
+        },
+        "lemma": {
+          "type": "string",
+          "minLength": 1
+        },
+        "part_of_speech": {
+          "enum": [
+            "noun",
+            "verb",
+            "adjective",
+            "adverb",
+            "pronoun",
+            "particle",
+            "proper_noun",
+            "symbol",
+            "other"
+          ]
+        },
+        "morphemes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/morpheme"
+          }
+        },
+        "senses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sense"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "maturity": {
+          "enum": [
+            "PROPOSED",
+            "EXPERIMENTAL",
+            "REVIEWED",
+            "CANONICAL",
+            "DEPRECATED"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "attribute": {
+      "type": "object",
+      "required": [
+        "property_id",
+        "datatype",
+        "value_status"
+      ],
+      "properties": {
+        "property_id": {
+          "$ref": "#/$defs/id"
+        },
+        "datatype": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean",
+            "quantity",
+            "controlled_term",
+            "interval",
+            "vector",
+            "object"
+          ]
+        },
+        "value": {},
+        "unit": {
+          "type": "string"
+        },
+        "coordinate_frame": {
+          "type": "string"
+        },
+        "uncertainty": {},
+        "method": {
+          "type": "string"
+        },
+        "valid_time": {
+          "type": "string"
+        },
+        "value_status": {
+          "enum": [
+            "observed",
+            "measured",
+            "inferred",
+            "modelled",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "source_ref": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "predicate",
+        "target_id"
+      ],
+      "properties": {
+        "predicate": {
+          "enum": [
+            "subclass_of",
+            "subtaxon_of",
+            "instance_of",
+            "part_of",
+            "has_part",
+            "has_property",
+            "property_of",
+            "causes",
+            "contributes_to",
+            "interacts_with",
+            "measured_by",
+            "derived_from",
+            "supports",
+            "contradicts",
+            "similar_to",
+            "related_to",
+            "same_as"
+          ]
+        },
+        "target_id": {
+          "$ref": "#/$defs/id"
+        },
+        "qualifiers": {
+          "type": "object"
+        },
+        "evidence_status": {
+          "enum": [
+            "FACT",
+            "MODEL",
+            "HYPOTHESIS",
+            "OPEN",
+            "FICTION_GAME",
+            "PROJECT_DEFINITION"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "concept": {
+      "type": "object",
+      "required": [
+        "concept_id",
+        "definition",
+        "concept_type",
+        "epistemic_status",
+        "maturity"
+      ],
+      "properties": {
+        "concept_id": {
+          "$ref": "#/$defs/id"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concept_type": {
+          "enum": [
+            "entity_class",
+            "property",
+            "process",
+            "relation",
+            "mathematical_object",
+            "physical_quantity",
+            "taxon",
+            "material",
+            "language_concept",
+            "game_construct"
+          ]
+        },
+        "preferred_labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "parent_concepts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        },
+        "epistemic_status": {
+          "enum": [
+            "FACT",
+            "MODEL",
+            "HYPOTHESIS",
+            "OPEN",
+            "FICTION_GAME",
+            "PROJECT_DEFINITION"
+          ]
+        },
+        "maturity": {
+          "enum": [
+            "PROPOSED",
+            "EXPERIMENTAL",
+            "REVIEWED",
+            "CANONICAL",
+            "DEPRECATED"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "entity_id",
+        "concept_ref",
+        "labels"
+      ],
+      "properties": {
+        "entity_id": {
+          "$ref": "#/$defs/id"
+        },
+        "concept_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,646 @@
+{
+  "schema_version": "matrixgame.lumini.quest-bank/0.2.0",
+  "status": "PROPOSED_EXPERIMENTAL_CROSS_DOMAIN_AND_LANGUAGE_TRAINING",
+  "xp_policy": {
+    "correct_answer": 10,
+    "explain_in_own_words": 5,
+    "transfer_example": 15,
+    "hint_penalty": 0,
+    "incorrect_answer_penalty": 0
+  },
+  "languages": [
+    "de",
+    "en",
+    "la",
+    "lumini"
+  ],
+  "questions": [
+    {
+      "id": "lumini.v02.quest.lu-polysemy",
+      "level": 1,
+      "topic": "lexicon-senses",
+      "skill_tags": [
+        "lumini",
+        "semantics",
+        "de-en"
+      ],
+      "question": {
+        "de": "Warum braucht Lu in einem Wörterbuch eine ausgewählte Sinn-ID?",
+        "en": "Why does Lu need a selected sense ID in a dictionary?"
+      },
+      "choices": {
+        "de": [
+          "Weil Lu mindestens drei überlieferte Bedeutungen hat: Existenz, Licht und Information.",
+          "Weil Lu immer ein Verb ist.",
+          "Weil Lu nur im Plural vorkommt.",
+          "Weil jede Wurzel automatisch drei Silben hat."
+        ],
+        "en": [
+          "Because Lu has at least three legacy senses: existence, light and information.",
+          "Because Lu is always a verb.",
+          "Because Lu only occurs in the plural.",
+          "Because every root automatically has three syllables."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Vergleiche lu.existence, lu.light und lu.information.",
+        "en": "Compare lu.existence, lu.light and lu.information."
+      },
+      "explanation": {
+        "de": "Eine Wortform kann mehrere Bedeutungen haben. Die Sinn-ID hält Übersetzung und Kontext auseinander.",
+        "en": "A word form can have multiple meanings. A sense ID keeps translation and context distinct."
+      },
+      "xp_reward": 10,
+      "status": "EXPERIMENTAL"
+    },
+    {
+      "id": "lumini.v02.quest.morpheme-versus-token",
+      "level": 1,
+      "topic": "morphology-tokenization",
+      "skill_tags": [
+        "lumini",
+        "linguistics",
+        "computing"
+      ],
+      "question": {
+        "de": "Ist ein LLM-Token automatisch ein bedeutungstragendes Morphem?",
+        "en": "Is an LLM token automatically a meaningful morpheme?"
+      },
+      "choices": {
+        "de": [
+          "Nein. Modell-Tokenisierung ist modellabhängig und muss keine sprachliche Bedeutungseinheit abbilden.",
+          "Ja. Jedes Token ist eine Wortwurzel.",
+          "Ja. Jedes Token entspricht genau einer Silbe.",
+          "Nein. Morpheme kommen nur in Latein vor."
+        ],
+        "en": [
+          "No. Model tokenization is model-specific and need not align with meaningful linguistic units.",
+          "Yes. Every token is a word root.",
+          "Yes. Every token corresponds to exactly one syllable.",
+          "No. Morphemes occur only in Latin."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Ein Compiler-Lexer, ein Morphem und ein LLM-Tokenizer haben unterschiedliche Aufgaben.",
+        "en": "A compiler lexer, a morpheme and an LLM tokenizer have different roles."
+      },
+      "explanation": {
+        "de": "Morpheme sind sprachliche Bedeutungseinheiten. Modell-Tokens sind Einheiten eines konkreten Tokenizers.",
+        "en": "Morphemes are linguistic meaning units. Model tokens are units of a particular tokenizer."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.v02.quest.mia-derivation",
+      "level": 1,
+      "topic": "lumini-morphology",
+      "skill_tags": [
+        "lumini",
+        "morphology"
+      ],
+      "question": {
+        "de": "Was bedeutet die vorgeschlagene Form Mi-a in v0.1?",
+        "en": "What does the proposed form Mi-a mean in v0.1?"
+      },
+      "choices": {
+        "de": [
+          "Mi = Relation; -a = Nomenform: Relationsbegriff.",
+          "Mi = Licht; -a = Vergangenheit.",
+          "Mi = Veränderung; -a = Plural.",
+          "Mi = Ausgabe; -a = Adverb."
+        ],
+        "en": [
+          "Mi = relation; -a = noun form: a relation concept.",
+          "Mi = light; -a = past tense.",
+          "Mi = change; -a = plural.",
+          "Mi = output; -a = adverb."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Die Derivationsendung -a markiert in v0.1 ein Nomen.",
+        "en": "In v0.1 the derivational ending -a marks a noun."
+      },
+      "explanation": {
+        "de": "Mi ist die Projektwurzel für Relation/Verbindung; -a ist die vorgeschlagene Nomenendung.",
+        "en": "Mi is the project root for relation/connection; -a is the proposed noun ending."
+      },
+      "xp_reward": 10,
+      "status": "PROPOSED_RULE"
+    },
+    {
+      "id": "lumini.v02.quest.naot-past",
+      "level": 1,
+      "topic": "lumini-morphology",
+      "skill_tags": [
+        "lumini",
+        "tense",
+        "morphology"
+      ],
+      "question": {
+        "de": "Wie ist Na-o-t nach der v0.1-Regel zu zerlegen?",
+        "en": "How should Na-o-t be segmented under the v0.1 rule?"
+      },
+      "choices": {
+        "de": [
+          "Na = Veränderung/Fluss; -o = Verb; -t = Vergangenheit.",
+          "Na = Nomen; -o = Zukunft; -t = Plural.",
+          "Na = Wahrnehmung; -o = Adverb; -t = Frage.",
+          "Na = Struktur; -o = Agent; -t = Negation."
+        ],
+        "en": [
+          "Na = change/flow; -o = verb; -t = past tense.",
+          "Na = noun; -o = future; -t = plural.",
+          "Na = perception; -o = adverb; -t = question.",
+          "Na = structure; -o = agent; -t = negation."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Wortbildung und Flexion werden getrennt gelesen.",
+        "en": "Read derivation and inflection as separate layers."
+      },
+      "explanation": {
+        "de": "-o bildet in v0.1 eine Verbform; -t markiert die Vergangenheit.",
+        "en": "In v0.1 -o forms a verb; -t marks past tense."
+      },
+      "xp_reward": 10,
+      "status": "PROPOSED_RULE"
+    },
+    {
+      "id": "lumini.v02.quest.semantic-roles",
+      "level": 2,
+      "topic": "grammar-semantic-roles",
+      "skill_tags": [
+        "lumini",
+        "syntax",
+        "conceptframe"
+      ],
+      "question": {
+        "de": "Warum können explizite Rollen wie AGENT und PATIENT in komplexen Sätzen helfen?",
+        "en": "Why can explicit roles such as AGENT and PATIENT help in complex sentences?"
+      },
+      "choices": {
+        "de": [
+          "Sie machen sichtbar, wer handelt und wer betroffen ist, auch wenn die Wortstellung variiert.",
+          "Sie ersetzen alle Bedeutungen durch Zahlen.",
+          "Sie zeigen das biologische Geschlecht jedes Wortes.",
+          "Sie machen Einheiten und Quellen überflüssig."
+        ],
+        "en": [
+          "They make clear who acts and who is affected, even when word order varies.",
+          "They replace all meanings with numbers.",
+          "They show the biological sex of every word.",
+          "They make units and sources unnecessary."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Frage: Wer tut was wem?",
+        "en": "Ask: who does what to whom?"
+      },
+      "explanation": {
+        "de": "Semantische Rollen helfen, syntaktische Form und Rollenbedeutung zu trennen. Die v0.2-Partikeln sind Vorschläge, keine kanonische Grammatik.",
+        "en": "Semantic roles separate surface syntax from participant meaning. The v0.2 particles are proposals, not canonical grammar."
+      },
+      "xp_reward": 10,
+      "status": "PROPOSED_RULE"
+    },
+    {
+      "id": "lumini.v02.quest.embedding-analogy",
+      "level": 2,
+      "topic": "distributional-semantics",
+      "skill_tags": [
+        "embeddings",
+        "semantics",
+        "critical-thinking"
+      ],
+      "question": {
+        "de": "Was zeigt die Analogie König − Mann + Frau ≈ Königin am ehesten?",
+        "en": "What does the analogy king − man + woman ≈ queen primarily illustrate?"
+      },
+      "choices": {
+        "de": [
+          "Eine ungefähre, korpus- und modellabhängige Vektorbeziehung, keine Definition oder Beweisregel.",
+          "Eine universelle biologische Regel.",
+          "Eine logische Identität für alle Sprachen.",
+          "Dass soziale Rollen automatisch biologische Eigenschaften festlegen."
+        ],
+        "en": [
+          "An approximate corpus- and model-dependent vector relation, not a definition or proof rule.",
+          "A universal biological rule.",
+          "A logical identity for all languages.",
+          "That social roles automatically determine biological traits."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Vektoren lernen Verwendungsähnlichkeiten aus Daten.",
+        "en": "Vectors learn usage patterns from data."
+      },
+      "explanation": {
+        "de": "Embeddings können Kandidaten für Ähnlichkeit vorschlagen. Definitionen und Aussagen müssen über Sinn-IDs, Begriffsbeziehungen und Belege abgesichert werden.",
+        "en": "Embeddings can suggest similarity candidates. Definitions and claims must be grounded in sense IDs, concept relations and evidence."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.v02.quest.taxonomy-rank",
+      "level": 2,
+      "topic": "biology-taxonomy",
+      "skill_tags": [
+        "biology",
+        "taxonomy",
+        "classification"
+      ],
+      "question": {
+        "de": "Welche Einordnung trennt Domänen und Reiche korrekt?",
+        "en": "Which classification correctly distinguishes domains and kingdoms?"
+      },
+      "choices": {
+        "de": [
+          "Bacteria ist eine Domäne; Pflanzen, Tiere und Pilze sind eukaryotische Linien und werden hier nicht auf denselben Rang wie die Domäne Bacteria gesetzt.",
+          "Bakterien, Pflanzen, Tiere und Pilze sind vier Domänen auf demselben Rang.",
+          "Pflanzen sind eine Unterart der Bakterien.",
+          "Jede Taxonomie hat zwingend exakt sieben Ränge."
+        ],
+        "en": [
+          "Bacteria is a domain; plants, animals and fungi are eukaryotic lineages and are not placed at the same rank as the Bacteria domain here.",
+          "Bacteria, plants, animals and fungi are four domains at the same rank.",
+          "Plants are a subspecies of bacteria.",
+          "Every taxonomy must have exactly seven ranks."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Achte auf den Rang: Domäne ist nicht dasselbe wie Reich.",
+        "en": "Watch the rank: domain is not the same as kingdom."
+      },
+      "explanation": {
+        "de": "Taxonomische Klassifikationen sind versionierte Quellenstrukturen. LUMINI speichert Rang, Eltern-ID, Anbieter und Snapshot.",
+        "en": "Taxonomic classifications are versioned source structures. LUMINI stores rank, parent ID, provider and snapshot."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.v02.quest.sex-and-grammar",
+      "level": 2,
+      "topic": "biology-language-boundaries",
+      "skill_tags": [
+        "biology",
+        "linguistics",
+        "semantics"
+      ],
+      "question": {
+        "de": "Warum sollten biologisches Geschlecht, Reproduktionstyp, grammatisches Genus und soziale Rolle getrennt modelliert werden?",
+        "en": "Why should biological sex, reproductive mode, grammatical gender and social role be modelled separately?"
+      },
+      "choices": {
+        "de": [
+          "Weil sie unterschiedliche Sachverhalte mit unterschiedlichen Anwendungsbereichen bezeichnen.",
+          "Weil alle vier Begriffe identisch sind.",
+          "Weil jede Art immer genau zwei Geschlechter hat.",
+          "Weil Grammatik die Biologie vollständig bestimmt."
+        ],
+        "en": [
+          "Because they refer to different phenomena with different domains of application.",
+          "Because all four terms are identical.",
+          "Because every species always has exactly two sexes.",
+          "Because grammar fully determines biology."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Prüfe, ob die Eigenschaft zu Sprache, Individuum, Population oder Fortpflanzung gehört.",
+        "en": "Check whether the property belongs to language, an individual, a population or reproduction."
+      },
+      "explanation": {
+        "de": "Ein flexibles Wörterbuch nutzt optionale, domänenspezifische Eigenschaften und erlaubt unknown/not_applicable.",
+        "en": "A flexible dictionary uses optional domain-specific properties and allows unknown/not_applicable."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.v02.quest.concept-entity",
+      "level": 2,
+      "topic": "ontology",
+      "skill_tags": [
+        "ontology",
+        "knowledge-graph",
+        "entities"
+      ],
+      "question": {
+        "de": "Was ist der Unterschied zwischen einem Concept und einer Entity?",
+        "en": "What is the difference between a Concept and an Entity?"
+      },
+      "choices": {
+        "de": [
+          "Concept beschreibt eine Klasse oder einen Begriff; Entity ist ein konkretes Exemplar.",
+          "Concept ist immer ein Mensch; Entity ist immer ein Wort.",
+          "Beides bedeutet dasselbe.",
+          "Eine Entity darf keine Eigenschaften haben."
+        ],
+        "en": [
+          "A Concept describes a class or notion; an Entity is a particular instance.",
+          "A Concept is always a person; an Entity is always a word.",
+          "They mean the same thing.",
+          "An Entity cannot have properties."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Denke an die Klasse 'Raumschiff' und das konkrete Schiff 'ship-001'.",
+        "en": "Think of the class 'spaceship' and the specific ship 'ship-001'."
+      },
+      "explanation": {
+        "de": "Die Trennung erlaubt gemeinsame Eigenschaften für Klassen und individuelle Messwerte für einzelne Objekte.",
+        "en": "The distinction allows shared class properties and individual measurements for particular objects."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.v02.quest.latin-phrase",
+      "level": 2,
+      "topic": "latin-translation",
+      "skill_tags": [
+        "latin",
+        "translation",
+        "lumini"
+      ],
+      "question": {
+        "de": "Was bedeutet der experimentelle lateinische Satz 'Relatio structuram mutat'?",
+        "en": "What does the experimental Latin sentence 'Relatio structuram mutat' mean?"
+      },
+      "choices": {
+        "de": [
+          "Die Relation verändert die Struktur.",
+          "Die Struktur verändert die Relation.",
+          "Die Relation wird nicht wahrgenommen.",
+          "Die Ausgabe transformiert die Wahrnehmung."
+        ],
+        "en": [
+          "The relation changes the structure.",
+          "The structure changes the relation.",
+          "The relation is not perceived.",
+          "The output transforms perception."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Relatio ist das Subjekt; structuram steht im Akkusativ; mutat ist das Verb.",
+        "en": "Relatio is the subject; structuram is accusative; mutat is the verb."
+      },
+      "explanation": {
+        "de": "Die phrase-level Übersetzung ist experimentell; sie bewahrt Subjekt, Objekt und Verb, benötigt aber noch unabhängige Lateinprüfung.",
+        "en": "The phrase-level translation is experimental; it preserves subject, object and verb but still needs independent Latin review."
+      },
+      "latin_note": {
+        "phrase": "Relatio structuram mutat.",
+        "gloss": "relation-NOM structure-ACC change-3SG.PRES",
+        "review_status": "EXPERIMENTAL_NEEDS_LATIN_REVIEW"
+      },
+      "xp_reward": 10,
+      "status": "EXPERIMENTAL"
+    },
+    {
+      "id": "lumini.v02.quest.latin-root",
+      "level": 1,
+      "topic": "latin-vocabulary",
+      "skill_tags": [
+        "latin",
+        "vocabulary"
+      ],
+      "question": {
+        "de": "Welches lateinische Wort ist im vorhandenen LUMINI-Glossar für 'Licht' eingetragen?",
+        "en": "Which Latin word is listed in the existing LUMINI glossary for 'light'?"
+      },
+      "choices": {
+        "de": [
+          "lux",
+          "mutatio",
+          "relatio",
+          "structura"
+        ],
+        "en": [
+          "lux",
+          "mutatio",
+          "relatio",
+          "structura"
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Das Wort ist kurz und beginnt mit l.",
+        "en": "The word is short and begins with l."
+      },
+      "explanation": {
+        "de": "Die vorhandene Glossarzeile zu Lu/Licht nennt lux. Das ist eine Projektglossierung, keine vollständige lateinische Bedeutungsanalyse.",
+        "en": "The existing glossary entry for Lu/light gives lux. This is a project gloss, not a complete analysis of Latin semantics."
+      },
+      "xp_reward": 10,
+      "status": "EXPERIMENTAL"
+    },
+    {
+      "id": "lumini.v02.quest.number-base",
+      "level": 2,
+      "topic": "mathematics-number-systems",
+      "skill_tags": [
+        "mathematics",
+        "number-bases",
+        "lumini"
+      ],
+      "question": {
+        "de": "Wie wird die Dezimalzahl 22 im Dreiersystem dargestellt?",
+        "en": "How is decimal 22 represented in base three?"
+      },
+      "choices": {
+        "de": [
+          "211₃",
+          "202₃",
+          "112₃",
+          "220₃"
+        ],
+        "en": [
+          "211₃",
+          "202₃",
+          "112₃",
+          "220₃"
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "22 = 2·9 + 1·3 + 1·1.",
+        "en": "22 = 2·9 + 1·3 + 1·1."
+      },
+      "explanation": {
+        "de": "211₃ = 2×9 + 1×3 + 1 = 22₁₀.",
+        "en": "211₃ = 2×9 + 1×3 + 1 = 22₁₀."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.v02.quest.si-kinematics",
+      "level": 2,
+      "topic": "physics-units",
+      "skill_tags": [
+        "physics",
+        "SI",
+        "dimensional-analysis"
+      ],
+      "question": {
+        "de": "Ein Objekt bewegt sich konstant mit 5 m/s für 2 s. Welche Strecke legt es zurück?",
+        "en": "An object moves at a constant 5 m/s for 2 s. What distance does it travel?"
+      },
+      "choices": {
+        "de": [
+          "10 m",
+          "2,5 m",
+          "7 m/s",
+          "10 m/s"
+        ],
+        "en": [
+          "10 m",
+          "2.5 m",
+          "7 m/s",
+          "10 m/s"
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Strecke = Geschwindigkeit × Zeit.",
+        "en": "Distance = speed × time."
+      },
+      "explanation": {
+        "de": "5 m/s × 2 s = 10 m; die Sekunde kürzt sich heraus.",
+        "en": "5 m/s × 2 s = 10 m; the seconds cancel."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.v02.quest.newton-inertia",
+      "level": 2,
+      "topic": "physics-newton",
+      "skill_tags": [
+        "physics",
+        "Newton",
+        "mechanics"
+      ],
+      "question": {
+        "de": "Was geschieht in einem Inertialsystem mit einem Körper ohne resultierende äußere Kraft?",
+        "en": "What happens to a body in an inertial frame when no net external force acts on it?"
+      },
+      "choices": {
+        "de": [
+          "Er bleibt in Ruhe oder bewegt sich geradlinig gleichförmig weiter.",
+          "Er wird automatisch langsamer.",
+          "Er beschleunigt immer nach Norden.",
+          "Seine Masse wird null."
+        ],
+        "en": [
+          "It remains at rest or continues in uniform straight-line motion.",
+          "It automatically slows down.",
+          "It always accelerates north.",
+          "Its mass becomes zero."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Das ist das Trägheitsprinzip.",
+        "en": "This is the principle of inertia."
+      },
+      "explanation": {
+        "de": "Newtons erstes Gesetz beschreibt Bewegung ohne resultierende Kraft; Reibung ist eine Kraft und muss explizit modelliert werden.",
+        "en": "Newton's first law describes motion without a net force; friction is a force and must be modelled explicitly."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.v02.quest.rocket-mass-flow",
+      "level": 3,
+      "topic": "physics-propulsion",
+      "skill_tags": [
+        "physics",
+        "momentum",
+        "rocket-equation"
+      ],
+      "question": {
+        "de": "Warum muss ein reaktionsgetriebener Raketenantrieb ausgestoßene Masse im Modell bilanzieren?",
+        "en": "Why must a reaction-propelled rocket model account for expelled mass?"
+      },
+      "choices": {
+        "de": [
+          "Weil Schub durch Impulsübertragung entsteht und die ausgestoßene Masse Teil der Gesamtbilanz ist.",
+          "Weil das Schiff seine Masse ohne Wechselwirkung verliert.",
+          "Weil Treibstoff nur eine Farbeigenschaft ist.",
+          "Weil Impuls bei Raketen grundsätzlich nicht gilt."
+        ],
+        "en": [
+          "Because thrust arises through momentum transfer and the expelled mass belongs in the total-system balance.",
+          "Because the ship loses mass without interaction.",
+          "Because fuel is only a colour property.",
+          "Because momentum does not apply to rockets."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Betrachte Schiff und Abgas gemeinsam als System.",
+        "en": "Consider the spacecraft and exhaust together as one system."
+      },
+      "explanation": {
+        "de": "Der Antrieb beschleunigt das Schiff, indem er Masse ausstößt. Für das Gesamtsystem müssen Masse und Impuls konsistent bilanziert werden.",
+        "en": "The engine accelerates the spacecraft by expelling mass. The total system must account consistently for mass and momentum."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    },
+    {
+      "id": "lumini.v02.quest.inelastic-collision",
+      "level": 3,
+      "topic": "physics-energy",
+      "skill_tags": [
+        "physics",
+        "energy",
+        "collisions"
+      ],
+      "question": {
+        "de": "Was bleibt bei einem inelastischen Stoß erhalten, wenn das System geschlossen ist?",
+        "en": "What is conserved in an inelastic collision when the system is closed?"
+      },
+      "choices": {
+        "de": [
+          "Gesamtimpuls und Gesamtenergie; kinetische Energie allein kann in innere Energie umgewandelt werden.",
+          "Kinetische Energie allein, aber nicht der Impuls.",
+          "Geschwindigkeit jedes Körpers.",
+          "Die kinetische Energie jedes einzelnen Körpers."
+        ],
+        "en": [
+          "Total momentum and total energy; kinetic energy alone can be converted into internal energy.",
+          "Kinetic energy alone, but not momentum.",
+          "Each body's velocity.",
+          "The kinetic energy of every individual body."
+        ]
+      },
+      "answer_index": 0,
+      "hint": {
+        "de": "Unterscheide Gesamtenergie von kinetischer Energie.",
+        "en": "Distinguish total energy from kinetic energy."
+      },
+      "explanation": {
+        "de": "Bei inelastischen Stößen nimmt kinetische Energie ab, während Gesamtenergie im geschlossenen System bilanziert bleibt.",
+        "en": "In an inelastic collision, kinetic energy decreases while total energy remains accounted for in the closed system."
+      },
+      "xp_reward": 10,
+      "status": "FOUNDATION"
+    }
+  ]
+}

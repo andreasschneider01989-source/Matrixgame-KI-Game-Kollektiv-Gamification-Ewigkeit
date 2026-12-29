@@ -1,0 +1,92 @@
+{
+  "schema_version": "matrixgame.lumini.intent-frame-examples/0.1.0",
+  "status": "EXPERIMENTAL",
+  "notes": [
+    "IntentFrames describe requests; they are not executable actions.",
+    "Examples contain no personal or sensitive data.",
+    "Only an existing validated resolver may produce an engine action."
+  ],
+  "intents": [
+    {
+      "schema_version": "matrixgame.lumini.intent-frame/0.1.0-proposal",
+      "id": "intent.example.explain-momentum-mass",
+      "surface": "Bitte erkläre die Beziehung zwischen Impuls und Masse in einem zweidimensionalen Raumschiffmodell.",
+      "language_tag": "de",
+      "speech_act": "REQUEST",
+      "actor_ref": null,
+      "operation_id": "learning.explain",
+      "targets": [
+        "concept.physics.momentum",
+        "concept.physics.mass"
+      ],
+      "parameters": {
+        "model_dimension": 2,
+        "unit_system": "SI",
+        "presentation": "read_aloud_short"
+      },
+      "constraints": [
+        "No simulation execution is requested.",
+        "Preserve distinctions between momentum, mass and velocity."
+      ],
+      "preconditions": [
+        "Concept definitions and sources are available."
+      ],
+      "required_capabilities": [
+        "knowledge.read"
+      ],
+      "approval_status": "NOT_REQUIRED",
+      "resolution_status": "VALIDATED",
+      "data_classification": "PUBLIC",
+      "epistemic_status": "MODEL",
+      "provenance": {
+        "source_kind": "USER_INPUT",
+        "source_ref": null,
+        "parser_version": "intent-parser-proposal-0.1",
+        "created_at": "2026-12-25T21:00:00+01:00",
+        "review_ref": null
+      },
+      "resolution_ref": null
+    },
+    {
+      "schema_version": "matrixgame.lumini.intent-frame/0.1.0-proposal",
+      "id": "intent.example.preview-spaceship",
+      "surface": "Schlage eine reproduzierbare Vorschau für die Bewegung des Raumschiffs vor.",
+      "language_tag": "de",
+      "speech_act": "PROPOSE",
+      "actor_ref": null,
+      "operation_id": "simulation.preview",
+      "targets": [
+        "simulation.spaceship.2d"
+      ],
+      "parameters": {
+        "seed": 42,
+        "time_step_s": 0.01,
+        "duration_s": 10,
+        "unit_system": "SI"
+      },
+      "constraints": [
+        "Preview only; do not mutate a persistent world.",
+        "Use a registered simulation adapter only."
+      ],
+      "preconditions": [
+        "The selected model and engine versions are known."
+      ],
+      "required_capabilities": [
+        "simulation.read",
+        "simulation.preview"
+      ],
+      "approval_status": "PENDING",
+      "resolution_status": "UNRESOLVED",
+      "data_classification": "PUBLIC",
+      "epistemic_status": "MODEL",
+      "provenance": {
+        "source_kind": "AGENT_PROPOSAL",
+        "source_ref": null,
+        "parser_version": "intent-parser-proposal-0.1",
+        "created_at": "2026-12-25T21:00:00+01:00",
+        "review_ref": null
+      },
+      "resolution_ref": null
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:lumini:concept-frame:0.2.0-proposal",
+  "title": "LUMINI ConceptFrame v0.2 extension proposal",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "surface",
+    "language_layer_version",
+    "roles",
+    "operators",
+    "measurements",
+    "interpretations",
+    "epistemic_status",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "matrixgame.lumini.human-concept-frame/0.2.0-proposal"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language_layer_version": {
+      "type": "string"
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "ref"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "SUBJECT",
+              "PREDICATE",
+              "OBJECT",
+              "AGENT",
+              "PATIENT",
+              "THEME",
+              "RECIPIENT",
+              "BENEFICIARY",
+              "LOCATION",
+              "INSTRUMENT",
+              "CAUSE"
+            ]
+          },
+          "ref": {
+            "type": "string"
+          },
+          "sense_id": {
+            "type": "string"
+          },
+          "source_span": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "operators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "operator",
+          "scope"
+        ],
+        "properties": {
+          "operator": {
+            "enum": [
+              "NEGATION",
+              "QUESTION",
+              "QUANTIFIER",
+              "MODALITY",
+              "CONDITIONAL",
+              "TENSE",
+              "ASPECT",
+              "COORDINATION"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "object"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "quantity_kind",
+          "value",
+          "unit"
+        ],
+        "properties": {
+          "quantity_kind": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "uncertainty": {},
+          "coordinate_frame": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "interpretations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "status"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "sense_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parse_id": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "SELECTED",
+              "ALTERNATIVE",
+              "AMBIGUOUS",
+              "REJECTED"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "epistemic_status": {
+      "enum": [
+        "FACT",
+        "MODEL",
+        "HYPOTHESIS",
+        "OPEN",
+        "FICTION_GAME",
+        "PROJECT_DEFINITION"
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "parser_version",
+          "review_status"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "parser_version": {
+            "type": "string"
+          },
+          "review_status": {
+            "enum": [
+              "NOT_REVIEWED",
+              "PROPOSED",
+              "HUMAN_REVIEWED",
+              "INDEPENDENTLY_REVIEWED"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

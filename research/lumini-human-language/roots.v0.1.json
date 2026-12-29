@@ -1,0 +1,129 @@
+{
+  "schema_version": "matrixgame.lumini.roots/0.1.0",
+  "status": "LEGACY_PROJECT_DEFINITIONS_REQUIRING_REVIEW",
+  "source_note": "Seven roots and their glosses are preserved from Matrixgame LUMINI codex material. Project vocabulary, not universal linguistic or scientific truths.",
+  "roots": [
+    {
+      "id": "lumini.root.lu",
+      "form": "Lu",
+      "glosses": [
+        {
+          "sense_id": "lu.existence",
+          "de": "Existenz / Sein",
+          "en": "existence / being",
+          "la": "existentia / esse"
+        },
+        {
+          "sense_id": "lu.light",
+          "de": "Licht",
+          "en": "light",
+          "la": "lux"
+        },
+        {
+          "sense_id": "lu.information",
+          "de": "Information",
+          "en": "information",
+          "la": "informatio"
+        }
+      ],
+      "ambiguity": "POLYSEMOUS_REQUIRES_SENSE_SELECTION",
+      "status": "LEGACY_REVIEW_REQUIRED"
+    },
+    {
+      "id": "lumini.root.mi",
+      "form": "Mi",
+      "glosses": [
+        {
+          "sense_id": "mi.relation",
+          "de": "Relation / Verbindung",
+          "en": "relation / connection",
+          "la": "relatio / nexus"
+        }
+      ],
+      "ambiguity": "NONE_RECORDED",
+      "status": "LEGACY_REVIEW_REQUIRED"
+    },
+    {
+      "id": "lumini.root.na",
+      "form": "Na",
+      "glosses": [
+        {
+          "sense_id": "na.change_flow",
+          "de": "Veränderung / Fluss",
+          "en": "change / flow",
+          "la": "mutatio / fluxus"
+        }
+      ],
+      "ambiguity": "NONE_RECORDED",
+      "status": "LEGACY_REVIEW_REQUIRED"
+    },
+    {
+      "id": "lumini.root.ke",
+      "form": "Ke",
+      "glosses": [
+        {
+          "sense_id": "ke.structure_order",
+          "de": "Struktur / Ordnung",
+          "en": "structure / order",
+          "la": "structura / ordo"
+        }
+      ],
+      "ambiguity": "NONE_RECORDED",
+      "status": "LEGACY_REVIEW_REQUIRED"
+    },
+    {
+      "id": "lumini.root.so",
+      "form": "So",
+      "glosses": [
+        {
+          "sense_id": "so.perception_input",
+          "de": "Wahrnehmung / Input",
+          "en": "perception / input",
+          "la": "perceptio / receptio"
+        }
+      ],
+      "ambiguity": "NONE_RECORDED",
+      "status": "LEGACY_REVIEW_REQUIRED"
+    },
+    {
+      "id": "lumini.root.ta",
+      "form": "Ta",
+      "glosses": [
+        {
+          "sense_id": "ta.transformation",
+          "de": "Transformation",
+          "en": "transformation",
+          "la": "transformatio"
+        }
+      ],
+      "ambiguity": "NONE_RECORDED",
+      "status": "LEGACY_REVIEW_REQUIRED"
+    },
+    {
+      "id": "lumini.root.ve",
+      "form": "Ve",
+      "glosses": [
+        {
+          "sense_id": "ve.output_manifestation",
+          "de": "Ausgabe / Manifestation",
+          "en": "output / manifestation",
+          "la": "exitus / manifestatio"
+        }
+      ],
+      "ambiguity": "NONE_RECORDED",
+      "status": "LEGACY_REVIEW_REQUIRED"
+    }
+  ],
+  "feedback_cycle": {
+    "id": "lumini.ioo.feedback.v1",
+    "sequence": [
+      "So",
+      "Ta",
+      "Ve",
+      "So"
+    ],
+    "gloss_de": "Wahrnehmung/Input → Transformation → Ausgabe → neue Wahrnehmung",
+    "gloss_en": "perception/input → transformation → output → new perception",
+    "status": "PROJECT_MODEL_NOT_NATURAL_LAW"
+  }
+}

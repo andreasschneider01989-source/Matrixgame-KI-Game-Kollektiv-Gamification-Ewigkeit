@@ -1,0 +1,17 @@
+(* LUMINI human-readable surface grammar — experimental v0.1 *)
+(* NOT the separate .lumini formula/model DSL grammar. *)
+sentence       = [ "ka" ], clause, punctuation ;
+clause         = noun_phrase, [ adverb ], [ "no" ], verb, noun_phrase ;
+noun_phrase    = { adjective }, nominal ;
+nominal        = root, "-a", [ "-s" ] | root, "-u", [ "-s" ] ;
+adjective      = root, "-e" ;
+adverb         = root, "-i" ;
+verb           = root, "-o", [ "-t" | "-n" ] ;
+root           = "Lu" | "Mi" | "Na" | "Ke" | "So" | "Ta" | "Ve" ;
+punctuation    = "." | "?" | "!" ;
+
+(* v0.1: SVO; ka clause-initial; no immediately before verb.
+   -a noun; -u agent noun; -e adjective; -i adverb; -o verb.
+   -s plural; -t past; -n future; present/singular unmarked.
+   Person, case, gender, articles, subordination, coordination, passive,
+   aspect, evidentiality and wh-questions are outside v0.1. *)

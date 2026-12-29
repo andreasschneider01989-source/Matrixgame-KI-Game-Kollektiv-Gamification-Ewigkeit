@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/research/lumini-human-language/schemas/adapter-capability-registry-v0.1.schema.json",
+  "title": "Matrixgame Adapter Capability Registry",
+  "description": "A privacy-aware registry of bounded external system adapters. Proposal only; does not authorize actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "updated_at", "adapters"],
+  "properties": {
+    "schema_version": { "const": "matrixgame.adapter-registry/0.1.0-proposal" },
+    "registry_id": { "type": "string", "minLength": 1 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "adapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["adapter_id", "system", "role", "availability", "data_types", "operations", "default_permission", "data_classification", "authentication", "failure_policy", "human_approval"],
+        "properties": {
+          "adapter_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]+$" },
+          "system": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "role": { "enum": ["SOURCE_OF_RECORD", "WORKSPACE", "DISCOVERY", "TRANSCRIPTION", "SCHEDULING", "REASONING", "LOCAL_STORAGE", "VERSION_CONTROL"] },
+          "availability": { "enum": ["CONNECTED", "BROWSER_ONLY", "NATIVE_FEATURE", "PLANNED", "NOT_CONNECTED", "UNKNOWN"] },
+          "data_types": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 1 },
+          "operations": { "type": "array", "items": { "enum": ["READ", "SEARCH", "EXPORT", "DRAFT", "WRITE", "PUBLISH", "DELETE", "EXECUTE"] }, "uniqueItems": true, "minItems": 1 },
+          "default_permission": { "enum": ["READ_ONLY", "DRAFT_ONLY", "APPROVAL_REQUIRED", "DISABLED"] },
+          "data_classification": { "enum": ["PUBLIC", "INTERNAL", "PRIVATE", "SENSITIVE"] },
+          "authentication": {
+            "type": "object", "additionalProperties": false,
+            "required": ["method", "least_privilege", "secret_storage"],
+            "properties": {
+              "method": { "enum": ["OAUTH", "APP_SESSION", "LOCAL", "NONE", "UNKNOWN"] },
+              "least_privilege": { "type": "boolean" },
+              "secret_storage": { "enum": ["EXTERNAL_SECRET_STORE", "PROVIDER_MANAGED", "LOCAL_USER_CONTROLLED", "NOT_APPLICABLE", "UNKNOWN"] },
+              "scope_notes": { "type": "string", "maxLength": 1000 }
+            }
+          },
+          "failure_policy": {
+            "type": "object", "additionalProperties": false,
+            "required": ["partial_result", "retry", "idempotency", "offline_fallback"],
+            "properties": {
+              "partial_result": { "enum": ["REPORT_PARTIAL", "REJECT", "UNKNOWN"] },
+              "retry": { "enum": ["NEVER", "BOUNDED", "MANUAL", "UNKNOWN"] },
+              "idempotency": { "enum": ["REQUIRED", "SUPPORTED", "NOT_APPLICABLE", "UNKNOWN"] },
+              "offline_fallback": { "type": "boolean" },
+              "notes": { "type": "string", "maxLength": 1000 }
+            }
+          },
+          "human_approval": { "enum": ["NEVER_WRITE", "WRITE_REQUIRES_APPROVAL", "PUBLICATION_REQUIRES_APPROVAL", "ALL_ACTIONS_REQUIRES_APPROVAL"] },
+          "source_of_truth_for": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "notes": { "type": "string", "maxLength": 2000 },
+          "references": { "type": "array", "items": { "type": "string", "format": "uri" }, "uniqueItems": true }
+        }
+      }
+    }
+  }
+}

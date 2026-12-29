@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:lumini:intent-frame:0.1.0-proposal",
+  "title": "LUMINI IntentFrame v0.1 proposal",
+  "description": "Declarative description of a speech act and requested operation. It is not executable code or a Matrixgame Action.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "surface",
+    "language_tag",
+    "speech_act",
+    "operation_id",
+    "targets",
+    "parameters",
+    "approval_status",
+    "resolution_status",
+    "data_classification",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "matrixgame.lumini.intent-frame/0.1.0-proposal"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language_tag": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+    },
+    "speech_act": {
+      "enum": [
+        "ASK",
+        "ASSERT",
+        "PROPOSE",
+        "REQUEST",
+        "CONSENT",
+        "REFUSE",
+        "CANCEL",
+        "REPORT",
+        "EXPLAIN"
+      ]
+    },
+    "actor_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "operation_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)+$"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "approval_status": {
+      "enum": [
+        "NOT_REQUIRED",
+        "PENDING",
+        "APPROVED",
+        "REJECTED",
+        "REVOKED"
+      ]
+    },
+    "resolution_status": {
+      "enum": [
+        "UNRESOLVED",
+        "NEEDS_CLARIFICATION",
+        "VALIDATED",
+        "REJECTED",
+        "DISPATCHED",
+        "COMPLETED",
+        "CANCELLED"
+      ]
+    },
+    "data_classification": {
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "PRIVATE",
+        "SENSITIVE"
+      ]
+    },
+    "epistemic_status": {
+      "enum": [
+        "FACT",
+        "MODEL",
+        "HYPOTHESIS",
+        "OPEN",
+        "FICTION_GAME",
+        "PROJECT_DEFINITION"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_kind",
+        "parser_version",
+        "created_at"
+      ],
+      "properties": {
+        "source_kind": {
+          "enum": [
+            "USER_INPUT",
+            "AGENT_PROPOSAL",
+            "IMPORTED_TEXT",
+            "SYSTEM_EVENT"
+          ]
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parser_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "review_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "resolution_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

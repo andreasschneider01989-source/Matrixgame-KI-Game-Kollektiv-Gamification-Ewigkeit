@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/matrixgame/lumini-human-concept-frame.schema.json",
+  "title": "Matrixgame LUMINI Human Language ConceptFrame 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "surface",
+    "language_layer_version",
+    "roles",
+    "features",
+    "epistemic_status",
+    "provenance",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "matrixgame.lumini.human-concept-frame/0.1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language_layer_version": {
+      "const": "0.1.0"
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "predicate",
+        "object"
+      ],
+      "properties": {
+        "subject": {
+          "$ref": "#/$defs/role"
+        },
+        "predicate": {
+          "$ref": "#/$defs/role"
+        },
+        "object": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word_order",
+        "tense",
+        "polarity",
+        "mood"
+      ],
+      "properties": {
+        "word_order": {
+          "const": "SVO"
+        },
+        "tense": {
+          "enum": [
+            "present",
+            "past",
+            "future",
+            "unspecified"
+          ]
+        },
+        "polarity": {
+          "enum": [
+            "positive",
+            "negative"
+          ]
+        },
+        "mood": {
+          "enum": [
+            "statement",
+            "yes_no_question",
+            "exclamation"
+          ]
+        }
+      }
+    },
+    "epistemic_status": {
+      "enum": [
+        "FACT",
+        "MODEL",
+        "HYPOTHESIS",
+        "OPEN",
+        "FICTION",
+        "PROJECT_DEFINITION"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lexicon_version",
+        "morphology_version",
+        "phrase_map_version"
+      ],
+      "properties": {
+        "lexicon_version": {
+          "type": "string"
+        },
+        "morphology_version": {
+          "type": "string"
+        },
+        "phrase_map_version": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lexical",
+        "morphological",
+        "syntactic",
+        "translation"
+      ],
+      "properties": {
+        "lexical": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "AMBIGUOUS"
+          ]
+        },
+        "morphological": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "syntactic": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "translation": {
+          "enum": [
+            "NOT_REVIEWED",
+            "PROPOSED",
+            "HUMAN_REVIEWED"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_id",
+        "role",
+        "pos"
+      ],
+      "properties": {
+        "concept_id": {
+          "type": "string"
+        },
+        "sense_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "enum": [
+            "SUBJECT",
+            "PREDICATE",
+            "OBJECT"
+          ]
+        },
+        "pos": {
+          "enum": [
+            "NOUN",
+            "AGENT_NOUN",
+            "VERB"
+          ]
+        }
+      }
+    }
+  }
+}

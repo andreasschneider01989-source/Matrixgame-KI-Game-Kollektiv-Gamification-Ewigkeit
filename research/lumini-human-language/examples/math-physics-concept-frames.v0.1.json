@@ -1,0 +1,115 @@
+{
+  "version": "0.1.0-example",
+  "frames": [
+    {
+      "frame_id": "frame.math.multiply.12x6",
+      "domain": "mathematics",
+      "predicate": "math.operation.multiply",
+      "arguments": [
+        {
+          "role": "factor",
+          "value": 12,
+          "numeric_type": "integer",
+          "base": 10
+        },
+        {
+          "role": "factor",
+          "value": 6,
+          "numeric_type": "integer",
+          "base": 10
+        }
+      ],
+      "result": {
+        "value": 72,
+        "numeric_type": "integer",
+        "base": 10
+      },
+      "status": "FACT"
+    },
+    {
+      "frame_id": "frame.math.base.22d_to_211b3",
+      "domain": "mathematics",
+      "predicate": "math.representation.convert_base",
+      "arguments": [
+        {
+          "role": "input",
+          "value": 22,
+          "base": 10
+        },
+        {
+          "role": "target_base",
+          "value": 3
+        }
+      ],
+      "result": {
+        "value": "211",
+        "base": 3,
+        "equivalent_decimal": 22
+      },
+      "status": "FACT"
+    },
+    {
+      "frame_id": "frame.physics.uniform_motion.example",
+      "domain": "physics",
+      "predicate": "physics.kinematics.distance_from_velocity_time",
+      "arguments": [
+        {
+          "role": "velocity",
+          "value": 5,
+          "unit": "m/s"
+        },
+        {
+          "role": "elapsed_time",
+          "value": 2,
+          "unit": "s"
+        }
+      ],
+      "equation": "distance = velocity * elapsed_time",
+      "result": {
+        "value": 10,
+        "unit": "m"
+      },
+      "assumptions": [
+        "constant velocity",
+        "one-dimensional displacement"
+      ],
+      "status": "MODEL"
+    }
+  ],
+  "simulation_contract_example": {
+    "world_state": {
+      "time_s": 0,
+      "dimension": 2,
+      "seed": 42,
+      "bodies": [
+        {
+          "id": "ship.001",
+          "mass_kg": 1000,
+          "dry_mass_kg": 800,
+          "fuel_mass_kg": 200,
+          "position_m": [
+            0,
+            0
+          ],
+          "velocity_m_s": [
+            0,
+            0
+          ],
+          "internal_energy_J": 500000
+        }
+      ]
+    },
+    "action": {
+      "actor_id": "ship.001",
+      "kind": "thrust_vector",
+      "direction": [
+        1,
+        0
+      ],
+      "duration_s": 1,
+      "requested_thrust_N": 1000,
+      "propellant_flow_kg_s": 0.2
+    },
+    "validation": "Illustrative input only. A real engine must validate fuel availability, vector magnitude, dimensions, integration and total-system momentum/energy accounting."
+  }
+}
