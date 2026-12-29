@@ -566,7 +566,7 @@ public final class GridTacticsEditor extends JFrame {
                     GridTacticsTournament.PairResult result = get();
                     searchInfo.setText("<html><b>Side-Swap-Vergleich</b><br>" + result.summary()
                             + "<br>" + result.totalNodesVisited() + " Suchknoten · " + depth
-                            + " Ply-Tiefe je Entscheidung · " + time + " ms/Zug</html>");
+                            + " Aktivierungstiefe · " + time + " ms/Zug</html>");
                     status.setText("Vergleich abgeschlossen. Zwei Partien mit getauschten Farben; kleine Stichprobe, kein allgemeines Stärke-Rating.");
                 } catch (Exception ex) {
                     status.setText("Vergleich fehlgeschlagen: " + ex.getMessage());
