@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Wortfracht – Matrixgame Gedächtnislabor</title>
+<style>
+:root{color-scheme:dark;--bg:#101923;--panel:#182735;--line:#395365;--text:#edf5f7;--muted:#a9bdc7;--accent:#8eddd1;--good:#8ce2aa;--warn:#f0c77a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 0%,#233d4d 0,var(--bg) 62%);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto}header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.04em}h2{margin:.2rem 0 .45rem;font-size:1.35rem}p{margin:.35rem 0 .8rem}.sub{color:var(--muted);max-width:680px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{border:1px solid var(--line);background:#14232e;border-radius:12px;padding:8px 12px;min-width:90px}.stat small{display:block;color:var(--muted);font-size:.75rem}.stat strong{font-size:1.05rem}
+.panel{margin-top:18px;padding:20px;background:rgba(24,39,53,.94);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px #0003}
+.phase{display:inline-flex;padding:4px 10px;border-radius:999px;background:#27404b;color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.board{position:relative;height:260px;margin:18px 0 10px;border:1px solid #334b5b;border-radius:16px;background:linear-gradient(180deg,#14232d,#111d27);overflow:hidden}
+.slot{position:absolute;top:12px;bottom:12px;width:31%;border:1px dashed #496171;border-radius:13px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:9px;color:#89a1ae;font-size:.73rem;letter-spacing:.12em}
+.slot.left{left:1.5%}.slot.center{left:34.5%}.slot.right{right:1.5%}
+.box{position:absolute;top:50%;width:27%;min-height:172px;transform:translate(-50%,-50%);border:1px solid #516b7a;border-radius:16px;background:#233846;display:flex;flex-direction:column;align-items:center;padding:12px 10px 10px;transition:left .45s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s;box-shadow:0 8px 18px #0004;z-index:2}
+.box[data-box="circle"]{border-color:#da987e}.box[data-box="triangle"]{border-color:#8eddd1}.box[data-box="diamond"]{border-color:#b9a2ee}
+.glyph{font-size:2rem;line-height:1.1}.box[data-box="circle"] .glyph{color:#f0a184}.box[data-box="triangle"] .glyph{color:#8eddd1}.box[data-box="diamond"] .glyph{color:#c4a8f4}
+.box-name{color:var(--muted);font-size:.78rem;margin:.2rem 0 .45rem}.words{width:100%;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;min-height:56px}
+.word-chip{border-radius:8px;background:#10212c;border:1px solid #3c596a;padding:3px 7px;font-size:.84rem}.hidden-words{color:#8199a7;font-size:.83rem;margin-top:12px}
+.event{border-left:4px solid var(--accent);background:#12242e;padding:12px 14px;border-radius:8px;margin:12px 0;min-height:52px}
+.query-word{font-size:clamp(2rem,6vw,3rem);color:#fff;font-weight:800;letter-spacing:.01em;text-align:center;padding:10px}
+.answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+button{appearance:none;border:1px solid #5b7788;border-radius:11px;background:#294456;color:var(--text);padding:11px 14px;font:600 1rem system-ui;cursor:pointer;transition:transform .12s,background .15s,border-color .2s}
+button:hover{background:#35586c;transform:translateY(-1px)}button:focus-visible{outline:3px solid #f0c77a;outline-offset:3px}button.primary{background:#276459;border-color:#6abcae}button.primary:hover{background:#347c70}button.secondary{background:#192c38}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.feedback{border-radius:10px;padding:12px 14px;margin-top:12px;background:#12242e}.feedback.good{border-left:4px solid var(--good)}.feedback.bad{border-left:4px solid var(--warn)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.hint{color:var(--muted);font-size:.88rem}.hidden{display:none!important}.progress{height:7px;border-radius:99px;overflow:hidden;background:#0f1b24;margin-top:13px}.progress>span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.result-tile{background:#12242e;border:1px solid #345160;border-radius:12px;padding:12px}.result-tile small{color:var(--muted);display:block}.result-tile strong{font-size:1.5rem}
+footer{color:var(--muted);font-size:.82rem;margin:18px 4px}@media(max-width:680px){body{padding:12px}.panel{padding:14px}.board{height:235px}.box{width:30%;min-height:150px;padding:9px 5px}.word-chip{font-size:.74rem;padding:2px 5px}.answers{grid-template-columns:repeat(2,minmax(0,1fr))}.result-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Wortfracht</h1><p class="sub">Ein Matrixgame-Gedächtnislabor: Wörter kommen in Kästen, verlassen sie wieder – und die Kästen wechseln ihre Plätze. Verfolge den Zustand, nicht nur das letzte Bild.</p></div>
+<div class="stats" aria-label="Rundenstatus">
+<div class="stat"><small>Stufe</small><strong id="levelStat">1 / 25</strong></div>
+<div class="stat"><small>Runden-XP</small><strong id="xpStat">0</strong></div>
+<div class="stat"><small>Treffer</small><strong id="hitStat">–</strong></div>
+</div>
+</header>
+<section class="panel" aria-live="polite">
+<span class="phase" id="phaseBadge">Start</span><div class="progress"><span id="progressFill"></span></div>
+<h2 id="phaseTitle">Bereit für eine Runde?</h2>
+<p id="phaseText">Präge dir zunächst ein, welche Wörter in welchem Kasten liegen. Danach verändern sich Inhalte und Positionen. Zum Schluss bestimmst du, wo sich ein abgefragtes Wort jetzt befindet.</p>
+<div id="board" class="board hidden" aria-label="Drei bewegliche Wortkästen">
+<div class="slot left">LINKS</div><div class="slot center">MITTE</div><div class="slot right">RECHTS</div>
+</div>
+<div id="eventBox" class="event hidden" aria-live="polite"></div><div id="queryWord" class="query-word hidden" aria-live="polite"></div>
+<p id="questionPrompt" class="hint hidden">Wo befindet sich dieses Wort jetzt?</p>
+<div id="answers" class="answers hidden">
+<button data-answer="left" aria-label="Das Wort ist im linken Kasten">1 · Links</button>
+<button data-answer="center" aria-label="Das Wort ist im mittleren Kasten">2 · Mitte</button>
+<button data-answer="right" aria-label="Das Wort ist im rechten Kasten">3 · Rechts</button>
+<button data-answer="unassigned" aria-label="Das Wort ist in keinem Kasten">0 · In keinem</button>
+</div>
+<div id="feedback" class="feedback hidden" role="status"></div><div id="resultArea" class="hidden"></div>
+<div class="actions">
+<button id="mainButton" class="primary">Runde starten</button>
+<button id="exportButton" class="secondary hidden">Ergebnis als JSON speichern</button>
+<button id="restartButton" class="secondary hidden">Gleiche Stufe erneut</button>
+</div>
+<p class="hint">Tastatur: 1 = links · 2 = Mitte · 3 = rechts · 0 = in keinem Kasten.</p>
+</section>
+<footer>Lokales Lernspiel ohne Konto, Netzwerk, Werbung oder automatische Übertragung. Die Runde misst nur die Leistung in dieser konkreten Aufgabe; sie ist weder IQ-Test noch medizinische oder diagnostische Aussage. Fehler kosten keine XP. Pausen und Wiederholungen sind jederzeit möglich.</footer>
+</main>
+<script src="word-box-engine.js"></script>
+<script>
+(() => {
+"use strict";
+const Engine=window.MatrixgameWordBoxEngine,$=id=>document.getElementById(id);
+const x={board:$("board"),badge:$("phaseBadge"),title:$("phaseTitle"),text:$("phaseText"),progress:$("progressFill"),event:$("eventBox"),query:$("queryWord"),prompt:$("questionPrompt"),answers:$("answers"),feedback:$("feedback"),result:$("resultArea"),main:$("mainButton"),exportButton:$("exportButton"),restart:$("restartButton"),level:$("levelStat"),xp:$("xpStat"),hits:$("hitStat")};
+const slotX={left:"18%",center:"50%",right:"82%"};
+let level=1,seed=0,round=null,eventIndex=0,queryIndex=0,responses=[],xp=0,boxNodes=new Map(),stage="home",latestResult=null;
+function show(node,yes){node.classList.toggle("hidden",!yes);}
+function setProgress(done,total){x.progress.style.width=(total?Math.max(0,Math.min(100,done/total*100)):0)+"%";}
+function initBoard(){
+x.board.innerHTML='<div class="slot left">LINKS</div><div class="slot center">MITTE</div><div class="slot right">RECHTS</div>';
+boxNodes.clear();
+Engine.BOXES.forEach(box=>{const node=document.createElement("article");node.className="box";node.dataset.box=box.id;node.setAttribute("aria-label",box.label);node.innerHTML='<div class="glyph" aria-hidden="true">'+box.glyph+'</div><div class="box-name">'+box.label+'</div><div class="words"></div>';x.board.appendChild(node);boxNodes.set(box.id,node);});
+show(x.board,true);
+}
+function setPositions(positions){for(const [id,node] of boxNodes.entries())node.style.left=slotX[positions[id]];}
+function setWords(boxes,visible){
+for(const box of boxes){const list=boxNodes.get(box.id).querySelector(".words");list.innerHTML="";
+if(visible){box.words.forEach(word=>{const chip=document.createElement("span");chip.className="word-chip";chip.textContent=word;list.appendChild(chip);});}
+else{const hidden=document.createElement("span");hidden.className="hidden-words";hidden.textContent="Inhalt merken";list.appendChild(hidden);}}
+}
+function resetPanels(){[x.event,x.query,x.prompt,x.answers,x.feedback,x.result,x.exportButton,x.restart].forEach(node=>show(node,false));x.feedback.textContent="";x.result.innerHTML="";}
+function startRound(){
+seed=Math.floor(Math.random()*0x7fffffff);round=Engine.createRound({seed,level});eventIndex=0;queryIndex=0;responses=[];latestResult=null;resetPanels();
+x.level.textContent=level+" / 25";x.hits.textContent="–";x.badge.textContent="Prägen";x.title.textContent="Merke dir die Wortverteilung";
+x.text.textContent="Die drei Kästen haben unterschiedliche Symbole. Präge dir ein, welche Wörter in welchem Kasten liegen. Danach verschwinden die Wörter.";
+initBoard();setPositions(round.initialPositions);setWords(round.initialBoxes,true);setProgress(0,round.events.length+round.queries.length+2);
+x.main.textContent="Ich habe mir die Kästen eingeprägt";x.main.classList.remove("hidden");stage="study";
+}
+function showUpdate(){
+if(eventIndex>=round.events.length){showQuestion();return;}
+const event=round.events[eventIndex];setPositions(event.positionsAfter);setWords(round.initialBoxes,false);show(x.event,true);
+if(event.type==="add")x.event.textContent="NEU: „"+event.word+"“ kommt in den Kasten "+event.boxGlyph+" ("+event.boxLabel+").";
+else if(event.type==="remove")x.event.textContent="ENTFERNT: „"+event.word+"“ verlässt den Kasten "+event.boxGlyph+" ("+event.boxLabel+").";
+else x.event.textContent="POSITIONSWECHSEL: Die drei Kästen tauschen ihre Plätze. Verfolge die Symbole.";
+x.badge.textContent="Aktualisieren · "+(eventIndex+1)+" / "+round.events.length;x.title.textContent="Neuer Zustand";
+x.text.textContent="Übernimm diese Änderung in dein Gedächtnismodell. Die vollständigen Wortlisten werden nicht mehr angezeigt.";
+x.main.textContent=eventIndex+1<round.events.length?"Nächste Änderung":"Zu den Wortabfragen";
+setProgress(eventIndex+1,round.events.length+round.queries.length+2);stage="updates";
+}
+function showQuestion(){
+setPositions(round.finalPositions);setWords(round.finalBoxes,false);show(x.event,false);show(x.query,true);show(x.prompt,true);show(x.answers,true);show(x.feedback,false);
+x.badge.textContent="Abrufen · "+(queryIndex+1)+" / "+round.queries.length;x.title.textContent="Wo liegt dieses Wort?";
+x.text.textContent="Antworte nach der aktuellen Position des Kastens – nicht nach seiner ursprünglichen Position.";
+x.query.textContent="„"+round.queries[queryIndex].word+"“";x.main.classList.add("hidden");
+setProgress(round.events.length+queryIndex+1,round.events.length+round.queries.length+2);stage="quiz";
+x.answers.querySelectorAll("button").forEach(button=>button.disabled=false);
+}
+function answer(choice){
+if(stage!=="quiz")return;
+const result=Engine.gradeAnswer(round,queryIndex,choice);responses.push({queryIndex,answer:choice,correct:result.correct});if(result.correct)xp+=2;
+x.xp.textContent=xp;x.hits.textContent=responses.filter(item=>item.correct).length+" / "+responses.length;
+show(x.feedback,true);x.feedback.className="feedback "+(result.correct?"good":"bad");
+const location=result.expectedPosition==="unassigned"?"in keinem Kasten einsortiert":({left:"links",center:"in der Mitte",right:"rechts"})[result.expectedPosition]+" (Kasten "+Engine.BOXES.find(box=>box.id===result.expectedBoxId).glyph+")";
+x.feedback.textContent=(result.correct?"Richtig. ":"Noch nicht – die Lösung: ")+"„"+result.word+"“ befindet sich "+location+".";
+show(x.answers,false);x.main.classList.remove("hidden");x.main.textContent=queryIndex+1<round.queries.length?"Nächstes Wort":"Runde auswerten";
+setProgress(round.events.length+queryIndex+1,round.events.length+round.queries.length+2);stage="answered";
+}
+function finishRound(){
+const correct=responses.filter(item=>item.correct).length,total=responses.length,accuracy=total?correct/total:0,bonus=1,passed=accuracy>=.75;xp+=bonus;
+latestResult={ruleset:round.ruleset,version:round.version,seed:round.seed,level:round.level,completed:true,correct,total,accuracy:Number(accuracy.toFixed(4)),xpEarned:correct*2+bonus,nextLevelSuggested:passed?Math.min(25,level+1):level,completedAt:new Date().toISOString()};
+x.xp.textContent=xp;x.hits.textContent=correct+" / "+total;x.badge.textContent="Auswertung";x.title.textContent="Runde abgeschlossen";
+x.text.textContent=passed?"Stark! Die nächste Stufe ist freigeschaltet. Du kannst sie annehmen oder diese Stufe wiederholen.":"Danke fürs Durchspielen. Du kannst die Stufe wiederholen oder eine Pause machen – es gibt keinen Abzug.";
+setPositions(round.finalPositions);setWords(round.finalBoxes,true);
+[x.query,x.prompt,x.answers,x.event,x.feedback].forEach(node=>show(node,false));show(x.result,true);
+x.result.innerHTML='<div class="result-grid"><div class="result-tile"><small>Richtige Antworten</small><strong>'+correct+' / '+total+'</strong></div><div class="result-tile"><small>Trefferquote in dieser Runde</small><strong>'+Math.round(accuracy*100)+'%</strong></div><div class="result-tile"><small>Verdiente XP</small><strong>+'+latestResult.xpEarned+'</strong></div></div><p class="hint">Die Wortverteilung ist hier zur Nachbesprechung wieder sichtbar. Deine Antworten und dein Ergebnis werden nicht automatisch übertragen oder veröffentlicht.</p>';
+x.main.classList.add("hidden");show(x.exportButton,true);show(x.restart,true);show(x.board,true);setProgress(1,1);stage="results";
+}
+function next(){
+if(stage==="home"||stage==="results"){startRound();return;}
+if(stage==="study"){eventIndex=0;showUpdate();return;}
+if(stage==="updates"){eventIndex++;showUpdate();return;}
+if(stage==="answered"){queryIndex++;if(queryIndex<round.queries.length)showQuestion();else finishRound();}
+}
+function exportResult(){
+if(!latestResult)return;
+const blob=new Blob([JSON.stringify(latestResult,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+link.href=url;link.download="matrixgame-wortfracht-run.json";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+}
+x.main.addEventListener("click",next);x.restart.addEventListener("click",startRound);x.exportButton.addEventListener("click",exportResult);
+x.answers.addEventListener("click",event=>{const button=event.target.closest("button[data-answer]");if(button)answer(button.dataset.answer);});
+document.addEventListener("keydown",event=>{if(stage!=="quiz"||event.altKey||event.ctrlKey||event.metaKey)return;const map={"1":"left","2":"center","3":"right","0":"unassigned"};if(map[event.key]){event.preventDefault();answer(map[event.key]);}});
+x.level.textContent="1 / 25";x.xp.textContent="0";
+})();
+</script>
+</body>
+</html>
