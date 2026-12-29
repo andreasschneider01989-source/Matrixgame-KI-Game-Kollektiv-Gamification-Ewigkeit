@@ -1,4 +1,4 @@
-name: Grid Tactics Editor
+name: Grid Tactics AI Lab
 
 on:
   push:
@@ -31,8 +31,11 @@ jobs:
             /matrixgame-core/matrixgame-core/src/matrixgame/strategy/SearchAlgorithms.java
             /matrixgame-core/matrixgame-core/src/matrixgame/strategy/DecisionTrace.java
             /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsGame.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsSearch.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsTournament.java
             /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsEditor.java
             /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsSelfCheck.java
+            /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java
             /matrixgame-core/matrixgame-core/apps/grid-tactics-editor/README.md
             /.github/workflows/grid-tactics-editor.yml
           sparse-checkout-cone-mode: false
@@ -40,7 +43,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: Compile editor and engine
+      - name: Compile editor, engine and checks
         working-directory: matrixgame-core/matrixgame-core
         run: |
           mkdir -p build
@@ -49,8 +52,14 @@ jobs:
             src/matrixgame/strategy/SearchAlgorithms.java \
             src/matrixgame/strategy/DecisionTrace.java \
             src/matrixgame/gridtactics/GridTacticsGame.java \
+            src/matrixgame/gridtactics/GridTacticsSearch.java \
+            src/matrixgame/gridtactics/GridTacticsTournament.java \
             src/matrixgame/gridtactics/GridTacticsEditor.java \
-            test/matrixgame/gridtactics/GridTacticsSelfCheck.java
-      - name: Run deterministic self-checks
+            test/matrixgame/gridtactics/GridTacticsSelfCheck.java \
+            test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java
+      - name: Run baseline checks
         working-directory: matrixgame-core/matrixgame-core
         run: java -cp build matrixgame.gridtactics.GridTacticsSelfCheck
+      - name: Run advanced checks
+        working-directory: matrixgame-core/matrixgame-core
+        run: java -cp build matrixgame.gridtactics.GridTacticsAdvancedSelfCheck

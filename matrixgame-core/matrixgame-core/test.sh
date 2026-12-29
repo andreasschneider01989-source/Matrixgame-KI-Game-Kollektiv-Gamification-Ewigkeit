@@ -10,3 +10,4 @@ java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.strategy.StrategyA
 java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.cognition.MemoryTrainingSelfCheck
 
 java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.gridtactics.GridTacticsSelfCheck
+java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.gridtactics.GridTacticsAdvancedSelfCheck

@@ -34,7 +34,7 @@ public final class GridTacticsSelfCheck {
         GridTacticsGame.Action move = firstMoves.stream()
                 .filter(a -> a.type() == GridTacticsGame.ActionType.MOVE).findFirst().orElseThrow();
         GridTacticsGame.State afterMove = game.apply(start, move);
-        check(afterMove.currentPlayer() == 1 && afterMove.ply() == 1, "One action changes the active team");
+        check(afterMove.currentPlayer() == 1 && afterMove.activeUnitId() == null && afterMove.ply() == 1, "A completed single-unit activation hands the turn to the opponent");
         check(!game.stateKey(start).equals(game.stateKey(afterMove)), "Applying an action creates a new immutable state");
         check(!start.unit(move.unitId()).position().equals(afterMove.unit(move.unitId()).position()),
                 "Original state remains unchanged after transition");

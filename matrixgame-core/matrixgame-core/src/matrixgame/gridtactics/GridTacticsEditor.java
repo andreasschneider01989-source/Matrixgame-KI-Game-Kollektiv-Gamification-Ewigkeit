@@ -1,8 +1,5 @@
 package matrixgame.gridtactics;
 
-import matrixgame.strategy.DecisionTrace;
-import matrixgame.strategy.SearchAlgorithms;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -16,6 +13,7 @@ import javax.swing.JSpinner;
 import javax.swing.JToggleButton;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -27,21 +25,26 @@ import java.awt.GridLayout;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.time.Instant;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
-/** Desktop editor and local two-team game. No networking or telemetry. */
+/** Interactive Swing editor and local Human/AI/AI-vs-AI game. */
 @SuppressWarnings("serial")
 public final class GridTacticsEditor extends JFrame {
     private static final long serialVersionUID = 1L;
+    private static final int AI_AUTO_ACTION_CAP = 120;
+
     private final GridTacticsGame game = new GridTacticsGame();
     private GridTacticsGame.State state;
     private final Deque<GridTacticsGame.State> history = new ArrayDeque<>();
     private final String runId = UUID.randomUUID().toString();
     private int traceCounter;
+    private int consecutiveAiActions;
+    private boolean aiStepScheduled;
     private GridTacticsGame.Unit selected;
     private boolean editorMode = true;
     private boolean placingUnit;
@@ -49,18 +52,31 @@ public final class GridTacticsEditor extends JFrame {
 
     private final GridCanvas canvas = new GridCanvas();
     private final JLabel status = new JLabel("Editor bereit. Wähle eine Unit oder platziere neue Einheiten.");
+    private final JLabel selectedInfo = new JLabel("<html><b>Keine Unit ausgewählt</b></html>");
+    private final JLabel searchInfo = new JLabel("<html>Bewertung: Heuristik-Skala, keine kalibrierte Gewinnwahrscheinlichkeit.</html>");
+
     private final JComboBox<String> teamChoice = new JComboBox<>(new String[]{"Team Blau", "Team Rot"});
     private final JComboBox<String> archetypeChoice = new JComboBox<>(new String[]{"König", "Infanterie", "Fernkämpfer", "Späher"});
     private final JSpinner hp = spinner(12, 1, 100, 1);
     private final JSpinner damage = spinner(4, 0, 30, 1);
     private final JSpinner move = spinner(2, 0, 8, 1);
     private final JSpinner range = spinner(1, 0, 8, 1);
+    private final JCheckBox moveAndAttack = new JCheckBox("Bewegen + Angreifen im Teamzug");
     private final JSpinner width = spinner(8, 6, 20, 1);
     private final JSpinner height = spinner(8, 6, 20, 1);
-    private final JComboBox<GridTacticsGame.DistanceMetric> metric = new JComboBox<>(GridTacticsGame.DistanceMetric.values());
-    private final JCheckBox lineOfSight = new JCheckBox("Terrain blockiert Angriffe entlang der Sichtlinie");
-    private final JCheckBox aiEnabled = new JCheckBox("Team Rot: Minimax-Gegner", true);
-    private final JSpinner searchDepth = spinner(2, 1, 3, 1);
+    private final JComboBox<GridTacticsGame.DistanceMetric> metric =
+            new JComboBox<>(GridTacticsGame.DistanceMetric.values());
+    private final JCheckBox lineOfSight = new JCheckBox("Blockfelder sperren Sichtlinie");
+
+    private final JComboBox<String> blueController = new JComboBox<>(new String[]{"Mensch", "KI"});
+    private final JComboBox<String> redController = new JComboBox<>(new String[]{"KI", "Mensch"});
+    private final JComboBox<GridTacticsSearch.EvaluationProfile> blueProfile =
+            new JComboBox<>(GridTacticsSearch.EvaluationProfile.values());
+    private final JComboBox<GridTacticsSearch.EvaluationProfile> redProfile =
+            new JComboBox<>(GridTacticsSearch.EvaluationProfile.values());
+    private final JSpinner searchDepth = spinner(3, 1, 12, 1);
+    private final JSpinner searchTimeMs = spinner(250, 25, 5000, 25);
+
     private final JToggleButton editorToggle = new JToggleButton("Editor: EIN", true);
     private final JButton placeButton = new JButton("Unit platzieren …");
     private final JButton blockButton = new JButton("Blockfeld setzen/entfernen");
@@ -68,21 +84,23 @@ public final class GridTacticsEditor extends JFrame {
     private final JButton updateStatsButton = new JButton("Unit-Werte übernehmen");
     private final JButton startButton = new JButton("Spiel starten");
     private final JButton undoButton = new JButton("Rückgängig");
-    private final JButton passButton = new JButton("Passen (nur ohne legale Aktion)");
+    private final JButton endTurnButton = new JButton("Unit-Aktivierung beenden");
+    private final JButton benchmarkButton = new JButton("Evaluierungen vergleichen (2 Partien)");
+    private final JButton continueAiButton = new JButton("KI-Duell fortsetzen");
 
     public GridTacticsEditor() {
-        super("Matrixgame — Grid Tactics & Minimax Editor v0.1");
+        super("Matrixgame — Grid Tactics AI Lab v0.2");
         state = game.newGame(defaultRules());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(8, 8));
         add(buildTopBar(), BorderLayout.NORTH);
         canvas.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         add(new JScrollPane(canvas), BorderLayout.CENTER);
-        add(buildSidePanel(), BorderLayout.EAST);
+        add(new JScrollPane(buildSidePanel()), BorderLayout.EAST);
         status.setBorder(BorderFactory.createEmptyBorder(5, 10, 8, 10));
         add(status, BorderLayout.SOUTH);
-        setMinimumSize(new Dimension(950, 690));
-        setSize(1120, 800);
+        setMinimumSize(new Dimension(1180, 760));
+        setSize(1460, 900);
         setLocationRelativeTo(null);
         refresh();
     }
@@ -100,16 +118,32 @@ public final class GridTacticsEditor extends JFrame {
         panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 0, 8));
         JButton newGame = new JButton("Neue Demo");
         newGame.addActionListener(e -> resetDemo());
-        editorToggle.addActionListener(e -> toggleEditor());
+        editorToggle.addActionListener(e -> {
+            if (editorToggle.isSelected()) {
+                editorMode = true;
+                placingUnit = false;
+                blockingTerrain = false;
+                status.setText("Editor aktiviert. Das Spiel ist pausiert; Änderungen bleiben lokal.");
+                refresh();
+            } else {
+                startGame();
+            }
+        });
         startButton.addActionListener(e -> startGame());
         undoButton.addActionListener(e -> undo());
+        continueAiButton.addActionListener(e -> {
+            consecutiveAiActions = 0;
+            runAiIfNeeded();
+        });
         panel.add(newGame);
         panel.add(editorToggle);
         panel.add(startButton);
         panel.add(undoButton);
-        panel.add(aiEnabled);
-        panel.add(new JLabel("Minimax Tiefe:"));
-        panel.add(searchDepth);
+        panel.add(new JLabel("Blau:"));
+        panel.add(blueController);
+        panel.add(new JLabel("Rot:"));
+        panel.add(redController);
+        panel.add(continueAiButton);
         return panel;
     }
 
@@ -117,38 +151,65 @@ public final class GridTacticsEditor extends JFrame {
         JPanel panel = new JPanel(new GridLayout(0, 1, 4, 4));
         panel.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createEmptyBorder(8, 0, 8, 8),
-                BorderFactory.createTitledBorder("Regeln & Unit-Editor")));
-        panel.setPreferredSize(new Dimension(285, 600));
-        panel.add(new JLabel("Spielfeldgröße"));
+                BorderFactory.createTitledBorder("Regeln, Units & KI-Labor")));
+        panel.setPreferredSize(new Dimension(360, 850));
+
+        panel.add(new JLabel("Spielfeld"));
         panel.add(labeled("Breite", width));
         panel.add(labeled("Höhe", height));
-        panel.add(new JLabel("Distanzmetrik"));
-        panel.add(metric);
+        panel.add(labeled("Distanz", metric));
         panel.add(lineOfSight);
         JButton applyRules = new JButton("Spielfeldregeln anwenden");
         applyRules.addActionListener(e -> applyBoardRules());
         panel.add(applyRules);
-        panel.add(new JLabel(""));
-        panel.add(new JLabel("Einheit konfigurieren"));
+
+        panel.add(new JLabel(" "));
+        panel.add(new JLabel("Unit-Editor"));
         panel.add(labeled("Team", teamChoice));
         panel.add(labeled("Klasse", archetypeChoice));
         panel.add(labeled("Lebenspunkte", hp));
         panel.add(labeled("Schaden", damage));
         panel.add(labeled("Bewegung (Felder)", move));
         panel.add(labeled("Angriffsreichweite", range));
+        panel.add(moveAndAttack);
         archetypeChoice.addActionListener(e -> loadPreset());
         placeButton.addActionListener(e -> beginPlacement());
         updateStatsButton.addActionListener(e -> updateSelectedStats());
         removeButton.addActionListener(e -> removeSelected());
         blockButton.addActionListener(e -> toggleBlockingMode());
-        passButton.addActionListener(e -> passTurn());
+        endTurnButton.addActionListener(e -> endTeamTurn());
         panel.add(placeButton);
         panel.add(updateStatsButton);
         panel.add(removeButton);
         panel.add(blockButton);
-        panel.add(passButton);
-        panel.add(new JLabel(""));
-        JLabel guide = new JLabel("<html><b>Spielregeln</b><br>• Ein Zug = eine Unit bewegen ODER angreifen.<br>• König besiegen = Partie gewinnen.<br>• Bewegung: kürzester Pfad, blockierte Felder zählen nicht.<br>• Angriff: konfigurierte Distanz; optional Sichtlinie.<br>• Keine Zeit- oder XP-Strafen.</html>");
+        panel.add(endTurnButton);
+
+        panel.add(new JLabel(" "));
+        panel.add(new JLabel("Ausgewählte Unit"));
+        selectedInfo.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(90, 110, 130)),
+                BorderFactory.createEmptyBorder(7, 7, 7, 7)));
+        panel.add(selectedInfo);
+
+        panel.add(new JLabel(" "));
+        panel.add(new JLabel("KI-Konfiguration"));
+        panel.add(labeled("Blau bewertet mit", blueProfile));
+        panel.add(labeled("Rot bewertet mit", redProfile));
+        panel.add(labeled("Maximale Suchtiefe", searchDepth));
+        panel.add(labeled("Zeitlimit je Zug (ms)", searchTimeMs));
+        benchmarkButton.addActionListener(e -> runBenchmark());
+        panel.add(benchmarkButton);
+        searchInfo.setBorder(BorderFactory.createEmptyBorder(6, 3, 6, 3));
+        panel.add(searchInfo);
+
+        JLabel guide = new JLabel("<html><b>Spielregeln v0.2</b><br>"
+                + "• Einzelaktion: Bewegung ODER Angriff pro Teamzug.<br>"
+                + "• Flexibel: eine Bewegung UND ein Angriff pro Teamzug.<br>"
+                + "• „Teamzug beenden“ wechselt die Farbe.<br>"
+                + "• Rot markierte Gegner können ausgewählt angegriffen werden.<br>"
+                + "• König besiegen = Partie gewinnen.<br>"
+                + "• Minimax: iterative Vertiefung + Alpha-Beta + Zeitlimit.<br>"
+                + "• Gewinn-Tendenz ist ein Heuristikindex, keine echte Prozentprognose.</html>");
         panel.add(guide);
         return panel;
     }
@@ -165,28 +226,16 @@ public final class GridTacticsEditor extends JFrame {
         history.clear();
         selected = null;
         editorMode = true;
+        consecutiveAiActions = 0;
         editorToggle.setSelected(true);
         editorToggle.setText("Editor: EIN");
-        status.setText("Neue Demo geladen. Team Blau beginnt; du kannst das Brett zuerst editieren.");
-        refresh();
-    }
-
-    private void toggleEditor() {
-        if (editorToggle.isSelected()) {
-            editorMode = true;
-            placingUnit = false;
-            blockingTerrain = false;
-            startButton.setText("Spiel starten");
-            status.setText("Editor aktiv. Änderungen betreffen nur das lokale Brett.");
-        } else {
-            startGame();
-        }
+        status.setText("Demo neu geladen. Flexible Fernkämpfer und Späher können bewegen und angreifen.");
         refresh();
     }
 
     private void startGame() {
         if (!state.hasKing(0) || !state.hasKing(1)) {
-            JOptionPane.showMessageDialog(this, "Jedes Team braucht genau einen König, um zu starten.",
+            JOptionPane.showMessageDialog(this, "Jedes Team braucht einen König, um zu starten.",
                     "König fehlt", JOptionPane.INFORMATION_MESSAGE);
             editorToggle.setSelected(true);
             editorMode = true;
@@ -197,9 +246,9 @@ public final class GridTacticsEditor extends JFrame {
         editorToggle.setText("Editor: AUS");
         placingUnit = false;
         blockingTerrain = false;
-        startButton.setText("Spiel läuft");
-        status.setText("Team Blau am Zug. Wähle eine eigene Unit und dann ein Ziel oder einen Gegner.");
         selected = null;
+        consecutiveAiActions = 0;
+        status.setText("Spiel gestartet. Team " + teamName(state.currentPlayer()) + " beginnt.");
         refresh();
         runAiIfNeeded();
     }
@@ -215,32 +264,41 @@ public final class GridTacticsEditor extends JFrame {
             editorMode = true;
             editorToggle.setSelected(true);
             editorToggle.setText("Editor: EIN");
-            status.setText("Regeln übernommen; das Brett wurde mit einer neuen Demo-Aufstellung zurückgesetzt.");
+            status.setText("Regeln übernommen; neue Demo-Aufstellung geladen.");
             refresh();
-        } catch (IllegalArgumentException ex) { showError(ex.getMessage()); }
+        } catch (IllegalArgumentException ex) {
+            showError(ex.getMessage());
+        }
     }
 
     private void loadPreset() {
         String kind = (String) archetypeChoice.getSelectedItem();
         if (kind == null) return;
         switch (kind) {
-            case "König" -> setStats(18, 4, 1, 1);
-            case "Infanterie" -> setStats(12, 5, 2, 1);
-            case "Fernkämpfer" -> setStats(8, 3, 1, 3);
-            case "Späher" -> setStats(7, 3, 3, 1);
-            default -> { }
+            case "König" -> setStats(18, 4, 1, 1, false);
+            case "Infanterie" -> setStats(12, 5, 2, 1, false);
+            case "Fernkämpfer" -> setStats(8, 3, 1, 3, true);
+            case "Späher" -> setStats(7, 3, 3, 1, true);
+            default -> setStats(10, 4, 2, 1, false);
         }
     }
 
-    private void setStats(int h, int d, int m, int r) {
-        hp.setValue(h); damage.setValue(d); move.setValue(m); range.setValue(r);
+    private void setStats(int h, int d, int m, int r, boolean flexible) {
+        hp.setValue(h);
+        damage.setValue(d);
+        move.setValue(m);
+        range.setValue(r);
+        moveAndAttack.setSelected(flexible);
     }
 
     private GridTacticsGame.UnitSpec specFromControls() {
         String kind = (String) archetypeChoice.getSelectedItem();
+        GridTacticsGame.ActionEconomy economy = moveAndAttack.isSelected()
+                ? GridTacticsGame.ActionEconomy.MOVE_AND_ATTACK
+                : GridTacticsGame.ActionEconomy.SINGLE_ACTION;
         return new GridTacticsGame.UnitSpec(kind == null ? "Custom" : kind,
                 (Integer) hp.getValue(), (Integer) damage.getValue(),
-                (Integer) move.getValue(), (Integer) range.getValue(), "König".equals(kind));
+                (Integer) move.getValue(), (Integer) range.getValue(), "König".equals(kind), economy);
     }
 
     private void beginPlacement() {
@@ -248,7 +306,7 @@ public final class GridTacticsEditor extends JFrame {
         placingUnit = true;
         blockingTerrain = false;
         selected = null;
-        status.setText("Platzierungsmodus: Klicke ein freies Feld. Team und Werte kommen aus dem rechten Editor.");
+        status.setText("Platzierungsmodus: Klicke ein freies Feld. Team und Profil kommen aus dem Unit-Editor.");
         refresh();
     }
 
@@ -266,9 +324,12 @@ public final class GridTacticsEditor extends JFrame {
             pushHistory();
             state = game.updateUnitSpec(state, selected.id(), specFromControls());
             selected = state.unit(selected.id());
-            status.setText("Unit-Werte aktualisiert: " + selected.id());
+            status.setText("Unit-Profil aktualisiert: " + selected.id());
             refresh();
-        } catch (IllegalArgumentException ex) { undoLastHistory(); showError(ex.getMessage()); }
+        } catch (IllegalArgumentException ex) {
+            undoLastHistory();
+            showError(ex.getMessage());
+        }
     }
 
     private void removeSelected() {
@@ -276,18 +337,17 @@ public final class GridTacticsEditor extends JFrame {
         pushHistory();
         state = game.removeUnit(state, selected.id());
         selected = null;
-        status.setText("Unit entfernt. (Könige können im Editor ebenfalls neu gesetzt werden.)");
+        status.setText("Unit entfernt. Ein König kann im Editor neu platziert werden.");
         refresh();
     }
 
-    private void passTurn() {
+    private void endTeamTurn() {
         if (editorMode || game.isTerminal(state)) return;
-        List<GridTacticsGame.Action> legal = game.legalActions(state);
-        if (legal.size() != 1 || legal.get(0).type() != GridTacticsGame.ActionType.PASS) {
-            status.setText("Passen ist nur erlaubt, wenn keine legale Bewegung oder Attacke existiert.");
-            return;
-        }
-        applyHumanAction(legal.get(0));
+        GridTacticsGame.Action end = game.legalActions(state).stream()
+                .filter(a -> a.type() == GridTacticsGame.ActionType.END_TURN
+                        || a.type() == GridTacticsGame.ActionType.PASS).findFirst().orElse(null);
+        if (end == null) return;
+        applyHumanAction(end);
         refresh();
         runAiIfNeeded();
     }
@@ -296,6 +356,7 @@ public final class GridTacticsEditor extends JFrame {
         if (history.isEmpty()) { status.setText("Noch kein Zug oder Editiervorgang zum Rückgängigmachen."); return; }
         state = history.pop();
         selected = null;
+        consecutiveAiActions = 0;
         status.setText("Letzte Aktion rückgängig gemacht.");
         refresh();
     }
@@ -307,7 +368,7 @@ public final class GridTacticsEditor extends JFrame {
         GridTacticsGame.Unit onCell = state.unitAt(position);
         if (editorMode) {
             if (blockingTerrain) {
-                try { pushHistory(); state = game.toggleBlocked(state, position); status.setText("Terrain aktualisiert auf Feld " + position); }
+                try { pushHistory(); state = game.toggleBlocked(state, position); status.setText("Terrain aktualisiert: " + position); }
                 catch (IllegalArgumentException ex) { undoLastHistory(); showError(ex.getMessage()); }
             } else if (placingUnit) {
                 try {
@@ -315,54 +376,72 @@ public final class GridTacticsEditor extends JFrame {
                     int team = teamChoice.getSelectedIndex();
                     state = game.addUnit(state, team, position, specFromControls());
                     placingUnit = false;
-                    status.setText("Unit platziert. Du kannst Werte ändern oder das Spiel starten.");
-                } catch (IllegalArgumentException ex) { undoLastHistory(); showError(ex.getMessage()); }
+                    status.setText("Unit platziert. Profil kann weiter angepasst werden.");
+                } catch (IllegalArgumentException ex) {
+                    undoLastHistory();
+                    showError(ex.getMessage());
+                }
             } else if (onCell != null) {
-                selected = onCell;
-                teamChoice.setSelectedIndex(selected.team());
-                archetypeChoice.setSelectedItem(selected.spec().archetype());
-                hp.setValue(selected.spec().maxHealth());
-                damage.setValue(selected.spec().damage());
-                move.setValue(selected.spec().moveRange());
-                range.setValue(selected.spec().attackRange());
-                status.setText("Ausgewählt: " + selected.id() + " — Team " + (selected.team() == 0 ? "Blau" : "Rot"));
+                loadUnitIntoEditor(onCell);
+                status.setText("Ausgewählt: " + onCell.id() + " — Team " + teamName(onCell.team()));
             } else if (selected != null) {
-                try { pushHistory(); state = game.moveUnitInEditor(state, selected.id(), position); selected = state.unit(selected.id()); }
-                catch (IllegalArgumentException ex) { undoLastHistory(); showError(ex.getMessage()); }
+                try {
+                    pushHistory();
+                    state = game.moveUnitInEditor(state, selected.id(), position);
+                    selected = state.unit(selected.id());
+                } catch (IllegalArgumentException ex) {
+                    undoLastHistory();
+                    showError(ex.getMessage());
+                }
             }
             refresh();
             return;
         }
         if (game.isTerminal(state)) { status.setText("Partie beendet. Nutze Neue Demo, um neu zu starten."); return; }
+        if (isAi(state.currentPlayer())) { status.setText("Diese Farbe wird gerade von der KI gesteuert."); return; }
+
         if (selected == null) {
             if (onCell != null && onCell.team() == state.currentPlayer()) {
+                if (state.activeUnitId() != null && !state.activeUnitId().equals(onCell.id())) {
+                    status.setText("Diese Unit ist bereits aktiviert. Wähle " + state.activeUnitId() + ".");
+                    refresh();
+                    return;
+                }
                 selected = onCell;
-                status.setText("Ausgewählt: " + selected.id() + " — Zug " + (state.ply() + 1));
-            } else status.setText("Wähle eine eigene Unit des aktiven Teams.");
+                status.setText("Ausgewählt: " + selected.id() + " — Team " + teamName(state.currentPlayer()));
+            } else {
+                status.setText("Wähle zuerst eine eigene Unit des aktiven Teams.");
+            }
             refresh();
             return;
         }
         if (onCell != null && onCell.team() == state.currentPlayer()) {
+            if (state.activeUnitId() != null && !state.activeUnitId().equals(onCell.id())) {
+                status.setText("Diese Unit ist bereits aktiviert. Beende zuerst ihre zweite Aktion oder den Zug.");
+                refresh();
+                return;
+            }
             selected = onCell;
             status.setText("Ausgewählt: " + selected.id());
             refresh();
             return;
         }
-        List<GridTacticsGame.Action> legal = game.legalActions(state);
+
         GridTacticsGame.Action chosen = null;
-        if (onCell != null) {
-            for (GridTacticsGame.Action action : legal) {
-                if (action.type() == GridTacticsGame.ActionType.ATTACK
-                        && action.unitId().equals(selected.id()) && action.targetUnitId().equals(onCell.id())) { chosen = action; break; }
+        for (GridTacticsGame.Action action : game.legalActions(state)) {
+            if (onCell != null && action.type() == GridTacticsGame.ActionType.ATTACK
+                    && action.unitId().equals(selected.id()) && action.targetUnitId().equals(onCell.id())) {
+                chosen = action;
+                break;
             }
-        } else {
-            for (GridTacticsGame.Action action : legal) {
-                if (action.type() == GridTacticsGame.ActionType.MOVE
-                        && action.unitId().equals(selected.id()) && action.destination().equals(position)) { chosen = action; break; }
+            if (onCell == null && action.type() == GridTacticsGame.ActionType.MOVE
+                    && action.unitId().equals(selected.id()) && action.destination().equals(position)) {
+                chosen = action;
+                break;
             }
         }
         if (chosen == null) {
-            status.setText("Dieses Ziel ist für die ausgewählte Unit nicht legal. Markierte Felder zeigen Bewegungsziele.");
+            status.setText("Ziel nicht legal. Grün = Bewegung; rot markierte Gegner = möglicher Angriff.");
         } else {
             applyHumanAction(chosen);
         }
@@ -370,47 +449,153 @@ public final class GridTacticsEditor extends JFrame {
         runAiIfNeeded();
     }
 
+    private void loadUnitIntoEditor(GridTacticsGame.Unit unit) {
+        selected = unit;
+        teamChoice.setSelectedIndex(unit.team());
+        archetypeChoice.setSelectedItem(unit.spec().archetype());
+        hp.setValue(unit.spec().maxHealth());
+        damage.setValue(unit.spec().damage());
+        move.setValue(unit.spec().moveRange());
+        range.setValue(unit.spec().attackRange());
+        moveAndAttack.setSelected(unit.spec().actionEconomy() == GridTacticsGame.ActionEconomy.MOVE_AND_ATTACK);
+    }
+
     private void applyHumanAction(GridTacticsGame.Action action) {
+        int teamBefore = state.currentPlayer();
         pushHistory();
         state = game.apply(state, action);
         selected = null;
-        status.setText(describe(action) + " — Team " + (state.currentPlayer() == 0 ? "Blau" : "Rot") + " ist am Zug.");
-        if (game.isTerminal(state)) status.setText("Partie beendet — Team " + (game.winner(state) == 0 ? "Blau" : "Rot") + " gewinnt: König besiegt.");
+        if (action.type() == GridTacticsGame.ActionType.MOVE || action.type() == GridTacticsGame.ActionType.ATTACK) {
+            GridTacticsGame.Unit acted = state.unit(action.unitId());
+            boolean hasMoreForUnit = acted != null && state.currentPlayer() == teamBefore
+                    && game.legalActions(state).stream().anyMatch(a -> action.unitId().equals(a.unitId()));
+            if (hasMoreForUnit) selected = acted;
+        }
+        status.setText(describe(action) + " — Team " + teamName(state.currentPlayer()) + " ist am Zug.");
+        if (game.isTerminal(state)) {
+            status.setText("Partie beendet — Team " + teamName(game.winner(state)) + " gewinnt: König besiegt.");
+        }
     }
 
     private void runAiIfNeeded() {
-        if (editorMode || !aiEnabled.isSelected() || game.isTerminal(state) || state.currentPlayer() != 1) return;
-        int depthValue = (Integer) searchDepth.getValue();
-        SearchAlgorithms.SearchResult<GridTacticsGame.Action> result;
-        try {
-            result = SearchAlgorithms.minimaxAlphaBeta(game, state, depthValue);
-        } catch (RuntimeException ex) {
-            status.setText("Minimax konnte nicht suchen: " + ex.getMessage());
+        if (aiStepScheduled || editorMode || game.isTerminal(state) || !isAi(state.currentPlayer())) return;
+        if (consecutiveAiActions >= AI_AUTO_ACTION_CAP) {
+            status.setText("KI-Duell nach " + AI_AUTO_ACTION_CAP
+                    + " Aktionen pausiert. „KI-Duell fortsetzen“ startet den nächsten Abschnitt.");
+            refresh();
             return;
         }
-        if (result.action() == null) return;
-        DecisionTrace trace = DecisionTrace.capture(runId, "event-" + (++traceCounter), Instant.now(),
-                "matrixgame.grid-tactics", "0.1.0", state.ply(), 0L, depthValue, game, state, result);
-        pushHistory();
-        state = game.apply(state, result.action());
-        selected = null;
-        status.setText("Minimax: " + describe(result.action()) + " | Tiefe " + depthValue
-                + " | Knoten " + trace.searchStats().nodesVisited() + " | verworfene Äste "
-                + trace.searchStats().prunedBranches() + (game.isTerminal(state) ? " | Team Rot gewinnt!" : " | Team Blau ist am Zug."));
+
+        // Snapshot the immutable position; search runs off the Swing event thread.
+        final GridTacticsGame.State searchState = state;
+        final int actingTeam = state.currentPlayer();
+        final GridTacticsSearch.EvaluationProfile profile = profileFor(actingTeam);
+        final int depth = (Integer) searchDepth.getValue();
+        final long timeMs = (Integer) searchTimeMs.getValue();
+        aiStepScheduled = true;
+        status.setText("KI Team " + teamName(actingTeam) + " sucht mit " + profile
+                + " (Tiefe " + depth + ", " + timeMs + " ms) …");
         refresh();
+
+        new SwingWorker<GridTacticsSearch.SearchResult, Void>() {
+            @Override
+            protected GridTacticsSearch.SearchResult doInBackground() {
+                return GridTacticsSearch.search(game, searchState, depth, timeMs, profile);
+            }
+
+            @Override
+            protected void done() {
+                aiStepScheduled = false;
+                // Discard stale calculations after undo, reset, editor changes or another state transition.
+                if (editorMode || state != searchState || game.isTerminal(state)
+                        || state.currentPlayer() != actingTeam || !isAi(state.currentPlayer())) {
+                    refresh();
+                    if (!editorMode && !game.isTerminal(state) && isAi(state.currentPlayer())) runAiIfNeeded();
+                    return;
+                }
+                try {
+                    GridTacticsSearch.SearchResult result = get();
+                    if (result.action() == null) {
+                        status.setText("Die KI hat keine Aktion geliefert.");
+                        refresh();
+                        return;
+                    }
+                    GridTacticsGame.Action action = result.action();
+                    pushHistory();
+                    state = game.apply(state, action);
+                    selected = null;
+                    consecutiveAiActions++;
+                    traceCounter++;
+                    searchInfo.setText("<html><b>Letzte KI-Entscheidung</b><br>"
+                            + profile + " · Tiefe " + result.completedDepth() + "/" + depth
+                            + " · " + result.nodesVisited() + " Knoten · " + result.prunedBranches() + " Prunes<br>"
+                            + result.elapsedMillis() + " ms · Heuristik-Tendenz "
+                            + String.format(java.util.Locale.ROOT, "%.1f", result.heuristicTendency())
+                            + "/100" + (result.timedOut() ? " · Zeitlimit erreicht" : "") + "</html>");
+                    status.setText("KI Team " + teamName(actingTeam) + ": " + describe(action)
+                            + " | Tiefe " + result.completedDepth() + "/" + depth
+                            + " | " + result.nodesVisited() + " Knoten"
+                            + (game.isTerminal(state) ? " | Team " + teamName(game.winner(state)) + " gewinnt!"
+                            : " | Team " + teamName(state.currentPlayer()) + " ist am Zug."));
+                    if (game.isTerminal(state)) consecutiveAiActions = 0;
+                    refresh();
+                    runAiIfNeeded();
+                } catch (Exception ex) {
+                    status.setText("KI-Suche fehlgeschlagen: " + ex.getMessage());
+                    refresh();
+                }
+            }
+        }.execute();
     }
+
+    private void runBenchmark() {
+        GridTacticsSearch.EvaluationProfile a = (GridTacticsSearch.EvaluationProfile) blueProfile.getSelectedItem();
+        GridTacticsSearch.EvaluationProfile b = (GridTacticsSearch.EvaluationProfile) redProfile.getSelectedItem();
+        int depth = (Integer) searchDepth.getValue();
+        long time = (Integer) searchTimeMs.getValue();
+        GridTacticsGame.State initial = game.newGame(state.rules());
+        benchmarkButton.setEnabled(false);
+        status.setText("Vergleich läuft: " + a + " gegen " + b + ", mit vertauschten Teamfarben …");
+        new SwingWorker<GridTacticsTournament.PairResult, Void>() {
+            @Override protected GridTacticsTournament.PairResult doInBackground() {
+                return GridTacticsTournament.comparePair(game, initial, a, b, depth, time, 16);
+            }
+            @Override protected void done() {
+                benchmarkButton.setEnabled(true);
+                try {
+                    GridTacticsTournament.PairResult result = get();
+                    searchInfo.setText("<html><b>Side-Swap-Vergleich</b><br>" + result.summary()
+                            + "<br>" + result.totalNodesVisited() + " Suchknoten · " + depth
+                            + " Aktivierungstiefe · " + time + " ms/Zug</html>");
+                    status.setText("Vergleich abgeschlossen. Zwei Partien mit getauschten Farben; kleine Stichprobe, kein allgemeines Stärke-Rating.");
+                } catch (Exception ex) {
+                    status.setText("Vergleich fehlgeschlagen: " + ex.getMessage());
+                }
+            }
+        }.execute();
+    }
+
+    private boolean isAi(int team) {
+        return "KI".equals((team == 0 ? blueController : redController).getSelectedItem());
+    }
+
+    private GridTacticsSearch.EvaluationProfile profileFor(int team) {
+        return (GridTacticsSearch.EvaluationProfile) (team == 0
+                ? blueProfile.getSelectedItem() : redProfile.getSelectedItem());
+    }
+
+    private static String teamName(int team) { return team == 0 ? "Blau" : "Rot"; }
 
     private static String describe(GridTacticsGame.Action action) {
         return switch (action.type()) {
             case MOVE -> action.unitId() + " bewegt nach " + action.destination();
             case ATTACK -> action.unitId() + " greift " + action.targetUnitId() + " an";
-            case PASS -> "Keine legale Aktion — passen";
+            case END_TURN -> "Unit-Aktivierung beendet";
+            case PASS -> "Keine Aktion möglich — Zug weitergegeben";
         };
     }
 
-    private void showError(String message) {
-        status.setText("Hinweis: " + message);
-    }
+    private void showError(String message) { status.setText("Hinweis: " + message); }
 
     private void refresh() {
         canvas.revalidate();
@@ -422,17 +607,45 @@ public final class GridTacticsEditor extends JFrame {
         updateStatsButton.setEnabled(editorMode && selected != null);
         placeButton.setEnabled(editorMode);
         blockButton.setEnabled(editorMode);
-        boolean canPass = !editorMode && !game.isTerminal(state);
-        if (canPass) {
-            List<GridTacticsGame.Action> actions = game.legalActions(state);
-            canPass = actions.size() == 1 && actions.get(0).type() == GridTacticsGame.ActionType.PASS;
+        boolean mayEndUnitActivation = !editorMode && !game.isTerminal(state) && !isAi(state.currentPlayer())
+                && game.legalActions(state).stream().anyMatch(a -> a.type() == GridTacticsGame.ActionType.END_TURN
+                        || a.type() == GridTacticsGame.ActionType.PASS);
+        endTurnButton.setEnabled(mayEndUnitActivation);
+        continueAiButton.setEnabled(!editorMode && !game.isTerminal(state)
+                && isAi(state.currentPlayer()) && consecutiveAiActions >= AI_AUTO_ACTION_CAP);
+        if (selected != null) {
+            GridTacticsGame.Unit current = state.unit(selected.id());
+            selected = current;
         }
-        passButton.setEnabled(canPass);
+        updateSelectedInfo();
+    }
+
+    private void updateSelectedInfo() {
+        if (selected == null) {
+            selectedInfo.setText("<html><b>Keine Unit ausgewählt</b><br>Wähle eine Unit auf dem Raster.</html>");
+            return;
+        }
+        GridTacticsGame.Unit unit = state.unit(selected.id());
+        if (unit == null) return;
+        GridTacticsGame.UnitSpec spec = unit.spec();
+        GridTacticsGame.ActionUsage used = state.usage(unit.id());
+        String economy = spec.actionEconomy() == GridTacticsGame.ActionEconomy.MOVE_AND_ATTACK
+                ? "Bewegung + Angriff" : "Eine Aktion";
+        String usage = spec.actionEconomy() == GridTacticsGame.ActionEconomy.MOVE_AND_ATTACK
+                ? "Bewegt: " + (used.moved() ? "ja" : "nein") + " · Angegriffen: " + (used.attacked() ? "ja" : "nein")
+                : "Aktion verbraucht: " + (used.singleActionUsed() ? "ja" : "nein");
+        selectedInfo.setText("<html><b>" + unit.id() + " · Team " + teamName(unit.team()) + "</b><br>"
+                + "Leben: " + unit.health() + "/" + spec.maxHealth()
+                + " · Schaden: " + spec.damage() + "<br>"
+                + "Geschwindigkeit: " + spec.moveRange() + " Felder"
+                + " · Reichweite: " + spec.attackRange() + "<br>"
+                + "Aktionsprofil: " + economy + "<br>" + usage + "</html>");
     }
 
     private final class GridCanvas extends JPanel {
         private static final long serialVersionUID = 1L;
         private static final int CELL = 62;
+
         GridCanvas() {
             setBackground(new Color(16, 22, 32));
             addMouseListener(new MouseAdapter() {
@@ -446,19 +659,34 @@ public final class GridTacticsEditor extends JFrame {
                 }
             });
         }
+
         @Override public Dimension getPreferredSize() {
-            return new Dimension(state.rules().width() * CELL + 12, state.rules().height() * CELL + 12);
+            return new Dimension(state.rules().width() * CELL + 12, state.rules().height() * CELL + 48);
         }
+
         @Override protected void paintComponent(Graphics graphics) {
             super.paintComponent(graphics);
             Graphics2D g = (Graphics2D) graphics.create();
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             List<GridTacticsGame.Position> validMoves = List.of();
+            Set<String> attackableIds = new HashSet<>();
+            Set<GridTacticsGame.Position> attackableCells = new HashSet<>();
             if (selected != null && !editorMode) {
-                validMoves = game.legalActions(state).stream()
-                        .filter(a -> a.type() == GridTacticsGame.ActionType.MOVE && a.unitId().equals(selected.id()))
-                        .map(GridTacticsGame.Action::destination).toList();
+                for (GridTacticsGame.Action action : game.legalActions(state)) {
+                    if (selected.id().equals(action.unitId()) && action.type() == GridTacticsGame.ActionType.MOVE) {
+                        if (validMoves.isEmpty()) validMoves = new java.util.ArrayList<>();
+                        validMoves = append(validMoves, action.destination());
+                    }
+                    if (selected.id().equals(action.unitId()) && action.type() == GridTacticsGame.ActionType.ATTACK) {
+                        GridTacticsGame.Unit target = state.unit(action.targetUnitId());
+                        if (target != null) {
+                            attackableIds.add(target.id());
+                            attackableCells.add(target.position());
+                        }
+                    }
+                }
             }
+
             for (int y = 0; y < state.rules().height(); y++) {
                 for (int x = 0; x < state.rules().width(); x++) {
                     int px = 6 + x * CELL, py = 6 + y * CELL;
@@ -468,6 +696,13 @@ public final class GridTacticsEditor extends JFrame {
                     if (validMoves.contains(p)) {
                         g.setColor(new Color(70, 180, 125, 115));
                         g.fillRoundRect(px + 4, py + 4, CELL - 10, CELL - 10, 8, 8);
+                    }
+                    if (attackableCells.contains(p)) {
+                        g.setColor(new Color(225, 35, 45, 115));
+                        g.fillRoundRect(px + 3, py + 3, CELL - 8, CELL - 8, 8, 8);
+                        g.setColor(new Color(255, 75, 75));
+                        g.setStroke(new BasicStroke(3f));
+                        g.drawRoundRect(px + 3, py + 3, CELL - 8, CELL - 8, 8, 8);
                     }
                     if (state.blocked().contains(p)) {
                         g.setColor(new Color(95, 103, 113));
@@ -481,12 +716,19 @@ public final class GridTacticsEditor extends JFrame {
                     g.drawRoundRect(px, py, CELL - 2, CELL - 2, 5, 5);
                 }
             }
+
             for (GridTacticsGame.Unit unit : state.units()) {
                 int px = 6 + unit.position().x() * CELL;
                 int py = 6 + unit.position().y() * CELL;
                 boolean isSelected = selected != null && selected.id().equals(unit.id());
+                boolean isAttackable = attackableIds.contains(unit.id());
                 g.setColor(unit.team() == 0 ? new Color(65, 145, 245) : new Color(225, 85, 78));
                 g.fillOval(px + 8, py + 7, CELL - 20, CELL - 20);
+                if (isAttackable) {
+                    g.setColor(new Color(255, 45, 45));
+                    g.setStroke(new BasicStroke(4f));
+                    g.drawOval(px + 4, py + 3, CELL - 12, CELL - 12);
+                }
                 if (isSelected) {
                     g.setColor(new Color(255, 232, 105));
                     g.setStroke(new BasicStroke(3f));
@@ -494,16 +736,28 @@ public final class GridTacticsEditor extends JFrame {
                 }
                 g.setColor(Color.WHITE);
                 g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
-                String glyph = unit.spec().king() ? "K" : unit.spec().archetype().substring(0, 1).toUpperCase(java.util.Locale.ROOT);
+                String glyph = unit.spec().king() ? "K"
+                        : unit.spec().archetype().substring(0, 1).toUpperCase(java.util.Locale.ROOT);
                 g.drawString(glyph, px + CELL / 2 - 7, py + 31);
                 g.setFont(new Font(Font.MONOSPACED, Font.BOLD, 10));
-                g.drawString("" + unit.health() + " HP", px + 5, py + CELL - 7);
+                g.drawString(unit.health() + " HP", px + 5, py + CELL - 7);
             }
+
             g.setColor(new Color(215, 225, 238));
             g.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 11));
-            g.drawString("Team " + (state.currentPlayer() == 0 ? "BLAU" : "ROT") + " am Zug | Aktion: bewegen ODER angreifen",
-                    10, state.rules().height() * CELL + 10);
+            String actionText = "Team " + teamName(state.currentPlayer()).toUpperCase(java.util.Locale.ROOT)
+                    + " am Zug | Zug " + state.ply()
+                    + " | Grün: Bewegung · Rot: Angriff · Gelb: Auswahl";
+            g.drawString(actionText, 10, state.rules().height() * CELL + 30);
             g.dispose();
+        }
+
+        private List<GridTacticsGame.Position> append(List<GridTacticsGame.Position> list,
+                                                       GridTacticsGame.Position position) {
+            if (list.contains(position)) return list;
+            java.util.ArrayList<GridTacticsGame.Position> copy = new java.util.ArrayList<>(list);
+            copy.add(position);
+            return copy;
         }
     }
 

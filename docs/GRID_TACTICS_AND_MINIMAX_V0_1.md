@@ -1,76 +1,105 @@
-# Grid Tactics & Minimax Editor v0.1 — Entwurf und Implementierungsbericht
+# Grid Tactics AI Lab v0.2 — Architektur- und Implementierungsbericht
 
-**Status:** erster spielbarer Referenzschnitt, lokal kompilierbar; offene Draft-Implementierung.  
-**Spieltyp:** Zwei-Teams-Taktik auf einem editierbaren rechteckigen Raster.  
-**Engine-Vertrag:** matrixgame.strategy.GameDefinition<S,A> aus dem bestehenden Strategy Lab.
+**Status:** Erweiterter Draft-Prototyp auf Basis des v0.1-Regelkerns.  
+**Spieltyp:** Zwei-Teams-Taktik auf editierbarem 2D-Raster.  
+**Ziel:** generische, testbare Regeln und vergleichbare KI-Strategien für Königjagd.
 
-## Zielbild
+## 1. Regelmodell und Zugökonomie
 
-Ein gemeinsamer Regelkern soll Spiele als konfigurierbare Zustandsmaschinen beschreiben: Spielfeld, Teams, Unit-Profile, Aktionsraum, Bewegungsregeln, Angriff, Sichtlinie, Schaden, Siegbedingungen und Zugfolge. Die erste Instanz bleibt bewusst klein: zwei Teams, ein Zug pro Team, pro Zug genau eine Unit-Aktion (Bewegung oder Angriff), Sieg durch Königverlust.
+Die Teams wechseln sich ab; pro Teamzug wird genau eine Unit aktiviert. Eine Single-Action-Unit verbraucht eine Aktion und übergibt dann automatisch an das andere Team. Eine flexible Unit kann innerhalb derselben Aktivierung einmal bewegen und einmal angreifen. Die zweite Aktion kann optional mit `END_TURN` aufgegeben werden. Andere eigene Units dürfen innerhalb dieser Aktivierung nicht handeln.
 
-## Datenmodell
+Jede Unit besitzt ein `ActionEconomy`-Profil:
 
-| Typ | Verantwortung |
-|---|---|
-| BoardRules | Breite/Höhe, Distanzmetrik (Manhattan/Chebyshev), optionale Sichtlinienprüfung |
-| Position | ganzzahlige Rasterkoordinate |
-| UnitSpec | Archetyp, maximale HP, Schaden, Bewegungsreichweite, Angriffsreichweite, König-Flag |
-| Unit | stabile ID, Team, Position, Profil, aktuelle HP |
-| State | Regelprofil, unveränderliche Unit-Liste, blockierte Felder, aktives Team, Ply-Zähler |
-| Action | MOVE, ATTACK oder PASS |
+- `SINGLE_ACTION`: genau eine Bewegung oder ein Angriff je Unit-Aktivierung.
+- `MOVE_AND_ATTACK`: höchstens eine Bewegung und höchstens ein Angriff je Unit-Aktivierung; beides ist in beliebiger Reihenfolge zulässig.
 
-Die Zustände sind unveränderlich. apply(state, action) erzeugt einen neuen Zustand; die Suche kann dadurch dieselben Zustände gefahrlos in mehreren Varianten untersuchen. Stable keys unterstützen reproduzierbare Sortierung, Entscheidungstraces und spätere Replays.
+Der unveränderliche Zustand speichert die aktive Unit sowie ihre verbrauchten Rechte. Ein Teamwechsel setzt dieses Budget zurück. Solange eine flexible Unit ihre zweite Aktion noch ausführen kann, ist nur diese Unit am Zug. Der vollständige Zustandsschlüssel enthält Aktionsnutzung, aktive Unit, Team, Boardregeln, Units, Positionen, HP und Terrain.
 
-## Zugregeln v0.1
+## 2. Interaktive Oberfläche
 
-1. Team Blau beginnt.
-2. Das aktive Team wählt eine eigene Unit.
-3. Die Unit darf entweder auf ein erreichbares freies Feld ziehen oder einen innerhalb ihrer Reichweite liegenden Gegner angreifen.
-4. Bewegung verwendet eine BFS-Wegsuche. Blockfelder und andere Units sind Hindernisse; das Bewegungsbudget zählt tatsächlich durchlaufene Felder.
-5. Angriff nutzt die im Board konfigurierte Distanzmetrik. Wenn Sichtlinienprüfung aktiv ist, muss der Angriff entlang einer geraden orthogonalen oder diagonalen Linie liegen; blockiertes Terrain dazwischen verhindert den Angriff.
-6. Ein Angriff zieht den Schaden vom HP-Wert ab. Bei 0 HP wird die Zieleinheit entfernt.
-7. Fällt ein König, ist die Partie beendet. Hat ein Team keine legale Bewegung oder Attacke, wird die einzige legale Aktion PASS angeboten; die Oberfläche schaltet dafür die Pass-Schaltfläche frei.
+Der Swing-Editor stellt nun dar:
 
-## KI und Minimax
+- **Grün:** legale Bewegungsziele der ausgewählten Unit.
+- **Rot:** gegnerische Units, die diese Unit aktuell legal angreifen kann.
+- **Gelb:** ausgewählte Unit.
+- **Unit-Inspektor:** aktuelle/maximale HP, Schaden, Bewegung, Angriffsreichweite, Aktionsprofil und verbrauchte Teilaktionen.
+- **Controller je Team:** Mensch oder KI.
+- **Suchparameter:** maximale Tiefe, Zeitbudget pro Entscheidung und getrennte Evaluierungsprofile für Blau und Rot.
+- **KI-gegen-KI:** automatische wechselseitige Entscheidungen mit Sicherheits-Pause nach 120 Einzelaktionen.
 
-Der Engine-Typ implementiert den bestehenden GameDefinition<State, Action>-Vertrag. Die Rot-KI ruft SearchAlgorithms.minimaxAlphaBeta(game, state, depth) auf. Der aktuelle Material-Score bewertet überlebende Einheiten nach HP, Schaden, Beweglichkeit und Reichweite; der König erhält einen hohen Sonderwert. Ein Königverlust ist ein terminaler Wert.
+## 3. Suche: iterative Vertiefung und Alpha-Beta
 
-Die Suche ist deterministisch und stabil tie-breakt über actionKey. DecisionTrace.capture(...) speichert für jeden KI-Zug die Regelversion, den Zustandsschlüssel, alle legalen Aktionen, die gewählte Aktion, vorhergesagte Utilities und Suchstatistiken.
+`GridTacticsSearch` führt iterative Deepening von Tiefe 1 bis zum konfigurierten Maximum aus. Jede Iteration nutzt Minimax mit Alpha-Beta-Pruning. Eine Suchtiefenstufe zählt eine vollständige Unit-Aktivierung; Bewegung und Angriff einer flexiblen Unit werden innerhalb derselben Aktivierung betrachtet. Bei Ablauf des Zeitlimits wird die zuletzt vollständig berechnete Tiefeniteration verwendet; falls noch keine Iteration fertig wurde, bleibt eine deterministische legale Fallback-Aktion erhalten.
 
-**Grenze:** Tiefe 2 ist ein Baseline-Gegner, keine trainierte KI. Es gibt keine Lerngewichte, kein neuronales Policy-/Value-Netz und keinen Anspruch auf strategische Überlegenheit. Als nächste Forschung eignen sich verbesserte Evaluationsfunktionen, Mobilitäts-/Bedrohungsfeatures, iterative Deepening, Transposition Tables und kontrollierte Turnier-Benchmarks.
+Die Suche läuft asynchron außerhalb des Swing-Event-Threads. Bei Undo, Neustart oder einer anderen Zustandsänderung wird ein inzwischen veraltetes Suchergebnis verworfen.
 
-## Editorfunktionen
+Der Suchbericht enthält:
+- tatsächlich abgeschlossene Tiefe,
+- besuchte Knoten und Blattbewertungen,
+- abgeschnittene Äste,
+- verstrichene Millisekunden,
+- ausgewähltes Evaluierungsprofil,
+- den Heuristikwert und die daraus abgeleitete Tendenzskala.
 
-- Spielfeldbreite und -höhe ändern (6–20 Felder).
-- Manhattan-/Chebyshev-Distanz umschalten.
-- Sichtlinienprüfung aktivieren/deaktivieren.
-- Units teamweise platzieren, verschieben, löschen und ihre Werte verändern.
-- Blockfelder hinzufügen und entfernen.
-- Minimax-Gegner ein-/ausschalten und Suchtiefe einstellen.
-- Undo für Spielzüge und Editoroperationen.
+Die Aktionsreihenfolge priorisiert Königangriffe, mögliche Captures und Annäherungszüge, um Alpha-Beta-Schnitte wahrscheinlicher zu machen. Das ist Suchheuristik, keine Regeländerung.
 
-## Tests / Abnahmekriterien
+## 4. Evaluierungsprofile
 
-GridTacticsSelfCheck prüft Demo-Aufstellung, Teamwechsel, Zustandsimmutabilität, Schadensauflösung, König-Capture, Terminal-Utilities, blockierte Bewegungswege, Chebyshev-Reichweite, Unit-Profil-Änderung, Minimax-Legalität, Suchstatistiken und Sichtlinien.
+Sei (S) ein Zustand und (p) die Perspektive des Root-Spielers. Die Bewertung ist eine Differenz von Team-Potentialen:
 
-Die lokale Referenzprüfung enthält 15 deterministische Selbsttests. Der PR-Workflow kompiliert gegen die echte Strategy-Lab-Implementierung aus dem Parent-Branch und führt dieselben Tests aus.
+[
+E_p(S) = V_p(S) - V_{1-p}(S)
+]
 
-## Anschlüsse und Abgrenzung
+Das Unit-Material berücksichtigt Überleben (aktuelles/maximales HP), Grundwert, Schaden, Bewegung, Reichweite und flexibles Aktionsprofil.
 
-- **Strategy Lab / PR #324:** direkte Wiederverwendung des bestehenden generischen Spielvertrags, Minimax/Alpha-Beta und DecisionTrace.
-- **Cross-game Grid↔Canvas / PR #326:** zukünftiger Adapter für QuestSpec/GraphView/RunRecord kann ergänzt werden; diese PR wird aktuell nicht vorausgesetzt, weil ihr bestehender Test noch korrigiert werden muss.
-- **Infinity Canvas 0.5.0 / PR #325 → #331:** bleibt Echtzeit-/Physikspiel. Grid Tactics ist ein rundenbasiertes separates Spielmodell und übernimmt keine Swing-Eingabesteuerung oder RTS-Physik.
-- **Matrixgame Learning Bridge / PR #333:** späterer Anschluss für aggregierte, private RunRecord-Exporte; Einzelantworten und private Spielhistorien gehören nicht in Public Git.
+Zusätzliche Merkmale:
+- **Bedrohung:** mögliche Angriffe auf gegnerische Units; Königbedrohungen und sofortige Captures erhalten höhere Gewichte.
+- **Mobilität:** erreichbare Felder der noch bewegungsfähigen Units.
+- **Königjagd:** Annäherung eigener Nicht-Königs-Units an den gegnerischen König.
+- **Königssicherheit:** unmittelbare gegnerische Angriffe auf den eigenen König werden stark negativ bewertet.
 
-## Bewusst offen
+Profile sind bewusst getrennt, damit Vergleichspartien die Features isolieren können:
+- `MATERIAL`
+- `KING_HUNT`
+- `MOBILITY`
+- `BALANCED`
 
-- Regelprofile importieren/exportieren (JSON Schema und Versionmigration).
-- Undo/Redo mit persistierbaren Snapshot-IDs statt UI-Stack allein.
-- Zonen-/Teamziele, mehrere Siegbedingungen und N-Spieler-/Koalitionsmodus.
-- Hindernistypen, Gelände-Boni, Höhenmodell, Sichtfeld und Status-Effekte.
-- Zug-Trace-Replay und deterministische Turnier-Suites.
-- Gemeinsame Editoroberfläche für Grid, Canvas und weitere Simulatoren.
+Die UI-Skala (50 + 50\tanh(E/160)) ordnet den aktuellen heuristischen Vorteil auf 0–100 ab. Sie ist **keine echte Gewinnwahrscheinlichkeit**. Dafür fehlen kalibrierte Datensätze mit vielen Seeds, Seitenwechseln, Tiefen und unabhängigen Holdout-Partien.
 
-## Datenschutz und Human-in-the-loop
+## 5. KI-gegen-KI und Benchmark
 
-Der Prototyp arbeitet lokal ohne Netzwerk, Telemetrie oder automatische Veröffentlichung. Öffentliche Git-Strukturen enthalten Regeln, Code und synthetische Fixtures. Persönliche Spielverläufe und soziale Daten bleiben lokal; ein späterer Multiplayer-/Sync-Adapter benötigt explizite Zustimmung, Rechteprüfung, Export-/Löschpfad, Backups und Auditierbarkeit.
+`GridTacticsTournament` führt Einzelpartien mit einem Ply-Limit aus und vergleicht zwei Profile mit vertauschten Teamfarben. So wird ein einfacher Seitenvorteil reduziert. Ergebnisse umfassen Sieger/Remis, Suchknoten und Partienzahl.
+
+Ein belastbarer Benchmark braucht als nächste Stufe:
+1. viele vorab festgelegte Start-Seeds,
+2. Profile paarweise auf beiden Seiten,
+3. identische Suchtiefen und Zeitlimits,
+4. separate Vergleichsläufe für Tiefe und Bewertungsprofil,
+5. Konfidenzintervalle statt einzelner Sieger,
+6. Verifikation auf ungenutzten Seeds und alternativen Unit-Balancen.
+
+## 6. Tests und Qualitätsgrenzen
+
+Zusätzliche Selbstchecks prüfen:
+- flexible Unit: Bewegung und Angriff im selben Teamzug,
+- Single-Action-Unit: nur eine Teilaktion,
+- Aktionsbudget-Reset beim Teamwechsel,
+- legale Aktionen und Metriken für alle vier Evaluierungsprofile,
+- zwei farbgetauschte KI-Vergleichspartien.
+
+Die Heuristik ist handgewichtet und nicht trainiert. Bessere Ergebnisse in einem kleinen Duell beweisen weder allgemeine Stärke noch eine reale Gewinnquote. Die Engine verwendet weiterhin deterministische, unveränderliche Zustände; die lokale Partie-Historie wird nicht ins Repository übertragen.
+
+## 7. Offene Ausbaustufen
+
+- Transposition Table mit vollständigem `stateKey` und gebundenem Speicher.
+- Iterative Suchzeitverteilung und Aspiration Windows.
+- Konfigurierbare Gewichtssätze als versionierte JSON-Profile.
+- Seed-basierte Round-Robin-Turniere mit Elo-/Glicko-ähnlichen Auswertungen und Konfidenzangaben.
+- Eröffnungs-/Taktik-Sets und Replay-Export.
+- Selbstspiel zur Gewichtssuche (Evolution/ES oder Bayesian Optimization), zunächst ohne neuronale Modelle.
+- Regelprofile mit Zonen, Gelände, Status-Effekten und zusätzlichen Siegbedingungen.
+
+## 8. Sicherheits- und Datenschutzgrenzen
+
+Der Prototyp bleibt lokal, hat keine Online-Synchronisierung und lädt keine Spiel- oder Profildaten hoch. Benchmark-Partien verwenden synthetische Standardstellungen. Das bleibt ein lokales Forschungs-/Spielmodul, kein Multiplayer- oder Turnierserver.
