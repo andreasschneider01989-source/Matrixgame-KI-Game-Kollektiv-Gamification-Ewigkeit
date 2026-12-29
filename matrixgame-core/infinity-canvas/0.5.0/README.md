@@ -69,3 +69,21 @@ The current version provides a typed catalogue, first source-backed values, hier
 - **CMB frame:** operationally defined by CMB dipole isotropy; not an absolute rest frame.
 
 See `COSMIC_REFERENCE_FRAME_LAB_V0_1.md` and `cosmic-reference-frame-data.json` for the source register and machine-readable data.
+
+
+## Player Controls / RTS navigation
+
+The 0.5.0 simulation controls extend the existing strategy canvas while preserving the Cosmic Motion research view.
+
+- **WASD:** hold to steer the first selected unit owned by the active player through the existing movement integrator.
+- **Arrow keys:** pan the camera.
+- **Mouse wheel:** zoom around the cursor.
+- **Middle mouse drag** or **Space + left drag:** pan the camera.
+- **Left click:** select a unit/building; **left drag:** rectangle-select units; **Shift + drag:** add to the current selection.
+- **Right click:** issue the existing move/attack order; in build mode place the selected building.
+- **F:** focus on the first selected unit; **T:** toggle follow.
+- **P:** pause; **+/-:** simulation speed; **1–4:** build Farm/Barracks/Labor/Tower; **Esc:** cancel build mode.
+
+The direct WASD override applies only to the first selected friendly unit. It is temporary: previous RTS/build/harvest/combat orders remain stored and can resume after the keys are released. Diagonal input is normalized; acceleration, damping, movement-speed limits, boundaries and energy costs remain active.
+
+See [CONTROL_SCHEME.md](CONTROL_SCHEME.md) for the full input contract. These Java Swing controls are local to this game version; they do not replace the reusable browser Input Action Map planned in issue #178.
