@@ -1,0 +1,118 @@
+{
+  "schema_version": "matrixgame.training-run-aggregate/1.0.0",
+  "record_id": "morse-training-2026-12-29-andreas-69",
+  "recorded_on": "2026-12-29",
+  "player_label": "Andreas",
+  "game": {
+    "game_id": "morse-bidirectional-training",
+    "game_title": "Java Morse Training",
+    "activity_type": "bidirectional_symbol_translation",
+    "ruleset_id": null,
+    "version": null,
+    "modes": [
+      "Alphabet -> Morse",
+      "Morse -> Alphabet",
+      "German umlaut extension observed"
+    ]
+  },
+  "source": {
+    "type": "user_supplied_console_transcript",
+    "capture_date": "2026-12-29",
+    "timezone": "Europe/Berlin",
+    "timestamp_representation": "Unix epoch milliseconds",
+    "score_evidence": "visible_score_counter",
+    "reported_rating": "Unerreichbar!",
+    "rating_basis": "user_report",
+    "note": "The supplied transcript shows a 69.0 score after the final correct event. It does not include a separate 'Punkte nach Spielende' summary line. The achievement label is therefore retained as learner-reported; the 69-point counter is transcript-visible."
+  },
+  "privacy": {
+    "scope": "aggregate_only",
+    "raw_item_events_published": false,
+    "public_highscore_opt_in": true,
+    "personal_contact_data_included": false
+  },
+  "sessions": [
+    {
+      "session_id": "MORSE-1",
+      "boundary_basis": "First score window begins at 1, reaches 24 visible points, then one wrong response is followed by a fresh timer reset to 60000 ms and score restart at 1.",
+      "first_timestamp_utc": "2026-12-29T22:02:01.763Z",
+      "last_timestamp_utc": "2026-12-29T22:03:08.869Z",
+      "duration_ms": 67106,
+      "question_count": 25,
+      "correct_count": 24,
+      "incorrect_count": 1,
+      "accuracy": 0.96,
+      "highest_displayed_points": 24,
+      "end_observation": "Question 340 is marked incorrect; next event starts a new score window. No terminal summary for this first window is supplied.",
+      "is_highscore_session": false,
+      "mode_breakdown": [],
+      "error_observations": [
+        {
+          "question_number": 340,
+          "direction": "Morse -> Alphabet",
+          "prompt": "- ...",
+          "submitted_answer": "t s",
+          "expected_answer": "TS",
+          "classification": "Possible response-format or separator-normalization mismatch; the supplied output does not establish a Morse-symbol knowledge gap.",
+          "classification_status": "hypothesis_not_verified"
+        }
+      ]
+    },
+    {
+      "session_id": "MORSE-2",
+      "boundary_basis": "After the first wrong response, the timer is shown as 60000 ms and the score restarts at 1. This second window then increments consecutively through 69 correct answers.",
+      "first_timestamp_utc": "2026-12-29T22:03:26.357Z",
+      "last_timestamp_utc": "2026-12-29T22:10:34.598Z",
+      "duration_ms": 428241,
+      "question_count": 69,
+      "correct_count": 69,
+      "incorrect_count": 0,
+      "accuracy": 1,
+      "highest_displayed_points": 69,
+      "end_observation": "Last supplied event is question 422, marked correct with 69.0 points. No separate terminal summary line is present.",
+      "is_highscore_session": true,
+      "mode_breakdown": [
+        {
+          "mode": "Alphabet -> Morse",
+          "attempts": 32,
+          "correct": 32,
+          "incorrect": 0,
+          "accuracy": 1
+        },
+        {
+          "mode": "Morse -> Alphabet",
+          "attempts": 37,
+          "correct": 37,
+          "incorrect": 0,
+          "accuracy": 1
+        }
+      ],
+      "error_observations": []
+    }
+  ],
+  "aggregate": {
+    "event_count": 94,
+    "correct_count": 93,
+    "incorrect_count": 1,
+    "accuracy": 0.9893617021276596,
+    "session_count": 2,
+    "highest_displayed_points": 69,
+    "highest_score_session_id": "MORSE-2",
+    "prior_record_points": 58,
+    "record_delta_points": 11,
+    "record_delta_percent": 18.96551724137931
+  },
+  "interpretation": {
+    "finding": "The highest visible Morse run reaches 69 points with 69/69 game-marked correct answers. Its mode breakdown is 32 Alphabet-to-Morse and 37 Morse-to-Alphabet items. This exceeds the previous documented 58-point Morse run from 2026-12-25 by 11 points (18.97%).",
+    "limitations": [
+      "The terminal 'Punkte nach Spielende' line is absent. The 69-point counter is visible, while the 'Unerreichbar!' label is user-reported.",
+      "The Java game version, exact source revision and ruleset identifier were not supplied; those fields remain unknown.",
+      "Mode counts describe the 69-item highscore session only, not the preceding 25-event attempt.",
+      "The single incorrect response is tentatively classified as a formatting/separator issue; grader normalization has not been inspected.",
+      "Task performance in this Morse game is not a measure of general intelligence, clinical status or transferable ability in unrelated games."
+    ],
+    "rest_time_note": "RestTime values in the transcript sometimes exceed 180000 ms and rise again during the run. Their semantics and any bonus mechanism are not verified; they are not used as elapsed duration or as a speed score.",
+    "cross_game_comparability": "Compare scores only within the same game, build, ruleset and scoring configuration. Across Morse, mathematics, memory, Go and simulators, compare shared descriptive fields (attempts, accuracy, duration, task family and verified outcomes), not raw point totals."
+  },
+  "next_quest_id": "MORSE-ROUNDTRIP-001"
+}
