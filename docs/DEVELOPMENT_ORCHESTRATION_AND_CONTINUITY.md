@@ -170,3 +170,15 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+### 2026-12-29 — Cosmic Canvas 0.5.0 player-control extension (stacked draft)
+
+- Reused the existing Java Swing Infinity Canvas 0.5.0 branch from Cosmic Reference Frame Lab PR #325 rather than creating a parallel 0.5.0 version directory.
+- Added a temporary WASD steering override for the first selected friendly Unit; arrow keys pan the viewport. Existing cursor-centred zoom, middle/Space panning, F-focus, T-follow, right-click RTS commands and Cosmic Motion research view remain.
+- Added normalized diagonal input, focus-loss release, Shift-additive rectangle selection, a concise on-canvas control hint, a tower button, and CONTROL_SCHEME.md.
+- Manual steering passes through the existing acceleration/damping/energy-cost movement integrator and preserves stored RTS/build/harvest/combat orders. This is a Java Swing-specific control layer, not the reusable browser Input Action Map.
+- Canonical stacked draft: [PR #331](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/331), base `feature/cosmic-reference-frames-v0.1-2026-12-28`, parent [PR #325](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/325). Both remain open drafts; no merge performed.
+- Initial independent PR #330 was closed as superseded because it duplicated the existing 0.5.0 paths; no changes were merged from it.
+- GitHub Actions Matrixgame CI run [#113](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52613268051) succeeded. Matrix Core, Canvas 0.4.9, and Canvas 0.5.0 all passed; the 0.5.0 test suite reports **53/53**, including the new manual-input checks 52 and 53.
+- Still unverified: visual keyboard/focus behaviour on the user's Windows/Eclipse setup. Existing browser Canvas causal-trace PR #177 remains a separate P1 item with its manual browser smoke test pending. Issue #178 remains sequenced after #177 and is not implemented by this Java-specific change.
+- Next: complete local visual smoke test when convenient; preserve PR #325 → #331 dependency order; then return to the repository's existing P0/P1 sequence before implementing browser-wide action rebinding.
