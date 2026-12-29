@@ -47,3 +47,11 @@ Build a small HTTP API around the deterministic engine, then connect:
 4. a shared event log with human-confirmed consequential actions.
 
 The protocol should remain versioned and backward-compatible where practical.
+
+## Shared learning-run aggregate
+
+- `training-run-aggregate.schema.json` — versioned, aggregate-only run contract reusable by Morse, mathematics, memory, strategy and simulation adapters.
+- `training-run-aggregate.js` — reference helpers that compare and rank only matching game/build/ruleset/mode profiles.
+- `training-run-aggregate.test.cjs` — Node.js tests for compatibility and leaderboard grouping.
+
+Unknown game versions or rulesets remain provisional and are excluded from verified cross-record rankings. Raw item-level logs are not required by the aggregate format. The current 69-point Morse record is the first example; it is not a live multiplayer API or a cross-game intelligence score.

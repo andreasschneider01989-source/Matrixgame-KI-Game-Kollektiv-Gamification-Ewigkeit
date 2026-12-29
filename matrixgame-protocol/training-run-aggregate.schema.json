@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:matrixgame:protocol:training-run-aggregate:1.0.0",
+  "title": "Matrixgame cross-game training run aggregate",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_on",
+    "player_label",
+    "game",
+    "source",
+    "privacy",
+    "sessions",
+    "aggregate",
+    "interpretation",
+    "next_quest_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "matrixgame.training-run-aggregate/1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recorded_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "player_label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opt-in public leaderboard alias; never a contact or account identifier."
+    },
+    "game": {
+      "type": "object",
+      "required": [
+        "game_id",
+        "game_title",
+        "activity_type",
+        "ruleset_id",
+        "version",
+        "modes"
+      ],
+      "properties": {
+        "game_id": {
+          "type": "string"
+        },
+        "game_title": {
+          "type": "string"
+        },
+        "activity_type": {
+          "type": "string"
+        },
+        "ruleset_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "type",
+        "capture_date",
+        "timezone",
+        "timestamp_representation",
+        "score_evidence",
+        "rating_basis",
+        "note"
+      ],
+      "properties": {
+        "type": {
+          "const": "user_supplied_console_transcript"
+        },
+        "capture_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "timestamp_representation": {
+          "const": "Unix epoch milliseconds"
+        },
+        "score_evidence": {
+          "enum": [
+            "visible_score_counter",
+            "terminal_console_summary",
+            "user_report_only"
+          ]
+        },
+        "reported_rating": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rating_basis": {
+          "enum": [
+            "user_report",
+            "console_output",
+            "not_observed"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "scope",
+        "raw_item_events_published",
+        "public_highscore_opt_in",
+        "personal_contact_data_included"
+      ],
+      "properties": {
+        "scope": {
+          "const": "aggregate_only"
+        },
+        "raw_item_events_published": {
+          "const": false
+        },
+        "public_highscore_opt_in": {
+          "type": "boolean"
+        },
+        "personal_contact_data_included": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "boundary_basis",
+          "first_timestamp_utc",
+          "last_timestamp_utc",
+          "duration_ms",
+          "question_count",
+          "correct_count",
+          "incorrect_count",
+          "accuracy",
+          "highest_displayed_points",
+          "end_observation"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "boundary_basis": {
+            "type": "string"
+          },
+          "first_timestamp_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_timestamp_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "question_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "correct_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "incorrect_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accuracy": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "highest_displayed_points": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_observation": {
+            "type": "string"
+          },
+          "is_highscore_session": {
+            "type": "boolean"
+          },
+          "mode_breakdown": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "mode",
+                "attempts",
+                "correct",
+                "incorrect"
+              ],
+              "properties": {
+                "mode": {
+                  "type": "string"
+                },
+                "attempts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "correct": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "incorrect": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "accuracy": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "error_observations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "question_number",
+                "direction",
+                "prompt",
+                "submitted_answer",
+                "expected_answer",
+                "classification",
+                "classification_status"
+              ],
+              "properties": {
+                "question_number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "direction": {
+                  "type": "string"
+                },
+                "prompt": {
+                  "type": "string"
+                },
+                "submitted_answer": {
+                  "type": "string"
+                },
+                "expected_answer": {
+                  "type": "string"
+                },
+                "classification": {
+                  "type": "string"
+                },
+                "classification_status": {
+                  "enum": [
+                    "observed",
+                    "hypothesis_not_verified"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "aggregate": {
+      "type": "object",
+      "required": [
+        "event_count",
+        "correct_count",
+        "incorrect_count",
+        "accuracy",
+        "session_count",
+        "highest_displayed_points",
+        "highest_score_session_id",
+        "prior_record_points",
+        "record_delta_points",
+        "record_delta_percent"
+      ],
+      "properties": {
+        "event_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "correct_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "incorrect_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "session_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "highest_displayed_points": {
+          "type": "number",
+          "minimum": 0
+        },
+        "highest_score_session_id": {
+          "type": "string"
+        },
+        "prior_record_points": {
+          "type": "number",
+          "minimum": 0
+        },
+        "record_delta_points": {
+          "type": "number"
+        },
+        "record_delta_percent": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "interpretation": {
+      "type": "object",
+      "required": [
+        "finding",
+        "limitations",
+        "rest_time_note",
+        "cross_game_comparability"
+      ],
+      "properties": {
+        "finding": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rest_time_note": {
+          "type": "string"
+        },
+        "cross_game_comparability": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "next_quest_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

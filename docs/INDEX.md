@@ -20,6 +20,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
 - [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) — dauerhafter Ablauf, um neue Videos, Tabs und Ideen zu erfassen, zu prüfen und an vorhandene Quests zu routen, ohne automatisch neue Projekte zu starten.
 - [Research Signal Schema](../matrixgame-protocol/research-signal.schema.json) — maschinenlesbarer Quellen-/Claim-/Crosslink-/Routing-Vertrag.
+- [Collective Learning Bridge](COLLECTIVE_LEARNING_BRIDGE.md) — gemeinsamer Trainingslauf-Vertrag, faire Highscore-Vergleiche, Aufgabenverteilung und Simulator-Adapter.
 - [YouTube Signal Batch 19.12.2026](../research/inbox/2026-12-19-youtube-signal-batch.md) — vorlesefreundliche Auswertung der geöffneten Videothemen mit Quellenstatus und Verknüpfungen zu bestehenden Matrixgame-Quests.
 - [Life, Agriculture and Astrobiology Signal Batch 19.12.2026](../research/inbox/2026-12-19-life-agriculture-astrobiology-video-batch.md) — aktuelle offene Tabs, Transkript-/Kommentarstatus, Wissenschaftsquellen und Routing zur Evolution-Lab-Quest.
 - [Matrixgame × Geodesic Observer — Collaboration, Impact and Funding Readiness](MATRIXGAME_GEODESIC_COLLABORATION_IMPACT_AND_FUNDING_READINESS_2026-12-18.md) — Vergleich beider Forschungsarchitekturen, Proof-to-Simulation-Plan, verantwortliche Open-Source-Kollaboration und Förder-/Supportpfade (Snapshot 18.12.2026).
@@ -41,6 +42,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Lernen und soziale Gestaltung
 
 - [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md) — Vorschläge für freiwillige Lernmechaniken.
+- [Collective Learning Bridge](COLLECTIVE_LEARNING_BRIDGE.md) — gemeinsames Daten- und Aufgabenrouting für Lernen, Strategie und Simulation.
 - [Der Baum der Signalwege — Neurotransmitter, ADHS, Suchtmedizin und Recovery-Quests](NEUROTRANSMITTER_ADHD_SUBSTANCE_AND_RECOVERY_QUEST_2026-12-25.md) — Transkriptanalyse, pharmakologische Korrekturen und sichere Mikro-Quests für ADHS, Suchtmedizin, Psychologie und Recovery.
 - [Collective AI Accessibility](COLLECTIVE_AI_ACCESSIBILITY_AND_GLOBAL_PARTICIPATION.md) — Zugänglichkeit und Teilnahme.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
@@ -49,6 +51,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Morse, Codierung und Signalbäume
 
 - [Morse-Training: Highscore-Protokoll 25.12.2026](highscores/MORSE_TRAINING_2026-12-25.md) — 83 Ereignisse, drei rekonstruierte Läufe, 81 korrekte Antworten und ein sichtbarer Höchststand von 58 Punkten; JSON, Schema und Validator.
+- [Morse-Training: Highscore-Protokoll 29.12.2026](highscores/MORSE_TRAINING_2026-12-29.md) — neuer sichtbarer Rekord von 69 Punkten, 69/69 richtige Antworten im Bestlauf, getrennte Encode-/Decode-Auswertung und Quellenstatus.
+- [Morse-Roundtrip-Quest](learning-quests/MORSE_ROUNDTRIP_AND_SIGNAL_QUALITY_2026-12-29.md) — Normalisierung, Wortgrenzen, Sonderzeichenprofil und unabhängige Prüfung.
 
 ## Mathematik-Training und Highscores
 

@@ -196,3 +196,24 @@ Quest stages:
 6. If a helium-like model is selected, compare an effective interaction curve with a cited He₂ reference dataset.
 
 **Acceptance criteria:** the model variants remain separate, the exchange effect is reproducible or falsified, numerical conservation errors are reported, and no classical toy-model result is presented as proof of quantum chemistry.
+
+## 12. Cross-game run aggregates and evidence-aware task routing
+
+A versioned aggregate contract now allows game adapters to report shared descriptive metrics without imposing a shared point scale. See the [Collective Learning Bridge](COLLECTIVE_LEARNING_BRIDGE.md) and [training-run-aggregate schema](../matrixgame-protocol/training-run-aggregate.schema.json).
+
+Rules:
+- Compare ranked scores only when game ID, build version, ruleset, activity type and mode profile match.
+- Keep unknown builds provisional.
+- Keep per-game points separate; Morse points, math points, memory XP, Go utility and physics residuals are not interchangeable.
+- Track attempts, correctness, duration, task family, evidence provenance and retention separately.
+- Raw per-item logs remain local unless the learner explicitly chooses a separate export; public records should be aggregate-only by default.
+
+The 2026-12-29 Morse run (69 visible points; user-reported award; terminal summary line not present) is the first aggregate example. Its follow-up [MORSE-ROUNDTRIP-001](learning-quests/MORSE_ROUNDTRIP_AND_SIGNAL_QUALITY_2026-12-29.md) separates symbol mapping from whitespace/word-boundary handling and requires an independent verifier.
+
+## 13. Collective task allocation and simulator adapters
+
+A cross-game task packet should declare objective, constraints, required capabilities, allowed tools, data-access scope, risk, owner, independent reviewer and acceptance tests. Small tasks can be routed to planner, domain specialist, implementer, independent verifier and synthesizer roles. A worker does not approve its own high-impact result.
+
+For strategy games, attach a stable DecisionTrace. For physics and resource simulators, attach metric IDs, units, model version, system boundary and tolerance. A passing code test verifies declared software behavior, not an external scientific claim.
+
+Real-life planning can reuse the same checklist structure, but consequential external actions remain under human approval. Game scores are not a proxy for general intelligence or personal worth.
