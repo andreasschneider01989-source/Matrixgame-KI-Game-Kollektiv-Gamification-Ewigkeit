@@ -1,0 +1,56 @@
+name: Grid Tactics Editor
+
+on:
+  push:
+    paths:
+      - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
+      - "matrixgame-core/matrixgame-core/src/matrixgame/strategy/**"
+      - ".github/workflows/grid-tactics-editor.yml"
+  pull_request:
+    paths:
+      - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
+      - "matrixgame-core/matrixgame-core/src/matrixgame/strategy/**"
+      - ".github/workflows/grid-tactics-editor.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-grid-tactics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /matrixgame-core/matrixgame-core/src/matrixgame/strategy/GameDefinition.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/strategy/SearchAlgorithms.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/strategy/DecisionTrace.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsGame.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsEditor.java
+            /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsSelfCheck.java
+            /matrixgame-core/matrixgame-core/apps/grid-tactics-editor/README.md
+            /.github/workflows/grid-tactics-editor.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile editor and engine
+        working-directory: matrixgame-core/matrixgame-core
+        run: |
+          mkdir -p build
+          javac --release 21 -encoding UTF-8 -Xlint:all -d build \
+            src/matrixgame/strategy/GameDefinition.java \
+            src/matrixgame/strategy/SearchAlgorithms.java \
+            src/matrixgame/strategy/DecisionTrace.java \
+            src/matrixgame/gridtactics/GridTacticsGame.java \
+            src/matrixgame/gridtactics/GridTacticsEditor.java \
+            test/matrixgame/gridtactics/GridTacticsSelfCheck.java
+      - name: Run deterministic self-checks
+        working-directory: matrixgame-core/matrixgame-core
+        run: java -cp build matrixgame.gridtactics.GridTacticsSelfCheck
