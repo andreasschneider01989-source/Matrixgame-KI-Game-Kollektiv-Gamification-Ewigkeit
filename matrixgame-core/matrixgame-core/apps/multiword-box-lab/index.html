@@ -62,6 +62,7 @@ footer{color:var(--muted);font-size:.82rem;margin:18px 4px}@media(max-width:680p
 <button id="mainButton" class="primary">Runde starten</button>
 <button id="exportButton" class="secondary hidden">Ergebnis als JSON speichern</button>
 <button id="restartButton" class="secondary hidden">Gleiche Stufe erneut</button>
+<button id="nextLevelButton" class="primary hidden">Nächste Stufe starten</button>
 </div>
 <p class="hint">Tastatur: 1 = links · 2 = Mitte · 3 = rechts · 0 = in keinem Kasten.</p>
 </section>
@@ -72,7 +73,7 @@ footer{color:var(--muted);font-size:.82rem;margin:18px 4px}@media(max-width:680p
 (() => {
 "use strict";
 const Engine=window.MatrixgameWordBoxEngine,$=id=>document.getElementById(id);
-const x={board:$("board"),badge:$("phaseBadge"),title:$("phaseTitle"),text:$("phaseText"),progress:$("progressFill"),event:$("eventBox"),query:$("queryWord"),prompt:$("questionPrompt"),answers:$("answers"),feedback:$("feedback"),result:$("resultArea"),main:$("mainButton"),exportButton:$("exportButton"),restart:$("restartButton"),level:$("levelStat"),xp:$("xpStat"),hits:$("hitStat")};
+const x={board:$("board"),badge:$("phaseBadge"),title:$("phaseTitle"),text:$("phaseText"),progress:$("progressFill"),event:$("eventBox"),query:$("queryWord"),prompt:$("questionPrompt"),answers:$("answers"),feedback:$("feedback"),result:$("resultArea"),main:$("mainButton"),exportButton:$("exportButton"),restart:$("restartButton"),nextLevel:$("nextLevelButton"),level:$("levelStat"),xp:$("xpStat"),hits:$("hitStat")};
 const slotX={left:"18%",center:"50%",right:"82%"};
 let level=1,seed=0,round=null,eventIndex=0,queryIndex=0,responses=[],xp=0,boxNodes=new Map(),stage="home",latestResult=null;
 function show(node,yes){node.classList.toggle("hidden",!yes);}
@@ -89,7 +90,7 @@ for(const box of boxes){const list=boxNodes.get(box.id).querySelector(".words");
 if(visible){box.words.forEach(word=>{const chip=document.createElement("span");chip.className="word-chip";chip.textContent=word;list.appendChild(chip);});}
 else{const hidden=document.createElement("span");hidden.className="hidden-words";hidden.textContent="Inhalt merken";list.appendChild(hidden);}}
 }
-function resetPanels(){[x.event,x.query,x.prompt,x.answers,x.feedback,x.result,x.exportButton,x.restart].forEach(node=>show(node,false));x.feedback.textContent="";x.result.innerHTML="";}
+function resetPanels(){[x.event,x.query,x.prompt,x.answers,x.feedback,x.result,x.exportButton,x.restart,x.nextLevel].forEach(node=>show(node,false));x.feedback.textContent="";x.result.innerHTML="";}
 function startRound(){
 seed=Math.floor(Math.random()*0x7fffffff);round=Engine.createRound({seed,level});eventIndex=0;queryIndex=0;responses=[];latestResult=null;resetPanels();
 x.level.textContent=level+" / 25";x.hits.textContent="–";x.badge.textContent="Prägen";x.title.textContent="Merke dir die Wortverteilung";
@@ -115,6 +116,7 @@ x.text.textContent="Antworte nach der aktuellen Position des Kastens – nicht n
 x.query.textContent="„"+round.queries[queryIndex].word+"“";x.main.classList.add("hidden");
 setProgress(round.events.length+queryIndex+1,round.events.length+round.queries.length+2);stage="quiz";
 x.answers.querySelectorAll("button").forEach(button=>button.disabled=false);
+x.answers.querySelector("button").focus();
 }
 function answer(choice){
 if(stage!=="quiz")return;
@@ -123,7 +125,7 @@ x.xp.textContent=xp;x.hits.textContent=responses.filter(item=>item.correct).leng
 show(x.feedback,true);x.feedback.className="feedback "+(result.correct?"good":"bad");
 const location=result.expectedPosition==="unassigned"?"in keinem Kasten einsortiert":({left:"links",center:"in der Mitte",right:"rechts"})[result.expectedPosition]+" (Kasten "+Engine.BOXES.find(box=>box.id===result.expectedBoxId).glyph+")";
 x.feedback.textContent=(result.correct?"Richtig. ":"Noch nicht – die Lösung: ")+"„"+result.word+"“ befindet sich "+location+".";
-show(x.answers,false);x.main.classList.remove("hidden");x.main.textContent=queryIndex+1<round.queries.length?"Nächstes Wort":"Runde auswerten";
+show(x.answers,false);x.main.classList.remove("hidden");x.main.textContent=queryIndex+1<round.queries.length?"Nächstes Wort":"Runde auswerten";x.main.focus();
 setProgress(round.events.length+queryIndex+1,round.events.length+round.queries.length+2);stage="answered";
 }
 function finishRound(){
@@ -134,7 +136,7 @@ x.text.textContent=passed?"Stark! Die nächste Stufe ist freigeschaltet. Du kann
 setPositions(round.finalPositions);setWords(round.finalBoxes,true);
 [x.query,x.prompt,x.answers,x.event,x.feedback].forEach(node=>show(node,false));show(x.result,true);
 x.result.innerHTML='<div class="result-grid"><div class="result-tile"><small>Richtige Antworten</small><strong>'+correct+' / '+total+'</strong></div><div class="result-tile"><small>Trefferquote in dieser Runde</small><strong>'+Math.round(accuracy*100)+'%</strong></div><div class="result-tile"><small>Verdiente XP</small><strong>+'+latestResult.xpEarned+'</strong></div></div><p class="hint">Die Wortverteilung ist hier zur Nachbesprechung wieder sichtbar. Deine Antworten und dein Ergebnis werden nicht automatisch übertragen oder veröffentlicht.</p>';
-x.main.classList.add("hidden");show(x.exportButton,true);show(x.restart,true);show(x.board,true);setProgress(1,1);stage="results";
+x.main.classList.add("hidden");show(x.exportButton,true);show(x.restart,true);show(x.nextLevel,passed && level<25);show(x.board,true);setProgress(1,1);stage="results";
 }
 function next(){
 if(stage==="home"||stage==="results"){startRound();return;}
@@ -147,7 +149,9 @@ if(!latestResult)return;
 const blob=new Blob([JSON.stringify(latestResult,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");
 link.href=url;link.download="matrixgame-wortfracht-run.json";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
 }
-x.main.addEventListener("click",next);x.restart.addEventListener("click",startRound);x.exportButton.addEventListener("click",exportResult);
+x.main.addEventListener("click",next);x.restart.addEventListener("click",startRound);
+x.nextLevel.addEventListener("click",()=>{if(latestResult&&latestResult.nextLevelSuggested>level){level=latestResult.nextLevelSuggested;}startRound();});
+x.exportButton.addEventListener("click",exportResult);
 x.answers.addEventListener("click",event=>{const button=event.target.closest("button[data-answer]");if(button)answer(button.dataset.answer);});
 document.addEventListener("keydown",event=>{if(stage!=="quiz"||event.altKey||event.ctrlKey||event.metaKey)return;const map={"1":"left","2":"center","3":"right","0":"unassigned"};if(map[event.key]){event.preventDefault();answer(map[event.key]);}});
 x.level.textContent="1 / 25";x.xp.textContent="0";
