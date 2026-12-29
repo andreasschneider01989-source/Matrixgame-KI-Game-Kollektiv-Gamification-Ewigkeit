@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261229-002",
+  "captured_at": "2026-12-29T16:05:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/watch?v=vZxrwKXyebo",
+    "title": "Photonen-Detektoren auf Chips: Deutsche Technologie vor dem Durchbruch!",
+    "creator_or_publisher": "Breaking Lab",
+    "published_at": "2026-12-29",
+    "access_status": "public",
+    "content_status": "partial_transcript",
+    "language": "de",
+    "notes": "Browser-Tab und zugängliche YouTube-Transkriptinhalte geprüft. Der Transkriptausschnitt beschreibt eine Firmenvorstellung zu waveguide-integrated superconducting nanowire single-photon detectors (SNSPDs), einer als ARCTIC bezeichneten Plattform, Produktions- und Skalierungsfragen sowie möglichen Anwendungsfeldern. Die zugängliche Wiedergabe wurde nicht als unabhängige Messdatenquelle behandelt."
+  },
+  "topic": {
+    "primary": "Waveguide-integrated superconducting single-photon detectors on photonic chips",
+    "tags": [
+      "SNSPD",
+      "single-photon detection",
+      "integrated photonics",
+      "quantum computing",
+      "photonics",
+      "cryogenic cooling",
+      "technology readiness",
+      "Münster"
+    ],
+    "domain": "physics"
+  },
+  "digest": {
+    "short_summary": "The video presents Pixel Photonics' approach to integrating superconducting nanowire single-photon detectors with photonic waveguides on chips. The main engineering themes are high-efficiency photon absorption, timing precision, high count rates, parallel optical channels, wafer-level fabrication and the trade-offs of cryogenic cooling, coupling losses, manufacturing yield and cost. The official company site independently confirms the waveguide-integrated SNSPD approach and publishes performance specifications; NIST describes SNSPD operating principles and typical cryogenic conditions. The source is routed as a research/learning signal, not as evidence that quantum computing has been revolutionized or that all application claims are already validated.",
+    "why_it_matters": "This connects photonics, superconductivity, materials engineering, nanofabrication, quantum information and instrumentation. It can become a short Matrixgame learning quest about detector physics, system-level efficiency budgets, scalability and technology readiness, reusing existing Science Bridge and World-Model quests.",
+    "limitations": [
+      "The YouTube transcript is a source report and company interview, not an independent experiment or full technical datasheet.",
+      "Company performance figures such as near-100% absorption, count rate up to 2 GHz, jitter below 30 ps and sub-Hz dark count are vendor-published specifications; comparison requires matched wavelength, coupling, temperature, device and measurement conditions.",
+      "NIST describes generic SNSPD characteristics and typical operation below 2.5 K; these generic figures must not be conflated with a particular Pixel Photonics product or test setup.",
+      "The video discusses possible medical, defence, space and sensing applications; these are not evidence of clinical validation, deployed medical diagnostics or fielded defence capability.",
+      "The video does not provide complete independent yield, lifecycle cost, cryogenic power, long-term reliability or system-level benchmark data."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Pixel Photonics presents waveguide-integrated superconducting nanowire single-photon detectors combined with photonic integrated circuits as its technical approach.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=vZxrwKXyebo",
+        "https://www.pixelphotonics.com/",
+        "https://www.pixelphotonics.com/en/SNSPD-technology/"
+      ],
+      "notes": "The company site confirms the general integration approach. This claim does not independently validate every device-specific figure in the video."
+    },
+    {
+      "claim": "Pixel Photonics publishes specifications including photon absorption close to 100%, count rates up to 2 GHz, jitter below 30 ps and sub-Hz dark count rates.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.pixelphotonics.com/"
+      ],
+      "notes": "These are company-published claims. Record exact device, wavelength, temperature, coupling efficiency, measurement protocol and whether the metric is on-chip absorption or end-to-end system detection before comparing."
+    },
+    {
+      "claim": "An SNSPD uses a superconducting nanowire in which photon absorption can produce a detectable electrical pulse; NIST describes typical operation below 2.5 K.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.nist.gov/pml/productsservices/quantum-networks-nist/technologies-quantum-networks/single-photon-detectors"
+      ],
+      "notes": "NIST provides an independent description of SNSPD operation and generic performance characteristics. It is not a test of a particular Pixel Photonics product."
+    },
+    {
+      "claim": "Integration of single-photon detectors with photonic integrated circuits is an active research direction for scalable photonic quantum information systems.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.nature.com/articles/s41586-025-08820-7",
+        "https://iopscience.iop.org/article/10.1088/2515-7647/ac1ef4",
+        "https://doi.org/10.1063/5.0075816"
+      ],
+      "notes": "The Nature photonic manufacturing work and the integrated-quantum-photonics roadmap support the broader research direction; they do not prove commercial performance or market readiness for this vendor."
+    },
+    {
+      "claim": "The video provides a suitable basis for a learning quest comparing detector physics, coupling loss, cryogenic overhead, channel scaling and system-level efficiency.",
+      "status": "INTERPRETATION",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=vZxrwKXyebo",
+        "https://www.nist.gov/pml/productsservices/quantum-networks-nist/technologies-quantum-networks/single-photon-detectors"
+      ],
+      "notes": "A proposed educational use, not a finding about commercial readiness."
+    }
+  ],
+  "links": [
+    {
+      "relation": "INSPIRES",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/251",
+      "reason": "Issue #251 already defines a sourced, testable Science Bridge for spatial physics, atomic structure, chemistry and physical measurement; add photonic detector literacy as a future learning module, not a parallel engine."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/272",
+      "reason": "The evidence-aware world-model bridge can represent detector hardware, photon transport, measurement uncertainty and information processing as distinct physical layers."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273",
+      "reason": "This is a concrete test case for the existing ResearchSignal → Evidence-aware Quest Router workflow."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "The subject is technically promising and now has an initial source comparison, but device-specific performance and commercial claims still need matched primary specifications or independent measurement. Existing P0/P1 priorities remain unchanged.",
+    "target_quest": "Issue #251 — Science Bridge; cross-link Issue #272",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}
