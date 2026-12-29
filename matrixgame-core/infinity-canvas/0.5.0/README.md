@@ -1,0 +1,71 @@
+# Matrixgame Infinity Canvas 0.5.0
+
+## Cosmic Motion / Reference Frame Lab
+
+This is an additive continuation of 0.4.9. The original strategy simulation, Matrix Core integration, and zoomable Research Canvas remain intact. The new Cosmic Motion entry point centres the existing research graph on six source-linked reference-frame cards.
+
+### Start
+
+- **Research Canvas:** run `RunResearchCanvas.bat`; choose **COSMIC MOTION · Bezugssysteme** to frame the new sequence.
+- **Game:** run `Run.bat`, then open the research view from the existing game UI.
+- **Eclipse:** put all three Java sources in the same `ordner1` package and run `ResearchWorkspace.java` as a Java application.
+- Requires JDK 8 or newer; no third-party library is needed.
+
+Manual compile:
+
+```bash
+mkdir -p build
+javac -encoding UTF-8 -d build MatrixgameInfinityCanvas.java ResearchWorkspace.java CosmicReferenceFrameModel.java
+java -cp build ordner1.ResearchWorkspace
+```
+
+Headless verification:
+
+```bash
+java -cp build ordner1.MatrixgameInfinityCanvas --selftest
+java -cp build ordner1.CosmicReferenceFrameModel
+```
+
+### Included frame chain
+
+1. Local topocentric ENU observer frame.
+2. Earth-fixed ITRS / ITRF.
+3. Geocentric celestial GCRS.
+4. Barycentric celestial BCRS, origin at the Solar System barycentre (SSB).
+5. Galactocentric frame, origin at the Milky Way centre.
+6. Operational CMB dipole-isotropy frame.
+
+The view uses ordinary Infinity Canvas nodes and edges. Selecting a card shows its origin, axes, current data, units, provenance, uncertainties, and transformation caveats in the existing inspector.
+
+### Numerical starting points
+
+- Earth rotation: 0.4651 km/s at the equator. At the UNGEGN Darmstadt public city-reference latitude, the WGS84 surface model gives about 0.300 km/s eastward at assumed ellipsoidal height 0 m.
+- Earth orbital speed: NASA gives 29.78 km/s mean, 29.29 km/s minimum and 30.29 km/s maximum. This is a mean heliocentric orbital speed, not an epoch-specific Earth barycentric velocity.
+- Milky Way: the 2026 Gaia DR3 study reports mean local rotation 228 ± 4 km/s and circular velocity 234 ± 4 km/s at the Solar radius; it separately reports solar peculiar components (U,V,W) = (10.5, 14.5, 7.33) km/s.
+- CMB: the PDG 2024 compilation gives Solar-System velocity relative to the CMB as 369.82 ± 0.11 km/s toward Galactic (l,b) = (264.021°, 48.253°).
+
+These figures are not simply added. Coordinate origin, axes, epoch, convention, and uncertainty must match before vectors can be combined. The Java helper rejects vector addition when coordinate-frame identifiers or epochs differ.
+
+### Transformations and next technical step
+
+IERS gives the time-dependent ITRS-to-GCRS transformation as:
+
+`[GCRS] = Q(t) R(t) W(t) [ITRS]`
+
+Next integration:
+- IERS Earth Orientation Parameters and the full Q/R/W transform;
+- JPL Horizons epoch-specific Earth, Earth-Moon barycentre, Sun, and SSB state vectors;
+- explicit Galactic-to-ICRS rotation and a declared Galactocentric origin convention;
+- time-dependent vector composition in a common frame;
+- continuous multi-scale 3D rendering with orbit paths, axes, arrows, uncertainty cones, and timeline.
+
+The current version provides a typed catalogue, first source-backed values, hierarchy edges, inspector cards, and frame-compatibility tests. It does **not** yet claim to calculate a complete real-time six-frame trajectory or produce an ephemeris-grade 3D animation.
+
+### Scientific labels
+
+- **FACT / E1_SOURCE_LINKED:** published definitions or tabulated observations with a source attached.
+- **MODEL:** computed local rotational speed under the stated WGS84 assumptions.
+- **PLANNED:** transformations that need authoritative time series or ephemerides.
+- **CMB frame:** operationally defined by CMB dipole isotropy; not an absolute rest frame.
+
+See `COSMIC_REFERENCE_FRAME_LAB_V0_1.md` and `cosmic-reference-frame-data.json` for the source register and machine-readable data.

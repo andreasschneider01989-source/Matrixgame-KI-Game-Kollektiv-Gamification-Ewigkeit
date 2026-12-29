@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "project": "Matrixgame Infinity Canvas",
+  "version": "0.5.0",
+  "units": "SI base units; displayed velocities in km/s",
+  "reference_frame_chain": [
+    {
+      "id": "LOCAL_ENU",
+      "parent": "ITRS",
+      "origin": "observer position on Earth",
+      "axes": "East-North-Up tangent frame",
+      "status": "APPROXIMATE_SITE_MODEL",
+      "source": "https://ungegn.un.org/dashboard/cities/details?id=729"
+    },
+    {
+      "id": "ITRS",
+      "parent": "GCRS",
+      "origin": "Earth centre of mass",
+      "axes": "Earth-fixed terrestrial axes; ITRF is a realisation",
+      "status": "IERS_TRANSFORM_REQUIRED",
+      "source": "https://www.iers.org/iers/en/dataproducts/itrs/itrs"
+    },
+    {
+      "id": "GCRS",
+      "parent": "BCRS",
+      "origin": "Earth centre of mass",
+      "axes": "celestial; kinematically non-rotating relative to BCRS",
+      "status": "IAU_IERS_TRANSFORM_REQUIRED",
+      "source": "https://www.iers.org/iers/en/service/glossary/functions/glossary/G"
+    },
+    {
+      "id": "BCRS",
+      "parent": "GALACTOCENTRIC",
+      "origin": "Solar System barycentre (SSB)",
+      "axes": "ICRS-aligned celestial axes",
+      "status": "EPHEMERIS_REQUIRED",
+      "source": "https://ssd.jpl.nasa.gov/horizons/manual.html"
+    },
+    {
+      "id": "GALACTOCENTRIC",
+      "parent": "CMB",
+      "origin": "Milky Way Galactic centre",
+      "axes": "Galactic Cartesian axes; adopted convention must be recorded",
+      "status": "GALACTIC_TRANSFORM_REQUIRED",
+      "source": "https://www.mdpi.com/2075-4434/14/6/101"
+    },
+    {
+      "id": "CMB",
+      "parent": null,
+      "origin": "operational frame defined by CMB dipole isotropy",
+      "axes": "Galactic lon/lat for published direction",
+      "status": "OBSERVATIONAL_REFERENCE_NOT_ABSOLUTE",
+      "source": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-astrophysical-constants.pdf"
+    }
+  ],
+  "numeric_anchors": [
+    {
+      "id": "earth_rotation_equator",
+      "value": 0.4651,
+      "unit": "km/s",
+      "type": "reference value",
+      "method": "WGS84 sidereal Earth rotation"
+    },
+    {
+      "id": "darmstadt_surface_rotation",
+      "value": 0.3,
+      "unit": "km/s",
+      "type": "derived model estimate",
+      "method": "WGS84 ellipsoid, latitude 49.87055556 deg, assumed ellipsoidal height 0 m",
+      "source": "https://ungegn.un.org/dashboard/cities/details?id=729"
+    },
+    {
+      "id": "earth_orbit_mean_heliocentric",
+      "value": 29.78,
+      "unit": "km/s",
+      "type": "published mean",
+      "method": "heliocentric mean orbital speed; not an epoch-specific barycentric vector",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "id": "earth_orbit_min_heliocentric",
+      "value": 29.29,
+      "unit": "km/s",
+      "type": "published minimum",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "id": "earth_orbit_max_heliocentric",
+      "value": 30.29,
+      "unit": "km/s",
+      "type": "published maximum",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "id": "milky_way_local_mean_rotation",
+      "value": 228,
+      "uncertainty": 4,
+      "unit": "km/s",
+      "type": "published estimate",
+      "source": "https://doi.org/10.3390/galaxies14060101"
+    },
+    {
+      "id": "milky_way_circular_velocity",
+      "value": 234,
+      "uncertainty": 4,
+      "unit": "km/s",
+      "type": "published estimate",
+      "source": "https://doi.org/10.3390/galaxies14060101"
+    },
+    {
+      "id": "solar_peculiar_U",
+      "value": 10.5,
+      "uncertainty": 0.7,
+      "unit": "km/s",
+      "type": "published component",
+      "axis": "U",
+      "source": "https://doi.org/10.3390/galaxies14060101"
+    },
+    {
+      "id": "solar_peculiar_V",
+      "value": 14.5,
+      "uncertainty": 0.9,
+      "unit": "km/s",
+      "type": "published component",
+      "axis": "V",
+      "source": "https://doi.org/10.3390/galaxies14060101"
+    },
+    {
+      "id": "solar_peculiar_W",
+      "value": 7.33,
+      "uncertainty": 0.1,
+      "unit": "km/s",
+      "type": "published component",
+      "axis": "W",
+      "source": "https://doi.org/10.3390/galaxies14060101"
+    },
+    {
+      "id": "solar_system_velocity_relative_to_CMB",
+      "value": 369.82,
+      "uncertainty": 0.11,
+      "unit": "km/s",
+      "direction": {
+        "galactic_longitude_deg": 264.021,
+        "galactic_latitude_deg": 48.253
+      },
+      "type": "published velocity",
+      "source": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-astrophysical-constants.pdf"
+    }
+  ],
+  "transformations": [
+    {
+      "from": "ITRS",
+      "to": "GCRS",
+      "equation": "[GCRS] = Q(t) R(t) W(t) [ITRS]",
+      "status": "planned",
+      "source": "https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf"
+    },
+    {
+      "from": "GCRS",
+      "to": "BCRS",
+      "status": "planned",
+      "requirement": "IAU relativistic coordinate transformation and Earth barycentric state"
+    },
+    {
+      "from": "BCRS",
+      "to": "GALACTOCENTRIC",
+      "status": "planned",
+      "requirement": "declared ICRS-Galactic rotation, Solar position and velocity convention"
+    },
+    {
+      "from": "GALACTOCENTRIC",
+      "to": "CMB",
+      "status": "planned",
+      "requirement": "CMB dipole vector and common epoch/axes"
+    }
+  ],
+  "scientific_rules": [
+    "Do not add scalar speeds from different reference frames.",
+    "Do not add vectors unless origin, axes, epoch, units and conventions match.",
+    "Do not treat the CMB dipole-isotropy frame as an absolute rest frame.",
+    "Keep published values, derived estimates, model outputs and planned transforms distinct."
+  ],
+  "privacy": "Public city coordinates only; no private location, contact or personal contributor details."
+}
