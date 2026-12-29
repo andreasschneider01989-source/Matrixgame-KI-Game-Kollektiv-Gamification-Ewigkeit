@@ -38,3 +38,9 @@ jobs:
           mkdir -p build
           javac --release 21 -encoding UTF-8 -d build MatrixgameInfinityCanvas.java ResearchWorkspace.java
           java -cp build ordner1.MatrixgameInfinityCanvas --selftest
+      - name: Test Infinity Canvas 0.5.0
+        working-directory: matrixgame-core/infinity-canvas/0.5.0
+        run: |
+          mkdir -p build
+          javac --release 21 -encoding UTF-8 -Xlint:all -d build MatrixgameInfinityCanvas.java ResearchWorkspace.java
+          java -cp build ordner1.MatrixgameInfinityCanvas --selftest
