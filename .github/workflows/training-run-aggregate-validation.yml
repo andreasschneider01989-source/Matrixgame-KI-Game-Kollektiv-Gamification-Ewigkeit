@@ -32,3 +32,10 @@ jobs:
         run: python -m unittest discover -s scripts -p "test_training_run_aggregate.py" -v
       - name: Validate published aggregate
         run: python scripts/validate_training_run_aggregate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test cross-game leaderboard comparison helpers
+        run: |
+          node --check matrixgame-protocol/training-run-aggregate.js
+          node --test matrixgame-protocol/training-run-aggregate.test.cjs
