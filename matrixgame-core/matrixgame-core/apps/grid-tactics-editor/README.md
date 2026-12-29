@@ -40,6 +40,8 @@ Vier transparente Bewertungsprofile sind verfügbar:
 
 Die Suchtiefe zählt Unit-Aktivierungen. Eine flexible Unit mit Bewegung plus Angriff ist damit eine Aktivierung und nicht zwei unabhängige Züge.
 
+Die Suche läuft außerhalb des Swing-Event-Threads; das Fenster bleibt während der KI-Berechnung bedienbar. Ergebnisse veralteter Suchen werden nach Undo/Reset verworfen.
+
 Die Anzeige „Heuristik-Tendenz 0–100“ ist eine monotone Skala aus dem Evaluierungswert. Sie ist **keine kalibrierte Gewinnwahrscheinlichkeit**. Eine echte Wahrscheinlichkeit müsste anhand vieler repräsentativer Partien, verschiedener Startstellungen und unabhängiger Testdaten kalibriert werden.
 
 ## KI gegen KI und Evaluierungsvergleich
