@@ -8,3 +8,5 @@ java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.planning.GentleRou
 java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.physics.GravityLawSelfCheck
 java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.strategy.StrategyAndGoSelfCheck
 java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.cognition.MemoryTrainingSelfCheck
+
+java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.gridtactics.GridTacticsSelfCheck
