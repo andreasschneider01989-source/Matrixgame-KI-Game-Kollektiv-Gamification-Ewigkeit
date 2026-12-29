@@ -141,7 +141,31 @@ public class MatrixgameInfinityCanvas {
         public int age;
         public int kills;
         public String state = "idle";
+        /** Active only while direct keyboard steering is applied. */
+        public boolean manualOverride;
+        public double manualInputX, manualInputY;
         public double baseMass;
+
+        /** Set a normalized manual direction; zero releases direct steering. */
+        public void setManualInput(double x, double y) {
+            if (!Double.isFinite(x) || !Double.isFinite(y)) {
+                throw new IllegalArgumentException("Manual input must be finite");
+            }
+            double length = Math.hypot(x, y);
+            if (length < 1e-9) {
+                clearManualInput();
+                return;
+            }
+            manualInputX = x / length;
+            manualInputY = y / length;
+            manualOverride = true;
+        }
+
+        public void clearManualInput() {
+            manualInputX = 0;
+            manualInputY = 0;
+            manualOverride = false;
+        }
         public double speedGene = 1;
         public double harvestGene = 1;
         public double combatGene = 1;
@@ -600,6 +624,15 @@ public class MatrixgameInfinityCanvas {
                         desired = dir;
                     } else desired = new Vec3();
                 }
+            }
+
+            // Manual player input replaces the AI/waypoint desired vector,
+            // but still passes through acceleration, damping and energy costs.
+            if (u.manualOverride) {
+                desired = new Vec3(
+                        u.manualInputX * u.maxSpeed(),
+                        u.manualInputY * u.maxSpeed(),
+                        0);
             }
 
             u.a.x = (desired.x - u.v.x) * 0.15;
@@ -1843,6 +1876,39 @@ public class MatrixgameInfinityCanvas {
                     + String.format("%.2e", Math.abs(w.totalMass() - m0)) + ")"));
         }
 
+        // 52: Direct input is normalized and released safely.
+        {
+            World w = World.generate(4725, 2, 1600, 1200, 0);
+            Unit u = null;
+            for (Unit candidate : w.units) if (candidate.team == 0) { u = candidate; break; }
+            u.setManualInput(1, 1);
+            boolean normalized = u.manualOverride
+                    && Math.abs(Math.hypot(u.manualInputX, u.manualInputY) - 1.0) < 1e-9;
+            u.setManualInput(0, 0);
+            boolean released = !u.manualOverride && u.manualInputX == 0 && u.manualInputY == 0;
+            boolean invalidRejected = false;
+            try { u.setManualInput(Double.NaN, 0); }
+            catch (IllegalArgumentException expected) { invalidRejected = true; }
+            results.add(check(normalized && released && invalidRejected,
+                    "52 Direkteingabe wird normalisiert, freigegeben und validiert"));
+        }
+        // 53: Manual steering goes through the simulation movement integrator.
+        {
+            World w = World.generate(4726, 2, 1600, 1200, 0);
+            for (int t = 0; t < w.teams.length; t++)
+                for (int other = 0; other < w.teams.length; other++)
+                    if (t != other) w.teams[t].relations[other] = Relation.VERBUENDET;
+            Unit u = null;
+            for (Unit candidate : w.units) if (candidate.team == 0) { u = candidate; break; }
+            double x0 = u.p.x;
+            u.setManualInput(1, 0);
+            for (int i = 0; i < 50; i++) w.step();
+            boolean moved = w.units.contains(u) && u.p.x > x0 + 5.0;
+            u.clearManualInput();
+            results.add(check(moved,
+                    "53 WASD-Steuervektor bewegt die ausgewählte Unit durch die Physik"));
+        }
+
         StringBuilder sb = new StringBuilder();
         sb.append("Selbsttests Matrixgame Infinity Canvas ").append(VERSION).append("\n");
         sb.append("=================================================\n");
@@ -2009,6 +2075,8 @@ public class MatrixgameInfinityCanvas {
                 public void run() { setBuild(BuildingKind.KASERNE); } });
             addButton(buttons, "Labor bauen (3)", new Runnable() {
                 public void run() { setBuild(BuildingKind.LABOR); } });
+            addButton(buttons, "Turm bauen (4)", new Runnable() {
+                public void run() { setBuild(BuildingKind.TURM); } });
             addButton(buttons, "Einheit produzieren", new Runnable() {
                 public void run() { produceAtSelection(); } });
             addButton(buttons, "JSONL exportieren", new Runnable() {
@@ -2041,6 +2109,7 @@ public class MatrixgameInfinityCanvas {
             setSize(1280, 800);
             setLocationRelativeTo(null);
             addWindowListener(new java.awt.event.WindowAdapter() {
+                public void windowOpened(WindowEvent e) { canvas.requestFocusInWindow(); }
                 public void windowClosing(WindowEvent e) { uiTimer.stop(); }
             });
 
@@ -2187,6 +2256,9 @@ public class MatrixgameInfinityCanvas {
         Point dragStart;
         Rectangle selectBox;
         boolean spacePan = false;
+        boolean moveUpHeld, moveDownHeld, moveLeftHeld, moveRightHeld;
+        boolean additiveSelection;
+        Unit manualUnit;
 
         InfiniteCanvas(final GameFrame f) {
             this.frame = f;
@@ -2196,6 +2268,11 @@ public class MatrixgameInfinityCanvas {
             addMouseMotionListener(this);
             addMouseWheelListener(this);
             addKeyListener(this);
+            addFocusListener(new java.awt.event.FocusAdapter() {
+                @Override public void focusLost(java.awt.event.FocusEvent e) {
+                    clearMovementKeys();
+                }
+            });
             camX = f.world.W / 2;
             camY = f.world.H / 2;
             Timer loop = new Timer(16, new ActionListener() {
@@ -2316,6 +2393,16 @@ public class MatrixgameInfinityCanvas {
                 g.drawString("Baumodus: " + frame.buildMode
                         + " - Bauplatz per Rechtsklick setzen (ESC bricht ab)", 12, 20);
             }
+            g.setColor(new Color(8, 12, 18, 205));
+            g.fillRoundRect(10, getHeight() - 52, 690, 42, 8, 8);
+            g.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 10));
+            g.setColor(new Color(225, 235, 245));
+            String steering = manualUnit == null ? "WASD: Einheit" : "WASD: Unit #" + manualUnit.id;
+            g.drawString(steering + " | Pfeile: Kamera | Mausrad: Zoom | F: Fokus | T: Folgen",
+                    18, getHeight() - 34);
+            g.drawString("Linksklick/ziehen: Auswahl | Shift: additiv | Space+Ziehen/Mitte: Kamera | Rechtsklick: Ziel/Angriff/Bau",
+                    18, getHeight() - 18);
+
             if (paused) {
                 g.setColor(new Color(255, 220, 120));
                 g.drawString("PAUSE (P)", 12, 38);
@@ -2333,6 +2420,7 @@ public class MatrixgameInfinityCanvas {
             }
             if (SwingUtilities.isLeftMouseButton(e)) {
                 dragStart = e.getPoint();
+                additiveSelection = e.isShiftDown();
                 selectBox = null;
             } else if (SwingUtilities.isRightMouseButton(e)) {
                 double mx = wx(e.getX()), my = wy(e.getY());
@@ -2382,7 +2470,7 @@ public class MatrixgameInfinityCanvas {
             World w = frame.world;
             if (SwingUtilities.isLeftMouseButton(e) && dragStart != null) {
                 if (selectBox != null && (selectBox.width > 6 || selectBox.height > 6)) {
-                    frame.selection.clear();
+                    if (!additiveSelection) frame.selection.clear();
                     frame.selectedBuilding = null;
                     double x1 = wx(selectBox.x), y1 = wy(selectBox.y);
                     double x2 = wx(selectBox.x + selectBox.width), y2 = wy(selectBox.y + selectBox.height);
@@ -2421,6 +2509,7 @@ public class MatrixgameInfinityCanvas {
                 selectBox = null;
                 dragStart = null;
             }
+            updateManualSteering();
         }
 
         public void mouseWheelMoved(MouseWheelEvent e) {
@@ -2429,9 +2518,71 @@ public class MatrixgameInfinityCanvas {
             scale = Math.max(0.03, Math.min(6, scale * f));
             camX = mx - (e.getX() - getWidth() / 2.0) / scale;
             camY = my - (e.getY() - getHeight() / 2.0) / scale;
+            repaint();
+        }
+
+        private boolean setMovementKey(int keyCode, boolean down) {
+            switch (keyCode) {
+                case KeyEvent.VK_W: moveUpHeld = down; return true;
+                case KeyEvent.VK_S: moveDownHeld = down; return true;
+                case KeyEvent.VK_A: moveLeftHeld = down; return true;
+                case KeyEvent.VK_D: moveRightHeld = down; return true;
+                default: return false;
+            }
+        }
+
+        private void clearMovementKeys() {
+            moveUpHeld = moveDownHeld = moveLeftHeld = moveRightHeld = false;
+            updateManualSteering();
+        }
+
+        private void stopManualUnit() {
+            if (manualUnit != null) {
+                manualUnit.clearManualInput();
+                if ("player-steering".equals(manualUnit.state)) manualUnit.state = "idle";
+                manualUnit = null;
+            }
+        }
+
+        private void updateManualSteering() {
+            double dx = (moveRightHeld ? 1.0 : 0.0) - (moveLeftHeld ? 1.0 : 0.0);
+            double dy = (moveDownHeld ? 1.0 : 0.0) - (moveUpHeld ? 1.0 : 0.0);
+            if (Math.abs(dx) < 1e-9 && Math.abs(dy) < 1e-9) {
+                stopManualUnit();
+                return;
+            }
+
+            World world = frame.world;
+            if (world.playerTeam < 0) {
+                stopManualUnit();
+                return;
+            }
+            Unit selected = null;
+            for (Unit unit : frame.selection) {
+                if (unit.team == world.playerTeam) {
+                    selected = unit;
+                    break;
+                }
+            }
+            if (selected == null) {
+                stopManualUnit();
+                return;
+            }
+
+            if (manualUnit != selected) {
+                stopManualUnit();
+                manualUnit = selected;
+                // Temporary override: preserve existing movement/build/harvest/combat orders.
+                selected.state = "player-steering";
+            }
+            manualUnit.setManualInput(dx, dy);
         }
 
         public void keyPressed(KeyEvent e) {
+            if (setMovementKey(e.getKeyCode(), true)) {
+                updateManualSteering();
+                return;
+            }
             switch (e.getKeyCode()) {
                 case KeyEvent.VK_P: paused = !paused; break;
                 case KeyEvent.VK_ESCAPE: frame.buildMode = null; break;
@@ -2440,10 +2591,10 @@ public class MatrixgameInfinityCanvas {
                 case KeyEvent.VK_3: frame.setBuild(BuildingKind.LABOR); break;
                 case KeyEvent.VK_4: frame.setBuild(BuildingKind.TURM); break;
                 case KeyEvent.VK_SPACE: spacePan = true; break;
-                case KeyEvent.VK_LEFT: case KeyEvent.VK_A: camX -= 80 / scale; break;
-                case KeyEvent.VK_RIGHT: case KeyEvent.VK_D: camX += 80 / scale; break;
-                case KeyEvent.VK_UP: case KeyEvent.VK_W: camY -= 80 / scale; break;
-                case KeyEvent.VK_DOWN: case KeyEvent.VK_S: camY += 80 / scale; break;
+                case KeyEvent.VK_LEFT: camX -= 80 / scale; break;
+                case KeyEvent.VK_RIGHT: camX += 80 / scale; break;
+                case KeyEvent.VK_UP: camY -= 80 / scale; break;
+                case KeyEvent.VK_DOWN: camY += 80 / scale; break;
                 case KeyEvent.VK_T: follow = !follow; break;
                 case KeyEvent.VK_F:
                     if (!frame.selection.isEmpty()) {
@@ -2455,8 +2606,13 @@ public class MatrixgameInfinityCanvas {
                 case KeyEvent.VK_MINUS: case KeyEvent.VK_SUBTRACT:
                     stepsPerFrame = Math.max(1, stepsPerFrame - 1); break;
             }
+            repaint();
         }
         public void keyReleased(KeyEvent e) {
+            if (setMovementKey(e.getKeyCode(), false)) {
+                updateManualSteering();
+                return;
+            }
             if (e.getKeyCode() == KeyEvent.VK_SPACE) spacePan = false;
         }
         public void keyTyped(KeyEvent e) {}

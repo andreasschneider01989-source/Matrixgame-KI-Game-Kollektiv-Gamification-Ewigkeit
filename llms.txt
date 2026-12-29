@@ -18,6 +18,8 @@ This repository is a changing collection of prototypes, proposals, research note
 
 ## Selected artifacts
 
+- [Infinity Canvas 0.5.0 Java Swing RTS / Cosmic Motion lab](matrixgame-core/infinity-canvas/0.5.0/README.md): code and tests in the current stacked draft PR #331; preserve dependency on PR #325 and do not claim visual acceptance until manually tested.
+
 - [Java Boulder Dash](MatrixgameBoulderDash.java): standalone grid-game prototype; inspect source for actual behavior.
 - [Python model](modellierung_des_kollektiven_bewusstseins.py): notebook-derived example; assumptions are not automatically validated.
 - [Physics A–Z Atlas](docs/PHYSICS_AZ_ATLAS.md): physics reference structure.
