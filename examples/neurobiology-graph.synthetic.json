@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "matrixgame.neurobiology-graph/0.1",
+  "graphId": "EXAMPLE.SYNAPSE.PLASTICITY.001",
+  "sourceRefs": [
+    "SRC.NCBI.NEUROSCIENCE.CH6",
+    "SRC.NCBI.SYNAPSE",
+    "SRC.NCBI.NMDA"
+  ],
+  "nodes": [
+    {
+      "id": "NEURON.PRE.001",
+      "kind": "NEURON",
+      "label": "Presynaptic neuron",
+      "epistemicStatus": "MODEL",
+      "evidenceLevel": "E2",
+      "realWorldTruth": "NOT_APPLICABLE"
+    },
+    {
+      "id": "NEURON.POST.001",
+      "kind": "NEURON",
+      "label": "Postsynaptic neuron",
+      "epistemicStatus": "MODEL",
+      "evidenceLevel": "E2",
+      "realWorldTruth": "NOT_APPLICABLE"
+    },
+    {
+      "id": "SYNAPSE.GLUT.001",
+      "kind": "SYNAPSE",
+      "label": "Glutamatergic teaching synapse",
+      "epistemicStatus": "MODEL",
+      "evidenceLevel": "E2",
+      "realWorldTruth": "NOT_APPLICABLE"
+    },
+    {
+      "id": "NT.GLU",
+      "kind": "TRANSMITTER",
+      "label": "Glutamate",
+      "chemicalClass": "Amino acid",
+      "functionalRole": [
+        "fast excitatory transmission",
+        "plasticity context"
+      ],
+      "epistemicStatus": "FACT_REVIEWED",
+      "evidenceLevel": "E2",
+      "realWorldTruth": "SUPPORTED_WITH_SCOPE"
+    },
+    {
+      "id": "REC.GLU.AMPA",
+      "kind": "RECEPTOR",
+      "label": "AMPA receptor",
+      "receptorFamily": "Ionotropic glutamate receptor",
+      "functionalRole": [
+        "fast excitatory postsynaptic current"
+      ],
+      "epistemicStatus": "FACT_REVIEWED",
+      "evidenceLevel": "E2",
+      "realWorldTruth": "SUPPORTED_WITH_SCOPE"
+    },
+    {
+      "id": "REC.GLU.NMDA",
+      "kind": "RECEPTOR",
+      "label": "NMDA receptor",
+      "receptorFamily": "Ionotropic glutamate receptor",
+      "functionalRole": [
+        "calcium-dependent plasticity signalling"
+      ],
+      "epistemicStatus": "FACT_REVIEWED",
+      "evidenceLevel": "E2",
+      "realWorldTruth": "SUPPORTED_WITH_SCOPE"
+    },
+    {
+      "id": "GLIA.ASTRO.001",
+      "kind": "GLIA",
+      "label": "Astrocyte",
+      "functionalRole": [
+        "glutamate uptake",
+        "glutamate-glutamine cycle"
+      ],
+      "epistemicStatus": "FACT_REVIEWED",
+      "evidenceLevel": "E2",
+      "realWorldTruth": "SUPPORTED_WITH_SCOPE"
+    }
+  ],
+  "edges": [
+    {
+      "id": "EDGE.RELEASE.001",
+      "from": "NEURON.PRE.001",
+      "to": "SYNAPSE.GLUT.001",
+      "relation": "RELEASES",
+      "mechanism": "Calcium-dependent vesicle fusion in the teaching abstraction",
+      "sourceRefs": [
+        "SRC.NCBI.SYNAPSE"
+      ],
+      "evidenceLevel": "E2",
+      "epistemicStatus": "FACT_REVIEWED",
+      "humanReviewed": false
+    },
+    {
+      "id": "EDGE.BINDS.AMPA.001",
+      "from": "NT.GLU",
+      "to": "REC.GLU.AMPA",
+      "relation": "BINDS",
+      "mechanism": "Glutamate activates AMPA receptors",
+      "sourceRefs": [
+        "SRC.NCBI.NMDA"
+      ],
+      "evidenceLevel": "E2",
+      "epistemicStatus": "FACT_REVIEWED",
+      "humanReviewed": false
+    },
+    {
+      "id": "EDGE.PLASTICITY.001",
+      "from": "REC.GLU.NMDA",
+      "to": "SYNAPSE.GLUT.001",
+      "relation": "PLASTICITY_DEPENDS_ON",
+      "mechanism": "Calcium-dependent signalling can contribute to synaptic plasticity",
+      "sourceRefs": [
+        "SRC.NCBI.NMDA"
+      ],
+      "evidenceLevel": "E2",
+      "epistemicStatus": "FACT_REVIEWED",
+      "humanReviewed": false
+    },
+    {
+      "id": "EDGE.CLEARANCE.001",
+      "from": "GLIA.ASTRO.001",
+      "to": "SYNAPSE.GLUT.001",
+      "relation": "CLEARS_VIA_GLIA",
+      "mechanism": "Astrocytic glutamate uptake and recycling",
+      "sourceRefs": [
+        "SRC.NCBI.SYNAPSE"
+      ],
+      "evidenceLevel": "E2",
+      "epistemicStatus": "FACT_REVIEWED",
+      "humanReviewed": false
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT.SYNAPSE.001",
+      "kind": "TRANSMITTER_RELEASE",
+      "timeIndex": 1,
+      "participantIds": [
+        "NEURON.PRE.001",
+        "SYNAPSE.GLUT.001",
+        "NT.GLU"
+      ],
+      "dimensionlessToyValues": true,
+      "epistemicStatus": "MODEL"
+    },
+    {
+      "id": "EVT.PLASTICITY.001",
+      "kind": "PLASTICITY_UPDATE",
+      "timeIndex": 2,
+      "participantIds": [
+        "NEURON.PRE.001",
+        "NEURON.POST.001",
+        "SYNAPSE.GLUT.001",
+        "REC.GLU.NMDA"
+      ],
+      "state": {
+        "eligibilityTrace": 0.6,
+        "teachingSignal": 0.4,
+        "weightDelta": 0.036
+      },
+      "dimensionlessToyValues": true,
+      "epistemicStatus": "MODEL"
+    }
+  ],
+  "epistemicPolicy": {
+    "evidenceStatuses": [
+      "UNREVIEWED",
+      "SOURCE_REVIEWED",
+      "INDEPENDENTLY_CORROBORATED"
+    ],
+    "noAutomaticValidation": true,
+    "notes": "Synthetic teaching fixture only. Numeric values are invented dimensionless toy values, not physiological measurements. Source support must be checked before scientific reuse."
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrixgame Neuroplasticity & Decision Lab v0.1</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;background:#101820;color:#eef5f7}
+section{background:#192a37;border:1px solid #456174;border-radius:14px;padding:1.2rem;margin:1rem 0}
+label{display:flex;justify-content:space-between;margin:.8rem 0 .2rem}input{width:100%;accent-color:#5bd3c7}
+button{padding:.7rem 1rem;margin:.5rem .3rem 0 0;border:0;border-radius:8px;background:#5bd3c7;color:#102127;font-weight:700}
+.notice{padding:1rem;background:#322d20;border:1px solid #9a7a43;border-radius:10px;color:#ffe4ad}
+output{color:#5bd3c7}.result{font-size:1.25rem;font-weight:700}.muted{color:#b4c4ce}
+</style></head><body>
+<h1>Neurotransmission, Lernen & Entscheidung</h1>
+<p class="muted">Matrixgame · interaktives Lehrmodell v0.1</p>
+<p class="notice"><b>Lehrmodell:</b> Alle Zahlen sind dimensionslose Spielwerte, keine Messwerte des Gehirns, keine Medikamentendosen und keine klinischen Vorhersagen.</p>
+<section><h2>1 · Erregende und hemmende Eingänge</h2>
+<p>Eine postsynaptische Zelle integriert viele Signale. Hier betrachten wir nur zwei vereinfachte Eingänge.</p>
+<label for="glu">Erregender Eingang (Glutamat) <output id="gluOut">0.70</output></label><input id="glu" type="range" min="0" max="1" step=".01" value=".70">
+<label for="gaba">Hemmender Eingang (GABA) <output id="gabaOut">0.35</output></label><input id="gaba" type="range" min="0" max="1" step=".01" value=".35">
+<label for="w">Gewicht der erregenden Synapse <output id="wOut">0.70</output></label><input id="w" type="range" min="0" max="1" step=".01" value=".70">
+<button id="calc">Signalrunde berechnen</button>
+<p class="result" id="signal" aria-live="polite">Noch nicht berechnet.</p>
+<p id="signalDetail" class="muted"></p></section>
+<section><h2>2 · Erfahrung und synaptische Veränderung</h2>
+<p>Eine vereinfachte Drei-Faktor-Regel verknüpft Aktivität vor der Synapse, Aktivität nach der Synapse und ein zusätzliches Lehrsignal.</p>
+<label for="pre">Aktivität vor der Synapse <output id="preOut">0.80</output></label><input id="pre" type="range" min="0" max="1" step=".01" value=".80">
+<label for="post">Aktivität nach der Synapse <output id="postOut">0.75</output></label><input id="post" type="range" min="0" max="1" step=".01" value=".75">
+<label for="expected">Erwartetes Ergebnis <output id="expectedOut">0.50</output></label><input id="expected" type="range" min="0" max="1" step=".01" value=".50">
+<label for="actual">Tatsächliches Ergebnis <output id="actualOut">0.90</output></label><input id="actual" type="range" min="0" max="1" step=".01" value=".90">
+<button id="learn">Lernschritt anwenden</button><button id="reset">Zurücksetzen</button>
+<p class="result" id="learning" aria-live="polite">Bereit.</p><p id="learningDetail" class="muted"></p>
+<p><code>Δ Gewicht = Lernrate × Aktivität_vor × Aktivität_nach × Lehrsignal</code></p>
+<p class="muted">Das Lehrsignal ist eine abstrakte Modellvariable. Es ist nicht gleichbedeutend mit „Dopamin“ und bildet reale LTP-/LTD-Mechanismen nicht quantitativ ab.</p></section>
+<section><h2>3 · Biologische Einordnung</h2>
+<p><b>Glutamat</b> ist in großen Teilen des Gehirns der wichtigste schnelle erregende Transmitter. <b>GABA</b> vermittelt viel der schnellen Hemmung; <b>Glycin</b> ist besonders in Hirnstamm und Rückenmark wichtig. <b>Acetylcholin</b>, <b>Noradrenalin</b>, <b>Dopamin</b> und <b>Serotonin</b> modulieren zahlreiche Funktionen. Keine dieser Substanzen ist ein eindeutiger „Glücks-“ oder „Angststoff“.</p>
+<p>Die chemische Synapse umfasst Aktionspotenzial, Calcium-Einstrom, Vesikelfreisetzung, Rezeptorbindung, postsynaptische Integration und Signalbeendigung durch Wiederaufnahme, enzymatischen Abbau, Gliazellaufnahme oder Diffusion.</p>
+<p><b>Gehirn ≠ ANN:</b> Biologische Netzwerke arbeiten mit Spikes, chemischen Synapsen und vielfältigen lokalen Plastizitätsmechanismen. Klassische künstliche Netze verwenden meist numerische Aktivierungen und Gradiententraining. Spiking Neural Networks bilden zeitliche Spike-Ereignisse näher nach, sind aber ebenfalls keine vollständigen Gehirnmodelle.</p></section>
+<section><h2>4 · Medizinische Grenze</h2><p>Methylphenidat hemmt vor allem Dopamin- und Noradrenalin-Transporter. Amphetamine besitzen weitere, andere Transporter- und Vesikelwirkungen. Antipsychotika bilden eine heterogene Gruppe; Risperidon bindet unter anderem an D2- und 5-HT2-Rezeptoren. Diese Mechanismen sind keine Anleitung zur Selbstbehandlung. Auswahl und Überwachung gehören in ärztliche Behandlung.</p><p class="notice">Diese Anwendung empfiehlt weder Einnahme noch Absetzen, Dosierung oder Beschaffung von Medikamenten oder psychoaktiven Substanzen.</p></section>
+<script>
+(()=>{const $=id=>document.getElementById(id);const ids=['glu','gaba','w','pre','post','expected','actual'];ids.forEach(id=>$(id).addEventListener('input',()=>$(id+'Out').textContent=Number($(id).value).toFixed(2)));
+let weight=.70;function calc(){const e=+$('glu').value*weight,i=+$('gaba').value*.60,n=Math.max(0,Math.min(1,.15+e-i));$('signal').textContent=n>=.60?'Aktionspotenzial im Modell':'Kein Aktionspotenzial im Modell';$('signalDetail').textContent='Erregend: '+e.toFixed(2)+' · hemmend: '+i.toFixed(2)+' · Nettoaktivierung: '+n.toFixed(2)+' · Schwelle: 0.60';}
+$('calc').addEventListener('click',calc);
+$('learn').addEventListener('click',()=>{const eligibility=+$('pre').value*+$('post').value;const error=+$('actual').value-+$('expected').value;const delta=.15*eligibility*error;weight=Math.max(0,Math.min(1,weight+delta));$('w').value=weight;$('wOut').textContent=weight.toFixed(2);$('learning').textContent='Änderung: '+(delta>=0?'+':'')+delta.toFixed(3)+' · neues Gewicht: '+weight.toFixed(3);$('learningDetail').textContent='Aktivitätsspur: '+eligibility.toFixed(2)+' · Lehrsignal (Ist − Erwartet): '+(error>=0?'+':'')+error.toFixed(2);calc();});
+$('reset').addEventListener('click',()=>{weight=.70;[['glu',.70],['gaba',.35],['w',.70],['pre',.80],['post',.75],['expected',.50],['actual',.90]].forEach(([id,v])=>{$(id).value=v;$(id+'Out').textContent=v.toFixed(2)});$('learning').textContent='Bereit.';$('learningDetail').textContent='';calc();});calc();
+})();
+</script></body></html>
