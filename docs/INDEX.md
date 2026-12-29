@@ -50,6 +50,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Morse, Codierung und Signalbäume
 
 - [Morse-Training: Highscore-Protokoll 25.12.2026](highscores/MORSE_TRAINING_2026-12-25.md) — 83 Ereignisse, drei rekonstruierte Läufe, 81 korrekte Antworten und ein sichtbarer Höchststand von 58 Punkten; JSON, Schema und Validator.
+- [Morse-Training: Highscore-Protokoll 29.12.2026](highscores/MORSE_TRAINING_2026-12-29.md) — neuer sichtbarer Rekord von 69 Punkten, 69/69 richtige Antworten im Bestlauf, getrennte Encode-/Decode-Auswertung und Quellenstatus.
+- [Morse-Roundtrip-Quest](learning-quests/MORSE_ROUNDTRIP_AND_SIGNAL_QUALITY_2026-12-29.md) — Normalisierung, Wortgrenzen, Sonderzeichenprofil und unabhängige Prüfung.
 
 ## Mathematik-Training und Highscores
 
