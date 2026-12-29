@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Matrixgame Knowledge Forge Learning Run Aggregate",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "recorded_on",
+    "app",
+    "app_version",
+    "stage",
+    "language",
+    "attempts",
+    "correct",
+    "incorrect",
+    "accuracy_percent",
+    "points",
+    "hint_count",
+    "evidence_status",
+    "privacy",
+    "by_level",
+    "by_domain"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "matrixgame.learning-run-aggregate/1.0.0"
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "recorded_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "app": {
+      "type": "string"
+    },
+    "app_version": {
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "guided",
+        "recall",
+        "transfer"
+      ]
+    },
+    "language": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "evidence_status": {
+      "enum": [
+        "user_supplied_browser_run_export",
+        "automated_test",
+        "manual_playtest"
+      ]
+    },
+    "privacy": {
+      "type": "string"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correct": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "incorrect": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "accuracy_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "points": {
+      "type": "number"
+    },
+    "hint_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "elapsed_duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "by_level": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "level",
+          "attempts",
+          "correct",
+          "incorrect"
+        ],
+        "properties": {
+          "level": {
+            "type": "integer"
+          },
+          "attempts": {
+            "type": "integer"
+          },
+          "correct": {
+            "type": "integer"
+          },
+          "incorrect": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "by_domain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "domain",
+          "attempts",
+          "correct"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer"
+          },
+          "correct": {
+            "type": "integer"
+          },
+          "review_topic": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "interpretation": {
+      "type": "string"
+    },
+    "recommended_next_step": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

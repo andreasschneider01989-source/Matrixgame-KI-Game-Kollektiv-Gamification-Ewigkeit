@@ -1,0 +1,89 @@
+{
+  "schema_version": "matrixgame.learning-run-aggregate/1.0.0",
+  "record_id": "knowledge-forge-2026-12-25-run-001",
+  "recorded_on": "2026-12-25",
+  "app": "Matrixgame Knowledge Forge",
+  "app_version": "0.2.0",
+  "stage": "recall",
+  "language": "de",
+  "seed": 42,
+  "evidence_status": "user_supplied_browser_run_export",
+  "privacy": "aggregate only; no participant identifier; no per-question timestamps or answer indices",
+  "attempts": 12,
+  "correct": 11,
+  "incorrect": 1,
+  "accuracy_percent": 91.67,
+  "points": 22,
+  "hint_count": 0,
+  "elapsed_duration_ms": 385345,
+  "by_level": [
+    {
+      "level": 1,
+      "attempts": 4,
+      "correct": 3,
+      "incorrect": 1
+    },
+    {
+      "level": 2,
+      "attempts": 5,
+      "correct": 5,
+      "incorrect": 0
+    },
+    {
+      "level": 3,
+      "attempts": 3,
+      "correct": 3,
+      "incorrect": 0
+    }
+  ],
+  "by_domain": [
+    {
+      "domain": "evolution",
+      "attempts": 1,
+      "correct": 1
+    },
+    {
+      "domain": "physics_si",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "domain": "biochemistry",
+      "attempts": 1,
+      "correct": 0,
+      "review_topic": "glycolysis-location"
+    },
+    {
+      "domain": "matrix_systems",
+      "attempts": 1,
+      "correct": 1
+    },
+    {
+      "domain": "computing",
+      "attempts": 1,
+      "correct": 1
+    },
+    {
+      "domain": "linguistics",
+      "attempts": 1,
+      "correct": 1
+    },
+    {
+      "domain": "language_forms",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "domain": "longevity",
+      "attempts": 2,
+      "correct": 2
+    },
+    {
+      "domain": "measurement",
+      "attempts": 1,
+      "correct": 1
+    }
+  ],
+  "interpretation": "Strong result in this 12-item session. All level-2 and level-3 items were correct. The single observed error concerns glycolysis location and is a narrow review target.",
+  "recommended_next_step": "Spaced recall on glycolysis location, pyruvate product and net ATP yield, followed by a transfer question."
+}
