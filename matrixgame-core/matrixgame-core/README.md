@@ -119,3 +119,12 @@ Die beiden neuen Selbstchecks sind Bestandteil von `test.sh` / `test.ps1`. Das a
 ## Wortfracht — visuelles Arbeitsgedächtnis-Lab v0.1
 
 Ein lokales Browser-Minispiel mit drei beweglichen Wortkästen. Es kombiniert Wortzuordnung, Ein-/Auslagerungsereignisse, Positionswechsel und Abruf der aktuellen Position. Start über apps/multiword-box-lab/index.html; Regeln, Seed und Node-Tests stehen im App-Ordner. Es werden keine persönlichen Antworten automatisch hochgeladen oder in Git committet.
+
+
+## Grid Tactics & Minimax Editor v0.1
+
+Ein rundenbasierter, editierbarer 2D-Zwei-Team-Prototyp mit unveränderlichen Zuständen und frei konfigurierbaren Unit-Profilen (HP, Schaden, Bewegungs- und Angriffsreichweite). Ein Zug erlaubt eine Bewegung oder einen Angriff. Blockfelder, Manhattan-/Chebyshev-Distanz, optionale Sichtlinien und König-Siegbedingung sind bereits im Regelkern enthalten.
+
+Die lokale Swing-Oberfläche und Startskripte liegen unter [apps/grid-tactics-editor](apps/grid-tactics-editor/README.md). Der generische GameDefinition-Vertrag, Minimax/Alpha-Beta und DecisionTrace werden aus dem Strategy Lab wiederverwendet; es wird kein zweiter Suchalgorithmus eingeführt. Die Architektur und die offenen Grenzen sind in [GRID_TACTICS_AND_MINIMAX_V0_1.md](../../../docs/GRID_TACTICS_AND_MINIMAX_V0_1.md) beschrieben.
+
+Status: eigenständiger Draft auf PR #324; die Integration in main ist noch nicht erfolgt. Lokale Engine-Selbstchecks und der separate CI-Lauf sind die Abnahmekriterien.
