@@ -88,7 +88,8 @@ public final class GridTacticsSearch {
         for (int i = 0; i < actions.size(); i++) {
             GridTacticsGame.Action action = actions.get(i);
             GridTacticsGame.State childState = game.apply(state, action);
-            NodeValue child = alphaBeta(game, childState, depth - 1, rootPlayer,
+            int nextDepth = childState.currentPlayer() == state.currentPlayer() ? depth : depth - 1;
+            NodeValue child = alphaBeta(game, childState, nextDepth, rootPlayer,
                     alpha, beta, profile, deadline, counters);
             boolean better = maximizing ? child.score > best + EPS : child.score < best - EPS;
             boolean tied = Math.abs(child.score - best) <= EPS
