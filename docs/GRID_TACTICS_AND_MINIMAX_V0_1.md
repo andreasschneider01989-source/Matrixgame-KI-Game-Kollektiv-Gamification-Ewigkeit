@@ -29,7 +29,7 @@ Die Zustände sind unveränderlich. apply(state, action) erzeugt einen neuen Zus
 4. Bewegung verwendet eine BFS-Wegsuche. Blockfelder und andere Units sind Hindernisse; das Bewegungsbudget zählt tatsächlich durchlaufene Felder.
 5. Angriff nutzt die im Board konfigurierte Distanzmetrik. Wenn Sichtlinienprüfung aktiv ist, muss der Angriff entlang einer geraden orthogonalen oder diagonalen Linie liegen; blockiertes Terrain dazwischen verhindert den Angriff.
 6. Ein Angriff zieht den Schaden vom HP-Wert ab. Bei 0 HP wird die Zieleinheit entfernt.
-7. Fällt ein König, ist die Partie beendet. Hat ein Team keine legale Aktion, wird gepasst.
+7. Fällt ein König, ist die Partie beendet. Hat ein Team keine legale Bewegung oder Attacke, wird die einzige legale Aktion PASS angeboten; die Oberfläche schaltet dafür die Pass-Schaltfläche frei.
 
 ## KI und Minimax
 
