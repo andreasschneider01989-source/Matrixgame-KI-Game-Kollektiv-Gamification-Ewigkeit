@@ -114,3 +114,8 @@ Die beiden neuen Selbstchecks sind Bestandteil von `test.sh` / `test.ps1`. Das a
 **Status:** erster getesteter Referenzschnitt, kein fertiges AlphaZero-System. UCT MCTS nutzt zufällige Rollouts, kein neuronales Policy-/Value-Netz und kein selbstüberwachtes Training. Die Mehrfarben-Go-Regeln sind eine eigene Variante, kein Turnier-Go. Die Gedächtnis-Minispiele liefern Messwerte für ihre konkrete Aufgabe; ein allgemeiner IQ-Anstieg oder Ferntransfer wird nicht behauptet. Visual UI, Editor, undo/redo und persistente Session-UI bleiben Folgequests.
 
 `strategy.DecisionTrace` ist der kompakte auditierbare Entscheidungsdatensatz pro Zug; komplette Zustandsserialisierung bleibt Aufgabe eines Engine-spezifischen Snapshot-Adapters.
+
+
+## Wortfracht — visuelles Arbeitsgedächtnis-Lab v0.1
+
+Ein lokales Browser-Minispiel mit drei beweglichen Wortkästen. Es kombiniert Wortzuordnung, Ein-/Auslagerungsereignisse, Positionswechsel und Abruf der aktuellen Position. Start über apps/multiword-box-lab/index.html; Regeln, Seed und Node-Tests stehen im App-Ordner. Es werden keine persönlichen Antworten automatisch hochgeladen oder in Git committet.
