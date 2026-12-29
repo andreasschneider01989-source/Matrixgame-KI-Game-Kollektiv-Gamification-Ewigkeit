@@ -4,19 +4,19 @@ import matrixgame.strategy.GameDefinition;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/**
- * Immutable-state two-team tactics game on a rectangular grid.
- * Exactly one action (move OR attack) is allowed per turn.
- */
+/** Immutable-state two-team tactics game with per-unit action economies. */
 public final class GridTacticsGame implements GameDefinition<GridTacticsGame.State, GridTacticsGame.Action> {
     public enum DistanceMetric { MANHATTAN, CHEBYSHEV }
-    public enum ActionType { MOVE, ATTACK, PASS }
+    public enum ActionType { MOVE, ATTACK, END_TURN, PASS }
+    public enum ActionEconomy { SINGLE_ACTION, MOVE_AND_ATTACK }
 
     public record Position(int x, int y) {
         public Position {
@@ -41,10 +41,16 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
     }
 
     public record UnitSpec(String archetype, int maxHealth, int damage,
-                           int moveRange, int attackRange, boolean king) {
+                           int moveRange, int attackRange, boolean king,
+                           ActionEconomy actionEconomy) {
+        public UnitSpec(String archetype, int maxHealth, int damage, int moveRange,
+                        int attackRange, boolean king) {
+            this(archetype, maxHealth, damage, moveRange, attackRange, king, ActionEconomy.SINGLE_ACTION);
+        }
         public UnitSpec {
             if (archetype == null || archetype.isBlank()) throw new IllegalArgumentException("Archetype is required.");
             archetype = archetype.trim();
+            Objects.requireNonNull(actionEconomy, "actionEconomy");
             if (maxHealth < 1 || maxHealth > 999 || damage < 0 || damage > 999
                     || moveRange < 0 || moveRange > 10 || attackRange < 0 || attackRange > 10) {
                 throw new IllegalArgumentException("Invalid unit stats.");
@@ -68,15 +74,33 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         }
     }
 
+    /** Per-team-turn action budget consumed by one unit. */
+    public record ActionUsage(boolean singleActionUsed, boolean moved, boolean attacked) {
+        public static ActionUsage unused() { return new ActionUsage(false, false, false); }
+        public boolean canMove(ActionEconomy economy) {
+            return economy == ActionEconomy.SINGLE_ACTION ? !singleActionUsed : !moved;
+        }
+        public boolean canAttack(ActionEconomy economy) {
+            return economy == ActionEconomy.SINGLE_ACTION ? !singleActionUsed : !attacked;
+        }
+        public ActionUsage after(ActionType action, ActionEconomy economy) {
+            if (economy == ActionEconomy.SINGLE_ACTION) return new ActionUsage(true, moved, attacked);
+            return new ActionUsage(false, moved || action == ActionType.MOVE,
+                    attacked || action == ActionType.ATTACK);
+        }
+    }
+
     /** Immutable decision state; safe to share with search algorithms. */
     public static final class State {
         private final BoardRules rules;
         private final List<Unit> units;
         private final Set<Position> blocked;
+        private final Map<String, ActionUsage> usage;
         private final int currentPlayer;
         private final int ply;
 
-        private State(BoardRules rules, List<Unit> units, Set<Position> blocked, int currentPlayer, int ply) {
+        private State(BoardRules rules, List<Unit> units, Set<Position> blocked,
+                      Map<String, ActionUsage> usage, int currentPlayer, int ply) {
             this.rules = Objects.requireNonNull(rules, "rules");
             if (currentPlayer != 0 && currentPlayer != 1) throw new IllegalArgumentException("Invalid current player.");
             if (ply < 0) throw new IllegalArgumentException("Ply must be non-negative.");
@@ -94,14 +118,21 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
                 if (!rules.contains(p)) throw new IllegalArgumentException("Blocked cell outside board: " + p);
                 if (positions.contains(p)) throw new IllegalArgumentException("A blocked cell cannot contain a unit: " + p);
             }
+            HashMap<String, ActionUsage> copiedUsage = new HashMap<>();
+            for (Map.Entry<String, ActionUsage> entry : Objects.requireNonNull(usage, "usage").entrySet()) {
+                if (ids.contains(entry.getKey())) copiedUsage.put(entry.getKey(), Objects.requireNonNull(entry.getValue()));
+            }
             this.units = List.copyOf(ordered);
             this.blocked = Set.copyOf(terrain);
+            this.usage = Map.copyOf(copiedUsage);
             this.currentPlayer = currentPlayer;
             this.ply = ply;
         }
         public BoardRules rules() { return rules; }
         public List<Unit> units() { return units; }
         public Set<Position> blocked() { return blocked; }
+        public Map<String, ActionUsage> actionUsage() { return usage; }
+        public ActionUsage usage(String unitId) { return usage.getOrDefault(unitId, ActionUsage.unused()); }
         public int currentPlayer() { return currentPlayer; }
         public int ply() { return ply; }
         public Unit unit(String id) {
@@ -126,7 +157,8 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
     public record Action(ActionType type, String unitId, Position destination, String targetUnitId) {
         public Action {
             Objects.requireNonNull(type, "type");
-            if (type != ActionType.PASS && (unitId == null || unitId.isBlank())) {
+            if (type != ActionType.END_TURN && type != ActionType.PASS
+                    && (unitId == null || unitId.isBlank())) {
                 throw new IllegalArgumentException("Unit id is required for this action.");
             }
             if (type == ActionType.MOVE && destination == null) throw new IllegalArgumentException("Move destination required.");
@@ -140,10 +172,11 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         public static Action attack(String unitId, String targetUnitId) {
             return new Action(ActionType.ATTACK, unitId, null, targetUnitId);
         }
-        public static Action pass() { return new Action(ActionType.PASS, "-", null, null); }
+        public static Action endTurn() { return new Action(ActionType.END_TURN, null, null, null); }
+        public static Action pass() { return new Action(ActionType.PASS, null, null, null); }
     }
 
-    public State emptyState(BoardRules rules) { return new State(rules, List.of(), Set.of(), 0, 0); }
+    public State emptyState(BoardRules rules) { return new State(rules, List.of(), Set.of(), Map.of(), 0, 0); }
 
     public State newGame(BoardRules rules) {
         Objects.requireNonNull(rules, "rules");
@@ -151,20 +184,23 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         ArrayList<Unit> units = new ArrayList<>();
         units.add(unit("A-KING", 0, 1, mid, new UnitSpec("König", 18, 4, 1, 1, true)));
         units.add(unit("A-INF", 0, 2, Math.max(1, mid - 1), new UnitSpec("Infanterie", 12, 5, 2, 1, false)));
-        units.add(unit("A-ARC", 0, 2, Math.min(rules.height() - 2, mid + 1), new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false)));
-        units.add(unit("A-SCT", 0, 1, Math.max(1, mid - 2), new UnitSpec("Späher", 7, 3, 3, 1, false)));
+        units.add(unit("A-ARC", 0, 2, Math.min(rules.height() - 2, mid + 1),
+                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false, ActionEconomy.MOVE_AND_ATTACK)));
+        units.add(unit("A-SCT", 0, 1, Math.max(1, mid - 2),
+                new UnitSpec("Späher", 7, 3, 3, 1, false, ActionEconomy.MOVE_AND_ATTACK)));
         units.add(unit("B-KING", 1, rules.width() - 2, mid, new UnitSpec("König", 18, 4, 1, 1, true)));
         units.add(unit("B-INF", 1, rules.width() - 3, Math.min(rules.height() - 2, mid + 1), new UnitSpec("Infanterie", 12, 5, 2, 1, false)));
-        units.add(unit("B-ARC", 1, rules.width() - 3, Math.max(1, mid - 1), new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false)));
-        units.add(unit("B-SCT", 1, rules.width() - 2, Math.min(rules.height() - 2, mid + 2), new UnitSpec("Späher", 7, 3, 3, 1, false)));
-        return new State(rules, units, Set.of(), 0, 0);
+        units.add(unit("B-ARC", 1, rules.width() - 3, Math.max(1, mid - 1),
+                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false, ActionEconomy.MOVE_AND_ATTACK)));
+        units.add(unit("B-SCT", 1, rules.width() - 2, Math.min(rules.height() - 2, mid + 2),
+                new UnitSpec("Späher", 7, 3, 3, 1, false, ActionEconomy.MOVE_AND_ATTACK)));
+        return new State(rules, units, Set.of(), Map.of(), 0, 0);
     }
 
     private static Unit unit(String id, int team, int x, int y, UnitSpec spec) {
         return new Unit(id, team, new Position(x, y), spec, spec.maxHealth());
     }
 
-    /** Adds a unit while editing. IDs are deterministic and unique within the state. */
     public State addUnit(State state, int team, Position position, UnitSpec spec) {
         Objects.requireNonNull(state, "state");
         if (!state.rules.contains(position) || state.unitAt(position) != null || state.blocked.contains(position)) {
@@ -177,7 +213,7 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         while (state.unit(id) != null);
         ArrayList<Unit> units = new ArrayList<>(state.units);
         units.add(new Unit(id, team, position, spec, spec.maxHealth()));
-        return copy(state, units, state.blocked, state.currentPlayer, state.ply);
+        return copy(state, units, state.blocked, state.usage, state.currentPlayer, state.ply);
     }
 
     public State updateUnitSpec(State state, String unitId, UnitSpec spec) {
@@ -189,7 +225,7 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
             throw new IllegalArgumentException("This team already has a king.");
         }
         units.set(index, old.withSpec(spec));
-        return copy(state, units, state.blocked, state.currentPlayer, state.ply);
+        return copy(state, units, state.blocked, state.usage, state.currentPlayer, state.ply);
     }
 
     public State moveUnitInEditor(State state, String unitId, Position position) {
@@ -199,13 +235,15 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         int index = indexOf(units, unitId);
         if (index < 0) throw new IllegalArgumentException("Unknown unit: " + unitId);
         units.set(index, units.get(index).withPosition(position));
-        return copy(state, units, state.blocked, state.currentPlayer, state.ply);
+        return copy(state, units, state.blocked, state.usage, state.currentPlayer, state.ply);
     }
 
     public State removeUnit(State state, String unitId) {
         ArrayList<Unit> units = new ArrayList<>(state.units);
         if (!units.removeIf(unit -> unit.id().equals(unitId))) throw new IllegalArgumentException("Unknown unit: " + unitId);
-        return copy(state, units, state.blocked, state.currentPlayer, state.ply);
+        HashMap<String, ActionUsage> usage = new HashMap<>(state.usage);
+        usage.remove(unitId);
+        return copy(state, units, state.blocked, usage, state.currentPlayer, state.ply);
     }
 
     public State toggleBlocked(State state, Position position) {
@@ -213,15 +251,16 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         if (state.unitAt(position) != null) throw new IllegalArgumentException("Move or remove the unit before blocking this cell.");
         LinkedHashSet<Position> blocked = new LinkedHashSet<>(state.blocked);
         if (!blocked.remove(position)) blocked.add(position);
-        return copy(state, state.units, blocked, state.currentPlayer, state.ply);
+        return copy(state, state.units, blocked, state.usage, state.currentPlayer, state.ply);
     }
 
     private static int indexOf(List<Unit> units, String id) {
         for (int i = 0; i < units.size(); i++) if (units.get(i).id().equals(id)) return i;
         return -1;
     }
-    private static State copy(State state, List<Unit> units, Set<Position> blocked, int currentPlayer, int ply) {
-        return new State(state.rules, units, blocked, currentPlayer, ply);
+    private static State copy(State state, List<Unit> units, Set<Position> blocked,
+                              Map<String, ActionUsage> usage, int currentPlayer, int ply) {
+        return new State(state.rules, units, blocked, usage, currentPlayer, ply);
     }
 
     @Override public int playerCount() { return 2; }
@@ -233,29 +272,32 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         ArrayList<Action> actions = new ArrayList<>();
         for (Unit unit : state.units) {
             if (unit.team() != state.currentPlayer) continue;
-            for (Position destination : reachableCells(state, unit)) actions.add(Action.move(unit.id(), destination));
-            if (unit.spec().attackRange() > 0) {
+            ActionUsage used = state.usage(unit.id());
+            if (used.canMove(unit.spec().actionEconomy())) {
+                for (Position destination : reachableCells(state, unit)) actions.add(Action.move(unit.id(), destination));
+            }
+            if (used.canAttack(unit.spec().actionEconomy()) && unit.spec().attackRange() > 0) {
                 for (Unit target : state.units) {
-                    if (target.team() == unit.team()) continue;
-                    if (state.rules.distance(unit.position(), target.position()) <= unit.spec().attackRange()
-                            && hasLineOfSight(state, unit.position(), target.position())) {
+                    if (target.team() != unit.team() && canAttack(state, unit, target)) {
                         actions.add(Action.attack(unit.id(), target.id()));
                     }
                 }
             }
         }
         if (actions.isEmpty()) actions.add(Action.pass());
+        else actions.add(Action.endTurn());
         return List.copyOf(actions);
     }
 
-    private List<Position> reachableCells(State state, Unit unit) {
+    /** Reachable cells for one unit, respecting terrain and other units. */
+    public List<Position> reachableCells(State state, Unit unit) {
         int maxSteps = unit.spec().moveRange();
         if (maxSteps == 0) return List.of();
         int[][] directions = state.rules.distanceMetric() == DistanceMetric.MANHATTAN
                 ? new int[][]{{1,0},{-1,0},{0,1},{0,-1}}
                 : new int[][]{{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}};
         ArrayDeque<Position> queue = new ArrayDeque<>();
-        java.util.Map<Position, Integer> steps = new java.util.HashMap<>();
+        Map<Position, Integer> steps = new HashMap<>();
         queue.add(unit.position());
         steps.put(unit.position(), 0);
         ArrayList<Position> reachable = new ArrayList<>();
@@ -277,6 +319,13 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         return List.copyOf(reachable);
     }
 
+    /** Tests attack geometry independently of whether the unit's turn budget is already spent. */
+    public boolean canAttack(State state, Unit attacker, Unit target) {
+        if (attacker == null || target == null || attacker.team() == target.team()) return false;
+        return state.rules.distance(attacker.position(), target.position()) <= attacker.spec().attackRange()
+                && hasLineOfSight(state, attacker.position(), target.position());
+    }
+
     private static boolean hasLineOfSight(State state, Position from, Position to) {
         if (!state.rules.lineOfSightRequired()) return true;
         int dx = to.x() - from.x(), dy = to.y() - from.y();
@@ -294,17 +343,24 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
     @Override public State apply(State state, Action action) {
         Objects.requireNonNull(action, "action");
         if (!legalActions(state).contains(action)) throw new IllegalArgumentException("Illegal action: " + actionKey(action));
+        if (action.type() == ActionType.END_TURN || action.type() == ActionType.PASS) {
+            return copy(state, state.units, state.blocked, Map.of(), 1 - state.currentPlayer, state.ply + 1);
+        }
+
         ArrayList<Unit> units = new ArrayList<>(state.units);
+        Unit actingUnit = state.unit(action.unitId());
         if (action.type() == ActionType.MOVE) {
             int index = indexOf(units, action.unitId());
             units.set(index, units.get(index).withPosition(action.destination()));
         } else if (action.type() == ActionType.ATTACK) {
-            Unit attacker = state.unit(action.unitId()), target = state.unit(action.targetUnitId());
-            int remaining = target.health() - attacker.spec().damage();
+            Unit target = state.unit(action.targetUnitId());
+            int remaining = target.health() - actingUnit.spec().damage();
             if (remaining <= 0) units.removeIf(unit -> unit.id().equals(target.id()));
             else units.set(indexOf(units, target.id()), target.withHealth(remaining));
         }
-        return copy(state, units, state.blocked, 1 - state.currentPlayer, state.ply + 1);
+        HashMap<String, ActionUsage> usage = new HashMap<>(state.usage);
+        usage.put(actingUnit.id(), state.usage(actingUnit.id()).after(action.type(), actingUnit.spec().actionEconomy()));
+        return copy(state, units, state.blocked, usage, state.currentPlayer, state.ply + 1);
     }
 
     @Override public boolean isTerminal(State state) { return !state.hasKing(0) || !state.hasKing(1); }
@@ -332,6 +388,7 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
             double survival = (double) unit.health() / spec.maxHealth();
             score += spec.king() ? 75.0 * survival + 30.0 : 9.0 * spec.maxHealth() / 10.0 * survival;
             score += spec.damage() * 1.4 + spec.moveRange() * 1.2 + spec.attackRange() * 1.8;
+            if (spec.actionEconomy() == ActionEconomy.MOVE_AND_ATTACK) score += 5.0;
         }
         return score;
     }
@@ -346,8 +403,12 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
                     .append(unit.position()).append(':').append(unit.health()).append(':')
                     .append(unit.spec().archetype()).append(':').append(unit.spec().maxHealth()).append(':')
                     .append(unit.spec().damage()).append(':').append(unit.spec().moveRange()).append(':')
-                    .append(unit.spec().attackRange()).append(':').append(unit.spec().king());
+                    .append(unit.spec().attackRange()).append(':').append(unit.spec().king())
+                    .append(':').append(unit.spec().actionEconomy());
         }
+        state.usage.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry ->
+                key.append("|a:").append(entry.getKey()).append(':').append(entry.getValue().singleActionUsed())
+                        .append(':').append(entry.getValue().moved()).append(':').append(entry.getValue().attacked()));
         state.blocked.stream().sorted(Comparator.comparingInt(Position::y).thenComparingInt(Position::x))
                 .forEach(p -> key.append("|b:").append(p));
         return key.toString();
@@ -357,6 +418,7 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         return switch (action.type()) {
             case MOVE -> "M:" + action.unitId() + ":" + action.destination().x() + ":" + action.destination().y();
             case ATTACK -> "A:" + action.unitId() + ":" + action.targetUnitId();
+            case END_TURN -> "Y:END";
             case PASS -> "Z:PASS";
         };
     }
