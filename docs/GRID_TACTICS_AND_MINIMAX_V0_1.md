@@ -6,7 +6,7 @@
 
 ## 1. Regelmodell und Zugökonomie
 
-Ein Teamzug endet nicht mehr automatisch nach jeder Unit-Aktion. Das aktive Team führt Aktionen aus und beendet die Teamphase explizit mit `END_TURN`.
+Die Teams wechseln sich ab; pro Teamzug wird genau eine Unit aktiviert. Eine Single-Action-Unit verbraucht eine Aktion und übergibt dann automatisch an das andere Team. Eine flexible Unit kann innerhalb derselben Aktivierung einmal bewegen und einmal angreifen. Die zweite Aktion kann optional mit `END_TURN` aufgegeben werden. Andere eigene Units dürfen innerhalb dieser Aktivierung nicht handeln.
 
 Jede Unit besitzt ein `ActionEconomy`-Profil:
 
@@ -29,7 +29,7 @@ Der Swing-Editor stellt nun dar:
 
 ## 3. Suche: iterative Vertiefung und Alpha-Beta
 
-`GridTacticsSearch` führt iterative Deepening von Tiefe 1 bis zum konfigurierten Maximum aus. Jede Iteration nutzt Minimax mit Alpha-Beta-Pruning. Bei Ablauf des Zeitlimits wird die zuletzt vollständig berechnete Tiefeniteration verwendet; falls noch keine Iteration fertig wurde, bleibt eine deterministische legale Fallback-Aktion erhalten.
+`GridTacticsSearch` führt iterative Deepening von Tiefe 1 bis zum konfigurierten Maximum aus. Jede Iteration nutzt Minimax mit Alpha-Beta-Pruning. Eine Suchtiefenstufe zählt eine vollständige Unit-Aktivierung; Bewegung und Angriff einer flexiblen Unit werden innerhalb derselben Aktivierung betrachtet. Bei Ablauf des Zeitlimits wird die zuletzt vollständig berechnete Tiefeniteration verwendet; falls noch keine Iteration fertig wurde, bleibt eine deterministische legale Fallback-Aktion erhalten.
 
 Der Suchbericht enthält:
 - tatsächlich abgeschlossene Tiefe,
