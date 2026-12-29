@@ -5,8 +5,8 @@ cd "$ROOT"
 mkdir -p build
 javac --release 21 -encoding UTF-8 -Xlint:all -d build \
   src/matrixgame/strategy/GameDefinition.java \
-  src/matrixgame/strategy/SearchAlgorithms.java \
-  src/matrixgame/strategy/DecisionTrace.java \
   src/matrixgame/gridtactics/GridTacticsGame.java \
+  src/matrixgame/gridtactics/GridTacticsSearch.java \
+  src/matrixgame/gridtactics/GridTacticsTournament.java \
   src/matrixgame/gridtactics/GridTacticsEditor.java
 java -cp build matrixgame.gridtactics.GridTacticsEditor
