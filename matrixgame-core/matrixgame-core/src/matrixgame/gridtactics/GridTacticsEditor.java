@@ -411,6 +411,11 @@ public final class GridTacticsEditor extends JFrame {
             return;
         }
         if (onCell != null && onCell.team() == state.currentPlayer()) {
+            if (state.activeUnitId() != null && !state.activeUnitId().equals(onCell.id())) {
+                status.setText("Diese Unit ist bereits aktiviert. Beende zuerst ihre zweite Aktion oder den Zug.");
+                refresh();
+                return;
+            }
             selected = onCell;
             status.setText("Ausgewählt: " + selected.id());
             refresh();
@@ -576,7 +581,9 @@ public final class GridTacticsEditor extends JFrame {
         updateStatsButton.setEnabled(editorMode && selected != null);
         placeButton.setEnabled(editorMode);
         blockButton.setEnabled(editorMode);
-        endTurnButton.setEnabled(!editorMode && !game.isTerminal(state) && !isAi(state.currentPlayer()));
+        boolean mayEndUnitActivation = !editorMode && !game.isTerminal(state) && !isAi(state.currentPlayer())
+                && game.legalActions(state).stream().anyMatch(a -> a.type() == GridTacticsGame.ActionType.END_TURN);
+        endTurnButton.setEnabled(mayEndUnitActivation);
         continueAiButton.setEnabled(!editorMode && !game.isTerminal(state)
                 && isAi(state.currentPlayer()) && consecutiveAiActions >= AI_AUTO_ACTION_CAP);
         if (selected != null) {
