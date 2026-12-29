@@ -1,6 +1,6 @@
 # Infinity Canvas versions
 
-- [0.5.0 — Cosmic Motion and six reference frames](0.5.0/README.md)
+- [0.5.0 — Cosmic Motion, reference frames and direct RTS controls](0.5.0/README.md)
 
 - [0.4.9 — recurring public-source quest discovery agent](0.4.9/README.md)
 - [0.4.8 — gentle local routines and dimension-law research map](0.4.8/README.md)
