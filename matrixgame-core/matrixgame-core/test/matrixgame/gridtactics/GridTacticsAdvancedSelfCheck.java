@@ -44,8 +44,9 @@ public final class GridTacticsAdvancedSelfCheck {
                 .findFirst().orElseThrow();
         state = game.apply(state, attack);
         check(state.unit("U004").health() == 4, "Flexible unit may attack after moving in the same team turn");
-        check(state.usage("U003").moved() && state.usage("U003").attacked(),
-                "Movement and attack budgets are independently recorded");
+        check(state.currentPlayer() == 1 && state.activeUnitId() == null
+                        && state.usage("U003").equals(GridTacticsGame.ActionUsage.unused()),
+                "Completing both actions automatically ends the unit activation and resets usage");
         check(game.legalActions(state).stream().noneMatch(a -> a.unitId() != null && a.unitId().equals("U003")),
                 "A flexible unit cannot move or attack twice in one team turn");
     }
@@ -63,9 +64,10 @@ public final class GridTacticsAdvancedSelfCheck {
                 .filter(a -> a.type() == GridTacticsGame.ActionType.MOVE && a.unitId().equals("U003"))
                 .findFirst().orElseThrow();
         state = game.apply(state, move);
-        check(state.usage("U003").singleActionUsed(), "Single-action unit spends its shared action token");
-        check(game.legalActions(state).stream().noneMatch(a -> a.type() == GridTacticsGame.ActionType.ATTACK
-                && "U003".equals(a.unitId())), "Single-action unit cannot also attack after moving");
+        check(state.currentPlayer() == 1 && state.usage("U003").equals(GridTacticsGame.ActionUsage.unused()),
+                "Single-action activation ends immediately and hands the turn to the opponent");
+        check(game.legalActions(state).stream().noneMatch(a -> "U003".equals(a.unitId())),
+                "Single-action unit cannot take another action before its next activation");
     }
 
     private static void checkTurnEndResetsUsage() {
@@ -74,8 +76,10 @@ public final class GridTacticsAdvancedSelfCheck {
         state = game.addUnit(state, 0, new GridTacticsGame.Position(0, 0), immobileKing());
         state = game.addUnit(state, 1, new GridTacticsGame.Position(7, 7), immobileKing());
         state = game.addUnit(state, 0, new GridTacticsGame.Position(2, 2),
-                new GridTacticsGame.UnitSpec("Runner", 8, 2, 1, 0, false,
+                new GridTacticsGame.UnitSpec("Runner", 8, 2, 1, 1, false,
                         GridTacticsGame.ActionEconomy.MOVE_AND_ATTACK));
+        state = game.addUnit(state, 1, new GridTacticsGame.Position(4, 2),
+                new GridTacticsGame.UnitSpec("Target", 8, 0, 0, 0, false));
         GridTacticsGame.Action move = game.legalActions(state).stream()
                 .filter(a -> a.type() == GridTacticsGame.ActionType.MOVE && a.unitId().equals("U003"))
                 .findFirst().orElseThrow();
@@ -84,9 +88,9 @@ public final class GridTacticsAdvancedSelfCheck {
                 .filter(a -> a.type() == GridTacticsGame.ActionType.END_TURN
                         || a.type() == GridTacticsGame.ActionType.PASS).findFirst().orElseThrow();
         state = game.apply(state, end);
-        check(state.currentPlayer() == 1, "Explicit end-turn hands control to the opposing team");
+        check(state.currentPlayer() == 1, "Explicit activation end hands control to the opposing team");
         check(state.usage("U003").equals(GridTacticsGame.ActionUsage.unused()),
-                "The next team's turn begins with a fresh action budget for every unit");
+                "The next team's activation begins with a fresh action budget");
     }
 
     private static void checkIterativeSearchProfiles() {
