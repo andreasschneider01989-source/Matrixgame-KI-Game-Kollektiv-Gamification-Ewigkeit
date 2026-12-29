@@ -1,47 +1,57 @@
-# Matrixgame Grid Tactics & Minimax Editor v0.1
+# Matrixgame Grid Tactics AI Lab v0.2
 
-Ein lokaler, editierbarer 2D-Taktik-Prototyp für zwei Teams. Die Spiellogik ist von der Swing-Oberfläche getrennt und verwendet unveränderliche Zustände.
+Ein lokaler, editierbarer 2D-Taktik-Prototyp mit Unit-Aktionsprofilen, Teamzug-Editor und mehreren Minimax-Bewertungsstrategien.
 
-## Starten
+## Start
 
-**Windows:** run.bat doppelklicken.
+Voraussetzung ist ein JDK 21 oder neuer. Im Matrix-Core-Projekt:
 
-**Linux/macOS:** chmod +x run.sh && ./run.sh
+```powershell
+javac --release 21 -encoding UTF-8 -d out src/matrixgame/strategy/GameDefinition.java src/matrixgame/gridtactics/GridTacticsGame.java src/matrixgame/gridtactics/GridTacticsSearch.java src/matrixgame/gridtactics/GridTacticsTournament.java src/matrixgame/gridtactics/GridTacticsEditor.java
+java -cp out matrixgame.gridtactics.GridTacticsEditor
+```
 
-Voraussetzung ist ein JDK 21 oder neuer. Der Start kompiliert die Quellen im Matrix-Core-Verzeichnis und öffnet den Editor. Es wird keine Netzwerkverbindung benötigt.
+Der Editor arbeitet lokal, ohne Netzwerkzugriff oder Telemetrie.
 
-## Erste Runde
+## Spielen
 
-1. Die Demo startet mit einem 8×8-Raster, vier Units je Team und je einem König.
-2. Rechts Unit-Klasse und Team auswählen. Mit „Unit platzieren …“ anschließend ein freies Feld anklicken.
-3. Vorhandene Units anklicken, ihre Werte ändern und „Unit-Werte übernehmen“ wählen. Im Editor lassen sich Units auch per Auswahl und Klick auf ein leeres Feld versetzen.
-4. „Blockfeld setzen/entfernen“ aktiviert die Terrain-Bearbeitung. Blockfelder beeinflussen Laufwege und können optional auch die Sichtlinie für Angriffe sperren.
-5. „Spiel starten“ beendet die Bearbeitung. Team Blau wird vom Menschen gespielt; Team Rot kann über „Minimax-Gegner“ gesteuert werden.
-6. Zum Bewegen eigene Unit wählen und ein grün markiertes Feld anklicken. Zum Angreifen eigene Unit wählen und anschließend eine gegnerische Unit anklicken. Wenn keine legale Aktion möglich ist, wird die Schaltfläche „Passen“ freigeschaltet.
+- Team Blau und Team Rot können unabhängig auf Mensch oder KI gestellt werden.
+- Ein Team bleibt am Zug, bis „Teamzug beenden“ gewählt wird.
+- Jede Unit besitzt ein Aktionsprofil:
+  - **Eine Aktion:** pro Teamzug entweder bewegen oder angreifen.
+  - **Bewegen + Angreifen:** pro Teamzug je eine Bewegung und ein Angriff, in beliebiger Reihenfolge.
+- Die Demo enthält flexible Fernkämpfer und Späher als Beispiele.
+- Grüne Felder zeigen legale Bewegungsziele der ausgewählten Unit.
+- Rot markierte gegnerische Units können von der ausgewählten Unit angegriffen werden.
+- Beim Auswählen einer Unit zeigt der Editor HP, Schaden, Bewegung, Reichweite, Aktionsprofil und bereits verbrauchte Aktionen.
+- Königverlust entscheidet die Partie.
 
-## Regeln v0.1
+## KI-Labor
 
-- Zwei Teams, abwechselnde Züge.
-- Genau eine Aktion pro Zug: eine Unit bewegen oder angreifen.
-- Bewegung erfolgt über einen kürzesten freien Pfad bis zur Unit-Bewegungsreichweite.
-- Angriffsreichweite und Distanzmetrik sind konfigurierbar. Optional prüft die Engine Sichtlinien durch blockiertes Terrain.
-- Schaden reduziert HP; bei 0 HP wird die Unit entfernt.
-- Der Verlust des Königs beendet die Partie.
-- Falls kein Zug möglich ist, wird automatisch gepasst.
-- Kein Timer, kein XP-Verlust und keine Strafe für ungültige Klicks.
+Der Suchagent verwendet iterative Deepening mit Minimax und Alpha-Beta-Pruning. Eine vollständig abgeschlossene Tiefeniteration bleibt als sichere Entscheidung erhalten, wenn das Zeitbudget während der nächsten Iteration endet. Das Zeitlimit wird pro KI-Entscheidung gesetzt.
 
-## Minimax
+Vier transparente Bewertungsprofile sind verfügbar:
 
-Team Rot nutzt die bereits vorhandene generische GameDefinition<S,A>- und SearchAlgorithms.minimaxAlphaBeta(...)-Schnittstelle aus dem Matrix Core Strategy Lab (PR #324). Die Suche wird über eine begrenzte Tiefe konfiguriert; der Standard ist Tiefe 2. Die DecisionTrace-Schnittstelle protokolliert Regelversion, Zustandsschlüssel, legale Aktionen sowie Suchstatistiken für die KI-Entscheidung.
+- **MATERIAL:** überlebender Unit-Wert, HP, Schaden, Bewegung und Reichweite.
+- **KING_HUNT:** Material plus Angriffsgelegenheiten, Königbedrohungen und Verfolgungsnähe.
+- **MOBILITY:** Material plus legaler Bewegungsraum.
+- **BALANCED:** gewichtete Kombination aus Material, Bedrohungen, Mobilität und Königssicherheit.
 
-Die Bewertung ist ein einfacher, transparenter Material-/Überlebensheuristikwert mit starkem Bonus für den König. Das ist ein erster Spielgegner, keine trainierte oder allgemein überlegene KI. Alpha-Beta-Suche ist nur so gut wie die Bewertungsfunktion und die gewählte Suchtiefe.
+Die Anzeige „Heuristik-Tendenz 0–100“ ist eine monotone Skala aus dem Evaluierungswert. Sie ist **keine kalibrierte Gewinnwahrscheinlichkeit**. Eine echte Wahrscheinlichkeit müsste anhand vieler repräsentativer Partien, verschiedener Startstellungen und unabhängiger Testdaten kalibriert werden.
 
-## Architektur
+## KI gegen KI und Evaluierungsvergleich
 
-- GridTacticsGame: Regeln, Zustände, Units, legale Aktionen und Übergänge.
-- GridTacticsEditor: lokale Swing-Oberfläche und Eingabe.
-- GridTacticsSelfCheck: deterministische Engine- und Suchtests.
-- GameDefinition: generischer Spielevertrag aus dem vorhandenen Strategy Lab.
-- SearchAlgorithms: wiederverwendbares Minimax/Alpha-Beta statt einer zweiten Search-Implementierung.
+Stelle beide Teams auf „KI“, wähle für Blau und Rot verschiedene Profile und starte das Spiel. Die automatische KI-Folge pausiert nach 120 Aktionen, um unbegrenzte Hintergrundpartien zu verhindern; „KI-Duell fortsetzen“ setzt sie fort.
 
-Keine Online-Synchronisierung, kein Telemetrieversand und keine realen persönlichen Daten. Spielzustände bleiben lokal. Das Modul ist ein isolierter Referenzschnitt, kein vollständiger Mehrspieler- oder Turnierserver.
+„Evaluierungen vergleichen“ spielt zwei kurze Partien und tauscht dabei die Profile zwischen Blau und Rot. Das reduziert einen einfachen Startseiten-Effekt, ist aber noch keine belastbare Rangliste. Für stabile Vergleiche müssen später viele Seeds, mehrere Tiefen, identische Zeitbudgets und wiederholte Farben getestet werden.
+
+## Regeln und Tests
+
+- Rechteckiges 6×6- bis 20×20-Raster.
+- Manhattan- oder Chebyshev-Distanz.
+- Optionale Sichtlinienblockierung durch Terrain.
+- Bewegungswege verwenden BFS und respektieren Hindernisse sowie besetzte Zellen.
+- Unveränderliche Spielzustände; Teamwechsel setzt alle Unit-Aktionsbudgets zurück.
+- Siege durch Königverlust; keine XP-Strafe und kein automatisches Hochladen von Partien.
+
+Die CI führt den ursprünglichen Engine-Selbstcheck sowie zusätzliche Tests für kombinierte Unit-Aktionen, Turn-Reset, alle vier Suchprofile und den farbgetauschten Evaluierungsvergleich aus.
