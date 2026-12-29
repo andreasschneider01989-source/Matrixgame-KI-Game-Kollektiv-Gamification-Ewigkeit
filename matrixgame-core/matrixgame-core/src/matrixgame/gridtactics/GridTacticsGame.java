@@ -234,7 +234,7 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
             throw new IllegalArgumentException("This team already has a king.");
         }
         units.set(index, old.withSpec(spec));
-        return copy(state, units, state.blocked, state.usage, state.currentPlayer, state.ply);
+        return copy(state, units, state.blocked, state.usage, state.activeUnitId, state.currentPlayer, state.ply);
     }
 
     public State moveUnitInEditor(State state, String unitId, Position position) {
@@ -244,7 +244,7 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         int index = indexOf(units, unitId);
         if (index < 0) throw new IllegalArgumentException("Unknown unit: " + unitId);
         units.set(index, units.get(index).withPosition(position));
-        return copy(state, units, state.blocked, state.usage, state.currentPlayer, state.ply);
+        return copy(state, units, state.blocked, state.usage, state.activeUnitId, state.currentPlayer, state.ply);
     }
 
     public State removeUnit(State state, String unitId) {
@@ -262,7 +262,7 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         if (state.unitAt(position) != null) throw new IllegalArgumentException("Move or remove the unit before blocking this cell.");
         LinkedHashSet<Position> blocked = new LinkedHashSet<>(state.blocked);
         if (!blocked.remove(position)) blocked.add(position);
-        return copy(state, state.units, blocked, state.usage, state.currentPlayer, state.ply);
+        return copy(state, state.units, blocked, state.usage, state.activeUnitId, state.currentPlayer, state.ply);
     }
 
     private static int indexOf(List<Unit> units, String id) {
