@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261229-001",
+  "captured_at": "2026-12-29T13:25:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/watch?v=lQROijsYVLs",
+    "title": "Crystalix - Rusty Memories (Official Music Video)",
+    "creator_or_publisher": "Crystalix",
+    "access_status": "public",
+    "content_status": "metadata_only",
+    "language": "unknown",
+    "notes": "The open browser tab exposed the video title and URL. The full video, description and transcript were not reviewed in this capture; no claims about scenes, lyrics or artist intent are made."
+  },
+  "topic": {
+    "primary": "Creative inspiration for memory preservation and collective knowledge continuity",
+    "tags": [
+      "Rusty Memories",
+      "memory preservation",
+      "provenance",
+      "creative signal",
+      "collective intelligence"
+    ],
+    "domain": "arts"
+  },
+  "digest": {
+    "short_summary": "A user-selected music-video title is preserved as a creative seed for the Matrixgame Knowledge Preservation Quest. The phrase 'Rusty Memories' is used as a metaphor for knowledge, experience and ideas becoming hard to retrieve when context, attribution or records are lost. This is a project interpretation, not a claim about the artist's intended meaning.",
+    "why_it_matters": "The source can motivate an evidence-aware workflow that preserves creative sparks while routing factual claims through existing source, evidence, review and provenance contracts.",
+    "limitations": [
+      "Metadata-only capture; no full video review or transcript analysis.",
+      "No lyrics, scenes or artist-intent claims are recorded.",
+      "The metaphor is not scientific evidence about memory, neurotoxicity or social outcomes."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The video title can serve as a creative prompt for a knowledge-preservation quest.",
+      "status": "CREATIVE_SIGNAL",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=lQROijsYVLs"
+      ],
+      "notes": "Interpretive use for learning and design; not a factual finding."
+    },
+    {
+      "claim": "A reusable knowledge record should preserve source, attribution, date, version, context and uncertainty.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/docs/UNIVERSAL_KNOWLEDGE_ENGINE.md",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/docs/KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md"
+      ],
+      "notes": "Existing Matrixgame architecture proposal; not a claim that a universal memory service is deployed."
+    }
+  ],
+  "links": [
+    {
+      "relation": "INSPIRES",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/327",
+      "reason": "Issue #327 already tracks the Rusty Memories preservation quest, evidence firewall and toxicology guardian."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/docs/RESEARCH_INBOX_AND_QUEST_ROUTER.md",
+      "reason": "Reuse the existing ResearchSignal capture and routing workflow rather than creating a parallel intake system."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "The source is motivational and potentially useful, but it does not change the existing engineering priority sequence and its full content has not been reviewed.",
+    "target_quest": "Issue #327 — Rusty Memories Knowledge Preservation",
+    "next_action": "VERIFY_SOURCE",
+    "creates_new_project": false
+  }
+}
