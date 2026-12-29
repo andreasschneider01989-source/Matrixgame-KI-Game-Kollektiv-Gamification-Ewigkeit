@@ -566,18 +566,6 @@ public final class GridTacticsEditor extends JFrame {
 
     private void showError(String message) { status.setText("Hinweis: " + message); }
 
-    private void undo() {
-        if (history.isEmpty()) { status.setText("Noch kein Zug oder Editiervorgang zum Rückgängigmachen."); return; }
-        state = history.pop();
-        selected = null;
-        consecutiveAiActions = 0;
-        status.setText("Letzte Aktion rückgängig gemacht.");
-        refresh();
-    }
-
-    private void pushHistory() { history.push(state); }
-    private void undoLastHistory() { if (!history.isEmpty()) state = history.pop(); }
-
     private void refresh() {
         canvas.revalidate();
         canvas.repaint();
