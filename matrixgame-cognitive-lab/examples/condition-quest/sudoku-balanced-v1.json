@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0",
+  "rulesetId": "sudoku-balanced-v1",
+  "title": "Sudoku Balanced Challenge",
+  "durationMillis": 300000,
+  "notes": "Illustrative JSON ruleset fragment. The v0.2 Java adapter currently builds the complete cell/rule list in code; this file is not yet loaded by the application.",
+  "rules": [
+    {
+      "id": "correct_cell_1_3",
+      "description": "Correct number in row 1, column 3",
+      "pointsPerTrigger": 1,
+      "maxTriggers": 1,
+      "severity": "INFO",
+      "fundamental": false,
+      "triggerMode": "RISING_EDGE",
+      "condition": {
+        "fact": "sudoku.cell.1.3.correct",
+        "op": "EQ",
+        "value": true
+      }
+    },
+    {
+      "id": "solved_row_1",
+      "description": "Row 1 solved",
+      "pointsPerTrigger": 4,
+      "maxTriggers": 1,
+      "severity": "MAJOR",
+      "fundamental": false,
+      "triggerMode": "RISING_EDGE",
+      "condition": {
+        "fact": "sudoku.row.1.solved",
+        "op": "EQ",
+        "value": true
+      }
+    },
+    {
+      "id": "solved_column_1",
+      "description": "Column 1 solved",
+      "pointsPerTrigger": 4,
+      "maxTriggers": 1,
+      "severity": "MAJOR",
+      "fundamental": false,
+      "triggerMode": "RISING_EDGE",
+      "condition": {
+        "fact": "sudoku.column.1.solved",
+        "op": "EQ",
+        "value": true
+      }
+    },
+    {
+      "id": "solved_box_1",
+      "description": "Box 1 solved",
+      "pointsPerTrigger": 5,
+      "maxTriggers": 1,
+      "severity": "MAJOR",
+      "fundamental": false,
+      "triggerMode": "RISING_EDGE",
+      "condition": {
+        "fact": "sudoku.box.1.solved",
+        "op": "EQ",
+        "value": true
+      }
+    },
+    {
+      "id": "complete_sudoku",
+      "description": "Complete Sudoku solved correctly",
+      "pointsPerTrigger": 30,
+      "maxTriggers": 1,
+      "severity": "CRITICAL",
+      "fundamental": false,
+      "triggerMode": "RISING_EDGE",
+      "condition": {
+        "fact": "sudoku.complete",
+        "op": "EQ",
+        "value": true
+      }
+    },
+    {
+      "id": "incorrect_cell_1_3",
+      "description": "Incorrect entry in row 1, column 3",
+      "pointsPerTrigger": -2,
+      "maxTriggers": 1,
+      "severity": "MINOR",
+      "fundamental": false,
+      "triggerMode": "RISING_EDGE",
+      "condition": {
+        "fact": "sudoku.cell.1.3.incorrect",
+        "op": "EQ",
+        "value": true
+      }
+    },
+    {
+      "id": "row_duplicate_penalty",
+      "description": "Duplicate pair in any row",
+      "pointsPerTrigger": -3,
+      "maxTriggers": 500,
+      "severity": "CRITICAL",
+      "fundamental": true,
+      "triggerMode": "COUNT_INCREASE",
+      "counterFactKey": "sudoku.rowViolations",
+      "condition": {
+        "fact": "sudoku.rowViolations",
+        "op": "GTE",
+        "value": 1
+      }
+    },
+    {
+      "id": "box_duplicate_penalty",
+      "description": "Duplicate pair in any 3x3 box",
+      "pointsPerTrigger": -4,
+      "maxTriggers": 500,
+      "severity": "CRITICAL",
+      "fundamental": true,
+      "triggerMode": "COUNT_INCREASE",
+      "counterFactKey": "sudoku.boxViolations",
+      "condition": {
+        "fact": "sudoku.boxViolations",
+        "op": "GTE",
+        "value": 1
+      }
+    },
+    {
+      "id": "sample_joint_goal",
+      "description": "Example composite quest condition",
+      "pointsPerTrigger": 8,
+      "maxTriggers": 1,
+      "severity": "MAJOR",
+      "fundamental": false,
+      "triggerMode": "RISING_EDGE",
+      "condition": {
+        "all": [
+          {
+            "fact": "player.safe",
+            "op": "EQ",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "fact": "supply.secure",
+                "op": "EQ",
+                "value": true
+              },
+              {
+                "fact": "diplomacy.tradeActive",
+                "op": "EQ",
+                "value": true
+              }
+            ]
+          },
+          {
+            "not": {
+              "fact": "simulation.energyOverdraw",
+              "op": "EQ",
+              "value": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
