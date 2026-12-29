@@ -2575,12 +2575,7 @@ public class MatrixgameInfinityCanvas {
             if (manualUnit != selected) {
                 stopManualUnit();
                 manualUnit = selected;
-                // Direct steering cancels the previous movement/combat/harvest order.
-                selected.hasGoal = false;
-                selected.attackTargetId = -1;
-                selected.attackBuildingId = -1;
-                selected.gatherPatchId = -1;
-                selected.buildOrderId = -1;
+                // Temporary override: preserve existing move/build/harvest/combat orders.
                 selected.state = "player-steering";
             }
             manualUnit.setManualInput(dx, dy);
