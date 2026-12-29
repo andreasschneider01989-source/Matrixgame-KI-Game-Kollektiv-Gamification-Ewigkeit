@@ -27,6 +27,7 @@ public final class GridTacticsAdvancedSelfCheck {
         state = game.addUnit(state, 0, new GridTacticsGame.Position(2, 2), skirmisher);
         state = game.addUnit(state, 1, new GridTacticsGame.Position(4, 2),
                 new GridTacticsGame.UnitSpec("Dummy", 8, 0, 0, 0, false));
+        state = game.addUnit(state, 0, new GridTacticsGame.Position(1, 4), soldier());
 
         GridTacticsGame.Action move = game.legalActions(state).stream()
                 .filter(a -> a.type() == GridTacticsGame.ActionType.MOVE
@@ -34,7 +35,10 @@ public final class GridTacticsAdvancedSelfCheck {
                         && a.destination().equals(new GridTacticsGame.Position(3, 2)))
                 .findFirst().orElseThrow();
         state = game.apply(state, move);
-        check(state.currentPlayer() == 0, "Move does not hand the team turn to the opponent");
+        check(state.currentPlayer() == 0 && "U003".equals(state.activeUnitId()),
+                "Flexible move keeps the same unit active for its second action");
+        check(game.legalActions(state).stream().noneMatch(a -> "U005".equals(a.unitId())),
+                "Other friendly units cannot act during the active unit's turn");
         check(state.usage("U003").moved() && state.usage("U003").canAttack(skirmisher.actionEconomy()),
                 "Flexible unit spends movement but retains its attack");
 
@@ -81,7 +85,8 @@ public final class GridTacticsAdvancedSelfCheck {
         state = game.addUnit(state, 1, new GridTacticsGame.Position(4, 2),
                 new GridTacticsGame.UnitSpec("Target", 8, 0, 0, 0, false));
         GridTacticsGame.Action move = game.legalActions(state).stream()
-                .filter(a -> a.type() == GridTacticsGame.ActionType.MOVE && a.unitId().equals("U003"))
+                .filter(a -> a.type() == GridTacticsGame.ActionType.MOVE && a.unitId().equals("U003")
+                        && a.destination().equals(new GridTacticsGame.Position(3, 2)))
                 .findFirst().orElseThrow();
         state = game.apply(state, move);
         GridTacticsGame.Action end = game.legalActions(state).stream()
