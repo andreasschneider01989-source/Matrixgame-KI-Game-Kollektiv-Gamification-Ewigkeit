@@ -119,3 +119,19 @@ For local play, use a per-run append-only journal under `%USERPROFILE%/.matrixga
 Write each event atomically (temporary file then rename), preserve the original event, and create a new correction event rather than silently rewriting history. A stable run ID, monotonic turn index, ruleset version and deterministic seed make replays auditable. Keep local sessions local by default. A future sync adapter needs explicit opt-in, encryption, scoped credentials, deletion/export support, and a private store; public GitHub is not a suitable repository for raw personal play histories.
 
 For face/name/context training, synthetic character cards are the public test fixture. Real acquaintance information must remain private and should not include a copied conversation transcript. Store only the minimum fields needed for the exercise and allow deletion. Aggregate cognitive results by attempt (accuracy, hit/miss/false-alarm counts, median response latency, lag, stimulus count, seed, and voluntary difficulty) without interpreting them as a clinical diagnosis or a global IQ score.
+
+
+## Visual Working-Memory Quest — Wortfracht v0.1
+
+The existing Java MemoryTrainingGames contracts cover synthetic face/name/context recall and visual N-back. This additive browser slice explores a different task: dynamic membership plus spatial remapping.
+
+- Three distinguishable containers have stable identities and changing screen positions.
+- Initial word memberships are shown, followed by deterministic add, remove and shuffle events.
+- The recall phase queries words without showing their current contents; the player answers left, centre, right, or unassigned.
+- A seeded rules engine separates canonical assignments from presentation positions.
+- Difficulty levels 1–25 increase items, updates and queries gradually. XP is earned for correct answers and completing a round; incorrect responses do not subtract points and a level is not forcibly advanced.
+- The UI has no forced timer, streak, notification, network request, or telemetry. A summary is exported only through an explicit user action.
+- This is a task-specific learning prototype. It does not claim general IQ gains, clinical benefit, or broad transfer.
+- Future adapters may render the same state through Java Swing, the existing Infinity Canvas, or a 2D Grid. Do not mix task-state transitions with rendering coordinates.
+
+Runnable artifact: apps/multiword-box-lab/index.html.
