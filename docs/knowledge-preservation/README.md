@@ -233,3 +233,33 @@ A reusable `ExposureRecord` should preserve:
 **Safety rule:** never infer an individual's poisoning, neurological injury or memory impairment from the presence of a substance in the environment or from a general research article. For a concrete exposure concern, use qualified medical or toxicological assessment. Do not attempt chelation or other treatment without a clinician. Keep personal medical information out of public ResearchSignals and public repository records.
 
 Sources: [EFSA 2025 — Lead exposure in the European population](https://doi.org/10.2903/j.efsa.2025.9577) · [BfR — Results of the BfR-MEAL study on lead in food](https://www.bfr.bund.de/en/opinions/results-of-the-bfr-meal-study-on-lead-in-food-recovered-food-groups-substantially-contributing-to-total-intake-in-the-german-population/) · [ATSDR — Aluminium health effects](https://www.ncbi.nlm.nih.gov/books/NBK597305/) · [Systematic review and meta-analysis of aluminium exposure and cognition](https://pubmed.ncbi.nlm.nih.gov/33187649/).
+
+
+## 13. Human–AI friction recovery — Calm Repair Protocol
+
+This is a generalized design pattern prompted by an anonymized browser-support scenario. It is an operational hypothesis, not a population-level finding.
+
+### Protocol
+
+1. **Observe:** describe the visible interface state and quote the relevant labels; do not infer hidden actors or intentions.
+2. **Separate causes:** distinguish verified facts, plausible technical causes and open hypotheses. For browser search resets, inspect the selected provider first, then extensions and managed policies if the change recurs.
+3. **Choose one reversible action:** provide the smallest safe change, in one step at a time, and avoid destructive cleanup until there is evidence.
+4. **Verify:** test the intended function and explicitly confirm the restored state.
+5. **Recover:** if the fault returns, capture the new state and compare it with the prior recovery trace rather than restarting from guesswork.
+6. **De-escalate:** acknowledge frustration without shaming, endorsing threats, or validating unsupported causal narratives.
+
+### Evidence and safety boundaries
+
+Angry wording or cursing alone is not evidence of a concrete intent or plan to hurt someone, and it is not evidence that words exert supernatural control over software, organizations or world events. Such language may still affect the speaker's mood, attention, wording, behaviour and relationships. Spiritual or collective-consciousness interpretations remain unvalidated and must not be used as technical causal explanations.
+
+When there are concrete indicators of imminent harm, ask a direct, calm safety question and support immediate safety. Do not equate metaphor, venting or a general wish for a product to disappear with an actionable plan. Keep interventions focused on settings, products and verifiable system behaviour—not targeting people.
+
+### Optional recovery record
+
+A privacy-preserving `RecoveryTrace` may capture: trigger; observed state; hypotheses and confidence; action; reversibility; verification result; recurrence; step count; time-to-recovery; and optional user-reported frustration before/after. Do not export personal conversation details or sensitive user data into public telemetry. Public fixtures should be synthetic or explicitly anonymized.
+
+### Evaluation
+
+Measure time-to-recovery, number of steps, recurrence rate, user-reported frustration change and whether recovery required any destructive action. Test first with synthetic browser/search-provider reset scenarios. Do not claim population-level or humanity-wide improvement until independently measured.
+
+**Status:** proposed design addition for review; not yet implemented as a software feature or validated intervention.
