@@ -68,6 +68,7 @@ public final class GridTacticsEditor extends JFrame {
     private final JButton updateStatsButton = new JButton("Unit-Werte übernehmen");
     private final JButton startButton = new JButton("Spiel starten");
     private final JButton undoButton = new JButton("Rückgängig");
+    private final JButton passButton = new JButton("Passen (nur ohne legale Aktion)");
 
     public GridTacticsEditor() {
         super("Matrixgame — Grid Tactics & Minimax Editor v0.1");
@@ -140,10 +141,12 @@ public final class GridTacticsEditor extends JFrame {
         updateStatsButton.addActionListener(e -> updateSelectedStats());
         removeButton.addActionListener(e -> removeSelected());
         blockButton.addActionListener(e -> toggleBlockingMode());
+        passButton.addActionListener(e -> passTurn());
         panel.add(placeButton);
         panel.add(updateStatsButton);
         panel.add(removeButton);
         panel.add(blockButton);
+        panel.add(passButton);
         panel.add(new JLabel(""));
         JLabel guide = new JLabel("<html><b>Spielregeln</b><br>• Ein Zug = eine Unit bewegen ODER angreifen.<br>• König besiegen = Partie gewinnen.<br>• Bewegung: kürzester Pfad, blockierte Felder zählen nicht.<br>• Angriff: konfigurierte Distanz; optional Sichtlinie.<br>• Keine Zeit- oder XP-Strafen.</html>");
         panel.add(guide);
@@ -277,6 +280,18 @@ public final class GridTacticsEditor extends JFrame {
         refresh();
     }
 
+    private void passTurn() {
+        if (editorMode || game.isTerminal(state)) return;
+        List<GridTacticsGame.Action> legal = game.legalActions(state);
+        if (legal.size() != 1 || legal.get(0).type() != GridTacticsGame.ActionType.PASS) {
+            status.setText("Passen ist nur erlaubt, wenn keine legale Bewegung oder Attacke existiert.");
+            return;
+        }
+        applyHumanAction(legal.get(0));
+        refresh();
+        runAiIfNeeded();
+    }
+
     private void undo() {
         if (history.isEmpty()) { status.setText("Noch kein Zug oder Editiervorgang zum Rückgängigmachen."); return; }
         state = history.pop();
@@ -407,6 +422,12 @@ public final class GridTacticsEditor extends JFrame {
         updateStatsButton.setEnabled(editorMode && selected != null);
         placeButton.setEnabled(editorMode);
         blockButton.setEnabled(editorMode);
+        boolean canPass = !editorMode && !game.isTerminal(state);
+        if (canPass) {
+            List<GridTacticsGame.Action> actions = game.legalActions(state);
+            canPass = actions.size() == 1 && actions.get(0).type() == GridTacticsGame.ActionType.PASS;
+        }
+        passButton.setEnabled(canPass);
     }
 
     private final class GridCanvas extends JPanel {
@@ -416,9 +437,10 @@ public final class GridTacticsEditor extends JFrame {
             setBackground(new Color(16, 22, 32));
             addMouseListener(new MouseAdapter() {
                 @Override public void mousePressed(MouseEvent e) {
-                    int x = e.getX() / CELL;
-                    int y = e.getY() / CELL;
-                    if (x >= 0 && y >= 0 && x < state.rules().width() && y < state.rules().height()) {
+                    int x = (e.getX() - 6) / CELL;
+                    int y = (e.getY() - 6) / CELL;
+                    if (e.getX() >= 6 && e.getY() >= 6 && x >= 0 && y >= 0
+                            && x < state.rules().width() && y < state.rules().height()) {
                         onCellClicked(new GridTacticsGame.Position(x, y));
                     }
                 }
