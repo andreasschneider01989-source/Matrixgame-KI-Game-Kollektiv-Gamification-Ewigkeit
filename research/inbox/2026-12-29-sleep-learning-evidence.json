@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261229-005",
+  "captured_at": "2026-12-29T20:00:00+01:00",
+  "source": {
+    "kind": "paper",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37778137/",
+    "title": "Learning during sleep in humans – A historical review",
+    "creator_or_publisher": "Sleep Medicine Reviews",
+    "published_at": "2023-09-20",
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "en",
+    "notes": "Review synthesizes 51 research papers. Related browser videos: https://www.youtube.com/watch?v=-54r3penh9A and https://www.youtube.com/watch?v=NEZ1w2x6owQ."
+  },
+  "topic": {
+    "primary": "Sleep, memory consolidation and limits of learning new skills during sleep",
+    "tags": [
+      "sleep",
+      "memory consolidation",
+      "learning science",
+      "active recall",
+      "programming education"
+    ],
+    "domain": "learning"
+  },
+  "digest": {
+    "short_summary": "A 2023 review synthesizing 51 human sleep-learning papers concludes that sleep helps consolidate previously acquired memories. Some simpler forms of learning, such as habituation and conditioning, have supportive results during sleep. Evidence for transferring complex new skills, such as a language, from sleep exposure into waking performance remains divergent or inconclusive. Sleep-audio is optional exposure or a bedtime companion, not a substitute for awake practice and retrieval.",
+    "why_it_matters": "Combine short active learning, rest and later retrieval without promising that programming or mathematics can be mastered while asleep.",
+    "limitations": [
+      "Methods and outcomes vary across the 51 papers.",
+      "Neural processing during sleep is not the same as durable waking skill.",
+      "The review does not justify replacing active practice or healthy sleep with long playback.",
+      "No individual learning or medical effect is predicted."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Sleep contributes to consolidation of memories acquired while awake.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/37778137/"
+      ],
+      "notes": "Core conclusion of the 2023 human sleep-learning review."
+    },
+    {
+      "claim": "Evidence for complex applied skill acquisition during sleep and transfer to waking performance remains inconclusive.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/37778137/"
+      ],
+      "notes": "The review distinguishes simple conditioning from complex learning."
+    },
+    {
+      "claim": "A conservative learning loop is awake practice, sleep/rest, then short waking retrieval and application.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/37778137/"
+      ],
+      "notes": "Instructional design hypothesis, not a guaranteed outcome."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/251",
+      "reason": "Use sleep consolidation as an evidence-aware component of the existing learning and science bridge."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273",
+      "reason": "Capture sleep-learning claims without treating a video title as scientific proof."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Useful, source-bounded research and learning material. It does not create a new project or change current engineering priorities.",
+    "target_quest": "Existing Learning Quests / Issue #251",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}

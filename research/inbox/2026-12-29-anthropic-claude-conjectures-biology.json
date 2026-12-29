@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261229-003",
+  "captured_at": "2026-12-29T19:28:00+01:00",
+  "source": {
+    "kind": "article",
+    "url": "https://www.anthropic.com/conjectures",
+    "title": "Introducing Claude Conjectures — open catalog of AI-assisted biological research candidates",
+    "creator_or_publisher": "Anthropic",
+    "published_at": "2026-12-17",
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "en",
+    "notes": "Official Anthropic announcement and catalog were reviewed alongside the catalog's About page, a Nature news report (17 Dec 2026), and a Smithsonian/AAAS article (29 Dec 2026). The browser tab title used the number 269; the official page says several hundred and another report says 270. Preserve the count with its source/date rather than treating 269 or 270 as a timeless fixed value."
+  },
+  "topic": {
+    "primary": "Evidence-aware agentic discovery and experimental validation in biology",
+    "tags": [
+      "agentic research",
+      "bioinformatics",
+      "biological conjectures",
+      "scientific validation",
+      "experimental replication",
+      "research provenance"
+    ],
+    "domain": "biology"
+  },
+  "digest": {
+    "short_summary": "Anthropic reports that teams of Claude agents searched publicly available genomic and protein-structure data, generating tens of thousands of candidate leads. Human scientists refined a curated set of several hundred into an open catalog called Claude Conjectures. Anthropic explicitly distinguishes these evidence-supported computational candidates from peer-reviewed or experimentally confirmed findings. Its stated lifecycle is Lead → Conjecture → Finding; a conjecture becomes a finding only when direct experimental evidence supports it. Anthropic also reports preliminary laboratory evidence for four candidates, which must not be generalized to the entire catalog.",
+    "why_it_matters": "This provides a current real-world example for the Matrixgame ResearchSignal → evidence triage → human review → reproducible analysis → targeted experiment → independent replication / peer review workflow. It suggests that agentic systems can widen the discovery funnel, while source provenance, counter-evidence, experimental validation and human scientific judgement remain essential.",
+    "limitations": [
+      "This record summarizes publisher statements and independent science reporting; it does not independently validate any individual biological conjecture.",
+      "The several-hundred / 270 / 269 counts differ by source wording and reporting snapshot; use catalog version and capture date when citing counts.",
+      "Computational evidence is not the same as direct experimental evidence, peer review, independent replication or confirmation in a living organism.",
+      "Preliminary laboratory evidence reported for four candidates does not confirm the entire catalog.",
+      "Research candidates are not medical advice, clinical evidence or established biological facts unless separately verified."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Anthropic reports that teams of Claude agents analyzed public biological data, generated tens of thousands of candidate leads and helped curate several hundred conjectures for an open catalog.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.anthropic.com/conjectures",
+        "https://conjectures.claude.com/"
+      ],
+      "notes": "Publisher-reported process and counts. Keep source date/catalog snapshot attached to any precise number."
+    },
+    {
+      "claim": "Anthropic defines its conjectures as evidence-supported candidates that have not yet been peer-reviewed or confirmed by experiment.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://conjectures.claude.com/about",
+        "https://www.anthropic.com/conjectures"
+      ],
+      "notes": "This is the publisher's stated evidence boundary, not an independent evaluation of each entry."
+    },
+    {
+      "claim": "The catalog's stated lifecycle is Lead → Conjecture → Finding, with direct experimental evidence required for a Finding; refuting a conjecture is also considered useful progress.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://conjectures.claude.com/about"
+      ],
+      "notes": "Useful as a model for Matrixgame evidence-state transitions; it should not be mistaken for an already implemented Matrixgame workflow."
+    },
+    {
+      "claim": "Anthropic reports preliminary laboratory evidence supporting four candidates, while Nature describes the wider catalog as not experimentally confirmed at launch.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.anthropic.com/conjectures",
+        "https://www.nature.com/articles/d41586-026-04156-y"
+      ],
+      "notes": "Do not generalize the four preliminary lab results to all catalog entries; Nature reports that none had been confirmed in a living organism at publication."
+    },
+    {
+      "claim": "The exact total in headlines or news summaries should be treated as a dated snapshot rather than a fixed count, because the official announcement says several hundred while other reporting gives 270 and the browser title says 269.",
+      "status": "INTERPRETATION",
+      "evidence_refs": [
+        "https://www.anthropic.com/conjectures",
+        "https://www.smithsonianmag.com/smart-news/anthropics-ai-found-270-potential-biological-discoveries-now-the-company-will-pay-scientists-up-to-100-million-to-test-them-180990114/"
+      ],
+      "notes": "Use the catalog's own version/date for any future count and avoid overstating a headline number."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273",
+      "reason": "Concrete example for the existing ResearchSignal → evidence-aware Quest Router. Capture the source and route it without creating a parallel intake system."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/327",
+      "reason": "Shows why knowledge preservation must retain provenance, computational evidence, human review, experiment status, refutations and revision history."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/docs/RESEARCH_INBOX_AND_QUEST_ROUTER.md",
+      "reason": "Apply the existing intake and routing contract to a real AI-assisted scientific discovery program."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "High-value example of agentic scientific discovery and evidence governance, but it does not change current engineering priorities. A candidate-specific study should only be selected after human domain-expert review and inspection of its underlying evidence.",
+    "target_quest": "Issue #327 — Rusty Memories / Issue #273 — ResearchSignal Quest Router",
+    "next_action": "REQUEST_HUMAN_REVIEW",
+    "creates_new_project": false
+  }
+}

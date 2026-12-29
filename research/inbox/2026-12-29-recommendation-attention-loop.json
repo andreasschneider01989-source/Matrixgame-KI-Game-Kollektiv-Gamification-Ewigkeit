@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261229-010",
+  "captured_at": "2026-12-29T20:00:00+01:00",
+  "source": {
+    "kind": "article",
+    "url": "https://support.google.com/youtube/answer/16533387",
+    "title": "YouTube's Recommendation System",
+    "creator_or_publisher": "YouTube Help",
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "en",
+    "notes": "Cross-read with the browser video https://www.youtube.com/watch?v=LSJAdRwvElk, whose narrative discusses the frequency illusion and personalized content shelves. The video contains metaphor and claims that should not be treated as independent measurements."
+  },
+  "topic": {
+    "primary": "Recommendation systems, attention feedback and source independence",
+    "tags": [
+      "recommendation systems",
+      "attention",
+      "frequency illusion",
+      "information literacy",
+      "browser management",
+      "media literacy"
+    ],
+    "domain": "media_literacy"
+  },
+  "digest": {
+    "short_summary": "YouTube's official help page describes recommendation personalization using signals such as watch history, watch duration, searches, likes, dislikes, not-interested feedback, channels and similar-viewer interests. A browser video combines the frequency illusion (a concept becoming more noticeable after attention is drawn to it) with a critique of recommender systems. The useful Matrixgame distinction is that perceived repetition can arise from both human selective attention and algorithmic personalization; repeated exposure is not independent evidence that a claim is true or unusually prevalent.",
+    "why_it_matters": "The new browser session rapidly expanded again after tab cleanup. A bounded research queue and planned source diversity can reduce attention fragmentation while preserving curiosity.",
+    "limitations": [
+      "YouTube's public explanation describes broad system signals, not every detail of its current production ranking model.",
+      "The frequency-illusion narrative is a teaching frame, not proof that all repeated content is algorithmically imposed.",
+      "No exact percentage of recommendation-driven viewing is adopted from the video.",
+      "A high number of videos about one topic is not the same as independent corroboration."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "YouTube says its recommendations use personalization and content-performance signals, including watch history, viewing behavior, feedback and similarities across audiences.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://support.google.com/youtube/answer/16533387"
+      ],
+      "notes": "Platform's own description; not a full disclosure of the ranking system."
+    },
+    {
+      "claim": "The combination of selective attention and personalized recommendations can make a topic feel more prevalent after a user begins engaging with it.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://support.google.com/youtube/answer/16533387",
+        "https://www.youtube.com/watch?v=LSJAdRwvElk"
+      ],
+      "notes": "A practical model of a feedback loop, not a measured explanation for every user's feed."
+    },
+    {
+      "claim": "Repeated videos from similar recommendation paths do not count as independent confirmation of the underlying claim.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://support.google.com/youtube/answer/16533387"
+      ],
+      "notes": "Evidence-quality rule: check distinct publishers, primary records and independent methods."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273",
+      "reason": "Add source diversity and recommendation-awareness to ResearchSignal intake."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/327",
+      "reason": "Preserve a privacy-aware browser safe point and a non-punitive attention-management pattern."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "This is a high-reuse media-literacy and workflow pattern, but does not require a separate algorithm or browser-control system.",
+    "target_quest": "Issue #273 — ResearchSignal Quest Router",
+    "next_action": "UPDATE_EXISTING_QUEST",
+    "creates_new_project": false
+  }
+}

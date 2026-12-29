@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261229-004",
+  "captured_at": "2026-12-29T20:00:00+01:00",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/abs/2307.13702",
+    "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+    "creator_or_publisher": "Anthropic authors and collaborators",
+    "published_at": "2023-07-17",
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "en",
+    "notes": "Read with browser videos https://www.youtube.com/watch?v=T5vx1yAfGmI and https://www.youtube.com/watch?v=YyABu83Vyxs, plus 2025 feature-level interpretability preprint https://arxiv.org/abs/2507.22928."
+  },
+  "topic": {
+    "primary": "Faithfulness, interpretability and limits of verbal explanations in language models",
+    "tags": [
+      "chain of thought",
+      "mechanistic interpretability",
+      "model explanations",
+      "causal intervention",
+      "evidence literacy"
+    ],
+    "domain": "ai"
+  },
+  "digest": {
+    "short_summary": "Research on Chain-of-Thought faithfulness tests whether a model's verbalized reasoning faithfully explains or causally affects its answer. The 2023 study reports substantial variation across tasks: models sometimes condition strongly on displayed reasoning and sometimes rely on other information. A 2025 preprint explores feature-level causal interventions in two Pythia model sizes. These results are specific to their models and methods and do not establish a universal account of model cognition.",
+    "why_it_matters": "Distinguish user-facing explanation, observed behavior, internal activations and causal evidence. A plausible explanation is a claim to test, not a transparent readout of all internal computation.",
+    "limitations": [
+      "The 2023 study covers selected tasks and models, not all AI systems.",
+      "The 2025 result is a preprint and cannot be generalized to all model families.",
+      "Generated chain-of-thought is not necessarily a faithful or complete record of internal computation.",
+      "Human introspection and model-generated explanations are analogies, not identical mechanisms."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The faithfulness of chain-of-thought explanations varies by task and experimental condition.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://arxiv.org/abs/2307.13702"
+      ],
+      "notes": "Based on interventions on generated reasoning and subsequent answers."
+    },
+    {
+      "claim": "Feature-level causal interventions can probe some mechanisms associated with chain-of-thought in specific models.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://arxiv.org/abs/2507.22928"
+      ],
+      "notes": "A 2025 preprint uses sparse autoencoders and activation patching with Pythia-70M and Pythia-2.8B."
+    },
+    {
+      "claim": "A video narrative about a plausible explanation differing from internal computation is a useful teaching prompt, but each named anecdote needs independent checking.",
+      "status": "INTERPRETATION",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=T5vx1yAfGmI",
+        "https://www.youtube.com/watch?v=YyABu83Vyxs"
+      ],
+      "notes": "Transcript excerpts were accessible in the browser; this record does not endorse every video claim."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273",
+      "reason": "Add a reproducible lesson on explanation versus causal evidence to the ResearchSignal router."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/327",
+      "reason": "Preserve model claims, methods, versions and limitations without treating model-generated prose as ground truth."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Useful, source-bounded research and learning material. It does not create a new project or change current engineering priorities.",
+    "target_quest": "Issue #273 — ResearchSignal Quest Router",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}

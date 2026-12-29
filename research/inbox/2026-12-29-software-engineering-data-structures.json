@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261229-006",
+  "captured_at": "2026-12-29T20:00:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/watch?v=4-KqEpOJh4s",
+    "title": "The Entire History of Software Engineering: From Code to Systems Explained Slowly (For Sleep)",
+    "creator_or_publisher": "YouTube creator not independently established",
+    "access_status": "public",
+    "content_status": "partial_transcript",
+    "language": "en",
+    "notes": "Browser transcript excerpt was available. Related tabs: https://www.youtube.com/watch?v=-54r3penh9A and https://www.youtube.com/watch?v=413_qUjuLPQ. Historical claims routed to independent primary-source verification."
+  },
+  "topic": {
+    "primary": "Software engineering reliability, algorithms, data structures and formal interfaces",
+    "tags": [
+      "software engineering",
+      "Ariane 5",
+      "requirements",
+      "testing",
+      "data structures",
+      "programming languages",
+      "reliability"
+    ],
+    "domain": "computing"
+  },
+  "digest": {
+    "short_summary": "The video connects software engineering history with high-consequence reliability. Companion videos frame programming languages as bridges between human intentions and machine operations, and data structures as arrangements that trade off search, update cost and memory. Independent ESA reporting confirms that the Ariane-501 inquiry attributed the first Ariane 5 test-flight failure to specification and design errors in inertial-reference software and inadequate analysis/testing. The Matrixgame lesson is to treat interfaces, requirements, units, validation and failure handling as first-class design concerns.",
+    "why_it_matters": "This maps directly to the existing Java, Universal Grid Lab, Infinity Canvas and shared-quest architecture. A practical portfolio slice includes typed contracts, a data structure, measurable algorithmic behavior, reproducible tests and a failure log.",
+    "limitations": [
+      "The browser transcript was partial and does not verify every statement in the video.",
+      "Ariane historical facts are grounded in ESA reporting, not the video alone.",
+      "Algorithmic costs require a defined structure, workload and implementation.",
+      "Historical case studies do not prove every modern project has equivalent risks."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The Ariane-501 Inquiry Board attributed the failure to specification and design errors in inertial-reference software and found relevant analysis/testing inadequate.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.esa.int/esapub/bulletin/bullet87/inbrie87.htm",
+        "https://www.aldebaran.cz/bulletin/2024_13/esa-x-1819eng.pdf"
+      ],
+      "notes": "Official ESA reporting of the inquiry."
+    },
+    {
+      "claim": "Data structures and algorithms jointly shape program behavior and trade-offs among lookup, updates and memory.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=413_qUjuLPQ"
+      ],
+      "notes": "Educational framing from the browser transcript; actual performance depends on structure and workload."
+    },
+    {
+      "claim": "Programming-language syntax and types act as a contract between human intent and machine-executable operations.",
+      "status": "INTERPRETATION",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=-54r3penh9A"
+      ],
+      "notes": "Didactic analogy, not a formal definition of all programming languages."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/251",
+      "reason": "Applied engineering lesson alongside the existing physics and measurement bridge."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/326",
+      "reason": "Shared QuestSpec contracts need types, explicit assumptions, acceptance criteria and independent tests."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Useful, source-bounded research and learning material. It does not create a new project or change current engineering priorities.",
+    "target_quest": "Existing Universal Grid Lab / PR #326",
+    "next_action": "ADD_TEST",
+    "creates_new_project": false
+  }
+}
