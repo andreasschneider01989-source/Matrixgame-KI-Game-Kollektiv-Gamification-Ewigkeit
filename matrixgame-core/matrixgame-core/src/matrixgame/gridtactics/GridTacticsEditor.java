@@ -608,7 +608,8 @@ public final class GridTacticsEditor extends JFrame {
         placeButton.setEnabled(editorMode);
         blockButton.setEnabled(editorMode);
         boolean mayEndUnitActivation = !editorMode && !game.isTerminal(state) && !isAi(state.currentPlayer())
-                && game.legalActions(state).stream().anyMatch(a -> a.type() == GridTacticsGame.ActionType.END_TURN);
+                && game.legalActions(state).stream().anyMatch(a -> a.type() == GridTacticsGame.ActionType.END_TURN
+                        || a.type() == GridTacticsGame.ActionType.PASS);
         endTurnButton.setEnabled(mayEndUnitActivation);
         continueAiButton.setEnabled(!editorMode && !game.isTerminal(state)
                 && isAi(state.currentPlayer()) && consecutiveAiActions >= AI_AUTO_ACTION_CAP);
