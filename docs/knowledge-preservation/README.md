@@ -209,3 +209,27 @@ Only deliberately selected public sources should become public ResearchSignals. 
 - [Collective Improvement Network](../COLLECTIVE_IMPROVEMENT_NETWORK.md)
 
 **Leitsatz:** Preserve the spark. Test the claim. Measure the impact. Protect human agency. Improve the whole system without pretending that one number can describe the value of life.
+
+
+## 12. Toxicology Guardian — exposure evidence, not fear or self-diagnosis
+
+Issue #327 also names lead, aluminium and oxidative stress as a learning theme. The correct approach is substance-specific and exposure-specific.
+
+**Lead (Pb):** EFSA's 2025 scientific report identifies the central nervous system as a primary target of lead toxicity and states that adult exposure can impair cognitive function, including short-term memory. The BfR's assessment of dietary lead in Germany also says chronic exposure can affect the central nervous system, cardiovascular system and kidneys, and that available data do not establish a harmless exposure threshold for all relevant effects. Exposure should therefore be reduced as far as reasonably achievable. These are population-level toxicology findings; they do not establish that a particular person has been exposed or harmed.
+
+**Aluminium (Al):** Do not treat aluminium as equivalent to lead. High exposure can be harmful; occupational inhalation and impaired renal clearance are relevant contexts. ATSDR notes that the evidence for neurological effects in otherwise healthy humans is limited, and the relationship with Alzheimer's disease remains uncertain. A systematic review/meta-analysis reported associations between chronic exposure and some cognitive outcomes, but also found serious risk of bias in most primary studies and high heterogeneity. Association is not proof of causation.
+
+**Reactive oxygen and nitrogen species:** These are not simply “toxins”. They also have normal roles in cell signalling and immune defence. Oxidative stress refers to a disrupted redox balance in which reactive species and antioxidant systems are not adequately regulated. Any claim must specify the mechanism, tissue, exposure and measured outcome.
+
+A reusable `ExposureRecord` should preserve:
+- exact substance and chemical form/speciation;
+- concentration or dose, with units and measurement method;
+- exposure route (ingestion, inhalation, skin or other);
+- duration, timing and population/context;
+- measured biomarker and its limitations, if available;
+- health outcome actually studied, not an inferred diagnosis;
+- source, study design, uncertainty, confounders and counter-evidence.
+
+**Safety rule:** never infer an individual's poisoning, neurological injury or memory impairment from the presence of a substance in the environment or from a general research article. For a concrete exposure concern, use qualified medical or toxicological assessment. Do not attempt chelation or other treatment without a clinician. Keep personal medical information out of public ResearchSignals and public repository records.
+
+Sources: [EFSA 2025 — Lead exposure in the European population](https://doi.org/10.2903/j.efsa.2025.9577) · [BfR — Results of the BfR-MEAL study on lead in food](https://www.bfr.bund.de/en/opinions/results-of-the-bfr-meal-study-on-lead-in-food-recovered-food-groups-substantially-contributing-to-total-intake-in-the-german-population/) · [ATSDR — Aluminium health effects](https://www.ncbi.nlm.nih.gov/books/NBK597305/) · [Systematic review and meta-analysis of aluminium exposure and cognition](https://pubmed.ncbi.nlm.nih.gov/33187649/).
