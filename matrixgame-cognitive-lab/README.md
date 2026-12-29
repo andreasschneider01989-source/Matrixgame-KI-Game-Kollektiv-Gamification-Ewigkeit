@@ -69,3 +69,32 @@ This remains a standalone Cognitive Lab module; it does not silently alter the e
 The rule model, scoring lifecycle and physics-conservation example are specified in [CONDITION_QUEST_ENGINE_0.2.md](docs/CONDITION_QUEST_ENGINE_0.2.md). An illustrative Sudoku ruleset fragment and JSON Schema are in [examples/condition-quest/](examples/condition-quest/).
 
 The JSON ruleset is a portable format example and is **not loaded by the v0.2 application yet**. The first Sudoku adapter currently constructs its typed rule list in Java. A data-driven JSON loader and visual rule editor are planned follow-ups.
+
+
+## Math Workshop — adaptive mathematics practice
+
+The sixth desktop tab adds short, interactive practice sessions for:
+- mental division and exact arithmetic;
+- fractions and recurring decimals (exact fraction or rounded decimal accepted within a declared tolerance);
+- base conversion (including bases 2, 8, 9, 10 and 16);
+- virtual-page address bits and byte-addressed memory size;
+- powers and roots;
+- GCD/LCM;
+- signed displacement in elementary kinematics;
+- simplified disk-capacity calculations.
+
+Correct answers award +2 XP. Incorrect answers do not remove points. A rolling five-answer window adjusts the next task's difficulty gently; a skill with sufficient recent evidence can be recommended for focused practice. There is no countdown, streak penalty, or leaderboard pressure.
+
+### Local high scores and privacy
+
+The learner explicitly chooses **Runde lokal speichern**. The app appends a JSONL record to `~/.matrixgame/math-training-highscores.jsonl` and stores a local best-XP value in Java Preferences. No network request or automatic GitHub upload is made. A future collective leaderboard should use a separate opt-in export/import contract and should not publish per-question histories by default.
+
+### Mathematical conventions used by the tasks
+
+- Page-number bits are `ceil(log2(pageCount))`; a page offset of `b` bits represents `2^b` bytes under byte addressing.
+- The teaching disk-capacity formula assumes two usable surfaces per platter: `platters × 2 × cylinders × sectorsPerTrack × bytesPerSector`.
+- Kinematics asks for the **signed displacement** `Δx = v × t`; negative values encode direction. Travelled path length is the absolute value.
+- Fractions can be entered exactly (for example `7/6`) or as a decimal within the task's explicit tolerance.
+- Powers with negative bases require clear parentheses. The task generator keeps the real-domain interpretation explicit rather than silently treating a negative number's even root as real.
+
+Run both standard and GUI tests with `./test.sh` and `./test-gui.sh`; Windows launchers are also provided.
