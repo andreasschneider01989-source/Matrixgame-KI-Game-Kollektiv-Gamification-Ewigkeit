@@ -61,6 +61,11 @@ A memory record should retain, where appropriate:
 
 The first source card is stored separately as `research/inbox/2026-12-29-crystalix-rusty-memories.json`, using the existing ResearchSignal contract. It is routed to BACKLOG because the video has not been fully reviewed and should not interrupt current engineering priorities.
 
+Additional research examples reuse the same contract rather than creating a parallel intake path:
+
+- `research/inbox/2026-12-29-pixel-photonics-snsdp-arctic.json` (RS-20261229-002): a source-bounded comparison of integrated single-photon detectors, separating vendor specifications from independent technical context; BACKLOG.
+- `research/inbox/2026-12-29-anthropic-claude-conjectures-biology.json` (RS-20261229-003): an example of agentic biological research, explicitly distinguishing computationally supported conjectures from experimentally supported findings; BACKLOG / human expert review requested.
+
 ## 3. Hawkins — meaningful reflection, not an objective meter
 
 David R. Hawkins' Map of Consciousness is presented by its publisher as a spiritual framework with a numerical range from 1 to 1,000. The publisher describes the map as derived from muscle-testing calibrations. That is a description of the framework's own stated method, not independent validation.
