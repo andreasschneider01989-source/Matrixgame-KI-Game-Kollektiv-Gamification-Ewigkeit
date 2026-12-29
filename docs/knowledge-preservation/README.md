@@ -476,3 +476,8 @@ Reuse ResearchSignal v1.0, Evidence Node, quest routing and the existing documen
 ### 16.3 Browser resource hygiene
 
 For a large session, first save and verify the important references, then close duplicate and completed tabs manually. Do not close financial, medical, legal or communication pages automatically. Do not assume a tab being idle means its underlying task is complete.
+
+
+### 16.4 Photon-detector learning signal
+
+The browser source capture is preserved as [ResearchSignal RS-20261229-002](../../research/inbox/2026-12-29-pixel-photonics-snsdp-arctic.json). It is routed to BACKLOG and linked to existing Science Bridge #251, World-Model Bridge #272 and Research Intake #273. It proposes a micro-lesson on SNSPD operation, photon coupling, cryogenic overhead, channel scaling, measurement conditions and technology-readiness claims. It does not activate a new project or alter the active priority stack.
