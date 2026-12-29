@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261229-008",
+  "captured_at": "2026-12-29T20:00:00+01:00",
+  "source": {
+    "kind": "paper",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42619529/",
+    "title": "The Regenerative Potential of GHK-Cu in Aesthetic Medicine",
+    "creator_or_publisher": "PubMed-indexed systematic review",
+    "published_at": "2026",
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "en",
+    "notes": "Read with a second 2026 review https://pubmed.ncbi.nlm.nih.gov/42797253/ and the browser video on GHK-Cu."
+  },
+  "topic": {
+    "primary": "GHK-Cu peptide: preclinical promise versus limited human evidence",
+    "tags": [
+      "GHK-Cu",
+      "peptide",
+      "aging",
+      "skin biology",
+      "preclinical evidence",
+      "clinical trials"
+    ],
+    "domain": "biology"
+  },
+  "digest": {
+    "short_summary": "GHK-Cu has a plausible biological rationale and substantial preclinical literature involving extracellular-matrix remodeling and tissue repair. A 2026 systematic review reports 20 studies, of which 18 were preclinical and 2 randomized clinical trials. The review emphasizes methodological variability and the need for larger, standardized human trials. This is not evidence that injectable or commercial anti-aging products reverse biological aging or improve general health.",
+    "why_it_matters": "A translational-science lesson: molecular mechanisms must pass formulation, delivery, safety, controlled human trials and replication before becoming a treatment claim.",
+    "limitations": [
+      "Most studies included in the review are preclinical.",
+      "Small human trials and heterogeneous formulations limit inference.",
+      "A change in gene-expression markers is not equivalent to demonstrated clinical benefit.",
+      "This record does not recommend purchasing, injecting or using any peptide product."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The 2026 systematic review included 20 studies, 18 preclinical and 2 randomized clinical trials, and concluded that larger controlled trials are needed.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/42619529/"
+      ],
+      "notes": "Counts and evidence characterization are reported by the review authors."
+    },
+    {
+      "claim": "A second 2026 review describes sparse clinical evidence, small studies and substantial formulation/speciation uncertainty.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/42797253/"
+      ],
+      "notes": "The review argues that preclinical effects should not be conflated with clinical translation."
+    },
+    {
+      "claim": "GHK-Cu is an instructive example for separating mechanistic plausibility from proven human outcomes.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/42619529/",
+        "https://pubmed.ncbi.nlm.nih.gov/42797253/"
+      ],
+      "notes": "Evidence-evaluation framework, not a treatment conclusion."
+    }
+  ],
+  "links": [
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/327",
+      "reason": "Use the example to teach the preclinical-to-clinical evidence boundary in health and toxicology governance."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273",
+      "reason": "Route anti-aging claims through source capture and evidence classification."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Useful, source-bounded research and learning material. It does not create a new project or change current engineering priorities.",
+    "target_quest": "Issue #327 — evidence-aware health research",
+    "next_action": "REQUEST_HUMAN_REVIEW",
+    "creates_new_project": false
+  }
+}
