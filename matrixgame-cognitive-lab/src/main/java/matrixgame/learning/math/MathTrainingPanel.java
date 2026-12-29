@@ -12,7 +12,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import javax.swing.SwingConstants;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -31,8 +30,8 @@ public final class MathTrainingPanel extends JPanel {
     private static final String AUTO = "Automatisch: sinnvoller nächster Schwerpunkt";
     private static final String GAME_ID = "matrixgame-adaptive-math-v0.1";
 
-    private final MathTrainingEngine.AdaptiveProgress progress = new MathTrainingEngine.AdaptiveProgress();
-    private final Preferences preferences = Preferences.userNodeForPackage(MathTrainingPanel.class);
+    private final transient MathTrainingEngine.AdaptiveProgress progress = new MathTrainingEngine.AdaptiveProgress();
+    private final transient Preferences preferences = Preferences.userNodeForPackage(MathTrainingPanel.class);
     private final JComboBox<String> skillChoice = new JComboBox<>();
     private final JLabel summary = new JLabel();
     private final JLabel best = new JLabel();
@@ -48,7 +47,7 @@ public final class MathTrainingPanel extends JPanel {
     private long sessionSeed = System.nanoTime();
     private long taskCounter;
     private long startedNanos = System.nanoTime();
-    private MathTrainingEngine.Task currentTask;
+    private transient MathTrainingEngine.Task currentTask;
     private boolean answered;
 
     public MathTrainingPanel() {
