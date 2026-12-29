@@ -38,3 +38,8 @@ jobs:
           mkdir -p build
           javac --release 21 -encoding UTF-8 -d build MatrixgameInfinityCanvas.java ResearchWorkspace.java
           java -cp build ordner1.MatrixgameInfinityCanvas --selftest
+      - name: Test Wortfracht memory game
+        working-directory: matrixgame-core/matrixgame-core/apps/multiword-box-lab
+        run: |
+          node --check word-box-engine.js
+          node --test word-box-engine.test.cjs
