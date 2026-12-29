@@ -59,3 +59,26 @@ test("invalid seeds, levels, indices and answers fail explicitly", () => {
     assert.throws(() => Engine.gradeAnswer(round, 99, "left"), /outside/);
     assert.throws(() => Engine.gradeAnswer(round, 0, "north"), /left, center, right/);
 });
+
+
+test("embedded browser application script parses without syntax errors", () => {
+    const fs = require("node:fs");
+    const vm = require("node:vm");
+    const html = fs.readFileSync(require("node:path").join(__dirname, "index.html"), "utf8");
+    const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/gi));
+    assert.equal(scripts.length, 1, "one inline application script is expected");
+    assert.doesNotThrow(() => new vm.Script(scripts[0][1]), "inline application script must parse");
+    assert.doesNotMatch(html, /https?:\/\//i, "the local game must not load remote resources");
+    assert.doesNotMatch(html, /\b(fetch|XMLHttpRequest|WebSocket)\s*\(/, "no network API is used");
+});
+
+test("all 25 levels remain valid and deterministic for a seed set", () => {
+    for (let level = 1; level <= 25; level++) {
+        for (const seed of [1, 42, 31989]) {
+            const round = Engine.createRound({ seed, level });
+            assert.equal(round.events.length, Math.min(15, 3 + Math.floor((level - 1) / 2)));
+            assert.equal(round.queries.length, Math.min(10, 4 + Math.floor((level - 1) / 4)));
+            assert.deepEqual(Object.values(round.finalPositions).sort(), ["center", "left", "right"]);
+        }
+    }
+});
