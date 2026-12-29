@@ -45,3 +45,16 @@ A small, voluntary onboarding quest asks a contributor to inspect one bounded qu
 ## Verification
 
 The CI workflow compiles and runs the existing 0.4.9 tests and the 0.5.0 tests independently. The 0.5.0 suite includes eight additional reference-frame checks plus tests that the new graph nodes and collaboration quest are present. A passing test demonstrates software behaviour under its test conditions, not that every physical model or transformation is empirically validated.
+
+
+## Player steering extension (29 December 2026)
+
+- WASD applies a normalized, held direction to the first selected friendly unit.
+- Arrow keys pan the viewport; cursor-centred mouse-wheel zoom and existing mouse panning remain.
+- Rectangle selection can be additive with Shift.
+- Manual steering temporarily overrides only the desired velocity. Existing move/build/harvest/combat orders remain stored.
+- Movement continues through the existing acceleration, damping, speed, boundary and energy-cost integrator. No teleportation or new physics law is introduced.
+- Focus loss releases held controls.
+- Self-tests 52 and 53 cover normalized finite input, release/rejection and movement through the simulation integrator.
+- This is a Java Swing-specific control layer. The future engine-neutral Input Action Map in issue #178 remains a separate reusable module and keeps its planned dependency on the browser causal Canvas integration in PR #177.
+- Local Windows/Eclipse visual acceptance remains pending; CI proves compilation and deterministic self-test behaviour only.
