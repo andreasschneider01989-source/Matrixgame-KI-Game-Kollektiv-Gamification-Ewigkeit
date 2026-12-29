@@ -84,7 +84,7 @@ public final class GridTacticsEditor extends JFrame {
     private final JButton updateStatsButton = new JButton("Unit-Werte übernehmen");
     private final JButton startButton = new JButton("Spiel starten");
     private final JButton undoButton = new JButton("Rückgängig");
-    private final JButton endTurnButton = new JButton("Teamzug beenden");
+    private final JButton endTurnButton = new JButton("Unit-Aktivierung beenden");
     private final JButton benchmarkButton = new JButton("Evaluierungen vergleichen (2 Partien)");
     private final JButton continueAiButton = new JButton("KI-Duell fortsetzen");
 
