@@ -20,3 +20,5 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 & java @javaArgs -ea -cp (Join-Path $PSScriptRoot 'out') matrixgame.gridtactics.GridTacticsSelfCheck
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& java @javaArgs -ea -cp (Join-Path $PSScriptRoot 'out') matrixgame.gridtactics.GridTacticsAdvancedSelfCheck
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
