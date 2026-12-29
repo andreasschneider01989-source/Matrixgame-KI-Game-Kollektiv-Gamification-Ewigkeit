@@ -8,6 +8,8 @@ javac --release 17 -encoding UTF-8 -d out @sources.txt
 if errorlevel 1 goto error
 java -ea -Dfile.encoding=UTF-8 -cp out matrixgame.learning.SelfTest
 if errorlevel 1 goto error
+java -ea -Dfile.encoding=UTF-8 -cp out matrixgame.learning.math.MathTrainingSelfTest
+if errorlevel 1 goto error
 endlocal
 exit /b 0
 :error
