@@ -15,6 +15,7 @@ A small dependency-free Python package that turns selected Matrixgame formulae i
 6. **Neuroscience / cognition:** simple artificial-neuron activation.
 7. **Psychology / decisions:** utility-to-probability models with explicit context shifts.
 8. **Collective decisions:** Pareto-frontier analysis without arbitrary universal value weights.
+9. **Exploratory profile matching:** transparent weighted score with an explicit consent gate; see [the matching model and vision](../docs/MATCHING_SCORE_MODEL_AND_VISION.md).
 
 This is a didactic dependency map, not a claim that science is strictly one-way or that higher-level phenomena can all be reduced to lower-level equations. Model composition needs explicit interfaces, units, assumptions and provenance.
 
@@ -37,6 +38,7 @@ python examples/cross_layer_demo.py
 - The sigmoid unit is an artificial neuron, not a biological neuron model.
 - Softmax choices are not clinical measurements or validated psychological assessments.
 - Pareto analysis exposes trade-offs; it does not decide which values should dominate.
+- The profile-matching score is illustrative and unvalidated. Its dimensions need operational definitions; it must not determine a person's worth, consent, access, or consequential decisions. Consent is a prerequisite, not a score component.
 - The package does not determine a person's will. Goals, consent, constraints and final decisions remain with the person.
 
 Every future formula should include symbolic form, variable definitions, units, assumptions, source, tests, and evidence/implementation status. See the main architecture document.
