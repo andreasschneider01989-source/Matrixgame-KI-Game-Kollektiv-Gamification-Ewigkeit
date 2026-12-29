@@ -305,7 +305,7 @@ public final class CognitiveLabSwingApp {
     private static void runHeadlessSmokeTest() {
         JPanel content = createContentPanel();
         if (content.getComponentCount() < 3 || !(content.getComponent(1) instanceof JTabbedPane tabs) || tabs.getTabCount() != 6)
-            throw new IllegalStateException("Die fuenf GUI-Trainingsmodule wurden nicht aufgebaut.");
+            throw new IllegalStateException("Die sechs GUI-Trainingsmodule wurden nicht aufgebaut.");
         SudokuSolver.Result sudoku = SudokuSolver.solve(SAMPLE_SUDOKU);
         if (!sudoku.solvable() || sudoku.solutionsFound() != 1)
             throw new IllegalStateException("Sudoku-Beispiel wurde nicht eindeutig geloest.");
