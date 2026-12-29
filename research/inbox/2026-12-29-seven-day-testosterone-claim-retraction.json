@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261229-007",
+  "captured_at": "2026-12-29T20:00:00+01:00",
+  "source": {
+    "kind": "paper",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12659241/",
+    "title": "A research on the relationship between ejaculation and serum testosterone level in men",
+    "creator_or_publisher": "Journal of Zhejiang University-SCIENCE A / PubMed record",
+    "published_at": "2003",
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "en",
+    "notes": "PubMed explicitly lists a 2021 retraction: https://doi.org/10.1631/jzus.2003.r236. The browser video discussed the same viral 145.7% claim."
+  },
+  "topic": {
+    "primary": "Evidence check of the viral seven-day abstinence and testosterone claim",
+    "tags": [
+      "sexual health literacy",
+      "testosterone",
+      "retracted paper",
+      "misinformation",
+      "evidence quality"
+    ],
+    "domain": "learning"
+  },
+  "digest": {
+    "short_summary": "A small 2003 study of 28 volunteers reported a temporary testosterone peak after seven days of abstinence, which became widely repeated as a 45% increase. PubMed now explicitly marks the paper as retracted in 2021. The claim should not be treated as reliable evidence and does not establish that abstinence improves energy, sexual performance, fertility or wellbeing. Sexual wellbeing is individual and should not be turned into a nofap score or competitive streak.",
+    "why_it_matters": "Demonstrates how a memorable numerical claim spreads beyond its evidence, and why retraction status and replication history must remain attached to research records.",
+    "limitations": [
+      "This record does not recommend a particular frequency of sexual activity or abstinence.",
+      "The original small study is retracted and should not be used as evidence for clinical or behavioral recommendations.",
+      "No personal medical, fertility or relationship conclusions are inferred from the video."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The often-cited 145.7% day-seven testosterone result appears in the 2003 paper, but PubMed explicitly lists a 2021 retraction.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/12659241/",
+        "https://doi.org/10.1631/jzus.2003.r236"
+      ],
+      "notes": "The retraction status is decisive: the original result must not be presented as reliable clinical evidence."
+    },
+    {
+      "claim": "The claim that seven days of abstinence reliably raise testosterone by 45% is not supported by this retracted study.",
+      "status": "INTERPRETATION",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/12659241/",
+        "https://www.yahoo.com/news/fact-check-truth-claims-not-110000938.html"
+      ],
+      "notes": "The fact-check traces the claim to the retracted study and notes the result was not replicated."
+    }
+  ],
+  "links": [
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/327",
+      "reason": "Example for a non-stigmatizing health-evidence guardian that preserves retractions and avoids unsupported optimization claims."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/273",
+      "reason": "Use a concrete viral claim to test provenance, status changes and correction propagation."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Useful, source-bounded research and learning material. It does not create a new project or change current engineering priorities.",
+    "target_quest": "Issue #327 — evidence-aware health guardrails",
+    "next_action": "REQUEST_HUMAN_REVIEW",
+    "creates_new_project": false
+  }
+}
