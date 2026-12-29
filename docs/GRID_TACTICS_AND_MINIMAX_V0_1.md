@@ -31,6 +31,8 @@ Der Swing-Editor stellt nun dar:
 
 `GridTacticsSearch` führt iterative Deepening von Tiefe 1 bis zum konfigurierten Maximum aus. Jede Iteration nutzt Minimax mit Alpha-Beta-Pruning. Eine Suchtiefenstufe zählt eine vollständige Unit-Aktivierung; Bewegung und Angriff einer flexiblen Unit werden innerhalb derselben Aktivierung betrachtet. Bei Ablauf des Zeitlimits wird die zuletzt vollständig berechnete Tiefeniteration verwendet; falls noch keine Iteration fertig wurde, bleibt eine deterministische legale Fallback-Aktion erhalten.
 
+Die Suche läuft asynchron außerhalb des Swing-Event-Threads. Bei Undo, Neustart oder einer anderen Zustandsänderung wird ein inzwischen veraltetes Suchergebnis verworfen.
+
 Der Suchbericht enthält:
 - tatsächlich abgeschlossene Tiefe,
 - besuchte Knoten und Blattbewertungen,
