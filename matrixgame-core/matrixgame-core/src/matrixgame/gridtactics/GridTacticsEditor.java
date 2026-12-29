@@ -545,7 +545,7 @@ public final class GridTacticsEditor extends JFrame {
     }
 
     private boolean isAi(int team) {
-        return (team == 0 ? blueController : redController).getSelectedIndex() == 1;
+        return "KI".equals((team == 0 ? blueController : redController).getSelectedItem());
     }
 
     private GridTacticsSearch.EvaluationProfile profileFor(int team) {
