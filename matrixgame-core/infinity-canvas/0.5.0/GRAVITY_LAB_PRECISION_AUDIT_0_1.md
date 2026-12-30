@@ -162,7 +162,69 @@ For each run, store input parameters, software commit, solver, timestep policy, 
 
 A speed above (\sqrt2v_{circ}) is an escape reference only for the isolated central point-mass field. In the full seven-body model, satellite interactions and recoil modify that outcome. Therefore the study should report observables rather than label each result “bound” or “escaped” using an unverified shortcut.
 
-## 8. Sources and provenance
+## 8. Observed parameter-sweep results (MODEL only)
+
+The CI parameter study completed 16 initial-condition combinations:
+
+- satellite masses: residual-split (0.025445571m_e) and (1m_e);
+- radii: 2.8 and 4.0 model-length units;
+- speed ratios: 0.8, 1.0, \(\sqrt2\), and 1.6;
+- three fixed-step resolutions: 200, 400, 800 steps per nominal central-field period;
+- two adaptive tolerances: \(10^{-6}\) and \(10^{-8}\).
+
+That is 80 candidate solver runs, each compared with a 4000-step fixed-step reference trajectory of the same seven-body model. The reference is much finer than the candidates but is still a numerical approximation, not an exact solution or experimental data. The CSV artifact was produced by dedicated CI run [#52715118554](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52715118554).
+
+### Fixed-step convergence
+
+Across the 16 scenarios, mean normalized endpoint-position RMS error was:
+
+| Solver | Mean endpoint RMS / R | Mean force evaluations |
+|---|---:|---:|
+| Fixed, 200 steps/orbit | 2.3166×10⁻³ | 400 |
+| Fixed, 400 steps/orbit | 5.7543×10⁻⁴ | 800 |
+| Fixed, 800 steps/orbit | 1.3954×10⁻⁴ | 1,600 |
+
+Doubling the fixed step count reduces the mean error by factors of about 4.03 and 4.13. This is consistent with the expected second-order convergence of velocity-Verlet over this tested set.
+
+### Adaptive versus fixed computation cost
+
+| Solver | Mean endpoint RMS / R | Mean force evaluations | Interpretation |
+|---|---:|---:|---|
+| Adaptive, tolerance (10^{-6}) | 1.7881×10⁻⁴ | 1,387 | Similar cost to fixed-800, but slightly higher mean endpoint error |
+| Adaptive, tolerance (10^{-8}) | 8.6825×10⁻⁶ | 5,060 | About 16× lower mean endpoint error than fixed-800, at about 3.16× its force-evaluation cost |
+
+The adaptive method is therefore **not universally better at equal computational cost**. Its tighter tolerance yields markedly smaller endpoint discrepancy, but it does so by spending more force evaluations. The looser adaptive setting has a comparable cost to fixed-800 but a slightly worse mean endpoint error across these cases. This is a useful result, not a failure: the controller must be evaluated against accuracy *and* computation cost.
+
+Force-evaluation counts are an explicit algorithmic cost proxy: a fixed Velocity-Verlet step uses two acceleration evaluations; one step-doubling attempt performs one coarse and two half steps, or six acceleration evaluations.
+
+### Dimensionless scale repeatability
+
+For each mass, speed ratio, solver and tolerance, the pair of radii 2.8 and 4.0 gives dimensionless endpoint errors matching to within (1.53\times10^{-13}) across the complete table. That is a strong numerical consistency check of the Newtonian similarity scaling built into the fixture. It is not independent empirical confirmation of Newtonian gravity at different physical scales.
+
+### Sampled radial response over one nominal central-field period
+
+The 4000-step reference trajectory gives the following sampled radial ranges across the four mass/radius combinations at each speed ratio:
+
+| Initial speed ratio (v/v_{circ}) | Sampled min (r/R) | Sampled max (r/R) |
+|---:|---:|---:|
+| 0.8 | 0.4700–0.4706 | 1.0000 |
+| 1.0 | 0.9983–1.0000 | 1.0000 |
+| \(\sqrt2\) | 1.0000 | 4.8152–4.8196 |
+| 1.6 | 1.0000 | 6.5323–6.5359 |
+
+These are sampled extrema of the numerical trajectory, not certified continuous-time extrema. They show strong inward motion at 0.8, near-circular motion at 1.0, and large outward excursions around and above the isolated-central-field escape reference. In the complete seven-body system, the satellites interact and exchange energy, so these rows are not by themselves a formal bound/escape classification.
+
+### Energy diagnostic correction
+
+Near (v/v_{circ}=\sqrt2), the initial total energy (E_0=K_0+U_0) can be close to zero. Dividing energy drift by \(|E_0|\) is therefore ill-conditioned and can produce misleadingly large relative values. The CSV now uses:
+
+[
+\frac{E(t)-E_0}{|K_0|+|U_0|}.
+]
+
+The regression suite includes a near-zero-total-energy case to ensure the diagnostic remains finite and well scaled.
+
+## 9. Sources and provenance
 
 1. NIST, CODATA 2022 proton/electron mass ratio: https://physics.nist.gov/cgi-bin/cuu/Value?mpsme%7Csearch_for=ratio
 2. NIST, CODATA 2022 fundamental constants table: https://physics.nist.gov/cuu/pdf/all.pdf
