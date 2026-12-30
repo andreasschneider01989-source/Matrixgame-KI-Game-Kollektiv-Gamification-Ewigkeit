@@ -293,3 +293,83 @@ XP is symbolic and rewards reproducibility, insight and useful contributions. No
 **Decision proposed:** benchmark before selecting. Keep Swing/Java2D as the dependency-free baseline; test direct GCanvas embedding as an optional retained-object backend; test AWT BufferStrategy as an active-rendering alternative. Preserve the ACM UI conveniences where measured and useful, but do not infer a throughput advantage from the old visual impression.
 
 **Current result:** NO WINNER — controlled benchmark not yet run.
+
+
+## 11. Source-specific audit — MainGame / Unit and MatrixgameInfinityCanvas3 0.4.5 (30 Dec 2026)
+
+This section records two user-provided Java candidates. It is a source review and one headless baseline measurement, not an ACM port or a renderer-performance comparison.
+
+### 11.1 Candidate A — 4D emergent Unit simulation (`MainGame` + `Unit` snippet)
+
+**Current design**
+- Swing `JPanel`, `Graphics2D`, `Timer(16 ms)`, right-drag camera pan, cursor-independent zoom, axis mapping over x/y/z/d4/mass/energy/life, selection, trust-bond lines and unit disks.
+- Each Unit evaluates nearby allies/enemies using a four-dimensional Euclidean distance, updates movement/energy, forms/cleans bonds, attacks, and can reproduce.
+- Rendering is a straightforward single `paintComponent` pass over bonds and units; this is a good minimal shape-rendering workload for an ACM GCanvas adapter.
+
+**Critical source findings**
+1. `DEFAULT_UNIT_COUNT = 300`, but `initUnits(count)` immediately executes `count *= 10`. The current default therefore creates **3,000 Units**, not 300. The comment that 300 is sufficient is inconsistent with the actual initialization.
+2. The 16 ms Swing Timer invokes `gameLoop()` on the Swing event-dispatch thread. The entire agent update and subsequent drawing are therefore coupled to the UI thread.
+3. For each living Unit, `decideAndAct(units)` scans the full Unit list. Its dominant interaction work is O(N²): at 3,000 Units there are up to 8,997,000 ordered candidate visits per tick before distance / utility / repeated target checks. The number of actual expensive distance evaluations varies with early filters and live population.
+4. `getDistance()` takes a square root for every candidate. A 4D spatial hash / uniform grid could first narrow the candidate set, then preserve exact 4D radius checks with squared distance. It must not silently switch to 2D.
+5. The bond cleanup calls `units.contains(b)` from each bond predicate; with an ArrayList this adds linear membership checks. A live-ID set or identity membership set can make cleanup cheaper.
+6. `attackieren()` writes to `System.out` for every attempted attack. Console I/O can dominate bursts of combat and must be disabled or counted in a separate logging benchmark.
+7. `Math.random()` is used for world generation, movement noise, attacks and reproduction. This source is not currently seed-reproducible; add an injected `Random` before using it as a scientific performance fixture.
+8. The renderer visits each bond and unit on every frame, enables antialiasing and formats HUD strings each frame. It has no viewport culling. This is a useful stress test, but its rendering cost must be measured independently of the O(N²) AI work.
+9. The displayed `DEFAULT_UNIT_COUNT` should become an explicit benchmark parameter (e.g. 300 / 1,000 / 3,000) in a benchmark fixture. Do not silently change the original game balance or user source while preparing that fixture.
+
+**Use in Q357:** this is the compact 4D / emergent-agent stress workload and an excellent second adapter. First correct the count semantics in a separate fixture, seed the random source, and measure compute-only performance with rendering disabled. Then feed immutable snapshots to R1/R2/R3.
+
+### 11.2 Candidate B — uploaded `MatrixgameInfinityCanvas3.java`, version 0.4.5
+
+**Source structure**
+- `World` contains the deterministic model, entities, economy, collision processing, AI, events, mass/energy ledgers and progression.
+- `World.step()` measures its own duration with `System.nanoTime()` and stores `lastStepMs` / `avgStepMs`.
+- Console/headless execution already exists (`--selftest`, `--run`, fixed seed, civ count, export/report); the graphical surface is a separate nested `InfiniteCanvas extends JPanel`.
+- The Canvas has camera pan/zoom, follow, multi-selection, build and attack commands, HUD/progression and an inspector side panel. This gives us a richer RTS/evolution showcase and a good candidate for reusing the existing Matrixgame UI contracts.
+
+**Local validation performed against the uploaded file**
+- Runtime used for this check: OpenJDK 21.0.12.1.
+- `javac --release 11 -encoding UTF-8 -Xlint:all` — compile passed; 6 serialisation warnings, no compile errors.
+- `--selftest` — **44/44 tests passed**.
+- Fixed-seed headless run: `--run 1500 --seed 42042 --civs 6 --player 0`.
+- Five separate process runs took 579–754 ms for 1,500 ticks (about 1,989–2,591 ticks/s). Each reached 220 live Units, 40 buildings and 615 resource patches.
+- One recorded run reported maximum mass drift (5.821\times10^{-9}) and energy-budget drift (4.656\times10^{-8}).
+- These figures are a local, headless model baseline only. They do **not** include a visible window, drawing, EDT contention, input latency or ACM.
+
+**Performance opportunities visible in the source**
+1. The 16 ms `javax.swing.Timer` callback calls `tickLoop()` on the EDT. That method executes one or more complete `world.step()` calls, optional autosave file I/O, follow-camera updates and `repaint()`. Swing documentation explicitly says Timer handlers execute on the EDT and must finish quickly to keep the UI responsive.
+2. `autoExportTick()` opens/appends/closes a JSONL file synchronously in the same EDT callback every 500 ticks when enabled. Move export to a bounded writer task fed by immutable export batches.
+3. `paintComponent()` walks every patch, building and Unit on every repaint. It also draws health bars, role rings/markers, building names, tower-range circles and selection. There is no viewport culling in this method.
+4. Several short-lived objects are created while painting (e.g. translucent colours and coordinate arrays for polygons). Cache team/role colours and reusable geometry where safe; consider viewport culling and level-of-detail thresholds before replacing the renderer.
+5. `frame.selection.contains(u)` uses an ArrayList lookup inside the Unit render loop. It is O(U×S) in the number of rendered Units U and selected Units S; an ID/identity set can make selection flags O(1).
+6. The world model already uses a spatial hash for Unit collision candidates — preserve it. But `unitAct()` calls `nearestEnemy()` for units without a current target, and `nearestEnemy()` scans the full Unit list, so target acquisition can still become O(U²).
+7. `towerPass()` loops each active tower against all Units. `findUnit/findBuilding/findPatch` are linear list scans and are called by other per-Unit phases. These are candidates for stable ID maps and spatial candidate queries after correctness-preserving profiling.
+8. The performance governor changes `detailLevel` and `thinkInterval` based on `avgStepMs`. It measures model-step duration, not frame render time or EDT congestion. Disable/freeze it for comparative runs, or log its settings as part of the workload manifest.
+9. The 300 ms inspector timer rebuilds formatted text and updates Swing text areas on the EDT. This is lower-frequency than the 16 ms loop but should still be counted in an end-to-end UI profile.
+
+**Architecture decision:** the uploaded project is the strongest first benchmark baseline because the deterministic model and headless tests already exist. Keep `World.step()` unchanged for the renderer-only experiment. Extract a read-only render snapshot and feed the same data to:
+- R2: the existing Swing/Java2D `paintComponent` renderer;
+- R1: optional ACM `GCanvas` with persistent GObjects, auto-repaint disabled and one explicit repaint per frame;
+- R3: optional AWT Canvas / BufferStrategy.
+
+Do not rewrite the simulation in ACM. Do not compare different physics/AI workloads under the heading “Canvas speed”. The simulation worker/EDT architecture should be a separate controlled factor.
+
+### 11.3 ACM-specific transfer strategy
+
+- Embed the documented `GCanvas` directly in a `JFrame` / Swing container. It extends AWT `Container`; it is not itself a faster replacement for the Java2D graphics pipeline.
+- For a moving scene, maintain a stable ID → GObject registry. Add/remove objects only when the model creates/destroys entities; update locations/colours in place.
+- Call `setAutoRepaintFlag(false)` once during setup, mutate the full object set, then issue one repaint per render frame.
+- Test `setNativeArcFlag(true)` as a separate oval-heavy sub-case; Stanford documents it as more efficient but less accurate than the default polygon/polyline arc rendering.
+- Keep the existing Graphics2D pass as a control. A single batched `paintComponent` loop may beat a retained one-GObject-per-entity scene for large worlds; that outcome is plausible and acceptable.
+- Do not use ACM `GraphicsProgram` as the application shell for a current-JDK port. Its documented class hierarchy passes through `JApplet`, and JDK 26 removed `javax.swing.JApplet`. Use GCanvas in an ordinary JFrame and isolate the optional ACM dependency.
+- Keep ACM JAR source, exact version, licence and JDK compatibility as an intake gate. The historic archive's machine-local JAR path is not a distributable dependency.
+
+### 11.4 Recommended order
+
+1. **Baseline A — uploaded 0.4.5:** retain the current headless runner; record the run manifest, step timing, entity counts and hashes. The local 44-test suite is the correctness gate.
+2. **Renderer A/B:** implement a read-only render snapshot, then compare existing Swing/Java2D with GCanvas on identical fixed snapshots. First test 100 / 500 / 1,000 / 2,000 objects; then the actual World snapshot.
+3. **EDT A/B:** compare current EDT simulation loop with a bounded background simulation worker publishing immutable snapshots. Keep renderer fixed while testing this factor.
+4. **Stress workload B — 4D MainGame:** fix the fixture's 300×10 count mismatch, inject a seedable RNG, suppress synchronous console output, and establish 300 / 1,000 / 3,000-unit compute-only baselines. Then attach the renderer adapters.
+5. **Optimization quests:** spatial indexing for 4D perception; ID maps; selection hash; viewport culling; cached render styles; asynchronous export; performance counters. Change one factor at a time and rerun regression tests.
+
+**Current decision:** no ACM port has been implemented and no renderer winner is claimed. The uploaded MatrixgameInfinityCanvas3 source is a stronger first benchmark because it already has a deterministic headless path and 44 tests. The 4D MainGame source is a useful second stress case, but it contains an initialization mismatch and unseeded randomness that must be controlled before comparing performance.
