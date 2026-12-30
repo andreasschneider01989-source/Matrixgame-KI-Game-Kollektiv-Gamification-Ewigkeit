@@ -77,6 +77,9 @@ public final class GravityLab51ParameterSweep {
         System.out.println("scenarios=" + scenarios + ", result_rows=" + (rows.size() - 1)
                 + ", reference_steps_per_scenario=" + REFERENCE_STEPS);
         System.out.println("Output: " + output.toAbsolutePath());
+        System.out.println("CSV_BEGIN");
+        for (int i = 0; i < rows.size(); i++) System.out.println(rows.get(i));
+        System.out.println("CSV_END");
         System.out.println("Reference: same seven-body Newtonian model at fixed dt=T/" + REFERENCE_STEPS
                 + "; not an exact solution and not empirical data.");
         System.out.println("Velocity ratio sqrt(2) is only the isolated central-monopole escape reference.");
