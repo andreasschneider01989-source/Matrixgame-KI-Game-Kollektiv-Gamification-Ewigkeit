@@ -12,9 +12,9 @@
       43
     ],
     "note": "Metadaten-Snapshot in YouTube-Playlist-Reihenfolge. Relative Veröffentlichungsangaben sind unverändert übernommen und nicht in erfundene Kalenderdaten umgerechnet. Transcript status marks only successful transcript retrieval in this analysis.",
-    "transcript_retrieved_count": 35,
-    "transcript_not_retrieved_count": 108,
-    "transcript_status_note": "Thirty-five transcript bodies were retrieved for episodes 1–34 except no gaps among 1–34, plus episode 58: German ASR with timed cues for episodes 1–5; public page Transcript sections without cue timestamps for episodes 6–33; episode 34 was an English-rendered/translated transcript; episode 58 was a public Transcript section. All other entries remain NOT_RETRIEVED; this does not establish that captions do not exist."
+    "transcript_retrieved_count": 39,
+    "transcript_not_retrieved_count": 104,
+    "transcript_status_note": "Thirty-nine transcript bodies retrieved in this snapshot: episodes 1–38 plus episode 58 (German ASR with timed cues for 1–5 and 35–38; public page Transcript sections without cue timestamps for 6–33; episode 34 English-rendered/translated transcript without cue timestamps; episode 58 public Transcript section). All other entries remain NOT_RETRIEVED; this does not establish that captions do not exist."
   },
   "curriculum_arcs": [
     {
@@ -700,7 +700,14 @@
       "published_relative": "8 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German auto-generated ASR; timed transcript",
+        "method": "youtube-com/videos/video_transcript",
+        "timestamps_available": true,
+        "segments": 493,
+        "transcript_chars": 14660,
+        "published_at": "2018-11-02T18:00:00Z",
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -712,7 +719,14 @@
       "published_relative": "8 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German auto-generated ASR; timed transcript",
+        "method": "youtube-com/videos/video_transcript",
+        "timestamps_available": true,
+        "segments": 1065,
+        "transcript_chars": 34077,
+        "published_at": "2018-11-23T17:00:03Z",
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -724,7 +738,14 @@
       "published_relative": "8 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German auto-generated ASR; timed transcript",
+        "method": "youtube-com/videos/video_transcript",
+        "timestamps_available": true,
+        "segments": 568,
+        "transcript_chars": 17714,
+        "published_at": "2018-12-07T17:00:00Z",
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -736,7 +757,14 @@
       "published_relative": "8 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German auto-generated ASR; timed transcript",
+        "method": "youtube-com/videos/video_transcript",
+        "timestamps_available": true,
+        "segments": 867,
+        "transcript_chars": 27564,
+        "published_at": "2018-12-25T16:00:03Z",
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
