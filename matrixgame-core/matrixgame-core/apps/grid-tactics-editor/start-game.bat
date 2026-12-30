@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "JAR=%~dp0Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar"
+set "JAR=%~dp0Matrixgame-Grid-Tactics-AI-Lab-v0.5.jar"
 
 if not exist "%JAR%" (
   echo The executable JAR is missing:
