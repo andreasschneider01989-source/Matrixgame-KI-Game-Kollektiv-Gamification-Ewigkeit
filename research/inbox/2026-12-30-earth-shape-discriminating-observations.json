@@ -14,7 +14,7 @@
     {
       "claim_id": "CL-EARTH-002",
       "statement": "Ohne atmosphärische Refraktion beträgt die geometrische Horizontentfernung näherungsweise d ≈ 3.57 km × sqrt(h in m), wenn h die Augenhöhe über der lokalen Oberfläche ist.",
-      "status": "INDEPENDENTLY_CORROBORATED",
+      "status": "SOURCE_REPORT",
       "sources": [
         "https://aty.sdsu.edu/explain/atmos_refr/horizon.html"
       ]
