@@ -434,3 +434,51 @@ The expanded suite reports **5,391 passed checks**. Both workflows passed on the
 - [Matrixgame CI run #52724723190](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724723190)
 
 The added regression prints the full theta/error/cost table and checks that theta=0 is the direct reference and that source-evaluation counts do not increase with larger opening angles. This validation is still a deterministic MODEL comparison; the direct engine remains the reference and the tree is not yet a production replacement.
+
+
+### 10.9 Mutual cell-cell Barnes–Hut prototype: conservation-aware aggregation
+
+The target-local tree showed a measurable accuracy/cost trade-off but also significantly larger energy, linear-momentum and angular-momentum drift than direct summation. A second dynamic tree prototype, `MutualBarnesHutGravityEngine`, now tests a different approximation.
+
+Instead of approximating each target independently, the mutual tree traverses disjoint pairs of spatial nodes. For a sufficiently distant pair A and B, it computes a monopole interaction between their total masses and centres of mass:
+
+[
+\mathbf F_{A\leftarrow B}
+=G M_A M_B
+\frac{\mathbf R_B-\mathbf R_A}
+{(|\mathbf R_B-\mathbf R_A|^2+\epsilon^2)^{3/2}},
+\qquad
+\mathbf F_{B\leftarrow A}=-\mathbf F_{A\leftarrow B}.
+]
+
+The corresponding acceleration is distributed uniformly to the bodies within each accepted module. Exact interactions are retained between nearby leaf bodies. The pair force is equal and opposite, and its line of action passes through the two centres of mass. This construction therefore preserves total force and torque for each accepted module pair, up to floating-point accumulation error. It remains a monopole approximation and does not include tidal or higher multipole terms.
+
+#### Seed-42 depth-3 test at 1,728 bodies
+
+With G=1, softening 0.01 and θ=0.50:
+- maximum relative acceleration error against direct summation: 5.27214%;
+- accepted aggregate cell pairs: 82,983;
+- interaction-count ratio (direct leaf-pair interactions plus accepted cell-pair interactions, divided by the direct unordered-pair budget): 59.5648%;
+- normalized net-force residual: 1.45675×10⁻¹⁶;
+- normalized net-torque residual: 2.73519×10⁻¹⁷.
+
+The interaction-count ratio is a **kernel interaction proxy**, not a wall-clock speedup. Applying an accepted module-pair acceleration to all descendant bodies still requires visiting those bodies; no runtime performance claim is made from this counter.
+
+#### One-step conservation test
+
+A rotating 1,728-body seed-42 state was advanced by one velocity-Verlet step at θ=0.50:
+- relative angular-momentum drift: 1.71359×10⁻¹⁵;
+- absolute linear-momentum drift: 5.77668×10⁻¹⁸;
+- normalized energy drift: 4.56040×10⁻¹³.
+
+The angular- and linear-momentum result is consistent with the mutual equal-and-opposite force construction. Energy remains a numerical diagnostic; the result is one step, not a long-term stability guarantee.
+
+#### What this means relative to target-local Barnes–Hut
+
+The mutual method traded higher instantaneous force error in this one configuration (5.27% vs 0.54% for target-local θ=0.50) for near-roundoff force/torque balance in the instantaneous calculation and near-roundoff momentum/angular-momentum drift over one step. The two methods are not interchangeable. The correct choice depends on the accuracy requirement, conservation requirement, timestep and full-trajectory behaviour.
+
+The updated suite reports **7,127 passed checks**. Both CI workflows passed:
+- [Adaptive Gravity Lab run #52725282961](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52725282961)
+- [Repository-wide Matrixgame CI run #52725282934](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52725282934)
+
+**Open gates:** measure θ=0.25 and θ=0.50 Pareto points for the mutual engine, run longer trajectories and multiple seeds, track energy and angular momentum over many steps, compare actual wall-clock costs after optimizing acceleration distribution, and keep direct summation as the correctness reference. The mutual tree is an isolated prototype; it is not connected to the UI and does not replace the target-local engine.
