@@ -4,8 +4,8 @@
   "scope": {
     "playlist_url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
     "video_count": 143,
-    "transcripts_retrieved": 19,
-    "not_retrieved": 124,
+    "transcripts_retrieved": 23,
+    "not_retrieved": 120,
     "episodes_analyzed": [
       4,
       6,
@@ -18,7 +18,11 @@
       15,
       16,
       17,
-      18
+      18,
+      19,
+      20,
+      21,
+      22
     ],
     "status": "partial_research_snapshot"
   },
@@ -601,6 +605,202 @@
         "https://pure.mpg.de/rest/items/item_3678032_2/component/file_3678033/content#page=10"
       ],
       "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 19,
+      "video": "https://www.youtube.com/watch?v=f21-L_7m0NU",
+      "title": "Gravitational time dilation and Schwarzschild radius",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 18641,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Static clocks at different gravitational potentials accumulate different proper times relative to a distant reference clock.",
+        "The Schwarzschild radius is the areal radius of the event horizon for the ideal nonrotating, uncharged, spherically symmetric black-hole solution."
+      ],
+      "model_equations": [
+        "r_s=2*G_N*M/c^2",
+        "d_tau=sqrt(1-r_s/r)*dt for static observer at r>r_s",
+        "weak_field: d_tau/dt approximately 1+Phi/c^2"
+      ],
+      "assumptions": [
+        "Schwarzschild exterior metric",
+        "observer is static and outside r_s",
+        "weak-field expansion only when |Phi|/c^2 << 1",
+        "static hovering at the horizon is not physically possible"
+      ],
+      "game": {
+        "id": "GR_CLOCK_NETWORK",
+        "goal": "compare proper clock rates for static and falling observers at different radii",
+        "controls": [
+          "central_mass",
+          "clock_radius",
+          "observer_worldline",
+          "reference_clock"
+        ],
+        "tests": [
+          "static clock formula matches Schwarzschild metric outside horizon",
+          "weak field limit matches 1+Phi/c^2",
+          "static observer near horizon flagged as requiring increasing acceleration",
+          "free-falling observer crosses horizon in finite proper time"
+        ]
+      },
+      "independent_sources": [
+        "https://jila.colorado.edu/~ajsh/bh/schwp.html",
+        "https://www.damtp.cam.ac.uk/user/us248/Lectures/Notes/shortgrII.pdf"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 20,
+      "video": "https://www.youtube.com/watch?v=YIZlzt5MPqw",
+      "title": "Schwarzschild metric and black-hole horizon",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 14699,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The Schwarzschild metric describes the exterior spacetime of an ideal static spherical mass.",
+        "The event horizon is located at the Schwarzschild radius; areal radius is not the same as proper radial distance.",
+        "Schwarzschild coordinates have a coordinate singularity at the horizon."
+      ],
+      "model_equations": [
+        "r_s=2*G_N*M/c^2",
+        "ds^2=-(1-r_s/r)*c^2*dt^2+(1-r_s/r)^(-1)*dr^2+r^2*dOmega^2",
+        "dell_radial=dr/sqrt(1-r_s/r) on Schwarzschild t=constant slice"
+      ],
+      "assumptions": [
+        "static, spherically symmetric, uncharged vacuum exterior",
+        "metric signature (-+++)",
+        "r denotes areal radius",
+        "Schwarzschild coordinate chart does not regularize the horizon"
+      ],
+      "game": {
+        "id": "SCHWARZSCHILD_GEOMETRY_LAB",
+        "goal": "compare areal radius, proper radial distance, horizon and coordinate charts",
+        "controls": [
+          "mass",
+          "areal_radius",
+          "radial_coordinate",
+          "chart_type"
+        ],
+        "tests": [
+          "metric reproduces flat asymptotic limit as r grows",
+          "r_s scales linearly with mass",
+          "horizon coordinate divergence distinguished from curvature singularity",
+          "areal radius is not mislabeled proper radial distance",
+          "infalling observer proper time finite at horizon crossing"
+        ]
+      },
+      "independent_sources": [
+        "https://www.cambridge.org/core/books/abs/general-relativity/schwarzschild-geometry/C5F090E735A1212B23FEC109D69FA867",
+        "https://www.damtp.cam.ac.uk/user/us248/Lectures/Notes/shortgrII.pdf"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 21,
+      "video": "https://www.youtube.com/watch?v=2P3Q9jeT0cU",
+      "title": "Shapiro delay and Pound-Rebka gravitational redshift experiment",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 11259,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Gravitational redshift changes locally measured photon frequency between static observers at different gravitational potentials.",
+        "Pound-Rebka used resonant absorption of gamma rays over a vertical tower to measure a tiny gravitational redshift.",
+        "Shapiro delay is an additional radar signal travel time along a path through a gravitational field."
+      ],
+      "model_equations": [
+        "nu_rec/nu_emit=sqrt((1-r_s/r_emit)/(1-r_s/r_rec)) for static Schwarzschild observers",
+        "delta_t_shapiro > 0 relative to a flat comparison path in the standard solar-system geometry"
+      ],
+      "assumptions": [
+        "static observers and Schwarzschild exterior for the frequency ratio",
+        "Pound-Rebka effect measured with narrow resonance and recoil-free gamma absorption",
+        "Shapiro delay compares defined radar endpoints/path and coordinate-time convention",
+        "local measured light speed remains c"
+      ],
+      "game": {
+        "id": "GRAVITY_SIGNAL_OBSERVATORY",
+        "goal": "distinguish gravitational frequency shift from gravitational radar time delay",
+        "controls": [
+          "emitter_radius",
+          "receiver_radius",
+          "radar_path_impact_parameter",
+          "central_mass",
+          "signal_frequency"
+        ],
+        "tests": [
+          "upward photon from lower to higher potential is redshifted",
+          "frequency shift is not implemented as local c change",
+          "Pound-Rebka measurement represented as resonance/frequency mismatch",
+          "Shapiro result has units of time and is not mixed with fractional frequency shift",
+          "flat/no-mass limit removes gravitational correction"
+        ]
+      },
+      "independent_sources": [
+        "https://einstein.stanford.edu/SPACETIME/spacetime3.html",
+        "https://www.physics.harvard.edu/sites/g/files/omnuum6476/files/physics/files/2021-pound-rebka.pdf",
+        "https://journals.aps.org/pr/abstract/10.1103/PhysRev.141.1219"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 22,
+      "video": "https://www.youtube.com/watch?v=PjxB4LmFDI8",
+      "title": "Maximum proper time principle and geodesics",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 14726,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Free-fall worldlines are geodesics of spacetime.",
+        "Timelike geodesics locally extremize proper time and in usual local comparisons maximize it.",
+        "Newtonian projectile motion emerges as a weak-field, slow-motion approximation; non-gravitational forces can deviate a path from free geodesic motion."
+      ],
+      "model_equations": [
+        "tau[gamma]=(1/c)*integral(sqrt(-g_munu*dx^mu*dx^nu)) for signature (-+++)",
+        "timelike_geodesic => local_maximum_of_proper_time under standard local conditions"
+      ],
+      "assumptions": [
+        "timelike geodesic",
+        "local extremum, not universal global maximum",
+        "spacetime metric and signature declared",
+        "non-gravitational forces are represented as non-geodesic acceleration"
+      ],
+      "game": {
+        "id": "GEODESIC_PATH_COURT",
+        "goal": "compare proper time along different worldlines and identify freely falling geodesics",
+        "controls": [
+          "metric",
+          "initial_position",
+          "initial_velocity",
+          "force_profile",
+          "worldline_segments"
+        ],
+        "tests": [
+          "Minkowski inertial worldline locally maximizes proper time between nearby timelike-separated events",
+          "proper time calculation invariant under reparameterization",
+          "non-gravitational force changes geodesic motion",
+          "weak-field slow-speed limit reproduces Newtonian free fall",
+          "local/global extremum distinction explicitly shown"
+        ]
+      },
+      "independent_sources": [
+        "https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/pages/lecture-summaries/",
+        "https://davidtong.org/teaching/general-relativity/grhtml/S1",
+        "https://cosmologist.info/teaching/GR_notes.pdf"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
     }
   ],
   "tokens": [
@@ -943,6 +1143,126 @@
         "Physics A-Z",
         "Learning Quest"
       ]
+    },
+    {
+      "token_id": "GRAVITATIONAL_TIME_DILATION",
+      "definition": "Compare proper clock rates in a declared gravitational geometry.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "SCHWARZSCHILD_RADIUS",
+      "definition": "r_s=2G_NM/c² for the ideal Schwarzschild solution.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "EVENT_HORIZON",
+      "definition": "Boundary from which future-directed signals cannot escape to distant infinity in the black-hole exterior.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "AREAL_RADIUS",
+      "definition": "Coordinate r defined by symmetry-sphere area 4πr², not proper radial distance.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "COORDINATE_SINGULARITY",
+      "definition": "A coordinate-chart failure that need not represent divergent curvature.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "HORIZON_CROSSING",
+      "definition": "Distinguish finite infaller proper time from distant Schwarzschild-coordinate time.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "GRAVITATIONAL_REDSHIFT",
+      "definition": "Relate static-observer photon frequencies at different gravitational potentials.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "SHAPIRO_TIME_DELAY",
+      "definition": "Compare radar travel time through curved geometry with flat-path reference.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "POUND_REBKA_RESONANCE",
+      "definition": "Measure tiny gravitational photon frequency shift through narrow gamma-ray resonance.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "GEODESIC",
+      "definition": "Free-fall trajectory defined by spacetime connection/metric.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "PROPER_TIME_FUNCTIONAL",
+      "definition": "Integrate metric line element along a timelike worldline.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "NEWTONIAN_GR_LIMIT",
+      "definition": "Recover Newtonian free fall in the weak-field slow-motion approximation.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
     }
   ],
   "cross_domain_bridges": [
@@ -1023,6 +1343,30 @@
       "to": "spacetime_curvature",
       "relation": "SUPPORTS",
       "note": "Einstein field equations couple the energy-momentum tensor to geometric curvature; tensor conventions and units must be explicit."
+    },
+    {
+      "from": "schwarzschild_metric",
+      "to": "gravitational_clock_rates",
+      "relation": "SUPPORTS",
+      "note": "Metric time component determines proper time of static observers relative to coordinate time."
+    },
+    {
+      "from": "gravitational_redshift",
+      "to": "spectroscopy",
+      "relation": "EXTENDS",
+      "note": "Frequency shifts can arise from gravitational potential as well as relative motion; the inference model distinguishes them."
+    },
+    {
+      "from": "shapiro_delay",
+      "to": "navigation_and_ranging",
+      "relation": "SUPPORTS",
+      "note": "Signal propagation time along a curved spacetime path is a measurable correction to ranging."
+    },
+    {
+      "from": "proper_time_functional",
+      "to": "stationary_action",
+      "relation": "ANALOGY_ONLY",
+      "note": "Both are variational structures, but proper-time extremization and the general Lagrangian action principle have distinct mathematical setup and scope."
     }
   ],
   "common_learning_loop": [
