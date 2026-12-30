@@ -4,8 +4,8 @@
   "scope": {
     "playlist_url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
     "video_count": 143,
-    "transcripts_retrieved": 15,
-    "not_retrieved": 128,
+    "transcripts_retrieved": 19,
+    "not_retrieved": 124,
     "episodes_analyzed": [
       4,
       6,
@@ -14,7 +14,11 @@
       11,
       12,
       13,
-      14
+      14,
+      15,
+      16,
+      17,
+      18
     ],
     "status": "partial_research_snapshot"
   },
@@ -413,6 +417,190 @@
         "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum"
       ],
       "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 15,
+      "video": "https://www.youtube.com/watch?v=3AjM40SZhWg",
+      "title": "Special relativity commentary and conceptual corrections",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 17002,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The video responds to common misunderstandings around special relativity and emphasizes naming the observer/reference frame.",
+        "The episode distinguishes special relativity from gravitational situations requiring general relativity."
+      ],
+      "model_equations": [
+        "proper_time: Delta_tau is measured along a clock worldline",
+        "proper_length: L0 measured in the object's rest frame"
+      ],
+      "assumptions": [
+        "standard SR statements concern inertial frames and exclude gravitational fields",
+        "measurement procedure and simultaneity convention must be explicit"
+      ],
+      "game": {
+        "id": "FRAME_CHECK_COURT",
+        "goal": "reject incomplete relativity claims unless observer, frame, events and measured quantity are defined",
+        "controls": [
+          "observer",
+          "reference_frame",
+          "event_pair",
+          "measured_quantity"
+        ],
+        "tests": [
+          "every time statement declares proper or coordinate time",
+          "every length statement identifies rest frame and simultaneity",
+          "SR and GR scenarios are routed to distinct model regimes"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation"
+      ],
+      "status": "SOURCE_REPORT+MODEL"
+    },
+    {
+      "episode": 16,
+      "video": "https://www.youtube.com/watch?v=wvvngeHEq2M",
+      "title": "Spacetime diagrams, worldlines and the twin paradox",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 22706,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Minkowski diagrams display events, worldlines and light signals in spacetime.",
+        "The twin paradox is resolved by comparing proper time along distinct worldlines between comparison events."
+      ],
+      "model_equations": [
+        "ds^2=c^2*dt^2-dx^2 for one spatial dimension",
+        "d_tau=dt*sqrt(1-v(t)^2/c^2)",
+        "Delta_tau=integral[d_tau]",
+        "Lorentz transformations preserve ds^2"
+      ],
+      "assumptions": [
+        "flat Minkowski spacetime",
+        "timelike paths for clocks",
+        "lightlike intervals satisfy ds^2=0",
+        "diagram axes x and ct use matching scales for 45-degree light rays"
+      ],
+      "game": {
+        "id": "MINKOWSKI_WORLDLINE_LAB",
+        "goal": "plot events/worldlines and compare proper times",
+        "controls": [
+          "event_coordinates",
+          "worldline_segments",
+          "velocity_profile",
+          "frame_transform"
+        ],
+        "tests": [
+          "light rays lie on 45-degree lines for x and ct equal scales",
+          "Lorentz-transformed interval is invariant",
+          "proper time integral matches analytic inertial cases",
+          "no massive clock follows a lightlike path"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 17,
+      "video": "https://www.youtube.com/watch?v=RWb_3XLP4mI",
+      "title": "General relativity, equivalence principle and curvature",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 19692,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "A uniformly accelerated cabin and a cabin at rest in a homogeneous gravitational field can be locally indistinguishable.",
+        "The equivalence principle is local; tidal effects reveal inhomogeneity and cannot be removed across an extended region."
+      ],
+      "model_equations": [
+        "local_equivalence: locally_freely_falling_frame approximates special relativity when tidal effects are negligible",
+        "tidal_acceleration_difference ~ (gradient of gravitational field)*separation"
+      ],
+      "assumptions": [
+        "local freely falling frame",
+        "region sufficiently small",
+        "tidal effects neglected only within stated approximation"
+      ],
+      "game": {
+        "id": "EQUIVALENCE_ELEVATOR",
+        "goal": "compare accelerated, supported and freely falling cabins, then reveal tidal effects",
+        "controls": [
+          "cabin_acceleration",
+          "field_gradient",
+          "test_mass_separation",
+          "observation_duration",
+          "region_size"
+        ],
+        "tests": [
+          "uniform field local cases match within tolerance",
+          "increasing separation/field gradient reveals tidal deviation",
+          "free-fall cabin is not interpreted as globally gravity-free",
+          "local approximation reports its domain"
+        ]
+      },
+      "independent_sources": [
+        "https://eo.aei.mpg.de/en/spotlight/equivalence_principle/",
+        "https://iopscience.iop.org/book/mono/978-0-7503-1478-7/chapter/bk978-0-7503-1478-7ch1"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 18,
+      "video": "https://www.youtube.com/watch?v=keQUeGEkCtQ",
+      "title": "Metric tensor, curvature and Einstein field equation",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 12853,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The metric tensor defines how spacetime intervals are computed from coordinate differentials.",
+        "The Einstein field equation couples spacetime geometry to the energy-momentum content.",
+        "A cosmological-constant term can appear in the field equation."
+      ],
+      "model_equations": [
+        "ds^2=g_munu*dx^mu*dx^nu",
+        "G_munu=R_munu-(1/2)*R*g_munu",
+        "G_munu+Lambda*g_munu=(8*pi*G_N/c^4)*T_munu"
+      ],
+      "assumptions": [
+        "conventions for metric signature and curvature sign are declared",
+        "Einstein tensor G_munu is distinguished from Newton constant G_N",
+        "energy-momentum tensor carries energy density, momentum flux and stress",
+        "field equation is a nonlinear coupled PDE system, not a scalar algebraic rule"
+      ],
+      "game": {
+        "id": "METRIC_TENSOR_WORKSHOP",
+        "goal": "construct interval calculations from a declared metric and inspect invariant quantities",
+        "controls": [
+          "metric_components",
+          "coordinate_differentials",
+          "metric_signature",
+          "curvature_convention"
+        ],
+        "tests": [
+          "Minkowski metric reproduces flat spacetime interval",
+          "interval classification distinguishes timelike/spacelike/null",
+          "tensor indices and units are consistent",
+          "Einstein tensor is not confused with Newton constant",
+          "no general GR solver is implied by the symbolic exercise"
+        ]
+      },
+      "independent_sources": [
+        "https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html",
+        "https://pure.mpg.de/rest/items/item_3678032_2/component/file_3678033/content#page=10"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
     }
   ],
   "tokens": [
@@ -635,6 +823,126 @@
         "Physics A-Z",
         "Learning Quest"
       ]
+    },
+    {
+      "token_id": "REFERENCE_FRAME_AWARE",
+      "definition": "Attach observer and frame to measured quantities and claims.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "WORLDLINE",
+      "definition": "Represent a clock or particle trajectory as a path through spacetime.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "SPACETIME_INTERVAL",
+      "definition": "Use Lorentz-invariant interval to classify event separation.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "PROPER_TIME_INTEGRAL",
+      "definition": "Integrate elapsed time along a timelike worldline.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "LIGHT_CONE",
+      "definition": "Separate timelike, spacelike and null causal relations.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "LOCAL_EQUIVALENCE",
+      "definition": "Model gravity and acceleration as locally equivalent within a stated domain.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "TIDAL_EFFECT",
+      "definition": "Use differential acceleration to detect gravitational inhomogeneity.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "METRIC_TENSOR",
+      "definition": "Compute spacetime interval from metric components.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "CURVATURE_TENSOR",
+      "definition": "Represent geometric curvature built from the metric and its derivatives.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "EINSTEIN_TENSOR",
+      "definition": "Use G_munu=R_munu-(1/2)R*g_munu to encode curvature in field equations.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "STRESS_ENERGY_TENSOR",
+      "definition": "Represent energy, momentum flux and stresses as a tensor source.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "COSMOLOGICAL_CONSTANT",
+      "definition": "Track Lambda*g_munu as a separate field-equation term.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
     }
   ],
   "cross_domain_bridges": [
@@ -697,6 +1005,24 @@
       "to": "particle_physics",
       "relation": "SUPPORTS",
       "note": "Energy-momentum bookkeeping links rest mass, kinetic energy and massless particles."
+    },
+    {
+      "from": "special_relativity",
+      "to": "general_relativity",
+      "relation": "EXTENDS",
+      "note": "Local inertial frames and proper time provide the bridge; tidal curvature prevents treating gravity as globally removable acceleration."
+    },
+    {
+      "from": "geometry",
+      "to": "spacetime_metric",
+      "relation": "SUPPORTS",
+      "note": "Metric defines intervals; curvature arises through its variation and derivatives."
+    },
+    {
+      "from": "energy_momentum",
+      "to": "spacetime_curvature",
+      "relation": "SUPPORTS",
+      "note": "Einstein field equations couple the energy-momentum tensor to geometric curvature; tensor conventions and units must be explicit."
     }
   ],
   "common_learning_loop": [
