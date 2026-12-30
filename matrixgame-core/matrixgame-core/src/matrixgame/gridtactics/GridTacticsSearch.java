@@ -15,8 +15,17 @@ public final class GridTacticsSearch {
 
     public record SearchResult(GridTacticsGame.Action action, int completedDepth,
                                long nodesVisited, long leafEvaluations, long prunedBranches,
-                               long elapsedMillis, double score, double heuristicTendency,
-                               boolean timedOut, EvaluationProfile profile) { }
+                               long elapsedMillis, long elapsedNanos, int rootActionCount,
+                               double score, double heuristicTendency,
+                               boolean timedOut, EvaluationProfile profile) {
+        public double nodesPerSecond() {
+            return elapsedNanos <= 0 ? 0.0 : nodesVisited * 1_000_000_000.0 / elapsedNanos;
+        }
+        public String stopReason(int requestedDepth) {
+            if (timedOut) return "TIME_BUDGET";
+            return completedDepth >= requestedDepth ? "DEPTH_LIMIT" : "SEARCH_FINISHED";
+        }
+    }
 
     private static final double WIN = 1_000_000.0;
     private static final double EPS = 1.0e-9;
@@ -61,10 +70,12 @@ public final class GridTacticsSearch {
                 break;
             }
         }
-        long elapsed = Math.max(0L, (System.nanoTime() - started) / 1_000_000L);
+        long elapsedNanos = Math.max(1L, System.nanoTime() - started);
+        long elapsed = elapsedNanos / 1_000_000L;
         double tendency = 50.0 + 50.0 * Math.tanh(bestScore / 160.0);
         return new SearchResult(bestAction, completedDepth, counters.nodes, counters.leaves,
-                counters.pruned, elapsed, bestScore, tendency, timedOut, profile);
+                counters.pruned, elapsed, elapsedNanos, rootActions.size(),
+                bestScore, tendency, timedOut, profile);
     }
 
     private static NodeValue alphaBeta(GameDefinition<GridTacticsGame.State, GridTacticsGame.Action> game,
