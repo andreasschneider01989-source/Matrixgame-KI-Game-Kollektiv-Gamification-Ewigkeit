@@ -1,0 +1,159 @@
+{
+  "quest_id": "matrixgame.discriminating-experiment.garden.v1",
+  "title": {
+    "de": "Hypothesen-Garten: Die trennscharfe Messung",
+    "en": "Hypothesis Garden: The Discriminating Measurement"
+  },
+  "description": {
+    "de": "Wähle nicht die bequemste Messung, sondern eine faire Prüfung, bei der konkurrierende Modelle vorab unterscheidbare Vorhersagen liefern.",
+    "en": "Do not choose the most convenient measurement; choose a fair test for which competing models make distinguishable predictions in advance."
+  },
+  "scoring": {
+    "max_points": 20,
+    "dimensions": {
+      "accuracy": 10,
+      "reasoning": 4,
+      "evidence_hygiene": 3,
+      "transfer": 3
+    },
+    "rules": [
+      "No speed bonus.",
+      "No penalty for uncertainty, hints, pauses or a falsified hypothesis.",
+      "Points reward explicit assumptions, calibrated predictions, discriminating tests and transparent revision."
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "HG-01",
+      "title": {
+        "de": "Wähle den Test",
+        "en": "Choose the test"
+      },
+      "prompt": {
+        "de": "Zwei Modelle erklären dieselben bisherigen Daten. Welche Messung ist am nützlichsten?",
+        "en": "Two models explain the same existing data. Which measurement is most useful?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "de": "Mehr Daten sammeln, auf die beide Modelle dieselbe Vorhersage machen.",
+          "en": "Collect more data for which both models make the same prediction."
+        },
+        {
+          "id": "B",
+          "de": "Eine Messgröße wählen, bei der die Modelle klar verschiedene Vorhersagen samt Unsicherheiten liefern.",
+          "en": "Choose a quantity for which the models make clearly different predictions, including uncertainty."
+        },
+        {
+          "id": "C",
+          "de": "Das eleganteste Modell bevorzugen.",
+          "en": "Prefer the most elegant model."
+        }
+      ],
+      "expected": "B",
+      "teaching": {
+        "de": "Die erwartete Trennschärfe ist zentral. Eleganz kann Hypothesen anregen, ersetzt aber keine empirische Prüfung.",
+        "en": "Expected discriminative power is central. Elegance can inspire hypotheses but does not replace empirical testing."
+      }
+    },
+    {
+      "scene_id": "HG-02",
+      "title": {
+        "de": "Vorhersagen einfrieren",
+        "en": "Freeze the predictions"
+      },
+      "prompt": {
+        "de": "Was wird vor der Messung festgelegt?",
+        "en": "What should be specified before measurement?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "de": "Messgröße, Vorhersagebereich je Modell, Unsicherheit, Ausschlussregeln und Auswertung.",
+          "en": "Measurement, prediction range per model, uncertainty, exclusion rules and analysis."
+        },
+        {
+          "id": "B",
+          "de": "Nur das gewünschte Ergebnis.",
+          "en": "Only the desired result."
+        },
+        {
+          "id": "C",
+          "de": "Die Auswertung erst nach Sichtung der Daten wählen.",
+          "en": "Choose the analysis only after seeing the data."
+        }
+      ],
+      "expected": "A",
+      "teaching": {
+        "de": "Vorregistrierung reduziert nachträgliche Anpassung an das Ergebnis und macht Tests überprüfbarer.",
+        "en": "Preregistration reduces post-hoc fitting to results and makes tests more auditable."
+      }
+    },
+    {
+      "scene_id": "HG-03",
+      "title": {
+        "de": "Widerspruch diagnostizieren",
+        "en": "Diagnose the discrepancy"
+      },
+      "prompt": {
+        "de": "Die Messung liegt außerhalb der Vorhersage eines Modells. Was folgt zuerst?",
+        "en": "The measurement falls outside one model's prediction. What follows first?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "de": "Das Modell sofort als endgültig widerlegt markieren.",
+          "en": "Immediately mark the model as definitively refuted."
+        },
+        {
+          "id": "B",
+          "de": "Messkette, Kalibrierung, Unsicherheit, Hilfsannahmen und Replikation prüfen; danach Modellrevision bewerten.",
+          "en": "Check measurement chain, calibration, uncertainty, auxiliary assumptions and replication; then assess model revision."
+        },
+        {
+          "id": "C",
+          "de": "Den Messwert verwerfen, weil er nicht passt.",
+          "en": "Discard the measurement because it does not fit."
+        }
+      ],
+      "expected": "B",
+      "teaching": {
+        "de": "Eine Abweichung ist ein starkes Signal, aber der Schluss hängt auch von Instrumenten, Randbedingungen und Hilfsannahmen ab.",
+        "en": "A discrepancy is a strong signal, but inference also depends on instruments, boundary conditions and auxiliary assumptions."
+      }
+    },
+    {
+      "scene_id": "HG-04",
+      "title": {
+        "de": "Überbieten statt kaschieren",
+        "en": "Improve rather than conceal"
+      },
+      "prompt": {
+        "de": "Wie reagiert das Kollektiv auf einen reproduzierten Gegenbefund?",
+        "en": "How should the collective respond to a replicated counter-result?"
+      },
+      "options": [
+        {
+          "id": "A",
+          "de": "Versionierte Modellrevision mit dokumentiertem Änderungsgrund, neuer Vorhersage und unabhängiger Prüfung.",
+          "en": "Versioned model revision with documented rationale, a new prediction and independent review."
+        },
+        {
+          "id": "B",
+          "de": "Die alte Vorhersage still ändern.",
+          "en": "Silently change the old prediction."
+        },
+        {
+          "id": "C",
+          "de": "Den Agenten mit dem Fehler bestrafen.",
+          "en": "Punish the agent that made the error."
+        }
+      ],
+      "expected": "A",
+      "teaching": {
+        "de": "Z9-Falsifikation ist Erkenntnisgewinn. Der Gegenbefund bleibt erhalten; Revisionen werden nachvollziehbar versioniert.",
+        "en": "Z9 falsification is an epistemic gain. Preserve the counter-result; version revisions transparently."
+      }
+    }
+  ]
+}
