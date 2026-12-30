@@ -26,21 +26,35 @@ public final class GravityLab51Scenario {
     private GravityLab51Scenario() { }
 
     public static GravityState residualBalancedState() {
-        return create(RESIDUAL_PER_SATELLITE);
+        return create(RESIDUAL_PER_SATELLITE, ORBIT_RADIUS, 1.0);
     }
 
     /** Exploratory setting: one electron-mass unit assigned to each satellite. */
     public static GravityState oneElectronMassPerSatelliteState() {
-        return create(1.0);
+        return create(1.0, ORBIT_RADIUS, 1.0);
     }
 
     public static GravityState create(double satelliteMass) {
+        return create(satelliteMass, ORBIT_RADIUS, 1.0);
+    }
+
+    /**
+     * Create a seven-body state with user-selectable satellite mass, orbit radius,
+     * and circular-speed multiplier. Values use arbitrary MODEL units with G=1.
+     */
+    public static GravityState create(double satelliteMass, double orbitRadius,
+                                      double circularSpeedFactor) {
         if (!Double.isFinite(satelliteMass) || satelliteMass <= 0.0) {
             throw new IllegalArgumentException("satelliteMass must be finite and positive");
         }
-        double omega = Math.sqrt(G_MODEL * CORE_MASS_ELECTRON_UNITS
-                / (ORBIT_RADIUS * ORBIT_RADIUS * ORBIT_RADIUS));
-        double speed = omega * ORBIT_RADIUS;
+        if (!Double.isFinite(orbitRadius) || orbitRadius <= 0.0) {
+            throw new IllegalArgumentException("orbitRadius must be finite and positive");
+        }
+        if (!Double.isFinite(circularSpeedFactor) || circularSpeedFactor <= 0.0) {
+            throw new IllegalArgumentException("circularSpeedFactor must be finite and positive");
+        }
+        double circularSpeed = Math.sqrt(G_MODEL * CORE_MASS_ELECTRON_UNITS / orbitRadius);
+        double speed = circularSpeed * circularSpeedFactor;
 
         List<MassPoint> bodies = new ArrayList<MassPoint>();
         bodies.add(new MassPoint("core-51-modules-monopole", CORE_MASS_ELECTRON_UNITS,
@@ -49,19 +63,19 @@ public final class GravityLab51Scenario {
         // One diametrically opposed pair in each of the XY, YZ and ZX planes.
         // Each pair starts with equal and opposite linear momenta.
         bodies.add(new MassPoint("sat-xy-plus", satelliteMass,
-                new Vec3(ORBIT_RADIUS, 0.0, 0.0), new Vec3(0.0, speed, 0.0)));
+                new Vec3(orbitRadius, 0.0, 0.0), new Vec3(0.0, speed, 0.0)));
         bodies.add(new MassPoint("sat-xy-minus", satelliteMass,
-                new Vec3(-ORBIT_RADIUS, 0.0, 0.0), new Vec3(0.0, -speed, 0.0)));
+                new Vec3(-orbitRadius, 0.0, 0.0), new Vec3(0.0, -speed, 0.0)));
 
         bodies.add(new MassPoint("sat-yz-plus", satelliteMass,
-                new Vec3(0.0, ORBIT_RADIUS, 0.0), new Vec3(0.0, 0.0, speed)));
+                new Vec3(0.0, orbitRadius, 0.0), new Vec3(0.0, 0.0, speed)));
         bodies.add(new MassPoint("sat-yz-minus", satelliteMass,
-                new Vec3(0.0, -ORBIT_RADIUS, 0.0), new Vec3(0.0, 0.0, -speed)));
+                new Vec3(0.0, -orbitRadius, 0.0), new Vec3(0.0, 0.0, -speed)));
 
         bodies.add(new MassPoint("sat-zx-plus", satelliteMass,
-                new Vec3(0.0, 0.0, ORBIT_RADIUS), new Vec3(speed, 0.0, 0.0)));
+                new Vec3(0.0, 0.0, orbitRadius), new Vec3(speed, 0.0, 0.0)));
         bodies.add(new MassPoint("sat-zx-minus", satelliteMass,
-                new Vec3(0.0, 0.0, -ORBIT_RADIUS), new Vec3(-speed, 0.0, 0.0)));
+                new Vec3(0.0, 0.0, -orbitRadius), new Vec3(-speed, 0.0, 0.0)));
         return new GravityState(0.0, bodies);
     }
 
