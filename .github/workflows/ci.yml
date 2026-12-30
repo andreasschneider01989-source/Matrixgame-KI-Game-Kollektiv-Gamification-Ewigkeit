@@ -48,5 +48,6 @@ jobs:
             src/test/de/matrixgame/gravity/GravityLab51SelfTest.java
           java -cp build de.matrixgame.gravity.GravityLab51SelfTest
           java -cp build de.matrixgame.gravity.GravityLab51GeometryAudit
+          java -cp build de.matrixgame.gravity.GravityLab51ParameterSweep build/gravity-51-parameter-sweep.csv
           java -Djava.awt.headless=true -cp build ordner1.MatrixgameInfinityCanvas --selftest
           java -cp build ordner1.CosmicReferenceFrameModel
