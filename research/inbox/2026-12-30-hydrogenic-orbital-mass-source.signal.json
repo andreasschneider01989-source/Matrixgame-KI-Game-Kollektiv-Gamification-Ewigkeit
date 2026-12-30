@@ -32,8 +32,8 @@
     ]
   },
   "digest": {
-    "short_summary": "Implemented HydrogenicOrbitalMassSource.java, an analytic one-electron hydrogenic Coulomb reference model. It supports 1s, 2s and the five real 3d angular shapes, forms |psi|^2, voxelizes the probability on cell-centred cubic grids, and gives each occupied voxel a mass m_e times its voxel probability. Captured/omitted probability, represented electron mass, centre of mass and second moments are retained. Radial Simpson integrals for 1s, 2s and 3d are 1.00000000000. Main grid capture fractions: 1s 0.997670575; 2s 0.991989301; 3d_z2 0.998385009. The 3d real-orbital moment grids reproduce the expected anisotropic second moments within 2%. For 1s, the exterior Newtonian field at 100a0 matches the captured-source monopole to about 8.3e-12 relative error; 3d_z2 has z-axis/x-axis field ratio 1.0163051 at 100a0. The full CI suite reports 7,187 passed checks.",
-    "why_it_matters": "The project now has a tested data bridge between a quantum-derived probability density and a modular mass-distribution engine. A wavefunction can supply spatial weights, which are converted into a mass ledger and then passed to an independent Newtonian field calculation. This is a useful reusable geometry interface without claiming that gravity generates atomic orbitals.",
+    "short_summary": "Implemented HydrogenicOrbitalMassSource.java, an analytic one-electron hydrogenic Coulomb reference model. It supports 1s, 2s and the five real 3d angular shapes, forms |psi|^2, voxelizes the probability on cell-centred cubic grids, and gives each occupied voxel a mass m_e times its voxel probability. Captured/omitted probability, represented electron mass, centre of mass and second moments are retained. Radial Simpson integrals for 1s, 2s and 3d are 1.00000000000. Main grid capture fractions: 1s 0.997670575; 2s 0.991989301; 3d_z2 0.998385009. The 3d real-orbital moment grids reproduce the expected anisotropic second moments within 2%. For 1s, the exterior Newtonian field at 100a0 matches the captured-source monopole to about 8.3e-12 relative error; 3d_z2 has z-axis/x-axis field ratio 1.0163051 at 100a0. The full CI suite reports 7,187 passed checks. A separate grid-convergence suite now distinguishes voxel resolution from finite-domain extent. For 1s at fixed half extent 12 a0, resolution 24^3 to 64^3 reduced Mxx relative error from 3.51199% to 0.0770519%, with capture rising from 0.968825809 to 0.999242777. For 3d_z2 at fixed half extent 24 a0, moment distance to an n=64 in-box reference decreased from 0.269241 at 16^3 to 0.00359520 at 40^3. At approximately fixed voxel spacing 2/3 a0, extending 3d_z2 from half extent 16 to 32 a0 (48^3 to 96^3) increased capture from 0.947455186 to 0.999969392 and moved moments from (26.94884,56.95474) to (29.99359,65.97829) a0^2. The suite now reports 7,231 passed checks.",
+    "why_it_matters": "The project now has a tested data bridge between a quantum-derived probability density and a modular mass-distribution engine. A wavefunction can supply spatial weights, which are converted into a mass ledger and then passed to an independent Newtonian field calculation. This is a useful reusable geometry interface without claiming that gravity generates atomic orbitals. The convergence study shows why both spatial extent and voxel resolution must be treated as independent controls. A highly resolved but truncated grid can have biased second moments because omitted tail density is weighted by r^2. This gives the future real-CUBE pipeline a concrete acceptance protocol: refine resolution within a fixed box and separately expand the box at near-fixed voxel spacing.",
     "limitations": [
       "This is a hydrogenic one-electron Coulomb model, not a multi-electron neutral iron or general atom solver.",
       "The infinite-nuclear-mass approximation is used (reduced mass treated as approximately the electron mass).",
@@ -43,7 +43,9 @@
       "Finite voxel extents omit probability tails. Captured and omitted fractions are reported and not renormalized away.",
       "Grid moments depend on finite resolution and extent; further convergence sweeps are open.",
       "No general Gaussian-cube or equivalent volumetric quantum-chemistry density importer has yet been implemented.",
-      "No validated neutral-iron multi-electron electron density, nuclear mass integration, or experimentally benchmarked atom-scale gravity prediction has been implemented."
+      "No validated neutral-iron multi-electron electron density, nuclear mass integration, or experimentally benchmarked atom-scale gravity prediction has been implemented.",
+      "The 3d_z2 resolution reference at fixed box uses an n=64 grid within the same finite domain; it is a numerical reference, not the exact infinite-domain value.",
+      "The 3d_z2 extent sweep changes both grid point count and physical extent while keeping voxel spacing approximately constant; the reported convergence is specific to this analytic hydrogenic test state."
     ]
   },
   "claims": [
@@ -93,6 +95,33 @@
         "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
       ],
       "notes": "This is the Newtonian field of the chosen expectation mass source. It does not explain orbital formation or atomic binding."
+    },
+    {
+      "claim": "For hydrogenic 1s at fixed half extent 12 a0, increasing voxel resolution from 24^3 to 64^3 increased captured probability from 0.968825809 to 0.999242777 and reduced Mxx relative error from 3.51199% to 0.0770519%.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "Fixed half extent. This tests quadrature resolution and probability capture for the analytic 1s reference."
+    },
+    {
+      "claim": "For hydrogenic 3d_z2 at fixed half extent 24 a0, moment distance to an n=64 grid reference decreased from 0.269241 at 16^3 to 0.00359520 at 40^3.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "The n=64 comparison grid is a reference within the same finite box; it does not remove tail truncation."
+    },
+    {
+      "claim": "For hydrogenic 3d_z2 at approximately fixed voxel spacing 2/3 a0, increasing the half extent from 16 to 32 a0 (48^3 to 96^3) raised captured probability from 0.947455186 to 0.999969392 and brought moments from (26.948840935,56.954743528) to (29.993585932,65.978286948) a0^2 against full-space values (30,66).",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "Joint extent and resolution sweep at near-constant spacing. It isolates the impact of finite-domain tails more directly than resolution-only refinement."
     }
   ],
   "links": [
@@ -115,12 +144,17 @@
       "relation": "GRAVITY_LAB_CI",
       "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921",
       "reason": "Dedicated Java 11 Gravity Lab validation, 7,187 checks passed."
+    },
+    {
+      "relation": "ORBITAL_GRID_CONVERGENCE_AUDIT",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md#10.15",
+      "reason": "Separates fixed-box voxel discretization convergence from expanding-domain probability-tail convergence."
     }
   ],
   "routing": {
     "route": "GRAVITY_LAB_PHYSICS_INPUTS",
-    "reason": "Provide a tested quantum-derived source for the general mass-moments/multipole pipeline while retaining explicit physics provenance and preserving the direct Newtonian force engine as a separate reference.",
+    "reason": "Provide a tested quantum-derived source for the general mass-moments/multipole pipeline while retaining explicit physics provenance and preserving the direct Newtonian force engine as a separate reference. Hydrogenic voxel sources now have explicit resolution-versus-domain-extent convergence tests. The 3d_z2 results demonstrate that a finite grid can be well resolved while still having biased second moments from an omitted radial tail; future imported densities must be checked along both axes.",
     "target_quest": "Gravity Lab — recursive mass modules, atomic density inputs and multipole validation",
-    "status": "HYDROGENIC_ONE_ELECTRON_SOURCE_IMPLEMENTED; NEUTRAL_IRON_MULTI_ELECTRON_SOURCE_AND_GENERAL_GRID_IMPORT_OPEN"
+    "status": "HYDROGENIC_SOURCE_AND_GRID_CONVERGENCE_CI_PASSED; SCALAR_CUBE_IMPORT_CI_PASSED; REAL_MULTI_ELECTRON_DATA_OPEN"
   }
 }
