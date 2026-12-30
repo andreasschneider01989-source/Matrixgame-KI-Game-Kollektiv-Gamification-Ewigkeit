@@ -201,15 +201,30 @@ public final class GravityLab51SelfTest {
         check(exactTree.directInteractions() == (long) bodies.size() * (bodies.size() - 1),
                 "theta=0 dynamic tree evaluates every ordered source-target pair");
 
+        BarnesHutGravityEngine.AccelerationResult fineApproximation =
+                BarnesHutGravityEngine.accelerations(bodies, gravity, 0.25);
         BarnesHutGravityEngine.AccelerationResult approximate =
                 BarnesHutGravityEngine.accelerations(bodies, gravity, 0.50);
+        Vec3[] fineValues = fineApproximation.accelerations();
         Vec3[] approximateValues = approximate.accelerations();
+        double fineMaximumRelativeError = 0.0;
         double maximumRelativeError = 0.0;
         for (int i = 0; i < direct.length; i++) {
             double denominator = Math.max(1e-12, direct[i].norm());
+            fineMaximumRelativeError = Math.max(fineMaximumRelativeError,
+                    fineValues[i].subtract(direct[i]).norm() / denominator);
             maximumRelativeError = Math.max(maximumRelativeError,
                     approximateValues[i].subtract(direct[i]).norm() / denominator);
         }
+        System.out.printf(java.util.Locale.ROOT,
+                "Dynamic Barnes-Hut force: N=%d theta025 maxRelativeError=%.6g costRatio=%.6g; "
+                        + "theta050 maxRelativeError=%.6g costRatio=%.6g%n",
+                bodies.size(), fineMaximumRelativeError,
+                (double) fineApproximation.sourceEvaluations()
+                        / fineApproximation.directPairEvaluationBudget(),
+                maximumRelativeError,
+                (double) approximate.sourceEvaluations()
+                        / approximate.directPairEvaluationBudget());
         check(approximate.acceptedModules() > 0,
                 "dynamic Barnes-Hut accepts distant modules for at least some targets");
         check(approximate.sourceEvaluations() < approximate.directPairEvaluationBudget(),
@@ -252,8 +267,8 @@ public final class GravityLab51SelfTest {
         GravityState treeState = directState;
         GravityConfig gravity = new GravityConfig(1.0, 0.01);
         GravityDiagnostics.Summary initial = GravityDiagnostics.measure(directState, gravity);
-        double dt = 1e-7;
-        int steps = 4;
+        double dt = 1e-4;
+        int steps = 8;
         long treeEvaluations = 0L;
         double theta = 0.50;
         for (int step = 0; step < steps; step++) {
