@@ -30,8 +30,8 @@
     ]
   },
   "digest": {
-    "short_summary": "Implemented a deterministic 12-ary hierarchy of recursively nested icosahedral mass modules. A seed selects one contraction factor per generation and log-uniform mass multipliers per radial shell, with normalization to a fixed total mass. A bottom-up module tree stores mass, centre of mass and bounding radius. A static external-field evaluator compares exact direct summation, a global monopole and a Barnes-Hut-like module traversal. The seed-42 depth-4 CI instance contains 20,736 leaves and has finite similarity dimension 2.151824. The centre of mass is at roundoff distance from zero. The radial density bins are discrete and non-monotone. Across 49 external probes, theta=0.25 tree traversal has a maximum relative vector-field error of 5.7561e-5 and averages 12.4 source evaluations versus 20,736 leaf evaluations for direct summation. A separate dynamic Barnes-Hut octree was added and tested against the direct N-body engine. At 1,728 bodies, theta=0.25 had maximum relative acceleration error 1.38648e-4 and used 95.8% of the direct source-evaluation budget; theta=0.50 had 5.32372e-3 error and used 57.2%. An eight-step moving-body run at theta=0.50 used 57.3% of direct evaluations, with normalized position RMS discrepancy 2.18e-10 R, velocity RMS discrepancy 2.37e-5 V, normalized energy drift 3.00e-9 and absolute momentum drift 3.02e-9. A follow-up CI revision tested three additional deterministic depth-3 seeds (7, 42, 2026), each with 1,728 bodies: at theta=0.25 maximum relative acceleration errors were 9.45112e-5, 1.36367e-4 and 1.45334e-4, with source-evaluation ratios 95.3335%, 95.8020% and 95.9753%; at theta=0.50 errors were 2.39516e-3, 5.43864e-3 and 3.86454e-3, with cost ratios 57.1740%, 57.1825% and 64.9631%. A softened close-pair encounter test with twelve distant bodies also passed, including finite acceleration/state checks and a stronger-softening comparison. The suite now reports 5,371 passed checks.",
-    "why_it_matters": "The hierarchy makes the user's modular growth idea executable: a module can be replaced by twelve smaller modules, while total mass and centre of mass are tracked explicitly. The same hierarchy provides a first route to reducing long-range field evaluation cost. Density, field error and computational cost are reported independently, which avoids inferring a physical fractal law from a visually appealing point cloud. The dynamic octree now supplies the missing numerical bridge from static modules to moving N-body systems, while preserving the original direct engine as the reference. The tests expose the accuracy-cost trade-off and the fact that a target-local tree approximation does not conserve momentum exactly. The added seeds show the same qualitative theta accuracy-cost trade-off across three independently seeded instances of the same depth-3 generator. A separate close-pair test verifies that the explicit softening parameter keeps this selected encounter finite; it does not validate long-term chaotic encounters.",
+    "short_summary": "Implemented a deterministic 12-ary hierarchy of recursively nested icosahedral mass modules. A seed selects one contraction factor per generation and log-uniform mass multipliers per radial shell, with normalization to a fixed total mass. A bottom-up module tree stores mass, centre of mass and bounding radius. A static external-field evaluator compares exact direct summation, a global monopole and a Barnes-Hut-like module traversal. The seed-42 depth-4 CI instance contains 20,736 leaves and has finite similarity dimension 2.151824. The centre of mass is at roundoff distance from zero. The radial density bins are discrete and non-monotone. Across 49 external probes, theta=0.25 tree traversal has a maximum relative vector-field error of 5.7561e-5 and averages 12.4 source evaluations versus 20,736 leaf evaluations for direct summation. A separate dynamic Barnes-Hut octree was added and tested against the direct N-body engine. At 1,728 bodies, theta=0.25 had maximum relative acceleration error 1.38648e-4 and used 95.8% of the direct source-evaluation budget; theta=0.50 had 5.32372e-3 error and used 57.2%. An eight-step moving-body run at theta=0.50 used 57.3% of direct evaluations, with normalized position RMS discrepancy 2.18e-10 R, velocity RMS discrepancy 2.37e-5 V, normalized energy drift 3.00e-9 and absolute momentum drift 3.02e-9. A follow-up CI revision tested three additional deterministic depth-3 seeds (7, 42, 2026), each with 1,728 bodies: at theta=0.25 maximum relative acceleration errors were 9.45112e-5, 1.36367e-4 and 1.45334e-4, with source-evaluation ratios 95.3335%, 95.8020% and 95.9753%; at theta=0.50 errors were 2.39516e-3, 5.43864e-3 and 3.86454e-3, with cost ratios 57.1740%, 57.1825% and 64.9631%. A softened close-pair encounter test with twelve distant bodies also passed, including finite acceleration/state checks and a stronger-softening comparison. The suite now reports 5,371 passed checks. A seed-42 theta Pareto sweep over opening angles 0.00–0.80 measured maximum relative acceleration error rising from roundoff at theta=0 to 2.04379e-2 at theta=0.80, while source-evaluation cost fell from 100% to 28.1954%. For this arrangement theta=0.10 and 0.15 did not yet accept aggregates and therefore saved no work. The eight-step moving-body test now also measures relative angular-momentum drift: 4.14145e-6 for the tree versus 2.63039e-15 for direct summation. The expanded suite reports 5,391 passed checks; both the dedicated Gravity Lab and repository-wide CI passed.",
+    "why_it_matters": "The hierarchy makes the user's modular growth idea executable: a module can be replaced by twelve smaller modules, while total mass and centre of mass are tracked explicitly. The same hierarchy provides a first route to reducing long-range field evaluation cost. Density, field error and computational cost are reported independently, which avoids inferring a physical fractal law from a visually appealing point cloud. The dynamic octree now supplies the missing numerical bridge from static modules to moving N-body systems, while preserving the original direct engine as the reference. The tests expose the accuracy-cost trade-off and the fact that a target-local tree approximation does not conserve momentum exactly. The added seeds show the same qualitative theta accuracy-cost trade-off across three independently seeded instances of the same depth-3 generator. A separate close-pair test verifies that the explicit softening parameter keeps this selected encounter finite; it does not validate long-term chaotic encounters. The Pareto trace makes the accuracy-cost trade-off visible across nine opening angles rather than only two settings. The added angular-momentum measurement reveals a significant conservation gap: in the short eight-step test, tree angular-momentum drift is much larger than the direct reference, even though its force and position errors are small. This is a key reason to retain direct summation as the reference and investigate mutual/conservation-aware tree methods before production use.",
     "limitations": [
       "The hierarchy is finite. The current generator permits depths up to 5; the default CI run is depth 4 (20,736 leaves), not an infinite system.",
       "Contraction factors are random per generation but shared by all siblings. The current random mass multipliers are assigned per radial shell, not independently to every leaf; this preserves designed icosahedral shell symmetry and centre of mass.",
@@ -45,7 +45,9 @@
       "The dynamic trajectory benchmark contains 1,728 bodies and only eight steps at one seed and parameter set. Its measured error and cost ratio are not universal guarantees.",
       "The tree's measured normalized energy drift (about 3.0e-9) and absolute momentum drift (about 3.0e-9) exceed the direct Verlet reference over the tested short interval, so longer duration and close-encounter validation remain open.",
       "The three added seeds all use depth 3 (1,728 leaves), the same generator family and the selected softening; they do not establish universal error bounds or depth convergence.",
-      "The close-encounter regression test is a short softened numerical sanity check, not a long-duration encounter benchmark, collision model, or proof of physical realism."
+      "The close-encounter regression test is a short softened numerical sanity check, not a long-duration encounter benchmark, collision model, or proof of physical realism.",
+      "The nine-point theta Pareto trace is one depth-3, seed-42 configuration with one softening and initial state; it is not a universal relation between theta, error and cost.",
+      "The measured tree relative angular-momentum drift of 4.14145e-6 is from an eight-step run only. Long-duration drift and its dependence on theta, timestep and mass distribution remain unmeasured."
     ]
   },
   "claims": [
@@ -146,6 +148,24 @@
         "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
       ],
       "notes": "A short deterministic softened test only; not a long-duration chaotic-encounter or collision-physics validation."
+    },
+    {
+      "claim": "For the seed-42 depth-3 1,728-body model, the theta Pareto sweep (0.00–0.80) measured maximum relative acceleration error from 7.52347e-15 to 2.04379e-2 while source-evaluation cost fell from 100% to 28.1954% of direct summation.",
+      "status": "REPRODUCED_IN_GITHUB_ACTIONS",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724723197",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "The result is a single seeded configuration. theta=0.10 and 0.15 accepted no aggregate modules and therefore provided no work reduction."
+    },
+    {
+      "claim": "Over the eight-step moving-body test at theta=0.50, relative angular-momentum drift normalized by initial angular momentum was 4.14145e-6 for the dynamic tree and 2.63039e-15 for direct Velocity-Verlet.",
+      "status": "NUMERICALLY_OBSERVED_WITH_SHORT_RUN_LIMITATION",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724723197",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "This short model run demonstrates a conservation gap from target-local non-mutual monopole forces; it does not quantify long-time secular drift."
     }
   ],
   "links": [
@@ -188,12 +208,17 @@
       "relation": "MULTI_SEED_AND_CLOSE_ENCOUNTER_CI",
       "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724307489",
       "reason": "Dedicated Java 11 Gravity Lab workflow with three-seed dynamic Barnes-Hut force comparison, softened close-encounter checks and 5,371 passing checks."
+    },
+    {
+      "relation": "THETA_PARETO_AND_ANGULAR_MOMENTUM_CI",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724723197",
+      "reason": "Nine-point opening-angle Pareto trace, three-seed force sweep, close-encounter softening test, angular-momentum diagnostic and 5,391 passed Gravity Lab checks."
     }
   ],
   "routing": {
     "route": "VALIDATION_BACKLOG",
-    "reason": "Static fractal modules, external-field approximation and a dynamic Barnes-Hut prototype are now CI validated across the initial seed plus three additional depth-3 seeds, with a first softened close-encounter sanity test. Next gates are longer multi-seed/depth runs, matched-cost Pareto analysis and conservation diagnostics before visualization.",
+    "reason": "Dynamic Barnes-Hut force validation now includes three additional seeds, a softened close-pair sanity test, a nine-angle accuracy-cost trace and angular-momentum drift. The tree shows a significant short-run angular-momentum conservation gap versus direct summation; next work should prioritize longer conservation diagnostics and mutual/conservation-aware approximations before any viewer integration.",
     "target_quest": "Issue #350 — Gravity Lab: recursive module dynamics and convergence",
-    "status": "STATIC_AND_DYNAMIC_TREE_PROTOTYPE_MULTI_SEED_CI_PASSED"
+    "status": "DYNAMIC_TREE_MULTI_SEED_PARETO_CI_PASSED; CONSERVATION_GAP_OPEN"
   }
 }
