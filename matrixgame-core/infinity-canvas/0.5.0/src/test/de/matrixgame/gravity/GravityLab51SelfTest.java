@@ -19,6 +19,8 @@ public final class GravityLab51SelfTest {
         testModuleTreeForceConvergesToDirectSummation();
         testDynamicBarnesHutMatchesDirectAndReducesWork();
         testDynamicTreeTrajectoryAndConservationDiagnostics();
+        testDynamicBarnesHutMultiSeedSweep();
+        testDynamicBarnesHutCloseEncounterSoftening();
         testIcosahedralFarFieldImprovesOnCubic51Set();
         testNewtonianSimilarityScalingIsCovariant();
         testEnergyNormalizationIsWellConditionedNearZeroTotalEnergy();
@@ -329,6 +331,91 @@ public final class GravityLab51SelfTest {
                 "direct reference energy diagnostic remains small over the short test window");
         check(directMomentumDrift < 1e-10,
                 "direct reference momentum drift remains small over the short test window");
+    }
+
+    private static void testDynamicBarnesHutMultiSeedSweep() {
+        long[] seeds = {7L, 42L, 2026L};
+        for (long seed : seeds) {
+            GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                    seed, 3, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+            List<MassPoint> bodies = model.leaves();
+            GravityConfig gravity = new GravityConfig(1.0, 0.01);
+            Vec3[] direct = GravityEngine.accelerations(bodies, gravity);
+            BarnesHutGravityEngine.AccelerationResult fine =
+                    BarnesHutGravityEngine.accelerations(bodies, gravity, 0.25);
+            BarnesHutGravityEngine.AccelerationResult coarse =
+                    BarnesHutGravityEngine.accelerations(bodies, gravity, 0.50);
+            double fineError = 0.0;
+            double coarseError = 0.0;
+            for (int i = 0; i < direct.length; i++) {
+                double denominator = Math.max(1e-12, direct[i].norm());
+                fineError = Math.max(fineError,
+                        fine.accelerations()[i].subtract(direct[i]).norm() / denominator);
+                coarseError = Math.max(coarseError,
+                        coarse.accelerations()[i].subtract(direct[i]).norm() / denominator);
+            }
+            double fineCost = (double) fine.sourceEvaluations()
+                    / fine.directPairEvaluationBudget();
+            double coarseCost = (double) coarse.sourceEvaluations()
+                    / coarse.directPairEvaluationBudget();
+            System.out.printf(java.util.Locale.ROOT,
+                    "Multi-seed Barnes-Hut: seed=%d N=%d fineError=%.6g fineCost=%.6g "
+                            + "coarseError=%.6g coarseCost=%.6g%n",
+                    seed, bodies.size(), fineError, fineCost, coarseError, coarseCost);
+            check(Double.isFinite(fineError) && Double.isFinite(coarseError),
+                    "multi-seed Barnes-Hut errors remain finite");
+            check(fineError < 0.05 && coarseError < 0.05,
+                    "multi-seed Barnes-Hut maximum acceleration errors stay below 5 percent");
+            check(fine.sourceEvaluations() <= fine.directPairEvaluationBudget()
+                            && coarse.sourceEvaluations() <= coarse.directPairEvaluationBudget(),
+                    "multi-seed tree work does not exceed the direct interaction budget");
+        }
+    }
+
+    private static void testDynamicBarnesHutCloseEncounterSoftening() {
+        List<MassPoint> bodies = new java.util.ArrayList<MassPoint>();
+        bodies.add(new MassPoint("close-a", 1.0,
+                new Vec3(-1e-5, 0.0, 0.0), Vec3.ZERO));
+        bodies.add(new MassPoint("close-b", 1.0,
+                new Vec3(1e-5, 0.0, 0.0), Vec3.ZERO));
+        for (int i = 0; i < 12; i++) {
+            double angle = 2.0 * Math.PI * i / 12.0;
+            bodies.add(new MassPoint("outer-" + i, 0.1,
+                    new Vec3(2.0 + 0.2 * Math.cos(angle),
+                            0.2 * Math.sin(angle), 0.05 * (i % 3 - 1)), Vec3.ZERO));
+        }
+
+        GravityConfig softened = new GravityConfig(1.0, 1e-3);
+        GravityConfig weaklySoftened = new GravityConfig(1.0, 1e-5);
+        Vec3[] softenedDirect = GravityEngine.accelerations(bodies, softened);
+        Vec3[] weaklySoftenedDirect = GravityEngine.accelerations(bodies, weaklySoftened);
+        BarnesHutGravityEngine.AccelerationResult softenedTree =
+                BarnesHutGravityEngine.accelerations(bodies, softened, 0.50);
+        Vec3[] treeValues = softenedTree.accelerations();
+
+        for (int i = 0; i < bodies.size(); i++) {
+            check(Double.isFinite(softenedDirect[i].norm())
+                            && Double.isFinite(treeValues[i].norm()),
+                    "close-encounter softened accelerations remain finite");
+        }
+        check(softenedDirect[0].norm() < weaklySoftenedDirect[0].norm(),
+                "stronger Plummer-style softening bounds the close-pair acceleration");
+        double targetError = treeValues[0].subtract(softenedDirect[0]).norm()
+                / Math.max(1e-12, softenedDirect[0].norm());
+        check(targetError < 0.02,
+                "close-pair target remains accurate while distant nodes may be aggregated");
+
+        GravityState encounter = new GravityState(0.0, bodies);
+        BarnesHutGravityEngine.StepResult advanced =
+                BarnesHutGravityEngine.step(encounter, softened, 1e-7, 0.50);
+        check(Double.isFinite(advanced.state().time())
+                        && advanced.state().time() > encounter.time(),
+                "softened close-encounter step advances the simulation clock");
+        for (MassPoint body : advanced.state().bodies()) {
+            check(Double.isFinite(body.position().norm())
+                            && Double.isFinite(body.velocity().norm()),
+                    "softened close-encounter state remains finite");
+        }
     }
 
     private static void testIcosahedralFarFieldImprovesOnCubic51Set() {
