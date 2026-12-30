@@ -26,6 +26,7 @@ public final class GravityLab51SelfTest {
         testGravityEnginesWallClockProbe();
         testHydrogenicOrbitalProbabilityAndNodes();
         testOrbitalMassGridAndGravitationalMultipoles();
+        testGaussianCubeElectronDensityImport();
         testDynamicBarnesHutMultiSeedSweep();
         testDynamicBarnesHutCloseEncounterSoftening();
         testIcosahedralFarFieldImprovesOnCubic51Set();
@@ -745,6 +746,131 @@ public final class GravityLab51SelfTest {
         check(dxy.probabilityDensity(new Vec3(
                         dRadius / Math.sqrt(2.0), dRadius / Math.sqrt(2.0), 0.0)) > 0.0,
                 "hydrogenic 3d xy orbital has nonzero density between its nodal axes");
+    }
+
+    private static void testGaussianCubeElectronDensityImport() {
+        String bohrCube =
+                "Hydrogen test density\\n"
+                + "Total electron density; scalar grid\\n"
+                + "1 0 0 0 1\\n"
+                + "2 1 0 0\\n"
+                + "2 0 1 0\\n"
+                + "2 0 0 1\\n"
+                + "1 1.0 0 0 0\\n"
+                + "1 1 1 1 1 1\\n"
+                + "1 1\\n";
+        GaussianCubeElectronDensitySource.GridResult bohr;
+        try {
+            bohr = GaussianCubeElectronDensitySource.read(
+                    new java.io.StringReader(bohrCube),
+                    GaussianCubeElectronDensitySource.LengthUnit.BOHR,
+                    GaussianCubeElectronDensitySource.DensityUnit.ELECTRONS_PER_BOHR_CUBED,
+                    1.0, 1e-12);
+        } catch (java.io.IOException exception) {
+            throw new AssertionError("valid Bohr CUBE density must import", exception);
+        }
+        check(Math.abs(bohr.integratedElectronCount() - 1.0) < 1e-12,
+                "Bohr CUBE trapezoidal integration recovers one electron");
+        check(bohr.massPoints().size() == 8,
+                "Bohr CUBE constant density creates eight occupied source points");
+        check(relativeDifference(bohr.representedElectronMassKg(),
+                        GaussianCubeElectronDensitySource.ELECTRON_MASS_KG) < 1e-12,
+                "Bohr CUBE source mass equals one electron mass");
+        double halfBohr = 0.5 * GaussianCubeElectronDensitySource.BOHR_RADIUS_METERS;
+        nearVectorRelative(bohr.centerOfMassMeters(),
+                new Vec3(halfBohr, halfBohr, halfBohr), 1e-12,
+                "Bohr CUBE symmetric grid has its expected centre of mass");
+        near(bohr.secondMomentXXMetersSquared() / Math.pow(
+                        GaussianCubeElectronDensitySource.BOHR_RADIUS_METERS, 2),
+                0.25, 1e-12, "Bohr CUBE trapezoidal second moment is correct");
+        check(bohr.atoms().size() == 1 && bohr.atoms().get(0).atomicNumber() == 1,
+                "Bohr CUBE atom identity is preserved");
+
+        String angstromShearedCube =
+                "Sheared Angstrom grid\\n"
+                + "Single scalar electron density\\n"
+                + "1 0 0 0\\n"
+                + "-2 1 0 0\\n"
+                + "-2 0.5 1 0\\n"
+                + "-2 0 0 1\\n"
+                + "1 1.0 0 0 0\\n"
+                + "1 1 1 1 1 1 1 1\\n";
+        GaussianCubeElectronDensitySource.GridResult angstrom;
+        try {
+            angstrom = GaussianCubeElectronDensitySource.read(
+                    new java.io.StringReader(angstromShearedCube),
+                    GaussianCubeElectronDensitySource.LengthUnit.ANGSTROM,
+                    GaussianCubeElectronDensitySource.DensityUnit.ELECTRONS_PER_ANGSTROM_CUBED,
+                    1.0, 1e-12);
+        } catch (java.io.IOException exception) {
+            throw new AssertionError("valid sheared Angstrom CUBE density must import", exception);
+        }
+        check(Math.abs(angstrom.integratedElectronCount() - 1.0) < 1e-12,
+                "sheared Angstrom CUBE uses determinant volume for electron integration");
+        double angstromScale = GaussianCubeElectronDensitySource.ANGSTROM_METERS;
+        nearVectorRelative(angstrom.centerOfMassMeters(),
+                new Vec3(0.75 * angstromScale, 0.5 * angstromScale, 0.5 * angstromScale),
+                1e-12, "sheared CUBE retains the full non-orthogonal axis geometry");
+        check(relativeDifference(angstrom.cellVolumeMetersCubed(),
+                        angstromScale * angstromScale * angstromScale) < 1e-12,
+                "sheared CUBE determinant gives the correct cell volume");
+
+        String cornerCube =
+                "Corner sample\\n"
+                + "Point order x outer z inner\\n"
+                + "1 0 0 0\\n"
+                + "2 1 0 0\\n"
+                + "2 0 1 0\\n"
+                + "2 0 0 1\\n"
+                + "1 1.0 0 0 0\\n"
+                + "0 0 0 0 0 0 0 8\\n";
+        GaussianCubeElectronDensitySource.GridResult corner;
+        try {
+            corner = GaussianCubeElectronDensitySource.read(
+                    new java.io.StringReader(cornerCube),
+                    GaussianCubeElectronDensitySource.LengthUnit.BOHR,
+                    GaussianCubeElectronDensitySource.DensityUnit.ELECTRONS_PER_BOHR_CUBED,
+                    1.0, 1e-12);
+        } catch (java.io.IOException exception) {
+            throw new AssertionError("valid corner-sampled CUBE density must import", exception);
+        }
+        nearVectorRelative(corner.centerOfMassMeters(),
+                new Vec3(GaussianCubeElectronDensitySource.BOHR_RADIUS_METERS,
+                        GaussianCubeElectronDensitySource.BOHR_RADIUS_METERS,
+                        GaussianCubeElectronDensitySource.BOHR_RADIUS_METERS),
+                1e-12, "CUBE x-y-z flattening order maps the final scalar to the final corner");
+
+        expectCubeImportFailure(bohrCube.replace("1 0 0 0 1", "-1 0 0 0 1"),
+                "negative NATOMS multi-dataset CUBE is rejected");
+        expectCubeImportFailure(bohrCube.replace("1 0 0 0 1", "1 0 0 0 2"),
+                "multi-channel NVAL CUBE is rejected");
+        expectCubeImportFailure(bohrCube.replace("1 1 1 1 1 1\\n", "1 1 1 1 1 1 -0.5\\n"),
+                "signed difference density is rejected as total electron density");
+        expectCubeImportFailure(bohrCube.replace("1 1\\n", "1 1 1\\n"),
+                "extra CUBE scalar values are rejected");
+        expectCubeImportFailure(bohrCube.replace("1 1\\n", ""),
+                "truncated CUBE scalar data is rejected");
+
+        System.out.printf(java.util.Locale.ROOT,
+                "Gaussian CUBE tests: Bohr electrons=%.12g mass=%.12g kg; "
+                        + "Angstrom sheared electrons=%.12g; corner COM=(%.4g,%.4g,%.4g) m%n",
+                bohr.integratedElectronCount(), bohr.representedElectronMassKg(),
+                angstrom.integratedElectronCount(), corner.centerOfMassMeters().x(),
+                corner.centerOfMassMeters().y(), corner.centerOfMassMeters().z());
+    }
+
+    private static void expectCubeImportFailure(String cubeText, String label) {
+        boolean failedAsExpected = false;
+        try {
+            GaussianCubeElectronDensitySource.read(
+                    new java.io.StringReader(cubeText),
+                    GaussianCubeElectronDensitySource.LengthUnit.BOHR,
+                    GaussianCubeElectronDensitySource.DensityUnit.ELECTRONS_PER_BOHR_CUBED,
+                    Double.NaN, 0.0);
+        } catch (java.io.IOException | IllegalArgumentException exception) {
+            failedAsExpected = true;
+        }
+        check(failedAsExpected, label);
     }
 
     private static void testOrbitalMassGridAndGravitationalMultipoles() {
