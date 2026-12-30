@@ -10,7 +10,7 @@
 
 Die öffentliche Playlist wurde vollständig paginiert: **143 Videos** in zwei Abfrageergebnissen mit 100 und 43 Einträgen. Die genaue Reihenfolge und Videometadaten sind zusätzlich in der maschinenlesbaren Datei `2026-12-30-aristoteles-to-stringtheorie-playlist.json` gespeichert.
 
-In der erweiterten Arbeitssitzung konnten dreiundzwanzig inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
+In der erweiterten Arbeitssitzung konnten siebenundzwanzig inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
 
 | Folge | Titel | Laufzeit | Transkript |
 |---|---|---:|---|
@@ -36,11 +36,15 @@ In der erweiterten Arbeitssitzung konnten dreiundzwanzig inhaltliche deutsche Tr
 | 20 | Schwarzschild-Metrik und Schwarze Löcher | 18:32 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 21 | Shapiro-Effekt und Pound-Rebka-Experiment | 14:21 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 22 | Prinzip der maximalen Eigenzeit | 20:03 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 23 | Allgemeine Relativität — Kommentar- und Modellcheck | 19:08 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 24 | Quantenmechanik — Plancksches Wirkungsquantum | 35:55 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 25 | Fermat- und Huygens-Prinzip | 19:33 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 26 | Quantenmechanik — Doppelspalt | 22:10 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 58 | Weltformel, Theory of Everything und Planck-Welt | 39:02 | Seiten-Transkript, ohne Zeitmarken |
 
-Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 6 bis 22 sowie Folge 58 lag im öffentlichen YouTube-Seiteninhalt jeweils ein Transcript-Abschnitt vor; diese achtzehn Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
+Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 6 bis 26 sowie Folge 58 lag im öffentlichen YouTube-Seiteninhalt jeweils ein Transcript-Abschnitt vor; diese zweiundzwanzig Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
 
-Für die übrigen 120 Playlist-Einträge liegen in diesem Snapshot weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
+Für die übrigen 116 Playlist-Einträge liegen in diesem Snapshot weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
 
 Das vollständige Videotranskript wird aus Urheberrechtsgründen nicht in das Repository kopiert. Gespeichert werden Links, Metadaten, knappe eigene Zusammenfassungen, Quellenstatus und daraus abgeleitete Lern- und Forschungsstrukturen.
 
@@ -378,3 +382,17 @@ Der chronologische Viererblock 19–22 wurde aus öffentlichen Transcript-Abschn
 Detailanalyse: [Folgen 19 bis 22 — Schwarzschild, klassische GR-Tests und Geodäten](2026-12-30-aristoteles-to-stringtheorie-episodes-019-020-021-022.md). Die Forschungsmatrix umfasst nun **16 ausgewertete Playlist-Folgen** (4, 6, 8, 10–22) und **46 Konzept-Tokens**. Vier weitere Quests sind als Entwürfe gespeichert: GR_CLOCK_NETWORK, SCHWARZSCHILD_GEOMETRY_LAB, GRAVITY_SIGNAL_OBSERVATORY und GEODESIC_PATH_COURT.
 
 Die Implementierungsgrenze bleibt unverändert: Es existiert keine allgemeine Schwarzschild-/GR-Runtime; die vorhandene LUMINI Model IR 0.1.0 kann keine allgemeine Metrik, Tensoroperation oder Geodätenintegration ausführen. Die Questentwürfe routen auf Issue #22/#271 und vorhandene Gravity-Lab-/Reference-Frame-Arbeit.
+
+
+## Nachtrag am 30.12.2026 — Folgen 23 bis 26: Modellkritik und Quantenübergang
+
+Vier weitere öffentliche Transcript-Abschnitte wurden ausgewertet. Aktueller Playliststand: **27 von 143** tatsächlich abgerufene Transkripttexte; **116** bleiben NOT_RETRIEVED.
+
+- Folge 23: Modellregime, Vorhersagefähigkeit und Grenzen; Graviton als hypothetische Quantisierungsidee, nicht als nachgewiesenes Teilchen.
+- Folge 24: Plancksches Wirkungsquantum, Schwarzkörperstrahlung und Ultraviolettkatastrophe. Die historische Oszillatorquantisierung ist von späteren Photonen- und modernen Oszillatormodellen zu unterscheiden.
+- Folge 25: Fermats stationäres optisches Wegprinzip und Huygens' sekundäre Wellenfronten; Reflexion, Brechung und Beugung.
+- Folge 26: Youngs Doppelspalt, klassische Interferenz, einzelne Quanten-Detektionen und die Wirkung physikalischer Weginformation auf die Kohärenz.
+
+Detailanalyse: [Folgen 23 bis 26 — Modellkritik, Planck, Wellenfronten und Doppelspalt](2026-12-30-aristoteles-to-stringtheorie-episodes-023-024-025-026.md). Die Forschungsmatrix umfasst nun **20 ausgewertete Playlist-Folgen** (4, 6, 8, 10–26) und **60 Konzept-Tokens**. Vier weitere Quests sind als Entwürfe gespeichert: MODEL_REGIME_COURT, PLANCK_SPECTRUM_LAB, WAVEFRONT_FERMAT_LAB und DOUBLE_SLIT_QUANTUM_LAB.
+
+Wichtige Guardrails: Fermat ist präziser als Stationaritätsprinzip zu beschreiben; klassische Feldamplituden sind nicht dieselbe physikalische Größe wie quantenmechanische Wahrscheinlichkeitsamplituden; Messung bedeutet physikalische Wechselwirkung/Informationskopplung, nicht das erforderliche Bewusstsein eines Beobachters. Das vorhandene scalar LUMINI IR 0.1.0 führt keine Wellenfelder, komplexen Amplituden oder Dekohärenzmodelle aus.
