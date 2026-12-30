@@ -17,6 +17,7 @@ public final class GravityLab51SelfTest {
         testResidualMassLedgerIsExactByConstruction();
         testSixSatellitePairsStartWithZeroNetLinearMomentum();
         testEncounterGuardRespondsToDistanceAndRelativeSpeed();
+        testStepDoublingRejectsAnInaccurateLargeStep();
         testAdaptiveRunStaysFiniteAndTracksInvariants();
         testSnapshotCarriesModelProvenance();
         System.out.println("Gravity Lab 51 / 6 self-tests: " + passed + " passed.");
@@ -84,6 +85,22 @@ public final class GravityLab51SelfTest {
         double c = TimestepAdvisor.suggest(farFast, gravity, 0.1, 1.0);
         check(b < a, "closer pair receives smaller time-step bound");
         check(c < a, "faster encounter receives smaller time-step bound");
+    }
+
+    private static void testStepDoublingRejectsAnInaccurateLargeStep() {
+        GravityState binary = new GravityState(0.0, java.util.Arrays.asList(
+                new MassPoint("left", 1.0, new Vec3(-0.5, 0.0, 0.0),
+                        new Vec3(0.0, -Math.sqrt(0.5), 0.0)),
+                new MassPoint("right", 1.0, new Vec3(0.5, 0.0, 0.0),
+                        new Vec3(0.0, Math.sqrt(0.5), 0.0))));
+        AdaptiveGravityIntegrator.Options strict = new AdaptiveGravityIntegrator.Options(
+                1e-12, 1e-12, 1e-12, 1e-12,
+                1e-9, 0.5, 0.85, 0.2, 2.0, 50);
+        AdaptiveGravityIntegrator.StepResult result = AdaptiveGravityIntegrator.advance(
+                binary, new GravityConfig(1.0, 0.0), 0.5, strict);
+        check(result.rejectedAttempts() > 0, "step doubling rejects an inaccurate large proposal");
+        check(result.acceptedDt() < 0.5, "step doubling retries at a smaller step");
+        check(result.normalizedError() <= 1.0, "accepted adaptive step meets error tolerance");
     }
 
     private static void testAdaptiveRunStaysFiniteAndTracksInvariants() {
