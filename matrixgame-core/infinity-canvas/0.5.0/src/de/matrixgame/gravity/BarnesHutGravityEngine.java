@@ -146,9 +146,7 @@ public final class BarnesHutGravityEngine {
             buckets[child].add(index);
         }
 
-        int nonEmpty = 0;
-        for (List<Integer> bucket : buckets) if (!bucket.isEmpty()) nonEmpty++;
-        if (nonEmpty <= 1 || halfSide <= 1e-15) {
+        if (halfSide <= 1e-15) {
             node.bodyIndices = Collections.unmodifiableList(new ArrayList<Integer>(indices));
             return node;
         }
