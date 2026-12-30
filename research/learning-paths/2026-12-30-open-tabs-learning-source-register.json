@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_date": "2026-12-30",
-  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik.",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen.",
   "sources": [
     {
       "id": "yt.vazs.001",
@@ -418,6 +418,70 @@
       "status": "REFERENCE_PAGE_READ",
       "lang": "en",
       "method": "OpenStax text checked via web search; relativistic momentum and Lorentz factor"
+    },
+    {
+      "id": "yt.vazs.015",
+      "url": "https://www.youtube.com/watch?v=3AjM40SZhWg",
+      "title": "Special Relativity — commentary and conceptual corrections",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 17,002 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.016",
+      "url": "https://www.youtube.com/watch?v=wvvngeHEq2M",
+      "title": "Raumzeitdiagramme und Zwillingsparadoxon",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 22,706 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.017",
+      "url": "https://www.youtube.com/watch?v=RWb_3XLP4mI",
+      "title": "Allgemeine Relativität — Äquivalenzprinzip und Krümmung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 19,692 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.018",
+      "url": "https://www.youtube.com/watch?v=keQUeGEkCtQ",
+      "title": "Tensor, Metrik und Einstein-Feldgleichung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 12,853 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.einsteinonline.equivalence",
+      "url": "https://eo.aei.mpg.de/en/spotlight/equivalence_principle/",
+      "title": "Einstein Online / AEI — The equivalence principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Max Planck Institute for Gravitational Physics; local freely falling frames and tidal effects"
+    },
+    {
+      "id": "ref.iop.gr.tidal",
+      "url": "https://iopscience.iop.org/book/mono/978-0-7503-1478-7/chapter/bk978-0-7503-1478-7ch1",
+      "title": "IOP — General Relativity Essentials",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "IOP textbook chapter; Einstein equation and tidal/geodesic deviation background"
+    },
+    {
+      "id": "ref.cambridge.tong.einstein",
+      "url": "https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html",
+      "title": "David Tong / University of Cambridge — The Einstein Equations",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "University lecture notes; Einstein tensor, stress-energy tensor, cosmological constant"
+    },
+    {
+      "id": "ref.mpg.cosmology.einstein",
+      "url": "https://pure.mpg.de/rest/items/item_3678032_2/component/file_3678033/content#page=10",
+      "title": "Max Planck repository — Einstein equations in cosmology",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Research text; Einstein tensor and metric definitions, energy-momentum source"
     }
   ],
   "access_boundaries": [
