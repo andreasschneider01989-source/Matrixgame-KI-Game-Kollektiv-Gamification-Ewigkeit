@@ -115,3 +115,27 @@ The JSON export writes a read-only matrixgame.world-snapshot.v1 MODEL snapshot f
 
 ResearchSignal: [RS-20261230-012](../../../research/inbox/2026-12-30-gravity-51-geometry-scale-covariance.signal.json). The headless fixed-versus-adaptive parameter sweep covers 16 initial-condition combinations and 80 solver runs, exports a CSV artifact in CI, and records the accuracy/cost trade-off in the [precision audit](GRAVITY_LAB_PRECISION_AUDIT_0_1.md); see Issue #350. Follow-up open-source experiment: [Issue #350 — precision and convergence sweep](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/350).
 
+## Recursive Fractal Module Lab — 12-ary icosahedral hierarchy
+
+The separate headless **Gravity Fractal Module Lab** creates a finite hierarchy of recursively nested icosahedral modules. It is the next numerical step toward testing larger and larger interacting mass distributions without pretending that an infinite number of particles can be computed.
+
+- Each module has 12 child directions at the vertices of a normalized icosahedron.
+- The hierarchy has 12^depth leaves: 1, 12, 144, 1,728, 20,736 at depths 0–4; depth 5 is 248,832 leaves.
+- A seeded contraction factor is sampled per generation and shared among sibling modules. The current disjoint-support guard restricts the factor to below the nearest-neighbour non-overlap bound.
+- Random log-uniform mass multipliers are assigned per radial shell and normalized to the requested total mass. Sharing one multiplier across every leaf in a shell preserves the model's icosahedral symmetry and centre of mass. This is deliberately **not** independent random mass noise at every leaf.
+- The program writes a radial mass-density profile and a field-error table. It compares direct summation, a single total-mass monopole, and a Barnes–Hut-like module traversal for several opening angles.
+- `theta=0` descends to every leaf and is the direct-summation reference. Positive theta values may replace distant modules by their total mass at the module centre of mass.
+
+Run from this directory:
+
+```bash
+mkdir -p build
+javac --release 11 -d build src/de/matrixgame/gravity/*.java
+java -cp build de.matrixgame.gravity.GravityFractalModuleLab build/gravity-fractal
+```
+
+Outputs:
+- `build/gravity-fractal-density.csv` — radial bins with leaf counts, shell mass, shell volume, density and cumulative mass.
+- `build/gravity-fractal-field.csv` — exact-field comparison, relative errors and number of module/leaf interactions.
+
+**Scientific boundary:** this increment validates a static hierarchical mass distribution and its field at external probes. It does not yet integrate the tree approximation into the time-dependent N-body solver. The finite hierarchy is a sequence of models, not an actual infinite system. Its similarity dimension is a construction parameter derived from the chosen contraction factors, not evidence that a physical cloud or the universe has that fractal dimension. See [the extended precision audit](GRAVITY_LAB_PRECISION_AUDIT_0_1.md#10-recursive-icosahedral-module-experiment).
