@@ -12,9 +12,9 @@
       43
     ],
     "note": "Metadaten-Snapshot in YouTube-Playlist-Reihenfolge. Relative Veröffentlichungsangaben sind unverändert übernommen und nicht in erfundene Kalenderdaten umgerechnet. Transcript status marks only successful transcript retrieval in this analysis.",
-    "transcript_retrieved_count": 7,
-    "transcript_not_retrieved_count": 136,
-    "transcript_status_note": "Seven content bodies were retrieved: episodes 1, 2, 3 and 5 via the YouTube transcript capability (German auto-generated ASR with timed segments), and episodes 7, 9 and 58 from a public page scrape where a Transcript section was present (German text, no cue timestamps). Other entries remain NOT_RETRIEVED; this does not establish that captions do not exist."
+    "transcript_retrieved_count": 11,
+    "transcript_not_retrieved_count": 132,
+    "transcript_status_note": "Eleven content bodies were retrieved: episodes 1,2,3,4 and 5 via German auto-generated ASR; episodes 6,7,8,9 and 58 from public page Transcript sections. Episode 4 is timestamped ASR; transcript-character counts for episodes 4,6,8,10 are recorded in the corresponding entries. Other entries remain NOT_RETRIEVED; this does not establish that captions do not exist."
   },
   "curriculum_arcs": [
     {
@@ -141,7 +141,13 @@
       "published_relative": "10 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German auto-generated ASR; timestamped transcript",
+        "method": "vidIQ transcript capability",
+        "timestamps_available": true,
+        "segments": null,
+        "transcript_chars": 29106,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -172,7 +178,13 @@
       "published_relative": "9 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German public page transcript; explicit Transcript section, no cue timestamps",
+        "method": "public_page_scrape",
+        "timestamps_available": false,
+        "segments": null,
+        "transcript_chars": 25363,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -202,7 +214,13 @@
       "published_relative": "9 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German public page transcript; explicit Transcript section, no cue timestamps",
+        "method": "public_page_scrape",
+        "timestamps_available": false,
+        "segments": null,
+        "transcript_chars": 31812,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -232,7 +250,13 @@
       "published_relative": "9 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German public page transcript; explicit Transcript section, no cue timestamps",
+        "method": "public_page_scrape",
+        "timestamps_available": false,
+        "segments": null,
+        "transcript_chars": 31338,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
