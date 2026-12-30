@@ -414,7 +414,7 @@ Do not rewrite the simulation in ACM. Do not compare different physics/AI worklo
 - Add correctness gates before optimization: finite-value checks, mass / momentum / energy ledger where appropriate, deterministic same-seed hashes, exact pair counts, and explicit handling of zero-distance and zero-velocity cases.
 - Request the missing `KreisPunkt` and `MaterieStruktur` class bodies before asserting the actual gravity formula, integration scheme, recursive tree shape or physical invariants.
 
-**Compile status:** not compiled. The pasted class depends on the missing `KreisPunkt` / `MaterieStruktur` sources and an ACM JAR whose exact version has not yet been supplied. No renderer or physics performance figures are claimed for Candidate C.
+**Compile status at initial Candidate C review:** not compiled because `KreisPunkt` / `MaterieStruktur` and an exact ACM dependency had not yet been supplied. Both model classes have since been supplied and are audited in §§11.7–11.8; the ACM JAR/version/license is still missing, so Candidate C still has no complete GUI compile or benchmark.
 
 
 ### 11.6 Historical predecessor / companion source — `Massekugeln` and `KreispunktAlt`
@@ -566,7 +566,7 @@ For the actual root bounds created by `generateMatStrukt(17)`, each axis is ([-1
 - lower: ([-131072,-65536]), width 65,536 (one quarter of the root width);
 - upper: ([-65536,+131072]), width 196,608 (three quarters of the root width).
 
-The same asymmetric rule recurs at every level. For nonnegative bounds beginning at zero, `min + max/2` happens to equal the midpoint, but the actual root bounds are symmetric around zero, so this special case does not apply.
+The error becomes more severe recursively. For example, if a child has the lower interval `[-131072,-65536]`, the next computed split is `-131072 + (-65536)/2 = -163840`, which lies **outside the child's own interval**. The resulting lower subinterval has reversed bounds (`xMin > xMax`), while the other subinterval extends beyond the parent box. For the upper first-level interval `[-65536,131072]`, the computed split is 0 even though its true midpoint is 32,768. For nonnegative intervals beginning at zero, `min + max/2` happens to equal the midpoint, but the actual recursive bounds include negative values, so that special case does not apply.
 
 **Consequence:** leaf centres are not the centres of their boxes, and the purported binary spatial subdivision is strongly biased. Correct midpoint expression is `(min + max) * 0.5`.
 
@@ -579,7 +579,7 @@ The two siblings choose their octants independently:
 - They can choose different octants, in which case they are disjoint along at least one axis.
 - They do not enumerate all eight octants. Most of the parent's potential subregions remain unrepresented.
 
-Thus the pair of children does not guarantee a partition or complete coverage of the parent volume. It is a stochastic binary hierarchy of sampled boxes, not a conventional octree. It also cannot be treated as a Barnes–Hut spatial tree: there are no aggregate centres of mass, far-field acceptance criterion or node-force calculation.
+Thus the pair of children does not guarantee a partition or complete coverage of the parent volume. In addition, the incorrect midpoint may generate invalid or out-of-parent child bounds at deeper levels. It is a stochastic binary hierarchy of sampled boxes, not a conventional octree. It also cannot be treated as a Barnes–Hut spatial tree: there are no aggregate centres of mass, far-field acceptance criterion or node-force calculation.
 
 #### 11.8.4 Mass assignment — expected total versus per-realization conservation
 
