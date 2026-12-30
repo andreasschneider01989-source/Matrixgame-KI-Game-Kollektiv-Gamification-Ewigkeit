@@ -22,3 +22,15 @@
 ## Contributor quest
 
 A public, role-neutral onboarding quest is included. Participation is voluntary; the first milestone is a small reviewed contribution, not permanent enrollment. Public fixtures must be synthetic. No private contact details or personal scenario values belong in this repository.
+
+
+## 30.12.2026 — Adaptive Gravity Lab 0.2
+
+- Added a Swing 3D view to Infinity Canvas 0.5.0 (XY / XZ / YZ projections).
+- Reused the pairwise Newtonian force kernel and optional step-doubling Velocity-Verlet controller.
+- Added a pair encounter guard using dynamical timescale and relative-velocity crossing time.
+- Added the 51-module geometry overlay, three orthogonal satellite planes, mass presets, diagnostics and JSON snapshot export.
+- Added deterministic checks and Java 11 CI.
+- Status: MODEL / exploratory HYPOTHESIS; no empirical proton validation; no claim of an infinitesimal time step or zero energy drift.
+- Full note: GRAVITY_LAB_ADAPTIVE_0_2.md.
+
