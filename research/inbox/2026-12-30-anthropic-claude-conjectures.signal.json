@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-001",
+  "captured_at": "2026-12-30T02:55:00+01:00",
+  "source": {
+    "kind": "article",
+    "url": "https://www.anthropic.com/conjectures",
+    "title": "Introducing Claude Conjectures",
+    "creator_or_publisher": "Anthropic",
+    "published_at": "2026-12-17",
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "en",
+    "notes": "Primärquelle zur Gegenprüfung des im Chat bereitgestellten vollständigen Transkripts des Videos „Anthropic's AI Just Found 270 Secrets In DNA... What Happens Next?“ (Kanal Docua). Die konkrete YouTube-URL war im bereitgestellten Ausschnitt nicht enthalten. Funnel-Zahlen aus dem Video werden deshalb nur im Bericht als SOURCE_REPORT geführt und nicht als unabhängig bestätigte Kennzahlen übernommen."
+  },
+  "topic": {
+    "primary": "KI-gestützte Hypothesenbildung in der Biologie und ihre unabhängige Verifikation",
+    "domain": "biology",
+    "tags": [
+      "Claude Conjectures",
+      "AI for Science",
+      "Multi-Agent Research",
+      "Genomics",
+      "Evidence Provenance",
+      "Scientific Reproducibility",
+      "Constraint Ledger",
+      "Spatial Reasoning",
+      "Open Source"
+    ]
+  },
+  "digest": {
+    "short_summary": "Anthropic veröffentlichte im Dezember 2026 einen offenen Katalog mit mehreren hundert biologischen Conjectures, die mithilfe tausender Claude-Agenten aus öffentlichen Genom- und Proteinstrukturdaten entwickelt und von Menschen verfeinert wurden. Die Einträge sind nicht experimentell bestätigt. Anthropic berichtet über vorläufige Laborbefunde zu vier Vorschlägen. Eine externe Kritik an Conjecture #163 zeigt, wie räumliche und chemische Randbedingungen bei der Zusammenführung plausibler Hinweise verloren gehen können.",
+    "why_it_matters": "Die Recherche bietet einen konkreten Anwendungsfall für die vorhandene Matrixgame Research Inbox, den Knowledge-Node/Evidence-Ansatz und den Collective-Proof-Workflow. Besonders wertvoll ist ein vorgeschlagenes Constraint Ledger, das räumliche, zeitliche, chemische, funktionale und kausale Randbedingungen über alle Agenten- und Zusammenfassungsschritte erhält.",
+    "limitations": [
+      "Das Video wurde über das vom Nutzer bereitgestellte Transkript ausgewertet; die konkrete Video-URL war nicht enthalten.",
+      "Die exakten Funnel-Zahlen und der berichtete Modellvergleich im Video sind in der hier geprüften offiziellen Anthropic-Ankündigung nicht einzeln ausgewiesen.",
+      "Anthropic beschreibt die Katalogeinträge selbst als nicht experimentell bestätigte Conjectures.",
+      "Die vier vorläufigen Laborbefunde stammen aus dem Anthropic-Labor und sind keine unabhängige Bestätigung des gesamten Katalogs.",
+      "Die Kritik an Conjecture #163 ist eine fachliche Einwendung gegen einen konkreten Mechanismus, kein Gegenbeweis für alle Katalogeinträge.",
+      "Das Constraint Ledger ist ein Matrixgame-Designvorschlag und noch kein implementiertes oder validiertes Schema.",
+      "VIA-align ist laut Repository ein nicht aktiv gepflegtes Forschungsartefakt; mgdb ist ein externer Beta-Dienst für Claude und keine bereits verfügbare Matrixgame-Schnittstelle."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Anthropic berichtet, tausende Claude-Agenten auf öffentliche Genom- und Proteinstrukturdaten angesetzt und mehrere hundert ausgewählte Conjectures in einem offenen Katalog veröffentlicht zu haben.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.anthropic.com/conjectures"
+      ],
+      "notes": "Bestätigt ist, dass Anthropic dies öffentlich berichtet; die Aussage ist keine unabhängige Prüfung der wissenschaftlichen Richtigkeit jeder Conjecture."
+    },
+    {
+      "claim": "Anthropic berichtet über vorläufige Laborevidenz zu vier Vorschlägen, darunter FRIDGE, ein korallenassoziiertes DNA-schneidendes Enzym, tierische selbst-splicende Proteine und eine mögliche Funktion des bakteriellen Enzyms EBG.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.anthropic.com/conjectures",
+        "https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1"
+      ],
+      "notes": "Vorläufige Ergebnisse aus dem eigenen Labor und ein Preprint; nicht mit unabhängiger Replikation oder klinischer Anwendung gleichzusetzen."
+    },
+    {
+      "claim": "Eine GPR139-ähnliche Rezeptorfamilie könnte einen großen Anteil der in Hai-Nasenproben gemessenen Geruchsrezeptor-Transkripte erklären.",
+      "status": "HYPOTHESIS",
+      "evidence_refs": [
+        "https://conjectures.claude.com/genome-gazing/22"
+      ],
+      "notes": "Transkriptmengen und Gewebeanreicherung sind Indizien, beweisen aber noch keine Geruchsstoffbindung oder Rezeptorfunktion."
+    },
+    {
+      "claim": "Die Kritik an Conjecture #163 argumentiert, dass die vorgeschlagene YgiC/YgiB-Modifikation räumliche und katalytische Randbedingungen unzureichend erklärt.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://rethinking-conjecture-163.github.io/"
+      ],
+      "notes": "Kritik eines konkreten Eintrags durch die Autoren; kein pauschaler Gegenbeweis für Claude Conjectures."
+    },
+    {
+      "claim": "VIA-align wurde als Apache-2.0-lizenziertes Werkzeug zum Suchen und Ausrichten ähnlicher Proteinstrukturen veröffentlicht.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://github.com/anthropics/via-align"
+      ],
+      "notes": "Das Repository bezeichnet sich als Forschungsartefakt, nicht aktiv gepflegt und nicht offen für Beiträge; vor Nutzung Sicherheits- und Eingabegrenzen beachten."
+    },
+    {
+      "claim": "Ein explizites Constraint Ledger könnte verhindern, dass räumliche, zeitliche, chemische und funktionale Einschränkungen beim Zusammenführen von Evidenz verloren gehen.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://rethinking-conjecture-163.github.io/"
+      ],
+      "notes": "Abgeleiteter Matrixgame-Entwurf; Wirkung muss an Beispielen und reproduzierbaren Prüfungen evaluiert werden."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "docs/RESEARCH_INBOX_AND_QUEST_ROUTER.md",
+      "reason": "Dient als konkreter ResearchSignal-Fall mit Claim-Status, Quellenkritik und begründetem Routing."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "docs/KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md",
+      "reason": "Zeigt, warum Behauptungen, Evidenz, Annahmen, Einschränkungen und Teststatus getrennt gespeichert werden müssen."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "GitHub Issue #9 — Collective Proof and Verification Workflow",
+      "reason": "Liefert einen realen Gegencheck-Fall für Rollen, Gegenargumente, Randbedingungen und unabhängige Reproduktion."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "GitHub Issue #273 — Research Signals → Evidence-aware Quest Router",
+      "reason": "Erfüllt den Intake- und Routing-Anwendungsfall ohne ein neues Projekt zu starten."
+    },
+    {
+      "relation": "INSPIRES",
+      "target_ref": "https://github.com/anthropics/via-align",
+      "reason": "Optionaler externer Open-Source-Forschungsbaustein für Proteinstrukturvergleiche; keine Kernabhängigkeit."
+    },
+    {
+      "relation": "ANALOGY_ONLY",
+      "target_ref": "LUMINI / Causal State Engine / Infinity Canvas",
+      "reason": "Typisierte Zustände, Prozesse und Randbedingungen lassen sich strukturell vergleichen; biologische Mechanismen werden dadurch nicht mit KI- oder Spielmechanismen gleichgesetzt."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Wertvolle Ergänzung des bestehenden Kollektiv-Proof- und Research-Router-Arbeitsstrangs. Erst einen kleinen, prüfbaren Constraint-Ledger-Fall ausarbeiten; keine neue Plattform und keine Unterbrechung der aktuellen P0/P1-Reihenfolge.",
+    "target_quest": "GitHub Issue #9 — Collective Proof and Verification Workflow",
+    "next_action": "REQUEST_HUMAN_REVIEW",
+    "creates_new_project": false
+  }
+}
