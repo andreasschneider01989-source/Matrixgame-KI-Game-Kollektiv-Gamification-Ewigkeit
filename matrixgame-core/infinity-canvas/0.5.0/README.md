@@ -169,3 +169,16 @@ It evaluates normalized hydrogenic radial functions and real spherical harmonics
 The hydrogenic radial functions are based on the [DePrince Lab hydrogen-atom tutorial](https://www.chem.fsu.edu/~deprince/tutorials/jupyter_notebooks/hydrogen/hydrogen.html); constants use [NIST CODATA 2022](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958143).
 
 The complete deterministic orbital checks are part of `GravityLab51SelfTest`. Latest five-shape d-grid audit: 7,187 checks passed in [Gravity Lab CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921) and [repository-wide Matrixgame CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986892). Detailed capture fractions, second moments, and error boundaries are recorded in `GRAVITY_LAB_PRECISION_AUDIT_0_1.md`, section 10.13.
+
+
+## Scalar Gaussian CUBE electron-density input (experimental)
+
+`de.matrixgame.gravity.GaussianCubeElectronDensitySource` imports a deliberately limited scalar CUBE subset for total electron number density. It converts each integrated grid contribution to an expected electron-mass source point, then exposes integrated electron count, mass, centre of mass, second spatial moments and atom metadata.
+
+The caller must explicitly supply the length unit (Bohr / Ångström / metre) and volumetric density unit (electrons per Bohr³ / Å³ / m³). CUBE axis-count signs are not used to guess units; mixed signs are accepted. Non-orthogonal grid vectors are supported through their determinant. Scalar grid values use z-fastest ordering and 3D tensor-product trapezoid integration. An expected electron count and tolerance can be supplied.
+
+The current scope rejects multi-orbital / multi-channel datasets, negative difference densities, potentials and wavefunction amplitudes. It applies a 2,000,000-point safety limit and checks grid-count overflow. Importing a density does not validate its quantum-chemistry provenance; preserve source program, method, basis, charge/spin, geometry, density type, units and expected electron population.
+
+References: [Gaussian CUBE / cubegen](https://gaussian.com/cubegen/) and [OVITO Gaussian Cube reader](https://www.ovito.org/docs/current/reference/file_formats/input/gaussian_cube.html).
+
+Synthetic parser tests cover Bohr and sheared Ångström grids, mixed axis-count signs, integrated electron count, electron-mass conversion, centre of mass, cell volume, grid ordering and rejection of unsupported/corrupted input. The first implementation passed **7,202 Gravity Lab checks** in [dedicated CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127319) and [repository-wide Matrixgame CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127311). Detailed scope and validation are in `GRAVITY_LAB_PRECISION_AUDIT_0_1.md`, section 10.14.
