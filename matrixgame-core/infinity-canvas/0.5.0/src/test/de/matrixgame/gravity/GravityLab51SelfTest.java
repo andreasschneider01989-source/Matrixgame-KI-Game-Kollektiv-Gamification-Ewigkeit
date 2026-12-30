@@ -23,6 +23,7 @@ public final class GravityLab51SelfTest {
         testMutualBarnesHutConservesInstantaneousMomentumAndTorque();
         testMutualBarnesHutMultiSeedAccuracyAndCost();
         testMutualBarnesHutLongerConservationRun();
+        testGravityEnginesWallClockProbe();
         testDynamicBarnesHutMultiSeedSweep();
         testDynamicBarnesHutCloseEncounterSoftening();
         testIcosahedralFarFieldImprovesOnCubic51Set();
@@ -641,6 +642,55 @@ public final class GravityLab51SelfTest {
                 "mutual tree longer-run linear momentum remains conserved to numerical tolerance");
         check(Double.isFinite(energyDrift) && energyDrift < 1e-3,
                 "mutual tree longer-run normalized energy drift remains below 0.1 percent");
+    }
+
+    private static void testGravityEnginesWallClockProbe() {
+        GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                42L, 3, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+        List<MassPoint> bodies = model.leaves();
+        GravityConfig gravity = new GravityConfig(1.0, 0.01);
+        double theta = 0.50;
+
+        // Warm up all three code paths before collecting diagnostic timings.
+        for (int i = 0; i < 5; i++) {
+            GravityEngine.accelerations(bodies, gravity);
+            BarnesHutGravityEngine.accelerations(bodies, gravity, theta);
+            MutualBarnesHutGravityEngine.accelerations(bodies, gravity, theta);
+        }
+
+        int repeats = 9;
+        long[] directTimes = new long[repeats];
+        long[] targetLocalTimes = new long[repeats];
+        long[] mutualTimes = new long[repeats];
+        for (int i = 0; i < repeats; i++) {
+            long start = System.nanoTime();
+            GravityEngine.accelerations(bodies, gravity);
+            directTimes[i] = System.nanoTime() - start;
+
+            start = System.nanoTime();
+            BarnesHutGravityEngine.accelerations(bodies, gravity, theta);
+            targetLocalTimes[i] = System.nanoTime() - start;
+
+            start = System.nanoTime();
+            MutualBarnesHutGravityEngine.accelerations(bodies, gravity, theta);
+            mutualTimes[i] = System.nanoTime() - start;
+        }
+        java.util.Arrays.sort(directTimes);
+        java.util.Arrays.sort(targetLocalTimes);
+        java.util.Arrays.sort(mutualTimes);
+        long directMedian = directTimes[repeats / 2];
+        long targetLocalMedian = targetLocalTimes[repeats / 2];
+        long mutualMedian = mutualTimes[repeats / 2];
+        System.out.printf(java.util.Locale.ROOT,
+                "Gravity wall-clock probe (CI dependent): N=%d theta=%.2f repeats=%d "
+                        + "directMedianMs=%.4f targetLocalMedianMs=%.4f mutualMedianMs=%.4f "
+                        + "targetLocal/direct=%.4f mutual/direct=%.4f%n",
+                bodies.size(), theta, repeats,
+                directMedian / 1e6, targetLocalMedian / 1e6, mutualMedian / 1e6,
+                (double) targetLocalMedian / directMedian,
+                (double) mutualMedian / directMedian);
+        check(directMedian > 0L && targetLocalMedian > 0L && mutualMedian > 0L,
+                "gravity wall-clock diagnostic produces positive median durations");
     }
 
     private static void testIcosahedralFarFieldImprovesOnCubic51Set() {
