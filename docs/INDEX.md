@@ -49,6 +49,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Von Aristoteles zur Stringtheorie — Matrixgame-Lern- und Forschungsbrücke (30.12.2026)](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-learning-path.md) — kuratierte Auswertung der ersten vier tatsächlich abgerufenen Transkripte, vollständiger 143-Video-Playlist-Index, Näherungs-/Herleitungsstruktur, Proof-to-Simulation-Anschlüsse und Serious-Game-Quests.
 - [Playlist-Metadaten 143 Folgen und Transkriptstatus](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-playlist.json) — maschinenlesbare YouTube-Reihenfolge, Video-IDs, Laufzeiten, relative Veröffentlichungsangaben und tatsächlich geprüfter Transkriptstatus.
 
+- [Matrixgame Cross-Domain Learning Blueprint (30.12.2026)](../research/learning-paths/2026-12-30-matrixgame-cross-domain-integration-blueprint.md) — kuratierte Quellen- und Lernbrücken: Boolesche Logik → Spielaktionen, Newton/Potential → stationäre Wirkung, Bezugssysteme, KI-Generalisation, Lerntransfer und Fusionsbilanz.
+- [Open-tab learning source register](../research/learning-paths/2026-12-30-open-tabs-learning-source-register.json) — URLs, tatsächlich abgerufene Textarten und Grenzen des Quellenzugriffs.
+- [Cross-domain ResearchSignal RS-20261230-003](../research/inbox/2026-12-30-cross-domain-learning.signal.json) — neun quellen- und statusgetrennte Aussagen mit acht Verknüpfungen zu bestehenden Matrixgame-Arbeiten.
+
 ## Forschung und konkrete Artefakte
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
