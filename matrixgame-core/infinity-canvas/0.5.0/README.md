@@ -200,3 +200,8 @@ Run `java -cp build de.matrixgame.gravity.GravityGeometryCandidateAudit` after c
 The validated CI result shows a scale-dependent trade-off: the 51-point set has the lowest RMS exterior-field error at r/R = 1.5, 2 and 3; the 12-point icosahedral shell has the lowest RMS error at r/R = 5. All candidates pass second-moment isotropy in this equal-weight construction, but their fourth moments and field errors differ. This is a geometric MODEL comparison, not evidence for atomic or nuclear point arrangements.
 
 Java 11 checks: **7,293 passed** in [Gravity Lab CI #52734721424](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424) and [repository-wide CI #52734721375](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721375). Detailed tables and error definitions are in [precision audit section 10.16](GRAVITY_LAB_PRECISION_AUDIT_0_1.md#1016-common-objective-comparison-of-6--8--12--27--51-point-geometries).
+
+
+### Real Fe density source route (scouted)
+
+A source route is documented in `research/physics/2026-12-30-iron-density-source-scout.md`. AtomDB provides atomic radial density baselines and its UHF/aug-cc-pVDZ workflow uses PySCF; because it spherical-averages the density, it does not preserve oriented 3D d-orbital lobes. PySCF's CUBE writer can export a full volumetric density from the SCF density matrix. A separate spin-polarized bulk-Fe path is documented by Questaal, while FHI-aims documents `total_density` CUBE export. **No real Fe grid has yet been imported**: charge/spin, method, basis, convergence, units, electron count and finite-grid tails must be validated first.
