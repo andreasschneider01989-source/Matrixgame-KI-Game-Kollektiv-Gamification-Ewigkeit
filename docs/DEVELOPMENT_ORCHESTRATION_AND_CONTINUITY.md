@@ -226,3 +226,14 @@ For each later session append:
 - New quest proposals remain backlog/design only: FRAME_CHECK_COURT, MINKOWSKI_WORLDLINE_LAB, EQUIVALENCE_ELEVATOR, METRIC_TENSOR_WORKSHOP.
 - Critical scientific guardrails: local equivalence only; tidal effects remain; (G_{\mu\nu}) is the Einstein tensor, (G_N) Newton's constant; metric (g_{\mu\nu}) defines intervals; Einstein field equation is a nonlinear PDE system.
 - No new GR runtime, tensor engine or gravity solver. Keep Issue #22/#269/#271 and current P0/P1 priority/dependency contracts authoritative.
+
+
+### 2026-12-30 — Transcript tranche 19/20/21/22: Schwarzschild tests and geodesics
+
+- Extended playlist coverage from 19 to 23 retrieved transcript texts out of 143; 120 remain NOT_RETRIEVED.
+- Added episode report for gravitational clock rates/Schwarzschild radius; Schwarzschild metric and horizon chart; gravitational redshift/Pound-Rebka versus Shapiro delay; and geodesic proper-time extremum.
+- Extended matrix to 16 analyzed episodes (4,6,8,10–22) and 46 reusable tokens with four additional quest tests.
+- Added ResearchSignal RS-20261230-007 and seven independent references (Cambridge Schwarzschild, Cambridge infalling observer, Stanford redshift, Harvard Pound-Rebka, APS Shapiro paper, MIT geodesics, David Tong proper-time functional).
+- New quest designs remain backlog only: GR_CLOCK_NETWORK, SCHWARZSCHILD_GEOMETRY_LAB, GRAVITY_SIGNAL_OBSERVATORY and GEODESIC_PATH_COURT.
+- Scientific guardrails: static Schwarzschild clock formula only for static observers outside horizon; infaller proper time finite; Schwarzschild-coordinate singularity is not curvature singularity; Pound-Rebka frequency and Shapiro time delay are distinct; geodesic proper-time maximum is local, not universally global.
+- No new GR runtime, metric engine or solver. Follow Issue #22/#269/#271 and current P0/P1 contracts.
