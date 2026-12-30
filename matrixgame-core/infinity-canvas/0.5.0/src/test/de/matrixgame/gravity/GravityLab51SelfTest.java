@@ -17,6 +17,7 @@ public final class GravityLab51SelfTest {
         testIcosahedralShellHasFourthOrderIsotropy();
         testRecursiveModuleCountsAndRandomMassLedger();
         testModuleTreeForceConvergesToDirectSummation();
+        testDynamicBarnesHutMatchesDirectAndReducesWork();
         testIcosahedralFarFieldImprovesOnCubic51Set();
         testNewtonianSimilarityScalingIsCovariant();
         testEnergyNormalizationIsWellConditionedNearZeroTotalEnergy();
@@ -180,6 +181,59 @@ public final class GravityLab51SelfTest {
                 "module aggregation reduces source evaluations");
         check(GravityFractalModuleLab.relativeFieldError(compressed.acceleration(), exact) < 2e-4,
                 "far-field module approximation remains within the tested error budget");
+    }
+
+
+    private static void testDynamicBarnesHutMatchesDirectAndReducesWork() {
+        GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                42L, 3, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+        List<MassPoint> bodies = model.leaves();
+        GravityConfig gravity = new GravityConfig(1.0, 0.005);
+        Vec3[] direct = GravityEngine.accelerations(bodies, gravity);
+        BarnesHutGravityEngine.AccelerationResult exactTree =
+                BarnesHutGravityEngine.accelerations(bodies, gravity, 0.0);
+        Vec3[] exactTreeValues = exactTree.accelerations();
+        for (int i = 0; i < direct.length; i++) {
+            nearVectorRelative(exactTreeValues[i], direct[i], 2e-12,
+                    "dynamic tree theta=0 acceleration equals direct force");
+        }
+        check(exactTree.directInteractions() == (long) bodies.size() * (bodies.size() - 1),
+                "theta=0 dynamic tree evaluates every ordered source-target pair");
+
+        BarnesHutGravityEngine.AccelerationResult approximate =
+                BarnesHutGravityEngine.accelerations(bodies, gravity, 0.50);
+        Vec3[] approximateValues = approximate.accelerations();
+        double maximumRelativeError = 0.0;
+        for (int i = 0; i < direct.length; i++) {
+            double denominator = Math.max(1e-12, direct[i].norm());
+            maximumRelativeError = Math.max(maximumRelativeError,
+                    approximateValues[i].subtract(direct[i]).norm() / denominator);
+        }
+        check(approximate.acceptedModules() > 0,
+                "dynamic Barnes-Hut accepts distant modules for at least some targets");
+        check(approximate.sourceEvaluations() < approximate.directPairEvaluationBudget(),
+                "dynamic Barnes-Hut reduces source evaluations against direct summation");
+        check(maximumRelativeError < 0.05,
+                "dynamic Barnes-Hut maximum acceleration error stays below 5 percent at theta=0.50");
+
+        GravityState initial = new GravityState(0.0, bodies);
+        double dt = 1e-5;
+        GravityState directNext = GravityEngine.step(initial, gravity, dt);
+        BarnesHutGravityEngine.StepResult treeNext =
+                BarnesHutGravityEngine.step(initial, gravity, dt, 0.0);
+        check(treeNext.state().bodies().size() == directNext.bodies().size(),
+                "dynamic tree Verlet preserves the body count");
+        for (int i = 0; i < directNext.bodies().size(); i++) {
+            nearVectorRelative(treeNext.state().bodies().get(i).position(),
+                    directNext.bodies().get(i).position(), 2e-12,
+                    "dynamic tree theta=0 Verlet position equals direct");
+            nearVectorRelative(treeNext.state().bodies().get(i).velocity(),
+                    directNext.bodies().get(i).velocity(), 2e-12,
+                    "dynamic tree theta=0 Verlet velocity equals direct");
+        }
+        check(treeNext.totalSourceEvaluations()
+                        == 2L * bodies.size() * (bodies.size() - 1),
+                "two-force-evaluation Verlet step records its exact direct work budget");
     }
 
     private static void testIcosahedralFarFieldImprovesOnCubic51Set() {
