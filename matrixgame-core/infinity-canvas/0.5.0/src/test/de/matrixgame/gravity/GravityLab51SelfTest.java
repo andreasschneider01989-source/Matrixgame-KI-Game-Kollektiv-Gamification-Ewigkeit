@@ -15,6 +15,7 @@ public final class GravityLab51SelfTest {
         testSecondMomentIsIsotropic();
         testFourthMomentRecordsCubicAnisotropy();
         testNewtonianSimilarityScalingIsCovariant();
+        testEnergyNormalizationIsWellConditionedNearZeroTotalEnergy();
         testEqualVolumeSphereRadius();
         testResidualMassLedgerIsExactByConstruction();
         testSixSatellitePairsStartWithZeroNetLinearMomentum();
@@ -125,6 +126,23 @@ public final class GravityLab51SelfTest {
                     + " exceeds " + tolerance + "; actual=" + actual + ", expected=" + expected);
         }
         passed++;
+    }
+
+    private static void testEnergyNormalizationIsWellConditionedNearZeroTotalEnergy() {
+        GravityConfig gravity = new GravityConfig(1.0, 0.0);
+        GravityState initial = new GravityState(0.0, java.util.Arrays.asList(
+                new MassPoint("left", 1.0, new Vec3(-0.5, 0.0, 0.0),
+                        new Vec3(0.0, -1.0, 0.0)),
+                new MassPoint("right", 1.0, new Vec3(0.5, 0.0, 0.0),
+                        new Vec3(0.0, 1.0, 0.0))));
+        GravityDiagnostics.Summary before = GravityDiagnostics.measure(initial, gravity);
+        near(before.totalEnergy(), 0.0, 1e-14, "near-zero initial total energy");
+        GravityState afterState = GravityEngine.step(initial, gravity, 0.001);
+        GravityDiagnostics.Summary after = GravityDiagnostics.measure(afterState, gravity);
+        double scaledChange = GravityLab51ParameterSweep.normalizedEnergyChange(before, after);
+        check(Double.isFinite(scaledChange), "scaled energy diagnostic remains finite near E0=0");
+        check(Math.abs(scaledChange) < 1e-5,
+                "energy change is normalized by |K0|+|U0| instead of near-zero |E0|");
     }
 
     private static void testEqualVolumeSphereRadius() {
