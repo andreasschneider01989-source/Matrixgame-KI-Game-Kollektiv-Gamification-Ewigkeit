@@ -470,3 +470,6 @@ Current Matrixgame sources and work:
 **First vertical slice:** reproduce a responsive version of the old control panel over the current read-only Gravity Lab Canvas, connected to a seeded scenario selector and inspector. No physics engine fork is required.
 
 **Non-goals:** no claim of quantum gravity, no new gravitational law, no claim that the old stochastic pair process is Newtonian all-pairs dynamics, no uncontrolled merge, and no new solver before #269 is resolved.
+
+
+**Implementation backlog:** [Issue #353 — Recover the legacy control panel and scenario presets](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/353). This stays BACKLOG until the existing Gravity Lab consolidation gate #269 is resolved.
