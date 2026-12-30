@@ -111,3 +111,28 @@ Der Paketworkflow läuft unter `.github/workflows/grid-tactics-package.yml`; er 
 ## 9. Sicherheits- und Datenschutzgrenzen
 
 Der Prototyp bleibt lokal, hat keine Online-Synchronisierung und lädt keine Spiel- oder Profildaten hoch. Benchmark-Partien verwenden synthetische Standardstellungen. Das bleibt ein lokales Forschungs-/Spielmodul, kein Multiplayer- oder Turnierserver.
+
+
+## 10. Version 0.4 — Zugübergabe, Wiederholung, freie Einheitendarstellung und Erhaltung
+
+v0.4 setzt die Demo-Aufstellung standardmäßig auf eine Einzelaktion je Teamaktivierung. Damit erfolgt nach einem menschlichen Zug der erwartete Seitenwechsel; der Editor stößt anschließend die eingestellte KI an. Flexible Units bleiben als explizite Option erhalten: Bei einer Unit mit MOVE_AND_ATTACK kann dieselbe Unit innerhalb einer Aktivierung noch die zweite Teilaktion nutzen. Der Status weist diesen Zwischenzustand aus und die Aktivierung kann sichtbar übergeben werden. Auch nach Undo wird geprüft, ob die wiederhergestellte Seite von der KI gesteuert wird, und die Suche wird erneut gestartet.
+
+Die Menüleiste bietet getrennte Einstellungen für Blau und Rot: Controller Mensch/KI, Evaluierungsprofil, maximale Suchtiefe und Zeitbudget pro Zug. Die bisherigen Benchmark-Parameter bleiben unabhängig davon experimentell konfigurierbar.
+
+Eine Stellung wird nach der dritten Wiederkehr als Remis behandelt. Der Repetition-Key ignoriert die absolute Ply-Zahl, enthält aber Board-/Unit-Daten, aktive Farbe, aktive Unit, Teilaktionsverbrauch und Terrain. Damit zählen nur vollständige regelrelevante Zustände als Wiederholung; ein Zwischenzustand einer flexiblen Unit wird nicht mit einer normalen Zugstellung verwechselt.
+
+Der Unit-Editor unterstützt freie Typnamen, einen eigenen Buchstaben/eine Ziffer und eine individuelle Darstellungsfarbe je Unit. Ein freier Buchstabe und eine Farbe sind noch keine neue Teamidentität: die Engine und die Minimax-Suche sind weiterhin ausdrücklich auf zwei Teams ausgelegt.
+
+### Erhaltungs-Ledger (experimentell)
+
+GridTacticsPhysics protokolliert ein dimensionsloses Modell: eine lebende Unit zählt als ein abstraktes Massenquantum; bei K.O. wird das Quantum in den Wrackbestand umgebucht. Aktuelle HP zählen als gespeicherte Gesundheitsenergie; durch Schaden verlorene HP werden als freigesetzte Energie verbucht. Damit werden die Bilanzreste für Masse und Energie prüfbar auf null gehalten.
+
+Dies ist ein **Buchhaltungs-/Erhaltungsmodell für den Prototyp**, keine physikalisch vollständige Dynamik und keine SI-kalibrierte Simulation. Impuls, Geschwindigkeit, Arbeit, kinetische/potentielle Energie, Wärmeübertragung und wechselwirkende Körper fehlen weiterhin. Die nächste Physik-Iteration sollte Zustandsvariablen und Übergangsgesetze explizit definieren, statt lediglich Erhaltungssummen in der Oberfläche anzuzeigen.
+
+### v0.4 Regressionen
+
+GridTacticsV04SelfCheck prüft den unmittelbaren Mensch-zu-KI-Wechsel im Demo-Modus, legales KI-Reply, Dreifachwiederholung, freie Symbole/Farben und Massen-/Energiebuchung bei K.O. Die Desktop-Pipeline kompiliert diese Tests gegen das fertige JAR und führt sie headless aus.
+
+### Architekturgrenzen / nächste große Erweiterung
+
+Mehr als zwei Teams erfordert eine verallgemeinerte Spielerzahl, eine konfigurierbare Zugreihenfolge, Team-spezifische Sieg- und Remisbedingungen, Team-Utilities für Minimax/Max-n oder Paranoid Search sowie Mehrteam-Benchmarks. Die v0.4-Einzelfarbe bleibt daher rein visuell. Ein nächster Evolution-/Physik-Prototyp kann auf dem unveränderlichen Zustandsmodell und dem Erhaltungs-Ledger aufbauen, sollte aber zuerst Einheitenmasse, Energiequellen/-speicher, Bewegungszustände und Systemgrenzen explizit modellieren.

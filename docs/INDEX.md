@@ -67,3 +67,6 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 - [GRID-TACTICS-002](learning-quests/GRID-TACTICS-002.md) — Evaluierungsprofile, KI-gegen-KI und farbgetauschte Vergleiche.
 - [GRID-TACTICS-003](learning-quests/GRID-TACTICS-003.md) — Round-Robin-Turnier über mehrere Seeds und Suchkonfigurationen.
+
+- [Grid Tactics AI Lab v0.4](GRID_TACTICS_AND_MINIMAX_V0_1.md) — ausführbarer Zwei-Team-Editor mit Mensch/KI-Menüs pro Farbe, Wiederholungsremis, freien Einheitensymbolen/-farben und dimensionslosem Erhaltungs-Ledger.
+- [GRID-TACTICS-004](learning-quests/GRID-TACTICS-004.md) — freiwillige Testquest für Zugübergabe, Konfiguration, freie Unit-Identität und Erhaltungsbilanzen.

@@ -42,20 +42,39 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
 
     public record UnitSpec(String archetype, int maxHealth, int damage,
                            int moveRange, int attackRange, boolean king,
-                           ActionEconomy actionEconomy) {
+                           ActionEconomy actionEconomy, char symbol, int displayColorRgb) {
         public UnitSpec(String archetype, int maxHealth, int damage, int moveRange,
                         int attackRange, boolean king) {
-            this(archetype, maxHealth, damage, moveRange, attackRange, king, ActionEconomy.SINGLE_ACTION);
+            this(archetype, maxHealth, damage, moveRange, attackRange, king,
+                    ActionEconomy.SINGLE_ACTION, defaultSymbol(archetype, king), -1);
+        }
+        public UnitSpec(String archetype, int maxHealth, int damage, int moveRange,
+                        int attackRange, boolean king, ActionEconomy actionEconomy) {
+            this(archetype, maxHealth, damage, moveRange, attackRange, king,
+                    actionEconomy, defaultSymbol(archetype, king), -1);
+        }
+        public UnitSpec(String archetype, int maxHealth, int damage, int moveRange,
+                        int attackRange, boolean king, ActionEconomy actionEconomy, char symbol) {
+            this(archetype, maxHealth, damage, moveRange, attackRange, king,
+                    actionEconomy, symbol, -1);
         }
         public UnitSpec {
             if (archetype == null || archetype.isBlank()) throw new IllegalArgumentException("Archetype is required.");
             archetype = archetype.trim();
             Objects.requireNonNull(actionEconomy, "actionEconomy");
+            symbol = Character.toUpperCase(symbol);
+            if (!Character.isLetterOrDigit(symbol)) throw new IllegalArgumentException("Unit symbol must be one letter or digit.");
+            if (displayColorRgb < -1 || displayColorRgb > 0xFFFFFF) throw new IllegalArgumentException("Invalid unit display color.");
             if (maxHealth < 1 || maxHealth > 999 || damage < 0 || damage > 999
                     || moveRange < 0 || moveRange > 10 || attackRange < 0 || attackRange > 10) {
                 throw new IllegalArgumentException("Invalid unit stats.");
             }
             if (king && maxHealth < 2) throw new IllegalArgumentException("A king needs at least 2 HP.");
+        }
+        private static char defaultSymbol(String archetype, boolean king) {
+            if (king) return 'K';
+            if (archetype == null || archetype.isBlank()) return 'U';
+            return Character.toUpperCase(archetype.trim().charAt(0));
         }
     }
 
@@ -99,9 +118,11 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         private final String activeUnitId;
         private final int currentPlayer;
         private final int ply;
+        private final Map<String, Integer> repetitionCounts;
 
         private State(BoardRules rules, List<Unit> units, Set<Position> blocked,
-                      Map<String, ActionUsage> usage, String activeUnitId, int currentPlayer, int ply) {
+                      Map<String, ActionUsage> usage, String activeUnitId, int currentPlayer, int ply,
+                      Map<String, Integer> repetitionCounts) {
             this.rules = Objects.requireNonNull(rules, "rules");
             if (currentPlayer != 0 && currentPlayer != 1) throw new IllegalArgumentException("Invalid current player.");
             if (ply < 0) throw new IllegalArgumentException("Ply must be non-negative.");
@@ -135,6 +156,13 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
             this.activeUnitId = activeUnitId;
             this.currentPlayer = currentPlayer;
             this.ply = ply;
+            HashMap<String, Integer> repetitions = new HashMap<>();
+            for (Map.Entry<String, Integer> entry : Objects.requireNonNull(repetitionCounts, "repetitionCounts").entrySet()) {
+                if (entry.getKey() != null && entry.getValue() != null && entry.getValue() > 0) {
+                    repetitions.put(entry.getKey(), entry.getValue());
+                }
+            }
+            this.repetitionCounts = Map.copyOf(repetitions);
         }
         public BoardRules rules() { return rules; }
         public List<Unit> units() { return units; }
@@ -144,6 +172,10 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         public String activeUnitId() { return activeUnitId; }
         public int currentPlayer() { return currentPlayer; }
         public int ply() { return ply; }
+        public Map<String, Integer> repetitionCounts() { return repetitionCounts; }
+        public int repetitionCount() {
+            return repetitionCounts.getOrDefault(new GridTacticsGame().positionKey(this), 0);
+        }
         public Unit unit(String id) {
             for (Unit unit : units) if (unit.id().equals(id)) return unit;
             return null;
@@ -185,7 +217,30 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         public static Action pass() { return new Action(ActionType.PASS, null, null, null); }
     }
 
-    public State emptyState(BoardRules rules) { return new State(rules, List.of(), Set.of(), Map.of(), null, 0, 0); }
+    public State emptyState(BoardRules rules) {
+        return resetRepetitionHistory(new State(rules, List.of(), Set.of(), Map.of(), null, 0, 0, Map.of()));
+    }
+
+    /** Starts a fresh repetition history after a position has been assembled in the editor. */
+    public State resetRepetitionHistory(State state) {
+        Objects.requireNonNull(state, "state");
+        Map<String, Integer> repetitions = Map.of(positionKey(state), 1);
+        return new State(state.rules, state.units, state.blocked, state.usage,
+                state.activeUnitId, state.currentPlayer, state.ply, repetitions);
+    }
+
+    private String positionKey(State state) {
+        // stateKey intentionally excludes absolute ply: repetition depends on the full
+        // rule-relevant board and turn state, not how many actions have elapsed.
+        return stateKey(state);
+    }
+
+    private State recordPosition(State state) {
+        HashMap<String, Integer> repetitions = new HashMap<>(state.repetitionCounts);
+        repetitions.merge(positionKey(state), 1, Integer::sum);
+        return new State(state.rules, state.units, state.blocked, state.usage,
+                state.activeUnitId, state.currentPlayer, state.ply, repetitions);
+    }
 
     public State newGame(BoardRules rules) {
         Objects.requireNonNull(rules, "rules");
@@ -193,17 +248,19 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         ArrayList<Unit> units = new ArrayList<>();
         units.add(unit("A-KING", 0, 1, mid, new UnitSpec("König", 18, 4, 1, 1, true)));
         units.add(unit("A-INF", 0, 2, Math.max(1, mid - 1), new UnitSpec("Infanterie", 12, 5, 2, 1, false)));
+        // The demo uses one action per activation so a human-vs-AI handoff is immediate and obvious.
+        // Flexible move+attack remains available as an explicit unit-editor rule.
         units.add(unit("A-ARC", 0, 2, Math.min(rules.height() - 2, mid + 1),
-                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false, ActionEconomy.MOVE_AND_ATTACK)));
+                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false)));
         units.add(unit("A-SCT", 0, 1, Math.max(1, mid - 2),
-                new UnitSpec("Späher", 7, 3, 3, 1, false, ActionEconomy.MOVE_AND_ATTACK)));
+                new UnitSpec("Späher", 7, 3, 3, 1, false)));
         units.add(unit("B-KING", 1, rules.width() - 2, mid, new UnitSpec("König", 18, 4, 1, 1, true)));
         units.add(unit("B-INF", 1, rules.width() - 3, Math.min(rules.height() - 2, mid + 1), new UnitSpec("Infanterie", 12, 5, 2, 1, false)));
         units.add(unit("B-ARC", 1, rules.width() - 3, Math.max(1, mid - 1),
-                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false, ActionEconomy.MOVE_AND_ATTACK)));
+                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false)));
         units.add(unit("B-SCT", 1, rules.width() - 2, Math.min(rules.height() - 2, mid + 2),
-                new UnitSpec("Späher", 7, 3, 3, 1, false, ActionEconomy.MOVE_AND_ATTACK)));
-        return new State(rules, units, Set.of(), Map.of(), null, 0, 0);
+                new UnitSpec("Späher", 7, 3, 3, 1, false)));
+        return resetRepetitionHistory(new State(rules, units, Set.of(), Map.of(), null, 0, 0, Map.of()));
     }
 
     private static Unit unit(String id, int team, int x, int y, UnitSpec spec) {
@@ -272,7 +329,8 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
     private static State copy(State state, List<Unit> units, Set<Position> blocked,
                               Map<String, ActionUsage> usage, String activeUnitId,
                               int currentPlayer, int ply) {
-        return new State(state.rules, units, blocked, usage, activeUnitId, currentPlayer, ply);
+        return new State(state.rules, units, blocked, usage, activeUnitId, currentPlayer, ply,
+                state.repetitionCounts);
     }
 
     @Override public int playerCount() { return 2; }
@@ -367,8 +425,8 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         }
         int nextPly = state.ply() + 1;
         if (action.type() == ActionType.END_TURN || action.type() == ActionType.PASS) {
-            return copy(state, state.units, state.blocked, Map.of(), null,
-                    1 - state.currentPlayer, nextPly);
+            return recordPosition(copy(state, state.units, state.blocked, Map.of(), null,
+                    1 - state.currentPlayer, nextPly));
         }
 
         ArrayList<Unit> units = new ArrayList<>(state.units);
@@ -398,8 +456,8 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         }
         // A single-action activation, or a flexible unit that has no second legal action,
         // consumes this team's activation and hands the turn to the opponent.
-        return copy(candidate, candidate.units, candidate.blocked, Map.of(), null,
-                1 - state.currentPlayer, nextPly);
+        return recordPosition(copy(candidate, candidate.units, candidate.blocked, Map.of(), null,
+                1 - state.currentPlayer, nextPly));
     }
 
     private boolean hasRemainingUnitAction(State state, Unit unit) {
@@ -413,10 +471,12 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         return false;
     }
 
-    @Override public boolean isTerminal(State state) { return !state.hasKing(0) || !state.hasKing(1); }
+    @Override public boolean isTerminal(State state) {
+        return !state.hasKing(0) || !state.hasKing(1) || state.repetitionCount() >= 3;
+    }
     public int winner(State state) {
         boolean team0 = state.hasKing(0), team1 = state.hasKing(1);
-        if (team0 == team1) return -1;
+        if (team0 == team1 || state.repetitionCount() >= 3) return -1;
         return team0 ? 0 : 1;
     }
 
@@ -447,15 +507,16 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         StringBuilder key = new StringBuilder();
         key.append(state.rules.width()).append('x').append(state.rules.height()).append('|')
                 .append(state.rules.distanceMetric()).append('|').append(state.rules.lineOfSightRequired())
-                .append("|p=").append(state.currentPlayer).append("|active=").append(state.activeUnitId)
-                .append("|ply=").append(state.ply);
+                .append("|p=").append(state.currentPlayer).append("|active=").append(state.activeUnitId);
         for (Unit unit : state.units) {
             key.append("|u:").append(unit.id()).append(':').append(unit.team()).append(':')
                     .append(unit.position()).append(':').append(unit.health()).append(':')
                     .append(unit.spec().archetype()).append(':').append(unit.spec().maxHealth()).append(':')
                     .append(unit.spec().damage()).append(':').append(unit.spec().moveRange()).append(':')
                     .append(unit.spec().attackRange()).append(':').append(unit.spec().king())
-                    .append(':').append(unit.spec().actionEconomy());
+                    .append(':').append(unit.spec().actionEconomy())
+                    .append(':').append(unit.spec().symbol())
+                    .append(':').append(unit.spec().displayColorRgb());
         }
         state.usage.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry ->
                 key.append("|a:").append(entry.getKey()).append(':').append(entry.getValue().singleActionUsed())

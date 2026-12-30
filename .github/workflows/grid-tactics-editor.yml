@@ -34,8 +34,10 @@ jobs:
             /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsSearch.java
             /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsTournament.java
             /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsEditor.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsPhysics.java
             /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsSelfCheck.java
             /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java
+            /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsV04SelfCheck.java
             /matrixgame-core/matrixgame-core/apps/grid-tactics-editor/README.md
             /.github/workflows/grid-tactics-editor.yml
           sparse-checkout-cone-mode: false
@@ -55,11 +57,16 @@ jobs:
             src/matrixgame/gridtactics/GridTacticsSearch.java \
             src/matrixgame/gridtactics/GridTacticsTournament.java \
             src/matrixgame/gridtactics/GridTacticsEditor.java \
+            src/matrixgame/gridtactics/GridTacticsPhysics.java \
             test/matrixgame/gridtactics/GridTacticsSelfCheck.java \
-            test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java
+            test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java \
+            test/matrixgame/gridtactics/GridTacticsV04SelfCheck.java
       - name: Run baseline checks
         working-directory: matrixgame-core/matrixgame-core
         run: java -cp build matrixgame.gridtactics.GridTacticsSelfCheck
       - name: Run advanced checks
         working-directory: matrixgame-core/matrixgame-core
         run: java -cp build matrixgame.gridtactics.GridTacticsAdvancedSelfCheck
+      - name: Run v0.4 checks
+        working-directory: matrixgame-core/matrixgame-core
+        run: java -cp build matrixgame.gridtactics.GridTacticsV04SelfCheck

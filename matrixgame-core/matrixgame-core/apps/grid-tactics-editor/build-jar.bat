@@ -3,7 +3,7 @@ setlocal
 set "APP_DIR=%~dp0"
 set "ROOT=%APP_DIR%..\.."
 set "OUT=%ROOT%\build\grid-tactics-classes"
-set "JAR=%APP_DIR%Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar"
+set "JAR=%APP_DIR%Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar"
 
 where javac >nul 2>nul
 if errorlevel 1 (
@@ -21,7 +21,8 @@ javac --release 21 -encoding UTF-8 -Xlint:all -d "%OUT%" ^
   src\matrixgame\gridtactics\GridTacticsGame.java ^
   src\matrixgame\gridtactics\GridTacticsSearch.java ^
   src\matrixgame\gridtactics\GridTacticsTournament.java ^
-  src\matrixgame\gridtactics\GridTacticsEditor.java
+  src\matrixgame\gridtactics\GridTacticsEditor.java ^
+  src\matrixgame\gridtactics\GridTacticsPhysics.java
 if errorlevel 1 (
   popd
   goto :fail

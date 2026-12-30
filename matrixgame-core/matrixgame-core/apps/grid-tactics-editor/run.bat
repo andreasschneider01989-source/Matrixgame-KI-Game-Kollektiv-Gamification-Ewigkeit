@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "APP_DIR=%~dp0"
-set "JAR=%APP_DIR%Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar"
+set "JAR=%APP_DIR%Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar"
 
 if not exist "%JAR%" (
   echo Executable JAR not found. Building it with build-jar.bat ...
