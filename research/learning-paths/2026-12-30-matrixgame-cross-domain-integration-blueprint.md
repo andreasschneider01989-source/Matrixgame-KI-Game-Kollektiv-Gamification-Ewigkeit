@@ -4,7 +4,7 @@ Status: research synthesis and proposed learning route; documentation only, no n
 
 ## Evidence access
 
-The 143-video playlist has twenty-seven transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–26 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 116 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
+The 143-video playlist has thirty-one transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–30 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 112 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
 
 Additional open videos with transcript text: Boolean circuits (https://www.youtube.com/watch?v=DOjP8rTjCWs), neural networks (https://www.youtube.com/watch?v=mH6Jy2COhFQ), gaming and cognition (https://www.youtube.com/watch?v=Ts2rfY6naGU), fusion energy (https://www.youtube.com/watch?v=lj4IC70kDIU). The Chemistry Telekolleg page (https://www.youtube.com/watch?v=LAt02x4Pplc) returned has_transcript=false and is not summarized.
 
@@ -135,3 +135,16 @@ New transcript sections cover:
 The playlist snapshot now stands at **27/143 retrieved transcript texts**; 116 remain NOT_RETRIEVED. The matrix now contains 20 analyzed episodes (4,6,8,10–26) and 60 reusable tokens. New design/backlog quests: MODEL_REGIME_COURT, PLANCK_SPECTRUM_LAB, WAVEFRONT_FERMAT_LAB and DOUBLE_SLIT_QUANTUM_LAB.
 
 Guardrails: Fermat's principle is stationary rather than always globally least time; spectral densities need frequency/wavelength Jacobians; classical field amplitudes are not quantum probability amplitudes; which-path information is physical coupling/information, not conscious observation. No quantum or wave-engine runtime is claimed.
+
+
+## 30 December 2026 — chronological quantum tranche (episodes 27–30)
+
+New transcript sections cover:
+- Episode 27: photoelectric threshold/work function and Compton photon-electron scattering.
+- Episode 28: wavefunction, Born rule, normalization, superposition and measurement interaction.
+- Episode 29: stationary Schrödinger equation, boundary conditions, quantized well states and tunneling through finite barriers.
+- Episode 30: fermionic antisymmetry, bosonic symmetry, Pauli exclusion, electron quantum numbers and a simplified nuclear shell model.
+
+The playlist snapshot now stands at **31/143 retrieved transcript texts**; 112 remain NOT_RETRIEVED. The matrix contains 24 analyzed episodes (4,6,8,10–30) and 76 reusable tokens. New design/backlog quests: PHOTON_MATTER_COLLISION_LAB, WAVEFUNCTION_PROBABILITY_LAB, QUANTUM_BARRIER_LAB, PAULI_SHELL_BUILDER.
+
+Guardrails: photoelectric frequency and intensity are distinct; Compton is a separate collision process; `|psi|^2` is probability density; tunneling does not violate energy conservation; Pauli applies to identical fermions, while neutron-star stability needs a dense-matter equation of state and beta-equilibrium beyond a simple cartoon. No quantum runtime is claimed; current scalar LUMINI IR 0.1.0 does not execute complex amplitudes, Schrödinger solvers or fermionic many-body states.
