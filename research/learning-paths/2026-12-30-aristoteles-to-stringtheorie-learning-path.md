@@ -44,10 +44,10 @@ In der erweiterten Arbeitssitzung konnten fünfunddreißig inhaltliche Transkrip
 | 28 | Wellenfunktion, Wahrscheinlichkeit und Messung | 34:56 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 29 | Schrödinger-Gleichung und Tunneleffekt | 31:18 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 30 | Pauli-Prinzip, Orbitale und Kernschalenmodell | 48:02 | Seiten-Transkript, ohne Cue-Zeitmarken |
-| 31 | Unschärferelation, Casimir und Lamb-Shift | 26:16 | Seiten-Transkript, ohne Cue-Zeitmarken |
-| 32 | Zeitabhängige Schrödingergleichung und Korrespondenzprinzip | 48:34 | Seiten-Transkript, ohne Cue-Zeitmarken |
-| 33 | Zehn Missverständnisse der Quantenmechanik | 33:47 | Seiten-Transkript, ohne Cue-Zeitmarken |
-| 34 | Kopenhagen, Bohm, Pilotwelle und Viele-Welten | 21:16 | englisch dargestelltes/übersetztes Seiten-Transkript, ohne Cue-Zeitmarken |
+| 31 | Unschärferelation, Casimir und Lamb-Shift | nicht protokolliert | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 32 | Zeitabhängige Schrödingergleichung und Korrespondenzprinzip | nicht protokolliert | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 33 | Zehn Missverständnisse der Quantenmechanik | nicht protokolliert | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 34 | Kopenhagen, Bohm, Pilotwelle und Viele-Welten | nicht protokolliert | englisch dargestelltes/übersetztes Seiten-Transkript, ohne Cue-Zeitmarken |
 | 58 | Weltformel, Theory of Everything und Planck-Welt | 39:02 | Seiten-Transkript, ohne Zeitmarken |
 
 Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 6 bis 34 sowie Folge 58 lag im öffentlichen YouTube-Seiteninhalt jeweils ein Transcript-Abschnitt vor; diese dreißig Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
