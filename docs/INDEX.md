@@ -63,3 +63,4 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Bei Forschungsfragen Beobachtungen, Messwerte, Modelle, Hypothesen, Analogien und Fiktion trennen.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
+- [Adaptive Gravity Lab 0.2 — 51-point precision audit](../matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md) — second- versus fourth-order geometric symmetry, Newtonian scale covariance, NIST CODATA anchors and explicit physical limits. ResearchSignal RS-20261230-012.
