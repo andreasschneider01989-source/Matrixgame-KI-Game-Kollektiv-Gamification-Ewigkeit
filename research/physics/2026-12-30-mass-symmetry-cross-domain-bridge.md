@@ -209,3 +209,42 @@ The model explicitly approximates an infinitely heavy nucleus and uses hydrogeni
 The source is a finite voxel quadrature. Its captured probability depends on grid extent and resolution; the omitted tail is reported. Grid refinement, angular orientation tests and convergence of multipole moments remain part of the validation. The gravitational output is extremely weak at atomic scales and is being used here to test mathematical mass-distribution and multipole handling, not to explain atomic binding.
 
 **Implementation status:** the hydrogenic source bridge is implemented and CI-tested. Multi-electron neutral-iron density import, general Gaussian-cube ingestion, nuclear mass integration and any empirical claim of improved physical prediction remain unimplemented.
+
+
+## 9. Generic volumetric electron-density input: scalar Gaussian CUBE subset
+
+New implementation:
+`matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GaussianCubeElectronDensitySource.java`
+
+The importer accepts a restricted scalar CUBE representation of total electron number density. It converts each integrated grid contribution to an expected electron-mass source:
+[
+\Delta m_i = m_e\,\rho_e(\mathbf r_i)\,\Delta V_i\,w_i.
+]
+
+The cell volume uses the absolute scalar triple product of the three grid vectors, so sheared / non-orthogonal grid axes are supported. The caller must explicitly supply both the length unit (Bohr, Ångström or metre) and volumetric density unit (electrons/Bohr³, electrons/Å³ or electrons/m³). The axis-count signs are ignored for unit inference; absolute counts provide dimensions. CUBE producers differ in sign conventions, so no implicit unit guessing is performed.
+
+The current subset supports positive atom count, one scalar total-electron-density channel, regular 3D grid, atom metadata and finite non-negative density. Multi-orbital datasets, multi-channel fields, negative difference densities, potentials and wavefunction amplitudes are intentionally rejected. Grid point values are integrated with 3D tensor-product trapezoid weights; expected integrated electron count can be supplied as an acceptance check. The flat scalar order uses z-fastest, then y, then x indexing.
+
+Format references:
+- [Gaussian CUBE / cubegen documentation](https://gaussian.com/cubegen/)
+- [OVITO Gaussian Cube file format](https://www.ovito.org/docs/current/reference/file_formats/input/gaussian_cube.html)
+
+Synthetic Java 11 CI cases verify:
+- a constant 2×2×2 Bohr grid at 1 electron/Bohr³ integrates to exactly one electron and creates eight mass-source points with one electron mass in total;
+- a sheared Ångström grid with mixed negative and positive axis-count signs integrates to one electron, and the cell determinant / COM are correct;
+- a corner-only scalar fixture verifies z-fastest grid ordering;
+- invalid negative atom count, NVAL>1, negative difference density, extra data and truncated data are rejected.
+
+The full Gravity Lab suite reports 7,202 passed checks. Both workflows passed:
+- [Adaptive Gravity Lab run #52731127319](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127319)
+- [Repository-wide Matrixgame CI run #52731127311](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127311)
+
+A crucial provenance boundary remains: importing a density grid does not validate the quantum-chemistry calculation that created it. The upstream source must retain software, method, basis, charge/spin, geometry, density type, units, and expected electron count. A CUBE file by itself does not prove that the field is a neutral-iron ground-state density. Newtonian gravity acts only on the imported expectation-mass field in this experiment; it does not derive or explain the orbital.
+
+Next gates:
+1. Import an independently validated real molecular or atomic CUBE density.
+2. Check integrated electron count against the expected electron population and record any finite-grid tail.
+3. Sweep grid spacing and extent; test translations and rotations.
+4. Compare moments and external multipoles against direct voxel-source evaluation.
+5. Apply the 6/8/12/27/51 geometric candidates to exactly the same measured source and objective.
+6. Only after neutral-iron data provenance is verified, use an iron calculation; do not substitute a hydrogenic Z=26 state for neutral Fe.
