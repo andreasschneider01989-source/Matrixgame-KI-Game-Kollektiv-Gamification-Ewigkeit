@@ -69,6 +69,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Playlist ResearchSignal RS-20261230-008](../research/inbox/2026-12-30-playlist-episodes-023-024-025-026.signal.json) — Modellregime, Planck, Fermat/Huygens und Doppelspalt.
 - [Playlist ResearchSignal RS-20261230-009](../research/inbox/2026-12-30-playlist-episodes-027-028-029-030.signal.json) — Photoeffekt/Compton, Wellenfunktion, Tunneln und Pauli-Prinzip.
 - [Playlist ResearchSignal RS-20261230-010](../research/inbox/2026-12-30-playlist-episodes-031-032-033-034.signal.json) — Unschärfe, Schrödinger-Dynamik und Interpretationsfamilien.
+- [Playlist ResearchSignal RS-20261230-011](../research/inbox/2026-12-30-playlist-episodes-035-036-037-038.signal.json) — Quantenradierer, QED, Photonenwege und Pfadintegral.
+- [Hörbericht Folgen 35 bis 38](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-035-036-037-038.md) — vom Quantenradierer über Feynmans Amplitudenbild zum stationären Wirkungsprinzip.
 - [Cross-domain ResearchSignal RS-20261230-003](../research/inbox/2026-12-30-cross-domain-learning.signal.json) — neun quellen- und statusgetrennte Aussagen mit acht Verknüpfungen zu bestehenden Matrixgame-Arbeiten.
 
 ## Forschung und konkrete Artefakte
