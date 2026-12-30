@@ -248,3 +248,14 @@ For each later session append:
 - New quests remain backlog/design only: MODEL_REGIME_COURT, PLANCK_SPECTRUM_LAB, WAVEFRONT_FERMAT_LAB, DOUBLE_SLIT_QUANTUM_LAB.
 - Guardrails: Planck energy density per frequency must not be confused with radiance per wavelength; Fermat is stationary not universally least; classical wave fields differ from quantum amplitudes; which-path coupling does not require conscious observation.
 - No quantum or wave runtime. Keep LUMINI scalar IR 0.1.0 constraints and Issue #22/#271/#293 routes authoritative.
+
+
+### 2026-12-30 — Transcript tranche 27/28/29/30: photon, wavefunction, tunneling and Pauli
+
+- Extended playlist coverage from 27 to 31 retrieved transcript texts out of 143; 112 remain NOT_RETRIEVED.
+- Added detailed report for photoelectric effect and Compton scattering; wavefunction/Born rule/measurement; Schrödinger equation and tunneling; fermion/boson exchange symmetry and Pauli shell occupancy.
+- Extended research matrix to 24 analyzed episodes (4,6,8,10–30) and 76 reusable tokens with four additional quest tests.
+- Added ResearchSignal RS-20261230-009 and seven independent references (OpenStax photoelectric/Compton, Schrödinger equation, tunneling, Pauli, quantum chemistry; NIST CODATA).
+- New quest designs remain backlog only: PHOTON_MATTER_COLLISION_LAB, WAVEFUNCTION_PROBABILITY_LAB, QUANTUM_BARRIER_LAB, PAULI_SHELL_BUILDER.
+- Guardrails: photoelectric threshold depends on frequency/work function; Compton is separate; Born rule uses |psi|²; tunneling preserves energy; exchange symmetry applies to identical particles; neutron-star stability requires dense-matter EOS/beta equilibrium beyond a cartoon.
+- No quantum runtime, complex-amplitude solver or many-body engine. Follow existing Issue #22/#271/#293 and Q279 priority contracts.
