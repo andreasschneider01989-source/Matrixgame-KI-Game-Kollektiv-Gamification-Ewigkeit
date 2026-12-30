@@ -215,3 +215,14 @@ For each later session append:
 - Added ResearchSignal RS-20261230-005; new OpenStax references cover Bohr's model, time dilation, length contraction, Lorentz transformation, relativistic energy and momentum.
 - Four new proposed quests remain backlog/design only: ATOMIC_MODEL_COURT, RELATIVITY_FRAME_LAB, MUON_SURVIVAL_CHALLENGE, ENERGY_MOMENTUM_LEDGER.
 - No new runtime or engine. LUMINI scalar Model IR 0.1.0 does not yet execute Lorentz transforms or 4-vector/worldline operations; follow Issue #22 and existing P0/P1 priorities.
+
+
+### 2026-12-30 — Transcript tranche 15/16/17/18: Minkowski spacetime and general relativity
+
+- Extended playlist coverage from 15 to 19 retrieved transcript texts out of 143; 124 remain NOT_RETRIEVED.
+- Added episode report for special-relativity clarification, Minkowski diagrams/worldlines/proper time, local equivalence principle/tidal effects and metric/tensor/Einstein field equation.
+- Extended research matrix to 12 analyzed episodes (4,6,8,10–18) and 34 reusable tokens with four additional quest tests.
+- Added ResearchSignal RS-20261230-006 and four independent GR references (Einstein Online/AEI, IOP, Cambridge, Max Planck repository).
+- New quest proposals remain backlog/design only: FRAME_CHECK_COURT, MINKOWSKI_WORLDLINE_LAB, EQUIVALENCE_ELEVATOR, METRIC_TENSOR_WORKSHOP.
+- Critical scientific guardrails: local equivalence only; tidal effects remain; (G_{\mu\nu}) is the Einstein tensor, (G_N) Newton's constant; metric (g_{\mu\nu}) defines intervals; Einstein field equation is a nonlinear PDE system.
+- No new GR runtime, tensor engine or gravity solver. Keep Issue #22/#269/#271 and current P0/P1 priority/dependency contracts authoritative.
