@@ -373,3 +373,45 @@ Do not rewrite the simulation in ACM. Do not compare different physics/AI worklo
 5. **Optimization quests:** spatial indexing for 4D perception; ID maps; selection hash; viewport culling; cached render styles; asynchronous export; performance counters. Change one factor at a time and rerun regression tests.
 
 **Current decision:** no ACM port has been implemented and no renderer winner is claimed. The uploaded MatrixgameInfinityCanvas3 source is a stronger first benchmark because it already has a deterministic headless path and 44 tests. The 4D MainGame source is a useful second stress case, but it contains an initialization mismatch and unseeded randomness that must be controlled before comparing performance.
+
+
+### 11.5 Candidate C — pasted `MassekugelnReloaded7` (package `farbpunkte`)
+
+**Classification:** legacy ACM Graphics particle / hierarchical-matter experiment. Unlike Candidates A and B, this candidate already uses the ACM drawing API: `GraphicsProgram`, `GOval`, `GRect` and `GLabel`. It is therefore an ACM renderer workload, not a candidate that needs to be ported to ACM. The pasted source is not a complete compilation unit: `KreisPunkt` and `MaterieStruktur` are referenced but their class bodies were not included, so the exact internals of `grav()`, `move()`, `konstUnterStrukt()` and the tree constructor remain unverified.
+
+**Important source separation**
+- There are two independent data paths: `objekte[1000][16]` with `kreise[1000]`, and `KreisPunkt[] strukt`.
+- The active `run()` method does not call `initt()`; it calls `konstStrukt2(0, 0, 0, 5)`. The `objekte` matrix therefore remains at Java's default zero values in the shown startup path.
+- `strukt` is initialized with length 1; `moveKreis` is initialized from that length. The default `run()` therefore constructs **one KreisPunkt**, not a 1000-particle simulation. The 1000×16 matrix is not the active particle population for the current mouse-driven path.
+- `mousePressed()` calls `getKreisGrav4(t)`; the default `t) is 5, so the initial one-particle state samples the same array slot as both pair members. The semantics of the resulting self-call depend on the missing `KreisPunkt.grav()` method.
+
+**Renderer findings**
+1. `drawKreisePunkteZ()` calls `removeAll()`, computes expansion metrics, then allocates and adds up to one `GOval` per particle plus another small diagnostic `GOval` per particle. At 131,072 particles this can mean roughly 262,144 new GObjects per draw, before button objects. This is retained-object churn, not evidence that ACM itself is slow.
+2. `drawKreisePunkteZArray()`, `drawKreisePunkte2()`, `drawKreisePunkte()` and `drawKreise()` also remove and recreate objects. The benchmark should compare this historical redraw style against an ACM persistent-object adapter and a single batched Java2D `paintComponent` pass.
+3. `drawKreisePunkteZ()` calculates `dist0 * 100 / maxdist0` and `speed0 * 100 / maxspeed0`. When either maximum is zero, the diagnostic coordinates become NaN/Infinity. The shown startup state has one object at the origin with zero velocity, so both maxima are zero.
+4. The initial `run()` method constructs the particle but does not call a draw method or `drawButtons()`. The controls are not initialized at startup. On the first click inside the intended 3×8 button grid, `mousePressed()` tries to write to `ButtonCount[x][y]` before the array is allocated; the allocation happens only later in `drawButtons()`. That first click can therefore throw a NullPointerException. A first click outside the grid can reach the late initialization path.
+5. `drawButtons(…, 1, 8)`, reached from `drawKreise()`, allocates a 1×8 `ButtonCount` / `ButtonTitle` grid, but `test2()` reads and writes column index 1. That path can throw an ArrayIndexOutOfBoundsException. `drawButtons(…, 3, 8)` is the dimension expected by `test2()`.
+6. The same `testO` GObject is added from inside the button-grid nested loop rather than creating one test marker or placing it once. This is redundant and should be removed from the cell loop.
+
+**Model / algorithm findings**
+1. `getKreisGrav4(long it)` samples random pairs and delegates to `a.grav(b)`. Its force law cannot be audited until `KreisPunkt.grav()` is available. The current call is a stochastic pair-sampling workload, not a direct all-pairs pass.
+2. `getKreisGrav3()` is a custom stochastic velocity/position-transfer heuristic, not a direct implementation of Newton's inverse-square force law as shown. Its combined distance term mixes squared position differences and squared velocity differences; its swap vectors use absolute velocities divided by that combined term rather than a displacement-directed gravitational acceleration. It has no explicit physical `G) or `dt` in this method.
+3. In `getKreisGrav3()`, the z-velocity difference is computed as `distS3`, but the guard checks `distQ3` again. A case where only the z-velocity differs can therefore be skipped.
+4. The `sumA` / `sumB` limiting loops initially compare squared vector norms, but inside the loop recompute the variable as `swapX + swapY + swapZ` rather than the sum of squares. That changes the tested quantity and can terminate for a negative component sum.
+5. `getKreisGrav2()` performs its own `it) transformations and then calls `getKreisGrav3(it, dismul)`, so one call runs both loops. The two variants should be benchmarked separately rather than timed as one unnamed gravity step.
+6. `MatStrukGrav()` traverses a binary tree and applies `grav()` only to the two child points at nodes where `unterstufe == 1`. For a fully populated depth-17 tree, `generateMatStrukt(17)` allocates an array of 131,072 leaves; the tree gravity pass is a fixed sibling-pair interaction pattern. It is **not Barnes–Hut**: the shown method has no aggregate mass, centre-of-mass calculation, opening-angle criterion or far-field approximation.
+7. `getKreisGrav()` / `getKreisGrav(int)` and `getKreisGravAutokl()` contain nested all-pairs loops over the separate `objekte` population. Their dominant pair count is O(N²); the 10-second busy loop in `getKreisGravAutokl()` is unsuitable for a UI event handler.
+8. `getKreisGrav5(it)` visits a chain of neighbouring array elements, but calls `drawKreisePunkte2()` inside the outer iteration. That mixes model and render costs and repeats a full object rebuild on every iteration.
+9. `getMasse()` casts the cumulative mass to `int` on every iteration, repeatedly discarding fractional mass. If mass-weighted random selection is intended, accumulate in `double` and convert only at a carefully defined boundary.
+10. Several constructors divide by `Math.random()` or by a generated mass (`konstStruct3`, `konstStrukt6`, `konstAtom`). Because the random draw can be zero and generated masses can be zero, the source can produce Infinity/NaN coordinates, velocities or masses unless explicit lower bounds are enforced.
+11. `struktsort()` performs a nested scan and `sortStrktD0()` has an apparent index error (`minpos = i` rather than the candidate index `i2`). These routines should not be used as performance baselines until correctness is tested.
+
+**Q357 workload role and next steps**
+- Treat this as **Candidate C: ACM retained-object / fractal-particle renderer stress test**, not as a baseline for physics correctness.
+- Keep the 1-particle default as a regression fixture, but add explicit 100 / 1,000 / 10,000 / 131,072-particle fixtures with deterministic initial conditions and a seeded PRNG.
+- Separate at least four model workloads: sampled random pair updates; direct all-pairs over the `objekte` model; fixed sibling-pair tree updates; and any later verified Newtonian N-body solver. Do not compare their timings as if they perform equivalent work.
+- Separate simulation and drawing. The model update should publish a render snapshot; the renderer should update persistent GObjects or draw the snapshot in one Java2D pass. Render once after a batch, never once per physics iteration.
+- Add correctness gates before optimization: finite-value checks, mass / momentum / energy ledger where appropriate, deterministic same-seed hashes, exact pair counts, and explicit handling of zero-distance and zero-velocity cases.
+- Request the missing `KreisPunkt` and `MaterieStruktur` class bodies before asserting the actual gravity formula, integration scheme, recursive tree shape or physical invariants.
+
+**Compile status:** not compiled. The pasted class depends on the missing `KreisPunkt` / `MaterieStruktur` sources and an ACM JAR whose exact version has not yet been supplied. No renderer or physics performance figures are claimed for Candidate C.
