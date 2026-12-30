@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-011",
+  "captured_at": "2026-12-30T06:00:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie — Folgen 35 bis 38: Quantenradierer, QED, Photonenwege und Pfadintegral",
+    "creator_or_publisher": "Urknall, Weltall und das Leben",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de-DE (automatisch erzeugte deutsche ASR-Untertitel)",
+    "notes": "Vier vollständige deutsche Transkripttexte mit Zeitmarken wurden aus der YouTube-Caption-Spur abgerufen. Automatische Transkription kann Fachbegriffe verwechseln; Report trennt Transkriptinhalt von unabhängiger fachlicher Präzisierung."
+  },
+  "topic": {
+    "primary": "Delayed-choice quantum eraser, quantum electrodynamics, complex probability amplitudes, stationary phase and Feynman path integrals",
+    "domain": "physics",
+    "tags": [
+      "Quantenradierer",
+      "zeitliche Verschränkung",
+      "Koinzidenzdaten",
+      "Interferenz",
+      "Quantenelektrodynamik",
+      "Feynman",
+      "komplexe Amplitude",
+      "stationäre Phase",
+      "Pfadintegral",
+      "Wirkung",
+      "Lagrangefunktion",
+      "Feynman-Diagramme",
+      "Vierimpulserhaltung",
+      "Renormierung"
+    ]
+  },
+  "digest": {
+    "short_summary": "Folgen 35–38 führen vom Quantenradierer über die QED zur Summe über mögliche Pfade. Bedingte Interferenzmuster entstehen durch Korrelation und Sortierung verschränkter Ereignisse; QED beschreibt elektromagnetische Wechselwirkungen als relativistische Quantenfeldtheorie; das Pfadintegral addiert komplexe Amplituden mit einer durch die Wirkung bestimmten Phase. Im klassischen Grenzfall dominieren stationäre Wirkungsbeiträge.",
+    "why_it_matters": "Der Viererblock trainiert den Unterschied zwischen Rohmessung und bedingter Auswertung, Wahrscheinlichkeit und Amplitude, anschaulicher Metapher und mathematischem Formalismus sowie mikroskopischer Berechnung und makroskopischer Regelmäßigkeit. Die Datenprovenienz-Lehre ist direkt auf Matrixgame EventJournal und ResearchSignal übertragbar.",
+    "limitations": [
+      "Die vier Transkripte stammen aus deutscher automatischer Spracherkennung; Fachterminologie wurde gegen unabhängige Referenzen geprüft.",
+      "Der Quantenradierer erzeugt keine rückwärts gerichtete Kommunikation; Interferenz erscheint nur in konditionierten Koinzidenz-Teilmengen.",
+      "Das Pfadintegralbild behauptet keine klassische Flugbahn kleiner Teilchen entlang aller Wege.",
+      "Stationäre Wirkung bedeutet nicht generell global minimierte Wirkung.",
+      "Virtuelle interne Beiträge verletzen nicht die Vierimpulserhaltung; off-shell bedeutet Abweichung von der freien Massenschalenrelation.",
+      "LUMINI Formula IR 0.1.0 bleibt skalar; komplexe Amplituden, Pfadintegrale oder QED-Runtime sind nicht implementiert.",
+      "Die vorgeschlagenen Lernquests sind BACKLOG/DESIGN, keine ausgeführten Physiksimulationen."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Im Quantenradierer zeigen korrekt konditionierte Koinzidenz-Teilmengen Interferenz oder Gegeninterferenz; die unaufgeteilte Signalverteilung bleibt ohne Interferenz und wird durch spätere Markerwahl nicht rückwirkend verändert.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://doi.org/10.1103/PhysRevLett.84.1",
+        "https://qm.qft.org/experiments/quantum-eraser-experiments"
+      ],
+      "notes": "Keine Rückwärtskommunikation und kein überlichtschnelles Signalisieren."
+    },
+    {
+      "claim": "Quantenwahrscheinlichkeiten werden aus komplexen Amplituden gebildet: alternative Amplituden werden addiert, danach wird das Betragsquadrat gebildet.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html",
+        "https://www.ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec04.pdf"
+      ],
+      "notes": "Der Pfeil ist eine Visualisierung komplexer Phase und Amplitude, keine klassische Bahn."
+    },
+    {
+      "claim": "Das Pfadintegral gewichtet Pfade mit exp(i S/hbar); in der stationären-Phase-Näherung tragen Umgebungen stationärer Wirkung dominant bei.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec04.pdf",
+        "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html"
+      ],
+      "notes": "Stationäre Wirkung ist nicht gleichbedeutend mit globalem Minimum."
+    },
+    {
+      "claim": "Feynman-Diagramme kodieren Terme in einer Störungsentwicklung; an jedem Wechselwirkungspunkt wird Vierimpulserhaltung durchgesetzt; interne virtuelle Beiträge können off-shell sein.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html"
+      ],
+      "notes": "Off-shell ist keine Verletzung von Energie- oder Impulserhaltung."
+    },
+    {
+      "claim": "QED ermöglicht außergewöhnlich präzise Tests; eine Berechnung des Elektronmagnetmoments zur fünften Ordnung involvierte mehr als zehntausend Feynman-Diagramme und unabhängige atominterferometrische Messungen der Feinstrukturkonstante dienen als Gegenprüfung.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.nationalacademies.org/read/25613/chapter/8"
+      ],
+      "notes": "Zahlen stammen aus dem National Academies Bericht; keine Behauptung, dass alle Werte unverändert für heutige CODATA gelten."
+    },
+    {
+      "claim": "Ein Matrixgame-Lernpfad kann Rohdatensatz, Filtermanifest, bedingte Teilgruppen und Interpretation explizit trennen.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/304"
+      ],
+      "notes": "Designvorschlag zur Weiterführung bestehender Provenienz- und EventJournal-Arbeit; kein quantenphysikalischer Simulator."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-035-036-037-038.md",
+      "reason": "Hörbericht, vier Transkriptanalysen, fachliche Korrekturen und unabhängige Referenzen."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json",
+      "reason": "Neue Concept Tokens, Quellenclaims und didaktische Backlog-Quests für den Übergang von Interferenz zu QED."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #22 — LUMINI compiler and engine contract",
+      "reason": "Komplexe Amplituden und Pfadintegrale sind ein zukünftiger typed-IR/adapter scope, nicht Teil des bestehenden scalar IR."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #304 — Knowledge Forge; PR #291 — Training Register",
+      "reason": "Rohdaten, Filter, konditionierte Gruppen, Claim-Geltung und Quellenherkunft müssen getrennt nachvollziehbar sein."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #271 — Formal Methods Bridge",
+      "reason": "Stationäre-Phase- und QED-Aussagen sollen immer mit Voraussetzungen, Einheiten und Gültigkeitsbereich geführt werden."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Die vier Folgen wurden analysiert und unabhängig gegengeprüft. Ein Datenkompetenz-Lab kann als didaktische Erweiterung bestehender Knowledge Forge/EventJournal-Muster entworfen werden. Keine neue Engine oder Quanten-Runtime.",
+    "target_quest": "Existing Physics A–Z / Knowledge Forge / Q279 route",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}
