@@ -57,3 +57,36 @@ Episode 1 beschreibt den wissenschaftlichen Zyklus aus Beobachtung, Modellbildun
 ## Status und nächste technische Schritte
 
 Schema und Questdaten sind Dokumentation. Ein Validator, ein EIG-Rechner, ein Agenten-Orchestrator oder eine Messdatenpipeline sind noch nicht implementiert. Diese Aufgaben bleiben getrennt und werden erst nach Tests und Prioritätsprüfung angegangen.
+
+## Fallstudie: Erdgestalt durch mehrere unabhängige Beobachtungswege
+
+Dein Vorschlag ergänzt die Schattenmessung durch die Beobachtung eines Schiffes am Horizont. Das ist eine qualitative geometrische Prüfung:
+
+- Entfernt sich ein Schiff, verschwindet bei klarer Sicht typischerweise zuerst der Rumpf; Mast und Segel bleiben länger sichtbar.
+- Nähert es sich, werden die oberen Teile zuerst sichtbar und danach der Rumpf.
+- Ein höherer Beobachtungspunkt erweitert den geometrischen Horizont und kann wieder mehr vom Rumpf sichtbar machen.
+
+Die NASA-Erklärung und das OpenStax-Astronomiekapitel beschreiben diesen Effekt. Die geometrische Horizontentfernung ohne Refraktion folgt aus der Tangentialgeometrie:
+\[
+d=\sqrt{2Rh+h^2}\approx\sqrt{2Rh}\approx3.57\sqrt{h}\;\text{km},
+\]
+mit Erd-Radius \(R\), Augenhöhe \(h\) in Metern und \(h\ll R\). Atmosphärische Refraktion kann den optischen Horizont verändern; Wellengang, Dunst und Objektgröße müssen als Störgrößen protokolliert werden.
+
+### Evidenz-Mosaik
+
+1. **Schiff am Horizont:** qualitative Beobachtung der vertikalen Abschattung.
+2. **Beobachterhöhe variieren:** testet die vorhergesagte Abhängigkeit des Horizonts von der Augenhöhe.
+3. **Zwei-Orte-Schattenmessung:** verbindet Winkelunterschied und bekannte Nord-Süd-Distanz. Eratosthenes nutzte diese Geometrie zur Schätzung des Erdumfangs.
+4. **Sternhöhen an verschiedenen Breitengraden:** prüft eine weitere, astronomische Ortsabhängigkeit.
+5. **Mondfinsternis:** die Form des Erdschattens auf dem Mond liefert eine zusätzliche geometrische Beobachtung.
+
+Die Messwege sind komplementär, aber nicht automatisch statistisch unabhängig. Eine gemeinsame Auswertung muss geteilte Störfaktoren, Messunsicherheiten und Modellannahmen berücksichtigen. Ein einzelner Test widerlegt nicht sämtliche denkbaren Alternativmodelle; er prüft die konkret vorab spezifizierten Vorhersagen.
+
+**Quellen für die Fallstudie:**
+- NASA, *The Round Earth and Christopher Columbus*: https://cdaweb.gsfc.nasa.gov/pub/documents/archived_websites/pwg.gsfc.nasa.gov/stargaze/Scolumb.htm
+- OpenStax / Physics LibreTexts, *Ancient Astronomy*: https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/02%3A_Observing_the_Sky_-_The_Birth_of_Astronomy/2.03%3A_Ancient_Astronomy
+- San Diego State University, *Distance to the Horizon*: https://aty.sdsu.edu/explain/atmos_refr/horizon.html
+- Eratosthenes Experiment: https://eratosthenes.ea.gr/eratosthenes/
+- Smithsonian, *Measurement of the Earth (Eratosthenes)*: https://www.si.edu/object/nmah_694634
+
+Eine maschinenlesbare Forschungsdesign-Datei liegt unter `research/inbox/2026-12-30-earth-shape-discriminating-observations.json`. Ihr Status ist ausdrücklich `DESIGN_ONLY`, nicht `OBSERVED`.
