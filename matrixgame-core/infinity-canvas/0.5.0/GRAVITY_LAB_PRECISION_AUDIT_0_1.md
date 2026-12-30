@@ -482,3 +482,33 @@ The updated suite reports **7,127 passed checks**. Both CI workflows passed:
 - [Repository-wide Matrixgame CI run #52725282934](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52725282934)
 
 **Open gates:** measure θ=0.25 and θ=0.50 Pareto points for the mutual engine, run longer trajectories and multiple seeds, track energy and angular momentum over many steps, compare actual wall-clock costs after optimizing acceleration distribution, and keep direct summation as the correctness reference. The mutual tree is an isolated prototype; it is not connected to the UI and does not replace the target-local engine.
+
+
+### 10.10 Mutual-tree multi-seed sweep and longer conservation run
+
+The mutual cell-cell tree was extended beyond the initial seed-42 comparison. Three depth-3 / 1,728-body models (seeds 7, 42 and 2026) were compared with direct summation at θ=0.25 and θ=0.50.
+
+| Seed | θ | Maximum relative acceleration error | Pair-interaction count ratio | Normalized total-force residual | Normalized total-torque residual |
+|---:|---:|---:|---:|---:|---:|
+| 7 | 0.25 | 0.306635% | 96.7156% | 1.36171×10⁻¹⁶ | 4.42349×10⁻¹⁷ |
+| 7 | 0.50 | 3.23774% | 58.5310% | 1.43531×10⁻¹⁶ | 4.62405×10⁻¹⁷ |
+| 42 | 0.25 | 0.384679% | 97.2041% | 1.25468×10⁻¹⁶ | 5.57052×10⁻¹⁷ |
+| 42 | 0.50 | 5.27214% | 59.5648% | 1.45675×10⁻¹⁶ | 2.73519×10⁻¹⁷ |
+| 2026 | 0.25 | 0.338075% | 97.5817% | 9.84693×10⁻¹⁷ | 7.07999×10⁻¹⁷ |
+| 2026 | 0.50 | 3.29206% | 66.8099% | 1.48824×10⁻¹⁶ | 4.70614×10⁻¹⁷ |
+
+The mutual tree's aggregate pair forces kept total force and torque residuals near floating-point roundoff across these six cases. At θ=0.50, the force approximation error ranged from 3.24% to 5.27%; the pair-interaction count proxy ranged from 58.5% to 66.8% of the direct unordered-pair budget. At θ=0.25, the errors were below 0.39%, but the interaction-count proxy remained around 97%. These are deterministic model outcomes for three seeds and one depth, not universal bounds.
+
+A separate longer conservation run used the seed-42 depth-2 model (144 bodies), θ=0.50, Δt=10⁻⁴ and 128 Velocity-Verlet steps:
+- relative angular-momentum drift: 4.23959×10⁻¹⁶;
+- absolute linear-momentum drift: 8.09643×10⁻¹⁹;
+- normalized energy drift: 9.02652×10⁻¹³;
+- counted direct-leaf plus aggregate-cell interactions over both force evaluations: 2,635,776.
+
+The longer run supports the expected momentum/torque balance of the mutual force construction for this tested case. It does not establish energy conservation for arbitrary tree topology changes, close encounters or long physical times. The interaction counter is still only a pair-kernel work proxy: the current implementation distributes accepted module accelerations by visiting their descendants, so this ratio must not be presented as a wall-clock speedup.
+
+The dedicated Java workflow and repository-wide CI passed with **7,149 Gravity Lab checks**:
+- [Adaptive Gravity Lab run #52725705571](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52725705571)
+- [Matrixgame CI run #52725705465](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52725705465)
+
+**Interpretation:** mutual aggregation now has more than a one-seed, one-step result. It preserves global force/torque to roundoff across three seed instances, and the 144-body longer run preserves linear and angular momentum to near roundoff across 128 steps. The remaining major questions are energy behaviour under topology changes, broader close encounters, larger depths, and actual wall-clock/memory cost after acceleration distribution is optimized.
