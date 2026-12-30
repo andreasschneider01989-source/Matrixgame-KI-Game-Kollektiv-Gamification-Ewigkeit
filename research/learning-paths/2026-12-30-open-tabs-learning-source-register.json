@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_date": "2026-12-30",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben.",
+  "sources": [
+    {
+      "id": "yt.vazs.001",
+      "url": "https://www.youtube.com/watch?v=mS1-V2EzIqo",
+      "title": "Welt verstehen / Einführung",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 583 timed segments"
+    },
+    {
+      "id": "yt.vazs.002",
+      "url": "https://www.youtube.com/watch?v=VA_C5vTf9ks",
+      "title": "Erde, Aristarch und Eratosthenes",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 573 timed segments"
+    },
+    {
+      "id": "yt.vazs.003",
+      "url": "https://www.youtube.com/watch?v=zDI5MZsob7I",
+      "title": "Kopernikus, Brahe und Kepler",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 372 timed segments"
+    },
+    {
+      "id": "yt.vazs.005",
+      "url": "https://www.youtube.com/watch?v=SeORz7UV2wI",
+      "title": "Newtonsche Gravitation",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 630 timed segments"
+    },
+    {
+      "id": "yt.vazs.007",
+      "url": "https://www.youtube.com/watch?v=Eg8SGgpGeyU",
+      "title": "Potential und Lagrange-Punkte",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section, no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.009",
+      "url": "https://www.youtube.com/watch?v=IE7yvseghOA",
+      "title": "Prinzip der stationären Wirkung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section, no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.058",
+      "url": "https://www.youtube.com/watch?v=jE5RkSSC3II",
+      "title": "Weltformel / Theory of Everything",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section, no cue timestamps"
+    },
+    {
+      "id": "yt.logic.001",
+      "url": "https://www.youtube.com/watch?v=DOjP8rTjCWs",
+      "title": "Schaltnetze / logische Verknüpfungen",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 268 segments"
+    },
+    {
+      "id": "yt.nn.001",
+      "url": "https://www.youtube.com/watch?v=mH6Jy2COhFQ",
+      "title": "Neuronale Netze — Basiswissen",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page includes Transcript section"
+    },
+    {
+      "id": "yt.games.001",
+      "url": "https://www.youtube.com/watch?v=Ts2rfY6naGU",
+      "title": "Gaming und kognitive Prozesse",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page includes Transcript section; video from 2019"
+    },
+    {
+      "id": "yt.fusion.001",
+      "url": "https://www.youtube.com/watch?v=lj4IC70kDIU",
+      "title": "Fusionsenergie erklärt",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page includes Transcript section; video from 2020"
+    },
+    {
+      "id": "yt.chem.001",
+      "url": "https://www.youtube.com/watch?v=LAt02x4Pplc",
+      "title": "Grundlagen der Chemie — Telekolleg",
+      "status": "NO_TRANSCRIPT_RETURNED",
+      "lang": "de",
+      "method": "Transcript capability returned has_transcript=false; metadata only"
+    },
+    {
+      "id": "notion.matrixgame.master",
+      "url": "https://app.notion.com/p/443fb725cedd8180a23ae3e594e3251b",
+      "title": "Matrixgame master roadmap · 27.12.2026",
+      "status": "PAGE_FETCHED",
+      "lang": "de/en",
+      "method": "Connected Notion page fetch"
+    },
+    {
+      "id": "notion.cosmic.frames",
+      "url": "https://app.notion.com/p/444fb725cedd8105b804f0b7d9cf81a5",
+      "title": "Cosmic Motion reference frames · 28.12.2026",
+      "status": "PAGE_FETCHED",
+      "lang": "de",
+      "method": "Connected Notion page fetch"
+    },
+    {
+      "id": "notion.knowledge.forge",
+      "url": "https://app.notion.com/p/441fb725cedd8168bad5f2ec0b57b68c",
+      "title": "Knowledge Forge context synthesis · 25.12.2026",
+      "status": "PAGE_FETCHED",
+      "lang": "de/en",
+      "method": "Connected Notion page fetch"
+    },
+    {
+      "id": "research.learning.meta.2026",
+      "url": "https://link.springer.com/article/10.1007/s10648-026-10225-5",
+      "title": "Ruitenburg et al. 2026 learning meta-analysis",
+      "status": "ABSTRACT_FETCHED",
+      "lang": "en",
+      "method": "Publisher abstract and results searched"
+    },
+    {
+      "id": "research.games.meta.2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42184801/",
+      "title": "Zhao et al. 2026 video-game cognition meta-analysis",
+      "status": "ABSTRACT_FETCHED",
+      "lang": "en",
+      "method": "PubMed abstract searched"
+    },
+    {
+      "id": "official.iter.2026",
+      "url": "https://www.iter.org/39th-iter-council-meeting-iter-sustains-strong-project-execution",
+      "title": "ITER Council update 19.11.2026",
+      "status": "OFFICIAL_UPDATE_FETCHED",
+      "lang": "en",
+      "method": "Official ITER press release"
+    }
+  ],
+  "access_boundaries": [
+    "ChatGPT conversation tabs were visible by title, but browser security blocked their contents; no alternate route was used.",
+    "Google Docs journal tab did not load in this session.",
+    "Private messages, health, finance and personal-account tabs were not inspected or exported."
+  ]
+}
