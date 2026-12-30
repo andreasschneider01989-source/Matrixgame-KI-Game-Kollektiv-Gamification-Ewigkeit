@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-001",
+  "captured_at": "2026-12-30T02:55:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/watch?v=OGMAJ1DCiLw",
+    "title": "HD Doku - Computer Eine Maschine verändert die Welt - Upscaled & Enhanced - alle 5 Teile - Reportage",
+    "creator_or_publisher": "Uploader shown as default null; original documentary attribution not established from the supplied listing",
+    "published_at": "2021-02-13",
+    "access_status": "public",
+    "content_status": "partial_transcript",
+    "language": "de",
+    "notes": "Video description states German first broadcast 11.08.1991 on N3 and outlook with knowledge status 1992. The supplied transcript excerpt cuts off during an early AI/robotics discussion; the five-part description also lists a final internet chapter."
+  },
+  "topic": {
+    "primary": "History of computing as a playable path toward collective research civilizations",
+    "tags": [
+      "computer-history",
+      "programmable-machines",
+      "binary-computing",
+      "personal-computing",
+      "human-computer-interaction",
+      "internet",
+      "artificial-intelligence",
+      "collective-learning",
+      "interplanetary-worlds",
+      "gamification"
+    ],
+    "domain": "computing"
+  },
+  "digest": {
+    "short_summary": "The documentary traces computing from writing and mechanical calculation through programmable and electronic computers, business adoption, integrated circuits, personal computers, graphical interfaces and early AI. The provided excerpt is partial; the video description names a separate final chapter on networked data.",
+    "why_it_matters": "It provides a historical campaign structure for the Matrixgame: each abstraction makes a new capability reusable and accessible, while exposing trade-offs in cost, energy, reliability, interfaces, standards, governance and inclusion.",
+    "limitations": [
+      "The transcript is automatically transcribed and contains recognition errors in names and technical terms.",
+      "The pasted transcript is incomplete and ends during an early AI/robotics passage.",
+      "The documentary's outlook reflects 1991/1992, not current AI or Internet conditions.",
+      "Historical details need independent source checking before being used as factual teaching content.",
+      "Alien-world technological paths and a shared collective consciousness are fictional game scenarios or metaphors, not established empirical facts."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The documentary presents computer history as a progression from written records and mechanical calculation to programmable digital machines and personal computing.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "claim": "The documentary highlights the importance of separating hardware from software and making one machine reusable across different tasks.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "claim": "A useful game-design interpretation is that abstractions, interfaces and standards democratize capabilities beyond raw processing speed.",
+      "status": "INTERPRETATION",
+      "notes": "Design insight, not a quotation or universal historical law."
+    },
+    {
+      "claim": "The Internet developed through interoperable network architectures and TCP/IP; the Web was proposed at CERN in 1989 and early software was released to the public domain in 1993.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.internetsociety.org/internet/history-internet/brief-history-internet/",
+        "https://home.cern/science/computing/the-birth-of-the-web"
+      ]
+    },
+    {
+      "claim": "Alien civilizations could develop technology paths with different substrates while solving analogous information, reliability and coordination problems.",
+      "status": "FICTION_SCENARIO",
+      "notes": "Explicitly a science-fiction simulation premise."
+    },
+    {
+      "claim": "A collective knowledge system should be modeled as shared records, communication, review and coordination rather than asserting a literal shared consciousness.",
+      "status": "MODEL",
+      "notes": "Operational and epistemic design boundary."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "docs/UNIVERSAL_KNOWLEDGE_ENGINE.md",
+      "reason": "Adds a historical technology pathway and a playable civilization-progression structure to the existing knowledge-engine proposal."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "docs/KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md",
+      "reason": "Uses stable knowledge-node identities and separate claim, evidence and implementation statuses."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "docs/RESEARCH_INBOX_AND_QUEST_ROUTER.md",
+      "reason": "Follows the existing source-capture and deliberate routing workflow."
+    },
+    {
+      "relation": "INSPIRES",
+      "target_ref": "docs/INTERPLANETARY_KNOWLEDGE_NETWORK.md",
+      "reason": "Connects network history to offline and delay-tolerant research collaboration."
+    },
+    {
+      "relation": "INSPIRES",
+      "target_ref": "docs/LEARNING_QUESTS_AND_GAMIFICATION.md",
+      "reason": "Converts computing history into voluntary, reproducible learning quests."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Valuable historical and architectural source; save as a reusable tech-tree foundation without interrupting existing P0/P1 engineering priorities.",
+    "target_quest": "computer-history-to-collective-civilization",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}
