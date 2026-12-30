@@ -48,6 +48,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Forschung und konkrete Artefakte
 
+- [ACM Graphics × Matrixgame — Renderer Benchmark Quest (2026-12-30)](ACM_GRAPHICS_RENDERER_BENCHMARK_QUEST_2026-12-30.md) — kontrollierter Vergleich von ACM GCanvas, Swing/Java2D und AWT BufferStrategy; untersucht Repaint-Batching, Timer/Pause, EDT, JDK-26-Kompatibilität und Wiederverwendung bestehender Spiele.
+
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Life to Biosphere: Evolution and Regenerative Agriculture](LIFE_TO_BIOSPHERE_EVOLUTION_AND_REGENERATIVE_AGRICULTURE_2026-12-19.md) — evidenzbewusste Quest-Spezifikation von präbiotischer Chemie über Ökosysteme und Landwirtschaft bis zu Astrobiologie und geschlossenen Lebenserhaltungssystemen; Status BACKLOG, keine neue Engine.
