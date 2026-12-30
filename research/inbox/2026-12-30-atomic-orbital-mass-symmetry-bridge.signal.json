@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-014",
+  "captured_at": "2026-12-30T10:45:00+01:00",
+  "source": {
+    "kind": "authoritative_physical_constants_and_reference_data",
+    "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii&ele=Fe",
+    "title": "NIST CODATA 2022 and iron atomic reference data; quantum orbital teaching reference",
+    "creator_or_publisher": "NIST; University of Calgary Chemistry Textbook",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "source_synthesis",
+    "language": "en"
+  },
+  "topic": {
+    "primary": "cross-domain geometry bridge between Newtonian mass modules, atomic mass records, and quantum orbital probability densities",
+    "domain": "computational_physics_atomic_physics_and_data_provenance",
+    "tags": [
+      "Newtonian gravity",
+      "CODATA 2022",
+      "proton electron mass ratio",
+      "iron-56",
+      "isotope mass",
+      "s orbital",
+      "d orbital",
+      "quantum probability density",
+      "3D symmetry",
+      "27-site core",
+      "icosahedral shell",
+      "evidence boundary",
+      "MODEL",
+      "FACT",
+      "HYPOTHESIS"
+    ]
+  },
+  "digest": {
+    "short_summary": "Created a cross-domain research design that permits one modular 3D geometry/data layer to represent mass distributions while keeping the governing physics of each domain separate. CODATA 2022 gives mp/me = 1836.152673426(32), not 6. NIST lists neutral Fe-56 mass 55.93493633 u, natural abundance 0.91754, and atomic number 26; NIST atomic data lists the neutral iron ground configuration ...3d6 4s2. Quantum orbital probability density comes from a wavefunction |psi|^2; s states have l=0 and spherical angular dependence, while d states have l=2 and non-spherical angular structure. Such densities may be imported as provenance-labelled spatial weights or as an expected electron mass-density source for a separate gravitational-field computation, but Newtonian gravity must not be used to derive atomic orbitals. The research plan also distinguishes mathematical arbitrary-depth recursion from finite IEEE-754 double precision and sets explicit metrics for comparing 6, 8, 12, 27 and 51-point geometries.",
+    "why_it_matters": "The user's programme can grow into a reusable computational language for spatial distributions without assuming that all phenomena share one force law. It creates a disciplined route from measured isotope and orbital data to mass ledgers, centres of mass, moments and gravitational multipoles. It also exposes arithmetic coincidences such as 56 = 7 x 8 as hypotheses rather than silently promoting them into physical laws.",
+    "limitations": [
+      "Atomic orbitals are quantum states and probability densities, not classical gravitational trajectories.",
+      "Electron-nucleus and electron-electron electromagnetic interactions govern ordinary atomic structure; Newtonian gravity is negligible at atomic scales.",
+      "The neutral Fe-56 atomic mass is not an exact integer multiple of proton mass; neutron mass, electron mass and nuclear binding-energy mass defect matter.",
+      "The integer divisibility 56 = 7 x 8 does not establish an eightfold 3D fundamental mass module.",
+      "A 3 x 3 x 3 count of 27 and the current 51-point geometry are candidate constructions, not established atomic structures or universal optima.",
+      "A double-precision simulation has finite precision and dynamic range; it cannot represent literally infinite refinement.",
+      "Natural iron abundance is a terrestrial measured reference and does not imply the same isotope fraction in every astrophysical environment.",
+      "Any gravity calculation using an orbital density must state whether it represents an expectation density and must not be confused with a solution of the quantum orbital problem."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "CODATA 2022 recommends a proton/electron mass ratio of 1836.152673426(32), with electron mass 9.1093837139(28)e-31 kg and proton mass 1.67262192595(52)e-27 kg.",
+      "status": "FACT_FROM_NIST_CODATA_2022",
+      "evidence_refs": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958143"
+      ],
+      "notes": "This corrects any interpretation that the electron is one sixth of the proton by mass. Any 1/6 pattern must specify a different physical or geometric quantity."
+    },
+    {
+      "claim": "NIST lists neutral Fe-56 relative atomic mass 55.93493633 u and natural isotopic abundance 0.91754.",
+      "status": "FACT_FROM_NIST_ATOMIC_WEIGHTS",
+      "evidence_refs": [
+        "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii&ele=Fe"
+      ],
+      "notes": "The exact isotopic mass is not 56 u and not an exact multiple of proton mass. Mass number 56 counts nucleons; atomic mass additionally reflects neutron/proton mass differences, electrons and binding energy."
+    },
+    {
+      "claim": "NIST atomic data lists iron atomic number 26 and neutral ground-state electron configuration [Ar]3d6 4s2.",
+      "status": "FACT_FROM_NIST_ATOMIC_DATA",
+      "evidence_refs": [
+        "https://physics.nist.gov/PhysRefData/Handbook/Tables/irontable1.htm"
+      ],
+      "notes": "The electron configuration is quantum atomic-structure data, not a Newtonian arrangement of point masses."
+    },
+    {
+      "claim": "For standard central-field orbitals, s states have l=0 and spherical angular dependence, d states have l=2 and non-spherical angular structure, and the hydrogenic radial-node count is n-l-1.",
+      "status": "FACT_FROM_QUANTUM_MECHANICS_REFERENCE",
+      "evidence_refs": [
+        "https://chem-textbook.ucalgary.ca/version2/chapter-6-main/development-of-quantum-theory/understanding-quantum-theory-of-electrons-in-atoms/"
+      ],
+      "notes": "These are properties of wavefunctions and angular momentum eigenstates, not observed classical electron paths."
+    },
+    {
+      "claim": "A modular geometry layer may ingest a normalized orbital probability density |psi|^2 and derive an expected electron mass-density source m_e|psi|^2 for a separate gravitational multipole calculation.",
+      "status": "MODEL_INTERFACE_PROPOSAL",
+      "evidence_refs": [
+        "https://chem-textbook.ucalgary.ca/version2/chapter-6-main/development-of-quantum-theory/understanding-quantum-theory-of-electrons-in-atoms/",
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958143"
+      ],
+      "notes": "This does not derive the orbital from gravity. It only uses a quantum-derived probability density as input to a distinct mass-gravity calculation."
+    },
+    {
+      "claim": "The 6-axis, 8-corner, 12-icosahedral, 27-grid and 51-point geometries can be compared under a common objective based on spatial moments, multipole error, conservation, orientation robustness and computational cost.",
+      "status": "HYPOTHESIS_WITH_TESTABLE_OPTIMIZATION_PROTOCOL",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityLab51Scenario.java",
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityFractalModuleLab.java",
+        "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md"
+      ],
+      "notes": "No candidate is labelled a universal optimum. The result depends on the objective, mass assignment, orientation, scale and force-field accuracy requirement."
+    },
+    {
+      "claim": "Arbitrary-depth recursive hierarchy is a mathematical construction; Java IEEE-754 double precision implements only finite precision and finite dynamic range.",
+      "status": "NUMERICAL_METHOD_FACT",
+      "evidence_refs": [
+        "https://docs.oracle.com/javase/specs/jls/se22/html/jls-4.html#jls-4.2.3",
+        "research/physics/2026-12-30-mass-symmetry-cross-domain-bridge.md"
+      ],
+      "notes": "Record recursion depth, minimum represented scale, rounding, overflow/underflow and truncation residuals."
+    }
+  ],
+  "links": [
+    {
+      "relation": "RESEARCH_DESIGN",
+      "target_ref": "research/physics/2026-12-30-mass-symmetry-cross-domain-bridge.md",
+      "reason": "Defines the separate Newtonian, quantum-orbital, geometric-mass and material-data layers, along with falsifiable experiment gates."
+    },
+    {
+      "relation": "DYNAMIC_TEST_UPDATE",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java",
+      "reason": "Adds three-seed dynamic Barnes-Hut force comparison and softened close-encounter checks; numerical promotion awaits CI."
+    },
+    {
+      "relation": "TRACKING_ISSUE",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/350",
+      "reason": "Tracks multi-seed validation, close encounters, conservation diagnostics and the cross-domain evidence boundary."
+    }
+  ],
+  "routing": {
+    "route": "VALIDATION_BACKLOG_AND_SOURCE_REGISTER",
+    "reason": "Preserve the atomic and materials ideas as a reusable evidence-backed interface specification, while continuing Newtonian engine validation as a separate task.",
+    "target_quest": "Gravity Lab — recursive mass modules, convergence and physical input provenance",
+    "status": "RESEARCH_DESIGN_CAPTURED; DYNAMIC_CI_PENDING"
+  }
+}
