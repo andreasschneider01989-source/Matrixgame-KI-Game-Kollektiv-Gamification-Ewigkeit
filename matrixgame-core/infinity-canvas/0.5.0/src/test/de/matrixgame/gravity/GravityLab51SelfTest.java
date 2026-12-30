@@ -18,6 +18,7 @@ public final class GravityLab51SelfTest {
         testRecursiveModuleCountsAndRandomMassLedger();
         testModuleTreeForceConvergesToDirectSummation();
         testDynamicBarnesHutMatchesDirectAndReducesWork();
+        testDynamicTreeTrajectoryAndConservationDiagnostics();
         testIcosahedralFarFieldImprovesOnCubic51Set();
         testNewtonianSimilarityScalingIsCovariant();
         testEnergyNormalizationIsWellConditionedNearZeroTotalEnergy();
@@ -234,6 +235,85 @@ public final class GravityLab51SelfTest {
         check(treeNext.totalSourceEvaluations()
                         == 2L * bodies.size() * (bodies.size() - 1),
                 "two-force-evaluation Verlet step records its exact direct work budget");
+    }
+
+
+    private static void testDynamicTreeTrajectoryAndConservationDiagnostics() {
+        GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                42L, 2, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+        Vec3 rotationAxis = new Vec3(0.31, 0.53, 0.77);
+        rotationAxis = rotationAxis.scale(1.0 / rotationAxis.norm());
+        List<MassPoint> movingBodies = new java.util.ArrayList<MassPoint>();
+        for (MassPoint body : model.leaves()) {
+            Vec3 velocity = rotationAxis.cross(body.position()).scale(0.04);
+            movingBodies.add(body.withKinematics(body.position(), velocity));
+        }
+        GravityState directState = new GravityState(0.0, movingBodies);
+        GravityState treeState = directState;
+        GravityConfig gravity = new GravityConfig(1.0, 0.01);
+        GravityDiagnostics.Summary initial = GravityDiagnostics.measure(directState, gravity);
+        double dt = 1e-4;
+        int steps = 24;
+        long treeEvaluations = 0L;
+        double theta = 0.25;
+        for (int step = 0; step < steps; step++) {
+            directState = GravityEngine.step(directState, gravity, dt);
+            BarnesHutGravityEngine.StepResult result =
+                    BarnesHutGravityEngine.step(treeState, gravity, dt, theta);
+            treeState = result.state();
+            treeEvaluations += result.totalSourceEvaluations();
+        }
+        GravityDiagnostics.Summary directFinal = GravityDiagnostics.measure(directState, gravity);
+        GravityDiagnostics.Summary treeFinal = GravityDiagnostics.measure(treeState, gravity);
+
+        double positionSquared = 0.0;
+        double velocitySquared = 0.0;
+        double directSpeedSquared = 0.0;
+        for (int i = 0; i < directState.bodies().size(); i++) {
+            MassPoint directBody = directState.bodies().get(i);
+            MassPoint treeBody = treeState.bodies().get(i);
+            positionSquared += treeBody.position().subtract(directBody.position()).normSquared();
+            velocitySquared += treeBody.velocity().subtract(directBody.velocity()).normSquared();
+            directSpeedSquared += directBody.velocity().normSquared();
+        }
+        double positionRms = Math.sqrt(positionSquared / directState.bodies().size())
+                / model.boundingRadius();
+        double velocityRms = Math.sqrt(velocitySquared
+                / directState.bodies().size())
+                / Math.max(1e-12, Math.sqrt(directSpeedSquared / directState.bodies().size()));
+        double treeEnergyDrift = Math.abs(GravityLab51ParameterSweep.normalizedEnergyChange(
+                initial, treeFinal));
+        double directEnergyDrift = Math.abs(GravityLab51ParameterSweep.normalizedEnergyChange(
+                initial, directFinal));
+        double treeMomentumDrift = treeFinal.linearMomentum().subtract(initial.linearMomentum()).norm();
+        double directMomentumDrift = directFinal.linearMomentum().subtract(initial.linearMomentum()).norm();
+        long directBudget = 2L * steps * movingBodies.size() * (movingBodies.size() - 1);
+
+        System.out.printf(java.util.Locale.ROOT,
+                "Dynamic tree trajectory: N=%d steps=%d theta=%.2f positionRms/R=%.6g velocityRms/V=%.6g%n",
+                movingBodies.size(), steps, theta, positionRms, velocityRms);
+        System.out.printf(java.util.Locale.ROOT,
+                "Dynamic tree costs: sourceEvaluations=%d directBudget=%d ratio=%.6g%n",
+                treeEvaluations, directBudget, (double) treeEvaluations / directBudget);
+        System.out.printf(java.util.Locale.ROOT,
+                "Dynamic tree diagnostics: energyDriftTree=%.6g energyDriftDirect=%.6g "
+                        + "momentumDriftTree=%.6g momentumDriftDirect=%.6g%n",
+                treeEnergyDrift, directEnergyDrift, treeMomentumDrift, directMomentumDrift);
+
+        check(Double.isFinite(positionRms) && Double.isFinite(velocityRms),
+                "dynamic tree trajectory discrepancies are finite");
+        check(positionRms < 0.02,
+                "dynamic tree position RMS remains below 2 percent of root radius over the test window");
+        check(velocityRms < 0.10,
+                "dynamic tree velocity RMS remains below 10 percent of reference RMS speed");
+        check(treeEvaluations < directBudget,
+                "dynamic tree multi-step run uses fewer source evaluations than direct summation");
+        check(Double.isFinite(treeEnergyDrift) && Double.isFinite(treeMomentumDrift),
+                "dynamic tree energy and momentum diagnostics remain finite");
+        check(directEnergyDrift < 1e-6,
+                "direct reference energy diagnostic remains small over the short test window");
+        check(directMomentumDrift < 1e-10,
+                "direct reference momentum drift remains small over the short test window");
     }
 
     private static void testIcosahedralFarFieldImprovesOnCubic51Set() {
