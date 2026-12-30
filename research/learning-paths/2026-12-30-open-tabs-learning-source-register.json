@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_date": "2026-12-30",
-  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit. Nächster chronologischer Viererblock 23–26 ergänzt: Modellkritik, Plancksche Quantisierung, Fermat/Huygens und Doppelspalt; sechs weitere Referenzquellen zu Schwarzkörperstrahlung, Wellenoptik und Quanteninterferenz. Nächster chronologischer Viererblock 27–30 ergänzt: Photoeffekt/Compton, Wellenfunktion/Born-Regel, Schrödinger/Tunneln, Pauli-Prinzip und Kernschalen; sieben zusätzliche OpenStax/NIST-Referenzen zur unabhängigen Kontrolle.",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit. Nächster chronologischer Viererblock 23–26 ergänzt: Modellkritik, Plancksche Quantisierung, Fermat/Huygens und Doppelspalt; sechs weitere Referenzquellen zu Schwarzkörperstrahlung, Wellenoptik und Quanteninterferenz. Nächster chronologischer Viererblock 27–30 ergänzt: Photoeffekt/Compton, Wellenfunktion/Born-Regel, Schrödinger/Tunneln, Pauli-Prinzip und Kernschalen; sieben zusätzliche OpenStax/NIST-Referenzen zur unabhängigen Kontrolle. Nächster chronologischer Viererblock 31–34 ergänzt: Unschärfe, Casimir/Lamb-Themen, zeitabhängige Schrödingerdynamik, klassische Korrespondenz, Missverständnisse und Quanteninterpretationen; acht unabhängige Referenzquellen ergänzt. Folge 34 wurde als englisch dargestellte/übersetzte Transcript-Fassung markiert.",
   "sources": [
     {
       "id": "yt.vazs.001",
@@ -738,6 +738,102 @@
       "status": "REFERENCE_PAGE_READ",
       "lang": "en",
       "method": "NIST constants wallet; exact SI-defining values for h, e and c"
+    },
+    {
+      "id": "yt.vazs.031",
+      "url": "https://www.youtube.com/watch?v=S_catiHOwiw",
+      "title": "Uncertainty relation, Casimir effect, Lamb shift and quantum fluctuations",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 18,917 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.032",
+      "url": "https://www.youtube.com/watch?v=hY2AdjYcTro",
+      "title": "Time-dependent Schrödinger equation and correspondence principle",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 34,975 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.033",
+      "url": "https://www.youtube.com/watch?v=RavR29kXUGw",
+      "title": "10 Misconceptions about Quantum Mechanics",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 24,330 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.034",
+      "url": "https://www.youtube.com/watch?v=THu3tWcZnC4",
+      "title": "Wavefunction Collapse: Bohmian Mechanics, Pilot Wave, Multiverses",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "en",
+      "method": "Public page scrape; English-rendered/translated Transcript section; 15,322 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.openstax.uncertainty",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-6-the-heisenberg-uncertainty-principle",
+      "title": "OpenStax — The Heisenberg Uncertainty Principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax educational chapter; standard deviations and position-momentum uncertainty"
+    },
+    {
+      "id": "ref.libretexts.ehrenfest",
+      "url": "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Introductory_Quantum_Mechanics_%28Fitzpatrick%29/03%3A_Fundamentals_of_Quantum_Mechanics/3.04%3A_Ehrenfest%27s_Theorem",
+      "title": "Richard Fitzpatrick / UT Austin — Ehrenfest's Theorem",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "University teaching material; expectation-value equations and their classical analogy"
+    },
+    {
+      "id": "ref.scholarpedia.casimir",
+      "url": "http://www.scholarpedia.org/article/Casimir_effect",
+      "title": "Scholarpedia — Casimir Effect",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Technical review; ideal conducting-plate result, boundary conditions and material-response caveats"
+    },
+    {
+      "id": "ref.eides.lamb",
+      "url": "https://arxiv.org/abs/hep-ph/0002158",
+      "title": "Eides, Grotch and Shelyuto — Theory of Light Hydrogenlike Atoms",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Review of bound-state QED corrections including Lamb-shift contributions"
+    },
+    {
+      "id": "ref.sep.bohm",
+      "url": "https://plato.stanford.edu/entries/qm-bohm/",
+      "title": "Stanford Encyclopedia of Philosophy — Bohmian Mechanics",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Reference entry; guiding equation, determinism and nonlocality"
+    },
+    {
+      "id": "ref.sep.manyworlds",
+      "url": "https://plato.stanford.edu/entries/qm-manyworlds/",
+      "title": "Stanford Encyclopedia of Philosophy — Many-Worlds Interpretation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Reference entry; Everett interpretation, branching and decoherence"
+    },
+    {
+      "id": "ref.sep.decoherence",
+      "url": "https://plato.stanford.edu/entries/qm-decoherence/",
+      "title": "Stanford Encyclopedia of Philosophy — The Role of Decoherence in Quantum Mechanics",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Reference entry; environment coupling and suppression of interference"
+    },
+    {
+      "id": "ref.mit.quantum.physics",
+      "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/",
+      "title": "MIT OpenCourseWare — Quantum Physics I",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "University course materials; uncertainty, quantum dynamics and time evolution"
     }
   ],
   "access_boundaries": [
