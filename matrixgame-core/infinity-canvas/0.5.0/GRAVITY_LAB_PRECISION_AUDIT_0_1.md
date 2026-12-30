@@ -685,3 +685,37 @@ Both workflows passed on source commit `4c306d4b6055ca5aff4f580a13cfe56275b4c440
 - [Repository-wide Matrixgame CI run #52732245617](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245617)
 
 The test implementation is in `GravityLab51SelfTest.testHydrogenicGridResolutionConvergence`. These are analytic hydrogenic MODEL references and voxel integration experiments, not an external real-iron density validation.
+
+
+### 10.16 Common-objective comparison of 6 / 8 / 12 / 27 / 51 point geometries
+
+A new deterministic audit compares five candidate point sets under one shared exterior-field objective:
+- 6 axial directions;
+- 8 cube corners;
+- 12 icosahedral directions;
+- 27 points on a 3 × 3 × 3 grid;
+- the existing 51-point set (27-point inner grid plus 24 signed permutations of (2,1,0)).
+
+**Normalization and sampling:** every point set is scaled to the same unit outer support radius, assigned equal point weights summing to one MODEL mass unit, and centred at its centre of mass. For each candidate, exterior acceleration is computed by direct point-source summation and compared with the monopole field of the same total mass at the same centre. The probe radii are r/R = 1.5, 2, 3 and 5. At each radius, 256 deterministic Fibonacci-sphere directions are sampled in six deterministic rigid orientations (1,536 probes per radius and candidate). RMS and maximum vector-field errors are reported relative to the monopole field magnitude.
+
+**CI evidence:** Java 11 compilation and the full Gravity Lab suite passed on head `c76a43bca33590c3c2f5bf19a880fc4ac2ec365c`:
+- [Adaptive Gravity Lab run #52734721424](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424)
+- [Repository-wide Matrixgame CI run #52734721375](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721375)
+- **7,293 Gravity Lab checks passed.**
+
+| Candidate | N | Fourth-moment ratio | RMS error r/R=1.5 | RMS error r/R=2 | RMS error r/R=3 | RMS error r/R=5 |
+|---|---:|---:|---:|---:|---:|---:|
+| 6 axial | 6 | infinity (mixed moment 0) | 35.8589% | 10.8082% | 2.11276% | 0.273340% |
+| 8 cube corners | 8 | 1.0 | 27.2212% | 7.58287% | 1.42413% | 0.182492% |
+| 12 icosahedral | 12 | 3.0 | 15.6379% | 2.74513% | 0.240746% | **0.0112319%** |
+| 27 grid core | 27 | 1.5 | 8.12237% | 2.42176% | 0.470401% | 0.0607577% |
+| 51 grid + shell | 51 | 3.5 | **3.26494%** | **0.698045%** | **0.115086%** | 0.0142471% |
+
+All five candidates have centre-of-mass residual below 3.3 × 10⁻¹⁷ in the generated point coordinates and normalized second-moment isotropy residual below 1.4 × 10⁻¹⁶. Thus all five pass the second-moment isotropy check, but their higher moments and exterior field errors differ markedly.
+
+The result is scale-dependent:
+- The 51-point set has the lowest tested RMS field error at r/R = 1.5, 2 and 3.
+- The 12-point icosahedral shell has the lowest tested RMS field error at r/R = 5.
+- The icosahedral shell's fourth-moment ratio is 3 (isotropic at fourth order); the 51-point set's is 3.5. The icosahedral sixth-moment ratio is 7.236068, so it is still anisotropic at sixth order.
+
+**Interpretation:** second-moment isotropy is not sufficient to predict the best field approximation at every distance. The 51-point composite performs best over the nearer tested exterior region, while the 12-point icosahedral shell wins at the farthest tested radius. This is not a universal optimum: it is a finite point-set comparison for equal masses, one support-radius convention, six orientations and the stated probe grid. It does not show that an atom, proton, iron nucleus, or astronomical structure has any of these geometries. The next comparison should apply the same compression and error objective to a converged, independently sourced volumetric electron-density distribution and then test orientation-averaged multipole residuals.

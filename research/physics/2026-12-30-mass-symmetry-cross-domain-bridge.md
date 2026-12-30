@@ -266,3 +266,20 @@ A separate 3d_z2 extent sweep held voxel spacing at approximately 2/3 a0 while i
 For the hydrogenic 3d_z2 full-space analytic reference, Mxx=Myy=30 a0² and Mzz=66 a0². The final expanded grid's relative errors were 0.0213802% and 0.0328986%, respectively.
 
 These tests reveal an important numerical distinction: increasing resolution inside a fixed finite box reduces voxel quadrature error, but cannot recover the probability tail outside that box. Since second moments weight density by squared distance, finite-domain truncation can remain a material bias even after voxel-level quadrature is fine. Therefore every imported density should report both its resolution and physical extent, plus an integrated electron-count residual; a converged grid at fixed extent does not by itself establish convergence to the full-space density.
+
+
+## 11. Common-objective geometry comparison — 6 / 8 / 12 / 27 / 51 points
+
+The geometry candidates are now compared under one shared Newtonian exterior-field objective rather than selected only by visual symmetry or point count. Each point set is normalized to the same outer support radius, total mass = 1 MODEL unit, equal point masses, and its own centre of mass. Direct point-source fields are compared with the same-centre monopole at four exterior radii (1.5, 2, 3 and 5 support radii), using 256 Fibonacci-sphere probe directions in six deterministic object orientations.
+
+The Java 11 CI comparison reports:
+- At r/R = 1.5, 2 and 3, the 51-point set has the lowest RMS field error among the five candidates (3.26494%, 0.698045%, 0.115086%).
+- At r/R = 5, the 12-point icosahedral shell has the lowest RMS error (0.0112319%), narrowly ahead of the 51-point set (0.0142471%).
+- Fourth-moment ratios are 1 (8 corners), 1.5 (27 grid), 3 (12 icosahedron) and 3.5 (51 points); the six-axis set has zero xy mixed fourth moment, so the ratio is undefined/infinite.
+- All five have centre-of-mass and second-moment isotropy residuals at numerical roundoff in this equal-weight construction.
+
+This shows that a candidate's relative merit depends on the distance band and observable. The 51-point construction is a promising near-field exterior representation in this particular comparison; the icosahedral shell is better at the most distant tested radius. It would be premature to call either universally optimal. The test compares idealized equal point masses, not real atomic structure or an experimentally measured material.
+
+CI evidence: [Gravity Lab run #52734721424](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424) and [repository-wide Matrixgame CI run #52734721375](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721375); **7,293 Gravity Lab checks passed** on head `c76a43bca33590c3c2f5bf19a880fc4ac2ec365c`.
+
+Next step: use a converged, provenance-labelled real multi-electron density grid as the common source distribution, compare 6/8/12/27/51 compression errors against its direct voxel field, and only then judge whether the geometric modules improve a domain-relevant prediction.

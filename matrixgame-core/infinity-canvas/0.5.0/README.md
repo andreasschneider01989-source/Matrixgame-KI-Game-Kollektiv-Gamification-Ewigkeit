@@ -191,3 +191,12 @@ The analytic hydrogenic voxel source now has separate tests for:
 - joint box-extent and resolution convergence at approximately fixed voxel spacing for 3d_z2.
 
 This distinction is important: increasing resolution reduces voxel quadrature error, but a fixed finite box still omits the probability tail. The 3d_z2 96³ grid at half extent 32 a0 captured 0.999969392 probability and reproduced Mxx=29.993585932 a0² and Mzz=65.978286948 a0², against analytic values 30 and 66. The full suite reports 7,231 passed checks in [Gravity Lab CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626) and [repository-wide Matrixgame CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245617). See audit section 10.15.
+
+
+## Equal-mass 3D geometry candidate audit — 6 / 8 / 12 / 27 / 51
+
+Run `java -cp build de.matrixgame.gravity.GravityGeometryCandidateAudit` after compiling the gravity package. The audit compares five candidate point sets at equal total MODEL mass and equal outer support radius. It samples 256 deterministic directions in six rigid orientations at r/R = 1.5, 2, 3 and 5, comparing direct point-source fields with the same-centre monopole.
+
+The validated CI result shows a scale-dependent trade-off: the 51-point set has the lowest RMS exterior-field error at r/R = 1.5, 2 and 3; the 12-point icosahedral shell has the lowest RMS error at r/R = 5. All candidates pass second-moment isotropy in this equal-weight construction, but their fourth moments and field errors differ. This is a geometric MODEL comparison, not evidence for atomic or nuclear point arrangements.
+
+Java 11 checks: **7,293 passed** in [Gravity Lab CI #52734721424](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424) and [repository-wide CI #52734721375](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721375). Detailed tables and error definitions are in [precision audit section 10.16](GRAVITY_LAB_PRECISION_AUDIT_0_1.md#1016-common-objective-comparison-of-6--8--12--27--51-point-geometries).
