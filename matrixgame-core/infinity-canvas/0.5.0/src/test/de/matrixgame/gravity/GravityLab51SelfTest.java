@@ -875,6 +875,13 @@ public final class GravityLab51SelfTest {
         check(grid.centerOfMassMeters().norm()
                         < 1e-9 * HydrogenicOrbitalMassSource.BOHR_RADIUS_METERS,
                 orbital.spectroscopicLabel() + " voxel centre of mass remains at the nucleus");
+        System.out.printf(java.util.Locale.ROOT,
+                "Hydrogenic voxel %s: capture=%.9f moments=(%.6f,%.6f,%.6f) "
+                        + "occupied=%d/%d%n",
+                orbital.spectroscopicLabel(), grid.capturedProbability(),
+                grid.secondMomentXXBohrSquared(), grid.secondMomentYYBohrSquared(),
+                grid.secondMomentZZBohrSquared(), grid.voxelCount(),
+                resolution * resolution * resolution);
         check(relativeDifference(grid.secondMomentXXBohrSquared(), expectedXX) < 0.02
                         && relativeDifference(grid.secondMomentYYBohrSquared(), expectedYY) < 0.02
                         && relativeDifference(grid.secondMomentZZBohrSquared(), expectedZZ) < 0.02,
