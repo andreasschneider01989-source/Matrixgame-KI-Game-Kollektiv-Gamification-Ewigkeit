@@ -399,3 +399,38 @@ The updated self-test suite reports **5,371 passed checks**. Both the dedicated 
 - [Matrixgame CI run #52724307433](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724307433)
 
 The test implementation is in `src/test/de/matrixgame/gravity/GravityLab51SelfTest.java`. It remains a deterministic MODEL experiment; the original direct engine remains the reference.
+
+
+### 10.8 Opening-angle Pareto sweep and angular-momentum diagnostic
+
+The 1,728-body seed-42 depth-3 configuration was evaluated over nine opening angles. Each approximate acceleration vector was compared against direct summation for the same positions, masses, G and softening. The cost ratio is the number of direct leaf interactions plus accepted aggregate modules, divided by the full ordered source-target pair budget.
+
+| θ | Maximum relative acceleration error | Source-evaluation cost ratio |
+|---:|---:|---:|
+| 0.00 | 7.52347×10⁻¹⁵ | 100.000% |
+| 0.10 | 7.52347×10⁻¹⁵ | 100.000% |
+| 0.15 | 7.52347×10⁻¹⁵ | 100.000% |
+| 0.20 | 2.81063×10⁻⁶ | 99.9783% |
+| 0.25 | 1.36367×10⁻⁴ | 95.8020% |
+| 0.35 | 8.97892×10⁻⁴ | 74.8995% |
+| 0.50 | 5.43864×10⁻³ | 57.1825% |
+| 0.65 | 9.75042×10⁻³ | 39.5427% |
+| 0.80 | 2.04379×10⁻² | 28.1954% |
+
+At θ=0.10 and 0.15, no aggregate was accepted for this particular arrangement, so the tree reproduces the direct calculation up to summation-order roundoff and saves no source evaluations. As θ increases, work is non-increasing, while the maximum force error generally grows in this specific sweep. This table is a configuration-specific Pareto trace, not a universal error law.
+
+The eight-step moving-body test now also measures angular momentum. Relative angular-momentum drift is normalized by the initial angular-momentum norm:
+
+| Diagnostic | Dynamic tree, θ=0.50 | Direct reference |
+|---|---:|---:|
+| Relative angular-momentum drift | 4.14145×10⁻⁶ | 2.63039×10⁻¹⁵ |
+| Normalized energy drift | 2.99813×10⁻⁹ | 2.65800×10⁻¹³ |
+| Absolute linear-momentum drift | 3.01865×10⁻⁹ | 4.87149×10⁻¹⁸ |
+
+This makes the trade-off clearer: a low instantaneous force error and small position discrepancy do not guarantee equally good conservation behaviour. The target-local monopole approximation is not pairwise mutual, so it can introduce net force and torque. The direct pairwise engine preserves the tested invariants to roundoff on this short run. Longer integrations and conservation-aware mutual tree schemes remain open work.
+
+The expanded suite reports **5,391 passed checks**. Both workflows passed on the code revision:
+- [Adaptive Gravity Lab run #52724723197](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724723197)
+- [Matrixgame CI run #52724723190](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724723190)
+
+The added regression prints the full theta/error/cost table and checks that theta=0 is the direct reference and that source-evaluation counts do not increase with larger opening angles. This validation is still a deterministic MODEL comparison; the direct engine remains the reference and the tree is not yet a production replacement.
