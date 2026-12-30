@@ -19,6 +19,7 @@ public final class GravityLab51SelfTest {
         testModuleTreeForceConvergesToDirectSummation();
         testDynamicBarnesHutMatchesDirectAndReducesWork();
         testDynamicTreeTrajectoryAndConservationDiagnostics();
+        testDynamicBarnesHutThetaParetoSweep();
         testDynamicBarnesHutMultiSeedSweep();
         testDynamicBarnesHutCloseEncounterSoftening();
         testIcosahedralFarFieldImprovesOnCubic51Set();
@@ -304,6 +305,11 @@ public final class GravityLab51SelfTest {
                 initial, directFinal));
         double treeMomentumDrift = treeFinal.linearMomentum().subtract(initial.linearMomentum()).norm();
         double directMomentumDrift = directFinal.linearMomentum().subtract(initial.linearMomentum()).norm();
+        double initialAngularMomentumNorm = Math.max(1e-12, initial.angularMomentum().norm());
+        double treeAngularMomentumDrift = treeFinal.angularMomentum()
+                .subtract(initial.angularMomentum()).norm() / initialAngularMomentumNorm;
+        double directAngularMomentumDrift = directFinal.angularMomentum()
+                .subtract(initial.angularMomentum()).norm() / initialAngularMomentumNorm;
         long directBudget = 2L * steps * movingBodies.size() * (movingBodies.size() - 1);
 
         System.out.printf(java.util.Locale.ROOT,
@@ -314,8 +320,10 @@ public final class GravityLab51SelfTest {
                 treeEvaluations, directBudget, (double) treeEvaluations / directBudget);
         System.out.printf(java.util.Locale.ROOT,
                 "Dynamic tree diagnostics: energyDriftTree=%.6g energyDriftDirect=%.6g "
-                        + "momentumDriftTree=%.6g momentumDriftDirect=%.6g%n",
-                treeEnergyDrift, directEnergyDrift, treeMomentumDrift, directMomentumDrift);
+                        + "momentumDriftTree=%.6g momentumDriftDirect=%.6g "
+                        + "angularMomentumDriftTree=%.6g angularMomentumDriftDirect=%.6g%n",
+                treeEnergyDrift, directEnergyDrift, treeMomentumDrift, directMomentumDrift,
+                treeAngularMomentumDrift, directAngularMomentumDrift);
 
         check(Double.isFinite(positionRms) && Double.isFinite(velocityRms),
                 "dynamic tree trajectory discrepancies are finite");
@@ -325,12 +333,51 @@ public final class GravityLab51SelfTest {
                 "dynamic tree velocity RMS remains below 10 percent of reference RMS speed");
         check(treeEvaluations < directBudget,
                 "dynamic tree multi-step run uses fewer source evaluations than direct summation");
-        check(Double.isFinite(treeEnergyDrift) && Double.isFinite(treeMomentumDrift),
-                "dynamic tree energy and momentum diagnostics remain finite");
+        check(Double.isFinite(treeEnergyDrift) && Double.isFinite(treeMomentumDrift)
+                        && Double.isFinite(treeAngularMomentumDrift),
+                "dynamic tree energy, linear-momentum and angular-momentum diagnostics remain finite");
+        check(directAngularMomentumDrift < 1e-10,
+                "direct reference angular-momentum drift remains small over the short test window");
         check(directEnergyDrift < 1e-6,
                 "direct reference energy diagnostic remains small over the short test window");
         check(directMomentumDrift < 1e-10,
                 "direct reference momentum drift remains small over the short test window");
+    }
+
+    private static void testDynamicBarnesHutThetaParetoSweep() {
+        GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                42L, 3, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+        List<MassPoint> bodies = model.leaves();
+        GravityConfig gravity = new GravityConfig(1.0, 0.01);
+        Vec3[] direct = GravityEngine.accelerations(bodies, gravity);
+        double[] openingAngles = {0.0, 0.10, 0.15, 0.20, 0.25, 0.35, 0.50, 0.65, 0.80};
+        long previousEvaluations = Long.MAX_VALUE;
+        System.out.println("Barnes-Hut Pareto sweep: theta, maxRelativeAccelerationError, costRatio");
+        for (double theta : openingAngles) {
+            BarnesHutGravityEngine.AccelerationResult tree =
+                    BarnesHutGravityEngine.accelerations(bodies, gravity, theta);
+            Vec3[] approximate = tree.accelerations();
+            double maximumRelativeError = 0.0;
+            for (int i = 0; i < direct.length; i++) {
+                double denominator = Math.max(1e-12, direct[i].norm());
+                maximumRelativeError = Math.max(maximumRelativeError,
+                        approximate[i].subtract(direct[i]).norm() / denominator);
+            }
+            double costRatio = (double) tree.sourceEvaluations()
+                    / tree.directPairEvaluationBudget();
+            System.out.printf(java.util.Locale.ROOT,
+                    "  theta=%.2f error=%.8g costRatio=%.8g%n",
+                    theta, maximumRelativeError, costRatio);
+            check(Double.isFinite(maximumRelativeError) && Double.isFinite(costRatio),
+                    "Barnes-Hut Pareto error and cost remain finite");
+            check(tree.sourceEvaluations() <= previousEvaluations,
+                    "larger Barnes-Hut opening angles do not increase source evaluations");
+            if (theta == 0.0) {
+                check(maximumRelativeError < 2e-12 && costRatio == 1.0,
+                        "theta=0 Pareto endpoint is the exact direct reference");
+            }
+            previousEvaluations = tree.sourceEvaluations();
+        }
     }
 
     private static void testDynamicBarnesHutMultiSeedSweep() {
