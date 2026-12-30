@@ -2,6 +2,30 @@
 
 ## Cosmic Motion / Reference Frame Lab
 
+## Adaptive Gravity Lab 3D — Java / Infinity Canvas
+
+The **Adaptive Gravity Lab 3D** is an additional Java Swing research view. It is launched from the game window with the button **Adaptive Gravity Lab 3D**, or directly with RunGravityLab.bat.
+
+- Java performs all force and trajectory calculations. The canvas only projects the 3D state into XY, XZ or YZ views; zoom, pan and projection never mutate physical state.
+- The Newtonian N-body engine uses pairwise equal-and-opposite forces and velocity-Verlet. An optional adaptive step-doubling controller compares one full step with two half steps, rejects inaccurate attempts, and reports accepted/rejected steps and an error estimate.
+- A pair-timescale guard additionally limits the proposed step using both the dynamical timescale and relative-velocity crossing time.
+- The initial scenario contains a central 1836 m_e monopole plus six dynamic satellites in three orthogonal orbital planes. The 51 module points are a geometric overlay; their gravity is not yet resolved as 51 independent masses. This avoids inventing an unverified binding force to hold a distributed core together.
+- The default residual-split satellite preset distributes the difference 1836.152673426 − 1836 equally across six markers. This matches the chosen numerical total by construction; it is **not** evidence that the proton contains six such physical satellites. The alternative 1 m_e per satellite preset is explicitly exploratory and is not mass-balanced to the proton ratio.
+- The engine uses G=1, model-length and model-time units. It is not SI-calibrated and does not claim a physical proton model.
+
+### Launch and verification
+
+Run RunGravityLab.bat to compile the Java engine and Swing view, run dependency-free self-tests, then open the lab. To launch the ordinary game, use Run.bat; its side panel now has a direct Gravity Lab button.
+
+### Numerical interpretation
+
+Variable-step Verlet does not inherit the same long-term symplectic guarantee as fixed-step Verlet. The adaptive controller is an accuracy experiment, not a promise of zero energy drift. The lab records total energy, linear momentum, angular momentum, minimum pair distance, timestep range, accepted/rejected attempts, and local error estimate. No random variables are used in the Newtonian force loop.
+
+The 51 geometric positions are generated as 27 points on a 3×3×3 inner grid plus 24 signed permutations of (2,1,0). Their centroid is zero and their second-moment tensor is 58 I in unit cell coordinates. The equal-volume sphere radius is a·cuberoot(153/(4π)) ≈ 2.301a; it is a volume reference, not a proof that a discrete physical core has spherical shape.
+
+The JSON export writes a read-only matrixgame.world-snapshot.v1 MODEL snapshot for later Canvas/data-bridge work. It contains dynamic bodies and explicit provenance, not hidden force calculations in the renderer.
+
+
 This is an additive continuation of 0.4.9. The original strategy simulation, Matrix Core integration, and zoomable Research Canvas remain intact. The new Cosmic Motion entry point centres the existing research graph on six source-linked reference-frame cards.
 
 ### Start
