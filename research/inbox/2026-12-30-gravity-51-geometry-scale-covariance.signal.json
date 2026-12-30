@@ -31,15 +31,16 @@
     ]
   },
   "digest": {
-    "short_summary": "The 51-point arrangement has zero centroid and second moment 58 a^2 I, but its fourth moments are pure=154 a^4 and mixed=44 a^4, giving ratio 3.5 rather than the rotationally invariant ratio 3. This identifies residual fourth-order cubic anisotropy. Newtonian N-body equations also have a precise similarity transformation under mass and length rescaling; the Java force kernel and one velocity-Verlet step are checked against it. A deterministic fixed-versus-adaptive convergence matrix now covers 16 initial-condition combinations and 80 solver runs, exporting a provenance-labelled CSV artifact.",
-    "why_it_matters": "The audit refines the symmetry claim instead of overstating it, and introduces a general scale-covariance test for comparing simulations at different mass/size/speed scales. It creates a reproducible bridge between geometry, classical mechanics, numerical validation and future parameter sweeps.",
+    "short_summary": "The 51-point arrangement has zero centroid and second moment 58 a^2 I, but its fourth moments are pure=154 a^4 and mixed=44 a^4, giving ratio 3.5 rather than the rotationally invariant ratio 3. This identifies residual fourth-order cubic anisotropy. Newtonian N-body equations also have a precise similarity transformation under mass and length rescaling; the Java force kernel and one velocity-Verlet step are checked against it. A deterministic fixed-versus-adaptive convergence matrix now covers 16 initial-condition combinations and 80 solver runs, exporting a provenance-labelled CSV artifact. The 80-run sweep found second-order convergence for fixed Velocity-Verlet, and showed that adaptive step-doubling is not uniformly more accurate at equal cost; the tighter tolerance is more accurate but more expensive.",
+    "why_it_matters": "The audit refines the symmetry claim instead of overstating it, and introduces a general scale-covariance test for comparing simulations at different mass/size/speed scales. It creates a reproducible bridge between geometry, classical mechanics, numerical validation and future parameter sweeps. The first reproducible parameter matrix now supplies quantitative evidence about convergence, computational cost, and radial response without requiring a visual interpretation.",
     "limitations": [
       "The 51-point property is a mathematical fact about the chosen equal-weight coordinate set, not evidence that a physical object or proton has this structure.",
       "Second-moment isotropy does not imply full rotational symmetry; fourth-order moments retain a cubic signature.",
       "Newtonian scale covariance validates consistency of a Newtonian solver, not the empirical adequacy of Newtonian gravity for every scale.",
       "The proton/electron mass ratio is a NIST CODATA reference value; assigning its residual to six markers is a fitted-by-construction model choice, not a physical constituent claim.",
       "The G=1 simulation is dimensionless and not SI-calibrated. At proton/electron scales, the Newtonian gravitational-to-Coulomb force ratio is about 4.41e-40.",
-      "Adaptive scale covariance requires dimensional absolute tolerances and time-step bounds to be rescaled consistently; the current automated metamorphic test covers the force kernel and fixed-step Verlet update."
+      "Adaptive scale covariance requires dimensional absolute tolerances and time-step bounds to be rescaled consistently; the current automated metamorphic test covers the force kernel and fixed-step Verlet update.",
+      "The adaptive comparison is not yet a full statistical benchmark; the current sweep covers 16 deterministic cases and one nominal central-field period each."
     ]
   },
   "claims": [
@@ -98,6 +99,24 @@
         "Issue #350 — Gravity Lab: 51-point precision audit and parameter/convergence sweep"
       ],
       "notes": "The reference is the same Newtonian seven-body model at dt=T/4000, not an exact solution or experimental data. CSV includes endpoint discrepancies, energy/momentum drift, radial range, minimum separation and estimated force-evaluation cost."
+    },
+    {
+      "claim": "Across 16 initial-condition combinations, fixed Velocity-Verlet mean endpoint RMS error decreases by approximately a factor of four when the number of steps per nominal orbit doubles from 200 to 400 to 800.",
+      "status": "NUMERICALLY_OBSERVED_IN_MODEL_SWEEP",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52715118554",
+        "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md"
+      ],
+      "notes": "Mean errors are normalized by R and measured against a 4000-step fixed-step reference of the same seven-body model. This is a convergence check, not experimental validation."
+    },
+    {
+      "claim": "Across the sweep, adaptive tolerance 1e-8 reduced mean endpoint-position RMS error to 8.6825e-6 R at a mean estimated cost of 5060 force evaluations, while fixed 800-step Velocity-Verlet averaged 1.3954e-4 R at 1600 evaluations. Adaptive tolerance 1e-6 had similar average cost to fixed-800 but slightly larger mean endpoint error.",
+      "status": "NUMERICALLY_OBSERVED_IN_MODEL_SWEEP",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52715118554",
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityLab51ParameterSweep.java"
+      ],
+      "notes": "Force-evaluation counts are algorithmic estimates (two acceleration evaluations per fixed Verlet step; six per step-doubling attempt). Adaptive is not uniformly superior at matched cost."
     }
   ],
   "links": [
@@ -135,12 +154,17 @@
       "relation": "ADDS_PARAMETER_STUDY",
       "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityLab51ParameterSweep.java",
       "reason": "Reproducible headless fixed-versus-adaptive parameter/convergence matrix with CSV output."
+    },
+    {
+      "relation": "RESULTS_AND_CSV_ARTIFACT",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52715118554",
+      "reason": "Dedicated Java 11 CI run with 67 passing Gravity Lab checks and uploaded 80-row parameter-sweep CSV artifact."
     }
   ],
   "routing": {
     "route": "VALIDATION_BACKLOG",
     "reason": "The geometry and Newtonian similarity properties are now executable and regression tested. The next step is a deterministic parameter/convergence matrix; no further visualization or physical proton-structure claim is warranted yet.",
     "target_quest": "Issue #350 — Gravity Lab: 51-point precision audit and parameter/convergence sweep",
-    "status": "PARAMETER_SWEEP_IMPLEMENTED"
+    "status": "PARAMETER_SWEEP_EXECUTED_AND_DOCUMENTED"
   }
 }
