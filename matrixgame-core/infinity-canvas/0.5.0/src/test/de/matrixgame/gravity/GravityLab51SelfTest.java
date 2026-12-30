@@ -345,14 +345,16 @@ public final class GravityLab51SelfTest {
                     BarnesHutGravityEngine.accelerations(bodies, gravity, 0.25);
             BarnesHutGravityEngine.AccelerationResult coarse =
                     BarnesHutGravityEngine.accelerations(bodies, gravity, 0.50);
+            Vec3[] fineValues = fine.accelerations();
+            Vec3[] coarseValues = coarse.accelerations();
             double fineError = 0.0;
             double coarseError = 0.0;
             for (int i = 0; i < direct.length; i++) {
                 double denominator = Math.max(1e-12, direct[i].norm());
                 fineError = Math.max(fineError,
-                        fine.accelerations()[i].subtract(direct[i]).norm() / denominator);
+                        fineValues[i].subtract(direct[i]).norm() / denominator);
                 coarseError = Math.max(coarseError,
-                        coarse.accelerations()[i].subtract(direct[i]).norm() / denominator);
+                        coarseValues[i].subtract(direct[i]).norm() / denominator);
             }
             double fineCost = (double) fine.sourceEvaluations()
                     / fine.directPairEvaluationBudget();
