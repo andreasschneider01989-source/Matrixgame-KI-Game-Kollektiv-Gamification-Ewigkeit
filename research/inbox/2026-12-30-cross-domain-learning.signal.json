@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-003",
+  "captured_at": "2026-12-30T04:01:43+01:00",
+  "source": {
+    "kind": "other",
+    "url": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/docs/aristotle-stringtheory-learning-path-2026-12-30/research/learning-paths/2026-12-30-matrixgame-cross-domain-integration-blueprint.md",
+    "title": "Matrixgame Cross-Domain Learning Blueprint — Logic, Mechanics, AI, Energy and Didactics",
+    "creator_or_publisher": "Matrixgame research synthesis",
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de",
+    "notes": "Synthesis of seven playlist transcript texts, selected other open YouTube learning videos, accessible Matrixgame Notion/GitHub documents and dated external research. Public ChatGPT conversation tabs were blocked and not read. One chemistry video returned has_transcript=false."
+  },
+  "topic": {
+    "primary": "Cross-domain scientific learning, proof-to-simulation, responsible gamification and reusable model interfaces",
+    "domain": "learning",
+    "tags": [
+      "Matrixgame",
+      "Collective AI Games",
+      "Boolean Logic",
+      "Lagrangian Mechanics",
+      "Reference Frames",
+      "Neural Networks",
+      "Fusion Energy",
+      "Retrieval Practice",
+      "Generalization",
+      "Proof-to-Simulation"
+    ]
+  },
+  "digest": {
+    "short_summary": "The synthesis connects public playlist transcripts on Newton, potential, stationary action and the world-formula question with open videos on Boolean logic, neural networks, gaming and fusion energy. It maps these learning goals onto existing Matrixgame contracts and current PRs without creating a second graph, compiler, simulation engine or quest manager.",
+    "why_it_matters": "It turns cross-domain similarity into typed, testable interfaces: logical preconditions to action validation; mechanics to Model IR and RunManifest; astronomy to frame/epoch-tagged vectors; AI learning to held-out generalization tests; and game-based learning to delayed recall and transfer.",
+    "limitations": [
+      "Only seven of 143 main-playlist videos have transcript text retrieved in this snapshot; other entries remain NOT_RETRIEVED.",
+      "Episodes 1, 2, 3 and 5 are German auto-generated ASR with timed cues; episodes 7, 9 and 58 came from public page Transcript sections without cue timestamps.",
+      "The Chemistry Telekolleg video returned has_transcript=false and was not summarized.",
+      "The neural-network, game-learning and fusion videos are older public explainers; current claims were checked against 2026 peer-reviewed or official sources where available.",
+      "The ChatGPT conversation tabs were blocked by browser security policy; their contents were not accessed through another route.",
+      "The Learning Bridge Map is a proposed curriculum projection, not an implemented runtime service.",
+      "Stationary action is a stationarity condition, not necessarily a global minimum.",
+      "Game-cognition meta-analysis reports small associations; no claim that every game improves intelligence is made."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The public logic lesson explains AND, OR and NOT through truth tables and compound Boolean conditions.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=DOjP8rTjCWs"
+      ],
+      "notes": "German transcript retrieved with 268 segments. Useful for formal rule validation, not physical causality."
+    },
+    {
+      "claim": "Playlist episodes 7 and 9 connect conservative potentials and the Lagrangian action formulation to classical mechanics.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=Eg8SGgpGeyU",
+        "https://www.youtube.com/watch?v=IE7yvseghOA"
+      ],
+      "notes": "Public page Transcript sections; no cue timestamps. Clarify stationarity δS=0 rather than universal minimum."
+    },
+    {
+      "claim": "Episode 58 presents unification history through electromagnetism, Kaluza-Klein, relativistic quantum field theory and the challenge of gravity.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=jE5RkSSC3II",
+        "https://home.cern/science/physics/standard-model/"
+      ],
+      "notes": "Popular-science transcript is a source report; use CERN and specialist literature to check physical claims."
+    },
+    {
+      "claim": "The neural-network source describes feature vectors, weighted connections, gradient-based training and the distinction between training fit and unseen-data generalization.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=mH6Jy2COhFQ"
+      ],
+      "notes": "Page scrape contained a transcript section; source itself points to a correction/FAQ follow-up. Artificial neurons are software models, not biological neurons."
+    },
+    {
+      "claim": "A 2026 meta-analysis of retrieval, spacing and interleaving practice found positive average effects in school classrooms, with moderators.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://link.springer.com/article/10.1007/s10648-026-10225-5"
+      ],
+      "notes": "53 studies, 7,303 participants; average g=.37 retrieval/testing, .20 spacing, .40 interleaving. Effects depend on learning context and feedback."
+    },
+    {
+      "claim": "A 2026 systematic review and meta-analysis found statistically significant but small associations between video-game play and several cognitive domains.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/42184801/"
+      ],
+      "notes": "133 studies, 14,245 participants. Not proof that every game improves general intelligence."
+    },
+    {
+      "claim": "The ITER Council update of 19 November 2026 reports assembly, installation, commissioning preparations and licensing progress, not commercial grid electricity.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.iter.org/39th-iter-council-meeting-iter-sustains-strong-project-execution"
+      ],
+      "notes": "Dated official engineering project update."
+    },
+    {
+      "claim": "Matrixgame already has a canonical pipeline for source observations, claims/evidence, ConceptFrames, Model IR, engine adapters, RunManifest/EventJournal, review and learning quests.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://app.notion.com/p/443fb725cedd8180a23ae3e594e3251b"
+      ],
+      "notes": "Workspace architecture document, not external scientific validation."
+    },
+    {
+      "claim": "A cross-domain Learning Bridge Map can provide a versioned curriculum projection over existing nodes and quest contracts without replacing the canonical knowledge graph.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/docs/UNIVERSAL_KNOWLEDGE_ENGINE.md",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/docs/LEARNING_QUESTS_AND_GAMIFICATION.md"
+      ],
+      "notes": "Proposed data projection, not an implemented runtime service."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "RS-20261230-002",
+      "reason": "Adds three further playlist transcript texts (episodes 7, 9 and 58) and bridges open logic, AI, gaming and fusion learning tabs."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #325 — Cosmic Motion Reference Frames",
+      "reason": "Maps astronomy learning to existing typed frame and epoch contracts."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #324 — Cognitive Training & Multiplayer Go Strategy Lab",
+      "reason": "Maps generalization and game training to current DecisionTrace and search/learning work."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #293 — Cognitive Lab",
+      "reason": "Maps Boolean truth tables and action conditions to existing logic tools."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "Issue #22 — LUMINI compiler and engine contract",
+      "reason": "Connects potential/action and fusion balance examples to existing Model IR and engine adapter work."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #269 — Gravity Lab",
+      "reason": "Routes Newton/potential/orbit experiments through the already planned solver consolidation."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #271 — Formal Methods Bridge",
+      "reason": "Preserves conditional proof, model and empirical validity as separate statuses."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "PR #304 — Knowledge Forge and PR #291 — Training Register",
+      "reason": "Adds source-grounded routes for spaced retrieval, transfer and delayed testing."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "The synthesis is ready for human review as a documentation/data slice. It links existing modules and does not change the P0/P1 engineering dependency chain.",
+    "target_quest": "Existing Physics A–Z / Knowledge Forge / Q279 route",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}
