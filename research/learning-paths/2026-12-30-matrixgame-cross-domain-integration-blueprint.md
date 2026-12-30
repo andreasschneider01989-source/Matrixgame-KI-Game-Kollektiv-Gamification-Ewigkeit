@@ -4,7 +4,7 @@ Status: research synthesis and proposed learning route; documentation only, no n
 
 ## Evidence access
 
-The 143-video playlist has eleven transcript texts retrieved: episodes 1, 2, 3 and 5 via YouTube's German auto-generated transcript capability, and episodes 7, 9 and 58 from public page text with an explicit Transcript section. The remaining 132 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
+The 143-video playlist has eleven transcript texts retrieved: episodes 1, 2, 3, 4 and 5 via YouTube's German auto-generated transcript capability, and episodes 6, 7, 8, 9 and 58 from public page text with an explicit Transcript section. The remaining 132 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
 
 Additional open videos with transcript text: Boolean circuits (https://www.youtube.com/watch?v=DOjP8rTjCWs), neural networks (https://www.youtube.com/watch?v=mH6Jy2COhFQ), gaming and cognition (https://www.youtube.com/watch?v=Ts2rfY6naGU), fusion energy (https://www.youtube.com/watch?v=lj4IC70kDIU). The Chemistry Telekolleg page (https://www.youtube.com/watch?v=LAt02x4Pplc) returned has_transcript=false and is not summarized.
 
