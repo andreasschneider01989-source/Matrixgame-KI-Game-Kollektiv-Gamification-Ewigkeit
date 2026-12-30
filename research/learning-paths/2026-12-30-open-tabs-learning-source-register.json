@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_date": "2026-12-30",
-  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit. Nächster chronologischer Viererblock 23–26 ergänzt: Modellkritik, Plancksche Quantisierung, Fermat/Huygens und Doppelspalt; sechs weitere Referenzquellen zu Schwarzkörperstrahlung, Wellenoptik und Quanteninterferenz.",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit. Nächster chronologischer Viererblock 23–26 ergänzt: Modellkritik, Plancksche Quantisierung, Fermat/Huygens und Doppelspalt; sechs weitere Referenzquellen zu Schwarzkörperstrahlung, Wellenoptik und Quanteninterferenz. Nächster chronologischer Viererblock 27–30 ergänzt: Photoeffekt/Compton, Wellenfunktion/Born-Regel, Schrödinger/Tunneln, Pauli-Prinzip und Kernschalen; sieben zusätzliche OpenStax/NIST-Referenzen zur unabhängigen Kontrolle.",
   "sources": [
     {
       "id": "yt.vazs.001",
@@ -650,6 +650,94 @@
       "status": "REFERENCE_PAGE_READ",
       "lang": "en",
       "method": "Experimental demonstration; single detection events and accumulated interference pattern"
+    },
+    {
+      "id": "yt.vazs.027",
+      "url": "https://www.youtube.com/watch?v=ePHLPelvlPQ",
+      "title": "Photoeffekt und Comptonstreuung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 25,270 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.028",
+      "url": "https://www.youtube.com/watch?v=iiNEkfitCVI",
+      "title": "Wellenfunktion, Wahrscheinlichkeit und Messung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 25,156 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.029",
+      "url": "https://www.youtube.com/watch?v=pcOdX6y-LIg",
+      "title": "Schrödinger-Gleichung und Tunneleffekt",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 22,506 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.030",
+      "url": "https://www.youtube.com/watch?v=YtMsShYU3AY",
+      "title": "Pauli-Prinzip, Orbitale und Kernschalenmodell",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 34,586 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.openstax.photo.compton",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-summary",
+      "title": "OpenStax — Photoelectric Effect and Compton Effect",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax summary; threshold frequency, work function, Compton scattering and conservation"
+    },
+    {
+      "id": "ref.openstax.duality",
+      "url": "https://openstax.org/books/physics/pages/21-3-the-dual-nature-of-light",
+      "title": "OpenStax — The Dual Nature of Light",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; photon energy/momentum and Compton collision"
+    },
+    {
+      "id": "ref.openstax.schrodinger",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation",
+      "title": "OpenStax — The Schrödinger Equation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; stationary wave equation, boundary conditions and Born interpretation"
+    },
+    {
+      "id": "ref.openstax.tunneling",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers",
+      "title": "OpenStax — Quantum Tunneling through Potential Barriers",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; transmission probability and barrier-width dependence"
+    },
+    {
+      "id": "ref.openstax.pauli",
+      "url": "https://openstax.org/books/college-physics/pages/30-9-the-pauli-exclusion-principle",
+      "title": "OpenStax — The Pauli Exclusion Principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; fermion exclusion and electron configurations"
+    },
+    {
+      "id": "ref.openstax.quantumchem",
+      "url": "https://openstax.org/books/chemistry/pages/6-3-development-of-quantum-theory",
+      "title": "OpenStax — Development of Quantum Theory",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chemistry chapter; four electron quantum numbers and two electrons per orbital"
+    },
+    {
+      "id": "ref.nist.codata2022",
+      "url": "https://physics.nist.gov/cuu/pdf/wallet_2022.pdf",
+      "title": "NIST CODATA 2022 Fundamental Constants",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "NIST constants wallet; exact SI-defining values for h, e and c"
     }
   ],
   "access_boundaries": [
