@@ -27,6 +27,11 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Data Structures Tech Tree v0.1](../matrixgame-protocol/data-structures-tech-tree.v0.1.json) — maschinenlesbarer Lern- und Integrationsbaum mit 19 Knoten, 24 Kanten, Modul-Mappings und Benchmark-Vertrag.
 - [Issue #343 — First benchmarked Data Structures learning quest](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/343) — Backlog-Vertikalscheibe für ArrayList, HashMap, PriorityQueue und Graph-Traversierung; keine Unterbrechung der P0/P1-Reihenfolge.
 - [Knowledge Crossroads — bilingual text adventure](KNOWLEDGE_CROSSROADS_TEXT_ADVENTURE_2026-12-30.md) — experimentelle Quest über alle sechs Welten, acht Szenen, transparente Punktevektoren, Quellenstatus und mehrsprachige Inhalte.
+- [Von Aristoteles zur Stringtheorie — playlist index](../research/inbox/2026-12-30-vazs-playlist-index.json) — vollständiger Snapshot von 143 Video-IDs in Original-Playlistreihenfolge (Stand 30.12.2026); Transkriptstatus separat erfasst.
+- [Episode 001 — Prolog und wissenschaftliches Weltbild](VON_ARISTOTELES_ZUR_STRINGTHEORIE_EPISODE_001_RESEARCH.md) — 25:28-Minuten-Transkriptanalyse mit Zeitmarken, Gleichungs- und Korrekturspur sowie Matrixgame-Experimenten.
+- [Episode Research Schema](../matrixgame-protocol/research-episode.schema.json) — sprachneutraler JSON-Schema-Vertrag für Video-/Vorlesungsanalysen.
+- [Episode 001 Research Record](../research/inbox/2026-12-30-vazs-episode-001.json) — maschinenlesbare Claims, Formeln, Zeitmarken, Quellenstatus und offene Fragen.
+- [Issue #344 — Episode-indexed physics research pipeline](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/344) — Backlog für Video-für-Video-Analyse, Experimente und didaktische Artefakte.
 - [Portable Quest Content Schema](../matrixgame-protocol/quest-content.schema.json) — sprachneutraler JSON-Schema-Vertrag für lokalisierte Quests und stabile Szenen-/Antwort-IDs.
 - [Portable Quest Run Schema](../matrixgame-protocol/quest-run.schema.json) — datensparsames RunManifest für reproduzierbare und vergleichbare Lernläufe.
 - [Knowledge Crossroads Quest Data](../quests/knowledge-crossroads/quest.json) — zweisprachiger Maschineninhalt mit acht Missionen, sechs Welten und festen Bewertungsregeln.

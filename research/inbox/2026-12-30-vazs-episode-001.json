@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "episode.vazs.001.prologue",
+  "series_id": "series.urknall-weltall-leben.von-aristoteles-zur-stringtheorie",
+  "playlist_index": 1,
+  "source": {
+    "video_id": "mS1-V2EzIqo",
+    "url": "https://www.youtube.com/watch?v=mS1-V2EzIqo",
+    "title": "Können wir die Welt verstehen? Die großen Theorien von Aristoteles zur Stringtheorie | Josef Gaßner",
+    "channel": "Urknall, Weltall und das Leben",
+    "published_at": "2016-10-07T19:00:04Z",
+    "duration_seconds": 1528
+  },
+  "transcript": {
+    "status": "AVAILABLE",
+    "language": "de",
+    "track_kind": "ASR",
+    "segment_count": 583,
+    "captured_at": "2026-12-30T04:20:00+01:00",
+    "full_text_stored": false,
+    "notes": "Complete German auto-generated YouTube caption track was retrieved. Automatic speech recognition can mishear technical terms, names and numerical values. Only original summaries, selected timestamps and independent corrections are stored here; the full transcript is not copied."
+  },
+  "status": "INDEPENDENTLY_CHECKED",
+  "summary": "The prologue presents physics as a multi-generational effort to build and revise a coherent but never-final picture of the world. It previews a path from classical mechanics and Lagrangian methods through relativity, atomic and nuclear physics, quantum mechanics, quantum field theory and the Standard Model toward candidate quantum-gravity approaches and string theory. Its central methodological thread is that observations constrain models, while models must also make predictions that can be tested. The episode then uses the Nebra Sky Disc as a historical case of astronomical observation, horizon geometry and calendar-related interpretation.",
+  "timeline": [
+    {
+      "time_seconds": 0,
+      "topic": "The world as a long-lived puzzle",
+      "note": "Gaßner introduces the desire to understand the world as an enduring puzzle and presents scientific knowledge as a mosaic assembled across generations."
+    },
+    {
+      "time_seconds": 192,
+      "topic": "Scope of the theory journey",
+      "note": "The roadmap names classical mechanics, Lagrangian methods, special and general relativity, celestial mechanics, atomic/nuclear/particle physics, quantum mechanics, quantum field theory, the Standard Model, gauge symmetries, the Higgs mechanism, loop quantum gravity and string theory."
+    },
+    {
+      "time_seconds": 439,
+      "topic": "Fundamental constants and decay questions",
+      "note": "The speaker asks why fundamental constants and decay processes have their observed properties. The automatic transcript around the uranium-238 half-life is unclear and must not be used as a numeric reference."
+    },
+    {
+      "time_seconds": 581,
+      "topic": "Observation, data, hypotheses and experiments",
+      "note": "The proposed workflow moves from observations and data to candidate regularities, then to deliberate experiments that probe a model's predictions and details."
+    },
+    {
+      "time_seconds": 697,
+      "topic": "Raven paradox and induction",
+      "note": "The speaker uses the black-raven example to show why repeated confirming observations cannot logically guarantee a universal empirical law."
+    },
+    {
+      "time_seconds": 734,
+      "topic": "Mathematics and proof",
+      "note": "Mathematics is presented as more than notation: it enables formal derivation and proof. The research record distinguishes proof inside mathematics from empirical support for a physical model."
+    },
+    {
+      "time_seconds": 856,
+      "topic": "No final world-picture",
+      "note": "The speaker emphasizes that scientific models remain open to revision by later generations and inherit constraints and insights from earlier work."
+    },
+    {
+      "time_seconds": 939,
+      "topic": "Prediction as a strength of theories",
+      "note": "The episode notes that theories are valuable because they generate predictions, not merely because they explain known observations."
+    },
+    {
+      "time_seconds": 981,
+      "topic": "Nebra Sky Disc introduced",
+      "note": "The prologue turns to the Bronze Age Nebra Sky Disc as an example of a material object encoding observations of celestial patterns."
+    },
+    {
+      "time_seconds": 1140,
+      "topic": "Horizon arcs and 82-degree span",
+      "note": "The speaker describes horizon arcs with an approximate 82-degree opening. This measurement is preserved as a source report; the interpretation should be checked against museum documentation and geometry."
+    },
+    {
+      "time_seconds": 1256,
+      "topic": "Brocken alignment and solstice",
+      "note": "The speaker describes aligning the disc with the horizon and the Brocken to relate the observed sunset position to the annual solar cycle."
+    },
+    {
+      "time_seconds": 1470,
+      "topic": "Open-ended invitation",
+      "note": "The episode closes by inviting viewers into the longer journey and acknowledges that not every question can yet be answered."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "vazs001.science-as-generational-model-building",
+      "statement": "The episode presents scientific knowledge as a cumulative, revisable, multi-generational construction of models from observations and prior work.",
+      "status": "SOURCE_REPORT",
+      "time_seconds": 55,
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=mS1-V2EzIqo"
+      ],
+      "note": "Paraphrase of the speaker's central framing; not a claim that the current scientific world-picture is complete."
+    },
+    {
+      "claim_id": "vazs001.models-and-predictions",
+      "statement": "Scientific theories are valuable partly because they derive predictions that can be compared with observations and experiments.",
+      "status": "SOURCE_REPORT",
+      "time_seconds": 939,
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=mS1-V2EzIqo"
+      ],
+      "note": "The episode explicitly emphasizes predictive capability."
+    },
+    {
+      "claim_id": "vazs001.proof-versus-empirical-support",
+      "statement": "A mathematical proof establishes a result within a formal system and its assumptions; it does not, by itself, prove that a physical model accurately describes nature.",
+      "status": "INTERPRETATION",
+      "time_seconds": 734,
+      "evidence_refs": [
+        "https://www.nist.gov/pml/special-publication-330/sp-330-section-2"
+      ],
+      "note": "Critical clarification for the game: mathematical derivation, model assumptions and empirical validation are separate epistemic layers."
+    },
+    {
+      "claim_id": "vazs001.raven-paradox",
+      "statement": "The black-raven example illustrates a problem about inductive confirmation: many confirming observations do not logically entail a universal empirical law.",
+      "status": "SOURCE_REPORT",
+      "time_seconds": 697,
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=mS1-V2EzIqo"
+      ],
+      "note": "Later lessons should teach Hempel's raven paradox carefully, including the logical-equivalence puzzle about non-black non-ravens; a single well-defined counterexample can challenge a universal statement."
+    },
+    {
+      "claim_id": "vazs001.speed-of-light-si",
+      "statement": "The speed of light in vacuum is exactly 299792458 m/s in the SI definition.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "time_seconds": 439,
+      "evidence_refs": [
+        "https://www.nist.gov/pml/special-publication-330/sp-330-section-2",
+        "https://www.bipm.org/en/measurement-units/si-defining-constants"
+      ],
+      "note": "The episode uses the rounded form 3×10^8 m/s. Exact numerical value is an SI defining constant, not an explanation of why the physical constant has its role."
+    },
+    {
+      "claim_id": "vazs001.planck-constant-si",
+      "statement": "The Planck constant h is exactly 6.62607015×10^-34 J·s in the SI definition.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "time_seconds": 439,
+      "evidence_refs": [
+        "https://www.nist.gov/pml/special-publication-330/sp-330-section-2",
+        "https://www.bipm.org/en/measurement-units/si-defining-constants"
+      ],
+      "note": "The episode gives a rounded value near 6.6×10^-34 J·s. Distinguish h from the reduced Planck constant ℏ=h/(2π)."
+    },
+    {
+      "claim_id": "vazs001.uranium-half-life-correction",
+      "statement": "The authoritative half-life values are about 700 million years for U-235 and 4.47 billion years for U-238; the auto-generated transcript wording around U-238 is unclear/inconsistent and is not a reliable quotation.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "time_seconds": 439,
+      "evidence_refs": [
+        "https://www.cdc.gov/radiation-emergencies/hcp/isotopes/uranium-235-238.html",
+        "https://www.cnsc-ccsn.gc.ca/eng/nuclear-safety-security/educational-resources/radiation/atoms-nuclides-radioisotopes/"
+      ],
+      "note": "Do not attribute the conflicting ASR rendering as an exact quote. Verify against the audio before deciding whether the speaker misspoke or the automatic captions misrecognized the number."
+    },
+    {
+      "claim_id": "vazs001.nebra-age-and-significance",
+      "statement": "The Nebra Sky Disc is about 3,600 years old and is recognized by UNESCO as the oldest known concrete depiction of cosmic phenomena.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "time_seconds": 981,
+      "evidence_refs": [
+        "https://www.unesco.org/en/memory-world/nebra-sky-disc",
+        "https://www.lda-lsa.de/presse-und-oeffentlichkeitsarbeit/presseinformationen/archiv-der-presseinformationen/2020/131120-datierung-himmelsscheibe"
+      ],
+      "note": "The archaeological dating and find context remain source-backed; symbolism and function should still be distinguished as interpretation."
+    },
+    {
+      "claim_id": "vazs001.nebra-solstice-brocken",
+      "statement": "The official State Museum of Prehistory describes an alignment from the Mittelberg toward the Brocken at the summer solstice, relating the horizon arc to the sun's position.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "time_seconds": 1256,
+      "evidence_refs": [
+        "https://www.landesmuseum-vorgeschichte.de/en/nebra-sky-disc/the-place-of-discovery",
+        "https://www.landesmuseum-vorgeschichte.de/himmelsscheibe-von-nebra/der-fundort"
+      ],
+      "note": "This supports the alignment interpretation. The episode's 82-degree value remains recorded as a source report until directly checked against archaeological measurements."
+    },
+    {
+      "claim_id": "vazs001.nebra-phases",
+      "statement": "The Sky Disc was modified through multiple phases; the full/crescent moon and star field precede later additions such as the horizon arcs and the ship motif.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "time_seconds": 1090,
+      "evidence_refs": [
+        "https://www.landesmuseum-vorgeschichte.de/himmelsscheibe-von-nebra/die-phasen-der-himmelsscheibe"
+      ],
+      "note": "This refines the prologue's compressed narrative; the five-phase museum account should guide the game record."
+    }
+  ],
+  "equations": [
+    {
+      "equation_id": "vazs001.speed-of-light",
+      "expression": "c = 299792458 m/s",
+      "origin": "INDEPENDENT_REFERENCE",
+      "status": "ESTABLISHED_RELATION",
+      "variables": [
+        "c: speed of light in vacuum"
+      ],
+      "assumptions": [
+        "SI units; vacuum"
+      ],
+      "note": "The SI defines this value exactly. A unit-dependent numerical value is not by itself a deeper explanation of the constant."
+    },
+    {
+      "equation_id": "vazs001.planck-constant",
+      "expression": "h = 6.62607015e-34 J s",
+      "origin": "INDEPENDENT_REFERENCE",
+      "status": "ESTABLISHED_RELATION",
+      "variables": [
+        "h: Planck constant"
+      ],
+      "assumptions": [
+        "SI units"
+      ],
+      "note": "Do not confuse h with ℏ = h/(2π)."
+    },
+    {
+      "equation_id": "vazs001.newton-inverse-square",
+      "expression": "F_g = G m1 m2 / r^2",
+      "origin": "SOURCE_QUESTION_RECONSTRUCTED",
+      "status": "ESTABLISHED_RELATION",
+      "variables": [
+        "G: Newtonian gravitational constant",
+        "m1,m2: masses",
+        "r: separation"
+      ],
+      "assumptions": [
+        "Newtonian regime",
+        "Point masses or spherically symmetric bodies outside their mass distribution"
+      ],
+      "note": "A useful reconstruction of the speaker's question about inverse-square behavior."
+    },
+    {
+      "equation_id": "vazs001.coulomb-inverse-square",
+      "expression": "F_e = (1/(4*pi*epsilon0)) q1 q2 / r^2",
+      "origin": "SOURCE_QUESTION_RECONSTRUCTED",
+      "status": "ESTABLISHED_RELATION",
+      "variables": [
+        "epsilon0: vacuum permittivity",
+        "q1,q2: electric charges",
+        "r: separation"
+      ],
+      "assumptions": [
+        "Electrostatic vacuum point-charge model"
+      ],
+      "note": "Shares an inverse-square radial dependence with Newtonian gravity, but differs in source quantity, sign behavior and physical interaction."
+    },
+    {
+      "equation_id": "vazs001.radioactive-decay",
+      "expression": "N(t) = N0 * exp(-lambda*t); T_half = ln(2)/lambda",
+      "origin": "DERIVED_EXPLANATION",
+      "status": "ESTABLISHED_RELATION",
+      "variables": [
+        "N0: initial number of undecayed nuclei",
+        "N(t): expected remaining nuclei",
+        "lambda: decay constant",
+        "T_half: half-life",
+        "t: elapsed time"
+      ],
+      "assumptions": [
+        "A single decay constant and statistically independent decays for the simple exponential model"
+      ],
+      "note": "Individual decay times are stochastic; the exponential law describes ensemble statistics."
+    },
+    {
+      "equation_id": "vazs001.sunset-azimuth",
+      "expression": "cos(A) = sin(delta) / cos(phi)  [horizon altitude 0; azimuth convention must be declared]",
+      "origin": "DERIVED_EXPLANATION",
+      "status": "MODEL",
+      "variables": [
+        "A: solar azimuth",
+        "delta: solar declination",
+        "phi: observer latitude"
+      ],
+      "assumptions": [
+        "Ideal geometric horizon",
+        "Spherical Earth approximation",
+        "Atmospheric refraction and local terrain not yet included",
+        "Use the westward sunset solution and state azimuth convention"
+      ],
+      "note": "Candidate relation for a later Nebra-horizon experiment; it does not independently verify the disc's measured 82-degree geometry."
+    }
+  ],
+  "concepts": [
+    "epistemology.scientific-method",
+    "epistemology.induction",
+    "epistemology.hypothesis-testing",
+    "epistemology.mathematical-proof-vs-empirical-validation",
+    "physics.fundamental-constants",
+    "physics.inverse-square-law",
+    "physics.radioactive-decay",
+    "astronomy.solar-declination",
+    "astronomy.horizon-azimuth",
+    "archaeoastronomy.nebra-sky-disc",
+    "history.scientific-knowledge-transfer"
+  ],
+  "open_questions": [
+    "Which mathematical and empirical steps connect the inverse-square laws of gravity and electrostatics to spatial geometry and Gauss's law?",
+    "How should the game formalize the distinction between a theorem, a model assumption, a measured parameter and an empirically validated prediction?",
+    "What exact words and numeric values are spoken in the uranium segment at roughly 07:19–07:55, and which errors belong to ASR versus the original audio?",
+    "How do the Sky Disc's horizon arcs map to solar sunrise/sunset azimuths at the Mittelberg latitude, and what is the uncertainty from terrain and atmospheric refraction?",
+    "Which parts of the Sky Disc's proposed calendar function are directly supported by archaeology and which are interpretive reconstruction?"
+  ],
+  "matrixgame_routes": [
+    {
+      "world": "Noctis",
+      "module": "Evidence Ledger / Research Inbox",
+      "purpose": "Store transcript status, source reports, independent corrections, open questions and provenance.",
+      "relation": "DIRECT_APPLICATION"
+    },
+    {
+      "world": "Aurelia",
+      "module": "Knowledge Forge / Concept IDs",
+      "purpose": "Connect stable concepts, claims, equations, experiments and lesson nodes.",
+      "relation": "DIRECT_APPLICATION"
+    },
+    {
+      "world": "Solaria",
+      "module": "LUMINI Formula Compiler / Matrixgame Science",
+      "purpose": "Check units, constants, inverse-square relations and exponential decay.",
+      "relation": "DIRECT_APPLICATION"
+    },
+    {
+      "world": "Pelagia",
+      "module": "Knowledge Graph / Research pathways",
+      "purpose": "Represent prerequisites, derivations, evidence support and competing models as typed edges.",
+      "relation": "DIRECT_APPLICATION"
+    },
+    {
+      "world": "Vulkan",
+      "module": "Simulation Lab",
+      "purpose": "Run reproducible decay and astronomical geometry experiments with explicit assumptions.",
+      "relation": "DIRECT_APPLICATION"
+    },
+    {
+      "world": "Sylva",
+      "module": "Cross-disciplinary Learning",
+      "purpose": "Use the epistemic workflow as a method example; avoid treating natural systems as simple code analogies.",
+      "relation": "LEARNING_PATH"
+    }
+  ],
+  "limitations": [
+    "The transcript is a YouTube auto-generated German ASR track, not a human-edited transcript.",
+    "This record summarizes and analyzes the source; it does not reproduce the full copyrighted transcript.",
+    "The full playlist index is a metadata snapshot captured on 2026-12-30 and may change.",
+    "The 82-degree horizon-arc measurement has not yet been independently confirmed in the sources checked.",
+    "The exact uranium-238 wording requires audio-level verification; the ASR text is not trustworthy for that number.",
+    "Mathematical consistency and successful simulation do not establish empirical truth.",
+    "The playlist's title strings may be auto-localized; video IDs and URLs are the stable references."
+  ],
+  "provenance": {
+    "captured_at": "2026-12-30T04:30:00+01:00",
+    "prepared_by": "Matrixgame research session",
+    "method": "Full German auto-generated caption transcript retrieved; timestamps were retained for key sections; selected factual claims were checked against NIST/BIPM, CDC/CNSC, UNESCO and the State Museum of Prehistory sources.",
+    "source_material_policy": "No full transcript copied. Public record contains original paraphrases, short time references, external references and independent corrections. The source video and its captions retain their original rights status."
+  }
+}
