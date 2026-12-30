@@ -337,3 +337,44 @@ The automated 51/6 suite reports **134 passed checks**, including:
 - a far-field approximation error budget and a comparison with the earlier cubic 51-point arrangement.
 
 **Interpretation:** this is a validated computational construction and a starting point for a convergence study. It does not establish a naturally occurring fractal mass distribution, an infinitely resolved object, or a new law of gravity. Dynamic tree forces, multiple seeds, unrestricted independent submass draws, depth-convergence of density slopes, and 3D rendering remain separate follow-up experiments.
+
+### 10.6 Dynamic Barnes–Hut octree prototype (MODEL only)
+
+The earlier static module-tree field evaluator has now been complemented by an independent dynamic force engine, `BarnesHutGravityEngine`. It builds a spatial octree from the current body positions for each force evaluation and stores each node's total mass and centre of mass. The existing direct `GravityEngine` remains unchanged and is the correctness reference.
+
+For a target particle:
+- a node containing the target is always opened, preventing self-force through an aggregate monopole;
+- a leaf bucket evaluates every other body directly;
+- a distant node may be replaced by its monopole when its geometric diameter divided by target distance is below the selected opening angle (	heta).
+
+At (	heta=0), all source-target interactions are evaluated and the resulting accelerations agree with the direct force kernel to floating-point tolerance. One velocity-Verlet step at (	heta=0) also agrees with the direct integrator.
+
+#### Direct acceleration comparison at 1,728 bodies
+
+A seed-42 depth-3 icosahedral mass hierarchy was used with the same positions, masses, gravitational constant and softening for both engines. Maximum relative acceleration errors were measured per target against direct summation:
+
+| Opening angle | Maximum relative acceleration error | Source evaluations / direct budget |
+|---:|---:|---:|
+| (	heta=0.25) | (1.38648\times10^{-4}) (0.0138648%) | 95.802% |
+| (	heta=0.50) | (5.32372\times10^{-3}) (0.532372%) | 57.1825% |
+
+The stricter opening angle is markedly more accurate but saves only about 4.2% of source evaluations for this particular spatial distribution. The looser setting saves about 42.8%, with a larger but still sub-1% maximum relative acceleration error in this test. These are measurements from one deterministic model and one softening configuration, not universal error guarantees.
+
+#### Short moving-body trajectory comparison
+
+A rigid-rotation velocity field was assigned to the 1,728 generated masses, with zero net initial linear momentum by construction. Direct Velocity-Verlet and the dynamic tree integrator were run from identical states for eight steps using (Delta t=10^{-4}), (G=1), softening length 0.01 and (	heta=0.50).
+
+| Diagnostic | Dynamic tree | Direct reference |
+|---|---:|---:|
+| Source evaluations | 27,381,312 | 47,748,096 |
+| Cost ratio | 57.3453% | 100% |
+| Normalized position RMS discrepancy vs direct | (2.18242\times10^{-10}R) | 0 |
+| Normalized velocity RMS discrepancy vs direct | (2.36975\times10^{-5}V) | 0 |
+| Normalized energy drift (|Delta E|/(|K_0|+|U_0|)) | (2.99813\times10^{-9}) | (2.65800\times10^{-13}) |
+| Absolute linear-momentum drift | (3.01865\times10^{-9}) | (4.87149\times10^{-18}) |
+
+The tree reduced the source-evaluation count by about 42.65% in this short run. Its energy and momentum drift were larger than the direct reference, although still small in absolute/model-normalized terms over this short interval. This is expected for a target-local monopole approximation: interactions are not evaluated as equal-and-opposite mutual pairs, so exact global momentum conservation is not guaranteed. Longer trajectories and close-encounter tests remain necessary.
+
+The successful Java 11 CI run [#52721683927](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52721683927) compiled the new engine, ran **5,331 Gravity Lab checks**, and also completed the geometry audit, static fractal audit, 80-row solver sweep, existing Infinity Canvas tests, and Cosmic Reference Frame checks.
+
+**Interpretation:** the first dynamic tree prototype is validated against the direct engine for (	heta=0) and has a measurable accuracy/cost trade-off for (	heta>0). It is not yet a replacement for direct summation. The next gate is a multi-seed, longer-duration, close-encounter benchmark with matched error budgets and conservation diagnostics.
