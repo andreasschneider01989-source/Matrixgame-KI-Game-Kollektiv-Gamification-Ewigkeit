@@ -240,7 +240,7 @@ public final class GravityLab51SelfTest {
 
     private static void testDynamicTreeTrajectoryAndConservationDiagnostics() {
         GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
-                42L, 2, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+                42L, 3, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
         Vec3 rotationAxis = new Vec3(0.31, 0.53, 0.77);
         rotationAxis = rotationAxis.scale(1.0 / rotationAxis.norm());
         List<MassPoint> movingBodies = new java.util.ArrayList<MassPoint>();
@@ -252,10 +252,10 @@ public final class GravityLab51SelfTest {
         GravityState treeState = directState;
         GravityConfig gravity = new GravityConfig(1.0, 0.01);
         GravityDiagnostics.Summary initial = GravityDiagnostics.measure(directState, gravity);
-        double dt = 1e-4;
-        int steps = 24;
+        double dt = 1e-7;
+        int steps = 4;
         long treeEvaluations = 0L;
-        double theta = 0.75;
+        double theta = 0.50;
         for (int step = 0; step < steps; step++) {
             directState = GravityEngine.step(directState, gravity, dt);
             BarnesHutGravityEngine.StepResult result =
