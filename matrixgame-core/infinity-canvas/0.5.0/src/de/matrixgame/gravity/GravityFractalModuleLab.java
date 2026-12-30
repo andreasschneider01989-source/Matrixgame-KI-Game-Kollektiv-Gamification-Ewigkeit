@@ -147,7 +147,7 @@ public final class GravityFractalModuleLab {
         node.boundingRadius = bound;
     }
 
-    private static List<Vec3> buildIcosahedronDirections() {
+    static List<Vec3> icosahedralDirectionsForAudit() {\n        return DIRECTIONS;\n    }\n\n    private static List<Vec3> buildIcosahedronDirections() {
         List<Vec3> points = new ArrayList<Vec3>(CHILDREN_PER_MODULE);
         for (int firstSign : new int[] {-1, 1}) {
             for (int secondSign : new int[] {-1, 1}) {
