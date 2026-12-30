@@ -4,7 +4,7 @@ Status: research synthesis and proposed learning route; documentation only, no n
 
 ## Evidence access
 
-The 143-video playlist has twenty-three transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–22 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 120 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
+The 143-video playlist has twenty-seven transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–26 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 116 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
 
 Additional open videos with transcript text: Boolean circuits (https://www.youtube.com/watch?v=DOjP8rTjCWs), neural networks (https://www.youtube.com/watch?v=mH6Jy2COhFQ), gaming and cognition (https://www.youtube.com/watch?v=Ts2rfY6naGU), fusion energy (https://www.youtube.com/watch?v=lj4IC70kDIU). The Chemistry Telekolleg page (https://www.youtube.com/watch?v=LAt02x4Pplc) returned has_transcript=false and is not summarized.
 
@@ -122,3 +122,16 @@ New transcript sections cover:
 The playlist snapshot now stands at **23/143 retrieved transcript texts**; 120 remain NOT_RETRIEVED. The matrix now contains 16 analyzed episodes (4,6,8,10–22) and 46 reusable tokens. New design/backlog quests: GR_CLOCK_NETWORK, SCHWARZSCHILD_GEOMETRY_LAB, GRAVITY_SIGNAL_OBSERVATORY and GEODESIC_PATH_COURT.
 
 Important corrections: static-clock time dilation is not an infaller's proper time; a Schwarzschild-coordinate divergence at the horizon is not a physical singularity; Pound-Rebka frequency shift is different from Shapiro radar delay; timelike geodesics locally extremize proper time, with local/global caveats. No GR runtime or second engine is claimed.
+
+
+## 30 December 2026 — next chronological playlist tranche (episodes 23–26)
+
+New transcript sections cover:
+- Episode 23: model regimes and limits, including the distinction between classical GR and hypothetical quantum-gravity degrees of freedom.
+- Episode 24: blackbody radiation, ultraviolet catastrophe and Planck's discrete energy hypothesis.
+- Episode 25: Fermat's stationary optical path and Huygens' secondary wavefront construction.
+- Episode 26: Young's double slit, classical interference, single-quantum detections and which-path information.
+
+The playlist snapshot now stands at **27/143 retrieved transcript texts**; 116 remain NOT_RETRIEVED. The matrix now contains 20 analyzed episodes (4,6,8,10–26) and 60 reusable tokens. New design/backlog quests: MODEL_REGIME_COURT, PLANCK_SPECTRUM_LAB, WAVEFRONT_FERMAT_LAB and DOUBLE_SLIT_QUANTUM_LAB.
+
+Guardrails: Fermat's principle is stationary rather than always globally least time; spectral densities need frequency/wavelength Jacobians; classical field amplitudes are not quantum probability amplitudes; which-path information is physical coupling/information, not conscious observation. No quantum or wave-engine runtime is claimed.
