@@ -27,6 +27,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Folgen 19 bis 22: Schwarzschild, klassische GR-Tests und Geodäten](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-019-020-021-022.md) — gravitative Uhrengänge, Ereignishorizont, Shapiro/Pound-Rebka und Eigenzeit.
 - [Folgen 23 bis 26: Modellkritik, Planck, Wellenfronten und Doppelspalt](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-023-024-025-026.md) — Modellregime, Quantisierung, Optik und Quanteninterferenz.
 - [Folgen 27 bis 30: Photon, Wellenfunktion, Tunneln und Pauli-Prinzip](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-027-028-029-030.md) — Photoeffekt, Comptonstreuung, Born-Regel, Schrödinger und fermionische Besetzung.
+- [Folgen 31 bis 34: Unschärfe, Schrödinger-Dynamik und Quanteninterpretationen](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-031-032-033-034.md) — Unschärfe, Casimir/Lamb, Ehrenfest, Missverständnisse und Interpretationen.
 - [Maschinenlesbare Folge-/Token-Matrix](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json) — Episodenkonzepte, Formeln, Tests, Tokens und Cross-Domain-Routen.
 - [Playlist-Metadaten und Transkriptstatus](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-playlist.json) — alle 143 Videos in Reihenfolge, explizite Transkriptzugriffs- und Statusfelder.
 - [Offenes Quellenregister](../research/learning-paths/2026-12-30-open-tabs-learning-source-register.json) — Provenienz für öffentliche Tabs, Transcript-Status und Zugriffsgrenzen.
@@ -67,6 +68,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Playlist ResearchSignal RS-20261230-007](../research/inbox/2026-12-30-playlist-episodes-019-020-021-022.signal.json) — Schwarzschild-Zeitdilatation, Horizont, Rotverschiebung, Shapiro-Delay und Geodäten.
 - [Playlist ResearchSignal RS-20261230-008](../research/inbox/2026-12-30-playlist-episodes-023-024-025-026.signal.json) — Modellregime, Planck, Fermat/Huygens und Doppelspalt.
 - [Playlist ResearchSignal RS-20261230-009](../research/inbox/2026-12-30-playlist-episodes-027-028-029-030.signal.json) — Photoeffekt/Compton, Wellenfunktion, Tunneln und Pauli-Prinzip.
+- [Playlist ResearchSignal RS-20261230-010](../research/inbox/2026-12-30-playlist-episodes-031-032-033-034.signal.json) — Unschärfe, Schrödinger-Dynamik und Interpretationsfamilien.
 - [Cross-domain ResearchSignal RS-20261230-003](../research/inbox/2026-12-30-cross-domain-learning.signal.json) — neun quellen- und statusgetrennte Aussagen mit acht Verknüpfungen zu bestehenden Matrixgame-Arbeiten.
 
 ## Forschung und konkrete Artefakte
