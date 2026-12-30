@@ -4,7 +4,7 @@ Status: research synthesis and proposed learning route; documentation only, no n
 
 ## Evidence access
 
-The 143-video playlist has fifteen transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–14 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 128 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
+The 143-video playlist has nineteen transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–18 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 124 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
 
 Additional open videos with transcript text: Boolean circuits (https://www.youtube.com/watch?v=DOjP8rTjCWs), neural networks (https://www.youtube.com/watch?v=mH6Jy2COhFQ), gaming and cognition (https://www.youtube.com/watch?v=Ts2rfY6naGU), fusion energy (https://www.youtube.com/watch?v=lj4IC70kDIU). The Chemistry Telekolleg page (https://www.youtube.com/watch?v=LAt02x4Pplc) returned has_transcript=false and is not summarized.
 
@@ -96,3 +96,16 @@ The playlist snapshot now stands at 15/143 retrieved transcript texts; 128 remai
 - ENERGY_MOMENTUM_LEDGER — test rest energy, total energy, relativistic momentum and the low-speed limit.
 
 These remain design proposals, not implemented runtime features. OpenStax references were registered for Rutherford/Bohr, time dilation, length contraction, Lorentz transformation, relativistic energy and momentum. Keep proper time, coordinate time, rest mass, total energy and reference frame explicit; do not introduce a velocity-dependent rest-mass shortcut. No new physics engine or vector-space solver is created.
+
+
+## 30 December 2026 — next chronological playlist tranche (episodes 15–18)
+
+The next four transcript sections extend the path from special to general relativity:
+- Episode 15: frame-aware interpretation and common special-relativity misunderstandings.
+- Episode 16: Minkowski diagrams, light cones, worldlines and proper-time comparison.
+- Episode 17: local equivalence principle, freely falling frames and tidal effects.
+- Episode 18: metric tensor, Einstein tensor, stress-energy tensor and field equation.
+
+The playlist snapshot now stands at **19/143 retrieved transcript texts**; 124 remain NOT_RETRIEVED. The matrix now contains 12 analyzed episodes (4,6,8,10–18) and 34 reusable tokens. New design/backlog quests: FRAME_CHECK_COURT, MINKOWSKI_WORLDLINE_LAB, EQUIVALENCE_ELEVATOR and METRIC_TENSOR_WORKSHOP.
+
+Key guardrail: equivalence is local; tidal effects remain. The Einstein equation is a nonlinear coupled PDE system. A symbolic metric/tensor exercise is not a GR solver. No GR runtime, second engine or parallel solver is claimed.
