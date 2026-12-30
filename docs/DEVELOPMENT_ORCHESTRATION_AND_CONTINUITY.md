@@ -259,3 +259,14 @@ For each later session append:
 - New quest designs remain backlog only: PHOTON_MATTER_COLLISION_LAB, WAVEFUNCTION_PROBABILITY_LAB, QUANTUM_BARRIER_LAB, PAULI_SHELL_BUILDER.
 - Guardrails: photoelectric threshold depends on frequency/work function; Compton is separate; Born rule uses |psi|²; tunneling preserves energy; exchange symmetry applies to identical particles; neutron-star stability requires dense-matter EOS/beta equilibrium beyond a cartoon.
 - No quantum runtime, complex-amplitude solver or many-body engine. Follow existing Issue #22/#271/#293 and Q279 priority contracts.
+
+
+### 2026-12-30 — Transcript tranche 31/32/33/34: uncertainty and interpretation
+
+- Extended playlist coverage from 31 to 35 retrieved transcript texts out of 143; 108 remain NOT_RETRIEVED.
+- Added detailed report for Heisenberg uncertainty and energy-time distinctions; Casimir/Lamb precision topics; time-dependent Schrödinger equation/Ehrenfest/correspondence; common quantum misconceptions; and Copenhagen/Bohm/Everett interpretation families.
+- Extended matrix to 28 analyzed episodes (4,6,8,10–34) and 93 reusable tokens; all new quest proposals carry explicit tests.
+- Added ResearchSignal RS-20261230-010 and eight independent references (OpenStax uncertainty, MIT Quantum Physics I, Fitzpatrick/Ehrenfest, Scholarpedia/Casimir, Eides et al./bound-state QED, SEP/Bohm, SEP/Many Worlds, SEP/decoherence).
+- New quest designs remain backlog only: UNCERTAINTY_REFERENCE_LAB, VACUUM_BOUNDARY_LAB, SCHRODINGER_CORRESPONDENCE_LAB, QUANTUM_MISCONCEPTION_COURT, QUANTUM_INTERPRETATION_COURT.
+- Guardrails: energy-time relations are formulation-dependent; ideal Casimir formula has strict assumptions; Lamb-shift derivation is not fully present in the transcript; Schrödinger is nonrelativistic; expectation values not classical trajectories; interpretations are separate from the shared prediction formalism.
+- No quantum runtime. Follow Issue #22/#271/#293 and Q279 dependency chain.
