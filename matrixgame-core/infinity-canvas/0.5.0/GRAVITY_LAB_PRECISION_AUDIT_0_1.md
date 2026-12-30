@@ -138,7 +138,7 @@ New regression checks:
 - Newtonian mass/length/time similarity for force acceleration;
 - Newtonian similarity for one velocity-Verlet update.
 
-The geometry audit can be run with:
+The geometry audit can be run with. Its shell keys are normalized by (a^2), so the output is scale-independent for any positive cell edge:
 
 ```bash
 java -cp build de.matrixgame.gravity.GravityLab51GeometryAudit
