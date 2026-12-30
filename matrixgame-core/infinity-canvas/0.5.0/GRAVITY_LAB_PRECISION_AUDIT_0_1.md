@@ -314,11 +314,20 @@ The deterministic seed-42 depth-4 run used:
 - radial-shell mass multipliers in [0.5, 2.0];
 - 20,736 leaves and 208 distinct radial mass shells.
 
-The generator reported a finite similarity dimension of approximately 2.1518 and a centre of mass within floating-point roundoff of the origin (components of order (10^{-17})). These figures describe this seeded model instance only. The CI job produced:
+The generator reported a finite similarity dimension of approximately 2.151824 and a centre of mass within floating-point roundoff of the origin (components of order (10^{-17})). The four seeded contractions were 0.3296626, 0.3063964, 0.3111440 and 0.3137676. The outer support bound was 0.994652 and 208 distinct radial mass shells were populated. These figures describe this seeded model instance only. The CI job produced:
 - `gravity-fractal-density.csv`: radial shell counts, masses, shell volumes, density and cumulative mass;
 - `gravity-fractal-field.csv`: direct field versus monopole/tree approximations across multiple radii and directions.
 
-The automated 51/6 suite currently reports 132 passed checks, including:
+The 16 radial density bins contained 11 occupied bins. The final cumulative mass was 0.9999999999999721 (floating-point roundoff from the requested unit total). The measured shell densities were visibly non-monotone, reflecting the finite hierarchical shells; no radial power law was fitted or claimed.
+
+The external-field audit tested 49 probes: seven radii from 1.5 to 10 times the root support bound, in seven directions. Maximum relative vector-field errors were:
+- one global monopole: 1.79774×10⁻²;
+- tree traversal at θ=0.25: 5.75610×10⁻⁵;
+- tree traversal at θ=0.50: 2.41275×10⁻³.
+
+The average source evaluations per probe were 12.4 at θ=0.25 and 3.9 at θ=0.50, compared with 20,736 leaf evaluations for direct summation. This is roughly 99.94% and 99.98% fewer source evaluations respectively, for the selected **external static probes**. A higher opening angle saves more work but permits larger error, as expected. These measurements do not measure speedup for a time-dependent simulation, and they do not justify substituting the tree for the direct N-body integrator yet.
+
+The automated 51/6 suite reports **134 passed checks**, including:
 - exact icosahedral centroid and second/fourth moments;
 - explicit sixth-order anisotropy;
 - the 12-ary count sequence through depth 4;
