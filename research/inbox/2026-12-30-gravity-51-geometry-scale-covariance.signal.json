@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-012",
+  "captured_at": "2026-12-30T09:45:00+01:00",
+  "source": {
+    "kind": "reproducible_code_audit_and_reference_constants",
+    "url": "https://physics.nist.gov/constants",
+    "title": "NIST CODATA 2022 recommended constants + Matrixgame 51-point geometry audit",
+    "creator_or_publisher": "National Institute of Standards and Technology; Matrixgame Gravity Lab",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "derived_calculation",
+    "language": "en (NIST source), de-DE (audit report)",
+    "notes": "NIST's official version history states the 2022 CODATA recommended set is the latest available. Geometry values are exact integer sums for the specified 51-coordinate set; dynamical scale covariance is checked by deterministic Java regression tests. No physical 51-module object is asserted."
+  },
+  "topic": {
+    "primary": "51-point geometry higher moments, Newtonian similarity scaling, and precision validation boundaries",
+    "domain": "mathematical_physics_and_numerical_methods",
+    "tags": [
+      "51-point geometry",
+      "second moment isotropy",
+      "fourth-order cubic anisotropy",
+      "moment tensor",
+      "Newtonian N-body",
+      "scale covariance",
+      "velocity-Verlet",
+      "CODATA 2022",
+      "proton-electron mass ratio",
+      "epistemic provenance",
+      "metamorphic testing"
+    ]
+  },
+  "digest": {
+    "short_summary": "The 51-point arrangement has zero centroid and second moment 58 a^2 I, but its fourth moments are pure=154 a^4 and mixed=44 a^4, giving ratio 3.5 rather than the rotationally invariant ratio 3. This identifies residual fourth-order cubic anisotropy. Newtonian N-body equations also have a precise similarity transformation under mass and length rescaling; the Java force kernel and one velocity-Verlet step are checked against it.",
+    "why_it_matters": "The audit refines the symmetry claim instead of overstating it, and introduces a general scale-covariance test for comparing simulations at different mass/size/speed scales. It creates a reproducible bridge between geometry, classical mechanics, numerical validation and future parameter sweeps.",
+    "limitations": [
+      "The 51-point property is a mathematical fact about the chosen equal-weight coordinate set, not evidence that a physical object or proton has this structure.",
+      "Second-moment isotropy does not imply full rotational symmetry; fourth-order moments retain a cubic signature.",
+      "Newtonian scale covariance validates consistency of a Newtonian solver, not the empirical adequacy of Newtonian gravity for every scale.",
+      "The proton/electron mass ratio is a NIST CODATA reference value; assigning its residual to six markers is a fitted-by-construction model choice, not a physical constituent claim.",
+      "The G=1 simulation is dimensionless and not SI-calibrated. At proton/electron scales, the Newtonian gravitational-to-Coulomb force ratio is about 4.41e-40.",
+      "Adaptive scale covariance requires dimensional absolute tolerances and time-step bounds to be rescaled consistently; the current automated metamorphic test covers the force kernel and fixed-step Verlet update."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The specified 51-point set has a zero centroid, second-moment tensor 58 a^2 I, and radial-shell occupancies 1, 6, 12, 8, 24 at r^2/a^2 = 0, 1, 2, 3, 5.",
+      "status": "MATHEMATICALLY_VERIFIED_BY_EXACT_DISCRETE_SUMS",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityLab51Scenario.java",
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityLab51GeometryAudit.java",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "All 51 coordinate locations are generated deterministically and equally weighted only for the geometry audit."
+    },
+    {
+      "claim": "The fourth pure moment is 154 a^4, while the fourth mixed moment is 44 a^4. Their ratio is 3.5 rather than 3, and the cubic residual is 22 a^4; therefore the point set is not fully rotationally invariant at fourth order.",
+      "status": "MATHEMATICALLY_VERIFIED_BY_EXACT_DISCRETE_SUMS",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md",
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityLab51GeometryAudit.java"
+      ],
+      "notes": "This qualifies the earlier second-moment symmetry result; it does not negate the exact rank-two isotropy."
+    },
+    {
+      "claim": "Newtonian equations are similar under m'=mu m, r'=lambda r, t'=sqrt(lambda^3/mu)t and v'=sqrt(mu/lambda)v when G is unchanged.",
+      "status": "DERIVED_FROM_NEWTONIAN_EQUATIONS_AND_REGRESSION_TESTED",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java",
+        "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md"
+      ],
+      "notes": "The Java test checks acceleration and a fixed-step velocity-Verlet update. This is a solver-consistency property, not new empirical evidence for gravity."
+    },
+    {
+      "claim": "NIST states that its 2022 CODATA recommended constants are the latest values available in its database; the proton/electron mass ratio is 1836.152673426(32).",
+      "status": "AUTHORITATIVE_REFERENCE",
+      "evidence_refs": [
+        "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme%7Csearch_for=ratio",
+        "https://physics.nist.gov/cuu/Reference/versioncon.html"
+      ],
+      "notes": "The source is explicitly the 2022 CODATA recommended set."
+    },
+    {
+      "claim": "Using CODATA constants, Newtonian gravitational attraction between a point proton and electron divided by their Coulomb attraction is approximately 4.41e-40.",
+      "status": "DERIVED_FROM_AUTHORITATIVE_CONSTANTS",
+      "evidence_refs": [
+        "https://physics.nist.gov/cuu/pdf/all.pdf",
+        "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme%7Csearch_for=ratio"
+      ],
+      "notes": "This is a scale sanity check; it rules out interpreting the G=1 dimensionless experiment as a proton-electron binding model."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_ADAPTIVE_0_2.md",
+      "reason": "Refines the geometry and numerical claims of the initial 51-core / six-satellite Gravity Lab."
+    },
+    {
+      "relation": "ADDS_AUDIT",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md",
+      "reason": "Exact higher-moment calculations, Newtonian scale covariance, NIST anchors and limitations."
+    },
+    {
+      "relation": "ADDS_EXECUTABLE_ANALYSIS",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityLab51GeometryAudit.java",
+      "reason": "Machine-runnable report of point count, centroid, second moments, fourth moments and radial shells."
+    },
+    {
+      "relation": "ADDS_TESTS",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java",
+      "reason": "Regression tests for the fourth-order limitation and Newtonian similarity transform."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #349 — Adaptive 3D Gravity Lab",
+      "reason": "Adds evidence hygiene and reproducible verification to the open Gravity Lab workstream."
+    }
+  ],
+  "routing": {
+    "route": "VALIDATION_BACKLOG",
+    "reason": "The geometry and Newtonian similarity properties are now executable and regression tested. The next step is a deterministic parameter/convergence matrix; no further visualization or physical proton-structure claim is warranted yet.",
+    "target_quest": "Q-GRAVITY-51-PRECISION-SWEEP",
+    "status": "DESIGN"
+  }
+}
