@@ -116,6 +116,29 @@ The current fixture uses (G=1), (R=2.8), and model mass units based on (m_e). Le
 
 The six satellites interact gravitationally with one another and with the central body. The initial velocities use the central-monopole approximation, so the initial state is not asserted to be an exact circular equilibrium of the full seven-body problem.
 
+### Default parameter estimate
+
+For the GUI defaults (M_{\mathrm{core}}=1836m_e), (R=2.8), and (G=1):
+
+\[
+v_{\mathrm{circ}}=\sqrt{1836/2.8}\approx25.6069,
+\qquad
+T_{\mathrm{circ}}=2\pi R/v_{\mathrm{circ}}\approx0.68704.
+\]
+
+The isolated-central-monopole escape speed is:
+
+\[
+v_{\mathrm{esc}}=\sqrt2\,v_{\mathrm{circ}}\approx36.2137.
+\]
+
+Thus (v/v_{\mathrm{circ}}=\sqrt2) is a useful reference threshold for a test body in the central point-mass field. It is not an exact escape criterion for the fully interacting seven-body system; satellite-satellite interactions and recoil alter trajectories.
+
+For (a=0.20), the equal-volume sphere radius is approximately (0.4601) model-length units, while the outermost module-centre radius is (\sqrt5a\approx0.4472). The module **centres** lie just inside the reference sphere, but the full cube volumes are not guaranteed to fit inside it.
+
+The residual-split satellite mass is approximately (0.025445571m_e) per satellite. The alternative (1m_e)-per-satellite preset adds a total satellite mass equal to about (0.3268\%\) of the 1836 (m_e) core mass; this is deliberately not proton-mass-balanced.
+
+
 ## 5. Why the 51 modules are currently a geometry overlay
 
 The renderer draws the 51 points and an equal-volume reference sphere. The force engine currently represents their total mass with one central monopole. It does **not** calculate 51 independent module forces.
