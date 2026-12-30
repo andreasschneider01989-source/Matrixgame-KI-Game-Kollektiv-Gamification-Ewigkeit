@@ -636,3 +636,52 @@ The full suite reports **7,202 passed Gravity Lab checks**. Both workflows passe
 **Physical / numerical boundary:** the imported source is a spatial electron *number-density* dataset, converted to expected electron-mass contributions for a separate Newtonian multipole or field calculation. This does not derive the electronic density, establish the correctness of the quantum-chemistry calculation that produced it, or turn Newtonian gravity into the mechanism of atomic binding. Provenance (program, method, basis, charge/spin state, geometry, density type, units and expected electron count) must be retained by the calling data pipeline. The CUBE file alone does not guarantee that a grid is a neutral-iron ground-state density.
 
 **Next validation:** use a real independently validated CUBE dataset; check integrated electron count, grid convergence, origin/rotation invariance, density units and multipole convergence. Only then compare geometric mass modules against the same source distribution.
+
+
+### 10.15 Orbital voxel-grid convergence: resolution versus spatial extent
+
+The first convergence attempt compared 3d moments from progressively finer grids against full-space analytic moments while holding the finite box fixed. That monotonicity criterion failed, and the failure revealed a real numerical distinction: increasing voxel resolution removes quadrature error, but it does not restore probability mass omitted outside the fixed box. Second moments are especially sensitive to the omitted radial tail because distant probability is weighted by (r^2).
+
+The test was therefore split into two independently interpretable sweeps.
+
+#### A. Resolution convergence at fixed box
+
+For 1s, the half extent stays fixed at 12 a0 and the cubic resolution increases. The exact full-space second moment is 1 a0²:
+
+| Resolution | Captured probability | Mxx (a0²) | Relative error vs 1 |
+|---:|---:|---:|---:|
+| 24³ | 0.968825809 | 1.035119928 | 3.51199% |
+| 32³ | 0.989067995 | 1.011706581 | 1.17066% |
+| 48³ | 0.997670575 | 1.002402543 | 0.240254% |
+| 64³ | 0.999242777 | 1.000770519 | 0.0770519% |
+
+For 3d_z2, the half extent remains 24 a0. Lower resolutions are compared with the n=64 grid moment reference within that same finite box:
+
+| Resolution | Captured probability | Mxx (a0²) | Mzz (a0²) | Moment distance to n=64 reference |
+|---:|---:|---:|---:|---:|
+| 16³ | 0.995397720 | 29.903204064 | 65.610125016 | 0.269241 |
+| 20³ | 0.997805961 | 29.827164404 | 65.424042232 | 0.0682240 |
+| 28³ | 0.998356995 | 29.806325033 | 65.372837122 | 0.0129498 |
+| 40³ | 0.998385009 | 29.803084439 | 65.364060423 | 0.00359520 |
+
+This is the appropriate comparison for discretization error at constant domain extent. The 64³ reference remains itself a finite-box approximation.
+
+#### B. Joint box-extent and resolution convergence at nearly fixed voxel spacing
+
+For 3d_z2 the half extent and resolution are increased together, maintaining a voxel spacing of 2/3 a0. The full-space analytic second moments are Mxx=Myy=30 a0² and Mzz=66 a0²:
+
+| Resolution | Half extent | Captured probability | Mxx (a0²) | Mzz (a0²) | Relative errors (xx, zz) |
+|---:|---:|---:|---:|---:|---:|
+| 48³ | 16 a0 | 0.947455186 | 26.948840935 | 56.954743528 | (10.1705%, 13.7049%) |
+| 72³ | 24 a0 | 0.998373926 | 29.801804653 | 65.360216559 | (0.660651%, 0.969369%) |
+| 96³ | 32 a0 | 0.999969392 | 29.993585932 | 65.978286948 | (0.0213802%, 0.0328986%) |
+
+The data show why finite extent must be tracked separately from resolution: the omitted tail biases the moments even if each grid is internally well sampled. Enlarging the spatial domain while keeping the voxel spacing nearly constant recovers the missing tail and moves both the captured probability and second moments toward their full-space values.
+
+#### CI
+
+Both workflows passed on source commit `4c306d4b6055ca5aff4f580a13cfe56275b4c440`, with **7,231 Gravity Lab checks**:
+- [Adaptive Gravity Lab run #52732245626](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626)
+- [Repository-wide Matrixgame CI run #52732245617](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245617)
+
+The test implementation is in `GravityLab51SelfTest.testHydrogenicGridResolutionConvergence`. These are analytic hydrogenic MODEL references and voxel integration experiments, not an external real-iron density validation.
