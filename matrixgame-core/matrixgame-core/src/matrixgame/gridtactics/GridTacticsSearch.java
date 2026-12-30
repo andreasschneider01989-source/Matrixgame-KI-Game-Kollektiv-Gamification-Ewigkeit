@@ -39,8 +39,8 @@ public final class GridTacticsSearch {
         Objects.requireNonNull(state, "state");
         Objects.requireNonNull(profile, "profile");
         if (game.isTerminal(state)) throw new IllegalArgumentException("Cannot search a terminal position.");
-        if (maxDepth < 1 || maxDepth > 16 || timeLimitMillis < 1 || timeLimitMillis > 60_000) {
-            throw new IllegalArgumentException("Depth must be 1..16 and time budget 1..60000 ms.");
+        if (maxDepth < 1 || maxDepth > 32 || timeLimitMillis < 1 || timeLimitMillis > 60_000) {
+            throw new IllegalArgumentException("Depth must be 1..32 and time budget 1..60000 ms.");
         }
         List<GridTacticsGame.Action> rootActions = orderedActions(game, state);
         if (rootActions.isEmpty()) throw new IllegalArgumentException("No legal root action.");
