@@ -381,3 +381,21 @@ Pull request: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game
 - Add a small surface-code syndrome / decoder teaching model as a separate layer; do not call it fault-tolerant hardware.
 - Make the 15 Dec passive-memory proof a formal-methods reading quest: identify definitions, assumptions, theorem statement, Lean declarations and what the proof does not establish physically.
 - Invite external review through one bounded artifact (one derivation, test, source audit or issue comment). Do not broadcast private social messages or personal journal content to the public repository.
+
+
+### F. Quantinuum Helios: live GPU decoding during logical computation (2 Dec 2026)
+
+A further architecture milestone after the earlier report snapshot:
+
+- Helios is a 98-physical-qubit trapped-ion processor with all-to-all connectivity; the hardware platform itself is described in a June 2026 *Nature* paper.
+- In a 1 Dec 2026 arXiv preprint / 2 Dec announcement, the team reports an end-to-end logical computation using Bring's high-rate qLDPC code, encoding 8 logical qubits in a 30-physical-qubit block.
+- The demonstrated circuit includes universal logical operations and an encoded Toffoli. A GPU decoder returned syndrome-decoding decisions quickly enough to guide seven live measurement-dependent branches (128 possible paths) during execution.
+- A separate logical benchmark in the announcement reports a change from 10.79% to 0.719% effective logical error per operation layer with the GPU decoding framework. Treat this as a vendor-reported benchmark attached to the preprint, not as a general application speedup.
+- Scientific significance: fault-tolerant computation is a full-stack problem. The quantum device, code, fast classical decoder, control link and compiler must work together. This reinforces the hybrid CPU/GPU/QPU direction; it does not mean the quantum processor is self-correcting or ready to replace classical computing.
+
+Evidence status: the 98-qubit processor paper is peer-reviewed; the live-decoding computation is an arXiv preprint and company announcement. The claimed “first” should be attributed to Quantinuum rather than stated as an independently settled industry ranking.
+
+Sources:
+- Brown et al., arXiv:2612.02257 (1 Dec 2026): https://arxiv.org/abs/2612.02257
+- Quantinuum announcement (2 Dec 2026): https://www.quantinuum.com/press-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding
+- *Nature*, “A 98-qubit trapped-ion quantum computer with all-to-all connectivity” (17 Jun 2026): https://www.nature.com/articles/s41586-026-10676-4
