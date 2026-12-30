@@ -42,7 +42,7 @@ Bei einer rein radialen Zentralkraft ist \(\boldsymbol\tau=0\), also \(\mathbf L
 \[
 \frac{dA}{dt}=\frac12|\mathbf r\times\mathbf v|=\frac{|\mathbf L|}{2m}=\text{konstant}.
 \]
-Damit wird Keplers Flächensatz aus der Drehimpulserhaltung verständlich. OpenStax University Physics bestätigt ausdrücklich diese Verbindung für radiale Kräfte.
+Die Größe dA/dt heißt Arealgeschwindigkeit. Damit wird Keplers Flächensatz aus der Drehimpulserhaltung verständlich. OpenStax University Physics bestätigt ausdrücklich diese Verbindung für radiale Kräfte.
 
 **Historische Grenze:** Die im Video genannte historische Lichtgeschwindigkeitsschätzung ist nicht der heutige Messwert. Im Spiel werden historische Messmethode und heutige Konstante als getrennte Datensätze geführt.
 
