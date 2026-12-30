@@ -76,6 +76,8 @@ public final class GridTacticsEditor extends JFrame {
             new JComboBox<>(GridTacticsSearch.EvaluationProfile.values());
     private final JSpinner searchDepth = spinner(3, 1, 12, 1);
     private final JSpinner searchTimeMs = spinner(250, 25, 5000, 25);
+    private final JSpinner tournamentSeeds = spinner(2, 1, 10, 1);
+    private final JSpinner tournamentMaxPlies = spinner(8, 4, 40, 2);
 
     private final JToggleButton editorToggle = new JToggleButton("Editor: EIN", true);
     private final JButton placeButton = new JButton("Unit platzieren …");
@@ -85,11 +87,12 @@ public final class GridTacticsEditor extends JFrame {
     private final JButton startButton = new JButton("Spiel starten");
     private final JButton undoButton = new JButton("Rückgängig");
     private final JButton endTurnButton = new JButton("Unit-Aktivierung beenden");
-    private final JButton benchmarkButton = new JButton("Evaluierungen vergleichen (2 Partien)");
+    private final JButton benchmarkButton = new JButton("Zwei Profile vergleichen");
+    private final JButton leagueBenchmarkButton = new JButton("Alle vier KI-Profile: Turnier");
     private final JButton continueAiButton = new JButton("KI-Duell fortsetzen");
 
     public GridTacticsEditor() {
-        super("Matrixgame — Grid Tactics AI Lab v0.2");
+        super("Matrixgame — Grid Tactics AI Lab v0.3");
         state = game.newGame(defaultRules());
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(8, 8));
@@ -199,16 +202,22 @@ public final class GridTacticsEditor extends JFrame {
         panel.add(labeled("Zeitlimit je Zug (ms)", searchTimeMs));
         benchmarkButton.addActionListener(e -> runBenchmark());
         panel.add(benchmarkButton);
+        panel.add(labeled("Round-Robin Seeds", tournamentSeeds));
+        panel.add(labeled("Max. Teilaktionen je Partie", tournamentMaxPlies));
+        leagueBenchmarkButton.addActionListener(e -> runLeagueBenchmark());
+        panel.add(leagueBenchmarkButton);
         searchInfo.setBorder(BorderFactory.createEmptyBorder(6, 3, 6, 3));
         panel.add(searchInfo);
 
-        JLabel guide = new JLabel("<html><b>Spielregeln v0.2</b><br>"
+        JLabel guide = new JLabel("<html><b>Spielregeln v0.3</b><br>"
                 + "• Einzelaktion: Bewegung ODER Angriff pro Teamzug.<br>"
                 + "• Flexibel: eine Bewegung UND ein Angriff pro Teamzug.<br>"
                 + "• „Teamzug beenden“ wechselt die Farbe.<br>"
                 + "• Rot markierte Gegner können ausgewählt angegriffen werden.<br>"
                 + "• König besiegen = Partie gewinnen.<br>"
                 + "• Minimax: iterative Vertiefung + Alpha-Beta + Zeitlimit.<br>"
+                + "• Round-Robin vergleicht alle vier Profile mit vertauschten Farben.<br>"
+                + "• Treffer-Vorschau zeigt Schaden und mögliches K.O.<br>"
                 + "• Gewinn-Tendenz ist ein Heuristikindex, keine echte Prozentprognose.</html>");
         panel.add(guide);
         return panel;
@@ -575,6 +584,51 @@ public final class GridTacticsEditor extends JFrame {
         }.execute();
     }
 
+    private void runLeagueBenchmark() {
+        int seeds = (Integer) tournamentSeeds.getValue();
+        int maxPlies = (Integer) tournamentMaxPlies.getValue();
+        int depth = (Integer) searchDepth.getValue();
+        long time = (Integer) searchTimeMs.getValue();
+        GridTacticsGame.BoardRules rules = state.rules();
+        leagueBenchmarkButton.setEnabled(false);
+        benchmarkButton.setEnabled(false);
+        status.setText("Round-Robin läuft: alle vier Profile, " + seeds
+                + " Start-Seeds, Tiefe " + depth + ", " + time + " ms/Zug …");
+        new SwingWorker<GridTacticsTournament.LeagueResult, Void>() {
+            @Override
+            protected GridTacticsTournament.LeagueResult doInBackground() {
+                return GridTacticsTournament.roundRobin(game, rules, seeds, depth, time, maxPlies);
+            }
+
+            @Override
+            protected void done() {
+                leagueBenchmarkButton.setEnabled(true);
+                benchmarkButton.setEnabled(true);
+                try {
+                    GridTacticsTournament.LeagueResult result = get();
+                    StringBuilder html = new StringBuilder("<html><b>Round-Robin: alle KI-Profile</b><br>");
+                    for (int i = 0; i < result.standings().size(); i++) {
+                        GridTacticsTournament.Standing standing = result.standings().get(i);
+                        html.append(i + 1).append(". ").append(standing.profile())
+                                .append(" · ").append(standing.points()).append(" Pkt · ")
+                                .append(standing.wins()).append("S/")
+                                .append(standing.draws()).append("R/")
+                                .append(standing.losses()).append("N<br>");
+                    }
+                    html.append(result.seedCount()).append(" Seeds · ")
+                            .append(result.games()).append(" Partien · ")
+                            .append(result.totalNodesVisited()).append(" Knoten<br>")
+                            .append("Tiefe ").append(depth).append(" · ")
+                            .append(time).append(" ms/Zug</html>");
+                    searchInfo.setText(html.toString());
+                    status.setText("Round-Robin abgeschlossen. Ergebnis ist eine kleine Vergleichsstichprobe, kein kalibriertes Stärke-Rating.");
+                } catch (Exception ex) {
+                    status.setText("Round-Robin fehlgeschlagen: " + ex.getMessage());
+                }
+            }
+        }.execute();
+    }
+
     private boolean isAi(int team) {
         return "KI".equals((team == 0 ? blueController : redController).getSelectedItem());
     }
@@ -634,12 +688,27 @@ public final class GridTacticsEditor extends JFrame {
         String usage = spec.actionEconomy() == GridTacticsGame.ActionEconomy.MOVE_AND_ATTACK
                 ? "Bewegt: " + (used.moved() ? "ja" : "nein") + " · Angegriffen: " + (used.attacked() ? "ja" : "nein")
                 : "Aktion verbraucht: " + (used.singleActionUsed() ? "ja" : "nein");
+        String tacticalPreview = "";
+        if (!editorMode && unit.team() == state.currentPlayer()) {
+            StringBuilder targets = new StringBuilder();
+            for (GridTacticsGame.Action action : game.legalActions(state)) {
+                if (action.type() != GridTacticsGame.ActionType.ATTACK || !unit.id().equals(action.unitId())) continue;
+                GridTacticsGame.Unit target = state.unit(action.targetUnitId());
+                if (target == null) continue;
+                if (targets.length() > 0) targets.append(", ");
+                boolean knockout = spec.damage() >= target.health();
+                targets.append(target.id()).append(" (").append(spec.damage()).append(" Schaden");
+                targets.append(knockout ? " · K.O.)" : " · ").append(knockout ? "" : (target.health() - spec.damage()) + " HP danach)");
+            }
+            if (targets.length() > 0) tacticalPreview = "<br><b>Angriffsvorschau:</b> " + targets;
+            else if (spec.attackRange() > 0) tacticalPreview = "<br>Aktuell kein legales Angriffsziel.";
+        }
         selectedInfo.setText("<html><b>" + unit.id() + " · Team " + teamName(unit.team()) + "</b><br>"
                 + "Leben: " + unit.health() + "/" + spec.maxHealth()
                 + " · Schaden: " + spec.damage() + "<br>"
                 + "Geschwindigkeit: " + spec.moveRange() + " Felder"
                 + " · Reichweite: " + spec.attackRange() + "<br>"
-                + "Aktionsprofil: " + economy + "<br>" + usage + "</html>");
+                + "Aktionsprofil: " + economy + "<br>" + usage + tacticalPreview + "</html>");
     }
 
     private final class GridCanvas extends JPanel {
@@ -741,12 +810,18 @@ public final class GridTacticsEditor extends JFrame {
                 g.drawString(glyph, px + CELL / 2 - 7, py + 31);
                 g.setFont(new Font(Font.MONOSPACED, Font.BOLD, 10));
                 g.drawString(unit.health() + " HP", px + 5, py + CELL - 7);
+                if (isAttackable && selected != null) {
+                    g.setColor(new Color(255, 245, 220));
+                    g.setFont(new Font(Font.MONOSPACED, Font.BOLD, 11));
+                    g.drawString("-" + selected.spec().damage(), px + CELL - 24, py + 16);
+                }
             }
 
             g.setColor(new Color(215, 225, 238));
             g.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 11));
+            String activeLabel = state.activeUnitId() == null ? "Unit wählen" : "Aktiv: " + state.activeUnitId();
             String actionText = "Team " + teamName(state.currentPlayer()).toUpperCase(java.util.Locale.ROOT)
-                    + " am Zug | Zug " + state.ply()
+                    + " am Zug | " + activeLabel + " | Aktion " + state.ply()
                     + " | Grün: Bewegung · Rot: Angriff · Gelb: Auswahl";
             g.drawString(actionText, 10, state.rules().height() * CELL + 30);
             g.dispose();
