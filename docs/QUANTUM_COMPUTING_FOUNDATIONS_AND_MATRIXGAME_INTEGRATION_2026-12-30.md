@@ -324,3 +324,60 @@ Start with local simulation and open examples. Actual QPU execution should be a 
 - IBM Quantum Roadmap: https://www.ibm.com/roadmaps/quantum/
 - TSMC 2025 Annual Report: https://investor.tsmc.com/static/annualReports/2025/english/index.html
 - Intel Foundry update (3 Dec 2026): https://www.intel.com/content/www/us/en/newsroom/opinion/inventing-next-semiconductors-america.html
+
+
+## Evidence refresh — 30 December 2026
+
+This section supplements the dated snapshot above. It does not silently replace earlier claims or turn company announcements and preprints into established hardware results.
+
+### A. Willow: three distinct milestones, not one generic “quantum breakthrough”
+
+1. **Below-threshold logical memory (published 2025; Willow announcement 9 Dec 2024).** The 105-physical-qubit Willow processor demonstrated distance-5 and distance-7 surface-code memories below threshold. Increasing code distance reduced the logical error rate; the distance-7 memory exceeded the lifetime of its best constituent physical qubit by a reported factor of 2.4. This is a memory/error-correction result, not a fully fault-tolerant general-purpose computer.
+2. **Magic-state cultivation (15 Oct 2026; peer-reviewed in Science).** On Willow, the team reported a 40-fold error reduction for cultivated magic states and a lower-bound fidelity of 0.9999(1), retaining 8% of attempts. This addresses an important resource cost for universal fault-tolerant gate sets. Scaling the method and its total resource overhead remain open engineering work.
+3. **Passive 3D quantum memory proof (Google blog 15 Dec 2026; preprint ahead of peer review).** Stanford physicist Patrick Hayden reports an explicit family of 3D local quantum models with passive-memory stability properties; the proof was formally checked in Lean 4 with assistance from Gemini in Antigravity. This is a mathematical result about an idealized model, not an experimental memory device or an upgrade to Willow. Peer review remains pending.
+
+Sources:
+- Google Research, Willow error correction: https://research.google/blog/making-quantum-error-correction-work/
+- Rosenfeld et al., *Science*, 15 Oct 2026: https://www.science.org/doi/10.1126/science.aee7961
+- Google, 15 Dec 2026: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/
+- Reported formalization / preprint pointer: https://arxiv.org/abs/2611.21749
+
+### B. “10 septillion years” and other quantum-advantage numbers require workload labels
+
+Google’s 2024 Willow figure (under five minutes versus an estimated 10^25 years on a classical supercomputer) concerns random-circuit sampling, a deliberately difficult benchmark. It is not a claim that Willow solved a practical chemistry, optimization or everyday computing problem.
+
+A more application-oriented 2025 Google result, Quantum Echoes / OTOC measurement, reported a Willow experiment of about two hours and a classical-simulation estimate 13,000 times longer after the team tested nine classical simulation approaches. The same Google report explicitly says the initial molecular-geometry demonstration was not yet beyond classical computation. Hamiltonian learning is a proposed route toward useful physical-system characterization, not yet a general commercial application.
+
+In July 2026, IBM and the University of Chicago reported a verifiable logical-circuit benchmark using 70 logical qubits, 2,415 logical two-qubit operations and 468 logical T gates. The encoded computation took about 15 minutes; the team reported effective logical error rates ten times below the physical error rates. This is an important logical-computation and verification milestone, but its benchmark workload should not be generalized to all problems.
+
+Sources:
+- Google Willow / random-circuit sampling: https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/
+- Google Quantum Echoes: https://www.research.google/blog/a-verifiable-quantum-advantage/
+- IBM / University of Chicago, 30 Jul 2026: https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits
+
+### C. Classical semiconductor scaling — beyond a single transistor-number clock
+
+TSMC reported on 15 Dec 2026 that its 2 nm process had entered volume production. Its current roadmap describes further nanosheet-node refinements, advanced packaging, stacked integration, high-bandwidth memory and optical interconnects; some of the larger package formats are future production plans for 2028–2029. Those are company-reported manufacturing updates and targets, not a universal four-month doubling of processor speed.
+
+The Moore’s-law question should therefore be tracked across multiple metrics: transistor density, performance at fixed power, energy per operation, memory bandwidth, interconnect bandwidth, packaging yield, cost and workload-level throughput. Node names such as “2 nm” are process-generation labels, not literal transistor dimensions.
+
+Source: TSMC, 15 Dec 2026: https://www.tsmc.com/english/intelligence-revolution-leadership-silicon
+
+### D. Reproducibility / CI evidence for Qubit Forge
+
+For PR #355, commit `56777b3e75fa311660fd3a09edade6ad370648a7`, GitHub Actions run `52832989920` completed successfully on 30 Dec 2026:
+- `python -m pytest`: 56 passed.
+- The workflow's flake8 fatal-error checks passed; its advisory lint report still lists existing complexity / style warnings in other modules.
+- The cross-layer demo and LUMINI example checks completed successfully.
+
+This supersedes the earlier snapshot sentence that the full Python suite had not yet been run. It does not certify physical quantum hardware, a noisy-channel model or fault-tolerant computation. PR #355 remains open, draft and unmerged pending human review.
+
+Workflow: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52832989920
+Pull request: https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/355
+
+### E. Collaboration-sized next steps
+
+- Extend the existing Qubit Forge with a run manifest and noisy one-qubit channels only after preserving the current ideal-state tests.
+- Add a small surface-code syndrome / decoder teaching model as a separate layer; do not call it fault-tolerant hardware.
+- Make the 15 Dec passive-memory proof a formal-methods reading quest: identify definitions, assumptions, theorem statement, Lean declarations and what the proof does not establish physically.
+- Invite external review through one bounded artifact (one derivation, test, source audit or issue comment). Do not broadcast private social messages or personal journal content to the public repository.
