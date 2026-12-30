@@ -2,6 +2,7 @@
 
 **Snapshot date:** 30 December 2026  
 **Status:** Research and benchmark specification; no performance winner claimed and no ACM JAR redistributed.  
+**Tracking issue:** [Q357 — Renderer Lab](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/357).  
 **Primary goal:** Determine whether the legacy Stanford/ACM Graphics API, the current Swing/Java2D view, or AWT active rendering is the best renderer for Matrixgame's existing game and simulation models.
 
 ## Executive answer
