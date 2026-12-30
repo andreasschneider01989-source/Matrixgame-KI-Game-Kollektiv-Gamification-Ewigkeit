@@ -31,7 +31,7 @@
     ]
   },
   "digest": {
-    "short_summary": "The 51-point arrangement has zero centroid and second moment 58 a^2 I, but its fourth moments are pure=154 a^4 and mixed=44 a^4, giving ratio 3.5 rather than the rotationally invariant ratio 3. This identifies residual fourth-order cubic anisotropy. Newtonian N-body equations also have a precise similarity transformation under mass and length rescaling; the Java force kernel and one velocity-Verlet step are checked against it.",
+    "short_summary": "The 51-point arrangement has zero centroid and second moment 58 a^2 I, but its fourth moments are pure=154 a^4 and mixed=44 a^4, giving ratio 3.5 rather than the rotationally invariant ratio 3. This identifies residual fourth-order cubic anisotropy. Newtonian N-body equations also have a precise similarity transformation under mass and length rescaling; the Java force kernel and one velocity-Verlet step are checked against it. A deterministic fixed-versus-adaptive convergence matrix now covers 16 initial-condition combinations and 80 solver runs, exporting a provenance-labelled CSV artifact.",
     "why_it_matters": "The audit refines the symmetry claim instead of overstating it, and introduces a general scale-covariance test for comparing simulations at different mass/size/speed scales. It creates a reproducible bridge between geometry, classical mechanics, numerical validation and future parameter sweeps.",
     "limitations": [
       "The 51-point property is a mathematical fact about the chosen equal-weight coordinate set, not evidence that a physical object or proton has this structure.",
@@ -88,6 +88,16 @@
         "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme%7Csearch_for=ratio"
       ],
       "notes": "This is a scale sanity check; it rules out interpreting the G=1 dimensionless experiment as a proton-electron binding model."
+    },
+    {
+      "claim": "The Java parameter sweep covers two satellite-mass settings, two orbital radii, four speed ratios, three fixed-step resolutions and two adaptive tolerances, producing 80 deterministic solver comparison rows against a finer fixed-step reference of the same model.",
+      "status": "IMPLEMENTED_AND_CI_EXECUTED_MODEL",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityLab51ParameterSweep.java",
+        ".github/workflows/infinity-canvas-gravity-adaptive.yml",
+        "Issue #350 — Gravity Lab: 51-point precision audit and parameter/convergence sweep"
+      ],
+      "notes": "The reference is the same Newtonian seven-body model at dt=T/4000, not an exact solution or experimental data. CSV includes endpoint discrepancies, energy/momentum drift, radial range, minimum separation and estimated force-evaluation cost."
     }
   ],
   "links": [
@@ -120,12 +130,17 @@
       "relation": "OPEN_SOURCE_QUEST",
       "target_ref": "Issue #350 — Gravity Lab: 51-point precision audit and parameter/convergence sweep",
       "reason": "Follow-up work item for a deterministic parameter matrix, matched-cost fixed/adaptive comparison and independent review."
+    },
+    {
+      "relation": "ADDS_PARAMETER_STUDY",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityLab51ParameterSweep.java",
+      "reason": "Reproducible headless fixed-versus-adaptive parameter/convergence matrix with CSV output."
     }
   ],
   "routing": {
     "route": "VALIDATION_BACKLOG",
     "reason": "The geometry and Newtonian similarity properties are now executable and regression tested. The next step is a deterministic parameter/convergence matrix; no further visualization or physical proton-structure claim is warranted yet.",
     "target_quest": "Issue #350 — Gravity Lab: 51-point precision audit and parameter/convergence sweep",
-    "status": "OPEN"
+    "status": "PARAMETER_SWEEP_IMPLEMENTED"
   }
 }
