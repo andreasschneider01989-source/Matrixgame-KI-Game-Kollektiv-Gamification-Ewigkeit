@@ -314,7 +314,7 @@ public final class GravityLab3DApp extends JFrame {
         }
 
         private void drawVector(Graphics2D g, double x, double y, double z, String label) {
-            java.awt.Point2D.Double p = project(x, y, z);
+            java.awt.geom.Point2D.Double p = project(x, y, z);
             g.drawLine(sx(0), sy(0), (int) p.x, (int) p.y);
             g.drawString(label, (int) p.x + 5, (int) p.y - 5);
         }
@@ -332,7 +332,7 @@ public final class GravityLab3DApp extends JFrame {
                 if ("XY".equals(plane)) { x = c; y = s; z = 0; }
                 else if ("YZ".equals(plane)) { x = 0; y = c; z = s; }
                 else { x = s; y = 0; z = c; }
-                java.awt.Point2D.Double p = project(x, y, z);
+                java.awt.geom.Point2D.Double p = project(x, y, z);
                 if (i == 0) path.moveTo(p.x, p.y); else path.lineTo(p.x, p.y);
             }
             g.draw(path);
@@ -341,7 +341,7 @@ public final class GravityLab3DApp extends JFrame {
 
         private void drawCore(Graphics2D g, String view) {
             MassPoint core = state.bodies().get(0);
-            java.awt.Point2D.Double centre = project(core.position().x(), core.position().y(), core.position().z());
+            java.awt.geom.Point2D.Double centre = project(core.position().x(), core.position().y(), core.position().z());
             double eqRadius = GravityLab51Scenario.equalVolumeSphereRadius(
                     GravityLab51Scenario.MODULE_EDGE) * zoom;
             g.setColor(new Color(95, 155, 220, 40));
@@ -353,7 +353,7 @@ public final class GravityLab3DApp extends JFrame {
                     (int) (2 * eqRadius), (int) (2 * eqRadius));
 
             for (Vec3 offset : GravityLab51Scenario.moduleOffsets(GravityLab51Scenario.MODULE_EDGE)) {
-                java.awt.Point2D.Double p = project(
+                java.awt.geom.Point2D.Double p = project(
                         core.position().x() + offset.x(),
                         core.position().y() + offset.y(),
                         core.position().z() + offset.z());
@@ -370,7 +370,7 @@ public final class GravityLab3DApp extends JFrame {
             for (int i = 1; i < state.bodies().size(); i++) {
                 MassPoint body = state.bodies().get(i);
                 Color color = i <= 2 ? XY : i <= 4 ? YZ : ZX;
-                java.awt.Point2D.Double p = project(
+                java.awt.geom.Point2D.Double p = project(
                         body.position().x(), body.position().y(), body.position().z());
                 g.setColor(color);
                 g.fillOval((int) p.x - 7, (int) p.y - 7, 14, 14);
@@ -387,13 +387,13 @@ public final class GravityLab3DApp extends JFrame {
                     18, getHeight() - 23);
         }
 
-        private java.awt.Point2D.Double project(double x, double y, double z) {
+        private java.awt.geom.Point2D.Double project(double x, double y, double z) {
             String view = (String) projection.getSelectedItem();
             double u, v;
             if ("XZ".equals(view)) { u = x; v = z; }
             else if ("YZ".equals(view)) { u = y; v = z; }
             else { u = x; v = y; }
-            return new java.awt.Point2D.Double(
+            return new java.awt.geom.Point2D.Double(
                     getWidth() / 2.0 + (u - panU) * zoom,
                     getHeight() / 2.0 - (v - panV) * zoom);
         }
