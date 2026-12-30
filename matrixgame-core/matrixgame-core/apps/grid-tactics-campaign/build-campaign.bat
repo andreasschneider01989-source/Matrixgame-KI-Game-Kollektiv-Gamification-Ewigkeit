@@ -2,7 +2,7 @@
 setlocal
 set "APP_DIR=%~dp0"
 set "OUT=%APP_DIR%build\classes"
-set "JAR=%APP_DIR%Matrixgame-Grid-Tactics-Campaign-v0.1.jar"
+set "JAR=%APP_DIR%Matrixgame-Grid-Tactics-Campaign-v0.2.jar"
 
 where javac >nul 2>nul
 if errorlevel 1 (

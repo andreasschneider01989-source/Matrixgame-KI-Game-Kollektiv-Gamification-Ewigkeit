@@ -72,4 +72,5 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [GRID-TACTICS-004](learning-quests/GRID-TACTICS-004.md) — freiwillige Testquest für Zugübergabe, Konfiguration, freie Unit-Identität und Erhaltungsbilanzen.
 
 - [GRID-TACTICS-005](learning-quests/GRID-TACTICS-005.md) — Thinking Trace: Suchzeit, erreichte Tiefe, Knotenzahl, Stoppgrund und nächste Minimax-Forschungsaufgaben.
+- [GRID-TACTICS-007](learning-quests/GRID-TACTICS-007.md) — progressive Taktik-Kampagne v0.2 mit sechs objektiv geprüften Rätseln, Taktikziel-Boni, weicher Entscheidungsuhr und JSON-Highscore-Protokoll.
 - [MATH-GAME-043](learning-quests/MATH-GAME-043.md) — dokumentierter 43-Punkte-Meilenstein und freiwillige Lernquest zur sichtbaren Themenbreite.
