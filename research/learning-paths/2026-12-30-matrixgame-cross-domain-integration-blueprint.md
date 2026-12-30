@@ -4,7 +4,7 @@ Status: research synthesis and proposed learning route; documentation only, no n
 
 ## Evidence access
 
-The 143-video playlist has seven transcript texts retrieved: episodes 1, 2, 3 and 5 via YouTube's German auto-generated transcript capability, and episodes 7, 9 and 58 from public page text with an explicit Transcript section. The remaining 136 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
+The 143-video playlist has eleven transcript texts retrieved: episodes 1, 2, 3 and 5 via YouTube's German auto-generated transcript capability, and episodes 7, 9 and 58 from public page text with an explicit Transcript section. The remaining 132 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
 
 Additional open videos with transcript text: Boolean circuits (https://www.youtube.com/watch?v=DOjP8rTjCWs), neural networks (https://www.youtube.com/watch?v=mH6Jy2COhFQ), gaming and cognition (https://www.youtube.com/watch?v=Ts2rfY6naGU), fusion energy (https://www.youtube.com/watch?v=lj4IC70kDIU). The Chemistry Telekolleg page (https://www.youtube.com/watch?v=LAt02x4Pplc) returned has_transcript=false and is not summarized.
 
@@ -61,3 +61,21 @@ IERS: https://www.iers.org/IERS/EN/DataProducts/ITRS/itrs
 NASA JPL Horizons: https://ssd.jpl.nasa.gov/horizons/manual.html
 
 Let's play, let's build, let's world. Make the game better than the players found it.
+
+## 30 December 2026 — next chronological playlist tranche (episodes 4, 6, 8, 10)
+
+Transcript texts retrieved for all four:
+- Episode 4: Galilei; measurement design via inclined plane, constant acceleration and derivative chain.
+- Episode 6: Newton's area-law proof, central force, angular momentum; Rømer's inference of finite light travel time.
+- Episode 8: Fraunhofer lines, laboratory spectra, stellar composition, Doppler shift and temperature indicators.
+- Episode 10: Coulomb interaction, moving charges, Faraday induction, Lorentz force and Maxwell unification.
+
+The current playlist snapshot is 11/143 transcript texts retrieved; 132 entries remain NOT_RETRIEVED. A separate episode report and machine-readable research matrix capture formulas, assumptions, epistemic status, tests, reusable tokens and routes. They document planned learning quests, not running game implementations.
+
+New proposed quest candidates (all remain backlog/design only):
+- GALILEI_MEASUREMENT_LAB — controlled experiment, noisy distance-time data, fit, derivative and uncertainty.
+- KEPLER_AREA_INVARIANT — areal velocity conservation test in the existing Gravity Lab / Issue #269.
+- STAR_SPECTRA_DETECTIVE — identify reference lines and infer composition/radial velocity with uncertainty.
+- ELECTROMAGNETISM_FIELD_LAB — Lorentz force, magnetic flux and induction, with units and sign checks.
+
+Additional tabs provide potential prerequisite/context material: mathematics overview, psychology overview, action potential, immune system and a hypothetical mind-uploading explainer. Boolean logic remains relevant to action validation; these cross-domain links are not physical causal claims. Biological and psychological content must be independently validated before any biology or learning model is formalized.
