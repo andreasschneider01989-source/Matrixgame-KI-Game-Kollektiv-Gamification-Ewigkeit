@@ -205,3 +205,13 @@ For each later session append:
 - Added public-tab provenance for mathematics, psychology, action potential, immune system and hypothetical mind-uploading material; additional playlist/portal tabs that were visible but not audited remain TAB_LISTED_ONLY.
 - Google Docs host access and ChatGPT conversation content remained blocked; no alternate route used and no private account tabs were inspected.
 - Current output is documentation, structured data and quest design only. No new runtime or gravity solver. Keep P0/P1 and Issue #22/#269/#271 dependencies authoritative.
+
+
+### 2026-12-30 — Transcript tranche 11/12/13/14: atom, spacetime, energy
+
+- Extended playlist coverage from 11 to 15 retrieved transcript texts out of 143; 128 remain NOT_RETRIEVED.
+- Added episode report for atomic models/radioactivity/Rutherford/Bohr; special relativity and Lorentz factor; muons, proper time and twin paradox; rest energy, total energy and relativistic momentum.
+- Extended machine-readable research matrix to eight analyzed episodes (4,6,8,10–14) and 22 reusable tokens with explicit quest tests.
+- Added ResearchSignal RS-20261230-005; new OpenStax references cover Bohr's model, time dilation, length contraction, Lorentz transformation, relativistic energy and momentum.
+- Four new proposed quests remain backlog/design only: ATOMIC_MODEL_COURT, RELATIVITY_FRAME_LAB, MUON_SURVIVAL_CHALLENGE, ENERGY_MOMENTUM_LEDGER.
+- No new runtime or engine. LUMINI scalar Model IR 0.1.0 does not yet execute Lorentz transforms or 4-vector/worldline operations; follow Issue #22 and existing P0/P1 priorities.
