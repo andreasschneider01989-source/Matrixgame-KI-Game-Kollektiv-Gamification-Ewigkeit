@@ -10,7 +10,7 @@
 
 Die öffentliche Playlist wurde vollständig paginiert: **143 Videos** in zwei Abfrageergebnissen mit 100 und 43 Einträgen. Die genaue Reihenfolge und Videometadaten sind zusätzlich in der maschinenlesbaren Datei `2026-12-30-aristoteles-to-stringtheorie-playlist.json` gespeichert.
 
-In der erweiterten Arbeitssitzung konnten neunzehn inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
+In der erweiterten Arbeitssitzung konnten dreiundzwanzig inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
 
 | Folge | Titel | Laufzeit | Transkript |
 |---|---|---:|---|
@@ -32,11 +32,15 @@ In der erweiterten Arbeitssitzung konnten neunzehn inhaltliche deutsche Transkri
 | 16 | Raumzeitdiagramme und Zwillingsparadoxon | 32:10 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 17 | Allgemeine Relativität — Äquivalenzprinzip und Krümmung | 26:27 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 18 | Tensor, Metrik und Einstein-Feldgleichung | 18:49 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 19 | Gravitationszeitdilatation und Schwarzschildradius | 25:41 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 20 | Schwarzschild-Metrik und Schwarze Löcher | 18:32 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 21 | Shapiro-Effekt und Pound-Rebka-Experiment | 14:21 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 22 | Prinzip der maximalen Eigenzeit | 20:03 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 58 | Weltformel, Theory of Everything und Planck-Welt | 39:02 | Seiten-Transkript, ohne Zeitmarken |
 
-Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 6 bis 18 sowie Folge 58 lag im öffentlichen YouTube-Seiteninhalt jeweils ein Transcript-Abschnitt vor; diese vierzehn Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
+Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 6 bis 22 sowie Folge 58 lag im öffentlichen YouTube-Seiteninhalt jeweils ein Transcript-Abschnitt vor; diese achtzehn Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
 
-Für die übrigen 124 Playlist-Einträge liegen in diesem Snapshot weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
+Für die übrigen 120 Playlist-Einträge liegen in diesem Snapshot weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
 
 Das vollständige Videotranskript wird aus Urheberrechtsgründen nicht in das Repository kopiert. Gespeichert werden Links, Metadaten, knappe eigene Zusammenfassungen, Quellenstatus und daraus abgeleitete Lern- und Forschungsstrukturen.
 
@@ -360,3 +364,17 @@ Der nächste Viererblock wurde als öffentlicher Transcript-Text gelesen. Der ak
 Die Detailanalyse steht in [Folgen 15 bis 18 — Raumzeit, Äquivalenzprinzip und Einstein-Gleichung](2026-12-30-aristoteles-to-stringtheorie-episodes-015-016-017-018.md). Die Forschungsmatrix umfasst nun **12 ausgewertete Folgen** (4, 6, 8, 10–18) und **34 Konzept-Tokens**. Vier weitere Quests bleiben DESIGN/BACKLOG: FRAME_CHECK_COURT, MINKOWSKI_WORLDLINE_LAB, EQUIVALENCE_ELEVATOR und METRIC_TENSOR_WORKSHOP.
 
 Eine wichtige fachliche Grenze: Die Äquivalenz zwischen Gravitation und Beschleunigung ist lokal und setzt voraus, dass Gezeitenwirkungen vernachlässigbar sind. Die Einstein-Feldgleichung ist eine gekoppelte nichtlineare PDE; sie ist nicht bereits durch die Einführung eines symbolischen Tensors ausführbar. Das vorhandene LUMINI Model IR 0.1.0 besitzt keine GR-Tensor-/Metrik-Runtime. Als fachliche Referenzen dienen das Albert-Einstein-Institut, IOP und Cambridge.
+
+
+## Nachtrag am 30.12.2026 — Folgen 19 bis 22: Schwarzschild und Geodäten
+
+Der chronologische Viererblock 19–22 wurde aus öffentlichen Transcript-Abschnitten ausgewertet. Aktueller Playliststand: **23 von 143** tatsächlich abgerufene Transkripttexte; **120** bleiben NOT_RETRIEVED. Die neuen Seiten-Transkripte haben keine Cue-Zeitmarken.
+
+- Folge 19: gravitative Zeitdilatation und Schwarzschildradius. Die Formel für statische Uhren ist nicht mit der Eigenzeit eines frei fallenden Beobachters gleichzusetzen.
+- Folge 20: Schwarzschild-Metrik und Ereignishorizont. Arealradius und Eigenlänge sind verschiedene Größen; die Schwarzschild-Koordinatensingularität am Horizont ist keine physikalische Krümmungssingularität.
+- Folge 21: Gravitationsrotverschiebung (Pound-Rebka) und Shapiro-Laufzeitverzögerung sind unterschiedliche Effekte und werden getrennt modelliert.
+- Folge 22: freie zeitartige Geodäten machen die Eigenzeit lokal stationär und in üblichen lokalen Vergleichssituationen maximal; nicht als allgemeines globales „Maximum“ verallgemeinern.
+
+Detailanalyse: [Folgen 19 bis 22 — Schwarzschild, klassische GR-Tests und Geodäten](2026-12-30-aristoteles-to-stringtheorie-episodes-019-020-021-022.md). Die Forschungsmatrix umfasst nun **16 ausgewertete Playlist-Folgen** (4, 6, 8, 10–22) und **46 Konzept-Tokens**. Vier weitere Quests sind als Entwürfe gespeichert: GR_CLOCK_NETWORK, SCHWARZSCHILD_GEOMETRY_LAB, GRAVITY_SIGNAL_OBSERVATORY und GEODESIC_PATH_COURT.
+
+Die Implementierungsgrenze bleibt unverändert: Es existiert keine allgemeine Schwarzschild-/GR-Runtime; die vorhandene LUMINI Model IR 0.1.0 kann keine allgemeine Metrik, Tensoroperation oder Geodätenintegration ausführen. Die Questentwürfe routen auf Issue #22/#271 und vorhandene Gravity-Lab-/Reference-Frame-Arbeit.
