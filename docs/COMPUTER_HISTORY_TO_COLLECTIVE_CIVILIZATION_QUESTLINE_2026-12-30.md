@@ -249,3 +249,15 @@ Die vorhandene Java-/LUMINI-/Infinity-Canvas-Arbeit bleibt der Ausgangspunkt. Ex
 Beim nächsten Einstieg nicht die ganze Vision neu formulieren. Zuerst dieses Dokument, docs/DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md, docs/RESEARCH_INBOX_AND_QUEST_ROUTER.md, docs/KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md, docs/UNIVERSAL_KNOWLEDGE_ENGINE.md und den aktuellen Status der relevanten Issues/PRs prüfen.
 
 Die nächste sinnvolle kleine Aufgabe ist **nicht** ein Komplettumbau und auch keine neue Engine. Sie ist die Validierung des Technologiebaum-JSON, gefolgt von einem einzigen spielbaren Lernpfad im bestehenden Framework. Jede neue Erkenntnis soll an bestehende Knoten angefügt, mit Evidenz und Versionshistorie versehen und erst dann als neue Quest priorisiert werden.
+
+## 14. Erweiterung: Datenstrukturen als Zivilisations-Infrastruktur
+
+Die nächste informatische Vertiefung ist [Algorithms & Data Structures as Matrixgame Infrastructure](ALGORITHMS_DATA_STRUCTURES_AS_MATRIXGAME_ARCHITECTURE_2026-12-30.md). Der zugehörige [Data Structures Tech Tree v0.1](../matrixgame-protocol/data-structures-tech-tree.v0.1.json) enthält 19 Lern- und Integrationsknoten.
+
+Die Entwicklungsgeschichte soll nicht bei der Erfindung des Computers stehen bleiben. Sie führt weiter zu den Datenstrukturen, mit denen eine Forschungszivilisation ihr Wissen organisiert: Listen, Hash Maps, Heaps, Tries, Graphen, Textindizes, Ereignisprotokolle und räumliche Indizes. Diese Werkzeuge werden zugleich zum Lerngegenstand und zur möglichen Infrastruktur der Matrixgame-Module.
+
+Der konkrete Grid-Tactics-Suchcode auf `feature/grid-tactics-ai-lab-v0.2-2026-12-30` enthält bereits iteratives Minimax, Alpha-Beta-Pruning, Aktionsordnung und messbare Suchzähler. Im geprüften Stand wurde keine Transposition Table gefunden. Eine optionale Zustands-Cache-Erweiterung bleibt eine Hypothese und muss gegen dieselben Seeds und Zeitbudgets benchmarked werden. Ein Suchzeitlimit ist eine Obergrenze und keine Mindestwartezeit.
+
+Der neue Browser-Research-Batch vom 30.12.2026 verknüpft Datenstrukturen mit Gaming-Lernen, neuronalen Netzen, Fusionsenergie, Immunologie, Krebsforschung, Philosophie des Bewusstseins und theoretischer Physik. Die jeweiligen Aussagen behalten ihre Quellen- und Evidenzgrenzen. Nicht abrufbare Browser-Tabs werden nicht als gelesen ausgegeben.
+
+Die kleinste sinnvolle Umsetzung ist ein Test- und Lern-Vertical-Slice mit `ArrayList`, `HashMap`, `PriorityQueue` und einer Graph-Adjazenzliste. Er soll Korrektheit, p50/p95-Latenz, Durchsatz und Speicherverbrauch messen. Erst danach wird entschieden, ob Trie, Textindex, räumlicher Index oder Transposition Table tatsächlich einen Vorteil bringen.
