@@ -662,7 +662,7 @@ public final class GridTacticsCampaign extends JFrame {
         retryAiButton.setEnabled(aiError && !aiThinking);
         retryAiButton.setVisible(aiError);
         restartButton.setEnabled(!preparing && !aiThinking);
-        nextButton.setEnabled(solved && scenarioIndex + 1 < SCENARIOS.size());
+        nextButton.setEnabled(solved);
         for (int y = 0; y < BOARD_SIZE; y++) {
             for (int x = 0; x < BOARD_SIZE; x++) {
                 cells[y][x].setEnabled(!preparing && !aiThinking && !solved && !failed && state.currentPlayer() == 0);
