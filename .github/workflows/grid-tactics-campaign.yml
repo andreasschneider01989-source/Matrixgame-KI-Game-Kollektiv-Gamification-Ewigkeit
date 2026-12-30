@@ -59,7 +59,7 @@ jobs:
         with:
           name: matrixgame-grid-tactics-campaign-v0.2
           path: |
-            Matrixgame-Grid-Tactics-Campaign-v0.1-Eclipse.zip
-            matrixgame-core/matrixgame-core/apps/grid-tactics-campaign/Matrixgame-Grid-Tactics-Campaign-v0.1.jar
+            Matrixgame-Grid-Tactics-Campaign-v0.2-Eclipse.zip
+            matrixgame-core/matrixgame-core/apps/grid-tactics-campaign/Matrixgame-Grid-Tactics-Campaign-v0.2.jar
           if-no-files-found: error
           retention-days: 30
