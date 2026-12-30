@@ -4,8 +4,8 @@
   "scope": {
     "playlist_url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
     "video_count": 143,
-    "transcripts_retrieved": 27,
-    "not_retrieved": 116,
+    "transcripts_retrieved": 31,
+    "not_retrieved": 112,
     "episodes_analyzed": [
       4,
       6,
@@ -26,7 +26,11 @@
       23,
       24,
       25,
-      26
+      26,
+      27,
+      28,
+      29,
+      30
     ],
     "status": "partial_research_snapshot"
   },
@@ -997,6 +1001,214 @@
         "https://sciencedemonstrations.fas.harvard.edu/presentations/single-photon-interference"
       ],
       "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 27,
+      "video": "https://www.youtube.com/watch?v=ePHLPelvlPQ",
+      "title": "Photoelectric effect and Compton scattering",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 25270,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Photoemission has a threshold frequency set by the material work function; increasing intensity below threshold does not produce ordinary one-photon photoemission.",
+        "The maximum kinetic energy of emitted electrons grows with photon frequency above threshold.",
+        "Compton scattering changes photon wavelength in an angle-dependent way due to energy and momentum transfer to an electron."
+      ],
+      "model_equations": [
+        "E_photon=h*nu=h*c/lambda",
+        "K_max=h*nu-W",
+        "nu_threshold=W/h",
+        "delta_lambda=h/(m_e*c)*(1-cos(theta))",
+        "p_photon=h/lambda"
+      ],
+      "assumptions": [
+        "Einstein photoelectric equation for ideal one-photon emission from a specified material",
+        "Compton formula for scattering from an initially free electron at rest",
+        "detector response and work function calibration declared",
+        "photoelectric current and electron kinetic energy are separate measured variables"
+      ],
+      "game": {
+        "id": "PHOTON_MATTER_COLLISION_LAB",
+        "goal": "distinguish photon threshold emission from angle-dependent Compton energy transfer",
+        "controls": [
+          "metal_work_function",
+          "photon_frequency",
+          "light_intensity",
+          "scattering_angle",
+          "incident_wavelength"
+        ],
+        "tests": [
+          "below threshold frequency no ordinary one-photon emission",
+          "above threshold K_max equals h*nu-W",
+          "intensity changes emission rate/current not single-photon maximum kinetic energy",
+          "Compton wavelength shift matches angular formula",
+          "energy and momentum balance for photon-electron scattering"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/6-summary",
+        "https://openstax.org/books/physics/pages/21-3-the-dual-nature-of-light"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 28,
+      "video": "https://www.youtube.com/watch?v=iiNEkfitCVI",
+      "title": "Wavefunction, probability and measurement",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 25156,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The video explains the wavefunction through probability amplitudes and the Born rule.",
+        "Repeated individual outcomes produce a reproducible probability distribution.",
+        "Superposition of alternatives and measurement interaction change the state description; video title refers to Schrödinger's cat but transcript primarily develops wavefunction and probability."
+      ],
+      "model_equations": [
+        "rho(x,t)=abs(psi(x,t))^2",
+        "P(a<=x<=b)=integral_a^b abs(psi(x,t))^2 dx",
+        "integral_all_space abs(psi)^2 dx=1",
+        "|psi>=sum_i c_i|i>",
+        "P(i)=abs(c_i)^2"
+      ],
+      "assumptions": [
+        "complex amplitudes and relative phases matter",
+        "normalization is for a normalized pure state",
+        "Born rule produces outcome probabilities, not deterministic single outcomes",
+        "measurement update is operational description; interpretation of measurement remains distinct"
+      ],
+      "game": {
+        "id": "WAVEFUNCTION_PROBABILITY_LAB",
+        "goal": "construct normalized amplitudes and predict outcomes via Born probabilities",
+        "controls": [
+          "complex_amplitudes",
+          "relative_phase",
+          "measurement_basis",
+          "sample_count"
+        ],
+        "tests": [
+          "probability amplitudes normalize to one",
+          "discrete probabilities sum to one",
+          "probability density integrates to one",
+          "phase changes affect interference where alternatives overlap",
+          "empirical frequencies converge statistically with increased sample count",
+          "no consciousness requirement is introduced"
+        ]
+      },
+      "status": "SOURCE_REPORT+MODEL"
+    },
+    {
+      "episode": 29,
+      "video": "https://www.youtube.com/watch?v=pcOdX6y-LIg",
+      "title": "Schrodinger equation and quantum tunneling",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 22506,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The stationary Schrödinger equation defines allowed wavefunctions for a declared potential and energy.",
+        "Infinite-well boundary conditions yield discrete allowed energies.",
+        "For a finite barrier with particle energy below barrier height, the wavefunction decays exponentially but remains nonzero, giving nonzero transmission probability."
+      ],
+      "model_equations": [
+        "-(hbar^2/(2*m))*d2psi_dx2+V(x)*psi=E*psi",
+        "i*hbar*dPsi_dt=[-(hbar^2/(2*m))*d2_dx2+V(x,t)]*Psi",
+        "kappa=sqrt(2*m*(V0-E))/hbar for E<V0 inside rectangular barrier",
+        "T approximately exp(-2*kappa*L) for sufficiently thick barrier up to prefactors"
+      ],
+      "assumptions": [
+        "nonrelativistic single-particle quantum model",
+        "potential and boundary conditions specified",
+        "continuity matching for finite piecewise-constant potential",
+        "exponential transmission expression is an approximation, not universal exact formula",
+        "stationary energy conserved; tunneling is not energy borrowing"
+      ],
+      "game": {
+        "id": "QUANTUM_BARRIER_LAB",
+        "goal": "solve 1D barrier boundary problem and calculate reflection/transmission",
+        "controls": [
+          "particle_mass",
+          "particle_energy",
+          "barrier_height",
+          "barrier_width",
+          "potential_shape"
+        ],
+        "tests": [
+          "E below V0 produces evanescent solution inside barrier",
+          "transmission remains nonzero for finite barrier",
+          "transmission decreases strongly with barrier width in stated regime",
+          "boundary wavefunction/derivative match at finite steps",
+          "R+T approximately equals one for ideal lossless 1D scattering",
+          "dimensional analysis of kappa gives inverse length"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation",
+        "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 30,
+      "video": "https://www.youtube.com/watch?v=YtMsShYU3AY",
+      "title": "Pauli exclusion, atomic orbitals and nuclear shell model",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 34586,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Identical fermions require antisymmetric many-particle states; identical bosons have symmetric exchange states.",
+        "The Pauli exclusion principle forbids two identical fermions from occupying the same complete quantum state.",
+        "Four electron quantum numbers label bound states; for one spatial orbital at most two electrons with opposite spin can be present.",
+        "Proton and neutron shell filling applies fermionic exclusion separately to each nucleon species."
+      ],
+      "model_equations": [
+        "fermion_exchange: Psi(...,x1,...,x2,...)=-Psi(...,x2,...,x1,...)",
+        "boson_exchange: Psi(...,x1,...,x2,...)=+Psi(...,x2,...,x1,...)",
+        "electron_state=(n,l,m_l,m_s)",
+        "m_s=+/-1/2",
+        "max_electrons_per_spatial_orbital=2"
+      ],
+      "assumptions": [
+        "identical particle exchange symmetry",
+        "spin-statistics connection distinguishes half-integer spin fermions and integer-spin bosons",
+        "atomic central-field orbital model is a simplified electron-configuration model",
+        "nuclear shell model requires nucleon interactions and spin-orbit coupling beyond electron-shell analogy",
+        "neutron-star stability requires equation of state and beta-equilibrium, not just a simple Pauli cartoon"
+      ],
+      "game": {
+        "id": "PAULI_SHELL_BUILDER",
+        "goal": "populate electron and nucleon states without duplicating complete fermion quantum states",
+        "controls": [
+          "particle_species",
+          "quantum_numbers",
+          "spin_projection",
+          "orbital_occupancy",
+          "nucleon_level"
+        ],
+        "tests": [
+          "no duplicate complete state for identical fermions",
+          "one spatial electron orbital accepts at most two electrons with opposite spin",
+          "protons and neutrons have separate occupancy ledgers",
+          "boson occupancy uses symmetric rather than antisymmetric exchange rule",
+          "nuclear shell-model simplification states its limits",
+          "does not claim a complete neutron-star equation of state"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/college-physics/pages/30-9-the-pauli-exclusion-principle",
+        "https://openstax.org/books/chemistry/pages/6-3-development-of-quantum-theory"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
     }
   ],
   "tokens": [
@@ -1599,6 +1811,166 @@
         "Physics A-Z",
         "Learning Quest"
       ]
+    },
+    {
+      "token_id": "PHOTOELECTRIC_THRESHOLD",
+      "definition": "Photoemission requires photon energy at least the material work function.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "WORK_FUNCTION",
+      "definition": "Material-specific energy needed to liberate an electron from a surface.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "COMPTON_SHIFT",
+      "definition": "Photon wavelength changes by h/(m_e*c)*(1-cos(theta)) in Compton scattering.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "PHOTON_MOMENTUM",
+      "definition": "Photon momentum magnitude is h/lambda.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "BORN_PROBABILITY",
+      "definition": "Outcome probability is the squared magnitude of a quantum amplitude.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "WAVEFUNCTION_NORMALIZATION",
+      "definition": "Integral of |psi|^2 over the full space equals one for normalized pure state.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "QUANTUM_SUPERPOSITION",
+      "definition": "Coherent combination of basis states with complex amplitudes and relative phases.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "MEASUREMENT_UPDATE",
+      "definition": "Operational state update conditioned on an observed measurement outcome.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "SCHRODINGER_DYNAMICS",
+      "definition": "Wavefunction evolution governed by the Schrödinger equation for a declared Hamiltonian.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "POTENTIAL_BARRIER",
+      "definition": "Piecewise potential landscape defining allowed and classically forbidden regions.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "TUNNEL_TRANSMISSION",
+      "definition": "Nonzero probability flux through a finite classically forbidden barrier.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "FERMION_ANTISYMMETRY",
+      "definition": "Exchange of identical fermions changes sign of the many-particle wavefunction.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "BOSON_SYMMETRY",
+      "definition": "Exchange of identical bosons leaves the many-particle wavefunction symmetric.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "PAULI_EXCLUSION",
+      "definition": "No two identical fermions occupy the same complete quantum state.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "FOUR_QUANTUM_NUMBERS",
+      "definition": "n, l, m_l, m_s label an electron state in the simplified atomic model.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "NUCLEAR_SHELL_OCCUPANCY",
+      "definition": "Proton and neutron state occupancies counted separately under fermionic exclusion.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
     }
   ],
   "cross_domain_bridges": [
@@ -1727,6 +2099,42 @@
       "to": "quantum_double_slit",
       "relation": "ANALOGY_ONLY",
       "note": "Field amplitudes and quantum probability amplitudes have related mathematics but different physical interpretation."
+    },
+    {
+      "from": "photoelectric_effect",
+      "to": "photon_energy",
+      "relation": "SUPPORTS",
+      "note": "Threshold frequency tests energy per photon separately from beam intensity."
+    },
+    {
+      "from": "compton_scattering",
+      "to": "relativistic_conservation",
+      "relation": "SUPPORTS",
+      "note": "Photon-electron collision tests energy and momentum conservation."
+    },
+    {
+      "from": "double_slit",
+      "to": "born_rule",
+      "relation": "EXTENDS",
+      "note": "Interference pattern motivates amplitude superposition followed by probability calculation."
+    },
+    {
+      "from": "schrodinger_equation",
+      "to": "quantum_tunneling",
+      "relation": "SUPPORTS",
+      "note": "Wavefunction boundary solutions produce nonzero transmission through finite barriers."
+    },
+    {
+      "from": "fermion_exchange_symmetry",
+      "to": "atomic_structure",
+      "relation": "SUPPORTS",
+      "note": "Pauli exclusion and quantum numbers organize electron-shell occupancy."
+    },
+    {
+      "from": "fermion_exchange_symmetry",
+      "to": "neutron_star_matter",
+      "relation": "CONTEXT_FOR",
+      "note": "Degeneracy pressure is relevant, but neutron-star stability needs a dense-matter equation of state and beta equilibrium."
     }
   ],
   "common_learning_loop": [
