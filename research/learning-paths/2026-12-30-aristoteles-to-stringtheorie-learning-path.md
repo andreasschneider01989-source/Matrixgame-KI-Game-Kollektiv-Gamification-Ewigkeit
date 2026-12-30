@@ -10,7 +10,7 @@
 
 Die öffentliche Playlist wurde vollständig paginiert: **143 Videos** in zwei Abfrageergebnissen mit 100 und 43 Einträgen. Die genaue Reihenfolge und Videometadaten sind zusätzlich in der maschinenlesbaren Datei `2026-12-30-aristoteles-to-stringtheorie-playlist.json` gespeichert.
 
-In der erweiterten Arbeitssitzung konnten einunddreißig inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
+In der erweiterten Arbeitssitzung konnten fünfunddreißig inhaltliche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
 
 | Folge | Titel | Laufzeit | Transkript |
 |---|---|---:|---|
@@ -44,11 +44,15 @@ In der erweiterten Arbeitssitzung konnten einunddreißig inhaltliche deutsche Tr
 | 28 | Wellenfunktion, Wahrscheinlichkeit und Messung | 34:56 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 29 | Schrödinger-Gleichung und Tunneleffekt | 31:18 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 30 | Pauli-Prinzip, Orbitale und Kernschalenmodell | 48:02 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 31 | Unschärferelation, Casimir und Lamb-Shift | 26:16 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 32 | Zeitabhängige Schrödingergleichung und Korrespondenzprinzip | 48:34 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 33 | Zehn Missverständnisse der Quantenmechanik | 33:47 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 34 | Kopenhagen, Bohm, Pilotwelle und Viele-Welten | 21:16 | englisch dargestelltes/übersetztes Seiten-Transkript, ohne Cue-Zeitmarken |
 | 58 | Weltformel, Theory of Everything und Planck-Welt | 39:02 | Seiten-Transkript, ohne Zeitmarken |
 
-Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 6 bis 30 sowie Folge 58 lag im öffentlichen YouTube-Seiteninhalt jeweils ein Transcript-Abschnitt vor; diese sechsundzwanzig Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
+Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 6 bis 34 sowie Folge 58 lag im öffentlichen YouTube-Seiteninhalt jeweils ein Transcript-Abschnitt vor; diese dreißig Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
 
-Für die übrigen 112 Playlist-Einträge liegen in diesem Snapshot weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
+Für die übrigen 108 Playlist-Einträge liegen in diesem Snapshot weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
 
 Das vollständige Videotranskript wird aus Urheberrechtsgründen nicht in das Repository kopiert. Gespeichert werden Links, Metadaten, knappe eigene Zusammenfassungen, Quellenstatus und daraus abgeleitete Lern- und Forschungsstrukturen.
 
@@ -406,7 +410,8 @@ Wichtige Guardrails: Fermat ist präziser als Stationaritätsprinzip zu beschrei
 
 Vier weitere Transkriptabschnitte wurden aus den öffentlichen Videoseiten abgerufen. Aktueller Playliststand: **31 von 143** tatsächlich abgerufene Transkripttexte; **112** bleiben NOT_RETRIEVED.
 
-- Folge 27: Photoeffekt und Comptonstreuung. Beim Photoeffekt gilt (K_{\max}=h\nu-W); Comptonstreuung zeigt die winkelabhängige Wellenlängenverschiebung durch Energie- und Impulsübertrag auf ein Elektron.
+- Folge 27: Photoeffekt und Comptonstreuung. Beim Photoeffekt gilt (K_{\max}=h
+u-W); Comptonstreuung zeigt die winkelabhängige Wellenlängenverschiebung durch Energie- und Impulsübertrag auf ein Elektron.
 - Folge 28: Wellenfunktion, Born-Regel, Normierung, Superposition und Messwechselwirkung. Der Videotitel verweist auf Schrödingers Katze; der abgerufene Transkripttext behandelt überwiegend Wellenfunktion und Wahrscheinlichkeiten, nicht die vollständige Katze-Herleitung.
 - Folge 29: zeitunabhängige Schrödinger-Gleichung, Randbedingungen, diskrete Energieniveaus und nichtverschwindende Tunneltransmission durch endliche Barrieren.
 - Folge 30: Austausch-Symmetrie, Fermionen/Bosonen, Pauli-Prinzip, vier Elektronenquantenzahlen und ein vereinfachtes Kernschalenmodell.
@@ -416,3 +421,19 @@ Detailanalyse: [Folgen 27 bis 30 — Photon, Wellenfunktion, Tunneln und Pauli-P
 Fachliche Guardrails: Beim Photoeffekt sind Frequenz/Photonenergie und Intensität/Photonfluss getrennte Größen; Compton ist ein eigener Stoßprozess. (|\psi|^2) ist die Wahrscheinlichkeitsdichte, nicht die Wellenfunktion selbst. Tunneln verletzt keine Energieerhaltung. Das Pauli-Prinzip gilt für identische Fermionen; ein Orbital kann höchstens zwei Elektronen mit entgegengesetztem Spin aufnehmen. Die Stabilität von Neutronensternen wird nicht allein durch eine einfache „kein Platz für Zerfallsprodukte“-Analogie erklärt.
 
 Implementierungsgrenze: Das scalar LUMINI Formula IR 0.1.0 führt keine komplexen Amplituden, Zustandsvektoren, Differentialgleichungs-Solver, Streumatrizen oder fermionischen Vielteilchenzustände aus. Die vier Quests sind BACKLOG/DESIGN, keine bereits laufenden Simulatoren.
+
+
+## Nachtrag am 30.12.2026 — Folgen 31 bis 34: Unschärfe, Dynamik und Interpretationen
+
+Vier weitere Transkriptabschnitte wurden abgerufen. Aktueller Playliststand: **35 von 143** tatsächlich abgerufene Transkripttexte; **108** bleiben NOT_RETRIEVED. Folge 34 lag als englisch dargestellte/übersetzte Transkriptfassung vor; die Folgen 31–33 als deutscher Text. Alle vier Abschnitte haben keine Cue-Zeitmarken.
+
+- Folge 31: Orts-Impuls-Unschärfe, Energie-Zeit-Beziehungen und Vakuumfluktuationsbegriffe. Casimir-Effekt und Lamb-Verschiebung werden im Titel/Themenrahmen genannt; der abgerufene Text enthält keine vollständige Herleitung beider Präzisionseffekte. Die separate Referenzrecherche ist daher im Bericht gekennzeichnet.
+- Folge 32: zeitabhängige Schrödinger-Gleichung, komplexe Wellenfunktion, Ehrenfest-Theorem und Korrespondenzprinzip. Erwartungswertgleichungen sind nicht pauschal identisch mit einer klassischen Bahn.
+- Folge 33: häufige Missverständnisse über Wellenfunktion, Spin, Unschärfe, Erwartungswerte und Messung; Bewusstsein ist keine notwendige Voraussetzung des operationalen Messformalismus.
+- Folge 34: Interpretationsfamilien Kopenhagen, Bohmsche Mechanik/Pilotwelle und Everett/Viele-Welten. Gemeinsamen empirischen Formalismus von ontologischen Zusatzannahmen unterscheiden.
+
+Detailanalyse: [Folgen 31 bis 34 — Unschärfe, Schrödinger-Dynamik und Quanteninterpretationen](2026-12-30-aristoteles-to-stringtheorie-episodes-031-032-033-034.md). Die Forschungsmatrix umfasst nun **28 ausgewertete Playlist-Folgen** (4, 6, 8, 10–34) und **93 Konzept-Tokens**. Fünf neue Quests bleiben BACKLOG/DESIGN: UNCERTAINTY_REFERENCE_LAB, VACUUM_BOUNDARY_LAB, SCHRODINGER_CORRESPONDENCE_LAB, QUANTUM_MISCONCEPTION_COURT und QUANTUM_INTERPRETATION_COURT.
+
+Wichtige Präzisierungen: Die Energie-Zeit-Ungleichung ist nicht einfach ein zweites Orts-Impuls-Paar; die zeitabhängige Schrödinger-Gleichung ist nichtrelativistisch; Erwartungswerte sind nicht individuelle Trajektorien; Bohm, Everett und Kopenhagen sind Interpretationsfamilien und keine automatisch getrennt experimentell bestätigten Theorien. Die Lamb-Shift-Herleitung bleibt als source-gated Aufgabe markiert, bis geeignete QED-Daten und Berechnung nachvollziehbar ergänzt sind.
+
+Implementierungsgrenze: Die fünf Quests sind Forschungs-/Didaktikentwürfe, keine laufenden Simulatoren. Das bestehende scalar LUMINI Formula IR 0.1.0 führt keine komplexe Zustandsdynamik, allgemeine Operatoralgebra, Dichtematrizen oder Interpretations-Runtime aus.
