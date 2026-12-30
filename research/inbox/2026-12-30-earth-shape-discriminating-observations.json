@@ -1,0 +1,144 @@
+{
+  "experiment_id": "earth-shape.multi-evidence.2026-12-30",
+  "question": "Welche Kombination von Beobachtungen unterscheidet ein explizit definiertes Kugelmodell von einem lokalen Ebenenmodell am zuverlässigsten?",
+  "claims": [
+    {
+      "claim_id": "CL-EARTH-001",
+      "statement": "Beim Entfernen eines Schiffes kann der Rumpf vor den oberen Teilen aus der Sicht verschwinden; bei Annäherung werden obere Teile zuerst sichtbar.",
+      "status": "SOURCE_REPORT",
+      "sources": [
+        "https://cdaweb.gsfc.nasa.gov/pub/documents/archived_websites/pwg.gsfc.nasa.gov/stargaze/Scolumb.htm",
+        "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Astronomy_2e_(OpenStax)/02%3A_Observing_the_Sky_-_The_Birth_of_Astronomy/2.03%3A_Ancient_Astronomy"
+      ]
+    },
+    {
+      "claim_id": "CL-EARTH-002",
+      "statement": "Ohne atmosphärische Refraktion beträgt die geometrische Horizontentfernung näherungsweise d ≈ 3.57 km × sqrt(h in m), wenn h die Augenhöhe über der lokalen Oberfläche ist.",
+      "status": "SOURCE_REPORT",
+      "sources": [
+        "https://aty.sdsu.edu/explain/atmos_refr/horizon.html"
+      ]
+    },
+    {
+      "claim_id": "CL-EARTH-003",
+      "statement": "Eratosthenes schätzte den Erdumfang durch Schattenwinkel an zwei Orten, Geometrie und die Entfernung zwischen ihnen.",
+      "status": "SOURCE_REPORT",
+      "sources": [
+        "https://eratosthenes.ea.gr/eratosthenes/",
+        "https://www.si.edu/object/nmah_694634"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "model_id": "M-SPHERE-01",
+      "assumptions": [
+        "Die Erde ist näherungsweise kugelförmig; für die Demonstration wird ein mittlerer Radius von rund 6371 km angenommen.",
+        "Licht breitet sich näherungsweise geradlinig aus; atmosphärische Refraktion wird als Störgröße separat modelliert.",
+        "Beobachter- und Objekt-Höhe werden gemessen."
+      ],
+      "prediction": "Horizontabschattung hängt systematisch von Beobachter- und Objekthöhe ab. Entfernte Schiffe verlieren zuerst den unteren Rumpf; bei höherem Beobachterstandort wird ein größerer Teil des Rumpfes sichtbar. Schattenwinkel und Sternpositionen ändern sich mit dem geografischen Ort in geometrisch konsistenter Weise.",
+      "uncertainty": "Wetter, Refraktion, Wellen, Objektgeometrie und Messfehler beeinflussen einzelne Beobachtungen."
+    },
+    {
+      "model_id": "M-PLANE-LOCAL-01",
+      "assumptions": [
+        "Referenzmodell einer lokal ebenen Oberfläche ohne globale Krümmungsabschattung.",
+        "Distanzen verkleinern den Sehwinkel, aber es gibt keine geometrische Erdkrümmung, die den unteren Teil des Objekts systematisch verdeckt.",
+        "Wetter und lokale Hindernisse dürfen Sichtbarkeit beeinflussen."
+      ],
+      "prediction": "Bei ausreichender optischer Auflösung und freier Sicht wird das Schiff als Ganzes kleiner, aber es gibt keine systematische, höhenabhängige Krümmungsabschattung. Ortsabhängige Schatten- und Sternbeobachtungen benötigen eine zusätzliche explizite Geometrieannahme.",
+      "uncertainty": "Dieses bewusst einfache Referenzmodell repräsentiert nicht jede denkbare alternative Kosmologie; jede Alternative muss eigene quantitative Vorhersagen liefern."
+    }
+  ],
+  "candidate_tests": [
+    {
+      "test_id": "T-SHIP-01",
+      "measurement": "Ein Schiff kontinuierlich beim Entfernen und Annähern beobachten; getrennt protokollieren, wann Rumpf, Deck, Mast und Segel sichtbar sind.",
+      "predictions_by_model": {
+        "M-SPHERE-01": "Rumpf verschwindet beim Entfernen zuerst; beim Annähern erscheint das obere Schiff zuerst.",
+        "M-PLANE-LOCAL-01": "Bei freier Sicht bleiben alle Teile sichtbar und werden hauptsächlich kleiner; keine systematische vertikale Abschattung."
+      },
+      "confounders": [
+        "atmosphärische Refraktion und Luftspiegelungen",
+        "Wellen und Seegang",
+        "Dunst, Wolken und begrenzte optische Auflösung",
+        "unbekannte Schiffs- und Beobachterhöhe"
+      ],
+      "cost": "Niedrig bis mittel; Standort, Fernglas oder Teleobjektiv und Protokollierung nötig.",
+      "reversibility": "Nicht-invasiv und wiederholbar; mehrere Beobachtungstage und Standorte vergleichen."
+    },
+    {
+      "test_id": "T-HEIGHT-01",
+      "measurement": "Dasselbe Schiff oder ein bekanntes Ziel von zwei bekannten Beobachterhöhen aus verfolgen.",
+      "predictions_by_model": {
+        "M-SPHERE-01": "Die geometrische Horizontdistanz wächst näherungsweise mit der Quadratwurzel der Augenhöhe; von höherem Standpunkt werden niedrigere Schiffsteile wieder sichtbar.",
+        "M-PLANE-LOCAL-01": "Keine systematische, durch Erdkrümmung bestimmte √h-Abhängigkeit."
+      },
+      "confounders": [
+        "unterschiedliche Blickrichtung oder Standortdistanz",
+        "lokale Hindernisse",
+        "Refraktionsgradienten und Wetterwechsel"
+      ],
+      "cost": "Niedrig bis mittel; Höhen und Standorte müssen bestimmt werden.",
+      "reversibility": "Nicht-invasiv und wiederholbar."
+    },
+    {
+      "test_id": "T-SHADOW-01",
+      "measurement": "Schattenwinkel gleich langer vertikaler Stäbe an zwei Orten nahe demselben Meridian zum jeweiligen lokalen Sonnenmittag messen; Nord-Süd-Abstand bestimmen.",
+      "predictions_by_model": {
+        "M-SPHERE-01": "Winkelunterschied hängt näherungsweise mit dem zentralen Winkel Δθ ≈ s/R zusammen.",
+        "M-PLANE-LOCAL-01": "Ein Modell mit parallelen vertikalen Stäben und gleicher ferner Sonnenrichtung erwartet gleiche Schattenwinkel; andere Sonnengeometrien müssen vorab quantitativ spezifiziert werden."
+      },
+      "confounders": [
+        "ungenaues lokales Sonnenmittag",
+        "Stabneigung und unebener Boden",
+        "Distanz- und Winkelmessfehler",
+        "Wolken und diffuse Schattenkante"
+      ],
+      "cost": "Niedrig; zwei synchron koordinierte Messstationen und Distanzmessung.",
+      "reversibility": "Nicht-invasiv und mit anderen Gruppen wiederholbar."
+    },
+    {
+      "test_id": "T-SKY-01",
+      "measurement": "Höhe bekannter Sterne über dem Horizont an mehreren geografischen Breiten vergleichen.",
+      "predictions_by_model": {
+        "M-SPHERE-01": "Sternhöhen und Sichtbarkeit ändern sich systematisch mit dem Breitengrad.",
+        "M-PLANE-LOCAL-01": "Die beobachteten Winkel benötigen eine alternative, vorab spezifizierte Himmelsgeometrie."
+      },
+      "confounders": [
+        "Lichtverschmutzung",
+        "Beobachtungszeit und Jahreszeit",
+        "Beugung und atmosphärische Extinktion",
+        "ungenau bestimmte geografische Position"
+      ],
+      "cost": "Niedrig bis mittel; klare Nächte, Winkelmessung und mehrere Beobachtungsorte.",
+      "reversibility": "Nicht-invasiv und über mehrere Nächte wiederholbar."
+    }
+  ],
+  "selection_rationale": "Das Schiffs-Horizont-Experiment ist anschaulich und ein guter Einstieg. Die Kombination mit einem Höhenvergleich und einem Zwei-Orte-Schattenversuch ist stärker, weil unterschiedliche Geometrien und Messfehler geprüft werden. Der Sternhimmel liefert eine weitere räumliche Perspektive. Die Tests werden nicht blind als statistisch unabhängig gezählt; gemeinsame Störgrößen und Abhängigkeiten sind zu dokumentieren.",
+  "preregistration": {
+    "timestamp": "NOT_YET_PREREGISTERED",
+    "primary_outcome": "Vorab definierte Sichtbarkeitsgrenze des Rumpfes relativ zu Mast und Segeln bei dokumentierter Distanz und Augenhöhe; ergänzend Schattenwinkeldifferenz und Sternhöhenänderung.",
+    "decision_rule": "Erst nach Festlegung der quantitativen Vorhersagebereiche, Unsicherheiten und Ausschlusskriterien bewerten. Eine Abweichung löst zuerst eine Prüfung von Kalibrierung, Refraktion, Randbedingungen und Hilfsannahmen aus.",
+    "analysis_plan": "Jede Messreihe getrennt auswerten; Unsicherheitsintervalle angeben; anschließend gemeinsame Auswertung mit expliziter Berücksichtigung abhängiger Fehlerquellen.",
+    "blinding_or_independence": "Messprotokoll und Auswertung vor der Beobachtung festlegen; möglichst unabhängige Teams oder Standorte nutzen."
+  },
+  "outcome_protocol": {
+    "possible_outcomes": [
+      "Kugelmodell-Vorhersagen durch mehrere Messwege gestützt",
+      "Beobachtung widerspricht einer Vorhersage; Instrument und Hilfsannahmen prüfen",
+      "Ergebnis ist wegen Unsicherheit nicht trennscharf",
+      "Alternative liefert bessere quantitative Vorhersagen"
+    ],
+    "model_revision_rule": "Originalvorhersagen unveränderlich archivieren; Änderungen als neue Modellversion mit Änderungsgrund und neuer überprüfbarer Vorhersage dokumentieren.",
+    "report_null_or_ambiguous": true
+  },
+  "epistemic_status": "DESIGN_ONLY",
+  "notes": [
+    "Dies ist eine Forschungsdesign-Datei, kein Protokoll tatsächlich durchgeführter Messungen.",
+    "Das einfache Ebenenmodell ist eine klar definierte Vergleichshypothese und nicht eine exhaustive Beschreibung aller denkbaren Alternativen.",
+    "Mehrere Datenarten erhöhen die Robustheit nur, wenn ihre Abhängigkeiten und geteilten Fehlerquellen berücksichtigt werden.",
+    "Die Horizontformel d ≈ 3.57√h km vernachlässigt Refraktion und gilt für h in Metern; für Ziele über dem Meer müssen Beobachter- und Objekthöhe gemeinsam betrachtet werden."
+  ]
+}

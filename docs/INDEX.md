@@ -80,3 +80,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Bei Forschungsfragen Beobachtungen, Messwerte, Modelle, Hypothesen, Analogien und Fiktion trennen.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
+
+## Scientific method and discriminating experiments
+- [Hypothesis Garden – Discriminating Experiments](HYPOTHESIS_GARDEN_DISCRIMINATING_EXPERIMENTS_2026-12-30.md): model comparison, preregistration, KnowledgeGap, Guardian/Z9 falsification and versioned revision.
+- [Discriminating Experiment Schema](../matrixgame-protocol/discriminating-experiment.schema.json): machine-readable experiment contract.
+- [Hypothesis Garden Quest](../quests/hypothesis-garden/quest.json): bilingual four-scene learning quest.
+- [Earth-shape multi-evidence research design](../research/inbox/2026-12-30-earth-shape-discriminating-observations.json): ship horizon, observer height, two-site shadows and stellar altitude; explicitly design-only.
