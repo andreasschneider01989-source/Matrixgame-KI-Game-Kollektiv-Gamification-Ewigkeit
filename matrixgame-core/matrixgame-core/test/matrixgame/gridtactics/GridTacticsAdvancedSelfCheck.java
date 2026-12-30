@@ -13,6 +13,7 @@ public final class GridTacticsAdvancedSelfCheck {
         checkTurnEndResetsUsage();
         checkIterativeSearchProfiles();
         checkSideSwappedTournament();
+        checkRoundRobinLeague();
         System.out.println("GridTacticsAdvancedSelfCheck: " + passed + "/" + passed + " checks passed.");
     }
 
@@ -123,6 +124,18 @@ public final class GridTacticsAdvancedSelfCheck {
         check(result.matches() == 2 && result.profileAWins() + result.profileBWins() + result.draws() == 2,
                 "Evaluator comparison runs two matches with swapped team assignments");
         check(result.totalNodesVisited() > 0, "Tournament aggregates search effort across matches");
+    }
+
+    private static void checkRoundRobinLeague() {
+        GridTacticsGame game = new GridTacticsGame();
+        GridTacticsTournament.LeagueResult result = GridTacticsTournament.roundRobin(
+                game, rules(), 1, 1, 10, 2);
+        check(result.seedCount() == 1 && result.standings().size() == 4,
+                "Round-robin league covers all four evaluation profiles on one seed");
+        check(result.games() == 12 && result.standings().stream().allMatch(s -> s.games() == 6),
+                "Every profile plays each opponent with both team assignments");
+        check(result.totalNodesVisited() > 0 && result.depth() == 1,
+                "Round-robin report includes search effort and depth configuration");
     }
 
     private static GridTacticsGame.BoardRules rules() {
