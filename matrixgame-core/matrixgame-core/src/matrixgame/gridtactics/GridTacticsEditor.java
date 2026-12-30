@@ -3,8 +3,13 @@ package matrixgame.gridtactics;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JColorChooser;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -54,9 +59,15 @@ public final class GridTacticsEditor extends JFrame {
     private final JLabel status = new JLabel("Editor bereit. Wähle eine Unit oder platziere neue Einheiten.");
     private final JLabel selectedInfo = new JLabel("<html><b>Keine Unit ausgewählt</b></html>");
     private final JLabel searchInfo = new JLabel("<html>Bewertung: Heuristik-Skala, keine kalibrierte Gewinnwahrscheinlichkeit.</html>");
+    private final JLabel physicsInfo = new JLabel("<html><b>Physik-Ledger</b><br>Startet mit der Partie.</html>");
+    private GridTacticsGame.State physicsBaseline;
 
     private final JComboBox<String> teamChoice = new JComboBox<>(new String[]{"Team Blau", "Team Rot"});
     private final JComboBox<String> archetypeChoice = new JComboBox<>(new String[]{"König", "Infanterie", "Fernkämpfer", "Späher"});
+    private final JTextField symbolInput = new JTextField("K", 2);
+    private int unitColorRgb = -1;
+    private final JButton chooseUnitColorButton = new JButton("Einzelfarbe …");
+    private final JButton resetUnitColorButton = new JButton("Teamfarbe");
     private final JSpinner hp = spinner(12, 1, 100, 1);
     private final JSpinner damage = spinner(4, 0, 30, 1);
     private final JSpinner move = spinner(2, 0, 8, 1);
@@ -76,6 +87,10 @@ public final class GridTacticsEditor extends JFrame {
             new JComboBox<>(GridTacticsSearch.EvaluationProfile.values());
     private final JSpinner searchDepth = spinner(3, 1, 12, 1);
     private final JSpinner searchTimeMs = spinner(250, 25, 5000, 25);
+    private final JSpinner blueAiDepth = spinner(3, 1, 16, 1);
+    private final JSpinner redAiDepth = spinner(3, 1, 16, 1);
+    private final JSpinner blueAiTimeMs = spinner(300, 10, 60000, 10);
+    private final JSpinner redAiTimeMs = spinner(300, 10, 60000, 10);
     private final JSpinner tournamentSeeds = spinner(2, 1, 10, 1);
     private final JSpinner tournamentMaxPlies = spinner(8, 4, 40, 2);
 
@@ -94,7 +109,9 @@ public final class GridTacticsEditor extends JFrame {
     public GridTacticsEditor() {
         super("Matrixgame — Grid Tactics AI Lab v0.3");
         state = game.newGame(defaultRules());
+        archetypeChoice.setEditable(true);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setJMenuBar(buildMenuBar());
         setLayout(new BorderLayout(8, 8));
         add(buildTopBar(), BorderLayout.NORTH);
         canvas.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
@@ -138,10 +155,13 @@ public final class GridTacticsEditor extends JFrame {
             consecutiveAiActions = 0;
             runAiIfNeeded();
         });
+        JButton endTurnTop = new JButton("Aktivierung beenden");
+        endTurnTop.addActionListener(e -> endTeamTurn());
         panel.add(newGame);
         panel.add(editorToggle);
         panel.add(startButton);
         panel.add(undoButton);
+        panel.add(endTurnTop);
         panel.add(new JLabel("Blau:"));
         panel.add(blueController);
         panel.add(new JLabel("Rot:"));
@@ -169,7 +189,15 @@ public final class GridTacticsEditor extends JFrame {
         panel.add(new JLabel(" "));
         panel.add(new JLabel("Unit-Editor"));
         panel.add(labeled("Team", teamChoice));
-        panel.add(labeled("Klasse", archetypeChoice));
+        panel.add(labeled("Einheitentyp (frei editierbar)", archetypeChoice));
+        panel.add(labeled("Einheiten-Buchstabe", symbolInput));
+        chooseUnitColorButton.addActionListener(e -> chooseUnitColor());
+        resetUnitColorButton.addActionListener(e -> {
+            unitColorRgb = -1;
+            updateColorButton();
+        });
+        panel.add(chooseUnitColorButton);
+        panel.add(resetUnitColorButton);
         panel.add(labeled("Lebenspunkte", hp));
         panel.add(labeled("Schaden", damage));
         panel.add(labeled("Bewegung (Felder)", move));
@@ -208,6 +236,10 @@ public final class GridTacticsEditor extends JFrame {
         panel.add(leagueBenchmarkButton);
         searchInfo.setBorder(BorderFactory.createEmptyBorder(6, 3, 6, 3));
         panel.add(searchInfo);
+        physicsInfo.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(90, 110, 130)),
+                BorderFactory.createEmptyBorder(6, 7, 6, 7)));
+        panel.add(physicsInfo);
 
         JLabel guide = new JLabel("<html><b>Spielregeln v0.3</b><br>"
                 + "• Einzelaktion: Bewegung ODER Angriff pro Teamzug.<br>"
@@ -223,6 +255,101 @@ public final class GridTacticsEditor extends JFrame {
         return panel;
     }
 
+    private JMenuBar buildMenuBar() {
+        JMenuBar bar = new JMenuBar();
+        JMenu gameMenu = new JMenu("Partie");
+        JMenuItem newGame = new JMenuItem("Neue Demo");
+        newGame.addActionListener(e -> resetDemo());
+        JMenuItem start = new JMenuItem("Spiel starten");
+        start.addActionListener(e -> startGame());
+        JMenuItem end = new JMenuItem("Aktivierung beenden / Zug übergeben");
+        end.addActionListener(e -> endTeamTurn());
+        JMenuItem undo = new JMenuItem("Rückgängig");
+        undo.addActionListener(e -> undo());
+        gameMenu.add(newGame);
+        gameMenu.add(start);
+        gameMenu.add(end);
+        gameMenu.addSeparator();
+        gameMenu.add(undo);
+
+        JMenu blue = new JMenu("Blau");
+        JMenuItem blueSettings = new JMenuItem("Controller & KI-Einstellungen …");
+        blueSettings.addActionListener(e -> showTeamSettings(0));
+        blue.add(blueSettings);
+
+        JMenu red = new JMenu("Rot");
+        JMenuItem redSettings = new JMenuItem("Controller & KI-Einstellungen …");
+        redSettings.addActionListener(e -> showTeamSettings(1));
+        red.add(redSettings);
+
+        bar.add(gameMenu);
+        bar.add(blue);
+        bar.add(red);
+        return bar;
+    }
+
+    private void showTeamSettings(int team) {
+        JComboBox<String> controller = new JComboBox<>(new String[]{"Mensch", "KI"});
+        JComboBox<GridTacticsSearch.EvaluationProfile> profile =
+                new JComboBox<>(GridTacticsSearch.EvaluationProfile.values());
+        JSpinner depth = spinner(depthFor(team), 1, 16, 1);
+        JSpinner time = spinner((int) timeFor(team), 10, 60000, 10);
+        controller.setSelectedItem((team == 0 ? blueController : redController).getSelectedItem());
+        profile.setSelectedItem(profileFor(team));
+
+        JPanel form = new JPanel(new GridLayout(0, 2, 8, 6));
+        form.add(new JLabel("Steuerung"));
+        form.add(controller);
+        form.add(new JLabel("Evaluierungsstrategie"));
+        form.add(profile);
+        form.add(new JLabel("Maximale Suchtiefe"));
+        form.add(depth);
+        form.add(new JLabel("Maximale Rechenzeit pro Zug (ms)"));
+        form.add(time);
+        int result = JOptionPane.showConfirmDialog(this, form,
+                "Konfiguration Team " + teamName(team), JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
+        if (result != JOptionPane.OK_OPTION) return;
+
+        if (team == 0) {
+            blueController.setSelectedItem(controller.getSelectedItem());
+            blueProfile.setSelectedItem(profile.getSelectedItem());
+            blueAiDepth.setValue(depth.getValue());
+            blueAiTimeMs.setValue(time.getValue());
+        } else {
+            redController.setSelectedItem(controller.getSelectedItem());
+            redProfile.setSelectedItem(profile.getSelectedItem());
+            redAiDepth.setValue(depth.getValue());
+            redAiTimeMs.setValue(time.getValue());
+        }
+        status.setText("Einstellungen für Team " + teamName(team) + " übernommen.");
+        refresh();
+        runAiIfNeeded();
+    }
+
+    private int depthFor(int team) {
+        return (Integer) (team == 0 ? blueAiDepth.getValue() : redAiDepth.getValue());
+    }
+
+    private long timeFor(int team) {
+        return (Integer) (team == 0 ? blueAiTimeMs.getValue() : redAiTimeMs.getValue());
+    }
+
+    private void chooseUnitColor() {
+        Color initial = unitColorRgb >= 0 ? new Color(unitColorRgb)
+                : (teamChoice.getSelectedIndex() == 0 ? new Color(65, 145, 245) : new Color(225, 85, 78));
+        Color chosen = JColorChooser.showDialog(this, "Einheiten-Darstellungsfarbe", initial);
+        if (chosen != null) {
+            unitColorRgb = chosen.getRGB() & 0xFFFFFF;
+            updateColorButton();
+        }
+    }
+
+    private void updateColorButton() {
+        chooseUnitColorButton.setText(unitColorRgb < 0 ? "Einzelfarbe …" :
+                String.format(java.util.Locale.ROOT, "#%06X …", unitColorRgb));
+    }
+
     private JPanel labeled(String label, java.awt.Component component) {
         JPanel p = new JPanel(new BorderLayout(4, 0));
         p.add(new JLabel(label), BorderLayout.WEST);
@@ -232,6 +359,7 @@ public final class GridTacticsEditor extends JFrame {
 
     private void resetDemo() {
         state = game.newGame(defaultRules());
+        physicsBaseline = null;
         history.clear();
         selected = null;
         editorMode = true;
@@ -250,6 +378,8 @@ public final class GridTacticsEditor extends JFrame {
             editorMode = true;
             return;
         }
+        state = game.resetRepetitionHistory(state);
+        physicsBaseline = state;
         editorMode = false;
         editorToggle.setSelected(false);
         editorToggle.setText("Editor: AUS");
@@ -268,6 +398,7 @@ public final class GridTacticsEditor extends JFrame {
                     (Integer) width.getValue(), (Integer) height.getValue(),
                     (GridTacticsGame.DistanceMetric) metric.getSelectedItem(), lineOfSight.isSelected());
             state = game.newGame(rules);
+            physicsBaseline = null;
             history.clear();
             selected = null;
             editorMode = true;
@@ -286,10 +417,12 @@ public final class GridTacticsEditor extends JFrame {
         switch (kind) {
             case "König" -> setStats(18, 4, 1, 1, false);
             case "Infanterie" -> setStats(12, 5, 2, 1, false);
-            case "Fernkämpfer" -> setStats(8, 3, 1, 3, true);
-            case "Späher" -> setStats(7, 3, 3, 1, true);
+            case "Fernkämpfer" -> setStats(8, 3, 1, 3, false);
+            case "Späher" -> setStats(7, 3, 3, 1, false);
             default -> setStats(10, 4, 2, 1, false);
         }
+        symbolInput.setText(kind.equals("König") ? "K"
+                : kind.isBlank() ? "U" : kind.substring(0, 1).toUpperCase(java.util.Locale.ROOT));
     }
 
     private void setStats(int h, int d, int m, int r, boolean flexible) {
@@ -301,13 +434,19 @@ public final class GridTacticsEditor extends JFrame {
     }
 
     private GridTacticsGame.UnitSpec specFromControls() {
-        String kind = (String) archetypeChoice.getSelectedItem();
+        Object selectedType = archetypeChoice.getSelectedItem();
+        String kind = selectedType == null ? "Custom" : selectedType.toString().trim();
+        String glyph = symbolInput.getText().trim();
+        if (glyph.length() != 1 || !Character.isLetterOrDigit(glyph.charAt(0))) {
+            throw new IllegalArgumentException("Bitte genau einen Buchstaben oder eine Ziffer als Einheitensymbol eingeben.");
+        }
         GridTacticsGame.ActionEconomy economy = moveAndAttack.isSelected()
                 ? GridTacticsGame.ActionEconomy.MOVE_AND_ATTACK
                 : GridTacticsGame.ActionEconomy.SINGLE_ACTION;
-        return new GridTacticsGame.UnitSpec(kind == null ? "Custom" : kind,
+        return new GridTacticsGame.UnitSpec(kind,
                 (Integer) hp.getValue(), (Integer) damage.getValue(),
-                (Integer) move.getValue(), (Integer) range.getValue(), "König".equals(kind), economy);
+                (Integer) move.getValue(), (Integer) range.getValue(), "König".equals(kind),
+                economy, glyph.charAt(0), unitColorRgb);
     }
 
     private void beginPlacement() {
@@ -368,6 +507,7 @@ public final class GridTacticsEditor extends JFrame {
         consecutiveAiActions = 0;
         status.setText("Letzte Aktion rückgängig gemacht.");
         refresh();
+        runAiIfNeeded();
     }
 
     private void pushHistory() { history.push(state); }
@@ -462,6 +602,9 @@ public final class GridTacticsEditor extends JFrame {
         selected = unit;
         teamChoice.setSelectedIndex(unit.team());
         archetypeChoice.setSelectedItem(unit.spec().archetype());
+        symbolInput.setText(Character.toString(unit.spec().symbol()));
+        unitColorRgb = unit.spec().displayColorRgb();
+        updateColorButton();
         hp.setValue(unit.spec().maxHealth());
         damage.setValue(unit.spec().damage());
         move.setValue(unit.spec().moveRange());
@@ -482,7 +625,13 @@ public final class GridTacticsEditor extends JFrame {
         }
         status.setText(describe(action) + " — Team " + teamName(state.currentPlayer()) + " ist am Zug.");
         if (game.isTerminal(state)) {
-            status.setText("Partie beendet — Team " + teamName(game.winner(state)) + " gewinnt: König besiegt.");
+            status.setText(game.winner(state) < 0
+                    ? "Partie beendet — Remis durch dreifache Stellungswiederholung."
+                    : "Partie beendet — Team " + teamName(game.winner(state)) + " gewinnt: König besiegt.");
+        } else if (state.currentPlayer() == teamBefore) {
+            status.setText("Team " + teamName(teamBefore) + " bleibt am Zug: "
+                    + "die aktivierte Unit kann ihre zweite Teilaktion nutzen. "
+                    + "Mit „Aktivierung beenden“ geht es zur nächsten Farbe.");
         }
     }
 
@@ -499,8 +648,8 @@ public final class GridTacticsEditor extends JFrame {
         final GridTacticsGame.State searchState = state;
         final int actingTeam = state.currentPlayer();
         final GridTacticsSearch.EvaluationProfile profile = profileFor(actingTeam);
-        final int depth = (Integer) searchDepth.getValue();
-        final long timeMs = (Integer) searchTimeMs.getValue();
+        final int depth = depthFor(actingTeam);
+        final long timeMs = timeFor(actingTeam);
         aiStepScheduled = true;
         status.setText("KI Team " + teamName(actingTeam) + " sucht mit " + profile
                 + " (Tiefe " + depth + ", " + timeMs + " ms) …");
@@ -667,11 +816,28 @@ public final class GridTacticsEditor extends JFrame {
         endTurnButton.setEnabled(mayEndUnitActivation);
         continueAiButton.setEnabled(!editorMode && !game.isTerminal(state)
                 && isAi(state.currentPlayer()) && consecutiveAiActions >= AI_AUTO_ACTION_CAP);
+        updatePhysicsInfo();
         if (selected != null) {
             GridTacticsGame.Unit current = state.unit(selected.id());
             selected = current;
         }
         updateSelectedInfo();
+    }
+
+    private void updatePhysicsInfo() {
+        if (physicsBaseline == null) {
+            physicsInfo.setText("<html><b>Physik-Ledger</b><br>Startet mit der Partie.</html>");
+            return;
+        }
+        GridTacticsPhysics.ConservationReport ledger =
+                GridTacticsPhysics.measure(physicsBaseline, state);
+        physicsInfo.setText(String.format(java.util.Locale.ROOT,
+                "<html><b>Erhaltung (dimensionsloses Spielmodell)</b><br>"
+                + "Masse: %d = %d lebend + %d Wrack · Rest %.1f<br>"
+                + "Energie: %.0f = %.0f HP + %.0f freigesetzt · Rest %.1f</html>",
+                ledger.initialMassUnits(), ledger.livingMassUnits(), ledger.destroyedMassUnits(),
+                ledger.massResidual(), ledger.initialHealthEnergy(), ledger.storedHealthEnergy(),
+                ledger.dissipatedEnergy(), ledger.energyResidual()));
     }
 
     private void updateSelectedInfo() {
@@ -791,7 +957,9 @@ public final class GridTacticsEditor extends JFrame {
                 int py = 6 + unit.position().y() * CELL;
                 boolean isSelected = selected != null && selected.id().equals(unit.id());
                 boolean isAttackable = attackableIds.contains(unit.id());
-                g.setColor(unit.team() == 0 ? new Color(65, 145, 245) : new Color(225, 85, 78));
+                g.setColor(unit.spec().displayColorRgb() >= 0
+                        ? new Color(unit.spec().displayColorRgb())
+                        : (unit.team() == 0 ? new Color(65, 145, 245) : new Color(225, 85, 78)));
                 g.fillOval(px + 8, py + 7, CELL - 20, CELL - 20);
                 if (isAttackable) {
                     g.setColor(new Color(255, 45, 45));
@@ -805,8 +973,7 @@ public final class GridTacticsEditor extends JFrame {
                 }
                 g.setColor(Color.WHITE);
                 g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
-                String glyph = unit.spec().king() ? "K"
-                        : unit.spec().archetype().substring(0, 1).toUpperCase(java.util.Locale.ROOT);
+                String glyph = Character.toString(unit.spec().symbol());
                 g.drawString(glyph, px + CELL / 2 - 7, py + 31);
                 g.setFont(new Font(Font.MONOSPACED, Font.BOLD, 10));
                 g.drawString(unit.health() + " HP", px + 5, py + CELL - 7);
