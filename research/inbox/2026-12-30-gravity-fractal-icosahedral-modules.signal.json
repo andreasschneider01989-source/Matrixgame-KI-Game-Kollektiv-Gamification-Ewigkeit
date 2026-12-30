@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-013",
+  "captured_at": "2026-12-30T09:15:00+01:00",
+  "source": {
+    "kind": "reproducible_code_experiment_and_ci_artifacts",
+    "url": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52718989336",
+    "title": "Gravity Fractal Module Lab — recursive icosahedral module, density profile, and static field approximation",
+    "creator_or_publisher": "Matrixgame Gravity Lab",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "derived_model_output",
+    "language": "en"
+  },
+  "topic": {
+    "primary": "recursive icosahedral mass modules, finite self-similar dimension, radial density and hierarchical gravity approximation",
+    "domain": "computational_physics_and_numerical_methods",
+    "tags": [
+      "icosahedral symmetry",
+      "recursive modules",
+      "fractal hierarchy",
+      "12-ary tree",
+      "mass distribution",
+      "radial density",
+      "Newtonian gravity",
+      "Barnes-Hut approximation",
+      "centre of mass",
+      "convergence study",
+      "MODEL"
+    ]
+  },
+  "digest": {
+    "short_summary": "Implemented a deterministic 12-ary hierarchy of recursively nested icosahedral mass modules. A seed selects one contraction factor per generation and log-uniform mass multipliers per radial shell, with normalization to a fixed total mass. A bottom-up module tree stores mass, centre of mass and bounding radius. A static external-field evaluator compares exact direct summation, a global monopole and a Barnes-Hut-like module traversal. The seed-42 depth-4 CI instance contains 20,736 leaves and has finite similarity dimension 2.151824. The centre of mass is at roundoff distance from zero. The radial density bins are discrete and non-monotone. Across 49 external probes, theta=0.25 tree traversal has a maximum relative vector-field error of 5.7561e-5 and averages 12.4 source evaluations versus 20,736 leaf evaluations for direct summation.",
+    "why_it_matters": "The hierarchy makes the user's modular growth idea executable: a module can be replaced by twelve smaller modules, while total mass and centre of mass are tracked explicitly. The same hierarchy provides a first route to reducing long-range field evaluation cost. Density, field error and computational cost are reported independently, which avoids inferring a physical fractal law from a visually appealing point cloud.",
+    "limitations": [
+      "The hierarchy is finite. The current generator permits depths up to 5; the default CI run is depth 4 (20,736 leaves), not an infinite system.",
+      "Contraction factors are random per generation but shared by all siblings. The current random mass multipliers are assigned per radial shell, not independently to every leaf; this preserves designed icosahedral shell symmetry and centre of mass.",
+      "The computed similarity dimension is a property of the chosen separated self-similar construction and sampled contraction factors. It is not a measured fractal dimension of nature.",
+      "The 16 radial bins are sparse and visibly non-monotone. No power law in M(<r) or rho(r) is fitted or claimed.",
+      "The icosahedral shell is isotropic through fourth moments but has a nonzero sixth-order anisotropy. It is not a continuous sphere.",
+      "The field tree is a static external-probe prototype. It is not yet integrated into the time-dependent velocity-Verlet N-body solver.",
+      "Field errors are measured only for 49 selected external probes at radii 1.5 to 10 times the root support bound, in seven directions. They do not establish accuracy inside the mass distribution or for dynamic close encounters.",
+      "The model uses normalized MODEL units and does not make claims about proton structure, cosmological structure, or a new law of gravity."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The normalized 12-vertex icosahedral shell has zero centroid, second-moment tensor 4I, fourth pure moments 2.4 and fourth mixed moments 0.8, giving the rotationally invariant fourth-order ratio 3.",
+      "status": "MATHEMATICALLY_VERIFIED_BY_REGRESSION_TEST",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityFractalModuleLab.java",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "Sixth-order pure/mixed ratio is 5+sqrt(5), so finite icosahedral geometry is not fully rotationally invariant at all orders."
+    },
+    {
+      "claim": "The depth-4 seed-42 hierarchy produces exactly 12^4 = 20,736 leaves, 208 radial mass shells, a total mass of 1 MODEL unit, finite similarity dimension 2.1518241559636873, and a centre of mass with components of order 10^-17.",
+      "status": "REPRODUCED_IN_GITHUB_ACTIONS",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52718989336",
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityFractalModuleLab.java"
+      ],
+      "notes": "The contraction factors for this seed were 0.32966259515087293, 0.3063964157150768, 0.31114404521020556 and 0.3137676286609455."
+    },
+    {
+      "claim": "The 16-bin radial density profile has 11 occupied bins and cumulative mass 0.9999999999999721 due to floating-point rounding; the shell densities are non-monotone and no radial power law is established.",
+      "status": "NUMERICALLY_OBSERVED_IN_MODEL_RUN",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52718989336",
+        "gravity-fractal-density.csv (artifact 18227014191)"
+      ],
+      "notes": "The mass distribution is deliberately discrete and shell-weighted. A density slope must be estimated across depths and seeds before any scaling claim is made."
+    },
+    {
+      "claim": "Across 49 external field probes, the global monopole maximum relative vector-field error is 1.79774e-2, the theta=0.25 tree maximum error is 5.756095e-5, and the theta=0.50 tree maximum error is 2.412748e-3.",
+      "status": "NUMERICALLY_OBSERVED_IN_MODEL_RUN",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52718989336",
+        "gravity-fractal-field.csv (artifact 18227014191)"
+      ],
+      "notes": "These are selected external probes from 1.5 to 10 root support radii, along seven directions. The theta=0.25 result is the tighter field approximation in this run."
+    },
+    {
+      "claim": "Average source evaluations per external probe fall to 12.4 at theta=0.25 and 3.9 at theta=0.50, compared with 20,736 direct leaf evaluations.",
+      "status": "NUMERICALLY_OBSERVED_IN_MODEL_RUN",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52718989336"
+      ],
+      "notes": "This is static field-query work reduction only. It is not a measured N-body simulation speedup."
+    },
+    {
+      "claim": "The Gravity Lab validation suite reports 134 passed checks on the fractal-module code revision.",
+      "status": "CI_PASSED",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52718989336"
+      ],
+      "notes": "The dedicated workflow compiled the Java 11 gravity module and UI, ran the 51/6 suite, the geometry audit, the fractal module audit, the 80-row parameter sweep, existing Infinity Canvas self-tests and Cosmic Reference Frame checks."
+    }
+  ],
+  "links": [
+    {
+      "relation": "IMPLEMENTATION",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityFractalModuleLab.java",
+      "reason": "Seeded recursive 12-ary icosahedral module generator, radial mass ledger, density bins and static field traversal."
+    },
+    {
+      "relation": "TESTS",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java",
+      "reason": "Moment tests, depth-count tests, centre-of-mass and total-mass checks, direct-field equivalence and tree approximation checks."
+    },
+    {
+      "relation": "DOCUMENTATION",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md",
+      "reason": "Documents the geometry, finite hierarchy, density output, field error and scientific limitations."
+    },
+    {
+      "relation": "CI_ARTIFACTS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52718989336",
+      "reason": "Successful Java workflow and uploaded gravity-fractal-module-audit CSV archive."
+    },
+    {
+      "relation": "FOLLOW_UP",
+      "target_ref": "Issue #350 — Gravity Lab: 51-point precision audit and parameter/convergence sweep",
+      "reason": "Next work: dynamic tree-force integration, matched-cost comparisons, multi-seed/depth convergence and visualization only after numerical validation."
+    }
+  ],
+  "routing": {
+    "route": "VALIDATION_BACKLOG",
+    "reason": "Static hierarchical generation and external field accuracy are validated. The dynamic tree integrator and density scaling convergence remain open.",
+    "target_quest": "Issue #350 — Gravity Lab: recursive module dynamics and convergence",
+    "status": "STATIC_FRACTAL_MODULE_PROTOTYPE_CI_PASSED"
+  }
+}
