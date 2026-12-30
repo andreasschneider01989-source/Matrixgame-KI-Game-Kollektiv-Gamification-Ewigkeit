@@ -1,0 +1,1808 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_date": "2026-12-30",
+  "playlist": {
+    "id": "PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie",
+    "channel": "Urknall, Weltall und das Leben",
+    "inventoried_videos": 143,
+    "retrieved_pages": [
+      100,
+      43
+    ],
+    "note": "Metadaten-Snapshot in YouTube-Playlist-Reihenfolge. Relative Veröffentlichungsangaben sind unverändert übernommen und nicht in erfundene Kalenderdaten umgerechnet. Transcript status marks only successful transcript retrieval in this analysis."
+  },
+  "curriculum_arcs": [
+    {
+      "id": "A0",
+      "episodes": "1",
+      "topic": "Wissenschaftliches Weltbild, Daten, Modelle, Beweise und Prognosen"
+    },
+    {
+      "id": "A1",
+      "episodes": "2-4",
+      "topic": "Antike Astronomie, Erdvermessung, Heliozentrik, Messpraxis und Galilei"
+    },
+    {
+      "id": "A2",
+      "episodes": "5-10",
+      "topic": "Newtonsche Mechanik, Gravitation, Orbitalmodelle, Lagrange-Methoden und Elektromagnetismus"
+    },
+    {
+      "id": "A3",
+      "episodes": "11-40",
+      "topic": "Atome, Relativität und Quantenmechanik-Grundlagen"
+    },
+    {
+      "id": "A4",
+      "episodes": "41-54",
+      "topic": "Quantenfeldtheorie, Eichsymmetrien und Standardmodell"
+    },
+    {
+      "id": "A5",
+      "episodes": "55-60",
+      "topic": "Kosmische Hintergrundstrahlung, Dunkle Energie, Weltformel, Quantengravitation und Stringtheorie"
+    },
+    {
+      "id": "A6",
+      "episodes": "61-68",
+      "topic": "Thermodynamik, Entropie, Horizonte und Information"
+    },
+    {
+      "id": "A7",
+      "episodes": "69-82",
+      "topic": "Kosmische Expansion, Friedmann-Gleichungen, Urknall, Inflation und Nukleosynthese"
+    },
+    {
+      "id": "A8",
+      "episodes": "83-100",
+      "topic": "Sonne, Sterne, Nukleosynthese, kompakte Objekte, Galaxien und kosmische Skalen"
+    },
+    {
+      "id": "A9",
+      "episodes": "101-119",
+      "topic": "Lichtgeschwindigkeit, Kernfusion und neue kosmologische Fragen"
+    },
+    {
+      "id": "A10",
+      "episodes": "120-143",
+      "topic": "Vertiefte Quantenmechanik, Spin, Hilberträume, Messprozess, Verschränkung und Bell-Ungleichungen"
+    }
+  ],
+  "transcript_policy": "Do not infer spoken content from title or description. A missing transcript status means not retrieved during this snapshot, not that no transcript exists.",
+  "videos": [
+    {
+      "episode": 1,
+      "video_id": "mS1-V2EzIqo",
+      "title": "Can we understand the world? Aristotle's major theories on string theory | Josef Gaßner",
+      "url": "https://www.youtube.com/watch?v=mS1-V2EzIqo",
+      "duration": "25:28",
+      "published_relative": "10 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "RETRIEVED",
+        "track": "German auto-generated ASR",
+        "segments": 583,
+        "duration_seconds": 1528,
+        "published_at": "2016-10-07T19:00:04Z"
+      }
+    },
+    {
+      "episode": 2,
+      "video_id": "VA_C5vTf9ks",
+      "title": "Planet Erde: Scheibe oder Kugel? Aristoteles, Aristarch & Eratosthenes • vAzS (2) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=VA_C5vTf9ks",
+      "duration": "26:03",
+      "published_relative": "10 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "RETRIEVED",
+        "track": "German auto-generated ASR",
+        "segments": 573,
+        "duration_seconds": 1562,
+        "published_at": "2016-10-14T19:00:01Z"
+      }
+    },
+    {
+      "episode": 3,
+      "video_id": "zDI5MZsob7I",
+      "title": "Heliocentric worldview • Copernicus, Brahe, Kepler to Lipperhey • vAzS (3) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=zDI5MZsob7I",
+      "duration": "16:55",
+      "published_relative": "10 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "RETRIEVED",
+        "track": "German auto-generated ASR",
+        "segments": 372,
+        "duration_seconds": 1015,
+        "published_at": "2016-11-04T20:00:03Z"
+      }
+    },
+    {
+      "episode": 4,
+      "video_id": "1WWbUzLugrU",
+      "title": "Galileo Galilei • Scientific upheaval of the modern era AvS (4) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=1WWbUzLugrU",
+      "duration": "40:03",
+      "published_relative": "10 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 5,
+      "video_id": "SeORz7UV2wI",
+      "title": "Newtonsche Gravitation • Aristoteles ⯈ Stringtheorie (5) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=SeORz7UV2wI",
+      "duration": "30:15",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "RETRIEVED",
+        "track": "German auto-generated ASR",
+        "segments": 630,
+        "duration_seconds": 1815,
+        "published_at": "2017-01-27T18:00:03Z"
+      }
+    },
+    {
+      "episode": 6,
+      "video_id": "9h5OvKHBsVs",
+      "title": "Newton Roemer • Area theorem, speed of light • Aristotle's string theory (6) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=9h5OvKHBsVs",
+      "duration": "33:59",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 7,
+      "video_id": "Eg8SGgpGeyU",
+      "title": "Lagrange points and potential • From Aristotle to string theory (7) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=Eg8SGgpGeyU",
+      "duration": "40:34",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 8,
+      "video_id": "8Hog865-AhE",
+      "title": "Spectral Analysis • The Cosmic Code #vAzS008 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=8Hog865-AhE",
+      "duration": "39:22",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 9,
+      "video_id": "IE7yvseghOA",
+      "title": "Principle of Least Action • Lagrangian Formalism #vAzS009 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=IE7yvseghOA",
+      "duration": "31:37",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 10,
+      "video_id": "SO-eNY_8hyk",
+      "title": "Electromagnetism • from the beginnings to Maxwell #vAzS010 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=SO-eNY_8hyk",
+      "duration": "40:33",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 11,
+      "video_id": "NL6Cg2nPpuA",
+      "title": "The Indivisible Nothingness of Atoms: What Holds the World Together at Its Core #vAzS011 | Josef ...",
+      "url": "https://www.youtube.com/watch?v=NL6Cg2nPpuA",
+      "duration": "30:16",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 12,
+      "video_id": "NPe54JzFYTY",
+      "title": "Special Theory of Relativity: Lorentz Factor • Time Dilation #vAzS012 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=NPe54JzFYTY",
+      "duration": "39:53",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 13,
+      "video_id": "7xyAI4CeIFU",
+      "title": "The Riddle of Time: Time Travel, Twin Paradox, Muons #vAzS013 | Gaßner",
+      "url": "https://www.youtube.com/watch?v=7xyAI4CeIFU",
+      "duration": "26:40",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 14,
+      "video_id": "AJ1prUzQ878",
+      "title": "Wann ist E = mc² falsch? • Die korrekte Energie-Masse-Äquivalenz #vAzS014 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=AJ1prUzQ878",
+      "duration": "28:58",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 15,
+      "video_id": "3AjM40SZhWg",
+      "title": "Special Relativity • Commentary Check Aristotle ⯈ String Theory (15) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=3AjM40SZhWg",
+      "duration": "21:32",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 16,
+      "video_id": "wvvngeHEq2M",
+      "title": "Spacetime diagrams and the twin paradox • Aristotle ⯈ String theory (16) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=wvvngeHEq2M",
+      "duration": "32:10",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 17,
+      "video_id": "RWb_3XLP4mI",
+      "title": "General Relativity • Equivalence Principle • Curvature • AzS (17) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=RWb_3XLP4mI",
+      "duration": "26:27",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 18,
+      "video_id": "keQUeGEkCtQ",
+      "title": "General Relativity • Tensor • Field Equation • A ⯈ String Theory (18) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=keQUeGEkCtQ",
+      "duration": "18:49",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 19,
+      "video_id": "f21-L_7m0NU",
+      "title": "Allgemeine Relativitätstheorie • Zeitdilatation, Schwarzschildradius AzS (19) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=f21-L_7m0NU",
+      "duration": "25:41",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 20,
+      "video_id": "YIZlzt5MPqw",
+      "title": "General Relativity • Schwarzschild Metric • Black Holes • AzS (20) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=YIZlzt5MPqw",
+      "duration": "18:32",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 21,
+      "video_id": "2P3Q9jeT0cU",
+      "title": "General Relativity • Shapiro Effect, Pound-Rebka Experiment • AzS (21) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=2P3Q9jeT0cU",
+      "duration": "14:21",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 22,
+      "video_id": "PjxB4LmFDI8",
+      "title": "General Relativity • Principle of Maximum Proper Time • AzS (22) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=PjxB4LmFDI8",
+      "duration": "20:03",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 23,
+      "video_id": "f-117DUVJD8",
+      "title": "General Relativity • Commentary Check Aristotle ⯈ String Theory (23) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=f-117DUVJD8",
+      "duration": "19:08",
+      "published_relative": "9 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 24,
+      "video_id": "kvrsbepx7Wo",
+      "title": "Quantum mechanics • Planck's constant • Aristotle ⯈ String theory (24) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=kvrsbepx7Wo",
+      "duration": "35:55",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 25,
+      "video_id": "pHX5GzyE1EE",
+      "title": "Fermat's and Huygens' principles • Aristotle ⯈ String theory (25) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=pHX5GzyE1EE",
+      "duration": "19:33",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 26,
+      "video_id": "BtgNrFU4kgg",
+      "title": "Quantum mechanics • double slit • Aristotle ⯈ string theory (26) | Josef M. Gassner",
+      "url": "https://www.youtube.com/watch?v=BtgNrFU4kgg",
+      "duration": "22:10",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 27,
+      "video_id": "ePHLPelvlPQ",
+      "title": "Photoeffekt und Comptonstreuung • Aristoteles ⯈ Stringtheorie (27) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=ePHLPelvlPQ",
+      "duration": "31:04",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 28,
+      "video_id": "iiNEkfitCVI",
+      "title": "Quantum mechanics Schrödinger's cat state wave function • AzS (28) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=iiNEkfitCVI",
+      "duration": "31:06",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 29,
+      "video_id": "pcOdX6y-LIg",
+      "title": "Schrödinger equation Tunnel effect • Aristotle ► string theory (29) | Josef M. Gassner",
+      "url": "https://www.youtube.com/watch?v=pcOdX6y-LIg",
+      "duration": "28:09",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 30,
+      "video_id": "YtMsShYU3AY",
+      "title": "Pauli Principle Orbital Nuclear Model • Aristotle ► String Theory (30) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=YtMsShYU3AY",
+      "duration": "45:45",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 31,
+      "video_id": "S_catiHOwiw",
+      "title": "Uncertainty relation Casimir effect Lamb shift quantum fluctuation • AzS (31) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=S_catiHOwiw",
+      "duration": "25:29",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 32,
+      "video_id": "hY2AdjYcTro",
+      "title": "Time-dependent Schrödinger equation, correspondence principle, complex numbers | AzS (32) | Josef...",
+      "url": "https://www.youtube.com/watch?v=hY2AdjYcTro",
+      "duration": "49:40",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 33,
+      "video_id": "RavR29kXUGw",
+      "title": "10 Misconceptions about Quantum Mechanics • Aristotle on String Theory (33) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=RavR29kXUGw",
+      "duration": "28:56",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 34,
+      "video_id": "THu3tWcZnC4",
+      "title": "Wavefunction Collapse: Bohmian Mechanics, Pilot Wave, Multiverses | AzS (34) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=THu3tWcZnC4",
+      "duration": "19:39",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 35,
+      "video_id": "-eHY2yX2gX4",
+      "title": "Quantum eraser (temporal entanglement) • from Aristotle to string theory (35) | Josef M. Gassner",
+      "url": "https://www.youtube.com/watch?v=-eHY2yX2gX4",
+      "duration": "18:48",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 36,
+      "video_id": "Waqks6Glkyg",
+      "title": "Quantum electrodynamics (QED) • Feynman • Aristotle on string theory (36) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=Waqks6Glkyg",
+      "duration": "44:12",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 37,
+      "video_id": "-YjAT8BlwZU",
+      "title": "Quantum Electrodynamics • Do Photons Fly Straight? Aristotle ►String Theory (37) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=-YjAT8BlwZU",
+      "duration": "24:18",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 38,
+      "video_id": "j-eUhdfyPoU",
+      "title": "Path integral formalism • Double slit debunked • Aristotle ►String theory (38) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=j-eUhdfyPoU",
+      "duration": "37:27",
+      "published_relative": "8 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 39,
+      "video_id": "ga4pRCumHrk",
+      "title": "QED Rotverschiebung Messprozess und quadratischer Abfall | Aristoteles zur Stringtheorie (39)",
+      "url": "https://www.youtube.com/watch?v=ga4pRCumHrk",
+      "duration": "31:28",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 40,
+      "video_id": "toF6zL8QodA",
+      "title": "Hilbert's Hotel, Infinite Monkey Theorem, Fourier Series, Zeno's Paradox • AzS (40) | Josef M. Ga...",
+      "url": "https://www.youtube.com/watch?v=toF6zL8QodA",
+      "duration": "27:18",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 41,
+      "video_id": "uJXBRlXyH44",
+      "title": "Quantum field theory • Second quantization • Aristotle on string theory (41) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=uJXBRlXyH44",
+      "duration": "31:22",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 42,
+      "video_id": "3faDjAYWDP4",
+      "title": "QFT Vakuumerwartungswert Renormierung Negativer Druck • Arist.►Stringtheorie(42) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=3faDjAYWDP4",
+      "duration": "39:04",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 43,
+      "video_id": "Wb4s_qmMrCc",
+      "title": "Sommerfeld's fine structure constant • Aristotle on string theory (43) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=Wb4s_qmMrCc",
+      "duration": "37:09",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 44,
+      "video_id": "yXcOSo3treE",
+      "title": "QED Feynman diagrams • anomalous magnetic moment • AzS (44) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=yXcOSo3treE",
+      "duration": "43:00",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 45,
+      "video_id": "oaYhMayj1Sk",
+      "title": "QCD Quantum Chromodynamics • Color Charge • Quarks • Aristotle ► String Theory (45) | Josef M. Ga...",
+      "url": "https://www.youtube.com/watch?v=oaYhMayj1Sk",
+      "duration": "39:40",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 46,
+      "video_id": "aRSY-Su5cbQ",
+      "title": "QFD Quantenflavourdynamik Schwache Kernkraft • Aristoteles zur Stringtheorie (46) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=aRSY-Su5cbQ",
+      "duration": "32:16",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 47,
+      "video_id": "zmEwMHVPNSM",
+      "title": "Gauge symmetry • Noether's theorem • from Aristotle to string theory (47) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=zmEwMHVPNSM",
+      "duration": "23:38",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 48,
+      "video_id": "sq4ILsJcwfM",
+      "title": "CPT Symmetrie • von Aristoteles zur Stringtheorie (48) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=sq4ILsJcwfM",
+      "duration": "33:32",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 49,
+      "video_id": "9ZiF3ngKws4",
+      "title": "Standard Model • Neutrino Oscillation • IceCube • Cherenkov Light • AzS (49) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=9ZiF3ngKws4",
+      "duration": "42:45",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 50,
+      "video_id": "zFhjF6sfY4o",
+      "title": "Group theory • SU(3) x SU(2)L x U(1) • Aristotle on string theory (50) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=zFhjF6sfY4o",
+      "duration": "34:26",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 51,
+      "video_id": "oiaFTlouveI",
+      "title": "Higgs field • Higgs mechanism • Higgs particle • Aristotle on string theory (51) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=oiaFTlouveI",
+      "duration": "42:38",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 52,
+      "video_id": "brcb32kkusE",
+      "title": "Grand Unified Theory • Aristotle on String Theory (52) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=brcb32kkusE",
+      "duration": "28:09",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 53,
+      "video_id": "-e7WdIRZ-24",
+      "title": "Supersymmetry • Aristotle on String Theory (53) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=-e7WdIRZ-24",
+      "duration": "25:50",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 54,
+      "video_id": "bEMoVmHPfHg",
+      "title": "MaCHO's WIMPs TeVeS MoND Axion Neutralino • from Aristotle to String Theory (54) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=bEMoVmHPfHg",
+      "duration": "45:42",
+      "published_relative": "7 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 55,
+      "video_id": "73PyHSDB__U",
+      "title": "Kosmische Hintergrundstrahlung • Alter, Form und Inhalt des Universums AzS (55) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=73PyHSDB__U",
+      "duration": "1:01:29",
+      "published_relative": "6 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 56,
+      "video_id": "MVha8Upt4Y0",
+      "title": "Dark Energy • Inhomogeneous Cosmology • From Aristotle to String Theory (56) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=MVha8Upt4Y0",
+      "duration": "42:27",
+      "published_relative": "6 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 57,
+      "video_id": "yqhOLZYiF6s",
+      "title": "KaTriN / TriStaN Neutrinomassen und -flavours • Aristoteles zur Stringtheorie (57) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=yqhOLZYiF6s",
+      "duration": "49:05",
+      "published_relative": "6 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 58,
+      "video_id": "jE5RkSSC3II",
+      "title": "World formula • Theory of Everything • Planck world • Aristotle on string theory (58) | Josef M. ...",
+      "url": "https://www.youtube.com/watch?v=jE5RkSSC3II",
+      "duration": "39:02",
+      "published_relative": "6 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 59,
+      "video_id": "znBU4KDR4Rc",
+      "title": "Loop quantum gravity • Wheeler-DeWitt • Spin network • GZK cutoff • AzS(59) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=znBU4KDR4Rc",
+      "duration": "52:29",
+      "published_relative": "6 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 60,
+      "video_id": "G7M4d3HZ8FM",
+      "title": "String theory • Calabi-Yau manifold • compactified dimensions • AzS(60) | Josef M Gaßner",
+      "url": "https://www.youtube.com/watch?v=G7M4d3HZ8FM",
+      "duration": "56:09",
+      "published_relative": "6 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 61,
+      "video_id": "j7G-5dXrjzs",
+      "title": "Thermodynamics • Entropy • Ergodic hypothesis • Microstates • vAzS (61) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=j7G-5dXrjzs",
+      "duration": "1:05:44",
+      "published_relative": "6 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 62,
+      "video_id": "PD_M0FREwSk",
+      "title": "Negative Absolute Temperature • Dark Energy Hotter Than Infinity? • vAzS (62) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=PD_M0FREwSk",
+      "duration": "43:28",
+      "published_relative": "6 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 63,
+      "video_id": "v2gSXVxPfP4",
+      "title": "Unruh effect • Hawking radiation • Bremsstrahlung • Rindler spacetime • vAzS (63) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=v2gSXVxPfP4",
+      "duration": "35:44",
+      "published_relative": "6 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 64,
+      "video_id": "W-Q86A0gl2E",
+      "title": "Negative absolute temperature • Rindler spacetime • Unruh effect • KomCheck AzS (64) | Josef M. G...",
+      "url": "https://www.youtube.com/watch?v=W-Q86A0gl2E",
+      "duration": "24:33",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 65,
+      "video_id": "oc0V3X4p8eU",
+      "title": "Entropie ≙ Informationsdefizit • Informationsparadoxon Schwarzer Löcher • AzS (65) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=oc0V3X4p8eU",
+      "duration": "42:11",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 66,
+      "video_id": "6z_oQREmUYc",
+      "title": "Perpetuum Mobile 2. Art • Maxwellscher Dämon • Aristoteles zur Stringtheorie (66) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=6z_oQREmUYc",
+      "duration": "31:57",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 67,
+      "video_id": "T0el8_0e1OI",
+      "title": "Holographic principle • Bekenstein limit • Aristotle on string theory (67) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=T0el8_0e1OI",
+      "duration": "33:13",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 68,
+      "video_id": "yxW_X0GvIu4",
+      "title": "Entropic Gravity • Erik Verlinde • Motivation of the Holographic Principle | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=yxW_X0GvIu4",
+      "duration": "30:03",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 69,
+      "video_id": "8avR8-2ndOA",
+      "title": "Expansion • Skalenfaktor • Kosmologische Rotverschiebung • Hubble-Gesetz • AzS(69) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=8avR8-2ndOA",
+      "duration": "45:50",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 70,
+      "video_id": "kNMz1jHaXiw",
+      "title": "Friedmanngleichung (Herleitung) • Expandierendes Universum • Kosmologie • vAzS (70)| Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=kNMz1jHaXiw",
+      "duration": "26:19",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 71,
+      "video_id": "ywBBjSUYB-4",
+      "title": "The Friedmann Equation in Different Eras of the Universe • Cosmology • vAzS (71)| Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=ywBBjSUYB-4",
+      "duration": "30:14",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 72,
+      "video_id": "027cvKB3was",
+      "title": "Zweite Friedmanngleichung bestimmt Schicksal des Kosmos. Welche Kraft übt Expansion aus? | vAzS (72)",
+      "url": "https://www.youtube.com/watch?v=027cvKB3was",
+      "duration": "47:05",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 73,
+      "video_id": "KPgtSFmeuj4",
+      "title": "Friedmann models without Big Bang, without singularity • Steady State • tired light | Josef M. Ga...",
+      "url": "https://www.youtube.com/watch?v=KPgtSFmeuj4",
+      "duration": "41:36",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 74,
+      "video_id": "xpeErcoHlks",
+      "title": "Problems of the Big Bang Theory • Horizon Problem • Is the Universe Homogeneous? • Cosmology | Jo...",
+      "url": "https://www.youtube.com/watch?v=xpeErcoHlks",
+      "duration": "20:39",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 75,
+      "video_id": "7O8WU1nAdzo",
+      "title": "Problems with the Big Bang Theory • Flatness Problem • Magnetic Monopoles • Cosmology | Josef M. ...",
+      "url": "https://www.youtube.com/watch?v=7O8WU1nAdzo",
+      "duration": "23:37",
+      "published_relative": "5 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 76,
+      "video_id": "Oo4z8DGM9xQ",
+      "title": "What was the bang of the Big Bang? Cosmic inflation solves Big Bang problems | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=Oo4z8DGM9xQ",
+      "duration": "38:32",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 77,
+      "video_id": "BjS-LomiTr8",
+      "title": "Big Bang: What's Outside the Universe? • Eternal Inflation • Multiverses | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=BjS-LomiTr8",
+      "duration": "29:35",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 78,
+      "video_id": "MoZZvUCSae8",
+      "title": "Common Cosmological Errors: Distance, Hubble, Event and Particle Horizons | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=MoZZvUCSae8",
+      "duration": "55:33",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 79,
+      "video_id": "646alThzRhE",
+      "title": "Erste Sekunde nach dem Urknall • Antimaterie • Baryogenese • Kosmologie vAzS (79) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=646alThzRhE",
+      "duration": "37:08",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 80,
+      "video_id": "eJxouBJmKno",
+      "title": "Proof of the Big Bang: Primordial Nucleosynthesis • Largest nuclear fusion in the universe | Jose...",
+      "url": "https://www.youtube.com/watch?v=eJxouBJmKno",
+      "duration": "54:03",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 81,
+      "video_id": "K4p5zDBvPMg",
+      "title": "What does the Big Bang sound like? Baryonic Acoustic Oscillations • Cosmic Microwave Background |...",
+      "url": "https://www.youtube.com/watch?v=K4p5zDBvPMg",
+      "duration": "46:41",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 82,
+      "video_id": "YtLW_acIbVw",
+      "title": "Präzisions-Kosmologie • Dunkle Energie, Hubblekonstante & Krümmung • vAzS (82) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=YtLW_acIbVw",
+      "duration": "33:00",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 83,
+      "video_id": "X26Pvk06nGc",
+      "title": "Sonnenwind • Interstellares Medium • Termination Shock • Heliopause • vAzS (83) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=X26Pvk06nGc",
+      "duration": "36:20",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 84,
+      "video_id": "pMAv3zz7sKk",
+      "title": "Astronomy: Our Place in the Cosmos • Important Stellar Relations • vAzS (84) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=pMAv3zz7sKk",
+      "duration": "28:41",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 85,
+      "video_id": "teppuLliSlE",
+      "title": "Protosterne • Hayashi-Linie • Kelvin-Helmholtz • Hertzsprung-Russell • Freifallzeit | Josef M Gaßner",
+      "url": "https://www.youtube.com/watch?v=teppuLliSlE",
+      "duration": "37:57",
+      "published_relative": "4 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 86,
+      "video_id": "egPPOsnfUXg",
+      "title": "Fusionsprozesse in Sternen • Stellare Nukleosynthese • p-p-Kette • CNO-Zyklus (86) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=egPPOsnfUXg",
+      "duration": "30:05",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 87,
+      "video_id": "vA9jdObwRkM",
+      "title": "Degenerate matter • Shell burning • Fermi pressure • White dwarfs • vAzS (87) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=vA9jdObwRkM",
+      "duration": "43:39",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 88,
+      "video_id": "zzyp1IHFSQ8",
+      "title": "Massive stars • Nuclear fusion in red supergiants • Cepheids • vAzS (88) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=zzyp1IHFSQ8",
+      "duration": "26:57",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 89,
+      "video_id": "lu7zdiuRUNk",
+      "title": "Kernkollaps - Supernova • 3D-Simulation • Neutrinos treiben SN Typ II • vAzS (89) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=lu7zdiuRUNk",
+      "duration": "38:32",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 90,
+      "video_id": "I7fjWOUB5K0",
+      "title": "Quark Star • Hyperon Star • Neutron Star • Why are neutrons stable in the nucleus? | Josef Gaßner",
+      "url": "https://www.youtube.com/watch?v=I7fjWOUB5K0",
+      "duration": "30:39",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 91,
+      "video_id": "9booxVtV8XE",
+      "title": "Pulsarwind • Hand of God • Cancer Pulsar • Magnetars • vAzS (91) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=9booxVtV8XE",
+      "duration": "22:58",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 92,
+      "video_id": "hzggulurjHM",
+      "title": "Kilonova • Collision of Stellar Corpses • Gravitational Wave • Gamma Ray Burst • vAzS(92) | Josef...",
+      "url": "https://www.youtube.com/watch?v=hzggulurjHM",
+      "duration": "28:37",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 93,
+      "video_id": "MOKltR_7jTg",
+      "title": "Galaxies • Islands of Light • Forms, Evolution, Composition • vAzS (93) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=MOKltR_7jTg",
+      "duration": "23:32",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 94,
+      "video_id": "ziCWDEjCPlY",
+      "title": "Simulations of Galaxies and Clusters • Cosmic Time Machines • vAzS (94) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=ziCWDEjCPlY",
+      "duration": "24:10",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 95,
+      "video_id": "_XNrBUIiJ6I",
+      "title": "Galaxien Kollision • James Webb (JWST) & Hubble Bilder • Simulationen •  vAzS (95) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=_XNrBUIiJ6I",
+      "duration": "28:47",
+      "published_relative": "3 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 96,
+      "video_id": "A1gBghpurAA",
+      "title": "Orders of Magnitude in the Universe • From the Smallest to the Largest • vAzS (96) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=A1gBghpurAA",
+      "duration": "34:25",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 97,
+      "video_id": "KPVTeX_uITQ",
+      "title": "Why is the world the way it is? • Anthropic Principle • vAzS (97) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=KPVTeX_uITQ",
+      "duration": "38:19",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 98,
+      "video_id": "hEj0SPH91sk",
+      "title": "Rätselhafte kosmische Feinabstimmung und der Sinn des Lebens • vAzS (98) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=hEj0SPH91sk",
+      "duration": "37:59",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 99,
+      "video_id": "waHB9VrT5oY",
+      "title": "Is light the same speed in all directions? • From Aristotle to String Theory (99) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=waHB9VrT5oY",
+      "duration": "38:24",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 100,
+      "video_id": "aHcQOqOG0ww",
+      "title": "Measuring the one-way speed of light • relativistic Doppler effect • vAzS (100) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=aHcQOqOG0ww",
+      "duration": "30:38",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 101,
+      "video_id": "VDBdZ3JC9v8",
+      "title": "Can we measure the one-way speed of light using Cherenkov radiation? • vAzS (101) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=VDBdZ3JC9v8",
+      "duration": "22:00",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 102,
+      "video_id": "DEampql1zWw",
+      "title": "The speed of light can be measured (one-way) • vAzS (102) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=DEampql1zWw",
+      "duration": "34:13",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 103,
+      "video_id": "pXXyd-7zEpk",
+      "title": "Electricity from Nuclear Fusion? • From the Lawson Criterion to ITER and Laser Fusion • vAzS (103...",
+      "url": "https://www.youtube.com/watch?v=pXXyd-7zEpk",
+      "duration": "40:05",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 104,
+      "video_id": "Ph3Qt_QBTmE",
+      "title": "Magnetic confinement nuclear fusion • ITER's tokamak principle • vAzS (104) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=Ph3Qt_QBTmE",
+      "duration": "32:22",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 105,
+      "video_id": "ToqDnRWIidM",
+      "title": "Nuclear Fusion • Stellarator • Pros & Cons vs. Tokamak • vAzS (105) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=ToqDnRWIidM",
+      "duration": "23:13",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 106,
+      "video_id": "uJ1LbXU_hLQ",
+      "title": "Nuclear Fusion 2024 • Inertial Confinement Fusion • Laser Fusion • Inertial Fusion • vAzS (106) |...",
+      "url": "https://www.youtube.com/watch?v=uJ1LbXU_hLQ",
+      "duration": "30:20",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 107,
+      "video_id": "OA8kELLV7ns",
+      "title": "Nuclear fusion • New concepts: cold fusion, piston, fast ignition, FRC, HT superconductors | Jose...",
+      "url": "https://www.youtube.com/watch?v=OA8kELLV7ns",
+      "duration": "33:25",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 108,
+      "video_id": "4q24UyE5Jgc",
+      "title": "Nuclear fusion: Alternative plasmas (He-3, Boron-11) • Electricity without turbines (induction) |...",
+      "url": "https://www.youtube.com/watch?v=4q24UyE5Jgc",
+      "duration": "34:45",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 109,
+      "video_id": "oJsgJE9UEb8",
+      "title": "Kernfusion: Risiken, Atommüll, Endlager • SuperGAU • Radioaktivität • vAzS (109)  | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=oJsgJE9UEb8",
+      "duration": "25:05",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 110,
+      "video_id": "jCaMFwfhHDY",
+      "title": "Kernfusion: Tritium brüten • Blankets • Keramik • flüssiges Lithium • vAzS (110) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=jCaMFwfhHDY",
+      "duration": "32:12",
+      "published_relative": "2 years ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 111,
+      "video_id": "x78-YzUVYY4",
+      "title": "Biggest mistake in nuclear fusion • Conclusion of fusion research 2025 • vAzS (111) | Josef M. Ga...",
+      "url": "https://www.youtube.com/watch?v=x78-YzUVYY4",
+      "duration": "40:07",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 112,
+      "video_id": "Y9wCreetQ10",
+      "title": "Dark Energy Refuted? Timescape vs. Standard Model of Cosmology • vAzS (112) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=Y9wCreetQ10",
+      "duration": "28:12",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 113,
+      "video_id": "IatFPgR154s",
+      "title": "Rätselhafte Anomalie im Kosmos • Inhomogene Kosmologie • Axis of Evil • vAzS(113) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=IatFPgR154s",
+      "duration": "29:38",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 114,
+      "video_id": "Va0LaWxCAjo",
+      "title": "Sunyaev-Zeldovich & Sachs-Wolfe Effect • Peculiarities of Light • Fred Young Telescope | Josef Ga...",
+      "url": "https://www.youtube.com/watch?v=Va0LaWxCAjo",
+      "duration": "21:51",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 115,
+      "video_id": "kLfAzebPXCA",
+      "title": "Mysterious Cold Spot Anomaly • Collision with Parallel Universe • vAzS (115) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=kLfAzebPXCA",
+      "duration": "19:21",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 116,
+      "video_id": "1wdBjU8V1PY",
+      "title": "We're racing through space—but where to? • Cosmic Flow • Laniakea • vAzS 116 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=1wdBjU8V1PY",
+      "duration": "21:23",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 117,
+      "video_id": "gYXadVtiu8U",
+      "title": "Voids: Mysterious Cosmic Emptiness • vAzS (117) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=gYXadVtiu8U",
+      "duration": "22:13",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 118,
+      "video_id": "Lu5tNtQEF_g",
+      "title": "Fermi Paradox & Hubble Tension Solved: We Live in a Giant Void • vAzS (118) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=Lu5tNtQEF_g",
+      "duration": "24:46",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 119,
+      "video_id": "uGqthSAtvog",
+      "title": "Supernova Ia standard candles not as accurate as thought! • vAzS (119) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=uGqthSAtvog",
+      "duration": "35:01",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 120,
+      "video_id": "pFeGUqu4LhI",
+      "title": "Spin: das größte Missverständnis der Quantenmechanik • vAzS (120) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=pFeGUqu4LhI",
+      "duration": "28:32",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 121,
+      "video_id": "aobMvyJoJRk",
+      "title": "Complex Numbers • Why in Quantum Mechanics? • vAzS (121) | Josef Gaßner",
+      "url": "https://www.youtube.com/watch?v=aobMvyJoJRk",
+      "duration": "26:27",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 122,
+      "video_id": "dxCyuAkAA4k",
+      "title": "Understanding Quantum Mechanics: Waves and Pointer Formalism • vAzS (122) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=dxCyuAkAA4k",
+      "duration": "14:43",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 123,
+      "video_id": "7oR4wKc82kw",
+      "title": "Fourier Transform • From Schrödinger to Heisenberg Uncertainty • vAzS (123) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=7oR4wKc82kw",
+      "duration": "27:00",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 124,
+      "video_id": "ABx-01cptss",
+      "title": "Quantum Mechanics: Scalar Product and Hilbert Space • vAzS 124 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=ABx-01cptss",
+      "duration": "20:44",
+      "published_relative": "1 year ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 125,
+      "video_id": "AkToUzzxUTo",
+      "title": "Infinite-dimensional quantum world • Vertical basis in Hilbert space • vAzS (125) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=AkToUzzxUTo",
+      "duration": "25:30",
+      "published_relative": "11 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 126,
+      "video_id": "aQWoUUtKgtw",
+      "title": "Understanding the Schrödinger equation • Derivation stationary / time-dependent • vAzS (126) | Jo...",
+      "url": "https://www.youtube.com/watch?v=aQWoUUtKgtw",
+      "duration": "19:44",
+      "published_relative": "10 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 127,
+      "video_id": "f10DjdezijE",
+      "title": "Schrödinger equation visualized in animations • vAzS (127) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=f10DjdezijE",
+      "duration": "22:24",
+      "published_relative": "10 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 128,
+      "video_id": "6o_KgPssYgA",
+      "title": "Tunnel effect • Mysteries of the quantum world • Alpha decay • vAzS (128) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=6o_KgPssYgA",
+      "duration": "18:25",
+      "published_relative": "9 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 129,
+      "video_id": "cVFdlZlsSA8",
+      "title": "How possibilities become reality: Eigenvalue • Eigenvector • Operator #vAzS129 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=cVFdlZlsSA8",
+      "duration": "32:48",
+      "published_relative": "8 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 130,
+      "video_id": "JGj2Lf1q2vc",
+      "title": "Quantum spin • Lucky error in the Stern-Gerlach experiment • vAzS (130) | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=JGj2Lf1q2vc",
+      "duration": "18:59",
+      "published_relative": "8 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 131,
+      "video_id": "gBQNmClpGG0",
+      "title": "Understanding the Magic of Quantum Spin and Bra-Ket of the Stern-Gerlach Cascade #vAzS131 | Josef...",
+      "url": "https://www.youtube.com/watch?v=gBQNmClpGG0",
+      "duration": "26:30",
+      "published_relative": "7 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 132,
+      "video_id": "d16ionNoHmo",
+      "title": "Logic vs. Quantum • Spin Shock in the ZXZ Cascade • Stern-Gerlach Extreme #vAzS132 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=d16ionNoHmo",
+      "duration": "23:11",
+      "published_relative": "6 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 133,
+      "video_id": "r05_AlcLzzM",
+      "title": "Open Mystery of the Quantum World: Wavefunction Collapse • Density Matrix #vAzS133 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=r05_AlcLzzM",
+      "duration": "24:53",
+      "published_relative": "3 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 134,
+      "video_id": "HQqdDGdI2Kw",
+      "title": "Bloch Sphere: Visualizing Infinite 4-Dimensional States in 3D #vAzS134 | Josef M. Gaßner",
+      "url": "https://www.youtube.com/watch?v=HQqdDGdI2Kw",
+      "duration": "33:56",
+      "published_relative": "2 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 135,
+      "video_id": "BuGy9-bsTac",
+      "title": "Does randomness really die? What exactly happens during the measurement process? #vAzS135 | Josef...",
+      "url": "https://www.youtube.com/watch?v=BuGy9-bsTac",
+      "duration": "27:56",
+      "published_relative": "1 month ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 136,
+      "video_id": "Ijk8-ruS12g",
+      "title": "Understanding the Periodic Table: Why Everything Is Made of Standing Waves #|vAzS136 | Stefan Heu...",
+      "url": "https://www.youtube.com/watch?v=Ijk8-ruS12g",
+      "duration": "25:55",
+      "published_relative": "7 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 137,
+      "video_id": "YQaEq7s-gjE",
+      "title": "Quantum Tunneling in a Double-Well Potential • Bloch Sphere and Rabi Oscillation #vAzS137 | Stefa...",
+      "url": "https://www.youtube.com/watch?v=YQaEq7s-gjE",
+      "duration": "15:00",
+      "published_relative": "6 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 138,
+      "video_id": "Slu1ttWX03U",
+      "title": "What really holds atomic nuclei together? Bethe-Weizsäcker Liquid Drop Model #vAzS138 | Stefan He...",
+      "url": "https://www.youtube.com/watch?v=Slu1ttWX03U",
+      "duration": "15:03",
+      "published_relative": "5 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 139,
+      "video_id": "kT2Xg9q1Rek",
+      "title": "Why matter doesn't collapse • Pauli's brilliant rule #vAzS139 | Stefan Heusler",
+      "url": "https://www.youtube.com/watch?v=kT2Xg9q1Rek",
+      "duration": "19:03",
+      "published_relative": "4 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 140,
+      "video_id": "QeN7T9wCA4U",
+      "title": "Geometry of quantum spin • Möbius strip, Bloch sphere and 720 degrees #vAzS140 | Stefan Heusler",
+      "url": "https://www.youtube.com/watch?v=QeN7T9wCA4U",
+      "duration": "18:02",
+      "published_relative": "3 months ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 141,
+      "video_id": "P2nlt72025w",
+      "title": "Quantum Entanglement • Experiments on Einstein’s Spooky Action at a Distance #vAzS141 | Stefan He...",
+      "url": "https://www.youtube.com/watch?v=P2nlt72025w",
+      "duration": "28:37",
+      "published_relative": "1 month ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 142,
+      "video_id": "u_HstI4G6oU",
+      "title": "Bell's Inequality • No-Cloning Theorem • Einstein's Hidden Parameters #vAzS142 | Stefan Heusler",
+      "url": "https://www.youtube.com/watch?v=u_HstI4G6oU",
+      "duration": "19:53",
+      "published_relative": "1 month ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    },
+    {
+      "episode": 143,
+      "video_id": "ZtL3s6L2CL4",
+      "title": "What is real? • Entanglement • Contextuality • Was Einstein wrong? #vAzS143 | Stefan Heusler",
+      "url": "https://www.youtube.com/watch?v=ZtL3s6L2CL4",
+      "duration": "29:43",
+      "published_relative": "9 days ago",
+      "channel": "Urknall, Weltall und das Leben",
+      "transcript": {
+        "status": "NOT_RETRIEVED"
+      }
+    }
+  ]
+}
