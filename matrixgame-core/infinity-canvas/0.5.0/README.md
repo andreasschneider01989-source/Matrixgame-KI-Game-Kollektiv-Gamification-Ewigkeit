@@ -139,3 +139,18 @@ Outputs:
 - `build/gravity-fractal-field.csv` — exact-field comparison, relative errors and number of module/leaf interactions.
 
 **Scientific boundary:** this increment validates a static hierarchical mass distribution and its field at external probes. It does not yet integrate the tree approximation into the time-dependent N-body solver. The finite hierarchy is a sequence of models, not an actual infinite system. Its similarity dimension is a construction parameter derived from the chosen contraction factors, not evidence that a physical cloud or the universe has that fractal dimension. See [the extended precision audit](GRAVITY_LAB_PRECISION_AUDIT_0_1.md#10-recursive-icosahedral-module-experiment).
+
+## Dynamic Barnes–Hut Gravity Engine — first trajectory benchmark
+
+A separate **`BarnesHutGravityEngine`** now rebuilds a spatial octree from the current body positions at each force evaluation. It is a dynamic N-body prototype, separate from the existing direct-summation `GravityEngine`.
+
+- The octree stores each cell's total mass and centre of mass. Distant cells may be evaluated as monopoles when their opening criterion (s/d<\theta) is met; cells containing the target are always opened, and leaf buckets always exclude the target particle itself.
+- `theta=0` is the direct-force path: all ordered source-target interactions are evaluated. The velocity-Verlet step then agrees with the direct `GravityEngine.step` to floating-point tolerance.
+- Positive `theta` trades source evaluations for acceleration error. At 1,728 bodies, `theta=0.25` gave maximum relative acceleration error 0.0139% and 95.8% of direct source evaluations. `theta=0.50` gave 0.5324% error and 57.2% of direct source evaluations.
+- A short 8-step moving-body test at `theta=0.50` used 27,381,312 source evaluations versus a direct budget of 47,748,096 (57.3%). Normalized trajectory discrepancies were (2.18\times10^{-10}R) in position and (2.37\times10^{-5}V) in velocity.
+- In that test, normalized energy drift was (3.00\times10^{-9}) for the tree and (2.66\times10^{-13}) for direct Verlet. Absolute momentum drift was (3.02\times10^{-9}) versus (4.87\times10^{-18}). The tree force is target-local rather than pairwise mutual, so exact momentum conservation is not guaranteed; this is a measured limitation, not a hidden assumption.
+- The full Gravity Lab suite reports 5,331 passed checks on the tested revision. The dedicated workflow is [here](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52721683927).
+
+This is a numerical prototype, not yet a production integrator. It does not replace the direct reference engine. The next acceptance gate is a longer multi-seed trajectory benchmark with close encounters and matched-accuracy / matched-cost comparisons, including energy and momentum drift.
+
+Run the existing self-test first via `RunGravityLab.bat`; the new engine is headless and is not yet a control in the Swing viewer.
