@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/research-episode.schema.json",
+  "title": "Matrixgame Episode Research Record",
+  "description": "Portable episode-level research contract for video series and lectures; preserves transcript status, claims, equations, timestamps, evidence, and Matrixgame routes without copying full copyrighted transcripts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "episode_id",
+    "series_id",
+    "playlist_index",
+    "source",
+    "transcript",
+    "status",
+    "summary",
+    "timeline",
+    "claims",
+    "equations",
+    "concepts",
+    "open_questions",
+    "matrixgame_routes",
+    "limitations",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^episode\\.[a-z0-9][a-z0-9.-]{2,100}$"
+    },
+    "series_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "playlist_index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "video_id",
+        "url",
+        "title",
+        "channel",
+        "published_at",
+        "duration_seconds"
+      ],
+      "properties": {
+        "video_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{11}$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "transcript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "language",
+        "track_kind",
+        "segment_count",
+        "full_text_stored"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "AVAILABLE",
+            "PARTIAL",
+            "NO_CAPTIONS",
+            "UNAVAILABLE",
+            "NOT_RETRIEVED"
+          ]
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20
+        },
+        "track_kind": {
+          "enum": [
+            "MANUAL",
+            "ASR",
+            "MACHINE_TRANSLATED",
+            "UNKNOWN",
+            "NONE"
+          ]
+        },
+        "segment_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "captured_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "full_text_stored": {
+          "const": false
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "NOT_STARTED",
+        "METADATA_CAPTURED",
+        "TRANSCRIPT_REVIEWED",
+        "INDEPENDENTLY_CHECKED",
+        "LESSON_READY",
+        "RETIRED"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "timeline": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "time_seconds",
+          "topic",
+          "note"
+        ],
+        "properties": {
+          "time_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1800
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "statement",
+          "status",
+          "time_seconds",
+          "evidence_refs",
+          "note"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.-]{2,100}$"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "status": {
+            "enum": [
+              "SOURCE_REPORT",
+              "INDEPENDENTLY_CORROBORATED",
+              "INTERPRETATION",
+              "MODEL",
+              "HYPOTHESIS",
+              "OPEN",
+              "FICTION_SCENARIO"
+            ]
+          },
+          "time_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 30
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    "equations": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "equation_id",
+          "expression",
+          "origin",
+          "status",
+          "variables",
+          "assumptions",
+          "note"
+        ],
+        "properties": {
+          "equation_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.-]{2,100}$"
+          },
+          "expression": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "origin": {
+            "enum": [
+              "SOURCE_EXPLICIT",
+              "SOURCE_QUESTION_RECONSTRUCTED",
+              "INDEPENDENT_REFERENCE",
+              "DERIVED_EXPLANATION"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ESTABLISHED_RELATION",
+              "MODEL",
+              "ILLUSTRATIVE",
+              "OPEN"
+            ]
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxItems": 30
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "maxItems": 20
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1500
+          }
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200
+      },
+      "maxItems": 50
+    },
+    "matrixgame_routes": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "world",
+          "module",
+          "purpose",
+          "relation"
+        ],
+        "properties": {
+          "world": {
+            "enum": [
+              "Aurelia",
+              "Vulkan",
+              "Sylva",
+              "Noctis",
+              "Solaria",
+              "Pelagia"
+            ]
+          },
+          "module": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "relation": {
+            "enum": [
+              "DIRECT_APPLICATION",
+              "MODEL_COMPARISON",
+              "ANALOGY_ONLY",
+              "LEARNING_PATH"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1200
+      },
+      "maxItems": 50
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "captured_at",
+        "prepared_by",
+        "method",
+        "source_material_policy"
+      ],
+      "properties": {
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "prepared_by": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "method": {
+          "type": "string",
+          "maxLength": 1600
+        },
+        "source_material_policy": {
+          "type": "string",
+          "maxLength": 1600
+        }
+      }
+    }
+  }
+}
