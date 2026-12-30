@@ -17,8 +17,12 @@ jobs:
   build-test-package:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout only the campaign project and required workflow files
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows/grid-tactics-campaign.yml
+            matrixgame-core/matrixgame-core/apps/grid-tactics-campaign
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
