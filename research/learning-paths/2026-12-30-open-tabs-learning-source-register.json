@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_date": "2026-12-30",
-  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben.",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY.",
   "sources": [
     {
       "id": "yt.vazs.001",
@@ -146,11 +146,174 @@
       "status": "OFFICIAL_UPDATE_FETCHED",
       "lang": "en",
       "method": "Official ITER press release"
+    },
+    {
+      "id": "yt.vazs.004",
+      "url": "https://www.youtube.com/watch?v=1WWbUzLugrU",
+      "title": "Galilei, geneigte Ebene, freier Fall und Differentialrechnung",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "vidIQ transcript capability; German ASR with timestamps; 29,106 characters; segment count not recorded"
+    },
+    {
+      "id": "yt.vazs.006",
+      "url": "https://www.youtube.com/watch?v=9h5OvKHBsVs",
+      "title": "Newton, Flächensatz und Rømers Lichtgeschwindigkeitsargument",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 25,363 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.008",
+      "url": "https://www.youtube.com/watch?v=8Hog865-AhE",
+      "title": "Spektralanalyse, Fraunhofer-Linien, Doppler und Wien",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 31,812 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.010",
+      "url": "https://www.youtube.com/watch?v=SO-eNY_8hyk",
+      "title": "Elektromagnetismus, Coulomb, Faraday, Lorentzkraft und Maxwell",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 31,338 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.math.001",
+      "url": "https://www.youtube.com/watch?v=Wn9k0V1kPGs",
+      "title": "ALL OF MATH explained in 54 minutes",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "en",
+      "method": "Public page scrape; English transcript section; algebra, geometry, trigonometry and calculus overview; not yet lesson-by-lesson audited"
+    },
+    {
+      "id": "yt.psych.001",
+      "url": "https://www.youtube.com/watch?v=u9d1NVn1Og8",
+      "title": "Psychology Full Course for Beginners",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "en",
+      "method": "Public page scrape; English transcript section; memory, attention, motivation, emotion, development and cognition; popular educational source"
+    },
+    {
+      "id": "yt.bio.neuron.001",
+      "url": "https://www.youtube.com/watch?v=T-YQRCWnoJs",
+      "title": "Aktionspotential",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; German transcript section; membrane potential and voltage-gated ion channels; values need specialist verification before implementation"
+    },
+    {
+      "id": "yt.bio.immune.001",
+      "url": "https://www.youtube.com/watch?v=nek0lyV8D9o",
+      "title": "Das Immunsystem erklärt",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; German transcript section; inflammation, T-helper cells, B cells, antibodies and memory cells; popular-science presentation"
+    },
+    {
+      "id": "yt.mind.001",
+      "url": "https://www.youtube.com/watch?v=hHvIrQKy90w",
+      "title": "Kannst du dein Bewusstsein auf einem Computer speichern und ewig leben?",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; German transcript section explicitly frames mind uploading as hypothetical and dependent on strong assumptions"
+    },
+    {
+      "id": "yt.informatics.playlist",
+      "url": "https://www.youtube.com/@simpleclub_informatik/playlists",
+      "title": "simpleclub Informatik — Playlists",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; no playlist content audited"
+    },
+    {
+      "id": "yt.biology.playlist",
+      "url": "https://www.youtube.com/@simpleclub_biologie/playlists",
+      "title": "simpleclub Biologie — Playlists",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; no playlist content audited"
+    },
+    {
+      "id": "ref.si.wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Internationales_Einheitensystem",
+      "title": "Internationales Einheitensystem",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; not used as authoritative standards source"
+    },
+    {
+      "id": "ref.physics.portal",
+      "url": "https://de.wikipedia.org/wiki/Portal:Physik",
+      "title": "Portal Physik",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; portal not read"
+    },
+    {
+      "id": "ref.science.portal",
+      "url": "https://de.wikipedia.org/wiki/Portal:Wissenschaft",
+      "title": "Portal Wissenschaft",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; portal not read"
+    },
+    {
+      "id": "ref.natural.science",
+      "url": "https://de.wikipedia.org/wiki/Naturwissenschaft",
+      "title": "Naturwissenschaft",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.engineering.science",
+      "url": "https://de.wikipedia.org/wiki/Ingenieurwissenschaften",
+      "title": "Ingenieurwissenschaften",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.humanities",
+      "url": "https://de.wikipedia.org/wiki/Geisteswissenschaft",
+      "title": "Geisteswissenschaft",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.social.science",
+      "url": "https://de.wikipedia.org/wiki/Sozialwissenschaft",
+      "title": "Sozialwissenschaften",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.structural.science",
+      "url": "https://de.wikipedia.org/wiki/Strukturwissenschaft",
+      "title": "Strukturwissenschaft",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.opensource",
+      "url": "https://de.wikipedia.org/wiki/Open_Source",
+      "title": "Open Source",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
     }
   ],
   "access_boundaries": [
     "ChatGPT conversation tabs were visible by title, but browser security blocked their contents; no alternate route was used.",
     "Google Docs journal tab did not load in this session.",
-    "Private messages, health, finance and personal-account tabs were not inspected or exported."
+    "Private messages, health, finance and personal-account tabs were not inspected or exported.",
+    "Google-Docs-Tabs waren im Browser aufgelistet, aber die Extension hatte keine Berechtigung zum Lesen der Dokumentinhalte; daher keine Ausweichroute und keine inhaltliche Übernahme.",
+    "Die sichtbaren ChatGPT-Unterhaltungstitel wurden nicht als Inhalte gelesen; der Browserzugriff blockierte die Seiteninhalte.",
+    "Öffentliche YouTube-Seiten wurden über ihre Transcript-Abschnitte gelesen; das ersetzt weder Primärliteratur noch eine vollständige fachliche Prüfung der historischen Erzählungen."
   ]
 }
