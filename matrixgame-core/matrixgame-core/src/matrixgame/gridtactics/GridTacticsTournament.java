@@ -119,8 +119,8 @@ public final class GridTacticsTournament {
 
     private static void recordSwapped(Tally a, Tally b, MatchResult result) {
         if (result.draw()) {
-            a.draw(result.nodesVisited() / 2);
-            b.draw(result.nodesVisited() - result.nodesVisited() / 2);
+            a.draw();
+            b.draw();
         } else if (result.winner() == 1) {
             a.win();
             b.loss();
