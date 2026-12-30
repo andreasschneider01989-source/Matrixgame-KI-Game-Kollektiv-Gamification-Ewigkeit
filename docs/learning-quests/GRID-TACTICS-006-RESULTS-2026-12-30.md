@@ -28,8 +28,8 @@ The arithmetic reconciles: 120 + 134 + 115 + 115 = 484 XP. The per-level best-of
 ### Tactical reading
 
 - **GT-001:** Both attempts selected the engine's exact reference opening attack. The second attempt took 2.223 seconds, compared with 44.872 seconds on the first attempt. This is a strong within-task improvement signal, but two repeated attempts do not establish a general cognitive change.
-- **GT-002:** The player adapted to two Red repositioning moves, then used the same flexible unit's move-plus-attack activation to finish the red king. The recorded opening action differed from the engine's reference opening; that does not make the completed tactical solution incorrect.
-- **GT-003:** The player routed around the blocked row, reacted to Red's repositioning, then moved into a legal attack line and finished with an attack. Again, matchedReference=false means only that the first action did not exactly equal the engine's selected reference action.
+- **GT-002:** The action log shows Red moving between Blue's movement actions. Therefore this run did **not** demonstrate one uninterrupted move-plus-attack activation, even though the game was won. The 115 XP win remains valid; the v0.1 log did not contain a separate objective check, so the move-plus-attack bonus cannot be inferred retroactively.
+- **GT-003:** The action log shows one Red repositioning between Blue's movement actions, followed by movement into the vacated square and an attack. This is a valid adaptive win, but it does **not** prove that move and attack happened within one uninterrupted activation.
 
 ### Measurement caveats
 
@@ -53,3 +53,8 @@ The arithmetic reconciles: 120 + 134 + 115 + 115 = 484 XP. The per-level best-of
 - GT-002 best: **115 XP**
 - GT-003 best: **115 XP**
 - All three initial levels cleared without hints.
+
+
+### Correction for tactical-activation interpretation
+
+The submitted action logs are authoritative for the action sequence. They do not support the earlier interpretation that GT-002 and GT-003 were completed with one uninterrupted same-unit move-plus-attack activation. This distinction is explicitly instrumented in v0.2. No previously earned v0.1 XP has been withdrawn; the old score measures its original win/reward rules.
