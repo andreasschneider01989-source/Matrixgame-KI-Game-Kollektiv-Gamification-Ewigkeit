@@ -4,13 +4,17 @@
   "scope": {
     "playlist_url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
     "video_count": 143,
-    "transcripts_retrieved": 11,
-    "not_retrieved": 132,
+    "transcripts_retrieved": 15,
+    "not_retrieved": 128,
     "episodes_analyzed": [
       4,
       6,
       8,
-      10
+      10,
+      11,
+      12,
+      13,
+      14
     ],
     "status": "partial_research_snapshot"
   },
@@ -215,6 +219,200 @@
         "https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves"
       ],
       "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 11,
+      "video": "https://www.youtube.com/watch?v=NL6Cg2nPpuA",
+      "title": "Atomic models, radioactivity and the atomic nucleus",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 23181,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The video traces the transition from indivisible atom concepts through electron evidence and radioactivity to nuclear and Bohr models.",
+        "Large-angle alpha scattering from thin metal foil motivates a compact, massive, positively charged nucleus.",
+        "Bohr's model introduces discrete allowed states and transitions; the neutron and nuclear binding are included in the historical account."
+      ],
+      "model_equations": [
+        "Delta_E=h*nu=h*c/lambda",
+        "1/lambda=R_H*(1/n_lower^2-1/n_upper^2) for hydrogen emission under the Rydberg model"
+      ],
+      "assumptions": [
+        "Bohr model is semi-classical and primarily for hydrogen/hydrogen-like systems",
+        "spectral line assignment assumes calibrated wavelength and identified transition",
+        "Rutherford scattering inference depends on known alpha beam and target parameters"
+      ],
+      "game": {
+        "id": "ATOMIC_MODEL_COURT",
+        "goal": "compare atomic-model predictions against scattering and hydrogen-spectrum evidence",
+        "controls": [
+          "model_family",
+          "alpha_scattering_angle",
+          "target_thickness",
+          "spectral_lines"
+        ],
+        "tests": [
+          "distinguish diffuse charge models from compact-nucleus model",
+          "identify Bohr-model success for hydrogen spectrum",
+          "show Bohr model limitations for multielectron atoms",
+          "state what evidence would falsify a proposed model"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 12,
+      "video": "https://www.youtube.com/watch?v=NPe54JzFYTY",
+      "title": "Special relativity: Lorentz factor, time dilation and length contraction",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 28048,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The video contrasts Galilean transformations with the invariance of light speed in inertial frames.",
+        "Lorentz factor organizes relativistic corrections; time dilation and length contraction depend on observer frame and proper quantities."
+      ],
+      "model_equations": [
+        "gamma=1/sqrt(1-v^2/c^2)",
+        "Delta_t=gamma*Delta_tau",
+        "L=L0/gamma",
+        "x'=gamma*(x-v*t)",
+        "t'=gamma*(t-v*x/c^2)"
+      ],
+      "assumptions": [
+        "standard inertial frames in relative motion along x",
+        "proper time belongs to a clock's worldline",
+        "proper length is measured in the object's rest frame",
+        "coordinate signs depend on transformation convention"
+      ],
+      "game": {
+        "id": "RELATIVITY_FRAME_LAB",
+        "goal": "transform the same events between inertial observers and compare clock/rod measurements",
+        "controls": [
+          "relative_velocity",
+          "event_coordinates",
+          "clock_worldline",
+          "rod_rest_length"
+        ],
+        "tests": [
+          "gamma >= 1 for 0 <= |v| < c",
+          "time dilation uses proper-time definition",
+          "longitudinal length contraction uses proper length",
+          "transformed lightlike intervals remain lightlike",
+          "no massive object or signal exceeds c"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-4-length-contraction",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 13,
+      "video": "https://www.youtube.com/watch?v=7xyAI4CeIFU",
+      "title": "Time, muons, atomic clocks and the twin paradox",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 19423,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The video uses aircraft atomic-clock comparisons and cosmic muons as illustrations of relativistic time effects.",
+        "The same muon production/decay events can be described through time dilation in Earth's frame or length contraction in the muon frame.",
+        "The twin-paradox asymmetry comes from different worldlines and elapsed proper times."
+      ],
+      "model_equations": [
+        "tau_lab=gamma*tau_0",
+        "d_approx=v*gamma*tau_0",
+        "L=L0/gamma"
+      ],
+      "assumptions": [
+        "muon lifetime is statistical, not a deterministic individual travel distance",
+        "the simplified illustration treats one inertial segment; full clock experiments may also include gravitational contributions",
+        "maximum proper-time statement is restricted to the usual inertial comparison in flat spacetime"
+      ],
+      "game": {
+        "id": "MUON_SURVIVAL_CHALLENGE",
+        "goal": "reconcile muon lifetime and atmospheric travel in two reference frames",
+        "controls": [
+          "gamma",
+          "proper_lifetime",
+          "velocity",
+          "production_altitude"
+        ],
+        "tests": [
+          "proper and lab lifetimes transform consistently",
+          "distance and contracted atmosphere agree for the same events",
+          "decay probability remains stochastic",
+          "unit conversion between microseconds and kilometres is correct"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/5-4-length-contraction",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation"
+      ],
+      "status": "SOURCE_REPORT+MODEL"
+    },
+    {
+      "episode": 14,
+      "video": "https://www.youtube.com/watch?v=AJ1prUzQ878",
+      "title": "Rest energy, total energy and relativistic momentum",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 19330,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The video distinguishes the rest-energy equation from the total energy of a moving massive particle.",
+        "The derivation links Lorentz factor, relativistic momentum, kinetic energy and the energy-momentum invariant."
+      ],
+      "model_equations": [
+        "p=gamma*m*v",
+        "E=gamma*m*c^2",
+        "E0=m*c^2",
+        "K=(gamma-1)*m*c^2",
+        "E^2=(p*c)^2+(m*c^2)^2",
+        "for m=0: E=p*c"
+      ],
+      "assumptions": [
+        "m denotes invariant rest mass",
+        "E and p are measured in the same inertial frame",
+        "massless limit is applied with m=0",
+        "small-v expansion is valid only when |v|/c is much less than 1"
+      ],
+      "game": {
+        "id": "ENERGY_MOMENTUM_LEDGER",
+        "goal": "verify relativistic energy/momentum and its classical and massless limits",
+        "controls": [
+          "rest_mass",
+          "velocity",
+          "momentum",
+          "energy"
+        ],
+        "tests": [
+          "E^2=(pc)^2+(mc^2)^2 within tolerance",
+          "rest condition gives E=mc^2",
+          "massless case gives E=pc",
+          "low-speed kinetic energy tends to 1/2*m*v^2",
+          "no velocity-dependent rest-mass redefinition is introduced"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
     }
   ],
   "tokens": [
@@ -337,6 +535,106 @@
         "Physics A-Z",
         "Learning Quest"
       ]
+    },
+    {
+      "token_id": "ATOM_SCATTERING",
+      "definition": "Use scattering distributions to constrain internal structure.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "NUCLEAR_CORE",
+      "definition": "Represent the compact nucleus separately from the electron structure.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "QUANTIZED_LEVELS",
+      "definition": "Discrete energy states connect transitions to spectral lines.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "LORENTZ_FACTOR",
+      "definition": "Gamma encodes inertial-frame relativistic corrections.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "PROPER_TIME",
+      "definition": "Elapsed time recorded along a clock's worldline.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "PROPER_LENGTH",
+      "definition": "Length measured in the rest frame of the object.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "MUON_TIME_DILATION",
+      "definition": "Reconcile particle lifetime and atmospheric path between frames.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "ENERGY_MOMENTUM_INVARIANT",
+      "definition": "Relate total energy, momentum and invariant rest mass.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "REST_ENERGY",
+      "definition": "E0=mc² for an object at rest.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "RELATIVISTIC_LIMIT",
+      "definition": "Recover classical mechanics for small v/c and photon relation for m=0.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
     }
   ],
   "cross_domain_bridges": [
@@ -381,6 +679,24 @@
       "to": "assumption_review",
       "relation": "OPEN",
       "note": "Als hypothetisches Szenario mit expliziten Annahmen behandeln, nicht als etablierte Technologie."
+    },
+    {
+      "from": "atomic_models",
+      "to": "spectroscopy",
+      "relation": "SUPPORTS",
+      "note": "Quantized transitions provide a model explanation for discrete line spectra; Bohr model remains limited."
+    },
+    {
+      "from": "special_relativity",
+      "to": "cosmic_reference_frames",
+      "relation": "EXTENDS",
+      "note": "Frame identity and transformations are necessary for time, length and signal comparisons."
+    },
+    {
+      "from": "relativistic_energy",
+      "to": "particle_physics",
+      "relation": "SUPPORTS",
+      "note": "Energy-momentum bookkeeping links rest mass, kinetic energy and massless particles."
     }
   ],
   "common_learning_loop": [
