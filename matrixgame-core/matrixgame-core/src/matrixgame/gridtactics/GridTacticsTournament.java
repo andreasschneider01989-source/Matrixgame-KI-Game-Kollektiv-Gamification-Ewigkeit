@@ -149,7 +149,7 @@ public final class GridTacticsTournament {
         state = game.addUnit(state, 1, new GridTacticsGame.Position(w - 3, clamp(mid - 1 + offset, 1, h - 2)), archer);
         state = game.addUnit(state, 0, new GridTacticsGame.Position(1, h - 1), scout);
         state = game.addUnit(state, 1, new GridTacticsGame.Position(w - 2, 0), scout);
-        return state;
+        return game.resetRepetitionHistory(state);
     }
 
     private static int clamp(int value, int min, int max) {
