@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_date": "2026-12-30",
-  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit.",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit. Nächster chronologischer Viererblock 23–26 ergänzt: Modellkritik, Plancksche Quantisierung, Fermat/Huygens und Doppelspalt; sechs weitere Referenzquellen zu Schwarzkörperstrahlung, Wellenoptik und Quanteninterferenz.",
   "sources": [
     {
       "id": "yt.vazs.001",
@@ -570,6 +570,86 @@
       "status": "REFERENCE_PAGE_READ",
       "lang": "en",
       "method": "Lecture notes; proper-time functional and extremal geodesics"
+    },
+    {
+      "id": "yt.vazs.023",
+      "url": "https://www.youtube.com/watch?v=f-117DUVJD8",
+      "title": "General Relativity — commentary and model check",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 14,591 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.024",
+      "url": "https://www.youtube.com/watch?v=kvrsbepx7Wo",
+      "title": "Quantenmechanik — Plancksches Wirkungsquantum",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 26,032 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.025",
+      "url": "https://www.youtube.com/watch?v=pHX5GzyE1EE",
+      "title": "Fermat- und Huygens-Prinzip",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 14,159 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.026",
+      "url": "https://www.youtube.com/watch?v=BtgNrFU4kgg",
+      "title": "Quantenmechanik — Doppelspalt",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 16,818 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.openstax.planck",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+      "title": "OpenStax — Blackbody Radiation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; ultraviolet catastrophe, Planck quantization and blackbody spectrum"
+    },
+    {
+      "id": "ref.openstax.huygens",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/1-6-huygenss-principle",
+      "title": "OpenStax — Huygens's Principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; secondary wavelets, reflection, refraction and diffraction"
+    },
+    {
+      "id": "ref.utk.fermat",
+      "url": "https://labs.phys.utk.edu/mbreinig/phys421/modules/m1/Fermat.html",
+      "title": "University of Tennessee — Fermat's Principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Teaching reference; stationary optical path and refraction"
+    },
+    {
+      "id": "ref.openstax.doubleslit",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference",
+      "title": "OpenStax — Young's Double-Slit Interference",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; path difference and constructive/destructive interference"
+    },
+    {
+      "id": "ref.waterloo.quantum",
+      "url": "https://uwaterloo.ca/institute-for-quantum-computing/outreach/quantum-101/quantum-mechanics",
+      "title": "University of Waterloo IQC — Quantum Mechanics and Double Slit",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "University outreach; single-photon buildup and which-path information"
+    },
+    {
+      "id": "ref.harvard.singlephoton",
+      "url": "https://sciencedemonstrations.fas.harvard.edu/presentations/single-photon-interference",
+      "title": "Harvard — Single Photon Interference",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Experimental demonstration; single detection events and accumulated interference pattern"
     }
   ],
   "access_boundaries": [
