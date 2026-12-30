@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "signal_id": "RS-20261230-013",
-  "captured_at": "2026-12-30T09:15:00+01:00",
+  "captured_at": "2026-12-30T09:31:10+01:00",
   "source": {
     "kind": "reproducible_code_experiment_and_ci_artifacts",
     "url": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52718989336",
@@ -13,7 +13,7 @@
     "language": "en"
   },
   "topic": {
-    "primary": "recursive icosahedral mass modules, finite self-similar dimension, radial density and hierarchical gravity approximation",
+    "primary": "recursive icosahedral mass modules, radial density, static and dynamic hierarchical Newtonian gravity validation",
     "domain": "computational_physics_and_numerical_methods",
     "tags": [
       "icosahedral symmetry",
@@ -30,8 +30,8 @@
     ]
   },
   "digest": {
-    "short_summary": "Implemented a deterministic 12-ary hierarchy of recursively nested icosahedral mass modules. A seed selects one contraction factor per generation and log-uniform mass multipliers per radial shell, with normalization to a fixed total mass. A bottom-up module tree stores mass, centre of mass and bounding radius. A static external-field evaluator compares exact direct summation, a global monopole and a Barnes-Hut-like module traversal. The seed-42 depth-4 CI instance contains 20,736 leaves and has finite similarity dimension 2.151824. The centre of mass is at roundoff distance from zero. The radial density bins are discrete and non-monotone. Across 49 external probes, theta=0.25 tree traversal has a maximum relative vector-field error of 5.7561e-5 and averages 12.4 source evaluations versus 20,736 leaf evaluations for direct summation.",
-    "why_it_matters": "The hierarchy makes the user's modular growth idea executable: a module can be replaced by twelve smaller modules, while total mass and centre of mass are tracked explicitly. The same hierarchy provides a first route to reducing long-range field evaluation cost. Density, field error and computational cost are reported independently, which avoids inferring a physical fractal law from a visually appealing point cloud.",
+    "short_summary": "Implemented a deterministic 12-ary hierarchy of recursively nested icosahedral mass modules. A seed selects one contraction factor per generation and log-uniform mass multipliers per radial shell, with normalization to a fixed total mass. A bottom-up module tree stores mass, centre of mass and bounding radius. A static external-field evaluator compares exact direct summation, a global monopole and a Barnes-Hut-like module traversal. The seed-42 depth-4 CI instance contains 20,736 leaves and has finite similarity dimension 2.151824. The centre of mass is at roundoff distance from zero. The radial density bins are discrete and non-monotone. Across 49 external probes, theta=0.25 tree traversal has a maximum relative vector-field error of 5.7561e-5 and averages 12.4 source evaluations versus 20,736 leaf evaluations for direct summation. A separate dynamic Barnes-Hut octree was added and tested against the direct N-body engine. At 1,728 bodies, theta=0.25 had maximum relative acceleration error 1.38648e-4 and used 95.8% of the direct source-evaluation budget; theta=0.50 had 5.32372e-3 error and used 57.2%. An eight-step moving-body run at theta=0.50 used 57.3% of direct evaluations, with normalized position RMS discrepancy 2.18e-10 R, velocity RMS discrepancy 2.37e-5 V, normalized energy drift 3.00e-9 and absolute momentum drift 3.02e-9.",
+    "why_it_matters": "The hierarchy makes the user's modular growth idea executable: a module can be replaced by twelve smaller modules, while total mass and centre of mass are tracked explicitly. The same hierarchy provides a first route to reducing long-range field evaluation cost. Density, field error and computational cost are reported independently, which avoids inferring a physical fractal law from a visually appealing point cloud. The dynamic octree now supplies the missing numerical bridge from static modules to moving N-body systems, while preserving the original direct engine as the reference. The tests expose the accuracy-cost trade-off and the fact that a target-local tree approximation does not conserve momentum exactly.",
     "limitations": [
       "The hierarchy is finite. The current generator permits depths up to 5; the default CI run is depth 4 (20,736 leaves), not an infinite system.",
       "Contraction factors are random per generation but shared by all siblings. The current random mass multipliers are assigned per radial shell, not independently to every leaf; this preserves designed icosahedral shell symmetry and centre of mass.",
@@ -40,7 +40,10 @@
       "The icosahedral shell is isotropic through fourth moments but has a nonzero sixth-order anisotropy. It is not a continuous sphere.",
       "The field tree is a static external-probe prototype. It is not yet integrated into the time-dependent velocity-Verlet N-body solver.",
       "Field errors are measured only for 49 selected external probes at radii 1.5 to 10 times the root support bound, in seven directions. They do not establish accuracy inside the mass distribution or for dynamic close encounters.",
-      "The model uses normalized MODEL units and does not make claims about proton structure, cosmological structure, or a new law of gravity."
+      "The model uses normalized MODEL units and does not make claims about proton structure, cosmological structure, or a new law of gravity.",
+      "The dynamic Barnes-Hut octree is a first prototype. It is rebuilt from current positions and uses target-local monopole approximations; it is not pairwise mutual and therefore does not guarantee exact momentum conservation.",
+      "The dynamic trajectory benchmark contains 1,728 bodies and only eight steps at one seed and parameter set. Its measured error and cost ratio are not universal guarantees.",
+      "The tree's measured normalized energy drift (about 3.0e-9) and absolute momentum drift (about 3.0e-9) exceed the direct Verlet reference over the tested short interval, so longer duration and close-encounter validation remain open."
     ]
   },
   "claims": [
@@ -95,6 +98,34 @@
         "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52718989336"
       ],
       "notes": "The dedicated workflow compiled the Java 11 gravity module and UI, ran the 51/6 suite, the geometry audit, the fractal module audit, the 80-row parameter sweep, existing Infinity Canvas self-tests and Cosmic Reference Frame checks."
+    },
+    {
+      "claim": "For a seed-42 depth-3 icosahedral model with 1,728 bodies, a dynamic Barnes-Hut tree at theta=0.25 has maximum relative acceleration error 1.38648e-4 and uses 95.802% of the direct source-evaluation budget; theta=0.50 has maximum error 5.32372e-3 and uses 57.1825%.",
+      "status": "REPRODUCED_IN_GITHUB_ACTIONS",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52721683927",
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/BarnesHutGravityEngine.java",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "Errors are maximum per-target vector acceleration discrepancies against direct summation for the same positions, masses, G and softening. They are model- and configuration-specific."
+    },
+    {
+      "claim": "An eight-step dynamic tree Velocity-Verlet test with 1,728 moving bodies at theta=0.50 uses 27,381,312 source evaluations versus a direct budget of 47,748,096 (ratio 0.573453), with normalized position RMS discrepancy 2.18242e-10 R and velocity RMS discrepancy 2.36975e-5 V.",
+      "status": "REPRODUCED_IN_GITHUB_ACTIONS",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52721683927",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "This short run is a controlled comparison from identical initial state, seed, units, softening, and observation interval. It is not a long-term stability or speedup guarantee."
+    },
+    {
+      "claim": "Over the same eight-step dynamic tree test, normalized energy drift is 2.99813e-9 for the tree versus 2.65800e-13 for direct Verlet; absolute linear-momentum drift is 3.01865e-9 versus 4.87149e-18.",
+      "status": "NUMERICALLY_OBSERVED_WITH_LIMITATION",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52721683927",
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/BarnesHutGravityEngine.java"
+      ],
+      "notes": "Target-local Barnes-Hut approximations are not pairwise mutual, so exact momentum conservation is not guaranteed. Longer trajectories and close encounters are required."
     }
   ],
   "links": [
@@ -122,12 +153,22 @@
       "relation": "FOLLOW_UP",
       "target_ref": "Issue #350 — Gravity Lab: 51-point precision audit and parameter/convergence sweep",
       "reason": "Next work: dynamic tree-force integration, matched-cost comparisons, multi-seed/depth convergence and visualization only after numerical validation."
+    },
+    {
+      "relation": "DYNAMIC_TREE_IMPLEMENTATION",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/BarnesHutGravityEngine.java",
+      "reason": "Rebuilt dynamic octree, target self-force exclusion, theta=0 direct reference path, approximate monopole interactions and velocity-Verlet step."
+    },
+    {
+      "relation": "DYNAMIC_TREE_BENCHMARK",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52721683927",
+      "reason": "Java 11 CI with 5,331 passing Gravity Lab checks, theta/error/cost comparison and an eight-step 1,728-body trajectory benchmark."
     }
   ],
   "routing": {
     "route": "VALIDATION_BACKLOG",
-    "reason": "Static hierarchical generation and external field accuracy are validated. The dynamic tree integrator and density scaling convergence remain open.",
+    "reason": "Static fractal modules, external-field approximation and a first dynamic Barnes-Hut trajectory are now implemented and CI validated. Next gates are longer multi-seed runs, close encounters, matched-cost Pareto analysis, and conservation diagnostics before visualization.",
     "target_quest": "Issue #350 — Gravity Lab: recursive module dynamics and convergence",
-    "status": "STATIC_FRACTAL_MODULE_PROTOTYPE_CI_PASSED"
+    "status": "STATIC_AND_DYNAMIC_TREE_PROTOTYPE_CI_PASSED"
   }
 }
