@@ -35,7 +35,7 @@ public final class GravityLab51ParameterSweep {
         List<String> rows = new ArrayList<String>();
         rows.add("satellite_mass_me, satellite_to_core_ratio, orbit_radius_model, speed_ratio_v_over_vcirc, "
                 + "solver, setting, reference_steps, completed_time_model, endpoint_position_rms_over_R, "
-                + "endpoint_velocity_rms_over_vcirc, endpoint_position_max_over_R, relative_energy_drift, "
+                + "endpoint_velocity_rms_over_vcirc, endpoint_position_max_over_R, energy_change_over_abs_K0_plus_abs_U0, "
                 + "linear_momentum_over_M_vcirc, relative_angular_momentum_drift, reference_sampled_min_radius_over_R, "
                 + "reference_sampled_max_radius_over_R, reference_sampled_min_pair_distance_over_R, accepted_steps, rejected_attempts, "
                 + "force_evaluations_estimate");
