@@ -237,3 +237,14 @@ For each later session append:
 - New quest designs remain backlog only: GR_CLOCK_NETWORK, SCHWARZSCHILD_GEOMETRY_LAB, GRAVITY_SIGNAL_OBSERVATORY and GEODESIC_PATH_COURT.
 - Scientific guardrails: static Schwarzschild clock formula only for static observers outside horizon; infaller proper time finite; Schwarzschild-coordinate singularity is not curvature singularity; Pound-Rebka frequency and Shapiro time delay are distinct; geodesic proper-time maximum is local, not universally global.
 - No new GR runtime, metric engine or solver. Follow Issue #22/#269/#271 and current P0/P1 contracts.
+
+
+### 2026-12-30 — Transcript tranche 23/24/25/26: Planck, Huygens/Fermat and double slit
+
+- Extended playlist coverage from 23 to 27 retrieved transcript texts out of 143; 116 remain NOT_RETRIEVED.
+- Added report for model-regime commentary, Planck blackbody quantization and ultraviolet catastrophe, Fermat stationary optical path/Huygens wavefronts, and Young's double slit with quantum detection.
+- Extended matrix to 20 analyzed episodes (4,6,8,10–26) and 60 reusable tokens with four additional quest tests.
+- Added ResearchSignal RS-20261230-008 and six independent references: OpenStax blackbody, Huygens and Young double-slit; University of Tennessee Fermat principle; Waterloo IQC and Harvard single-photon interference.
+- New quests remain backlog/design only: MODEL_REGIME_COURT, PLANCK_SPECTRUM_LAB, WAVEFRONT_FERMAT_LAB, DOUBLE_SLIT_QUANTUM_LAB.
+- Guardrails: Planck energy density per frequency must not be confused with radiance per wavelength; Fermat is stationary not universally least; classical wave fields differ from quantum amplitudes; which-path coupling does not require conscious observation.
+- No quantum or wave runtime. Keep LUMINI scalar IR 0.1.0 constraints and Issue #22/#271/#293 routes authoritative.
