@@ -146,9 +146,11 @@ java -cp build de.matrixgame.gravity.GravityLab51GeometryAudit
 
 All calculations are deterministic. No fitted value is treated as an empirical discovery.
 
-## 7. Next precision experiment
+## 7. Parameter and convergence matrix
 
-The next computational milestone is a parameter and convergence matrix:
+An executable deterministic parameter sweep now runs across two satellite-mass settings, two orbital radii, four speed ratios, three fixed-step resolutions, and two adaptive tolerances. It writes CSV to `build/gravity-51-parameter-sweep.csv`; the dedicated GitHub Actions workflow uploads this as an artifact. Its reference is a finer fixed-step run of the same seven-body MODEL, not an exact solution or empirical data.
+
+The matrix includes:
 
 - satellite mass ratio: residual-split and (1m_e)-per-satellite, plus logarithmically spaced test values;
 - orbital radius: multiple values, with the corresponding central-field circular-speed estimate;
