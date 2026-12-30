@@ -415,3 +415,78 @@ Do not rewrite the simulation in ACM. Do not compare different physics/AI worklo
 - Request the missing `KreisPunkt` and `MaterieStruktur` class bodies before asserting the actual gravity formula, integration scheme, recursive tree shape or physical invariants.
 
 **Compile status:** not compiled. The pasted class depends on the missing `KreisPunkt` / `MaterieStruktur` sources and an ACM JAR whose exact version has not yet been supplied. No renderer or physics performance figures are claimed for Candidate C.
+
+
+### 11.6 Historical predecessor / companion source — `Massekugeln` and `KreispunktAlt`
+
+The user supplied a second, older ACM program `farbpunkte.Massekugeln` plus a separate model class `farbpunkte.KreispunktAlt`. They are treated as two source units: the pasted `Massekugeln` class itself uses the `double[][] objekte` model and does not instantiate `KreispunktAlt`. The latter clarifies a related older particle-force experiment, but it is not the missing `KreisPunkt` class used by Candidate C.
+
+#### 11.6.1 `Massekugeln` — what its active code does
+
+**Startup and rendering**
+- The active `run()` calls `initt()`, adds mouse listeners and sets a 3000×3000 canvas. It does **not** call `drawKreise()`; the initial view therefore remains empty until a mouse click triggers `getKreisGrav()` and its final draw.
+- `initt()` creates 100 rows of 16 attributes. Attribute 0 is initialized as a random value in [0,255); attributes 1–15 are random values in [0,35500).
+- The active mouse action calls `getKreisGrav()`, not `getKreisGrav2()` or `raumzeit1/2/3/4()`.
+- `drawKreise()` calls `removeAll()`, then constructs a new `GOval` for every one of the 100 objects. This replaces the existing GObjects rather than updating them in place. The old colour is read before replacing the circle, so the colour is retained across redraws, but all 100 display objects are still recreated.
+- The display maps `x = attribute[3]/mass`, `y = attribute[1]/mass`, `z = attribute[2]/mass`; z is calculated but not used in the 2D placement. RGB channels are attributes 4–6 divided by mass. This is a mass-normalized display mapping; the code alone does not establish that these values have physical units such as centre-of-mass moments or momentum.
+- The oval diameter expression is approximately `(mass/100)^2), capped at 25 pixels. No positive lower bound is applied.
+
+**Active algorithm — `getKreisGrav()`**
+- For 100 objects, each complete nested pair pass visits 100×99/2 = **4,950 unique pairs**. The outer loop repeats complete passes until 100 ms of wall-clock time has elapsed.
+- For each pair, the code accumulates squared differences over the 16 attributes, starting at index 15 and walking backwards. It stops early as soon as the partial sum reaches 1. This is an early-exit threshold metric, **not the full 16-dimensional Euclidean squared distance** for most pairs.
+- It then changes attributes 1–15, not the mass attribute 0. For each attribute it samples two random transfer quantities scaled by `500/dist`, subtracts one from A and adds it to B, then subtracts the other from B and adds it to A.
+- For nonnegative finite values, the two transfers preserve the pair's combined value for that attribute (up to floating-point rounding); the overall attribute sum is therefore conserved by the exchange operation. This is a conservative stochastic redistribution process, not a Newtonian force integration.
+- The `dist` denominator has no zero-distance softening. If all 16 attributes match, `dist == 0`, leading to divisions by zero / NaN and contaminating the state. If `0 < dist < 1`, the scale factor can be very large; the clamp limits transfers to currently available positive attribute values.
+- The update does not use `MA` or `MB), does not compute a force vector or a time-step, and does not update positions via a velocity integrator. Calling this method “gravity” is a historical method name rather than a verified physical interpretation.
+
+**Alternative — `getKreisGrav2()`**
+- Also loops over all 4,950 unique pairs per full pass and runs for a 100 ms wall-clock window.
+- Its distance denominator is the sum of squared differences in attributes 1, 2 and 3 only. It then applies stochastic exchanges to all attributes 1–15.
+- `MA` and `MB` are read but unused. There is no zero-distance guard and no clamp on transfer sizes, so close/coincident points can produce extremely large updates, negative attributes, infinities or NaN.
+- The aggregate value of each updated attribute remains pairwise conserved in exact arithmetic, even though individual entries may become negative or non-finite.
+- `getKreisGrav()` and `getKreisGrav2()` therefore represent distinct distance heuristics but neither shown method is an inverse-square Newtonian solver.
+
+**Other source findings**
+1. `raumzeit1()` and `raumzeit2()` are identical in the pasted source. `raumzeit3()` performs an additional random cross-attribute exchange after its 16-attribute exchange.
+2. `getMasse()` casts the cumulative mass to `int` after every row. Because the accumulator is then integral-valued, this discards the fractional part of each object's mass instead of summing all masses exactly in double precision.
+3. `getKreis(teilnummer)` uses the mass entries as a weighted cumulative distribution, but receives a random threshold derived from the truncated total returned by `getMasse()`. This can bias selection and send residual thresholds to the final fallback index.
+4. `initt()` permits a mass of exactly zero because `Math.random()` can return 0. `drawKreise()` divides position and RGB attributes by mass, so a zero-mass row can create non-finite intermediate values. The shown active `getKreisGrav()` keeps attribute 0 fixed, but `raumzeit4()` also exchanges attribute 0 and could change masses.
+5. The 100 ms busy simulation runs synchronously inside the mouse event callback. As an ACM/Swing UI program, it can block event handling and painting while the loop runs.
+
+#### 11.6.2 `KreispunktAlt` — three different force / movement paths
+
+The source contains several alternative helpers. They must not be collapsed into one physical law.
+
+**Path A — `grav(kp)` → `kpbesch(kp)` → `move()`**
+- `kpbesch()` calculates `distq = (dx)^2 + (dy)^2` from x and y only, then multiplies it by 10,000. It uses that XY-only value as the denominator for x-, y- **and z-** acceleration components.
+- For nonzero XY separation outside the cap, the acceleration vector is proportional to the 3D displacement divided by the XY squared distance. With fixed z=0 this has magnitude proportional to 1/r in the unclamped region, not Newton's 1/r² acceleration magnitude. The factor 10,000 is a scale factor, not a documented physical gravitational constant.
+- If XY separation is exactly zero, `distq` remains zero and the update is skipped, even if the z coordinates differ. Thus two bodies aligned vertically do not interact through this routine.
+- The checks for `distq < 0` are unreachable for a finite sum of squares. The small-distance cap applies only when `0 < distq < 1`; exact zero remains zero.
+- `grav()` updates `this` first: calculate its acceleration, move it, then calculate the second body's acceleration toward the already-moved first body and move the second. This sequential update makes the pair order-dependent and is not a symmetric simultaneous force step.
+
+**Path B — `gravity(b)` → `eigenbeschleunigung(b)`**
+- `gravity()` returns `m1*m2 / (dx² + dy²*dz²)`. The denominator is not the squared Euclidean distance `dx²+dy²+dz²`; the multiplication and missing addition make it a different, dimensionally inconsistent expression.
+- `eigenbeschleunigung()` multiplies the displacement vector by that scalar and passes it to `beschleunigung()`, which divides by the current body's mass. For nonzero current mass, the resulting acceleration is proportional to `m2 * displacement / (dx² + dy²*dz²)`, with no explicit G constant, no softening and no time-step in this operation.
+- The helper checks only exact equality of all three coordinates before computing the denominator. Other configurations can still make the denominator zero (for example dx=0 or dy=0 with dz=0 while dy is nonzero), yielding non-finite values.
+- This is a separate alternative path. The shown `grav()` method does **not** call `gravity()` or `eigenbeschleunigung()`; it calls `kpbesch()`.
+
+**Path C — `beschleunigungNeu(b)`**
+- Returns `b.masse / (dx²+dy²+dz²)`, a scalar based on full 3D squared distance.
+- This looks like a possible inverse-square acceleration coefficient, but it omits the gravitational constant, has no zero-distance softening and is not used by the shown `grav()` or `eigenbeschleunigung()` methods. By itself it is not a complete force integration.
+
+**Movement / additional dimensions**
+- `move()` applies a fixed factor 0.1: positions advance by `velocity × 0.1`. There is no variable `dt` or explicit acceleration integration in this method.
+- `beschleunigen()` adds directly to velocity, also without a time-step parameter.
+- `beschleunigenP()` uses the L1 norm `abs(dx)+abs(dy)+abs(dz)` to normalize a target direction; it has no zero-vector guard.
+- `dimmove()` updates a derivative-like `dimensionsarray) by adding the previous column times 1e-8, then copies the first two columns into position and velocity. But the pasted constructor does not allocate or initialize `dimensionsarray`; calling `dimmove()` without external initialization will throw a NullPointerException.
+- `move2()` only increments x by one; it does not use velocity. `move3()` directly adds supplied position deltas.
+
+#### 11.6.3 Benchmark and integration consequences
+
+- Treat `Massekugeln` as a small **100-object stochastic conservative-redistribution workload** and ACM redraw workload. It can test pair-loop and GObject update strategies, but it is not a physical-gravity correctness baseline.
+- Treat `KreispunktAlt` as a separate **historical force-kernel and integrator audit fixture**. Add individual test cases for Path A, Path B and Path C rather than silently selecting one as “the” gravity law.
+- Keep the newer `KreisPunkt` / M2 stabilized implementation separate. Its documented deterministic fixed-`dt` update, minimum-distance cap, acceleration cap and mass-centre initialization are later corrective changes; this pasted `KreispunktAlt` source does not contain those protections.
+- Before a comparative benchmark, initialize with a fixed seed; assert every state value is finite; specify the exact pair count; record total per-attribute sums for `Massekugeln`; and record mass-weighted centre, momentum and energy only for force models whose state variables and units have been defined.
+- Keep physics updates off the UI event thread and render once per completed batch. For the ACM test, compare the current `removeAll()` / recreate-`GOval` style against persistent GObjects with auto-repaint disabled and against one batched Java2D renderer.
+
+**Compile status:** no compile was run for these pasted units. `Massekugeln` needs the ACM dependency; `KreispunktAlt` is a separate class and was not wired into the `Massekugeln` source. The copied rich-text formatting around `Math.abs` / `Math.pow` must be normalized before compilation. These source reviews are not performance measurements.
