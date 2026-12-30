@@ -1,0 +1,63 @@
+# Matrixgame Cross-Domain Learning Blueprint — 30 December 2026
+
+Status: research synthesis and proposed learning route; documentation only, no new runtime engine is claimed.
+
+## Evidence access
+
+The 143-video playlist has seven transcript texts retrieved: episodes 1, 2, 3 and 5 via YouTube's German auto-generated transcript capability, and episodes 7, 9 and 58 from public page text with an explicit Transcript section. The remaining 136 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
+
+Additional open videos with transcript text: Boolean circuits (https://www.youtube.com/watch?v=DOjP8rTjCWs), neural networks (https://www.youtube.com/watch?v=mH6Jy2COhFQ), gaming and cognition (https://www.youtube.com/watch?v=Ts2rfY6naGU), fusion energy (https://www.youtube.com/watch?v=lj4IC70kDIU). The Chemistry Telekolleg page (https://www.youtube.com/watch?v=LAt02x4Pplc) returned has_transcript=false and is not summarized.
+
+Accessible Matrixgame context: master roadmap (https://app.notion.com/p/443fb725cedd8180a23ae3e594e3251b), Cosmic Motion frames (https://app.notion.com/p/444fb725cedd8105b804f0b7d9cf81a5), Knowledge Forge (https://app.notion.com/p/441fb725cedd8168bad5f2ec0b57b68c). The canonical pipeline is ResearchSignal → SourceObservation → Claim/Evidence → ConceptFrame → Model IR → Engine Adapter → RunManifest/EventJournal → Review → Learning Quest. No second knowledge graph/compiler/engine is needed.
+
+Other ChatGPT conversation tabs were visible by title, but browser security blocked their contents; they were not accessed by another route. The long Google Docs journal did not load. Private personal tabs/data were not inspected or exported.
+
+## Cross-domain findings
+
+1. Boolean logic → action validation. AND/OR/NOT and truth tables can validate bounded game preconditions. The same Action Registry/validator should handle human and AI actions. A logical condition is not physical causality. Reuse PR #293, Issue #178 and Q279.
+
+2. Newton → potential → stationary action. Episodes 5, 7 and 9 support a learning route from force/acceleration to potential and Lagrangian mechanics. For a suitable classical system: L=T−V, S=∫L dt and δS=0. The correct general statement is stationarity, not necessarily a global minimum. Classical stationary paths and a quantum path integral are related but not identical. Reuse Issue #22, #269 and #271. Do not create a third gravity solver.
+
+3. Astronomy → typed reference frames. Cosmic vectors need origin, axes/frame ID, epoch/time scale, units, transform provenance and uncertainty. Vectors from different frames/origins/epochs cannot simply be added. The CMB dipole is a comparison frame, not an absolute rest frame. Reuse PR #325.
+
+4. Neural networks → generalization. Keep train, validation and holdout test data separate; use multiple seeds/splits and independent evaluation. Artificial neurons are software abstractions, not biological neurons. Do not turn AI benchmark accuracy into a human cognitive score. Reuse PR #324, #304 and #291.
+
+5. Games → learning transfer. The 2026 classroom meta-analysis reports average effects g=.37 for retrieval/testing, .20 for spacing and .40 for interleaving, with moderators: https://link.springer.com/article/10.1007/s10648-026-10225-5. A 2026 game-cognition meta-analysis reports small positive associations, not proof that every game improves general intelligence: https://pubmed.ncbi.nlm.nih.gov/42184801/. Measure delayed recall, explanations, correction and novel transfer, not only clicks/XP.
+
+6. Fusion → closed energy/material balance. Keep plasma heating, fusion power, extracted heat, electrical conversion, auxiliaries, net electric power and fuel/isotope inventory separate. Plasma Q is not net grid electricity. ITER's 19 Nov 2026 update reports assembly/installation/commissioning preparations/licensing progress; that is not commercial electricity: https://www.iter.org/39th-iter-council-meeting-iter-sustains-strong-project-execution.
+
+## Proposed quests (reuse existing systems)
+
+| Quest | Goal | Existing route | Acceptance evidence |
+|---|---|---|---|
+| Boolean Gate Arena | truth tables and valid/invalid game actions | PR #293, Issue #178, Q279 | exhaustive truth table; same human/AI validator |
+| Potential-to-Orbit Workshop | compare force and potential formulations | Issue #22, #269 | SI checks, analytic reference, timestep convergence, RunManifest |
+| Stationary Action Explorer | discretised action for a simple fixed-endpoint path | LUMINI Model IR, Issue #22 | boundary conditions, convergence, analytic check |
+| Cosmic Frame Navigator | transform vectors and reject invalid frame sums | PR #325 | frame/epoch mismatch rejected; provenance retained |
+| Neural Generalization Arena | overfit vs held-out generalization | PR #324, #304, #291 | no test leakage; independent evaluator |
+| Fusion Balance Lab | unit-checked plasma/plant/net power and isotope balance | LUMINI, RunManifest, PR #311 | dimensional and inventory balance |
+| Theory Cartographer / Proof Court | map a mechanics→field-theory claim and find assumptions/counterexamples | Issue #271, Evidence/ResearchSignal | proof, model and empirical statuses remain separate |
+
+## Collective production loop
+
+Researcher (source + counter-source) → domain modeller (variables/units/assumptions) → mathematician/formal reviewer (derivation/boundaries) → engineer (minimal deterministic benchmark) → independent evaluator (reproduction) → teacher/archivist (explanation and provenance) → human maintainer (merge/release approval). This is a role protocol, not a claim of a continuously running agent collective.
+
+## Priority and guardrails
+
+Re-use Issue #22 LUMINI, #269 Gravity Lab, #271 Formal Methods, Q279 shared world, #283 editor, PR #293 Boolean logic, #324 Strategy/Cognitive Lab, #325 Cosmic Motion, #304/#291 Knowledge Forge/Training Register and #248/#311 RunManifest/Simulation Bridge. Preserve current P0/P1 dependencies. No duplicate engines. No XP as intelligence or human-worth score. No penalties for pauses, wrong attempts or abstention. Do not mistake game units for SI or game ticks for wall-clock time.
+
+## Access limits
+
+ChatGPT conversation tabs were blocked by browser security policy. The Chemistry Telekolleg returned no transcript. The Google Docs journal tab did not load. No private personal information was included in this public research artifact.
+
+## Sources
+
+Playlist: https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj
+Ruitenburg et al. 2026: https://link.springer.com/article/10.1007/s10648-026-10225-5
+Zhao et al. 2026: https://pubmed.ncbi.nlm.nih.gov/42184801/
+ITER 19 Nov 2026: https://www.iter.org/39th-iter-council-meeting-iter-sustains-strong-project-execution
+CERN Standard Model: https://home.cern/science/physics/standard-model/
+IERS: https://www.iers.org/IERS/EN/DataProducts/ITRS/itrs
+NASA JPL Horizons: https://ssd.jpl.nasa.gov/horizons/manual.html
+
+Let's play, let's build, let's world. Make the game better than the players found it.
