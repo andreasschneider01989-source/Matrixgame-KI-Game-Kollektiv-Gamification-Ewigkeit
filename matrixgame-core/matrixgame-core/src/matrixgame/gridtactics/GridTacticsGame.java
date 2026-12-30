@@ -230,9 +230,9 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
     }
 
     private String positionKey(State state) {
-        String key = stateKey(state);
-        int plyMarker = key.lastIndexOf("|ply=");
-        return plyMarker < 0 ? key : key.substring(0, plyMarker);
+        // stateKey intentionally excludes absolute ply: repetition depends on the full
+        // rule-relevant board and turn state, not how many actions have elapsed.
+        return stateKey(state);
     }
 
     private State recordPosition(State state) {
@@ -507,8 +507,7 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         StringBuilder key = new StringBuilder();
         key.append(state.rules.width()).append('x').append(state.rules.height()).append('|')
                 .append(state.rules.distanceMetric()).append('|').append(state.rules.lineOfSightRequired())
-                .append("|p=").append(state.currentPlayer).append("|active=").append(state.activeUnitId)
-                .append("|ply=").append(state.ply);
+                .append("|p=").append(state.currentPlayer).append("|active=").append(state.activeUnitId);
         for (Unit unit : state.units) {
             key.append("|u:").append(unit.id()).append(':').append(unit.team()).append(':')
                     .append(unit.position()).append(':').append(unit.health()).append(':')
