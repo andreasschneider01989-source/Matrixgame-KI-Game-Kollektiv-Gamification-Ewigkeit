@@ -271,16 +271,20 @@ Gamification should reward correct reasoning, reproducibility, source quality an
 
 ### 7.3 Technical implementation slice
 
-Reuse the existing matrixgame_science package, schemas and UI:
+**Implemented in this draft branch:** the first educational vertical slice is now present in the existing dependency-free `matrixgame_science` package:
 
-- Add a small, pure-Python state-vector reference model for 1–3 qubits first.
-- Store amplitudes as complex values; represent an n-qubit pure state with a vector of length 2^n.
-- Implement normalized state construction, H/X/Z, CNOT, unitary application, measurement sampling and deterministic seeded test runs.
-- Validate normalization, matrix unitarity, inverse gates, Born probabilities, H-Z-H phase behaviour and Bell-state correlations.
-- Label seeded local sampling as **simulation**, not physical quantum randomness.
-- Export a typed run manifest: initial state, gate sequence, simulator version, seed, shot count, histogram, invariants and test results.
+- `matrixgame_science/quantum.py` — pure-state complex state vectors, normalization, computational-basis preparation, validated 2×2 unitary gates, H/X/Z, CNOT, Born probabilities and seeded shot-count sampling.
+- `tests/test_quantum.py` — 11 focused tests covering normalization, basis validation, Born probabilities, equal superposition, relative-phase interference, H-Z-H, Bell-pair correlations, inverse gates, unitary norm preservation, invalid gates and reproducible sampling.
+- `matrixgame_science/__init__.py` and the package README expose and document the educational API.
+
+Scope limits: the simulator supports ideal pure states and basis measurement statistics only. It is not a physical QPU, does not simulate noise/decoherence, density matrices, persistent post-measurement state, quantum error correction or fault tolerance. Seeded sampling is a classical pseudorandom educational simulation, not physical quantum randomness. The package-wide test suite has not been run as part of this documentation intake.
+
+Next steps:
+
+- Keep examples small (initial target: one to three qubits); a state vector requires `2^n` complex amplitudes.
+- Add a typed run manifest: initial state, gate sequence, simulator version, seed, shot count, histogram, invariants and test results.
 - Connect the data read-only to the existing Infinity Canvas/learning UI. Do not couple quantum state to the Newtonian gravity solver or create a third physics engine.
-- Add QEC and hardware-provider adapters only after the single-/two-qubit vertical slice is tested.
+- Add noisy channels, QEC and hardware-provider adapters only as separately scoped and independently tested future layers.
 
 ### 7.4 Open-source toolchain
 
