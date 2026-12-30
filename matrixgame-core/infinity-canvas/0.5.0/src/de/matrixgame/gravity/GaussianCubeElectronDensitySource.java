@@ -125,10 +125,6 @@ public final class GaussianCubeElectronDensitySource {
         AxisLine xAxis = parseAxis(requireLine(reader, "X axis"), "X axis", lengthUnit);
         AxisLine yAxis = parseAxis(requireLine(reader, "Y axis"), "Y axis", lengthUnit);
         AxisLine zAxis = parseAxis(requireLine(reader, "Z axis"), "Z axis", lengthUnit);
-        if (xAxis.unitSign != yAxis.unitSign || xAxis.unitSign != zAxis.unitSign) {
-            throw new IOException("Mixed positive/negative CUBE axis-count unit flags are not supported");
-        }
-
         if (xAxis.count < 2 || yAxis.count < 2 || zAxis.count < 2) {
             throw new IOException("Each CUBE grid dimension must contain at least two points");
         }
@@ -315,7 +311,7 @@ public final class GaussianCubeElectronDensitySource {
                 parseDouble(parts[1], label + " vector x") * unit.metersPerUnit(),
                 parseDouble(parts[2], label + " vector y") * unit.metersPerUnit(),
                 parseDouble(parts[3], label + " vector z") * unit.metersPerUnit());
-        return new AxisLine(count, signedCount > 0 ? 1 : -1, vector);
+        return new AxisLine(count, vector);
     }
 
     private static Vec3 parseVector(String[] tokens, int offset,
@@ -357,12 +353,10 @@ public final class GaussianCubeElectronDensitySource {
 
     private static final class AxisLine {
         private final int count;
-        private final int unitSign;
         private final Vec3 vector;
 
-        private AxisLine(int count, int unitSign, Vec3 vector) {
+        private AxisLine(int count, Vec3 vector) {
             this.count = count;
-            this.unitSign = unitSign;
             this.vector = vector;
         }
     }
