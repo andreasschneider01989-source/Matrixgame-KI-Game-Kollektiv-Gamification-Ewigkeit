@@ -255,7 +255,7 @@ public final class GravityLab51SelfTest {
         double dt = 1e-4;
         int steps = 24;
         long treeEvaluations = 0L;
-        double theta = 0.25;
+        double theta = 0.75;
         for (int step = 0; step < steps; step++) {
             directState = GravityEngine.step(directState, gravity, dt);
             BarnesHutGravityEngine.StepResult result =
