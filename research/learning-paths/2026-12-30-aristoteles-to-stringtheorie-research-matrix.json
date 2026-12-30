@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "captured_at": "2026-12-30T04:42:00+01:00",
+  "captured_at": "2026-12-30T06:00:00+01:00",
   "scope": {
     "playlist_url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
     "video_count": 143,
-    "transcripts_retrieved": 35,
-    "not_retrieved": 108,
+    "transcripts_retrieved": 39,
+    "not_retrieved": 104,
     "episodes_analyzed": [
       4,
       6,
@@ -34,7 +34,11 @@
       31,
       32,
       33,
-      34
+      34,
+      35,
+      36,
+      37,
+      38
     ],
     "status": "partial_research_snapshot"
   },
@@ -1411,6 +1415,210 @@
         "https://plato.stanford.edu/entries/qm-decoherence/"
       ],
       "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 35,
+      "video": "https://www.youtube.com/watch?v=-eHY2yX2gX4",
+      "title": "Quantenradierer: zeitliche Verschränkung und bedingte Interferenz",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "YouTube transcript capability; German auto-generated ASR with timed cues",
+        "chars": 14660,
+        "segment_count": 493,
+        "cue_timestamps": true
+      },
+      "source_claims": [
+        "Ein verschränktes Photonenpaar verbindet einen am Schirm registrierten Signalphoton-Datensatz mit einem Partner, dessen Messanordnung Wegunterscheidbarkeit markieren oder aufheben kann.",
+        "Koinzidenzsortierung nach Idler-Detektoren zeigt unterschiedliche konditionierte Teilmuster; die unaufgeteilten Signal-Einzelereignisse zeigen dadurch keine rückwirkend erzeugte Interferenz.",
+        "Die verzögerte Markerwahl verändert die gemeinsame Korrelation und die nachträgliche Klassifikation der Datensätze, nicht das bereits registrierte Signalereignis.",
+        "Quantenradierer liefern weder Rückwärtskommunikation noch überlichtschnelle Signale."
+      ],
+      "model_equations": [
+        "P(signal singles)=sum over idler-conditioned subensembles; marginal is independent of later idler basis choice",
+        "Conditional_interference: P(signal|idler=D1) and P(signal|idler=D2) may show complementary fringes"
+      ],
+      "assumptions": [
+        "Signal und Idler müssen als gemeinsames verschränktes System betrachtet werden.",
+        "Koinzidenzfenster, Detektorzuordnung und Auswertungsregel sind Teil des Messprotokolls.",
+        "Eine konditionierte Teilverteilung ist nicht mit der marginalen Signalverteilung gleichzusetzen.",
+        "Keine Interpretation darf aus dem Experiment Rückwärtskausalität oder Bewusstseinseinfluss ableiten."
+      ],
+      "game": {
+        "id": "QUANTUM_ERASER_DATA_SORTING_LAB",
+        "goal": "Unveränderliche Ereignisdaten nach dokumentierten Detektor- und Koinzidenzregeln sortieren und marginale von konditionierten Statistiken unterscheiden.",
+        "controls": [
+          "raw_event_log",
+          "coincidence_window",
+          "idler_detector_group",
+          "which_path_flag",
+          "histogram_bins"
+        ],
+        "tests": [
+          "Originalereignisse bleiben unverändert und auditierbar",
+          "konditionierte Gruppen werden aus expliziten Selektionsregeln reproduziert",
+          "komplementäre Interferenzmuster ergeben in der Summe die marginale Verteilung",
+          "keine rückwirkende Änderung oder signaling-Behauptung"
+        ],
+        "status": "BACKLOG/DESIGN",
+        "implementation_guardrail": "Datakompetenz-/Lernquest, kein quantenphysikalischer Simulator; kein Bewusstseinsmodell und keine neue Engine."
+      },
+      "independent_sources": [
+        "https://doi.org/10.1103/PhysRevLett.84.1",
+        "https://qm.qft.org/experiments/quantum-eraser-experiments"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 36,
+      "video": "https://www.youtube.com/watch?v=Waqks6Glkyg",
+      "title": "Quantenelektrodynamik und Feynmans Amplitudenbild",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "YouTube transcript capability; German auto-generated ASR with timed cues",
+        "chars": 34077,
+        "segment_count": 1065,
+        "cue_timestamps": true
+      },
+      "source_claims": [
+        "QED ist die relativistische Quantenfeldtheorie der elektromagnetischen Wechselwirkung geladener Materie mit dem elektromagnetischen Feld.",
+        "Komplexe Wahrscheinlichkeitsamplituden werden für alternative Prozesse addiert; erst anschließend wird der Betrag zum Quadrat gebildet.",
+        "Feynman-Diagramme dienen als graphische Buchführung für Beiträge einer Störungsentwicklung und sind keine wörtlichen Teilchenfotografien.",
+        "Feynman, Schwinger und Tomonaga erhielten 1965 gemeinsam den Nobelpreis für ihre grundlegenden Arbeiten zur QED."
+      ],
+      "model_equations": [
+        "A_total=sum_i A_i for alternative quantum amplitudes",
+        "P(outcome)=|A_total|^2",
+        "QED perturbative expansion is organized in powers of the electromagnetic coupling"
+      ],
+      "assumptions": [
+        "Pfeildarstellung ist eine Visualisierung komplexer Phase und Amplitude.",
+        "Addition von Amplituden ist von Addition klassischer Wahrscheinlichkeiten zu unterscheiden.",
+        "Feynman-Diagramme benötigen die jeweils gültigen Feynman-Regeln und sind keine realen Flugbahnen.",
+        "QED ist eine etablierte Theorie; hier werden keine Rechenregeln implementiert."
+      ],
+      "game": {
+        "id": "QED_AMPLITUDE_BOOKKEEPING_LAB",
+        "goal": "Komplexe Amplituden einfacher Alternativen als Pfeile darstellen, addieren und danach die Betragsquadrate vergleichen.",
+        "controls": [
+          "amplitude_magnitude",
+          "relative_phase",
+          "alternative_processes",
+          "normalization"
+        ],
+        "tests": [
+          "Phasenabhängigkeit konstruktiver und destruktiver Interferenz wird sichtbar",
+          "Addition geschieht vor dem Betragsquadrat",
+          "klassische Alternativwahrscheinlichkeit wird nicht fälschlich als Amplitudensumme behandelt"
+        ],
+        "status": "BACKLOG/DESIGN",
+        "implementation_guardrail": "Mathematische Lernübung; das scalar LUMINI Formula IR 0.1.0 unterstützt noch keine komplexen Zahlen oder QED-Runtime."
+      },
+      "independent_sources": [
+        "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html",
+        "https://www.nationalacademies.org/read/25613/chapter/8"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 37,
+      "video": "https://www.youtube.com/watch?v=-YjAT8BlwZU",
+      "title": "QED: Fliegen Photonen geradeaus?",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "YouTube transcript capability; German auto-generated ASR with timed cues",
+        "chars": 17714,
+        "segment_count": 568,
+        "cue_timestamps": true
+      },
+      "source_claims": [
+        "Die scheinbar geradlinige Lichtausbreitung kann im Amplitudenbild als stationäre-Phase-Verstärkung der Beiträge nahe klassischer Wege verstanden werden.",
+        "Stark phasenverschiedene Alternativwege interferieren weitgehend destruktiv; Beiträge nahe einer stationären Wirkung können konstruktiv beitragen.",
+        "Linsen, Spiegel und Beugungsstrukturen verändern optische Laufzeiten und Phasen und beeinflussen dadurch die resultierende Intensitätsverteilung.",
+        "Die Pfadmetapher bedeutet nicht, dass ein Photon als kleine klassische Kugel alle Wege real abfliegt oder einen schnellsten Weg vorab kennt."
+      ],
+      "model_equations": [
+        "A(x_f,x_i)=sum_paths A[path] exp(i*S[path]/hbar)",
+        "Semiclassical stationary phase: delta S=0"
+      ],
+      "assumptions": [
+        "Die Pfeilsumme ist eine Modellrepräsentation quantenmechanischer Amplituden.",
+        "Optische Weglängen und Phasen hängen von Medium, Frequenz und Geometrie ab.",
+        "Stationär ist präziser als global minimal."
+      ],
+      "game": {
+        "id": "OPTICS_STATIONARY_PHASE_LAB",
+        "goal": "Mit einem diskreten didaktischen Phasenmodell zeigen, wie nahe stationären optischen Wegen Beiträge verstärken und andere sich aufheben.",
+        "controls": [
+          "path_time",
+          "relative_phase",
+          "medium_refractive_index",
+          "detector_position"
+        ],
+        "tests": [
+          "nahezu gleiche Phasen verstärken sich",
+          "stark variierende Phasen löschen sich teilweise aus",
+          "Linsen-/Spiegelgeometrie ändert die resultierende Phase"
+        ],
+        "status": "BACKLOG/DESIGN",
+        "implementation_guardrail": "Didaktisches Diskretmodell nur nach Freigabe einer komplexen Zahlenrepräsentation; kein Ersatz für Optik- oder QED-Solver."
+      },
+      "independent_sources": [
+        "https://www.ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec04.pdf",
+        "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 38,
+      "video": "https://www.youtube.com/watch?v=j-eUhdfyPoU",
+      "title": "Pfadintegralformalismus und Doppelspalt",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "YouTube transcript capability; German auto-generated ASR with timed cues",
+        "chars": 27564,
+        "segment_count": 867,
+        "cue_timestamps": true
+      },
+      "source_claims": [
+        "Der Pfadintegralformalismus bildet eine Übergangsamplitude als Summe über mögliche Pfade, wobei jeder Pfad die Phase exp(i*S/hbar) beiträgt.",
+        "Die Wirkung ist das Zeitintegral der Lagrangefunktion; der Quotient S/hbar ist dimensionslos.",
+        "Im geeigneten klassischen Grenzfall löschen sich Beiträge mit stark variierenden Phasen weitgehend aus; stationäre Wirkungsbeiträge bleiben dominant.",
+        "Klassische Bewegung folgt aus stationärer Wirkung, nicht zwingend aus einem globalen Minimum.",
+        "In der Quantenfeldtheorie wird die Summe über Teilchenpfade zu einer funktionalen Integration über Feldkonfigurationen verallgemeinert."
+      ],
+      "model_equations": [
+        "K(x_f,t_f;x_i,t_i)=integral D[x(t)] exp(i*S[x]/hbar)",
+        "S[x]=integral L(x,xdot,t) dt",
+        "Stationary_action: delta S=0"
+      ],
+      "assumptions": [
+        "Die Formel ist schematisch; Normierung, Randbedingungen und Integrationsmaß gehören zur vollständigen Definition.",
+        "Die populäre Gleichsetzung von Pfadintegral und klassischem Teilchen, das alle Routen abfliegt, ist unzulässig.",
+        "Stationäre Punkte können Minima, Maxima oder Sattelpunkte sein.",
+        "Virtuelle interne Beiträge verletzen nicht die Vierimpulserhaltung; an jedem Wechselwirkungsknoten gilt die zugehörige Delta-Bedingung."
+      ],
+      "game": {
+        "id": "PATH_INTEGRAL_PHASE_CANCELLATION_LAB",
+        "goal": "Ein eindimensionales Toy-Modell komplexer Phasen summieren und die stationäre-Phase-Näherung nachvollziehen.",
+        "controls": [
+          "discrete_path_samples",
+          "action_profile",
+          "hbar_scale",
+          "boundary_conditions"
+        ],
+        "tests": [
+          "stark schwankende Phasen heben sich im Summenbild auf",
+          "nahe stationärer Wirkung bleibt ein kohärenter Gesamtbeitrag",
+          "dimensionslose Phase und Einheiten der Wirkung sind dokumentiert"
+        ],
+        "status": "BACKLOG/DESIGN",
+        "implementation_guardrail": "Nur mathematischer Prototyp nach Erweiterung der IR-Fähigkeiten; keine bestehende Quanten- oder QED-Runtime."
+      },
+      "independent_sources": [
+        "https://www.ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec04.pdf",
+        "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
     }
   ],
   "tokens": [
@@ -2343,6 +2551,126 @@
         "Physics A-Z",
         "Learning Quest"
       ]
+    },
+    {
+      "token_id": "CONDITIONAL_INTERFERENCE",
+      "definition": "Interferenzmuster können in durch verschränkte Partner-Messungen konditionierten Teilmengen auftreten, während die marginale Signalverteilung interferenzfrei bleibt.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "WHICH_PATH_MARKING",
+      "definition": "Wegunterscheidbarkeit entsteht durch physikalische Korrelation mit einem Marker oder Messapparat.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "COMPLEX_PROBABILITY_AMPLITUDE",
+      "definition": "Quantenalternativen werden als komplexe Amplituden kombiniert; das Betragsquadrat liefert die Ergebniswahrscheinlichkeit.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "AMPLITUDE_PHASE",
+      "definition": "Relative komplexe Phasen bestimmen konstruktive und destruktive Interferenz von Amplituden.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "QED_INTERACTION",
+      "definition": "Quantenelektrodynamik beschreibt elektromagnetische Wechselwirkungen als relativistische Quantenfeldtheorie.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "FEYNMAN_DIAGRAM_BOOKKEEPING",
+      "definition": "Feynman-Diagramme repräsentieren Terme in einer Störungsentwicklung und kodieren keine wörtlichen Teilchenbilder.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "PATH_INTEGRAL",
+      "definition": "Übergangsamplituden werden funktional über mögliche Pfade mit phasenabhängigem Wirkungsgewicht integriert.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "ACTION_PHASE",
+      "definition": "Die Phase eines Pfadbeitrags wird durch die Wirkung dividiert durch hbar bestimmt; beide Größen haben die Dimension einer Wirkung.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "STATIONARY_ACTION",
+      "definition": "Klassische Trajektorien entsprechen stationären Punkten der Wirkung; das muss kein globales Minimum sein.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "STATIONARY_PHASE_LIMIT",
+      "definition": "Im geeigneten Semiklassik-Grenzfall heben sich stark phasenvariierende Beiträge weitgehend auf.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "VIRTUAL_OFF_SHELL",
+      "definition": "Virtuelle interne Linien können off-shell sein; Vierimpuls wird trotzdem an jedem Wechselwirkungsknoten erhalten.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "DATA_PROVENANCE_FILTER",
+      "definition": "Konditionierte Datenansichten müssen auf unveränderte Rohereignisse und reproduzierbare Filterregeln zurückführbar sein.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Knowledge Forge",
+        "Learning Quest"
+      ]
     }
   ],
   "cross_domain_bridges": [
@@ -2531,6 +2859,36 @@
       "to": "quantum_interpretations",
       "relation": "CONTEXT_FOR",
       "note": "Compare interpretations via additional postulates and empirical predictions, preserving common formal core."
+    },
+    {
+      "from": "quantum_eraser",
+      "to": "event_journal_provenance",
+      "relation": "ANALOGY_ONLY",
+      "note": "Messereignisse, Koinzidenzfenster, Selektionsregeln und abgeleitete Teilmengen müssen getrennt dokumentiert werden; Datenanalyse ist keine Rückwirkung auf Rohdaten."
+    },
+    {
+      "from": "complex_amplitude",
+      "to": "complex_number_representation",
+      "relation": "EXTENDS",
+      "note": "Amplituden erfordern komplexe Zahlen mit Betrag und Phase; das bestehende skalare Formula IR unterstützt das noch nicht."
+    },
+    {
+      "from": "stationary_phase",
+      "to": "classical_stationary_action",
+      "relation": "EXPLAINS",
+      "note": "Im geeigneten Semiklassik-Grenzfall liefern stationäre Wirkungsbeiträge die klassische Näherung."
+    },
+    {
+      "from": "qed_feynman_diagrams",
+      "to": "formal_methods_bridge",
+      "relation": "CONTEXT_FOR",
+      "note": "Vertexregeln, Vierimpulserhaltung und off-shell-Propagatoren sind getrennte, testbare Rechenbedingungen."
+    },
+    {
+      "from": "path_integral",
+      "to": "quantum_field_theory",
+      "relation": "GENERALIZES_TO",
+      "note": "Von Pfaden einzelner Freiheitsgrade zu funktionalen Integralen über Feldkonfigurationen; keine Runtime-Implementierung behauptet."
     }
   ],
   "common_learning_loop": [
