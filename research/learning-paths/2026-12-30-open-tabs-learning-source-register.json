@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_date": "2026-12-30",
-  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen.",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit.",
   "sources": [
     {
       "id": "yt.vazs.001",
@@ -482,6 +482,94 @@
       "status": "REFERENCE_PAGE_READ",
       "lang": "en",
       "method": "Research text; Einstein tensor and metric definitions, energy-momentum source"
+    },
+    {
+      "id": "yt.vazs.019",
+      "url": "https://www.youtube.com/watch?v=f21-L_7m0NU",
+      "title": "Gravitationszeitdilatation und Schwarzschildradius",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 18,641 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.020",
+      "url": "https://www.youtube.com/watch?v=YIZlzt5MPqw",
+      "title": "Schwarzschild-Metrik und Schwarze Löcher",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 14,699 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.021",
+      "url": "https://www.youtube.com/watch?v=2P3Q9jeT0cU",
+      "title": "Shapiro-Effekt und Pound-Rebka-Experiment",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 11,259 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.022",
+      "url": "https://www.youtube.com/watch?v=PjxB4LmFDI8",
+      "title": "Prinzip der maximalen Eigenzeit",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 14,726 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.cambridge.schwarzschild",
+      "url": "https://www.cambridge.org/core/books/abs/general-relativity/schwarzschild-geometry/C5F090E735A1212B23FEC109D69FA867",
+      "title": "Cambridge University Press — Schwarzschild Geometry",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Academic textbook chapter abstract; Schwarzschild exterior solution and spherical symmetry"
+    },
+    {
+      "id": "ref.cambridge.infall",
+      "url": "https://www.damtp.cam.ac.uk/user/us248/Lectures/Notes/shortgrII.pdf",
+      "title": "University of Cambridge — Infalling observers in Schwarzschild spacetime",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Lecture note; finite infaller proper time versus divergent Schwarzschild coordinate time"
+    },
+    {
+      "id": "ref.stanford.redshift",
+      "url": "https://einstein.stanford.edu/SPACETIME/spacetime3.html",
+      "title": "Stanford Gravity Probe B — Gravitational Redshift",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Educational reference; Pound-Rebka and gravitational redshift"
+    },
+    {
+      "id": "ref.harvard.poundrebka",
+      "url": "https://www.physics.harvard.edu/sites/g/files/omnuum6476/files/physics/files/2021-pound-rebka.pdf",
+      "title": "Harvard Physics — Historical Focus: The Pound–Rebka Experiment",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Historical and experimental source; resonant gamma-ray frequency shift"
+    },
+    {
+      "id": "ref.aps.shapiro",
+      "url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.141.1219",
+      "title": "Physical Review — Testing General Relativity with Radar",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Original 1966 Shapiro-delay paper abstract; radar echo times"
+    },
+    {
+      "id": "ref.mit.geodesics",
+      "url": "https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/pages/lecture-summaries/",
+      "title": "MIT OpenCourseWare — General Relativity Lecture Summaries",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Course overview; free fall, geodesics and extremal proper time"
+    },
+    {
+      "id": "ref.cambridge.propertime",
+      "url": "https://davidtong.org/teaching/general-relativity/grhtml/S1",
+      "title": "David Tong / University of Cambridge — Proper Time and Geodesics",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Lecture notes; proper-time functional and extremal geodesics"
     }
   ],
   "access_boundaries": [
