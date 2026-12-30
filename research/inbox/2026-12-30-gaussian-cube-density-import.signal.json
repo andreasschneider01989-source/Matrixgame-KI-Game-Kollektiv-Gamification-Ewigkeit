@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-016",
+  "captured_at": "2026-12-30T10:52:00+01:00",
+  "source": {
+    "kind": "implemented_volumetric_importer_with_format_references",
+    "url": "https://gaussian.com/cubegen/",
+    "title": "Scalar Gaussian CUBE total-electron-density import bridge",
+    "creator_or_publisher": "Matrixgame Gravity Lab; Gaussian; OVITO",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "implemented_and_CI_verified_on_synthetic_fixtures",
+    "language": "en"
+  },
+  "topic": {
+    "primary": "explicit-unit Gaussian CUBE scalar electron-density import to spatial electron-mass sources",
+    "domain": "computational_chemistry_data_ingestion_and_newtonian_multipoles",
+    "tags": [
+      "Gaussian CUBE",
+      "total electron density",
+      "volumetric data",
+      "explicit units",
+      "Bohr",
+      "Angstrom",
+      "non-orthogonal grid",
+      "trapezoid quadrature",
+      "integrated electron count",
+      "mass source",
+      "evidence provenance",
+      "MODEL",
+      "FACT"
+    ]
+  },
+  "digest": {
+    "short_summary": "Implemented GaussianCubeElectronDensitySource.java, a restricted scalar CUBE total-electron-density importer. It requires explicit length and density units, reads grid dimensions, origin, three potentially non-orthogonal axis vectors, atom metadata and one scalar density channel. It uses absolute axis counts for dimensions, deliberately does not infer units from sign conventions, computes cell volume with the scalar triple product, and integrates grid samples with tensor-product trapezoid weights in z-fastest order. Each integrated contribution becomes a source MassPoint with mass m_e times local electron count. It reports integrated electron count, mass, centre of mass, second moments, density range and clamped tiny-negative value count. It limits grid size to 2,000,000 points and protects point-count multiplication against overflow. Synthetic tests passed for a one-electron Bohr grid, a non-orthogonal Angstrom grid with mixed axis-count signs, corner ordering, unit conversion and rejection of unsupported or malformed files. The Gravity Lab suite reports 7,202 passed checks.",
+    "why_it_matters": "The project now has a generic volumetric electron-density intake path rather than relying only on analytic hydrogenic references. Real multi-electron quantum-chemistry calculations can eventually supply a density grid, which the same mass-module, moment and Newtonian multipole tools can inspect. Explicit unit requirements and electron-count checks make input errors more visible.",
+    "limitations": [
+      "This is a restricted CUBE subset for one scalar total-electron-density channel; multi-orbital datasets, NVAL > 1, difference densities, orbital wavefunctions, gradients and electrostatic potentials are not accepted.",
+      "Length and density units are explicit arguments; the importer does not infer them from comments or from sign conventions of axis counts.",
+      "Tensor-product trapezoid integration is the chosen declared quadrature rule for grid-point samples; actual file producers and downstream workflows may use different conventions and require source-specific validation.",
+      "Only synthetic parser fixtures have been tested. No external real molecular or atomic CUBE file has yet been imported.",
+      "No neutral-iron multi-electron density calculation, nuclear mass integration, or experimentally benchmarked atom-scale gravity prediction has been implemented.",
+      "Successfully parsing a grid does not certify the physical quality of its generating quantum-chemistry method, basis, geometry, charge or spin state.",
+      "The mass source m_e rho_e is a semi-classical expectation-density input to a separate Newtonian field calculation, not a theory of orbital formation."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "A CUBE scalar density subset is imported with explicit length and density units, atom metadata, non-orthogonal axis support, scalar triple-product cell volume, z-fastest grid ordering, trapezoid-weighted electron-count integration, and electron-mass source creation.",
+      "status": "IMPLEMENTED_AND_CI_PASSED",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GaussianCubeElectronDensitySource.java",
+        "https://gaussian.com/cubegen/",
+        "https://www.ovito.org/docs/current/reference/file_formats/input/gaussian_cube.html"
+      ],
+      "notes": "CUBE format varies between producers. The importer's explicit subset and unit arguments are intentional. It rejects ambiguous unsupported cases rather than guessing."
+    },
+    {
+      "claim": "A synthetic 2x2x2 Bohr density grid integrates to one electron, creates eight source points with total mass equal to the electron mass, and reports the expected centre of mass and second moment.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127319",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "A constant 1 electron/Bohr^3 field over a single 1 Bohr^3 cell gives the exact integral under tensor-product trapezoid weights."
+    },
+    {
+      "claim": "A synthetic sheared Angstrom grid with mixed negative and positive axis-count signs integrates to one electron and retains the expected determinant cell volume and centre of mass when explicit Angstrom units are supplied.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127319",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "The test exercises mixed axis-count sign conventions while length units remain explicit; it does not rely on sign inference."
+    },
+    {
+      "claim": "Unsupported negative-atom-count / multi-orbital data, NVAL>1, signed difference density, extra scalar values and truncated scalar values are rejected.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127319",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "The implementation is intentionally a scalar total-electron-density importer; rejection avoids silently treating unsupported data as electron number density."
+    }
+  ],
+  "links": [
+    {
+      "relation": "IMPLEMENTATION_SOURCE",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GaussianCubeElectronDensitySource.java",
+      "reason": "Explicit-unit total-electron-density CUBE adapter and mass-source conversion."
+    },
+    {
+      "relation": "VALIDATION_AUDIT",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md#10.14",
+      "reason": "Records format scope, explicit unit policy, quadrature rule, synthetic tests and limitations."
+    },
+    {
+      "relation": "CROSS_DOMAIN_RESEARCH_DESIGN",
+      "target_ref": "research/physics/2026-12-30-mass-symmetry-cross-domain-bridge.md#9",
+      "reason": "Documents route from external quantum electron-density grid to modular mass sources and Newtonian multipole analysis."
+    },
+    {
+      "relation": "CI_RUN",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127319",
+      "reason": "Dedicated Java 11 Gravity Lab workflow with synthetic Bohr, sheared Angstrom, mixed-axis, ordering and malformed-input cases; 7,202 checks passed."
+    }
+  ],
+  "routing": {
+    "route": "GRAVITY_LAB_PHYSICS_INPUTS",
+    "reason": "Provide a reusable and explicitly unit-labelled path for validated external electron-density grids to enter the mass-ledger, moment and multipole pipeline.",
+    "target_quest": "Gravity Lab — measured density import, recursive module reduction and external multipole validation",
+    "status": "SCALAR_CUBE_IMPORT_IMPLEMENTED_AND_CI_PASSED; REAL_MULTI_ELECTRON_DATA_AND_GRID_CONVERGENCE_OPEN"
+  }
+}

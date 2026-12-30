@@ -38,10 +38,16 @@ jobs:
           mkdir -p build
           javac --release 21 -encoding UTF-8 -d build MatrixgameInfinityCanvas.java ResearchWorkspace.java
           java -cp build ordner1.MatrixgameInfinityCanvas --selftest
-      - name: Test Infinity Canvas 0.5.0
+      - name: Test Infinity Canvas 0.5.0 and Adaptive Gravity Lab
         working-directory: matrixgame-core/infinity-canvas/0.5.0
         run: |
           mkdir -p build
-          javac --release 21 -encoding UTF-8 -d build MatrixgameInfinityCanvas.java ResearchWorkspace.java CosmicReferenceFrameModel.java
-          java -cp build ordner1.MatrixgameInfinityCanvas --selftest
+          javac --release 21 -encoding UTF-8 -d build \
+            MatrixgameInfinityCanvas.java ResearchWorkspace.java CosmicReferenceFrameModel.java \
+            GravityLab3DApp.java src/de/matrixgame/gravity/*.java \
+            src/test/de/matrixgame/gravity/GravityLab51SelfTest.java
+          java -cp build de.matrixgame.gravity.GravityLab51SelfTest
+          java -cp build de.matrixgame.gravity.GravityLab51GeometryAudit
+          java -cp build de.matrixgame.gravity.GravityLab51ParameterSweep build/gravity-51-parameter-sweep.csv
+          java -Djava.awt.headless=true -cp build ordner1.MatrixgameInfinityCanvas --selftest
           java -cp build ordner1.CosmicReferenceFrameModel

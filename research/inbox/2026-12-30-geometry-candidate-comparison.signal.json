@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-018",
+  "captured_at": "2026-12-30T11:00:00+01:00",
+  "source": {
+    "kind": "reproducible_code_experiment_and_ci",
+    "url": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424",
+    "title": "Common-objective equal-mass 3D geometry candidate audit",
+    "creator_or_publisher": "Matrixgame Gravity Lab",
+    "published_at": "2026-12-30",
+    "access_status": "public",
+    "content_status": "CI_verified",
+    "language": "en"
+  },
+  "topic": {
+    "primary": "scale-dependent exterior Newtonian field accuracy of 6, 8, 12, 27 and 51 point geometries",
+    "domain": "computational_physics_and_geometric_model_validation",
+    "tags": [
+      "3D symmetry",
+      "equal-mass point sets",
+      "Newtonian gravity",
+      "monopole residual",
+      "second moments",
+      "fourth moments",
+      "icosahedral symmetry",
+      "51-point geometry",
+      "orientation sweep",
+      "scale dependence",
+      "MODEL"
+    ]
+  },
+  "digest": {
+    "short_summary": "Added a deterministic comparison of five equal-mass point geometries. All point sets use the same total mass, unit outer support radius and centre-of-mass origin. Each is evaluated against the same-centre total-mass monopole at r/R = 1.5, 2, 3 and 5, with 256 Fibonacci-sphere directions and six rigid orientations per radius. The 51-point geometry gives the lowest RMS exterior-field error at r/R = 1.5, 2 and 3; the 12-point icosahedral shell gives the lowest RMS error at r/R = 5. Java 11 CI passes 7,293 Gravity Lab checks.",
+    "why_it_matters": "The comparison supplies a common quantitative objective for the proposed 6/8/12/27/51 modular geometry families. It shows that second-moment isotropy alone does not determine higher-moment anisotropy or exterior-field accuracy, and that the preferred point set depends on the observation scale. This helps avoid declaring a universal optimum based on symmetry or visual appearance alone.",
+    "limitations": [
+      "The comparison uses idealized equal point masses, not experimentally measured atomic, nuclear or material densities.",
+      "Each candidate is compared with a monopole field outside its unit support radius, not with exact continuum fields inside the support.",
+      "The probe set uses six deterministic orientations and 256 Fibonacci directions per orientation; it is a finite orientation/direction sample, not a proof over all rotations.",
+      "Only one normalization convention (equal outer support radius and equal total mass) is used; other objectives such as equal volume, equal second moment, matched multipole count or matched computational cost may produce different rankings.",
+      "Second-moment isotropy does not imply full rotational invariance at fourth and higher orders.",
+      "The 12-point icosahedron is isotropic through fourth moments but has nonzero sixth-order anisotropy.",
+      "This does not validate any proposed proton/electron substructure, neutral iron geometry, atomic orbital mechanism, material fractal law or cosmological fractal model.",
+      "A converged and independently sourced multi-electron density remains necessary before a real atomic-density compression comparison."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Five candidate point sets (6 axes, 8 cube corners, 12 icosahedral vertices, 27 grid points and 51 grid-plus-shell points) were evaluated with equal total mass and equal unit support radius.",
+      "status": "IMPLEMENTED_AND_CI_TESTED",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityGeometryCandidateAudit.java",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424"
+      ],
+      "notes": "Direct point-source fields are compared with the same-centre monopole, across four radii, 256 Fibonacci directions and six fixed orientations."
+    },
+    {
+      "claim": "The 51-point geometry RMS field errors are 3.2649434%, 0.69804476%, 0.1150861% and 0.014247136% at r/R = 1.5, 2, 3 and 5 respectively.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424",
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityGeometryCandidateAudit.java"
+      ],
+      "notes": "RMS relative vector-field error is computed across 1,536 samples per radius and candidate, relative to the equal-mass monopole field."
+    },
+    {
+      "claim": "At r/R = 5, the 12-point icosahedral candidate RMS field error is 0.011231862%, smaller than the 51-point candidate's 0.014247136%. At r/R = 2, the 51-point error is 0.69804476%, compared with 2.7451338% for the icosahedral candidate.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "This documents scale dependence in the tested sample. It does not establish a universal ordering over all orientations, distributions or physical systems."
+    },
+    {
+      "claim": "The normalized second-moment isotropy residual is below 1.4e-16 for every candidate in this equal-weight construction; fourth-moment ratios are infinity/undefined for 6 axes, 1 for 8 corners, 3 for 12 icosahedral vertices, 1.5 for the 27 grid and 3.5 for the 51-point set.",
+      "status": "MATHEMATICALLY_VERIFIED_BY_CODE_AND_CI",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityGeometryCandidateAudit.java",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424"
+      ],
+      "notes": "All have COM residuals below 3.3e-17 in the test. The 6-axis ratio is undefined because its mixed fourth moment is zero."
+    },
+    {
+      "claim": "The dedicated Gravity Lab CI and repository-wide Matrixgame CI both passed; the Gravity Lab suite reported 7,293 passing checks.",
+      "status": "CI_PASSED",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721375"
+      ],
+      "notes": "Java 11 compilation passed. The wider workflow also passed the 53/53 Infinity Canvas 0.5.0 tests and Cosmic Reference Frame checks."
+    }
+  ],
+  "links": [
+    {
+      "relation": "IMPLEMENTATION",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/GravityGeometryCandidateAudit.java",
+      "reason": "Common normalization, point-source field sampling, moment diagnostics and per-candidate output."
+    },
+    {
+      "relation": "TESTS",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java",
+      "reason": "Deterministic assertions for candidate identities, isotropy, moment ratios, finite field errors and scale-dependent ordering."
+    },
+    {
+      "relation": "PRECISION_AUDIT",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md#10.16",
+      "reason": "Full error table and normalization / sampling method."
+    },
+    {
+      "relation": "CROSS_DOMAIN_RESEARCH_DESIGN",
+      "target_ref": "research/physics/2026-12-30-mass-symmetry-cross-domain-bridge.md#11",
+      "reason": "Connects candidate comparison to the future converged multi-electron density experiment while keeping governing physics distinct."
+    },
+    {
+      "relation": "CI",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52734721424",
+      "reason": "Dedicated Java 11 Gravity Lab workflow with 7,293 passing checks; repository-wide run #52734721375 also passed."
+    }
+  ],
+  "routing": {
+    "route": "VALIDATION_BACKLOG",
+    "reason": "The geometric model now has a common numerical objective across five candidate point sets. Next, apply an equivalent compression comparison to an independently validated, converged, provenance-labelled multi-electron density; add rotated density multipole comparisons and additional objective normalizations. Keep atomic orbital generation in the appropriate quantum model and use Newtonian gravity only for the separately labelled mass-source field calculation.",
+    "target_quest": "Gravity Lab — measured density to modular mass representation",
+    "status": "FIVE_GEOMETRY_CANDIDATES_CI_PASSED; REAL_MULTI_ELECTRON_DENSITY_VALIDATION_OPEN"
+  }
+}

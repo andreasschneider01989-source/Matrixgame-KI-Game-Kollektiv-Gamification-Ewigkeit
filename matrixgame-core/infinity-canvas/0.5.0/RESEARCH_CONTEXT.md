@@ -58,3 +58,19 @@ The CI workflow compiles and runs the existing 0.4.9 tests and the 0.5.0 tests i
 - Self-tests 52 and 53 cover normalized finite input, release/rejection and movement through the simulation integrator.
 - This is a Java Swing-specific control layer. The future engine-neutral Input Action Map in issue #178 remains a separate reusable module and keeps its planned dependency on the browser causal Canvas integration in PR #177.
 - Local Windows/Eclipse visual acceptance remains pending; CI proves compilation and deterministic self-test behaviour only.
+
+
+### Adaptive Gravity Lab 0.2 — 51-core / six-satellite scenario
+
+A Java Swing 3D view is integrated as an additive research window in Infinity Canvas 0.5.0. The reusable Newtonian pair-force / velocity-Verlet engine and optional step-doubling controller are carried forward from the Gravity Lab workstream. A pair-timescale guard now considers both the dynamical time and relative-velocity crossing time before the error controller accepts a step.
+
+The initial MODEL scenario has one central 1836 m_e monopole plus six dynamic satellites in three orthogonal orbital planes. The 51 coordinates (27 inner grid points plus 24 signed permutations of (2,1,0)) are currently rendered as a geometric overlay; their gravity is represented by the central monopole. This is intentionally not a 51-independent-body core model and does not invent an internal binding law. The residual-split satellite preset matches the chosen CODATA mass ratio by construction only; an alternative 1 m_e/satellite preset is explicitly exploratory.
+
+GUI: GameFrame button “Adaptive Gravity Lab 3D” or RunGravityLab.bat. Direct views: XY, XZ, YZ. The projection is read-only. Status reports accepted/rejected steps, local error estimate, timestep range, energy drift, linear/angular momentum and minimum separation. A JSON WorldSnapshot export carries MODEL provenance.
+
+The equal-volume sphere for 51 cubic module volumes of edge a has radius a·cuberoot(153/(4π)) ≈ 2.301a. The 51 point-centre arrangement has zero centroid and second moment 58I in unit-cell coordinates; this is isotropy of the second moment, not proof of exact spherical symmetry. Adaptive variable-step Verlet is not automatically symplectic; convergence and conservation must be measured.
+
+Read GRAVITY_LAB_ADAPTIVE_0_2.md for equations, implementation boundary, tests, and next milestones.
+
+
+The Swing lab now exposes editable satellite mass, orbit radius, circular-speed multiplier and module edge. A pair of preset buttons set the residual-split or 1 m_e/satellite mass, while the numeric spinner permits arbitrary exploratory masses. The initial velocity remains the point-monopole circular-speed estimate times the chosen multiplier; it is not an exact equilibrium of the fully interacting seven-body system.

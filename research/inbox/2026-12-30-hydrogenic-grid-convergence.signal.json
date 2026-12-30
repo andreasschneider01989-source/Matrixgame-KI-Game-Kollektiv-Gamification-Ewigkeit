@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-017",
+  "captured_at": "2026-12-30T10:55:00+01:00",
+  "source": {
+    "kind": "implemented_numerical_validation_with_analytic_reference",
+    "url": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626",
+    "title": "Hydrogenic voxel resolution and finite-domain convergence audit",
+    "creator_or_publisher": "Matrixgame Gravity Lab",
+    "published_at": "2026-12-30",
+    "access_status": "public",
+    "content_status": "CI_verified",
+    "language": "en"
+  },
+  "topic": {
+    "primary": "separate voxel resolution convergence from finite-domain probability-tail convergence",
+    "domain": "numerical_integration_quantum_probability_density",
+    "tags": [
+      "grid convergence",
+      "finite domain",
+      "resolution",
+      "truncation error",
+      "second spatial moments",
+      "1s orbital",
+      "3d_z2 orbital",
+      "voxel integration",
+      "quantum input data",
+      "error budget",
+      "MODEL"
+    ]
+  },
+  "digest": {
+    "short_summary": "Added deterministic tests for hydrogenic orbital voxel grid convergence. For 1s at fixed half extent 12 a0, resolution 24^3 to 64^3 increased captured probability from 0.968825809 to 0.999242777 and reduced Mxx relative error vs the exact full-space value 1 a0^2 from 3.51199% to 0.0770519%. For 3d_z2 at fixed half extent 24 a0, discretization error measured against an n=64 grid within the same box decreased from moment distance 0.269241 at 16^3 to 0.00359520 at 40^3. A joint extent/resolution sweep with approximately fixed voxel spacing 2/3 a0 increased the half extent from 16 to 32 a0 (48^3 to 96^3), raising captured probability from 0.947455186 to 0.999969392 and improving moments from (26.948840935,56.954743528) to (29.993585932,65.978286948) a0^2, against analytic full-space values (30,66). Both dedicated Gravity Lab CI and repository-wide Matrixgame CI passed; the Gravity Lab suite reports 7,231 passed checks.",
+    "why_it_matters": "The tests establish a reusable numerical acceptance rule for volumetric density input. Resolution and physical domain extent are independent error controls. A finer grid within a fixed truncated box reduces quadrature error but cannot restore omitted probability tails; second moments are particularly sensitive because they weight remote density by r^2. The generic CUBE importer should therefore be validated with separate fixed-domain resolution sweeps and near-fixed-spacing domain-extension sweeps.",
+    "limitations": [
+      "The 3d_z2 fixed-box reference is the n=64 numerical grid within the same finite box, not the exact infinite-domain result.",
+      "The 3d_z2 extent sweep changes resolution and extent together while maintaining approximately constant voxel spacing; it is specific to this analytic hydrogenic test state.",
+      "These are analytic hydrogenic reference calculations, not an externally sourced neutral-iron multi-electron density.",
+      "Grid convergence of moments does not alone validate the upstream quantum-chemistry model or a physical atom-scale gravitational prediction."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "For hydrogenic 1s at fixed half extent 12 a0, the 24^3 to 64^3 voxel sweep reduced Mxx relative error from 3.51199% to 0.0770519%, with captured probability increasing from 0.968825809 to 0.999242777.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "Full-space analytic Mxx reference is 1 a0^2; box extent remains fixed at 12 a0."
+    },
+    {
+      "claim": "For hydrogenic 3d_z2 at fixed half extent 24 a0, the combined Mxx/Mzz moment distance to an n=64 reference within the same finite box falls from 0.269241 at n=16 to 0.00359520 at n=40.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "This isolates discretization error against a common fixed-domain reference; the finite-box tail remains."
+    },
+    {
+      "claim": "For hydrogenic 3d_z2 at approximately fixed voxel spacing 2/3 a0, extending the half width from 16 to 32 a0 (48^3 to 96^3) increases captured probability from 0.947455186 to 0.999969392 and moves Mxx/Mzz from (26.948840935,56.954743528) to (29.993585932,65.978286948) a0^2 against full-space values (30,66).",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "This couples box enlargement with resolution increase at approximately constant voxel spacing, demonstrating tail recovery."
+    }
+  ],
+  "links": [
+    {
+      "relation": "IMPLEMENTATION_AND_TEST",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java",
+      "reason": "Contains separate fixed-box resolution and expanding-box convergence tests."
+    },
+    {
+      "relation": "PRECISION_AUDIT",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md#10.15",
+      "reason": "Detailed convergence tables and physical interpretation."
+    },
+    {
+      "relation": "CI",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626",
+      "reason": "Dedicated Java 11 Gravity Lab validation with 7,231 passing checks; repository-wide Matrixgame run #52732245617 also passed."
+    }
+  ],
+  "routing": {
+    "route": "NUMERICAL_VALIDATION",
+    "reason": "Use the two-axis error protocol (resolution at fixed box; domain extent at near-fixed voxel spacing) for future measured electron-density imports and spatial-mass compression.",
+    "target_quest": "Gravity Lab — density input, grid convergence, multipole moments and modular 3D compression",
+    "status": "GRID_RESOLUTION_AND_DOMAIN_EXTENT_SWEEPS_CI_PASSED"
+  }
+}

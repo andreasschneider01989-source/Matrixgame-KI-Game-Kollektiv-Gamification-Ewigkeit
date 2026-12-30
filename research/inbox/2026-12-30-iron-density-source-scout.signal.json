@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-019",
+  "captured_at": "2026-12-30T11:10:00+01:00",
+  "source": {
+    "kind": "open_source_repository_and_primary_software_documentation",
+    "url": "https://github.com/theochem/AtomDB",
+    "title": "AtomDB neutral and charged atom density source route, with PySCF volumetric export and bulk-Fe alternatives",
+    "creator_or_publisher": "QC-Devs / AtomDB; PySCF; Questaal; FHI-aims",
+    "published_at": "2026-12-30 access inspection",
+    "access_status": "public_source_code_and_documentation",
+    "content_status": "source_route_verified_not_density_validated",
+    "language": "en"
+  },
+  "topic": {
+    "primary": "open-source provenance path to isolated neutral iron and bulk iron electron density",
+    "domain": "quantum_chemistry_data_provenance",
+    "tags": [
+      "iron",
+      "neutral atom",
+      "electron density",
+      "AtomDB",
+      "PySCF",
+      "UHF",
+      "aug-cc-pVDZ",
+      "multiplicity",
+      "Gaussian CUBE",
+      "spin density",
+      "bulk Fe",
+      "source scouting"
+    ]
+  },
+  "digest": {
+    "short_summary": "Inspected AtomDB's public repository and identified an isolated-atom UHF/aug-cc-pVDZ workflow that uses PySCF and computes total and orbital/spin density on an atom-centred grid, then spherical-averages it. AtomDB's multiplicity table contains neutral Fe with multiplicity 5. PySCF's official CUBE example can export a full 3D density from the SCF density matrix. A separate spin-polarized bulk-Fe source route is available in Questaal; FHI-aims documents total-density CUBE export.",
+    "why_it_matters": "The project now has a concrete route from a real quantum-chemistry density source into the existing CUBE importer. It clarifies that a spherical radial reference is not equivalent to a full anisotropic 3D density and prevents confusing an isolated Fe atom with bulk ferromagnetic iron.",
+    "limitations": [
+      "No AtomDB dataset archive or real Fe CUBE density has been downloaded, extracted, or validated in this task.",
+      "AtomDB's UHF dataset implementation spherical-averages density; it cannot alone preserve the oriented 3D angular density.",
+      "Neutral Fe multiplicity 5 is identified in AtomDB's multiplicity table as a reference state; converged ground-state and competing-spin solutions still require verification.",
+      "UHF/aug-cc-pVDZ is one approximation, not an exact many-electron solution; basis and method sensitivity should be tested.",
+      "Questaal Fe tutorial is a periodic bulk crystal model, not an isolated atom.",
+      "FHI-aims output manual documents CUBE export options, not a ready-made iron density.",
+      "CUBE grid density must be checked for unit convention, integrated electron count, grid spacing, domain extent and tail capture."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "AtomDB is a public open-source project for neutral and charged atomic species and exposes point-dependent electron density and orbital/spin contributions.",
+      "status": "VERIFIED_FROM_PROJECT_DESCRIPTION",
+      "evidence_refs": [
+        "https://github.com/theochem/AtomDB",
+        "https://pypi.org/project/qc-AtomDB/"
+      ],
+      "notes": "Project description and repository source tree were inspected."
+    },
+    {
+      "claim": "AtomDB's UHF/aug-cc-pVDZ dataset implementation uses PySCF UHF on an isolated atom, calculates total and spin/orbital densities, then spherical-averages the values onto a radial grid.",
+      "status": "VERIFIED_FROM_SOURCE_CODE",
+      "evidence_refs": [
+        "https://github.com/theochem/AtomDB/blob/master/atomdb/datasets/uhf_augccpvdz/run.py"
+      ],
+      "notes": "This makes it a radial reference; angular 3D information is not preserved by the stored spherical averages."
+    },
+    {
+      "claim": "AtomDB's multiplicity table lists multiplicity 5 for Fe at neutral charge.",
+      "status": "VERIFIED_FROM_SOURCE_TABLE",
+      "evidence_refs": [
+        "https://github.com/theochem/AtomDB/blob/master/atomdb/data/multiplicities_table.csv"
+      ],
+      "notes": "Used as an initial reference spin state to test, not as a substitute for confirming the converged atomic ground state."
+    },
+    {
+      "claim": "PySCF's official example exports a volumetric electron-density CUBE file from an SCF density matrix via cubegen.density.",
+      "status": "VERIFIED_FROM_OFFICIAL_EXAMPLE",
+      "evidence_refs": [
+        "https://github.com/pyscf/pyscf/blob/master/examples/tools/05-cubegen.py"
+      ],
+      "notes": "The published example demonstrates the method on water; applying it to Fe still requires a separate well-specified calculation."
+    },
+    {
+      "claim": "Questaal's tutorial provides a self-consistent spin-polarized periodic Fe calculation; FHI-aims documents total-density CUBE export.",
+      "status": "VERIFIED_FROM_SOFTWARE_DOCUMENTATION",
+      "evidence_refs": [
+        "https://www.questaal.org/tutorial/lmf/pdos/",
+        "https://fhi-aims.org/uploads/manual/Ch3/S56.html"
+      ],
+      "notes": "Questaal is a bulk-crystal path; FHI-aims docs describe output configuration. Neither proves a real Fe CUBE file has been produced."
+    }
+  ],
+  "links": [
+    {
+      "relation": "SOURCE_SCOUT_NOTE",
+      "target_ref": "research/physics/2026-12-30-iron-density-source-scout.md",
+      "reason": "Detailed data provenance and isolated-atom versus bulk-Fe routes."
+    },
+    {
+      "relation": "ATOMDB",
+      "target_ref": "https://github.com/theochem/AtomDB",
+      "reason": "Public atomic density library."
+    },
+    {
+      "relation": "PYSCF_CUBE",
+      "target_ref": "https://github.com/pyscf/pyscf/blob/master/examples/tools/05-cubegen.py",
+      "reason": "Official CUBE density export example."
+    },
+    {
+      "relation": "BULK_IRON",
+      "target_ref": "https://www.questaal.org/tutorial/lmf/pdos/",
+      "reason": "Self-consistent magnetic periodic Fe tutorial."
+    },
+    {
+      "relation": "CUBE_TOTAL_DENSITY",
+      "target_ref": "https://fhi-aims.org/uploads/manual/Ch3/S56.html",
+      "reason": "Total-density CUBE output documentation."
+    }
+  ],
+  "routing": {
+    "route": "DATA_INGESTION_BACKLOG",
+    "reason": "Use AtomDB as a radial baseline and PySCF CUBE output for a full 3D isolated-neutral-Fe density, with spin-state and basis/method checks. Keep bulk Fe in a separate experiment. Feed only validated scalar total-density grids to the existing CUBE importer.",
+    "target_quest": "Measured density to modular mass representation",
+    "status": "SOURCE_ROUTE_SCOUTED; REAL_FE_DENSITY_NOT_YET_IMPORTED"
+  }
+}
