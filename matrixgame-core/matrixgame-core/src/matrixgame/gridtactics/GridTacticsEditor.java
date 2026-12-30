@@ -689,24 +689,24 @@ public final class GridTacticsEditor extends JFrame {
                     selected = null;
                     consecutiveAiActions++;
                     traceCounter++;
-                    double nodesPerSecond = result.elapsedMillis() > 0
-                            ? result.nodesVisited() * 1000.0 / result.elapsedMillis() : 0.0;
-                    String stopReason = result.timedOut() ? "Zeitbudget erreicht"
-                            : result.completedDepth() >= depth ? "Tiefenlimit erreicht"
-                            : "Suche beendet";
+                    String stopReason = switch (result.stopReason(depth)) {
+                        case "TIME_BUDGET" -> "Zeitbudget erreicht";
+                        case "DEPTH_LIMIT" -> "Tiefenlimit erreicht";
+                        default -> "Suche beendet";
+                    };
                     searchInfo.setText(String.format(java.util.Locale.ROOT,
                             "<html><b>KI-Suchprotokoll · %s</b><br>"
                             + "Tiefe: %d / %d Aktivierungen · Stopp: %s<br>"
-                            + "Zeit: %d / %d ms · Wurzelzüge: %d<br>"
+                            + "Zeit: %.2f / %d ms · Wurzelzüge: %d<br>"
                             + "Knoten: %d · Blätter: %d · Prunes: %d · %.0f Knoten/s<br>"
                             + "Heuristik-Index: %.1f/100 (keine Gewinnwahrscheinlichkeit)</html>",
                             profile, result.completedDepth(), depth, stopReason,
-                            result.elapsedMillis(), timeMs, result.rootActionCount(),
+                            result.elapsedNanos() / 1_000_000.0, timeMs, result.rootActionCount(),
                             result.nodesVisited(), result.leafEvaluations(), result.prunedBranches(),
-                            nodesPerSecond, result.heuristicTendency()));
+                            result.nodesPerSecond(), result.heuristicTendency()));
                     status.setText("KI Team " + teamName(actingTeam) + ": " + describe(action)
                             + " | " + result.completedDepth() + "/" + depth + " Aktivierungen"
-                            + " | " + result.elapsedMillis() + " ms"
+                            + String.format(java.util.Locale.ROOT, " | %.2f ms", result.elapsedNanos() / 1_000_000.0)
                             + " | " + result.nodesVisited() + " Knoten"
                             + (game.isTerminal(state)
                                     ? (game.winner(state) < 0
