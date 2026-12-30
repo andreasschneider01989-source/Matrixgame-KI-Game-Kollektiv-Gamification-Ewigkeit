@@ -10,21 +10,21 @@
 
 Die öffentliche Playlist wurde vollständig paginiert: **143 Videos** in zwei Abfrageergebnissen mit 100 und 43 Einträgen. Die genaue Reihenfolge und Videometadaten sind zusätzlich in der maschinenlesbaren Datei `2026-12-30-aristoteles-to-stringtheorie-playlist.json` gespeichert.
 
-In der erweiterten Arbeitssitzung konnten sieben inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
+In der erweiterten Arbeitssitzung konnten elf inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
 
 | Folge | Titel | Laufzeit | Transkript |
 |---|---|---:|---|
 | 1 | Können wir die Welt verstehen? Die großen Theorien von Aristoteles zur Stringtheorie | 25:28 | 583 Segmente |
 | 2 | Planet Erde: Scheibe oder Kugel? Aristoteles, Aristarch & Eratosthenes | 26:03 | 573 Segmente |
 | 3 | Heliozentrisches Weltbild: Kopernikus, Brahe, Kepler bis Lipperhey | 16:55 | 372 Segmente |
-| 5 | Newtonsche Gravitation | 30:15 | 630 Segmente |
-| 7 | Lagrange-Punkte und Potential | 40:34 | Seiten-Transkript, ohne Zeitmarken |
-| 9 | Prinzip der stationären Wirkung und Lagrange-Formalismus | 31:37 | Seiten-Transkript, ohne Zeitmarken |
+| 4 | Galileo Galilei — wissenschaftlicher Umbruch | 40:03 | deutscher ASR-Text mit Zeitmarken; 29.106 Zeichen |\n| 5 | Newtonsche Gravitation | 30:15 | 630 Segmente |\n| 6 | Newton, Flächensatz und Rømer | 33:59 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 7 | Lagrange-Punkte und Potential | 40:34 | Seiten-Transkript, ohne Zeitmarken |\n| 8 | Spektralanalyse — der kosmische Code | 39:22 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 9 | Prinzip der stationären Wirkung und Lagrange-Formalismus | 31:37 | Seiten-Transkript, ohne Zeitmarken |\n| 10 | Elektromagnetismus bis Maxwell | 40:33 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 58 | Weltformel, Theory of Everything und Planck-Welt | 39:02 | Seiten-Transkript, ohne Zeitmarken |
 
-Die Folgen 1, 2, 3 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 7, 9 und 58 lag im öffentlichen YouTube-Seiteninhalt ein eigener Transcript-Abschnitt vor; diese drei Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
+Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 7, 9 und 58 lag im öffentlichen YouTube-Seiteninhalt ein eigener Transcript-Abschnitt vor; diese drei Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
 
-Für Folge 4 und 6 sowie die übrigen Folgen der Playlist liegen weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
+Für die übrigen 132 Playlist-Einträge liegen in diesem Snapshot weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
 
 Das vollständige Videotranskript wird aus Urheberrechtsgründen nicht in das Repository kopiert. Gespeichert werden Links, Metadaten, knappe eigene Zusammenfassungen, Quellenstatus und daraus abgeleitete Lern- und Forschungsstrukturen.
 
@@ -305,3 +305,17 @@ Drei weitere Folgen wurden über die öffentlichen YouTube-Seiten mit explizitem
 - Folge 58 — [Weltformel / Theory of Everything / Planck-Welt](https://www.youtube.com/watch?v=jE5RkSSC3II): historische Vereinheitlichungsversuche, Kaluza-Klein-Idee zusätzlicher kompaktifizierter Dimensionen, Quantenfeldtheorie und die offene Einbeziehung der Gravitation.
 
 Diese drei Seiten-Transkripte haben keine Zeitmarken und wurden nicht als YouTube-Caption-Track behandelt. Die Gesamtzahl der tatsächlich abgerufenen Transkripttexte beträgt jetzt sieben von 143 Playlist-Einträgen. Die anderen 136 bleiben im JSON-Index als NOT_RETRIEVED markiert.
+
+
+## Nachtrag am 30.12.2026 — Folgen 4, 6, 8 und 10
+
+Vier weitere frühe Folgen wurden als Transkripttext gelesen; damit sind **11 von 143** Playlist-Videos inhaltlich abgerufen, **132** bleiben in diesem Snapshot NOT_RETRIEVED. Folge 4 kam als deutscher ASR-Text mit Zeitmarken (29.106 Zeichen; Segmentzahl nicht protokolliert). Folgen 6, 8 und 10 wurden aus expliziten öffentlichen Transcript-Abschnitten extrahiert (25.363, 31.812 bzw. 31.338 Zeichen; ohne Cue-Zeitmarken). Die neuen Auswertungen und ein maschinenlesbares Forschungsregister liegen hier:
+
+- [Folgen 4, 6, 8 und 10 — Forschungs- und Spielmatrix](2026-12-30-aristoteles-to-stringtheorie-episodes-004-006-008-010.md)
+- [Forschungsmatrix mit vier Episoden, zwölf Tokens, Tests und Querverbindungen](2026-12-30-aristoteles-to-stringtheorie-research-matrix.json)
+
+Inhaltlich führen die Folgen von Galileis Messdesign und der Ableitungskette (Ort → Geschwindigkeit → Beschleunigung) über Newtons Flächensatz und Drehimpulserhaltung zur Spektralanalyse als astronomischem Fernmessverfahren und zu Faradays/Maxwells Feldtheorie. Die vorgeschlagenen vier Quests (Galilei Measurement Lab, Kepler Area Invariant, Star Spectra Detective, Electromagnetism Field Lab) sind **Entwürfe**, keine bereits implementierten Spiele.
+
+Für die Kepler-Verbindung wird die Arealgeschwindigkeit über Drehimpulserhaltung erklärt; OpenStax stützt diese Beziehung unabhängig. Für Spektren und Dopplerverschiebung dient NASA als unabhängige Referenz. Für Induktion und Maxwell-Gleichungen dienen OpenStax-Lehrkapitel. Quellenstatus, Unsicherheit und Modellannahmen bleiben getrennt.
+
+Die zusätzlichen offenen Tabs zu Mathematik, Psychologie, Aktionspotential, Immunsystem und hypothetischem Mind Uploading sind als Kontextquellen im aktualisierten Quellenregister dokumentiert. Psychologische und biologische Analogien werden nicht als physikalische Kausalitäten oder als Gleichsetzung von Gehirn und KI interpretiert.
