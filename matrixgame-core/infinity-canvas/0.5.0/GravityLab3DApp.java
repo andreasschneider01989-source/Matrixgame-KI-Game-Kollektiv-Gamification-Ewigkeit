@@ -33,6 +33,8 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
@@ -56,18 +58,20 @@ public final class GravityLab3DApp extends JFrame {
 
     private final JComboBox<String> projection =
             new JComboBox<String>(new String[] {"XY", "XZ", "YZ"});
-    private final JComboBox<String> massPreset =
-            new JComboBox<String>(new String[] {
-                    "Messrest auf 6 Satelliten verteilt",
-                    "1 m_e je Satellit (explorativ)"
-            });
+    private final JSpinner satelliteMassField = new JSpinner(new SpinnerNumberModel(
+            GravityLab51Scenario.RESIDUAL_PER_SATELLITE, 1e-6, 1000.0, 0.001));
+    private final JSpinner orbitRadiusField = new JSpinner(new SpinnerNumberModel(
+            GravityLab51Scenario.ORBIT_RADIUS, 2.5, 20.0, 0.1));
+    private final JSpinner moduleEdgeField = new JSpinner(new SpinnerNumberModel(
+            GravityLab51Scenario.MODULE_EDGE, 0.05, 0.5, 0.01));
+    private final JSpinner speedFactorField = new JSpinner(new SpinnerNumberModel(
+            1.0, 0.1, 3.0, 0.05));
     private final JLabel status = new JLabel();
     private final JLabel detail = new JLabel();
     private final GravityCanvas canvas = new GravityCanvas();
     private final Timer timer;
 
     private GravityState state;
-    private GravityState initialState;
     private double proposedDt = 0.002;
     private double lastError;
     private double initialEnergy;
@@ -86,12 +90,25 @@ public final class GravityLab3DApp extends JFrame {
         setLayout(new BorderLayout());
         setMinimumSize(new Dimension(980, 680));
 
-        JPanel controls = new JPanel();
-        controls.add(new JLabel("Projektion:"));
-        controls.add(projection);
-        controls.add(new JLabel("Satellitenmasse:"));
-        controls.add(massPreset);
+        JPanel controls = new JPanel(new BorderLayout());
+        JPanel parameterControls = new JPanel();
+        parameterControls.add(new JLabel("Projektion:"));
+        parameterControls.add(projection);
+        parameterControls.add(new JLabel("Orbit-Radius R:"));
+        parameterControls.add(orbitRadiusField);
+        parameterControls.add(new JLabel("Geschwindigkeit v/v_circ:"));
+        parameterControls.add(speedFactorField);
+        parameterControls.add(new JLabel("Modulkante a:"));
+        parameterControls.add(moduleEdgeField);
+        parameterControls.add(new JLabel("Satellitenmasse [m_e]:"));
+        parameterControls.add(satelliteMassField);
 
+        JPanel actionControls = new JPanel();
+        JButton residualMassButton = new JButton("Massenrest / 6");
+        residualMassButton.addActionListener(e ->
+                satelliteMassField.setValue(GravityLab51Scenario.RESIDUAL_PER_SATELLITE));
+        JButton electronMassButton = new JButton("1 m_e je Satellit");
+        electronMassButton.addActionListener(e -> satelliteMassField.setValue(1.0));
         JButton pauseButton = new JButton("Pause / Weiter");
         pauseButton.addActionListener(e -> paused = !paused);
         JButton resetButton = new JButton("Reset");
@@ -102,14 +119,24 @@ public final class GravityLab3DApp extends JFrame {
         fasterButton.addActionListener(e -> stepsPerFrame = Math.min(40, stepsPerFrame + 1));
         JButton exportButton = new JButton("JSON-Snapshot exportieren");
         exportButton.addActionListener(e -> exportSnapshot());
-        controls.add(pauseButton);
-        controls.add(slowerButton);
-        controls.add(fasterButton);
-        controls.add(resetButton);
-        controls.add(exportButton);
+        actionControls.add(residualMassButton);
+        actionControls.add(electronMassButton);
+        actionControls.add(pauseButton);
+        actionControls.add(slowerButton);
+        actionControls.add(fasterButton);
+        actionControls.add(resetButton);
+        actionControls.add(exportButton);
+        controls.add(parameterControls, BorderLayout.NORTH);
+        controls.add(actionControls, BorderLayout.SOUTH);
 
         projection.addActionListener(e -> canvas.repaint());
-        massPreset.addActionListener(e -> reset());
+        satelliteMassField.addChangeListener(e -> reset());
+        orbitRadiusField.addChangeListener(e -> reset());
+        speedFactorField.addChangeListener(e -> reset());
+        moduleEdgeField.addChangeListener(e -> {
+            updateReadout();
+            canvas.repaint();
+        });
 
         JPanel footer = new JPanel(new BorderLayout());
         footer.add(status, BorderLayout.NORTH);
@@ -138,11 +165,10 @@ public final class GravityLab3DApp extends JFrame {
     }
 
     private void reset() {
-        boolean residualPreset = massPreset.getSelectedIndex() == 0;
-        state = residualPreset
-                ? GravityLab51Scenario.residualBalancedState()
-                : GravityLab51Scenario.oneElectronMassPerSatelliteState();
-        initialState = state;
+        double satelliteMass = spinnerValue(satelliteMassField);
+        double orbitRadius = spinnerValue(orbitRadiusField);
+        double speedFactor = spinnerValue(speedFactorField);
+        state = GravityLab51Scenario.create(satelliteMass, orbitRadius, speedFactor);
         initialEnergy = GravityDiagnostics.measure(state, gravity).totalEnergy();
         proposedDt = options.maxStep();
         acceptedSteps = 0;
@@ -190,17 +216,30 @@ public final class GravityLab3DApp extends JFrame {
                 : (d.totalEnergy() - initialEnergy) / Math.abs(initialEnergy);
         double minDistance = minimumPairDistance(state);
         double minDt = Double.isInfinite(minAcceptedDt) ? 0.0 : minAcceptedDt;
-        String preset = massPreset.getSelectedIndex() == 0
-                ? "residual/6 (Massenbilanz per Definition)" : "1 m_e pro Satellit (nicht protonenbilanziert)";
+        double satelliteMass = spinnerValue(satelliteMassField);
+        String preset;
+        if (Math.abs(satelliteMass - GravityLab51Scenario.RESIDUAL_PER_SATELLITE) < 1e-10) {
+            preset = "Rest/6 (per Definition bilanziert)";
+        } else if (Math.abs(satelliteMass - 1.0) < 1e-12) {
+            preset = "1 m_e je Satellit (explorativ)";
+        } else {
+            preset = "freie Modellmasse (explorativ)";
+        }
         status.setText(String.format(Locale.ROOT,
                 "t=%.6g  dt_next=%.3g  error=%.3g  accepted=%d  rejected=%d  dt[min,max]=[%.3g, %.3g]",
                 state.time(), proposedDt, lastError, acceptedSteps, rejectedSteps,
                 minDt, maxAcceptedDt));
         detail.setText(String.format(Locale.ROOT,
-                "M=%.9f m_e  |P|=%.3g  |L|=%.6g  ΔE/E₀=%+.3g  r_min=%.4g  Satellitenmasse: %s%s",
-                d.totalMass(), d.linearMomentum().norm(), d.angularMomentum().norm(),
+                "M=%.9f m_e  m_sat=%.6g  R=%.4g  v/v_circ=%.3g  a=%.3g  |P|=%.3g  |L|=%.6g  ΔE/E₀=%+.3g  r_min=%.4g  %s%s",
+                d.totalMass(), satelliteMass, spinnerValue(orbitRadiusField),
+                spinnerValue(speedFactorField), spinnerValue(moduleEdgeField),
+                d.linearMomentum().norm(), d.angularMomentum().norm(),
                 energyDrift, minDistance, preset,
                 failure == null ? "" : "  STOP: " + failure));
+    }
+
+    private static double spinnerValue(JSpinner spinner) {
+        return ((Number) spinner.getValue()).doubleValue();
     }
 
     private static double minimumPairDistance(GravityState s) {
@@ -216,16 +255,20 @@ public final class GravityLab3DApp extends JFrame {
 
     private void exportSnapshot() {
         try {
-            boolean residualPreset = massPreset.getSelectedIndex() == 0;
+            double satelliteMass = spinnerValue(satelliteMassField);
+            boolean residualPreset =
+                    Math.abs(satelliteMass - GravityLab51Scenario.RESIDUAL_PER_SATELLITE) < 1e-10;
+            String massDescription = residualPreset
+                    ? "Satellite mass is one sixth of the CODATA ratio residual; this is fitted by construction."
+                    : "Satellite mass is a user-selected exploratory parameter, not mass-balanced to the proton ratio.";
             String provenance = "MODEL only. 51 module coordinates are a geometric overlay; "
                     + "their mass is represented dynamically by one central 1836 m_e monopole. "
                     + "Six satellites are dynamic point masses in three orthogonal orbital planes. "
-                    + (residualPreset
-                        ? "Each satellite receives one sixth of the measured ratio residual; this is fitted by construction."
-                        : "Each satellite mass is set to 1 m_e as an exploratory, non-proton-balanced parameter.")
-                    + " G=1 in arbitrary model units; no SI calibration or empirical validation.";
+                    + massDescription
+                    + " Orbit radius, speed multiplier and module edge are user-adjustable. "
+                    + "G=1 in arbitrary model units; no SI calibration or empirical validation.";
             String json = GravitySnapshotJson.export(
-                    "gravity-51-core-six-satellite-" + (residualPreset ? "residual-split" : "one-me"),
+                    "gravity-51-core-six-satellite-custom-parameters",
                     provenance, frames);
             Files.write(Paths.get("gravity-51-core-six-satellite-run.json"),
                     json.getBytes(StandardCharsets.UTF_8));
@@ -326,8 +369,8 @@ public final class GravityLab3DApp extends JFrame {
             java.awt.geom.Path2D path = new java.awt.geom.Path2D.Double();
             for (int i = 0; i <= 240; i++) {
                 double angle = 2.0 * Math.PI * i / 240.0;
-                double c = GravityLab51Scenario.ORBIT_RADIUS * Math.cos(angle);
-                double s = GravityLab51Scenario.ORBIT_RADIUS * Math.sin(angle);
+                double c = spinnerValue(orbitRadiusField) * Math.cos(angle);
+                double s = spinnerValue(orbitRadiusField) * Math.sin(angle);
                 double x, y, z;
                 if ("XY".equals(plane)) { x = c; y = s; z = 0; }
                 else if ("YZ".equals(plane)) { x = 0; y = c; z = s; }
@@ -343,7 +386,7 @@ public final class GravityLab3DApp extends JFrame {
             MassPoint core = state.bodies().get(0);
             java.awt.geom.Point2D.Double centre = project(core.position().x(), core.position().y(), core.position().z());
             double eqRadius = GravityLab51Scenario.equalVolumeSphereRadius(
-                    GravityLab51Scenario.MODULE_EDGE) * zoom;
+                    spinnerValue(moduleEdgeField)) * zoom;
             g.setColor(new Color(95, 155, 220, 40));
             g.fillOval((int) (centre.x - eqRadius), (int) (centre.y - eqRadius),
                     (int) (2 * eqRadius), (int) (2 * eqRadius));
@@ -352,7 +395,7 @@ public final class GravityLab3DApp extends JFrame {
             g.drawOval((int) (centre.x - eqRadius), (int) (centre.y - eqRadius),
                     (int) (2 * eqRadius), (int) (2 * eqRadius));
 
-            for (Vec3 offset : GravityLab51Scenario.moduleOffsets(GravityLab51Scenario.MODULE_EDGE)) {
+            for (Vec3 offset : GravityLab51Scenario.moduleOffsets(spinnerValue(moduleEdgeField))) {
                 java.awt.geom.Point2D.Double p = project(
                         core.position().x() + offset.x(),
                         core.position().y() + offset.y(),
