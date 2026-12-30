@@ -131,6 +131,14 @@ public final class GravityLab51ParameterSweep {
         return new RunResult(state, tracker, accepted, rejected, forceEvaluations);
     }
 
+    static double normalizedEnergyChange(GravityDiagnostics.Summary initial,
+                                          GravityDiagnostics.Summary end) {
+        // Normalize by |K0|+|U0|, not |E0|, which becomes ill-conditioned near zero total energy.
+        double energyScale = Math.max(
+                Math.abs(initial.kineticEnergy()) + Math.abs(initial.potentialEnergy()), 1e-30);
+        return (end.totalEnergy() - initial.totalEnergy()) / energyScale;
+    }
+
     private static String toCsv(double satelliteMass, double radius, double speedFactor,
                                 String solver, String setting, RunResult reference,
                                 RunResult candidate, double duration, double circularSpeed) {
@@ -156,12 +164,7 @@ public final class GravityLab51ParameterSweep {
                 GravityDiagnostics.measure(reference.tracker.initialState, GRAVITY);
         GravityDiagnostics.Summary endDiagnostics =
                 GravityDiagnostics.measure(candidate.state, GRAVITY);
-        // Normalize by |K0|+|U0|, not |E0|, which becomes ill-conditioned near zero total energy.
-        double energyScale = Math.max(
-                Math.abs(initialDiagnostics.kineticEnergy())
-                        + Math.abs(initialDiagnostics.potentialEnergy()), 1e-30);
-        double relativeEnergyDrift =
-                (endDiagnostics.totalEnergy() - initialDiagnostics.totalEnergy()) / energyScale;
+        double relativeEnergyDrift = normalizedEnergyChange(initialDiagnostics, endDiagnostics);
         double momentumScale = Math.max(
                 initialDiagnostics.totalMass() * circularSpeed, 1e-30);
         double momentumDrift =
