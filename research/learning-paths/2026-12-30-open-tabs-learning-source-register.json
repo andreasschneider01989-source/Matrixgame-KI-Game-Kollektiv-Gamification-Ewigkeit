@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_date": "2026-12-30",
-  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit. Nächster chronologischer Viererblock 23–26 ergänzt: Modellkritik, Plancksche Quantisierung, Fermat/Huygens und Doppelspalt; sechs weitere Referenzquellen zu Schwarzkörperstrahlung, Wellenoptik und Quanteninterferenz. Nächster chronologischer Viererblock 27–30 ergänzt: Photoeffekt/Compton, Wellenfunktion/Born-Regel, Schrödinger/Tunneln, Pauli-Prinzip und Kernschalen; sieben zusätzliche OpenStax/NIST-Referenzen zur unabhängigen Kontrolle. Nächster chronologischer Viererblock 31–34 ergänzt: Unschärfe, Casimir/Lamb-Themen, zeitabhängige Schrödingerdynamik, klassische Korrespondenz, Missverständnisse und Quanteninterpretationen; acht unabhängige Referenzquellen ergänzt. Folge 34 wurde als englisch dargestellte/übersetzte Transcript-Fassung markiert.",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit. Nächster chronologischer Viererblock 23–26 ergänzt: Modellkritik, Plancksche Quantisierung, Fermat/Huygens und Doppelspalt; sechs weitere Referenzquellen zu Schwarzkörperstrahlung, Wellenoptik und Quanteninterferenz. Nächster chronologischer Viererblock 27–30 ergänzt: Photoeffekt/Compton, Wellenfunktion/Born-Regel, Schrödinger/Tunneln, Pauli-Prinzip und Kernschalen; sieben zusätzliche OpenStax/NIST-Referenzen zur unabhängigen Kontrolle. Nächster chronologischer Viererblock 31–34 ergänzt: Unschärfe, Casimir/Lamb-Themen, zeitabhängige Schrödingerdynamik, klassische Korrespondenz, Missverständnisse und Quanteninterpretationen; acht unabhängige Referenzquellen ergänzt. Folge 34 wurde als englisch dargestellte/übersetzte Transcript-Fassung markiert. Der chronologische Viererblock 35–38 ergänzt Quantenradierer, QED, Photonenwege und Pfadintegral mit vier deutschen ASR-Transkripten sowie sechs unabhängigen Referenzen; Rohdaten, Koinzidenzselektion und Interpretation bleiben explizit getrennt.",
   "sources": [
     {
       "id": "yt.vazs.001",
@@ -834,6 +834,86 @@
       "status": "REFERENCE_PAGE_READ",
       "lang": "en",
       "method": "University course materials; uncertainty, quantum dynamics and time evolution"
+    },
+    {
+      "id": "yt.vazs.035",
+      "url": "https://www.youtube.com/watch?v=-eHY2yX2gX4",
+      "title": "Quantenradierer (zeitliche Verschränkung)",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; German auto-generated ASR; 493 timed segments; 14,660 characters"
+    },
+    {
+      "id": "yt.vazs.036",
+      "url": "https://www.youtube.com/watch?v=Waqks6Glkyg",
+      "title": "Quantenelektrodynamik (QED) / Feynman",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; German auto-generated ASR; 1,065 timed segments; 34,077 characters"
+    },
+    {
+      "id": "yt.vazs.037",
+      "url": "https://www.youtube.com/watch?v=-YjAT8BlwZU",
+      "title": "Quantenelektrodynamik / Fliegen Photonen geradeaus?",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; German auto-generated ASR; 568 timed segments; 17,714 characters"
+    },
+    {
+      "id": "yt.vazs.038",
+      "url": "https://www.youtube.com/watch?v=j-eUhdfyPoU",
+      "title": "Pfadintegralformalismus / Doppelspalt",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; German auto-generated ASR; 867 timed segments; 27,564 characters"
+    },
+    {
+      "id": "ref.qed.kim2000",
+      "url": "https://doi.org/10.1103/PhysRevLett.84.1",
+      "title": "Kim et al. — Delayed Choice Quantum Eraser (2000)",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Original Physical Review Letters paper; delayed marker and entangled partner measurement"
+    },
+    {
+      "id": "ref.qm.quantum.eraser",
+      "url": "https://qm.qft.org/experiments/quantum-eraser-experiments",
+      "title": "Quantum Eraser Experiments — correlation and signalling explanation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Technical explainer; conditional subsets, marginal data and no backward communication"
+    },
+    {
+      "id": "ref.cambridge.tong.qft",
+      "url": "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html",
+      "title": "David Tong — Quantum Field Theory: Feynman diagrams and rules",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Cambridge QFT lecture notes; Feynman diagrams, momentum conservation at vertices and off-shell internal lines"
+    },
+    {
+      "id": "ref.mit.pathintegral",
+      "url": "https://www.ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec04.pdf",
+      "title": "MIT OpenCourseWare — Classical limit of path integrals",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Stationary phase, rapid phase oscillations and stationary action"
+    },
+    {
+      "id": "ref.nap.qed.precision",
+      "url": "https://www.nationalacademies.org/read/25613/chapter/8",
+      "title": "National Academies — Testing Quantum Electrodynamics",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "QED precision tests, alpha determination and fifth-order calculation involving more than 10,000 Feynman diagrams"
+    },
+    {
+      "id": "ref.caltech.feynman",
+      "url": "https://www.feynmanlectures.caltech.edu/I_89.html",
+      "title": "Caltech — Richard Feynman and the 1965 Nobel Prize",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Biography and historical confirmation of 1965 Nobel shared by Feynman, Schwinger and Tomonaga"
     }
   ],
   "access_boundaries": [
