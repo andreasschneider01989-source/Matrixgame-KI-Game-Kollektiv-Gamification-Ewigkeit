@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-004",
+  "captured_at": "2026-12-30T04:42:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie — Folgen 4, 6, 8 und 10; Transkript- und Modellmatrix",
+    "creator_or_publisher": "Urknall, Weltall und das Leben",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de-DE",
+    "notes": "Vier Folgen wurden in dieser Runde inhaltlich abgerufen. Folge 4 per zeitmarkiertem deutschem ASR; Folgen 6, 8 und 10 per explizitem öffentlichen Transcript-Abschnitt ohne Cue-Zeitmarken. Andere Playlist-Einträge sind nicht automatisch als gelesen zu behandeln."
+  },
+  "topic": {
+    "primary": "Galilei-Messung, Newtons Flächensatz, Sternspektroskopie und elektromagnetische Feldvereinheitlichung",
+    "domain": "physics",
+    "tags": [
+      "Aristoteles-zur-Stringtheorie",
+      "Galilei",
+      "Newton",
+      "Kepler",
+      "Rømer",
+      "Spectroscopy",
+      "Doppler",
+      "Wien",
+      "Electromagnetism",
+      "Maxwell",
+      "Serious Games",
+      "Proof-to-Simulation",
+      "Experiment Design",
+      "Uncertainty"
+    ]
+  },
+  "digest": {
+    "short_summary": "Die Folgen 4, 6, 8 und 10 bilden eine durchgehende Methodenreise: Versuchsdesign und Ableitung; zentrale Kraft und Drehimpulserhaltung; Spektren als Fernmessung; Felder, Induktion und elektromagnetische Vereinheitlichung. Eine strukturierte Forschungs- und Spielmatrix leitet daraus vier kleine Lernquests ab und routet sie in bestehende Matrixgame-Arbeit.",
+    "why_it_matters": "Der gemeinsame Baustein ist ein prüfbarer Übergang von Messung über mathematische Verdichtung zu neuen Vorhersagen. Daraus entstehen wiederverwendbare Lern- und Simulationsaufgaben, wenn Quellenstatus, Einheiten, Unsicherheit und Implementierungsgrenzen erhalten bleiben.",
+    "limitations": [
+      "Nur 11 von 143 Playlist-Videos haben in diesem Snapshot abgerufene Transkripttexte; 132 bleiben NOT_RETRIEVED.",
+      "Folge 4 verwendet automatischen ASR-Text; mathematische Zeichen und historische Namen sind fehleranfällig.",
+      "Folgen 6, 8 und 10 kamen aus öffentlichen Transcript-Abschnitten ohne Cue-Zeitmarken.",
+      "Historische Anekdoten zu Rømer und Millikan/Fletcher benötigen bei Detailbehauptungen eigene historische Referenzen.",
+      "Das Research-Matrix-JSON beschreibt geplante Quests; es ist keine laufende Runtime oder neue Physikengine.",
+      "Das vorhandene LUMINI Model IR 0.1.0 ist ein skalares Formula IR; Vektor-, Feld- und Integratoroperationen werden nicht als implementiert ausgegeben."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Galileis geneigte Ebene macht Fallbewegung messbar und motiviert ein Modell konstanter Beschleunigung mit x(t)=x0+v0*t+(1/2)*a*t^2.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=1WWbUzLugrU"
+      ],
+      "notes": "Die Gleichung ist die mathematische Rekonstruktion für konstante Beschleunigung; historische Zuschreibung bleibt vom Modell getrennt."
+    },
+    {
+      "claim": "Für eine zentrale radiale Kraft ist das Drehmoment um das Zentrum null; Drehimpuls bleibt konstant und daraus folgt konstante Arealgeschwindigkeit.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=9h5OvKHBsVs",
+        "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion"
+      ],
+      "notes": "Gültig für radiale Kräfte im klassischen Modell; Numerik und Messung getrennt prüfen."
+    },
+    {
+      "claim": "Sternspektren können chemische Fingerabdrücke und Dopplerverschiebung zur Untersuchung von Zusammensetzung und radialer Bewegung liefern.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=8Hog865-AhE",
+        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-beyond-temperature-and-composition/"
+      ],
+      "notes": "Reale Spektraldeutung erfordert Kalibrierung, Referenzlinien, instrumentelle Auflösung und Unsicherheiten."
+    },
+    {
+      "claim": "Die Lorentzkraft und das Faradaysche Induktionsgesetz sind zentrale Bausteine klassischer Elektrodynamik; Maxwell-Gleichungen beschreiben elektromagnetische Wellen.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=SO-eNY_8hyk",
+        "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+        "https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves"
+      ],
+      "notes": "Induktion präzise über Änderung des magnetischen Flusses ausdrücken; Vorzeichenkonvention und Spulenwindungszahl angeben."
+    },
+    {
+      "claim": "Vier konkrete Lernquests können aus den Folgen 4, 6, 8 und 10 abgeleitet und an bestehende Matrixgame-Quests geroutet werden.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/269"
+      ],
+      "notes": "Designvorschlag, noch keine ausführbare Runtime; keine zweite Engine oder Solver."
+    },
+    {
+      "claim": "Aktionspotential, Immungedächtnis und AI-Agentengedächtnis können als Vergleichsfälle für Zustände und Rückkopplung im Serious-Game-Lernen dienen.",
+      "status": "HYPOTHESIS",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=T-YQRCWnoJs",
+        "https://www.youtube.com/watch?v=nek0lyV8D9o"
+      ],
+      "notes": "Vergleiche sind ANALOGY_ONLY, keine biologisch-neuronale Gleichsetzung und keine klinische Empfehlung."
+    },
+    {
+      "claim": "Mind uploading ist als hypothetische Assumptions-Quest geeignet, aber nicht als gesicherte Technologieentwicklung darzustellen.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=hHvIrQKy90w"
+      ],
+      "notes": "Die Quelle selbst rahmt es als hypothetisches Konzept mit Annahmen über Gehirn, Bewusstsein und Berechenbarkeit."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-004-006-008-010.md",
+      "reason": "Detaillierte Folge-für-Folge-Zusammenfassungen, Gleichungen, Einschränkungen und Spielideen."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json",
+      "reason": "Maschinenlesbare Episoden-, Token-, Test- und Cross-Domain-Matrix."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #269 — Gravity Lab",
+      "reason": "Keplers Flächeninvariante gehört in die existierende Gravitationssolver-Konsolidierung."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #22 — LUMINI compiler and engine contract",
+      "reason": "Vektor- und Felddaten zeigen präzise Anforderungen für spätere Model-IR-/Adapter-Erweiterungen."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #271 — Formal Methods Bridge",
+      "reason": "Mathematische Beweise, Modellannahmen und empirische Gültigkeit müssen getrennt bleiben."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #325 — Cosmic Motion Reference Frames",
+      "reason": "Astronomische Spektren und Radialgeschwindigkeit benötigen klar deklarierte Bezugsrahmen."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #293 — Cognitive Lab and Boolean validation",
+      "reason": "Wahrheitstabellen und Eingangsbedingungen können Quest-/Aktionstests ergänzen."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #304 — Knowledge Forge; PR #291 — Training Register",
+      "reason": "Quellengestützte Lernpfade, Wiederholung, Abruf und Transfer."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Der Transkriptbatch und die konzeptionelle Spielmatrix sind reviewbar, aber neue Runtime-Quests hängen von bestehenden P0/P1- und Adapterverträgen ab. Keine parallele Engine, Graphstruktur oder Solverbaustelle eröffnen.",
+    "target_quest": "Existing Physics A–Z / Knowledge Forge / Q279 route",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}
