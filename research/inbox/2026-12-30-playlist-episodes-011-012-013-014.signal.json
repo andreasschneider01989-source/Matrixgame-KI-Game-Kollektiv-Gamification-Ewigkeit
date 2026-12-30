@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-005",
+  "captured_at": "2026-12-30T04:42:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie — Folgen 11 bis 14: Atom, Raumzeit und Energie",
+    "creator_or_publisher": "Urknall, Weltall und das Leben",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de-DE",
+    "notes": "Vier öffentliche Transcript-Abschnitte gelesen, jeweils ohne Cue-Zeitmarken. Transkriptzeichen und Video-URLs sind im Playlist-Register dokumentiert."
+  },
+  "topic": {
+    "primary": "Atommodelle, spezielle Relativität, Eigenzeit, Myonen und relativistische Energie-Impuls-Beziehung",
+    "domain": "physics",
+    "tags": [
+      "Atom",
+      "Rutherford",
+      "Bohr",
+      "Radioaktivität",
+      "Lorentzfaktor",
+      "Zeitdilatation",
+      "Längenkontraktion",
+      "Myonen",
+      "Zwillingsparadoxon",
+      "Ruheenergie",
+      "RelativistischerImpuls",
+      "SeriousGames"
+    ]
+  },
+  "digest": {
+    "short_summary": "Die Folgen 11–14 führen vom historischen Atommodell über Lorentztransformation und Zeitdilatation zur korrekten Trennung von Ruheenergie, Gesamtenergie und Impuls. Vier Lernquests werden als prüfbare Designvorschläge in die vorhandenen Matrixgame-Routen integriert.",
+    "why_it_matters": "Die Folgen vertiefen die Spektralanalyse durch diskrete atomare Energien und ergänzen die elektromagnetische Physik um Raumzeit- und Energie-Impuls-Strukturen. Sie eignen sich für Simulationen, in denen Bezugssysteme, Invarianten, Modelle und Messwerte sauber unterschieden werden.",
+    "limitations": [
+      "Nur 15 von 143 Playlist-Transkripttexten sind in diesem Snapshot abgerufen; 128 bleiben NOT_RETRIEVED.",
+      "Alle vier neuen Transkripttexte stammen aus öffentlichen Transcript-Abschnitten ohne Cue-Zeitmarken.",
+      "Bohr-Modell ist ein historisches semiklassisches Modell und keine vollständige moderne Atomtheorie.",
+      "Aussagen zum Myonzerfall sind statistisch; Beispielrechnungen liefern Erwartungswerte, keine sichere individuelle Flugstrecke.",
+      "Flugzeug-Atomuhren-Experimente können sowohl spezielle als auch allgemeine relativistische Effekte enthalten.",
+      "Das vorhandene LUMINI Model IR 0.1.0 führt keine Raumzeit-4-Vektoren oder Lorentztransformationen als ausführbare Runtime aus."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Rutherfords Streuversuch stützt ein kompaktes Atomkernmodell; Bohrs frühes quantisiertes Modell erklärt das Wasserstoffspektrum, ist aber semiklassisch und begrenzt.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=NL6Cg2nPpuA",
+        "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom"
+      ],
+      "notes": "Das Transkript wird als historische Erzählung behandelt; die Modellgrenzen werden unabhängig markiert."
+    },
+    {
+      "claim": "Im Standardfall der speziellen Relativität gilt gamma=1/sqrt(1-v^2/c^2), Delta t=gamma*Delta tau und L=L0/gamma.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=NPe54JzFYTY",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-4-length-contraction"
+      ],
+      "notes": "Eigenzeit und Eigenlänge sowie der jeweilige Messrahmen müssen definiert sein."
+    },
+    {
+      "claim": "Das Myonen-Beispiel kann in Erd- und Myonenbezugssystem durch Zeitdilatation beziehungsweise Längenkontraktion konsistent beschrieben werden.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=7xyAI4CeIFU",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-4-length-contraction"
+      ],
+      "notes": "Lebensdauer und Zerfall sind statistisch; die Modellstrecke ist eine Erwartungsgröße."
+    },
+    {
+      "claim": "Für ein Teilchen der Ruhemasse m gelten E=gamma*m*c^2, E0=m*c^2, p=gamma*m*v und E^2=(p*c)^2+(m*c^2)^2.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=AJ1prUzQ878",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum"
+      ],
+      "notes": "Ruhemasse bleibt invariant; keine unpräzise velocity-dependent-mass-Darstellung verwenden."
+    },
+    {
+      "claim": "Vier Questdesigns können historische Atommodelle, relativistische Frames, Myonzerfall und Energie-Impuls-Rechnung prüfbar lehren.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/271"
+      ],
+      "notes": "Designvorschläge; keine laufende Runtime oder neue Physikengine."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-011-012-013-014.md",
+      "reason": "Detaillierte Transkriptanalysen und Modellbeziehungen für Folgen 11–14."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json",
+      "reason": "Erweitert die bestehende Episode-/Token-/Questmatrix bis Folge 14."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #325 — Cosmic Motion Reference Frames",
+      "reason": "Relativistische Frames, Ereignisse und Transformationen brauchen explizite Bezugsrahmen."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #22 — LUMINI compiler and engine contract",
+      "reason": "Raumzeit-, Vektor- und Energie-Impuls-Operationen erfordern deklarierte IR-/Adaptererweiterungen."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #271 — Formal Methods Bridge",
+      "reason": "Lorentz-Invarianten und Energie-Impuls-Beziehungen können als mathematische Prüfbedingungen formalisiert werden."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #304 — Knowledge Forge; PR #291 — Training Register",
+      "reason": "Begriffliche Verknüpfungen, Abrufübungen und Transfer über aufeinanderfolgende Videos."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Die Inhalte sind quellengestützt dokumentiert und die Quests haben Prüfbedingungen; Umsetzung wartet auf bestehende IR-/Adapter- und P0/P1-Abhängigkeiten. Keine zweite Engine oder parallele Datenstruktur eröffnen.",
+    "target_quest": "Existing Physics A–Z / Knowledge Forge / Q279 route",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}
