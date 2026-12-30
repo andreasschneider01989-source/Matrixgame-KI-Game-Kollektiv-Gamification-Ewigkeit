@@ -170,3 +170,16 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+
+### 2026-12-30 — Anthropic Claude Conjectures / Constraint Ledger research signal
+
+- Added [Claude Conjectures research note](../research/inbox/2026-12-30-anthropic-claude-conjectures.md) and [ResearchSignal JSON](../research/inbox/2026-12-30-anthropic-claude-conjectures.signal.json), reusing Research Signal Schema v1.0.0.
+- Primary-source check: Anthropic's 17 Dec announcement confirms thousands of agents, several hundred curated conjectures, and preliminary in-house laboratory evidence for four proposals. The precise funnel figures and model-switch multiplier in the supplied Docua transcript were not individually confirmed in the public announcement and remain SOURCE_REPORT.
+- Added a concrete external criticism case: Conjecture #163 may underweight spatial-compartment and catalytic constraints. This is a critique of one proposed mechanism, not a disproof of the full catalog.
+- Proposed a typed Constraint Ledger to preserve spatial, temporal, physical, chemical, functional, causal, resource and ethical constraints across summarization and multi-agent handoffs. This remains MODEL/PLANNED, not implemented.
+- Routed to existing issue #9 (collective proof and verification) and intake issue #273. No new project or implementation issue created; P0/P1 sequencing unchanged.
+- Recorded VIA-align (Apache-2.0 research artifact, not actively maintained) and mgdb (external Claude beta connector) as optional WATCHLIST resources, not Matrixgame core dependencies.
+- Next small step after existing priorities permit: compare one criticized conjecture (#163) and one evidence-rich but still unresolved case (shark olfactory receptors) using a constraint ledger, then ask an independent reviewer to recover the constraints and propose a falsifying observation.
+- No biological experiment, autonomous agent service, public API, or clinical application was implemented or claimed.
+
