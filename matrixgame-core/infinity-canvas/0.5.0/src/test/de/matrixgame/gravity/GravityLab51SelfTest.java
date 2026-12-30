@@ -21,6 +21,8 @@ public final class GravityLab51SelfTest {
         testDynamicTreeTrajectoryAndConservationDiagnostics();
         testDynamicBarnesHutThetaParetoSweep();
         testMutualBarnesHutConservesInstantaneousMomentumAndTorque();
+        testMutualBarnesHutMultiSeedAccuracyAndCost();
+        testMutualBarnesHutLongerConservationRun();
         testDynamicBarnesHutMultiSeedSweep();
         testDynamicBarnesHutCloseEncounterSoftening();
         testIcosahedralFarFieldImprovesOnCubic51Set();
@@ -549,6 +551,96 @@ public final class GravityLab51SelfTest {
                             && Double.isFinite(body.velocity().norm()),
                     "softened close-encounter state remains finite");
         }
+    }
+
+    private static void testMutualBarnesHutMultiSeedAccuracyAndCost() {
+        long[] seeds = {7L, 42L, 2026L};
+        double[] thetas = {0.25, 0.50};
+        for (long seed : seeds) {
+            GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                    seed, 3, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+            List<MassPoint> bodies = model.leaves();
+            GravityConfig gravity = new GravityConfig(1.0, 0.01);
+            Vec3[] direct = GravityEngine.accelerations(bodies, gravity);
+            for (double theta : thetas) {
+                MutualBarnesHutGravityEngine.AccelerationResult result =
+                        MutualBarnesHutGravityEngine.accelerations(bodies, gravity, theta);
+                Vec3[] approximate = result.accelerations();
+                double maximumRelativeError = 0.0;
+                Vec3 netForce = Vec3.ZERO;
+                Vec3 netTorque = Vec3.ZERO;
+                double forceScale = 0.0;
+                double torqueScale = 0.0;
+                for (int i = 0; i < direct.length; i++) {
+                    double denominator = Math.max(1e-12, direct[i].norm());
+                    maximumRelativeError = Math.max(maximumRelativeError,
+                            approximate[i].subtract(direct[i]).norm() / denominator);
+                    Vec3 force = approximate[i].scale(bodies.get(i).mass());
+                    Vec3 torque = bodies.get(i).position().cross(force);
+                    netForce = netForce.add(force);
+                    netTorque = netTorque.add(torque);
+                    forceScale += force.norm();
+                    torqueScale += torque.norm();
+                }
+                double forceResidual = netForce.norm() / Math.max(1e-12, forceScale);
+                double torqueResidual = netTorque.norm() / Math.max(1e-12, torqueScale);
+                double interactionRatio = (double) result.interactionCount()
+                        / result.directPairBudget();
+                System.out.printf(java.util.Locale.ROOT,
+                        "Mutual Barnes-Hut multi-seed: seed=%d theta=%.2f error=%.6g "
+                                + "interactionRatio=%.6g forceResidual=%.6g torqueResidual=%.6g%n",
+                        seed, theta, maximumRelativeError, interactionRatio,
+                        forceResidual, torqueResidual);
+                check(Double.isFinite(maximumRelativeError) && maximumRelativeError < 0.25,
+                        "mutual tree multi-seed force error remains below 25 percent");
+                check(Double.isFinite(interactionRatio) && interactionRatio <= 1.0,
+                        "mutual tree interaction proxy does not exceed direct pair budget");
+                check(forceResidual < 1e-11 && torqueResidual < 1e-11,
+                        "mutual tree multi-seed force and torque residuals remain at roundoff scale");
+            }
+        }
+    }
+
+    private static void testMutualBarnesHutLongerConservationRun() {
+        GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                42L, 2, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+        Vec3 rotationAxis = new Vec3(0.31, 0.53, 0.77);
+        rotationAxis = rotationAxis.scale(1.0 / rotationAxis.norm());
+        List<MassPoint> moving = new java.util.ArrayList<MassPoint>();
+        for (MassPoint body : model.leaves()) {
+            moving.add(body.withKinematics(body.position(),
+                    rotationAxis.cross(body.position()).scale(0.04)));
+        }
+        GravityConfig gravity = new GravityConfig(1.0, 0.01);
+        GravityState state = new GravityState(0.0, moving);
+        GravityDiagnostics.Summary initial = GravityDiagnostics.measure(state, gravity);
+        double dt = 1e-4;
+        int steps = 128;
+        long interactions = 0L;
+        for (int i = 0; i < steps; i++) {
+            MutualBarnesHutGravityEngine.StepResult result =
+                    MutualBarnesHutGravityEngine.step(state, gravity, dt, 0.50);
+            state = result.state();
+            interactions += result.totalInteractions();
+        }
+        GravityDiagnostics.Summary after = GravityDiagnostics.measure(state, gravity);
+        double angularDrift = after.angularMomentum().subtract(initial.angularMomentum()).norm()
+                / Math.max(1e-12, initial.angularMomentum().norm());
+        double momentumDrift = after.linearMomentum().subtract(initial.linearMomentum()).norm();
+        double energyDrift = Math.abs(
+                GravityLab51ParameterSweep.normalizedEnergyChange(initial, after));
+        System.out.printf(java.util.Locale.ROOT,
+                "Mutual Barnes-Hut longer run: N=%d steps=%d dt=%.2g interactionCount=%d "
+                        + "angularMomentumDrift=%.6g linearMomentumDrift=%.6g energyDrift=%.6g%n",
+                moving.size(), steps, dt, interactions, angularDrift, momentumDrift, energyDrift);
+        check(state.time() > 0.0 && Double.isFinite(state.time()),
+                "mutual tree longer-run simulation clock advances");
+        check(Double.isFinite(angularDrift) && angularDrift < 1e-10,
+                "mutual tree longer-run angular momentum remains conserved to numerical tolerance");
+        check(Double.isFinite(momentumDrift) && momentumDrift < 1e-10,
+                "mutual tree longer-run linear momentum remains conserved to numerical tolerance");
+        check(Double.isFinite(energyDrift) && energyDrift < 1e-3,
+                "mutual tree longer-run normalized energy drift remains below 0.1 percent");
     }
 
     private static void testIcosahedralFarFieldImprovesOnCubic51Set() {
