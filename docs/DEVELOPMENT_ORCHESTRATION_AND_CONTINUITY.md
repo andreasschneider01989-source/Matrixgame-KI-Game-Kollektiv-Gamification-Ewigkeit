@@ -195,3 +195,13 @@ For each later session append:
 - ITER's 19.11.2026 update is project progress, not commercial electricity. The older fusion explainer is not used as current project status.
 - Access boundary: other ChatGPT conversation tabs were blocked by browser security; the Chemistry Telekolleg returned no transcript; no private personal data was exported.
 - No merge, new gravity solver or runtime engine. Current P0/P1 dependency chain and the Q279 shared-world sequence remain authoritative.
+
+
+### 2026-12-30 — Transcript tranche 4/6/8/10 and reusable research matrix
+
+- Extended the Aristotle-to-Stringtheory playlist transcript set from 7 to 11 retrieved texts out of 143; 132 remain NOT_RETRIEVED (not evidence of no captions).
+- Added episode analysis for Galilei's inclined-plane measurement and derivative chain; Newton's central-force/area-law link and Rømer; stellar spectroscopy, Doppler and Wien; Coulomb, Lorentz force, Faraday induction and Maxwell.
+- Added a machine-readable research matrix with 12 reusable concept tokens, assumptions, tests, source status and cross-domain routes.
+- Added public-tab provenance for mathematics, psychology, action potential, immune system and hypothetical mind-uploading material; additional playlist/portal tabs that were visible but not audited remain TAB_LISTED_ONLY.
+- Google Docs host access and ChatGPT conversation content remained blocked; no alternate route used and no private account tabs were inspected.
+- Current output is documentation, structured data and quest design only. No new runtime or gravity solver. Keep P0/P1 and Issue #22/#269/#271 dependencies authoritative.
