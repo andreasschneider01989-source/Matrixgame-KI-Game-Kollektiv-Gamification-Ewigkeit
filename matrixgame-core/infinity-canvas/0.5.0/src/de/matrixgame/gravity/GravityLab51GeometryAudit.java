@@ -23,7 +23,7 @@ public final class GravityLab51GeometryAudit {
 
         for (Vec3 p : points) {
             double[] v = {p.x(), p.y(), p.z()};
-            double r2 = p.normSquared();
+            double r2 = p.normSquared() / (cellEdge * cellEdge);
             shells.put(r2, shells.containsKey(r2) ? shells.get(r2) + 1 : 1);
             for (int i = 0; i < 3; i++) {
                 sum[i] += v[i];
