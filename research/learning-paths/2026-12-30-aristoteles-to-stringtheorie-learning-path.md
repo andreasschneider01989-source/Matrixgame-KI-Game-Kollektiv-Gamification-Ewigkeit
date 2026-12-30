@@ -437,3 +437,21 @@ Detailanalyse: [Folgen 31 bis 34 — Unschärfe, Schrödinger-Dynamik und Quante
 Wichtige Präzisierungen: Die Energie-Zeit-Ungleichung ist nicht einfach ein zweites Orts-Impuls-Paar; die zeitabhängige Schrödinger-Gleichung ist nichtrelativistisch; Erwartungswerte sind nicht individuelle Trajektorien; Bohm, Everett und Kopenhagen sind Interpretationsfamilien und keine automatisch getrennt experimentell bestätigten Theorien. Die Lamb-Shift-Herleitung bleibt als source-gated Aufgabe markiert, bis geeignete QED-Daten und Berechnung nachvollziehbar ergänzt sind.
 
 Implementierungsgrenze: Die fünf Quests sind Forschungs-/Didaktikentwürfe, keine laufenden Simulatoren. Das bestehende scalar LUMINI Formula IR 0.1.0 führt keine komplexe Zustandsdynamik, allgemeine Operatoralgebra, Dichtematrizen oder Interpretations-Runtime aus.
+
+ 
+## Nachtrag am 30.12.2026 — Folgen 35 bis 38: Quantenradierer, QED und Pfadintegral
+
+Vier weitere deutsche automatisch erzeugte Transkripttexte wurden mit Zeitmarken abgerufen und ausgewertet. Aktueller Playliststand: **39 von 143** tatsächlich abgerufene Transkripttexte; **104** bleiben NOT_RETRIEVED. Die neuen Transkripte umfassen 493, 1.065, 568 und 867 Segmente. Vollbericht: [Folgen 35 bis 38 — Vom Quantenradierer zum Pfadintegral](2026-12-30-aristoteles-to-stringtheorie-episodes-035-036-037-038.md).
+
+- Folge 35: verschränkte Photonenpaare, Wegmarkierung und Quantenradierer. Interferenz erscheint in konditionierten Koinzidenz-Teilmengen; die marginale Signalverteilung bleibt ohne Interferenz. Keine Rückwärtskommunikation, kein überlichtschnelles Signalisieren.
+- Folge 36: Einführung in die Quantenelektrodynamik (QED), komplexe Amplituden und Feynmans Pfeilbild. Alternative Amplituden werden addiert, erst danach wird der Betrag quadriert. QED ist eine relativistische Quantenfeldtheorie; Feynman-Diagramme sind Rechenbuchhaltung, keine Fotografien realer Flugbahnen.
+- Folge 37: scheinbar geradlinige Lichtausbreitung, Reflexion, Beugung und Linsen als Ergebnisse phasenabhängiger Summation. Die anschauliche Aussage „alle Wege“ ist keine klassische Behauptung, dass ein Photon alle Routen wie eine Kugel abfliegt.
+- Folge 38: Pfadintegral mit Gewicht exp(i S / hbar), Wirkung als Zeitintegral der Lagrangefunktion und stationäre-Phase-Grenzfall. Präzise ist stationäre Wirkung, nicht in jedem Fall ein globales Minimum.
+
+Die unabhängige Prüfung ergänzt zwei wichtige Präzisierungen: Virtuelle interne Linien können „off shell“ sein, aber die Vierimpulserhaltung gilt weiterhin an jedem Wechselwirkungsknoten. Außerdem sind die Pfadintegral- und Amplitudenbilder mathematische Formalismen, deren Gewichtung, Normierung und Randbedingungen nicht durch die vereinfachte Pfeilzeichnung vollständig beschrieben werden.
+
+Die Forschungsmatrix umfasst nun **32 ausgewertete Playlist-Folgen** und **105 Konzept-Tokens**. Neue Didaktikentwürfe (alle BACKLOG/DESIGN): QUANTUM_ERASER_DATA_SORTING_LAB, QED_AMPLITUDE_BOOKKEEPING_LAB, OPTICS_STATIONARY_PHASE_LAB und PATH_INTEGRAL_PHASE_CANCELLATION_LAB. Sie bleiben Lern- und Modellierungsentwürfe, keine laufenden Physiksimulatoren.
+
+Matrixgame-Transfer: Rohereignisse müssen unverändert und auditierbar bleiben; Koinzidenzfenster, Filtermanifest, konditionierte Teilgruppen und daraus abgeleitete Aussagen sind separat zu speichern. So kann eine Auswertung Muster sichtbar machen, ohne die ursprünglichen Messdaten umzuschreiben.
+
+Implementierungsgrenze: Das scalar LUMINI Formula IR 0.1.0 führt keine komplexen Amplituden, Pfadintegrale, Zustandsvektoren, QED-Streurechnungen oder Feldkonfigurationen aus. Keine neue Engine oder Quanten-Runtime wurde angelegt.
