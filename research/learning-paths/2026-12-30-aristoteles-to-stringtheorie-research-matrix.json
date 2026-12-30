@@ -4,8 +4,8 @@
   "scope": {
     "playlist_url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
     "video_count": 143,
-    "transcripts_retrieved": 23,
-    "not_retrieved": 120,
+    "transcripts_retrieved": 27,
+    "not_retrieved": 116,
     "episodes_analyzed": [
       4,
       6,
@@ -22,7 +22,11 @@
       19,
       20,
       21,
-      22
+      22,
+      23,
+      24,
+      25,
+      26
     ],
     "status": "partial_research_snapshot"
   },
@@ -801,6 +805,198 @@
         "https://cosmologist.info/teaching/GR_notes.pdf"
       ],
       "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 23,
+      "video": "https://www.youtube.com/watch?v=f-117DUVJD8",
+      "title": "General relativity commentary and model-regime check",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 14591,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Newtonian mechanics, special relativity, general relativity and quantum theories are models with different domains of validity.",
+        "Classical geometric gravity and a hypothetical graviton belong to distinct theoretical descriptions; a graviton has not been directly detected.",
+        "Model quality depends on predictive power and resilience to attempts at falsification, not claims to be reality itself."
+      ],
+      "model_equations": [
+        "model_validity = domain + assumptions + predictions + tests + failure_conditions"
+      ],
+      "assumptions": [
+        "model comparison requires declared observables and shared prediction conditions",
+        "a hypothetical quantum gravity degree of freedom is not an observed particle"
+      ],
+      "game": {
+        "id": "MODEL_REGIME_COURT",
+        "goal": "choose and challenge models based on assumptions, prediction range and counterexamples",
+        "controls": [
+          "phenomenon",
+          "model_candidate",
+          "assumptions",
+          "measurement_precision",
+          "observed_data"
+        ],
+        "tests": [
+          "Newtonian low-speed weak-field results recovered",
+          "SR used for inertial high-speed regime absent gravity",
+          "GR predictions distinguished in appropriate gravitational regimes",
+          "unsupported ontology claim flagged",
+          "failed prediction updates model status rather than being hidden"
+        ]
+      },
+      "status": "SOURCE_REPORT+MODEL"
+    },
+    {
+      "episode": 24,
+      "video": "https://www.youtube.com/watch?v=kvrsbepx7Wo",
+      "title": "Planck constant and blackbody radiation",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 26032,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Rayleigh-Jeans classical spectrum diverges at high frequencies, creating the ultraviolet catastrophe.",
+        "Wien's approximation fits the high-frequency tail while Planck's law describes the full blackbody spectrum.",
+        "Planck introduces discrete oscillator energy steps proportional to h times frequency."
+      ],
+      "model_equations": [
+        "E_n=n*h*nu (historical Planck oscillator hypothesis)",
+        "Delta_E=h*nu",
+        "u(nu,T)=8*pi*h*nu^3/c^3/(exp(h*nu/(k_B*T))-1)"
+      ],
+      "assumptions": [
+        "spectral energy density is per frequency interval in the displayed formula",
+        "do not confuse spectral radiance per wavelength with energy density per frequency",
+        "historical Planck oscillator model distinct from later photon/quantum oscillator conventions"
+      ],
+      "game": {
+        "id": "PLANCK_SPECTRUM_LAB",
+        "goal": "compare Rayleigh-Jeans, Wien and Planck spectra over temperature and frequency",
+        "controls": [
+          "temperature",
+          "frequency_range",
+          "h_value",
+          "k_B",
+          "spectral_quantity"
+        ],
+        "tests": [
+          "Planck law has correct units for declared spectral density",
+          "Rayleigh-Jeans limit recovered for h*nu << k_B*T",
+          "high-frequency Planck spectrum decays, no UV divergence",
+          "Wien approximation fits high-frequency regime within stated range",
+          "frequency/wavelength spectra transformed with correct Jacobian"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 25,
+      "video": "https://www.youtube.com/watch?v=pHX5GzyE1EE",
+      "title": "Fermat stationary optical path and Huygens wavefront principle",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 14159,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Huygens construction treats every point on a wavefront as a source of secondary wavelets; their envelope gives a later wavefront.",
+        "Fermat's principle states that optical travel time/path is stationary under small variations, which can generate reflection and refraction laws.",
+        "Fresnel's later wave treatment explains diffraction and interference beyond simple ray optics."
+      ],
+      "model_equations": [
+        "T[path]=(1/c)*integral(n(x)*ds)",
+        "delta T[path]=0",
+        "n1*sin(theta1)=n2*sin(theta2)"
+      ],
+      "assumptions": [
+        "static isotropic nondispersive media for the simple optical-path functional",
+        "stationary is more general than minimum",
+        "wavefront construction assumes declared wave speed and boundary geometry"
+      ],
+      "game": {
+        "id": "WAVEFRONT_FERMAT_LAB",
+        "goal": "construct wavefront envelopes and find stationary optical paths",
+        "controls": [
+          "medium_index_1",
+          "medium_index_2",
+          "boundary_geometry",
+          "source_position",
+          "target_position"
+        ],
+        "tests": [
+          "Huygens envelope reproduces planar propagation in uniform medium",
+          "Snell law recovered at flat interface",
+          "optical travel-time functional has zero first variation at ray path",
+          "stationary path not mislabeled globally shortest in every geometry",
+          "diffraction becomes stronger when aperture scale approaches wavelength"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/1-6-huygenss-principle",
+        "https://labs.phys.utk.edu/mbreinig/phys421/modules/m1/Fermat.html"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 26,
+      "video": "https://www.youtube.com/watch?v=BtgNrFU4kgg",
+      "title": "Young double slit, interference and quantum detection",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section",
+        "chars": 16818,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Coherent waves from two slits form constructive and destructive interference regions.",
+        "Individual photon detections are localized events; the statistical distribution can build an interference pattern.",
+        "Distinguishable which-path information suppresses or removes interference; this does not require conscious observation."
+      ],
+      "model_equations": [
+        "delta_l=d*sin(theta)",
+        "constructive: delta_l=m*lambda",
+        "destructive: delta_l=(m+1/2)*lambda",
+        "P(x) proportional |psi_1(x)+psi_2(x)|^2",
+        "P=|psi_1|^2+|psi_2|^2+2*Re(conj(psi_1)*psi_2)"
+      ],
+      "assumptions": [
+        "classical field interference and quantum probability-amplitude interference are related but distinct",
+        "which-path information is encoded by physical coupling/entanglement or decoherence",
+        "single-click distribution is stochastic; many events reveal probability law"
+      ],
+      "game": {
+        "id": "DOUBLE_SLIT_QUANTUM_LAB",
+        "goal": "compare classical wave interference with quantum single-event probability distributions",
+        "controls": [
+          "wavelength",
+          "slit_separation",
+          "screen_distance",
+          "phase",
+          "which_path_marker",
+          "event_count"
+        ],
+        "tests": [
+          "classical bright/dark fringe conditions match path difference",
+          "quantum Born probabilities include interference cross term",
+          "individual detection events remain discrete and stochastic",
+          "which-path coupling suppresses interference under specified marker",
+          "no special role attributed to a conscious observer"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference",
+        "https://uwaterloo.ca/institute-for-quantum-computing/outreach/quantum-101/quantum-mechanics",
+        "https://sciencedemonstrations.fas.harvard.edu/presentations/single-photon-interference"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
     }
   ],
   "tokens": [
@@ -1263,6 +1459,146 @@
         "Physics A-Z",
         "Learning Quest"
       ]
+    },
+    {
+      "token_id": "MODEL_REGIME",
+      "definition": "Define the phenomenon domain, assumptions and conditions where a model is valid.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "FALSIFIABILITY_TEST",
+      "definition": "Specify observation that could contradict a model prediction.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "PLANCK_QUANTUM",
+      "definition": "Represent energy exchange in steps of h times frequency.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "BLACKBODY_SPECTRUM",
+      "definition": "Represent thermal radiation intensity/energy density across a declared spectral variable.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "ULTRAVIOLET_CATASTROPHE",
+      "definition": "Detect high-frequency divergence of classical Rayleigh-Jeans prediction.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "SPECTRAL_JACOBIAN",
+      "definition": "Transform correctly between per-frequency and per-wavelength spectral densities.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "WAVEFRONT_ENVELOPE",
+      "definition": "Construct new wavefront as envelope of secondary wavelets.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "OPTICAL_PATH_LENGTH",
+      "definition": "Integrate refractive index along a ray path.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "FERMAT_STATIONARY_PATH",
+      "definition": "Set first variation of optical travel time/path to zero.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "SNELL_REFRACTION",
+      "definition": "Relate ray angles to refractive indices across interface.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "DOUBLE_SLIT_PHASE",
+      "definition": "Map path difference to relative phase and interference condition.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "QUANTUM_AMPLITUDE_SUM",
+      "definition": "Add probability amplitudes before applying Born rule.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "BORN_RULE",
+      "definition": "Convert amplitude magnitude squared into detection probability.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "WHICH_PATH_INFORMATION",
+      "definition": "Track physical path information that reduces interference coherence.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
     }
   ],
   "cross_domain_bridges": [
@@ -1367,6 +1703,30 @@
       "to": "stationary_action",
       "relation": "ANALOGY_ONLY",
       "note": "Both are variational structures, but proper-time extremization and the general Lagrangian action principle have distinct mathematical setup and scope."
+    },
+    {
+      "from": "model_selection",
+      "to": "scientific_method",
+      "relation": "SUPPORTS",
+      "note": "Model validity, prediction and falsification should be explicit learning-game mechanics."
+    },
+    {
+      "from": "blackbody_radiation",
+      "to": "quantum_theory",
+      "relation": "SUPPORTS",
+      "note": "Failure of classical spectrum motivates Planck's discrete energy hypothesis."
+    },
+    {
+      "from": "huygens_wavefront",
+      "to": "interference",
+      "relation": "SUPPORTS",
+      "note": "Wavefront propagation explains diffraction/refraction and sets up coherent wave superposition."
+    },
+    {
+      "from": "classical_wave_interference",
+      "to": "quantum_double_slit",
+      "relation": "ANALOGY_ONLY",
+      "note": "Field amplitudes and quantum probability amplitudes have related mathematics but different physical interpretation."
     }
   ],
   "common_learning_loop": [
