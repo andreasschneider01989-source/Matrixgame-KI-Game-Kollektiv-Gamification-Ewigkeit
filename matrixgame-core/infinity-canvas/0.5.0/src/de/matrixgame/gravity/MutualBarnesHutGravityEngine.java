@@ -36,6 +36,7 @@ public final class MutualBarnesHutGravityEngine {
         Node root = buildRoot(bodies);
         Counter counter = new Counter();
         accumulateWithin(root, bodies, config, theta, acceleration, counter);
+        distributeAccumulatedAcceleration(root, Vec3.ZERO, acceleration);
         return new AccelerationResult(acceleration, counter.directPairs,
                 counter.acceptedCellPairs, counter.visitedCellPairs, bodies.size());
     }
@@ -232,8 +233,8 @@ public final class MutualBarnesHutGravityEngine {
                     config.gravitationalConstant() * b.mass * inverseR3);
             Vec3 accelerationB = delta.scale(
                     -config.gravitationalConstant() * a.mass * inverseR3);
-            addToAll(a, accelerationA, acceleration);
-            addToAll(b, accelerationB, acceleration);
+            a.accumulatedAcceleration = a.accumulatedAcceleration.add(accelerationA);
+            b.accumulatedAcceleration = b.accumulatedAcceleration.add(accelerationB);
             counter.acceptedCellPairs++;
             return;
         }
@@ -284,15 +285,24 @@ public final class MutualBarnesHutGravityEngine {
                 config.gravitationalConstant() * a.mass() * inverseR3));
     }
 
-    private static void addToAll(Node node, Vec3 value, Vec3[] acceleration) {
+    /**
+     * Propagate all accepted ancestor-cell accelerations once, after the mutual
+     * traversal. This avoids walking every descendant for every accepted pair.
+     */
+    private static void distributeAccumulatedAcceleration(Node node,
+                                                           Vec3 inherited,
+                                                           Vec3[] acceleration) {
+        Vec3 total = inherited.add(node.accumulatedAcceleration);
         if (node.isLeaf()) {
             for (int index : node.bodyIndices) {
-                acceleration[index] = acceleration[index].add(value);
+                acceleration[index] = acceleration[index].add(total);
             }
             return;
         }
         for (Node child : node.children) {
-            if (child != null) addToAll(child, value, acceleration);
+            if (child != null) {
+                distributeAccumulatedAcceleration(child, total, acceleration);
+            }
         }
     }
 
@@ -303,6 +313,7 @@ public final class MutualBarnesHutGravityEngine {
         private final Vec3 centerOfMass;
         private Node[] children;
         private List<Integer> bodyIndices;
+        private Vec3 accumulatedAcceleration = Vec3.ZERO;
 
         private Node(Vec3 center, double halfSide, double mass, Vec3 centerOfMass) {
             this.center = center;
