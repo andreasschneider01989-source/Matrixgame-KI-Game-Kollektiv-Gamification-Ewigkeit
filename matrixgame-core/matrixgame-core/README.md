@@ -121,10 +121,10 @@ Die beiden neuen Selbstchecks sind Bestandteil von `test.sh` / `test.ps1`. Das a
 Ein lokales Browser-Minispiel mit drei beweglichen Wortkästen. Es kombiniert Wortzuordnung, Ein-/Auslagerungsereignisse, Positionswechsel und Abruf der aktuellen Position. Start über apps/multiword-box-lab/index.html; Regeln, Seed und Node-Tests stehen im App-Ordner. Es werden keine persönlichen Antworten automatisch hochgeladen oder in Git committet.
 
 
-## Grid Tactics AI Lab v0.2
+## Grid Tactics AI Lab v0.3
 
-Ein rundenbasiertes, editierbares 2D-Zwei-Team-Strategiespiel mit unveränderlichen Zuständen und genau einer aktivierten Unit je wechselndem Teamzug. Pro Unit ist eine Einzelaktion oder eine Kombination aus Bewegung plus Angriff konfigurierbar. Angriffsziele werden markiert, Unit-Werte inspiziert. Der KI-Kern bietet iterative Minimax-Vertiefung mit Alpha-Beta-Pruning, Zeitlimit und vier Evaluierungsprofilen; Mensch/KI und KI/KI sind getrennt konfigurierbar.
+Ein rundenbasiertes, editierbares 2D-Zwei-Team-Strategiespiel mit unveränderlichen Zuständen und genau einer aktivierten Unit je wechselndem Teamzug. Pro Unit ist eine Einzelaktion oder eine Kombination aus Bewegung plus Angriff konfigurierbar. Angriffsziele werden markiert, der Unit-Inspektor zeigt eine Treffer-Vorschau. Der KI-Kern bietet iterative Minimax-Vertiefung mit Alpha-Beta-Pruning, Zeitlimit und vier Evaluierungsprofilen; Mensch/KI und KI/KI sind getrennt konfigurierbar.
 
-Die lokale Swing-Oberfläche und Startskripte liegen unter [apps/grid-tactics-editor](apps/grid-tactics-editor/README.md). Die neue Suchimplementierung verwendet den generischen GameDefinition-Vertrag und bietet eine auf Grid Tactics zugeschnittene zeitbegrenzte Alpha-Beta-Suche mit austauschbarer Evaluierung. Der side-swapped Tournament-Harness ist eine kleine Vergleichsstichprobe, keine kalibrierte Rangliste. Architektur und Grenzen: [Grid Tactics AI Lab v0.2](../../../docs/GRID_TACTICS_AND_MINIMAX_V0_1.md).
+Die lokale Swing-Oberfläche, Build-Skripte und JAR-Anleitung liegen unter [apps/grid-tactics-editor](apps/grid-tactics-editor/README.md). Der Round-Robin-Harness vergleicht alle vier Evaluierungsprofile über mehrere Seeds und vertauschte Teamfarben; dies ist eine reproduzierbare Experimentbasis, noch keine kalibrierte Rangliste. Architektur und Grenzen: [Grid Tactics AI Lab v0.3](../../../docs/GRID_TACTICS_AND_MINIMAX_V0_1.md).
 
-Status: Erweiterungs-Draft auf dem Grid-Tactics-v0.1-PR; noch nicht gemergt. Die Regressionstests prüfen Aktionsökonomie, Turn-Reset, Suchprofile und den farbgetauschten KI-Vergleich. Die Swing-Oberfläche benötigt weiterhin einen manuellen Windows-/Eclipse-UX-Test.
+Status: Erweiterungs-Draft auf dem Grid-Tactics-v0.2-PR; noch nicht gemergt. Die CI erstellt ein ausführbares JAR mit Main-Class und ein Windows-ZIP. Die Grid-Tactics-Suite prüft 16 Basis- und 27 erweiterte Bedingungen. Die Swing-Oberfläche benötigt weiterhin einen manuellen Windows-UX-Test.

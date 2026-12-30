@@ -1,12 +1,25 @@
 @echo off
 setlocal
-set "ROOT=%~dp0..\.."
-cd /d "%ROOT%" || exit /b 1
-if not exist build mkdir build
-javac --release 21 -encoding UTF-8 -Xlint:all -d build src\matrixgame\strategy\GameDefinition.java src\matrixgame\gridtactics\GridTacticsGame.java src\matrixgame\gridtactics\GridTacticsSearch.java src\matrixgame\gridtactics\GridTacticsTournament.java src\matrixgame\gridtactics\GridTacticsEditor.java
+set "APP_DIR=%~dp0"
+set "JAR=%APP_DIR%Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar"
+
+if not exist "%JAR%" (
+  echo Executable JAR not found. Building it with build-jar.bat ...
+  call "%APP_DIR%build-jar.bat"
+  if errorlevel 1 exit /b 1
+)
+
+where java >nul 2>nul
 if errorlevel 1 (
-  echo Compilation failed. Please check that JDK 21+ is installed and on PATH.
+  echo ERROR: Java 21 or newer was not found on PATH.
+  echo Install a Java runtime and reopen this window.
   pause
   exit /b 1
 )
-java -cp build matrixgame.gridtactics.GridTacticsEditor
+
+java -jar "%JAR%"
+if errorlevel 1 (
+  echo.
+  echo The game closed with an error. The message above may help diagnose it.
+  pause
+)
