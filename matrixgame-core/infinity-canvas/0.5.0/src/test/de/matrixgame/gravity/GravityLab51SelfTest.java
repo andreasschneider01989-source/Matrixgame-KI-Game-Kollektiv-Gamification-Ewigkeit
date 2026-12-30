@@ -1037,6 +1037,10 @@ public final class GravityLab51SelfTest {
                 1e-9, 0.02, 0.85, 0.2, 2.0, 50);
     }
 
+    private static double relativeDifference(double actual, double expected) {
+        return Math.abs(actual - expected) / Math.max(Math.abs(expected), 1e-300);
+    }
+
     private static void near(double actual, double expected, double tolerance, String label) {
         if (!Double.isFinite(actual) || Math.abs(actual - expected) > tolerance) {
             throw new AssertionError(label + ": expected " + expected + " +/- " + tolerance + ", got " + actual);
