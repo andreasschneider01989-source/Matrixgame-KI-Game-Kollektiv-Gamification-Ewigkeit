@@ -7,6 +7,14 @@ on:
       - feature/grid-tactics-v0.4-repetition-controls-physics-2026-12-30
     paths:
       - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
+      - ".github/workflows/grid-tactics-package.yml"
+  pull_request:
+    branches:
+      - feature/grid-tactics-ai-lab-v0.3-packaged-2026-12-30
+
+      - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
       - "matrixgame-core/matrixgame-core/src/matrixgame/strategy/GameDefinition.java"
       - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
       - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
