@@ -4,7 +4,7 @@ Status: research synthesis and proposed learning route; documentation only, no n
 
 ## Evidence access
 
-The 143-video playlist has eleven transcript texts retrieved: episodes 1, 2, 3, 4 and 5 via YouTube's German auto-generated transcript capability, and episodes 6, 7, 8, 9 and 58 from public page text with an explicit Transcript section. The remaining 132 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
+The 143-video playlist has fifteen transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–14 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 128 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
 
 Additional open videos with transcript text: Boolean circuits (https://www.youtube.com/watch?v=DOjP8rTjCWs), neural networks (https://www.youtube.com/watch?v=mH6Jy2COhFQ), gaming and cognition (https://www.youtube.com/watch?v=Ts2rfY6naGU), fusion energy (https://www.youtube.com/watch?v=lj4IC70kDIU). The Chemistry Telekolleg page (https://www.youtube.com/watch?v=LAt02x4Pplc) returned has_transcript=false and is not summarized.
 
@@ -79,3 +79,20 @@ New proposed quest candidates (all remain backlog/design only):
 - ELECTROMAGNETISM_FIELD_LAB — Lorentz force, magnetic flux and induction, with units and sign checks.
 
 Additional tabs provide potential prerequisite/context material: mathematics overview, psychology overview, action potential, immune system and a hypothetical mind-uploading explainer. Boolean logic remains relevant to action validation; these cross-domain links are not physical causal claims. Biological and psychological content must be independently validated before any biology or learning model is formalized.
+
+
+## 30 December 2026 — next chronological playlist tranche (episodes 11–14)
+
+The next four public Transcript sections are now retrieved and summarized:
+- Episode 11: atomic structure, radioactivity, Rutherford scattering and Bohr's quantized hydrogen model.
+- Episode 12: inertial frames, Lorentz factor, time dilation and length contraction.
+- Episode 13: aircraft atomic clocks, cosmic muons and proper time/worldlines in the twin paradox.
+- Episode 14: rest energy, total relativistic energy, momentum and the energy-momentum invariant.
+
+The playlist snapshot now stands at 15/143 retrieved transcript texts; 128 remain NOT_RETRIEVED. The research matrix now has eight analyzed episodes (4,6,8,10–14), 22 reusable tokens, and tests for each designed quest. New backlog candidates:
+- ATOMIC_MODEL_COURT — challenge atomic models with scattering and hydrogen-spectrum evidence.
+- RELATIVITY_FRAME_LAB — transform clock, rod and event measurements between inertial observers.
+- MUON_SURVIVAL_CHALLENGE — reconcile proper lifetime, lab lifetime and atmospheric path.
+- ENERGY_MOMENTUM_LEDGER — test rest energy, total energy, relativistic momentum and the low-speed limit.
+
+These remain design proposals, not implemented runtime features. OpenStax references were registered for Rutherford/Bohr, time dilation, length contraction, Lorentz transformation, relativistic energy and momentum. Keep proper time, coordinate time, rest mass, total energy and reference frame explicit; do not introduce a velocity-dependent rest-mass shortcut. No new physics engine or vector-space solver is created.
