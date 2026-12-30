@@ -1,6 +1,6 @@
-# Grid Tactics AI Lab v0.2 — Architektur- und Implementierungsbericht
+# Grid Tactics AI Lab v0.3 — Architektur- und Implementierungsbericht
 
-**Status:** Erweiterter Draft-Prototyp auf Basis des v0.1-Regelkerns.  
+**Status:** Erweiterter Draft-Prototyp mit Round-Robin-Benchmark und ausführbarem Java-Paket auf Basis des v0.2-Regelkerns.  
 **Spieltyp:** Zwei-Teams-Taktik auf editierbarem 2D-Raster.  
 **Ziel:** generische, testbare Regeln und vergleichbare KI-Strategien für Königjagd.
 
@@ -69,15 +69,14 @@ Die UI-Skala (50 + 50\tanh(E/160)) ordnet den aktuellen heuristischen Vorteil au
 
 ## 5. KI-gegen-KI und Benchmark
 
-`GridTacticsTournament` führt Einzelpartien mit einem Ply-Limit aus und vergleicht zwei Profile mit vertauschten Teamfarben. So wird ein einfacher Seitenvorteil reduziert. Ergebnisse umfassen Sieger/Remis, Suchknoten und Partienzahl.
+`GridTacticsTournament` bietet in v0.3 zwei Vergleichsstufen:
 
-Ein belastbarer Benchmark braucht als nächste Stufe:
-1. viele vorab festgelegte Start-Seeds,
-2. Profile paarweise auf beiden Seiten,
-3. identische Suchtiefen und Zeitlimits,
-4. separate Vergleichsläufe für Tiefe und Bewertungsprofil,
-5. Konfidenzintervalle statt einzelner Sieger,
-6. Verifikation auf ungenutzten Seeds und alternativen Unit-Balancen.
+- **Side-Swap-Paarvergleich:** zwei Profile spielen zwei Partien mit getauschten Teamfarben.
+- **Round-Robin:** alle vier Profile (`MATERIAL`, `KING_HUNT`, `MOBILITY`, `BALANCED`) treten auf mehreren deterministischen Start-Seeds paarweise gegeneinander an. Jedes Paar spielt beide Teamzuweisungen.
+
+Pro Profil werden Siege, Niederlagen, Remis und Punkte (Sieg = 3, Remis = 1) ausgewiesen. Knoten werden als Gesamtaufwand des Turniers angegeben, nicht willkürlich einzelnen Profilen zugeordnet. Suchttiefe, Zeitbudget, Seed-Anzahl und maximales Aktionslimit sind konfigurierbar.
+
+Der Round-Robin ist eine reproduzierbare Vergleichsbasis, aber noch keine kalibrierte Spielstärkerangliste. Für belastbare Aussagen braucht es mehr Seeds, Balance-Varianten, unabhängige Holdout-Stellungen und gegebenenfalls Konfidenzintervalle.
 
 ## 6. Tests und Qualitätsgrenzen
 
@@ -86,7 +85,10 @@ Zusätzliche Selbstchecks prüfen:
 - Single-Action-Unit: nur eine Teilaktion,
 - Aktionsbudget-Reset beim Teamwechsel,
 - legale Aktionen und Metriken für alle vier Evaluierungsprofile,
-- zwei farbgetauschte KI-Vergleichspartien.
+- zwei farbgetauschte KI-Vergleichspartien,
+- Seed-basierter Round-Robin mit allen Profilen und korrekter Zuordnung der Spielpunkte.
+
+Der Java-21-Paketworkflow kompiliert die Anwendung, erstellt ein Manifest-JAR mit `Main-Class: matrixgame.gridtactics.GridTacticsEditor`, kompiliert die Regressionstests gegen das fertige JAR und lädt ein Windows-ZIP mit JAR, Launcher, README und SHA-256-Prüfsumme als CI-Artefakt hoch.
 
 Die Heuristik ist handgewichtet und nicht trainiert. Bessere Ergebnisse in einem kleinen Duell beweisen weder allgemeine Stärke noch eine reale Gewinnquote. Die Engine verwendet weiterhin deterministische, unveränderliche Zustände; die lokale Partie-Historie wird nicht ins Repository übertragen.
 
@@ -100,6 +102,12 @@ Die Heuristik ist handgewichtet und nicht trainiert. Bessere Ergebnisse in einem
 - Selbstspiel zur Gewichtssuche (Evolution/ES oder Bayesian Optimization), zunächst ohne neuronale Modelle.
 - Regelprofile mit Zonen, Gelände, Status-Effekten und zusätzlichen Siegbedingungen.
 
-## 8. Sicherheits- und Datenschutzgrenzen
+## 8. Desktop-Paket und Start
+
+Das eigenständige JAR `Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar` enthält die Grid-Tactics-Klassen und kann mit Java 21 oder neuer per Doppelklick gestartet werden, sofern die JAR-Dateizuordnung eingerichtet ist. Das Windows-ZIP enthält zusätzlich `start-game.bat`, eine Startanleitung und `SHA256SUMS.txt`. Der Launcher prüft den Java-Aufruf und hält die Konsole bei Fehlern offen. Der Quellcode bietet ergänzend `build-jar.bat` und `run.bat`.
+
+Der Paketworkflow läuft unter `.github/workflows/grid-tactics-package.yml`; er testet den endgültigen JAR-Klassenpfad, bevor das Artefakt veröffentlicht wird. GitHub Actions-Artefakte haben eine begrenzte Aufbewahrungsdauer; dieser lokale Chat-Download ist davon unabhängig.
+
+## 9. Sicherheits- und Datenschutzgrenzen
 
 Der Prototyp bleibt lokal, hat keine Online-Synchronisierung und lädt keine Spiel- oder Profildaten hoch. Benchmark-Partien verwenden synthetische Standardstellungen. Das bleibt ein lokales Forschungs-/Spielmodul, kein Multiplayer- oder Turnierserver.
