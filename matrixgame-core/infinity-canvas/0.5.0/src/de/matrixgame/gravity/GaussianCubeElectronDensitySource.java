@@ -129,9 +129,16 @@ public final class GaussianCubeElectronDensitySource {
             throw new IOException("Mixed positive/negative CUBE axis-count unit flags are not supported");
         }
 
-        long pointCountLong = (long) xAxis.count * yAxis.count * zAxis.count;
         if (xAxis.count < 2 || yAxis.count < 2 || zAxis.count < 2) {
             throw new IOException("Each CUBE grid dimension must contain at least two points");
+        }
+        long pointCountLong;
+        try {
+            pointCountLong = Math.multiplyExact(
+                    Math.multiplyExact((long) xAxis.count, (long) yAxis.count),
+                    (long) zAxis.count);
+        } catch (ArithmeticException exception) {
+            throw new IOException("CUBE grid point count overflows a 64-bit integer", exception);
         }
         if (pointCountLong > MAX_GRID_POINTS) {
             throw new IOException("CUBE grid has " + pointCountLong
@@ -169,7 +176,8 @@ public final class GaussianCubeElectronDensitySource {
                 if (valuesRead >= pointCount) {
                     throw new IOException("CUBE contains more scalar density values than grid points");
                 }
-                densityValues[valuesRead++] = parseDouble(token, "density value " + valuesRead);
+                densityValues[valuesRead] = parseDouble(token, "density value " + valuesRead);
+                valuesRead++;
             }
         }
         if (valuesRead != pointCount) {
@@ -209,7 +217,7 @@ public final class GaussianCubeElectronDensitySource {
             throw new IOException("CUBE axis vectors have zero or non-finite cell volume");
         }
 
-        List<MassPoint> sources = new ArrayList<MassPoint>(pointCount);
+        List<MassPoint> sources = new ArrayList<MassPoint>(Math.min(pointCount, 65536));
         double totalElectrons = 0.0;
         double weightedX = 0.0;
         double weightedY = 0.0;
