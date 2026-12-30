@@ -109,6 +109,13 @@ public final class GridTacticsAdvancedSelfCheck {
                     profile + " search returns a legal action");
             check(result.completedDepth() >= 1 && result.nodesVisited() > 0,
                     profile + " search reports completed depth and node counts");
+            check(result.rootActionCount() == game.legalActions(state).size(),
+                    profile + " search reports the actual root branching factor");
+            check(result.elapsedNanos() > 0 && Double.isFinite(result.nodesPerSecond())
+                            && result.nodesPerSecond() > 0,
+                    profile + " search reports measurable elapsed time and throughput");
+            check(result.stopReason(2).equals("DEPTH_LIMIT") || result.stopReason(2).equals("TIME_BUDGET"),
+                    profile + " search explains whether depth or time ended the search");
             check(result.heuristicTendency() >= 0.0 && result.heuristicTendency() <= 100.0,
                     profile + " heuristic tendency remains inside its display scale");
         }

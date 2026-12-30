@@ -87,10 +87,10 @@ public final class GridTacticsEditor extends JFrame {
             new JComboBox<>(GridTacticsSearch.EvaluationProfile.values());
     private final JSpinner searchDepth = spinner(3, 1, 12, 1);
     private final JSpinner searchTimeMs = spinner(250, 25, 5000, 25);
-    private final JSpinner blueAiDepth = spinner(3, 1, 16, 1);
-    private final JSpinner redAiDepth = spinner(3, 1, 16, 1);
-    private final JSpinner blueAiTimeMs = spinner(300, 10, 60000, 10);
-    private final JSpinner redAiTimeMs = spinner(300, 10, 60000, 10);
+    private final JSpinner blueAiDepth = spinner(8, 1, 32, 1);
+    private final JSpinner redAiDepth = spinner(8, 1, 32, 1);
+    private final JSpinner blueAiTimeMs = spinner(1500, 10, 60000, 10);
+    private final JSpinner redAiTimeMs = spinner(1500, 10, 60000, 10);
     private final JSpinner tournamentSeeds = spinner(2, 1, 10, 1);
     private final JSpinner tournamentMaxPlies = spinner(8, 4, 40, 2);
 
@@ -107,7 +107,7 @@ public final class GridTacticsEditor extends JFrame {
     private final JButton continueAiButton = new JButton("KI-Duell fortsetzen");
 
     public GridTacticsEditor() {
-        super("Matrixgame — Grid Tactics AI Lab v0.3");
+        super("Matrixgame — Grid Tactics AI Lab v0.5");
         state = game.newGame(defaultRules());
         archetypeChoice.setEditable(true);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -223,11 +223,16 @@ public final class GridTacticsEditor extends JFrame {
         panel.add(selectedInfo);
 
         panel.add(new JLabel(" "));
-        panel.add(new JLabel("KI-Konfiguration"));
-        panel.add(labeled("Blau bewertet mit", blueProfile));
-        panel.add(labeled("Rot bewertet mit", redProfile));
-        panel.add(labeled("Maximale Suchtiefe", searchDepth));
-        panel.add(labeled("Zeitlimit je Zug (ms)", searchTimeMs));
+        panel.add(new JLabel("KI-Züge — Einstellungen gelten direkt"));
+        panel.add(labeled("Blau: Evaluierung", blueProfile));
+        panel.add(labeled("Blau: maximale Tiefe", blueAiDepth));
+        panel.add(labeled("Blau: Zeitbudget je Zug (ms)", blueAiTimeMs));
+        panel.add(labeled("Rot: Evaluierung", redProfile));
+        panel.add(labeled("Rot: maximale Tiefe", redAiDepth));
+        panel.add(labeled("Rot: Zeitbudget je Zug (ms)", redAiTimeMs));
+        panel.add(new JLabel("Turnier / Benchmark — separat"));
+        panel.add(labeled("Benchmark-Suchtiefe", searchDepth));
+        panel.add(labeled("Benchmark-Zeitbudget (ms)", searchTimeMs));
         benchmarkButton.addActionListener(e -> runBenchmark());
         panel.add(benchmarkButton);
         panel.add(labeled("Round-Robin Seeds", tournamentSeeds));
@@ -241,7 +246,7 @@ public final class GridTacticsEditor extends JFrame {
                 BorderFactory.createEmptyBorder(6, 7, 6, 7)));
         panel.add(physicsInfo);
 
-        JLabel guide = new JLabel("<html><b>Spielregeln v0.3</b><br>"
+        JLabel guide = new JLabel("<html><b>Spielregeln v0.5</b><br>"
                 + "• Einzelaktion: Bewegung ODER Angriff pro Teamzug.<br>"
                 + "• Flexibel: eine Bewegung UND ein Angriff pro Teamzug.<br>"
                 + "• „Teamzug beenden“ wechselt die Farbe.<br>"
@@ -292,7 +297,7 @@ public final class GridTacticsEditor extends JFrame {
         JComboBox<String> controller = new JComboBox<>(new String[]{"Mensch", "KI"});
         JComboBox<GridTacticsSearch.EvaluationProfile> profile =
                 new JComboBox<>(GridTacticsSearch.EvaluationProfile.values());
-        JSpinner depth = spinner(depthFor(team), 1, 16, 1);
+        JSpinner depth = spinner(depthFor(team), 1, 32, 1);
         JSpinner time = spinner((int) timeFor(team), 10, 60000, 10);
         controller.setSelectedItem((team == 0 ? blueController : redController).getSelectedItem());
         profile.setSelectedItem(profileFor(team));
@@ -684,14 +689,24 @@ public final class GridTacticsEditor extends JFrame {
                     selected = null;
                     consecutiveAiActions++;
                     traceCounter++;
-                    searchInfo.setText("<html><b>Letzte KI-Entscheidung</b><br>"
-                            + profile + " · Tiefe " + result.completedDepth() + "/" + depth
-                            + " · " + result.nodesVisited() + " Knoten · " + result.prunedBranches() + " Prunes<br>"
-                            + result.elapsedMillis() + " ms · Heuristik-Tendenz "
-                            + String.format(java.util.Locale.ROOT, "%.1f", result.heuristicTendency())
-                            + "/100" + (result.timedOut() ? " · Zeitlimit erreicht" : "") + "</html>");
+                    String stopReason = switch (result.stopReason(depth)) {
+                        case "TIME_BUDGET" -> "Zeitbudget erreicht";
+                        case "DEPTH_LIMIT" -> "Tiefenlimit erreicht";
+                        default -> "Suche beendet";
+                    };
+                    searchInfo.setText(String.format(java.util.Locale.ROOT,
+                            "<html><b>KI-Suchprotokoll · %s</b><br>"
+                            + "Tiefe: %d / %d Aktivierungen · Stopp: %s<br>"
+                            + "Zeit: %.2f / %d ms · Wurzelzüge: %d<br>"
+                            + "Knoten: %d · Blätter: %d · Prunes: %d · %.0f Knoten/s<br>"
+                            + "Heuristik-Index: %.1f/100 (keine Gewinnwahrscheinlichkeit)</html>",
+                            profile, result.completedDepth(), depth, stopReason,
+                            result.elapsedNanos() / 1_000_000.0, timeMs, result.rootActionCount(),
+                            result.nodesVisited(), result.leafEvaluations(), result.prunedBranches(),
+                            result.nodesPerSecond(), result.heuristicTendency()));
                     status.setText("KI Team " + teamName(actingTeam) + ": " + describe(action)
-                            + " | Tiefe " + result.completedDepth() + "/" + depth
+                            + " | " + result.completedDepth() + "/" + depth + " Aktivierungen"
+                            + String.format(java.util.Locale.ROOT, " | %.2f ms", result.elapsedNanos() / 1_000_000.0)
                             + " | " + result.nodesVisited() + " Knoten"
                             + (game.isTerminal(state)
                                     ? (game.winner(state) < 0

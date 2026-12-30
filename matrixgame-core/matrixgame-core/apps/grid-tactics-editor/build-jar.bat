@@ -3,7 +3,7 @@ setlocal
 set "APP_DIR=%~dp0"
 set "ROOT=%APP_DIR%..\.."
 set "OUT=%ROOT%\build\grid-tactics-classes"
-set "JAR=%APP_DIR%Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar"
+set "JAR=%APP_DIR%Matrixgame-Grid-Tactics-AI-Lab-v0.5.jar"
 
 where javac >nul 2>nul
 if errorlevel 1 (
