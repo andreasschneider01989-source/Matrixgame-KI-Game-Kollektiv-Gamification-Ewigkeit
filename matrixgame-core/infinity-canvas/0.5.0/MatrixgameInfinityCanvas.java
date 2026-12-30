@@ -2083,6 +2083,8 @@ public class MatrixgameInfinityCanvas {
                 public void run() { exportNow(); } });
             addButton(buttons, "Forschungsansicht", new Runnable() {
                 public void run() { ResearchWorkspace.open(); } });
+            addButton(buttons, "Adaptive Gravity Lab 3D", new Runnable() {
+                public void run() { GravityLab3DApp.open(); } });
             addButton(buttons, "Folgen an/aus (T)", new Runnable() {
                 public void run() { canvas.follow = !canvas.follow; } });
             addButton(buttons, "Auto-Export 500T", new Runnable() {
