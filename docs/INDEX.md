@@ -46,6 +46,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
 - [Consciousness simulator review and plan](CONSCIOUSNESS_SIMULATOR_V014_REVIEW_AND_V015_PLAN.md) — Review und Vorschläge, nicht automatisch implementiert.
 
+- [Von Aristoteles zur Stringtheorie — Matrixgame-Lern- und Forschungsbrücke (30.12.2026)](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-learning-path.md) — kuratierte Auswertung der ersten vier tatsächlich abgerufenen Transkripte, vollständiger 143-Video-Playlist-Index, Näherungs-/Herleitungsstruktur, Proof-to-Simulation-Anschlüsse und Serious-Game-Quests.
+- [Playlist-Metadaten 143 Folgen und Transkriptstatus](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-playlist.json) — maschinenlesbare YouTube-Reihenfolge, Video-IDs, Laufzeiten, relative Veröffentlichungsangaben und tatsächlich geprüfter Transkriptstatus.
+
 ## Forschung und konkrete Artefakte
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
