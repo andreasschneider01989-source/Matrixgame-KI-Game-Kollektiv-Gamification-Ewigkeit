@@ -248,16 +248,18 @@ public final class GridTacticsGame implements GameDefinition<GridTacticsGame.Sta
         ArrayList<Unit> units = new ArrayList<>();
         units.add(unit("A-KING", 0, 1, mid, new UnitSpec("König", 18, 4, 1, 1, true)));
         units.add(unit("A-INF", 0, 2, Math.max(1, mid - 1), new UnitSpec("Infanterie", 12, 5, 2, 1, false)));
+        // The demo uses one action per activation so a human-vs-AI handoff is immediate and obvious.
+        // Flexible move+attack remains available as an explicit unit-editor rule.
         units.add(unit("A-ARC", 0, 2, Math.min(rules.height() - 2, mid + 1),
-                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false, ActionEconomy.MOVE_AND_ATTACK)));
+                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false)));
         units.add(unit("A-SCT", 0, 1, Math.max(1, mid - 2),
-                new UnitSpec("Späher", 7, 3, 3, 1, false, ActionEconomy.MOVE_AND_ATTACK)));
+                new UnitSpec("Späher", 7, 3, 3, 1, false)));
         units.add(unit("B-KING", 1, rules.width() - 2, mid, new UnitSpec("König", 18, 4, 1, 1, true)));
         units.add(unit("B-INF", 1, rules.width() - 3, Math.min(rules.height() - 2, mid + 1), new UnitSpec("Infanterie", 12, 5, 2, 1, false)));
         units.add(unit("B-ARC", 1, rules.width() - 3, Math.max(1, mid - 1),
-                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false, ActionEconomy.MOVE_AND_ATTACK)));
+                new UnitSpec("Fernkämpfer", 8, 3, 1, 3, false)));
         units.add(unit("B-SCT", 1, rules.width() - 2, Math.min(rules.height() - 2, mid + 2),
-                new UnitSpec("Späher", 7, 3, 3, 1, false, ActionEconomy.MOVE_AND_ATTACK)));
+                new UnitSpec("Späher", 7, 3, 3, 1, false)));
         return resetRepetitionHistory(new State(rules, units, Set.of(), Map.of(), null, 0, 0, Map.of()));
     }
 
