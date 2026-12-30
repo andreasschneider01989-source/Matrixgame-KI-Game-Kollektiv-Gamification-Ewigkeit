@@ -603,3 +603,36 @@ This is a **semi-classical expectation-source calculation**: a quantum-derived `
 The solver is a hydrogenic one-electron model in the infinite-nuclear-mass approximation. `Z=26` would be a one-electron hydrogen-like ion approximation, not neutral iron. It does not account for the 26-electron electronic structure, screening, exchange or correlation of neutral iron. Multi-electron iron density ingestion and a general quantum-chemistry volumetric-file adapter are still open tasks.
 
 The grid moments are finite-volume quadrature results and depend on resolution and extent. The captured fraction and omitted tail are retained explicitly. The current tests establish formula normalization, node placement, moment symmetry, centre-of-mass behaviour and a separate gravitational-field calculation for these reference states; they do not establish an experimentally validated atom model or a new law of gravity.
+
+
+### 10.14 Scalar Gaussian CUBE total-electron-density importer
+
+A general-purpose, explicitly unit-labelled density input path is now available in `GaussianCubeElectronDensitySource.java`. It reads a deliberately limited scalar CUBE subset and maps each integrated voxel contribution to a mass-source point:
+[
+\Delta m_i = m_e\,\rho_e(\mathbf r_i)\,\Delta V_i\,w_i,
+]
+where `rho_e` is electron number density, `ΔV` is the parallelepiped cell volume from the scalar triple product of the three grid vectors, and `w_i` is the tensor-product trapezoid weight at grid boundaries.
+
+**Unit policy:** the caller must explicitly supply the length unit (Bohr, Ångström or metre) and density unit (electrons/Bohr³, electrons/Å³ or electrons/m³). The parser never guesses them from comments or from axis-count signs. This is intentional because CUBE producers differ in how they use count signs for length conventions. The code uses the absolute value of each axis count solely as the grid dimension. Gaussian's CUBE documentation describes the grid header, atom records, scalar density fields and axis ordering; OVITO also documents supported CUBE reader variants:
+- [Gaussian — CUBE format and cubegen documentation](https://gaussian.com/cubegen/)
+- [OVITO — Gaussian Cube file format](https://www.ovito.org/docs/current/reference/file_formats/input/gaussian_cube.html)
+
+**Supported scope:** positive atom count; one scalar total-electron-density channel; optional scalar `NVAL=1` in the accepted header form; regular 3D grid with non-orthogonal axis vectors; atom coordinates; finite non-negative density. Materially negative values, negative atom count / multi-orbital datasets, multi-channel `NVAL>1`, truncated/extra scalar values, invalid volume and grids beyond the configured 2,000,000-point safety limit are rejected. Tiny negative round-off values up to the documented relative threshold are clamped to zero and counted. This importer does not accept signed difference-density data as total electron density, nor orbital wavefunction amplitudes or electrostatic potentials.
+
+The grid scalar order is interpreted with the z index varying fastest, then y, then x. Grid values are integrated with 3D tensor-product trapezoid weights. This numerical integration convention is explicit; CUBE producers and scientific workflows can differ, so imported data still needs an electron-count validation against the expected number of electrons. The parser supports an optional expected-electron-count and relative-tolerance check.
+
+#### Synthetic validation
+
+The CI adds synthetic files with analytically known integrals:
+- A (2\times2\times2) Bohr grid with constant density 1 electron/Bohr³ integrates to exactly 1 electron, produces 8 mass-source points, and maps to the NIST electron mass (9.10938371390\times10^{-31}\,\mathrm{kg}).
+- A sheared Ångström grid has one negative and two positive axis counts. With explicit Å units it integrates to exactly 1 electron; the determinant cell volume and centre of mass match the analytical sheared-cell values.
+- A corner-only density fixture verifies the x/y/z flattening order by placing its only non-zero value at the final grid corner.
+- Negative atom count, multi-channel data, negative difference density, extra scalar data and truncated scalar data are each rejected.
+
+The full suite reports **7,202 passed Gravity Lab checks**. Both workflows passed on code head `f36ba84268b328f76f19096f3d11c525d0c18b69`:
+- [Adaptive Gravity Lab run #52731127319](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127319)
+- [Repository-wide Matrixgame CI run #52731127311](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127311)
+
+**Physical / numerical boundary:** the imported source is a spatial electron *number-density* dataset, converted to expected electron-mass contributions for a separate Newtonian multipole or field calculation. This does not derive the electronic density, establish the correctness of the quantum-chemistry calculation that produced it, or turn Newtonian gravity into the mechanism of atomic binding. Provenance (program, method, basis, charge/spin state, geometry, density type, units and expected electron count) must be retained by the calling data pipeline. The CUBE file alone does not guarantee that a grid is a neutral-iron ground-state density.
+
+**Next validation:** use a real independently validated CUBE dataset; check integrated electron count, grid convergence, origin/rotation invariance, density units and multipole convergence. Only then compare geometric mass modules against the same source distribution.
