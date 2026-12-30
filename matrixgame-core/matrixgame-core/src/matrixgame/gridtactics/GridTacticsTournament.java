@@ -22,7 +22,7 @@ public final class GridTacticsTournament {
 
     public record Standing(GridTacticsSearch.EvaluationProfile profile,
                            int wins, int losses, int draws, int games,
-                           int points, long totalNodesVisited) {
+                           int points) {
         public double scoreRate() {
             return games == 0 ? 0.0 : (wins + 0.5 * draws) / games;
         }
@@ -50,10 +50,9 @@ public final class GridTacticsTournament {
 
     private static final class Tally {
         int wins, losses, draws, games, points;
-        long nodes;
-        void win(long visited) { wins++; games++; points += 3; nodes += visited; }
-        void loss(long visited) { losses++; games++; nodes += visited; }
-        void draw(long visited) { draws++; games++; points++; nodes += visited; }
+        void win() { wins++; games++; points += 3; }
+        void loss() { losses++; games++; }
+        void draw() { draws++; games++; points++; }
     }
 
     /**
@@ -96,10 +95,10 @@ public final class GridTacticsTournament {
         for (GridTacticsSearch.EvaluationProfile profile : profiles) {
             Tally t = tallies.get(profile);
             standings.add(new Standing(profile, t.wins, t.losses, t.draws,
-                    t.games, t.points, t.nodes));
+                    t.games, t.points));
         }
         standings.sort(java.util.Comparator.comparingInt(Standing::points).reversed()
-                .thenComparingInt(Standing::wins).reversed()
+                .thenComparing(java.util.Comparator.comparingInt(Standing::wins).reversed())
                 .thenComparing(Standing::profile));
         return new LeagueResult(java.util.List.copyOf(standings), seedCount, games,
                 depth, timeLimitMillis, maxPlies, totalNodes);
@@ -107,14 +106,14 @@ public final class GridTacticsTournament {
 
     private static void record(Tally a, Tally b, MatchResult result) {
         if (result.draw()) {
-            a.draw(result.nodesVisited() / 2);
-            b.draw(result.nodesVisited() - result.nodesVisited() / 2);
+            a.draw();
+            b.draw();
         } else if (result.winner() == 0) {
-            a.win(result.nodesVisited() / 2);
-            b.loss(result.nodesVisited() - result.nodesVisited() / 2);
+            a.win();
+            b.loss();
         } else {
-            a.loss(result.nodesVisited() / 2);
-            b.win(result.nodesVisited() - result.nodesVisited() / 2);
+            a.loss();
+            b.win();
         }
     }
 
@@ -123,11 +122,11 @@ public final class GridTacticsTournament {
             a.draw(result.nodesVisited() / 2);
             b.draw(result.nodesVisited() - result.nodesVisited() / 2);
         } else if (result.winner() == 1) {
-            a.win(result.nodesVisited() / 2);
-            b.loss(result.nodesVisited() - result.nodesVisited() / 2);
+            a.win();
+            b.loss();
         } else {
-            a.loss(result.nodesVisited() / 2);
-            b.win(result.nodesVisited() - result.nodesVisited() / 2);
+            a.loss();
+            b.win();
         }
     }
 
