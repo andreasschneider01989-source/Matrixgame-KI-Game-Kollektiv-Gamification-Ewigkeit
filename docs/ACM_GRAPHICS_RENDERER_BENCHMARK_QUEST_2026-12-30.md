@@ -528,7 +528,7 @@ This is the actual class referenced by `MassekugelnReloaded7`. It closes the ear
 9. **`move()`:** draws one independent random factor (r\in[0,1)) per call and advances all three positions by `velocity*r`; the ten extra coordinates are similarly advanced by `zusatzspeed*r`. This is a stochastic per-call time multiplier, not a fixed time step. As `grav()` calls `move()` twice in pair order, each body receives its own random movement factor.
 10. Position values beyond ±10,000,000 are teleported to the opposite boundary rather than wrapped by a periodic modulo rule or reflected. This can introduce a large discontinuity in pair distances and energy.
 11. The constructor initializes `zusatzdim` with `Math.random()`, so same-seed reproducibility is not possible without injecting a seeded RNG. `zusatzspeed` defaults to zero and the extra-dimensional force path is commented out.
-12. **Octet children:** `konstUnterStrukt()` constructs eight children, with the first three given exactly one eighth of the parent mass and the remaining five assigned random cubic fractions of that same share. For a positive parent mass and ordinary nonzero random draws, the children therefore receive **less total mass than the parent**. If the five random cubic factors are independent uniform-cube samples, their expected total child mass is `17/32` of the parent mass. A generated child mass `<= 0` is then replaced by 1, which can inject mass in the exceptional zero-draw case or when the parent mass is zero. Child size is calculated before this floor and can therefore be derived from `0/0` when the parent mass is zero.
+12. **Octet children:** `konstUnterStrukt()` constructs eight children, with the first three given exactly one eighth of the parent mass and the remaining five assigned random cubic fractions of that same share. For a positive parent mass and ordinary nonzero random draws, the children therefore receive **less total mass than the parent**. Because each of the five random children multiplies its `M/8` share by three independent uniform random values, its expected mass is `M/64`; adding the first three fixed `M/8` children gives expected total child mass `29/64` of the parent mass (about 45.3%). A generated child mass `<= 0` is then replaced by 1, which can inject mass in the exceptional zero-draw case or when the parent mass is zero. Child size is calculated before this floor and can therefore be derived from `0/0` when the parent mass is zero.
 13. Child positions are sampled independently in ranges based on ±3 times each `pos*Max`; child velocities start at zero. In the visible `MassekugelnReloaded7.konstStrukt()` caller, the `posXMax/posYMax/posZMax` fields are not assigned before `konstUnterStrukt()` is called, and the `KreisPunkt` constructor does not assign them either. Thus, for that call path, all eight children are initialized at `(0,0,0)` regardless of the parent position. A caller such as `MaterieStruktur` could set these maxima separately, but that source is still missing. `getKreisUnterp()` randomly selects pairs of children for eight calls to the active `grav()` method, then sets parent mass to the sum of child masses.
 14. `setX()`, `setY()`, and `setZ()` assign the parent position to the unweighted arithmetic mean of child positions multiplied by a fresh random number on each axis. This is not the mass-weighted centre of mass and it randomly shrinks the parent coordinate toward the origin.
 15. The child-pair sampling in `getKreisUnterp()` may select the same child twice. The pair method then invokes `grav(self)`; its force update is skipped for zero XY separation, but `move()` is called twice on the same object.
@@ -539,6 +539,87 @@ This is the actual class referenced by `MassekugelnReloaded7`. It closes the ear
 - For a verified Newtonian kernel, `kpbeschNorm()` is the strongest candidate in this file: retain the full 3D displacement and `m/r³` vector scaling, but add an explicit `G`, defined units, softening `ε`, acceleration limit, fixed `dt`, seeded initial conditions and a symmetric accumulate-then-integrate step.
 - Compare `kpbesch()`, `kpbeschNorm()`, `kpbeschR()` and `kpbesch2()` as separate research models. Do not select the method called `grav()` merely by its name.
 - For Candidate C renderer stress, keep the same precomputed snapshots and object counts for ACM, Java2D and BufferStrategy. The model updates must not run inside the paint callback.
-- Candidate C can now be audited at source level, but the application still cannot be compiled from the supplied sources because `MaterieStruktur` and the exact ACM library dependency are absent.
+- Candidate C can now be audited at source level including `MaterieStruktur`; the application still cannot be compiled from the supplied sources because the exact ACM library dependency is absent.
 
-**Updated source intake status (30 Dec 2026):** `KreisPunkt` — supplied and reviewed; `MaterieStruktur` — still missing; exact ACM JAR/version/license — still missing. No compile or performance benchmark has been run for this class.
+**Updated source intake status (30 Dec 2026):** `KreisPunkt` — supplied and reviewed; `MaterieStruktur` — supplied and reviewed in §11.8; exact ACM JAR/version/license — still missing. No compile or performance benchmark has been run for this class.
+
+
+### 11.8 Candidate C tree completed — `farbpunkte.MaterieStruktur` (supplied 30 Dec 2026)
+
+This is the missing recursive structure class referenced by `MassekugelnReloaded7`. Together with §11.7's `KreisPunkt`, the recursive particle-tree design can now be source-audited. Exact ACM JAR/version/license remains missing, so the complete graphical application has not been compiled.
+
+#### 11.8.1 Data model and tree shape
+
+- Every `MaterieStruktur` stores a subdivision level, an axis-aligned 3D bounding box, a scalar mass, two child references and (only at level 0) one `KreisPunkt`.
+- For `unterstufe > 0`, the constructor recursively creates exactly two children. For `unterstufe <= 0`, it creates one leaf `KreisPunkt`.
+- Thus this is a **full binary tree over 3D bounding boxes**, not an octree. Each internal node has two independently randomized children, not eight child nodes.
+- With `generateMatStrukt(17)`, the root level is 17. The resulting full tree has (2^{17}=131,072) leaves, (2^{17}-1=131,071) internal nodes and (262,143) `MaterieStruktur` instances in total. The flattened `KreisPunkt[]` array contains the 131,072 leaf particles.
+- Each leaf's `KreisPunkt` receives the leaf's scalar mass and computed position. The tree's `masse` is assigned by sampling; it is not recomputed from descendants after construction.
+
+#### 11.8.2 Critical midpoint / box-selection bug
+
+The code repeatedly uses `min + max / 2` instead of the midpoint `(min + max) / 2`:
+- Leaf centre: `xAvg = xMin + xMax/2` (and equivalent y/z).
+- Child interval boundary: `this.xMin + this.xMax/2` (and equivalent y/z).
+
+For the actual root bounds created by `generateMatStrukt(17)`, each axis is ([-131072,+131072]). The correct midpoint is 0, but the source expression returns -65,536. Therefore the two candidate intervals become:
+- lower: ([-131072,-65536]), width 65,536 (one quarter of the root width);
+- upper: ([-65536,+131072]), width 196,608 (three quarters of the root width).
+
+The same asymmetric rule recurs at every level. For nonnegative bounds beginning at zero, `min + max/2` happens to equal the midpoint, but the actual root bounds are symmetric around zero, so this special case does not apply.
+
+**Consequence:** leaf centres are not the centres of their boxes, and the purported binary spatial subdivision is strongly biased. Correct midpoint expression is `(min + max) * 0.5`.
+
+#### 11.8.3 The two children are random samples, not a spatial partition
+
+For each child and each axis, `makeRandUnterstrukts()` independently flips a 50/50 random choice between the lower and upper interval. Across x/y/z, each child therefore chooses one of eight possible sign/octant combinations (though the intervals have the incorrect, unequal sizes described above).
+
+The two siblings choose their octants independently:
+- They can choose the **same** octant, in which case both child bounding boxes overlap exactly.
+- They can choose different octants, in which case they are disjoint along at least one axis.
+- They do not enumerate all eight octants. Most of the parent's potential subregions remain unrepresented.
+
+Thus the pair of children does not guarantee a partition or complete coverage of the parent volume. It is a stochastic binary hierarchy of sampled boxes, not a conventional octree. It also cannot be treated as a Barnes–Hut spatial tree: there are no aggregate centres of mass, far-field acceptance criterion or node-force calculation.
+
+#### 11.8.4 Mass assignment — expected total versus per-realization conservation
+
+Each child independently receives:
+[
+M_{child}=M_{parent}\,U,\qquad U\sim Uniform(0,1).
+]
+For two children, their conditional expected combined mass equals the parent's mass:
+[
+E[M_1+M_2\mid M]=M.
+]
+But an individual realization does not conserve mass: the sum can range from nearly 0 to nearly (2M). Over the full recursively generated tree, the **expected** sum of leaf masses remains the root mass, but each generated tree can be above or below it. There is no exact per-run mass ledger or normalization step.
+
+This tree-level mass assignment is different from the eight-child mass rule inside `KreisPunkt.konstUnterStrukt()`. Corrected calculation for that separate rule (see §11.7.3, item 12): the first three receive (M/8) each; each of the other five receives ((M/8)U_1U_2U_3) with expected value (M/64); expected total is (29M/64), not (17M/32). That earlier figure was incorrect and is superseded here.
+
+#### 11.8.5 Leaf position and flattened interaction path
+
+- At level 0, `xAvg/yAvg/zAvg` are used to place the leaf `KreisPunkt`. Because the midpoint formula is wrong for symmetric ranges, the particles are systematically misplaced relative to their stored boxes.
+- The constructor does not use a mass-weighted centre for any internal node. It only creates coordinates for a leaf point.
+- `MatStrukToStruk()` traverses the binary tree in depth-first left-then-right order and places leaf points in a flat array. Its increment by (2^{level(leftChild)}) corresponds to the number of leaves in the left subtree, so this flattening logic is consistent for a complete binary tree of the requested depth.
+- `MatStrukGrav()` recurses down the tree; at nodes with `unterstufe == 1`, it calls `grav()` on the two leaf particles belonging to that lowest-level sibling pair. It does **not** calculate interactions between particles in different sibling subtrees or use internal nodes for long-range force approximation.
+- At depth 17, one `MatStrukGrav()` pass therefore performs exactly (2^{16}=65,536) sibling-pair calls, not (N(N-1)/2) all-pairs interactions. Since the active `KreisPunkt.grav()` path invokes the XY-only `kpbesch()` and random-`r` `move()`, this tree pass inherits those physical and stochastic properties. It is not a valid test of the separate `kpbeschNorm()` kernel unless the tree traversal is explicitly rewired to call that alternative.
+- `MatStrukGrav2(it)` performs `it` tree passes and only then flattens and redraws all 131,072 particles. This is better separated than `getKreisGrav5()`, which redraws inside its iteration loop, but the gravity pass itself remains sequential and recursively traversed.
+
+#### 11.8.6 Cost and implementation implications
+
+- Construction cost and retained memory are (O(2^d)) for depth (d), because the full binary tree is materialized; depth 17 creates 262,143 tree nodes and 131,072 leaf particle objects, before ACM display objects.
+- Flattening is (O(2^d)). One tree gravity pass is (O(2^d)) sibling-pair updates (one pair per lowest-level internal parent), not (O(N^2)).
+- The GUI's `drawKreisePunkteZArray()` calls `removeAll()` and recreates one `GOval` per leaf. At depth 17 that means 131,072 new `GOval` objects per redraw.
+- The current spatial hierarchy is not suitable as a correct force-approximation tree because the boxes do not form a well-defined complete partition and no aggregate force is calculated. It may still be useful as an experimental stochastic branching model, provided it is named and tested as such.
+- For a proper space partition, first define an unambiguous split policy. An octree creates eight child boxes per internal node using three correct axis midpoints. A binary BVH splits one chosen axis into two non-overlapping boxes. For a Barnes–Hut solver, add node mass and centre of mass, then a documented opening criterion and aggregate-force evaluation. These are distinct designs and should not be mixed.
+- For an unbiased stochastic hierarchy, keep the random branching but correct the midpoint math, explicitly label children as samples rather than partitions, and define a normalization / sampling rule for mass and spatial coverage.
+
+#### 11.8.7 Correctness gates before using it as a physics or renderer baseline
+
+1. Bounds test: all child boxes remain within parent bounds; midpoint equals `(min+max)/2`; no unintended overlap for a partitioning mode.
+2. Tree shape test: for level (d), internal node count (2^d-1), leaves (2^d), flattened IDs unique and complete.
+3. Mass ledger: record root mass, child sums at each internal node and total leaf mass; distinguish expected conservation from exact conservation.
+4. Force path manifest: identify whether leaves invoke `kpbesch()`, `kpbeschNorm()` or another kernel. Do not mix force variants in one benchmark.
+5. Determinism: replace `Math.random()` with an injected seeded generator for tree geometry, masses, colors and initial coordinates.
+6. Render benchmark: compare identical precomputed leaf snapshots rendered as persistent ACM GObjects, as one batched Java2D pass, and (where appropriate) AWT BufferStrategy. Do not build the recursive tree or execute gravity on the UI event thread during renderer-only tests.
+
+**Updated source intake status (30 Dec 2026):** `KreisPunkt` — supplied and reviewed (§11.7); `MaterieStruktur` — supplied and reviewed (§11.8); exact ACM JAR/version/license — still outstanding. Source-level review is complete for the four supplied Java units, but no complete compile or ACM/Java2D/BufferStrategy comparison has been performed.
