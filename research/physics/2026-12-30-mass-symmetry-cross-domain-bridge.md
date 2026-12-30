@@ -138,3 +138,74 @@ This revision adds:
 - a softened close-pair encounter test with distant masses and a finite-step check.
 
 These are CI-gated experiments. Their numerical results must be recorded only after the actual workflow passes. No new physical law, universal fractal structure, optimal particle count, or atomic mechanism is claimed.
+
+
+## 8. First implemented quantum-to-mass data bridge (30 Dec 2026)
+
+New source file:
+`matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/HydrogenicOrbitalMassSource.java`
+
+This is the first executable bridge from a quantum-derived probability density to a finite spatial mass source. It implements normalized hydrogenic one-electron Coulomb orbitals, using the infinite-nuclear-mass approximation (μ ≈ m_e):
+- 1s and 2s radial states;
+- all five real 3d angular shapes: d_z2, d_xz, d_yz, d_x2-y2 and d_xy;
+- analytic radial functions and normalized real spherical-harmonic angular factors;
+- Born density `|psi(r)|^2`;
+- finite cell-centred cubic voxelization;
+- voxel mass `m_e * probability_in_voxel`, so the mass source represents the *expectation density* of a one-electron state;
+- explicit captured probability and omitted tail, without silent renormalization;
+- centre of mass and second spatial moments in Bohr-radius units;
+- immutable `MassPoint` sources that can be passed to the existing direct and tree gravity evaluators.
+
+The model uses CODATA 2022 values:
+- Bohr radius `a0 = 5.29177210544e-11 m`;
+- electron mass `m_e = 9.1093837139e-31 kg`;
+- Newtonian constant `G = 6.67430e-11 m^3 kg^-1 s^-2` for the separate SI gravitational-field tests.
+
+The hydrogenic radial functions and the separation `psi(r,theta,phi) = R(r) Y_lm(theta,phi)` follow the DePrince Lab hydrogen-atom tutorial. The source tutorial explicitly solves a one-electron nucleus-plus-electron Coulomb problem and derives the radial / angular separation; it is not a many-electron iron model:
+- [DePrince Lab — The Hydrogen Atom](https://www.chem.fsu.edu/~deprince/tutorials/jupyter_notebooks/hydrogen/hydrogen.html)
+- [NIST — CODATA recommended values (2022)](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958143)
+
+### Reproducible CI results
+
+The orbital tests run in the full Java 11 Gravity Lab self-test suite. On code head `ab3eab6acba4c92b9d3d54c1753af7ce82ff80c2`, the dedicated Gravity Lab and full Matrixgame CI both passed, reporting **7,187 checks**:
+- [Dedicated Gravity Lab run #52728711198](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728711198)
+- [Repository-wide Matrixgame CI run #52728710818](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728710818)
+
+The deterministic test outputs include:
+
+| Quantity | CI result |
+|---|---:|
+| 1s radial probability integral | 1.00000000000 |
+| 2s radial probability integral | 1.00000000000 |
+| 3d radial probability integral | 1.00000000000 |
+| 1s voxel capture, 48^3 grid, half extent 12 a0 | 0.997670575 |
+| 2s voxel capture, 40^3 grid, half extent 24 a0 | 0.991989301 |
+| 3d_z2 voxel capture, 40^3 grid, half extent 24 a0 | 0.998385009 |
+| 1s second moments (xx,yy,zz), a0^2 | (1.002403, 1.002403, 1.002403) |
+| 2s second moments, a0^2 | (14.114031, 14.114031, 14.114031) |
+| 3d_z2 second moments, a0^2 | (29.803084, 29.803084, 65.364060) |
+| 1s exterior field monopole residual at 100 a0 | 8.28e-12 (x); 8.29e-12 (z) |
+| 3d_z2 exterior field magnitude ratio, z-axis / x-axis at 100 a0 | 1.0163051 |
+
+The later five-shape d-orbital audit uses 32^3 grids at half extent 24 a0:
+
+| Orbital | Captured probability | Second moments (xx,yy,zz), a0^2 | Occupied voxels |
+|---|---:|---:|---:|
+| 3d_xz | 0.999533640 | (53.835354, 17.976768, 53.835354) | 32,768 / 32,768 |
+| 3d_yz | 0.999533640 | (17.976768, 53.835354, 53.835354) | 32,768 / 32,768 |
+| 3d_x2-y2 | 0.998380976 | (53.513536, 53.513536, 17.949993) | 31,232 / 32,768 |
+| 3d_xy | 0.999533640 | (53.835354, 53.835354, 17.976768) | 32,768 / 32,768 |
+
+The 3d_z2 grid is 40^3 and occupies 63,949 / 64,000 voxel cells; exactly zero-density node voxels are omitted, not converted into artificial positive masses.
+
+The latest code run for the five-shape diagnostics is recorded under [Gravity Lab run #52728986921](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921) and [Matrixgame CI run #52728986892](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986892). It reports 7,187 passed checks.
+
+### Physical interpretation and hard limits
+
+This bridge is a **semi-classical expectation-source model**: it takes a quantum-mechanically calculated `|psi|^2` as input and uses `m_e |psi|^2` as a spatial expectation mass density for a separate Newtonian field calculation. That is not a claim that the electron is literally a classical cloud of little masses, nor that Newtonian gravity causes, stabilizes or predicts the orbital.
+
+The model explicitly approximates an infinitely heavy nucleus and uses hydrogenic one-electron functions. Setting `Z=26` would describe a hydrogen-like one-electron ion at that nuclear charge in this simplified model, **not neutral iron**. Neutral iron has multiple interacting electrons, shielding, exchange and correlation. A reliable iron source needs a suitable multi-electron quantum-chemistry or atomic-structure calculation with its basis, method, charge state, spin and provenance recorded. The next domain input must therefore be an externally validated electronic density grid, not a relabelled hydrogenic 3d orbital.
+
+The source is a finite voxel quadrature. Its captured probability depends on grid extent and resolution; the omitted tail is reported. Grid refinement, angular orientation tests and convergence of multipole moments remain part of the validation. The gravitational output is extremely weak at atomic scales and is being used here to test mathematical mass-distribution and multipole handling, not to explain atomic binding.
+
+**Implementation status:** the hydrogenic source bridge is implemented and CI-tested. Multi-electron neutral-iron density import, general Gaussian-cube ingestion, nuclear mass integration and any empirical claim of improved physical prediction remain unimplemented.
