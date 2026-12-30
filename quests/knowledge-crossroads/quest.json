@@ -1,0 +1,714 @@
+{
+  "schema_version": "1.0.0",
+  "quest_id": "quest.matrixgame.knowledge-crossroads",
+  "version": "0.1.0",
+  "status": "EXPERIMENTAL",
+  "default_locale": "de",
+  "locales": [
+    "de",
+    "en"
+  ],
+  "title": {
+    "de": "Die Wissensbrücke — Eine Reise durch sechs Welten",
+    "en": "The Knowledge Bridge — A Journey Through Six Worlds"
+  },
+  "summary": {
+    "de": "Ein textbasiertes Serious-Learning-Abenteuer. Verbinde die sechs Matrixgame-Welten mit Datenstrukturen, Graphen, Logik, SI-Rechnung, Biologie, Energiebilanzen und sauberer Beweisführung.",
+    "en": "A text-based serious-learning adventure. Connect the six Matrixgame worlds through data structures, graphs, logic, SI calculations, biology, energy accounting and careful evidence handling."
+  },
+  "worlds": [
+    "Aurelia",
+    "Vulkan",
+    "Sylva",
+    "Noctis",
+    "Solaria",
+    "Pelagia"
+  ],
+  "learning_objectives": [
+    {
+      "id": "choose-data-structures",
+      "statement": {
+        "de": "Eine Datenstruktur passend zum Zugriffsmuster auswählen.",
+        "en": "Choose a data structure that matches the access pattern."
+      }
+    },
+    {
+      "id": "model-knowledge-links",
+      "statement": {
+        "de": "Wissensbeziehungen als Graph modellieren und durchsuchen.",
+        "en": "Model and traverse knowledge relationships as a graph."
+      }
+    },
+    {
+      "id": "apply-logic-and-units",
+      "statement": {
+        "de": "Boolesche Logik und SI-Einheiten korrekt anwenden.",
+        "en": "Apply Boolean logic and SI units correctly."
+      }
+    },
+    {
+      "id": "bound-cross-domain-analogies",
+      "statement": {
+        "de": "Biologische Modelle nutzen, ohne Mechanismen gleichzusetzen.",
+        "en": "Use biological models without conflating mechanisms."
+      }
+    },
+    {
+      "id": "track-scientific-claims",
+      "statement": {
+        "de": "Quellenbericht, Modell, Hypothese und gesicherte Evidenz unterscheiden.",
+        "en": "Distinguish source reports, models, hypotheses and established evidence."
+      }
+    },
+    {
+      "id": "evaluate-learning-transfer",
+      "statement": {
+        "de": "Lernerfolg durch Anwendung, Behalten und Transfer mehrdimensional bewerten.",
+        "en": "Evaluate learning through application, retention and multidimensional transfer."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "src-data-structures-video",
+      "uri": "https://www.youtube.com/watch?v=413_qUjuLPQ",
+      "content_status": "description_only",
+      "epistemic_role": "SOURCE_CONTEXT",
+      "note": "Im Browser sichtbare Videobeschreibung nennt Arrays, Heaps, balancierte Bäume, Skip Lists, Tries, Suffix Arrays und Cuckoo Hashing; kein vollständiges Transkript."
+    },
+    {
+      "source_id": "src-open-data-structures",
+      "uri": "https://opendatastructures.org/",
+      "content_status": "parsed_text",
+      "epistemic_role": "INDEPENDENT_REFERENCE",
+      "note": "Offenes Lehrbuch als Referenz für Listen, Queues, Hash Tables, Suchbäume, Tries und Graphen."
+    },
+    {
+      "source_id": "src-mit-algorithms",
+      "uri": "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/",
+      "content_status": "metadata_only",
+      "epistemic_role": "INDEPENDENT_REFERENCE",
+      "note": "Kursreferenz; einzelne Lehrinhalte sind in dieser Aufnahme nicht vollständig geprüft."
+    },
+    {
+      "source_id": "src-logic-gates-tab",
+      "uri": "https://www.youtube.com/watch?v=DOjP8rTjCWs",
+      "content_status": "metadata_only",
+      "epistemic_role": "SOURCE_CONTEXT",
+      "note": "Offener Tab zur Einführung in Logikschaltungen; Titel/Metadaten allein belegen keine Videoinhalte. Die Wahrheitstabelle ist hier Teil der definierten Aufgabe."
+    },
+    {
+      "source_id": "src-si-tab",
+      "uri": "https://de.wikipedia.org/wiki/Internationales_Einheitensystem",
+      "content_status": "metadata_only",
+      "epistemic_role": "SOURCE_CONTEXT",
+      "note": "Offener Tab als Themenhinweis; keine Inhalte aus der Seite abgerufen. Die Rechenaufgabe gibt ihre Einheiten explizit vor."
+    },
+    {
+      "source_id": "src-immune-video",
+      "uri": "https://www.youtube.com/watch?v=nek0lyV8D9o",
+      "content_status": "partial_transcript",
+      "epistemic_role": "SOURCE_CONTEXT",
+      "note": "Teiltranskript zu Barrieren und angeborener Immunabwehr; dient nur als Lernkontext."
+    },
+    {
+      "source_id": "src-nci-immunity",
+      "uri": "https://www.cancer.gov/research/areas/public-health/immune-system-microbiome",
+      "content_status": "parsed_text",
+      "epistemic_role": "INDEPENDENT_REFERENCE",
+      "note": "NCI-Referenz zur Immunbiologie; keine persönliche medizinische Aussage."
+    },
+    {
+      "source_id": "src-fusion-video",
+      "uri": "https://www.youtube.com/watch?v=lj4IC70kDIU",
+      "content_status": "partial_transcript",
+      "epistemic_role": "SOURCE_CONTEXT",
+      "note": "Teiltranskript führt Plasma, Fusion und magnetischen Einschluss ein."
+    },
+    {
+      "source_id": "src-iter-progress",
+      "uri": "https://www.iter.org/project/road-iter",
+      "content_status": "parsed_text",
+      "epistemic_role": "INDEPENDENT_REFERENCE",
+      "note": "Projektfortschritt und Inbetriebnahme sind von kommerzieller Stromerzeugung zu unterscheiden."
+    },
+    {
+      "source_id": "src-consciousness-interview",
+      "uri": "https://www.youtube.com/watch?v=77UpnbV-Q-U",
+      "content_status": "partial_transcript",
+      "epistemic_role": "OPEN_QUESTION",
+      "note": "Teiltranskript dokumentiert die Position des Interviewgasts; keine Bestätigung einer gehirnunabhängigen Bewusstseinsform."
+    },
+    {
+      "source_id": "src-gaming-video",
+      "uri": "https://www.youtube.com/watch?v=Ts2rfY6naGU",
+      "content_status": "partial_transcript",
+      "epistemic_role": "SOURCE_CONTEXT",
+      "note": "Teiltranskript nutzt Spiele als Beispiele für historische Erkundung und räumlich-logische Aufgaben."
+    },
+    {
+      "source_id": "src-gaming-meta-analysis",
+      "uri": "https://www.sciencedirect.com/science/article/pii/S000169182600911X",
+      "content_status": "parsed_text",
+      "epistemic_role": "INDEPENDENT_REFERENCE",
+      "note": "Systematische Übersichtsarbeit/Meta-Analyse; Zusammenhänge sind klein und domänenspezifisch, nicht als universeller Intelligenzgewinn zu lesen."
+    },
+    {
+      "source_id": "src-open-source-definition",
+      "uri": "https://opensource.org/osd",
+      "content_status": "parsed_text",
+      "epistemic_role": "INDEPENDENT_REFERENCE",
+      "note": "OSI Open Source Definition; freie Weitergabe, Quellcode, abgeleitete Werke, Nichtdiskriminierung und Technologie-Neutralität."
+    },
+    {
+      "source_id": "src-json-schema",
+      "uri": "https://json-schema.org/specification",
+      "content_status": "parsed_text",
+      "epistemic_role": "INDEPENDENT_REFERENCE",
+      "note": "Offizielle Spezifikationsseite; die aktuelle JSON-Schema-Dialektversion ist 2020-12."
+    },
+    {
+      "source_id": "src-reuse-spec",
+      "uri": "https://reuse.software/spec/",
+      "content_status": "parsed_text",
+      "epistemic_role": "INDEPENDENT_REFERENCE",
+      "note": "REUSE-Spezifikation zur eindeutigen maschinenlesbaren Lizenz- und Copyright-Kennzeichnung."
+    }
+  ],
+  "scoring_policy": {
+    "policy_id": "matrixgame.learning.vector.v1",
+    "version": "1.0.0",
+    "max_points_per_scene": 20,
+    "dimensions": {
+      "accuracy": 10,
+      "reasoning": 4,
+      "evidence_hygiene": 3,
+      "transfer": 3
+    },
+    "wrong_answer_penalty": 0,
+    "hint_penalty": 0,
+    "skip_penalty": 0,
+    "pause_penalty": 0,
+    "speed_bonus": 0
+  },
+  "scene_order": [
+    "scene-01-aurelia-index",
+    "scene-02-pelagia-graph",
+    "scene-03-solaria-logic",
+    "scene-04-solaria-density",
+    "scene-05-sylva-analogy",
+    "scene-06-vulkan-energy",
+    "scene-07-noctis-evidence",
+    "scene-08-collective-learning"
+  ],
+  "scenes": [
+    {
+      "id": "scene-01-aurelia-index",
+      "world": "Aurelia",
+      "narration": {
+        "de": "Aurelia bewahrt 10.000 Wissensknoten. Die Archivare finden einen Knoten über seine unveränderliche Concept-ID. Der bisherige lineare Suchlauf wird bei jeder neuen Frage langsamer.",
+        "en": "Aurelia stores 10,000 knowledge nodes. Archivists retrieve a node by its stable Concept ID. The current linear scan slows every lookup."
+      },
+      "prompt": {
+        "de": "Welche Datenstruktur passt am besten zu häufigen exakten ID-Abfragen, wenn die Reihenfolge der Einträge nicht wichtig ist?",
+        "en": "Which data structure best fits frequent exact ID lookups when entry order is not important?"
+      },
+      "answer_type": "SINGLE_SELECT",
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": {
+            "de": "ArrayList — jeden Eintrag der Reihe nach prüfen.",
+            "en": "ArrayList — scan every entry in sequence."
+          }
+        },
+        {
+          "choice_id": "B",
+          "label": {
+            "de": "HashMap — Concept-ID direkt auf den Wissensknoten abbilden.",
+            "en": "HashMap — map each Concept ID to its knowledge node."
+          }
+        },
+        {
+          "choice_id": "C",
+          "label": {
+            "de": "PriorityQueue — den Eintrag mit der höchsten Priorität entnehmen.",
+            "en": "PriorityQueue — remove the entry with the highest priority."
+          }
+        }
+      ],
+      "correct_choice_id": "B",
+      "explanation": {
+        "de": "Eine HashMap bietet für exakte Schlüsselabfragen typischerweise erwartete O(1)-Kosten. Kollisionen und Lastfaktor bleiben relevant; die Struktur ist nicht automatisch sortiert. Entscheidend ist das Zugriffsmuster.",
+        "en": "A HashMap typically offers expected O(1) cost for exact key lookups. Collisions and load factor still matter; the structure is not automatically sorted. The workload determines the choice."
+      },
+      "hint": {
+        "de": "Frage dich: Brauchst du Reihenfolge, Priorität oder direkten Zugriff über einen Schlüssel?",
+        "en": "Ask yourself: do you need ordering, priority, or direct lookup by a key?"
+      },
+      "competencies": [
+        "RECOGNIZE",
+        "EXPLAIN",
+        "APPLY"
+      ],
+      "source_refs": [
+        "src-data-structures-video",
+        "src-open-data-structures",
+        "src-mit-algorithms"
+      ],
+      "scoring": {
+        "accuracy": 10,
+        "reasoning": 4,
+        "evidence_hygiene": 3,
+        "transfer": 3,
+        "wrong_answer_penalty": 0,
+        "hint_penalty": 0,
+        "skip_penalty": 0
+      }
+    },
+    {
+      "id": "scene-02-pelagia-graph",
+      "world": "Pelagia",
+      "narration": {
+        "de": "Pelagia verbindet sechs Städte über viele wechselnde Routen. Manche Städte haben wenige, andere viele Verbindungen. Das Netzwerk soll nach erreichbaren Orten durchsucht werden.",
+        "en": "Pelagia connects six cities through changing routes. Some cities have few links, others many. The network must be searched for reachable places."
+      },
+      "prompt": {
+        "de": "Welches Modell repräsentiert solche Beziehungen am direktesten und unterstützt BFS/DFS?",
+        "en": "Which model represents these relationships directly and supports BFS/DFS?"
+      },
+      "answer_type": "SINGLE_SELECT",
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": {
+            "de": "Graph mit Adjazenzliste.",
+            "en": "A graph with an adjacency list."
+          }
+        },
+        {
+          "choice_id": "B",
+          "label": {
+            "de": "Ein einzelner Zahlenwert pro Stadt.",
+            "en": "A single numeric value per city."
+          }
+        },
+        {
+          "choice_id": "C",
+          "label": {
+            "de": "Heap, der nur das nächste Prioritätselement liefert.",
+            "en": "A heap that only returns the next priority element."
+          }
+        }
+      ],
+      "correct_choice_id": "A",
+      "explanation": {
+        "de": "Ein Graph modelliert Knoten und Kanten. Bei einer Adjazenzliste benötigt die Darstellung O(V+E) Speicher; BFS/DFS laufen in O(V+E).",
+        "en": "A graph models vertices and edges. An adjacency-list representation uses O(V+E) space; BFS/DFS run in O(V+E)."
+      },
+      "hint": {
+        "de": "Die Frage handelt von Beziehungen zwischen Orten, nicht von einer Rangliste.",
+        "en": "The question is about relationships between places, not a ranked list."
+      },
+      "competencies": [
+        "RECOGNIZE",
+        "EXPLAIN",
+        "TRANSFER"
+      ],
+      "source_refs": [],
+      "scoring": {
+        "accuracy": 10,
+        "reasoning": 4,
+        "evidence_hygiene": 3,
+        "transfer": 3,
+        "wrong_answer_penalty": 0,
+        "hint_penalty": 0,
+        "skip_penalty": 0
+      }
+    },
+    {
+      "id": "scene-03-solaria-logic",
+      "world": "Solaria",
+      "narration": {
+        "de": "Solarias Türsteuerung nutzt ein AND-Gatter. Der erste Eingang ist 1, der zweite Eingang ist 0. Das Gatter folgt der klassischen Booleschen UND-Regel.",
+        "en": "Solaria's gate controller uses an AND gate. The first input is 1 and the second input is 0. The gate follows the classical Boolean AND rule."
+      },
+      "prompt": {
+        "de": "Welchen Ausgang liefert AND(1, 0)?",
+        "en": "What output does AND(1, 0) produce?"
+      },
+      "answer_type": "SINGLE_SELECT",
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": {
+            "de": "1 — mindestens ein Eingang ist 1.",
+            "en": "1 — at least one input is 1."
+          }
+        },
+        {
+          "choice_id": "B",
+          "label": {
+            "de": "0 — beide Eingänge müssen 1 sein.",
+            "en": "0 — both inputs must be 1."
+          }
+        },
+        {
+          "choice_id": "C",
+          "label": {
+            "de": "Unbestimmt — AND hat keine feste Wahrheitstabelle.",
+            "en": "Undefined — AND has no fixed truth table."
+          }
+        }
+      ],
+      "correct_choice_id": "B",
+      "explanation": {
+        "de": "Bei AND ist der Ausgang nur dann 1, wenn alle Eingänge 1 sind. Der offene YouTube-Tab zu Schaltnetzen ist hier nur ein Lernhinweis; die Aufgabe definiert ihre eigene Wahrheitstabelle.",
+        "en": "For AND, the output is 1 only when all inputs are 1. The open logic-circuits video tab is only a learning pointer; this puzzle defines its own truth table."
+      },
+      "hint": {
+        "de": "Ein UND-Gatter verlangt, dass beide Bedingungen gleichzeitig erfüllt sind.",
+        "en": "An AND gate requires both conditions to be true at the same time."
+      },
+      "competencies": [
+        "RECOGNIZE",
+        "APPLY"
+      ],
+      "source_refs": [
+        "src-logic-gates-tab"
+      ],
+      "scoring": {
+        "accuracy": 10,
+        "reasoning": 4,
+        "evidence_hygiene": 3,
+        "transfer": 3,
+        "wrong_answer_penalty": 0,
+        "hint_penalty": 0,
+        "skip_penalty": 0
+      }
+    },
+    {
+      "id": "scene-04-solaria-density",
+      "world": "Solaria",
+      "narration": {
+        "de": "Im Solaria-Labor liegt ein vollständig definierter Modellkörper: Masse 2 kg, Volumen 0,001 m³. Es geht um eine Rechenprüfung, nicht um eine Messung aus der realen Welt.",
+        "en": "In Solaria's lab, a model object is fully specified: mass 2 kg, volume 0.001 m³. This is a calculation check, not a real-world measurement."
+      },
+      "prompt": {
+        "de": "Welche Dichte ergibt sich aus ρ = m / V?",
+        "en": "What density follows from ρ = m / V?"
+      },
+      "answer_type": "SINGLE_SELECT",
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": {
+            "de": "2 kg/m³",
+            "en": "2 kg/m³"
+          }
+        },
+        {
+          "choice_id": "B",
+          "label": {
+            "de": "2.000 kg/m³",
+            "en": "2,000 kg/m³"
+          }
+        },
+        {
+          "choice_id": "C",
+          "label": {
+            "de": "0,002 kg/m³",
+            "en": "0.002 kg/m³"
+          }
+        }
+      ],
+      "correct_choice_id": "B",
+      "explanation": {
+        "de": "ρ = 2 kg / 0,001 m³ = 2.000 kg/m³. Die Einheiten bleiben konsistent, weil die Werte bereits in kg und m³ angegeben sind.",
+        "en": "ρ = 2 kg / 0.001 m³ = 2,000 kg/m³. The units are consistent because the values are already given in kg and m³."
+      },
+      "hint": {
+        "de": "Durch 0,001 teilen entspricht mit 1.000 multiplizieren.",
+        "en": "Dividing by 0.001 is the same as multiplying by 1,000."
+      },
+      "competencies": [
+        "CALCULATE",
+        "APPLY"
+      ],
+      "source_refs": [
+        "src-si-tab"
+      ],
+      "scoring": {
+        "accuracy": 10,
+        "reasoning": 4,
+        "evidence_hygiene": 3,
+        "transfer": 3,
+        "wrong_answer_penalty": 0,
+        "hint_penalty": 0,
+        "skip_penalty": 0
+      }
+    },
+    {
+      "id": "scene-05-sylva-analogy",
+      "world": "Sylva",
+      "narration": {
+        "de": "Sylvas Biosphäre untersucht angeborene Abwehr, adaptive Immunität und die Anpassung von Tumoren. Die Welt möchte daraus Ideen für robuste, verteilte Systeme gewinnen, ohne Biologie und Informatik zu vermischen.",
+        "en": "Sylva's biosphere studies innate defense, adaptive immunity and tumor adaptation. The world wants ideas for resilient distributed systems without conflating biology and computing."
+      },
+      "prompt": {
+        "de": "Welche Übertragung ist methodisch am saubersten?",
+        "en": "Which cross-domain transfer is methodologically safest?"
+      },
+      "answer_type": "SINGLE_SELECT",
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": {
+            "de": "Immunzellen sind im Grunde Software-Agenten und funktionieren identisch.",
+            "en": "Immune cells are basically software agents and work identically."
+          }
+        },
+        {
+          "choice_id": "B",
+          "label": {
+            "de": "Biologische Prozesse beweisen, dass jedes technische System gleich aufgebaut sein muss.",
+            "en": "Biological processes prove that every technical system must have the same structure."
+          }
+        },
+        {
+          "choice_id": "C",
+          "label": {
+            "de": "Verteilte Erkennung und Rückkopplung als begrenzte Analogie nutzen; biologische Mechanismen getrennt halten.",
+            "en": "Use distributed detection and feedback as a limited analogy while keeping biological mechanisms distinct."
+          }
+        }
+      ],
+      "correct_choice_id": "C",
+      "explanation": {
+        "de": "Biologie kann Fragen zu verteilten Signalen, Abwehr, Anpassung und Rückkopplung inspirieren. Eine Analogie ist kein Identitäts- oder Kausalitätsbeweis.",
+        "en": "Biology can inspire questions about distributed signals, defense, adaptation and feedback. An analogy is not proof of identity or causation."
+      },
+      "hint": {
+        "de": "Gute Analogien übertragen eine klar benannte Struktur und bewahren zugleich Unterschiede.",
+        "en": "Good analogies transfer a clearly named structure while preserving differences."
+      },
+      "competencies": [
+        "EXPLAIN",
+        "TRANSFER",
+        "INVESTIGATE"
+      ],
+      "source_refs": [
+        "src-immune-video",
+        "src-nci-immunity"
+      ],
+      "scoring": {
+        "accuracy": 10,
+        "reasoning": 4,
+        "evidence_hygiene": 3,
+        "transfer": 3,
+        "wrong_answer_penalty": 0,
+        "hint_penalty": 0,
+        "skip_penalty": 0
+      }
+    },
+    {
+      "id": "scene-06-vulkan-energy",
+      "world": "Vulkan",
+      "narration": {
+        "de": "Vulkan entwirft eine zukünftige Fusionszivilisation. Das Modell darf einen Reaktor nicht nur nach einer einzelnen Spitzenzahl beurteilen; Wärme, Materialien, Wartung und Energieauskopplung beeinflussen die Gesamtbilanz.",
+        "en": "Vulkan is designing a future fusion civilization. The model must not judge a reactor from one peak number alone; heat, materials, maintenance and energy conversion affect the overall balance."
+      },
+      "prompt": {
+        "de": "Welche Bewertungsbasis ist am vollständigsten?",
+        "en": "Which evaluation basis is most complete?"
+      },
+      "answer_type": "SINGLE_SELECT",
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": {
+            "de": "Nur die höchste gemessene Plasmatemperatur.",
+            "en": "Only the highest measured plasma temperature."
+          }
+        },
+        {
+          "choice_id": "B",
+          "label": {
+            "de": "Energiebilanz, Wärmeabfuhr, Materialbelastung, Wartung, Verfügbarkeit und Stromauskopplung getrennt messen.",
+            "en": "Measure energy balance, heat removal, material stress, maintenance, availability and electric-power conversion separately."
+          }
+        },
+        {
+          "choice_id": "C",
+          "label": {
+            "de": "Annehmen, dass jeder erfolgreiche Plasmaeinschluss bereits kommerzielle Stromproduktion bedeutet.",
+            "en": "Assume any successful plasma confinement already means commercial electricity production."
+          }
+        }
+      ],
+      "correct_choice_id": "B",
+      "explanation": {
+        "de": "Ein Reaktorprojekt muss physikalische, technische und betriebliche Größen getrennt bilanzieren. Ein Fusions-Experiment oder Anlagenfortschritt ist nicht automatisch ein kommerzielles Kraftwerk.",
+        "en": "A reactor project must account for physical, technical and operational quantities separately. A fusion experiment or facility milestone is not automatically a commercial power plant."
+      },
+      "hint": {
+        "de": "Unterscheide Plasmaeigenschaften, Nettoenergie, Wärmehaushalt und Kraftwerksbetrieb.",
+        "en": "Separate plasma properties, net energy, heat management and power-plant operation."
+      },
+      "competencies": [
+        "EXPLAIN",
+        "APPLY",
+        "INVESTIGATE"
+      ],
+      "source_refs": [
+        "src-fusion-video",
+        "src-iter-progress"
+      ],
+      "scoring": {
+        "accuracy": 10,
+        "reasoning": 4,
+        "evidence_hygiene": 3,
+        "transfer": 3,
+        "wrong_answer_penalty": 0,
+        "hint_penalty": 0,
+        "skip_penalty": 0
+      }
+    },
+    {
+      "id": "scene-07-noctis-evidence",
+      "world": "Noctis",
+      "narration": {
+        "de": "Noctis archiviert ein Interview, in dem der Gast vertritt, Bewusstsein sei nicht vom Gehirn abhängig. Der Auftrag lautet, genau wiederzugeben, was die Quelle sagt, ohne mehr daraus zu machen.",
+        "en": "Noctis archives an interview in which the guest argues that consciousness is not dependent on the brain. The task is to represent what the source says without claiming more than it supports."
+      },
+      "prompt": {
+        "de": "Welcher Evidenzstatus passt für den Satz „Der Interviewgast vertritt diese Position“?",
+        "en": "Which evidence status fits the sentence “The interview guest holds this position”?"
+      },
+      "answer_type": "SINGLE_SELECT",
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": {
+            "de": "FACT — damit ist die Aussage wissenschaftlich bewiesen.",
+            "en": "FACT — this makes the claim scientifically proven."
+          }
+        },
+        {
+          "choice_id": "B",
+          "label": {
+            "de": "SOURCE_REPORT — die Quelle dokumentiert die Position des Gasts; die Wahrheit der These bleibt offen.",
+            "en": "SOURCE_REPORT — the source documents the guest's position; the truth of the thesis remains open."
+          }
+        },
+        {
+          "choice_id": "C",
+          "label": {
+            "de": "MODEL — das Interview ist bereits ein reproduzierbares Experiment.",
+            "en": "MODEL — the interview is already a reproducible experiment."
+          }
+        }
+      ],
+      "correct_choice_id": "B",
+      "explanation": {
+        "de": "Ein Quellenbericht beschreibt, wer was behauptet. Er bestätigt nicht automatisch den behaupteten Sachverhalt. Für die empirische These wären unabhängige Definitionen, Messungen und überprüfbare Belege erforderlich.",
+        "en": "A source report describes who claims what. It does not automatically verify the underlying claim. The empirical thesis would require independent definitions, measurements and testable evidence."
+      },
+      "hint": {
+        "de": "Trenne „Der Gast sagt X“ von „X ist wahr“.",
+        "en": "Separate “The guest says X” from “X is true.”"
+      },
+      "competencies": [
+        "RECOGNIZE",
+        "EXPLAIN",
+        "INVESTIGATE"
+      ],
+      "source_refs": [
+        "src-consciousness-interview"
+      ],
+      "scoring": {
+        "accuracy": 10,
+        "reasoning": 4,
+        "evidence_hygiene": 3,
+        "transfer": 3,
+        "wrong_answer_penalty": 0,
+        "hint_penalty": 0,
+        "skip_penalty": 0
+      }
+    },
+    {
+      "id": "scene-08-collective-learning",
+      "world": "Aurelia",
+      "narration": {
+        "de": "Die sechs Welten möchten wissen, ob die neue Lernkampagne tatsächlich hilft. Ein einzelner Highscore könnte Übung, Glück oder nur kurzfristige Wiedererkennung abbilden.",
+        "en": "The six worlds want to know whether the new learning campaign actually helps. One high score might reflect practice, luck or short-term recognition only."
+      },
+      "prompt": {
+        "de": "Welche Messstrategie liefert das aussagekräftigste Lernbild?",
+        "en": "Which measurement strategy gives the most informative picture of learning?"
+      },
+      "answer_type": "SINGLE_SELECT",
+      "choices": [
+        {
+          "choice_id": "A",
+          "label": {
+            "de": "Nur die höchste Punktzahl und die schnellste Zeit zählen.",
+            "en": "Only the highest score and fastest time count."
+          }
+        },
+        {
+          "choice_id": "B",
+          "label": {
+            "de": "Sofortleistung, späteres Behalten, Transfer auf neue Aufgaben, Fehlererklärung und freiwillige Verständlichkeits-Rückmeldung getrennt betrachten.",
+            "en": "Measure immediate performance, delayed retention, transfer to new tasks, error explanations and optional clarity feedback separately."
+          }
+        },
+        {
+          "choice_id": "C",
+          "label": {
+            "de": "Die Zahl der gesendeten Nachrichten als Intelligenzmaß verwenden.",
+            "en": "Use the number of messages sent as a measure of intelligence."
+          }
+        }
+      ],
+      "correct_choice_id": "B",
+      "explanation": {
+        "de": "Lernleistung ist mehrdimensional. Ein einzelner Score ist nur eine lokale Aufgabenbeobachtung und kein Maß für die allgemeine Intelligenz oder den Wert eines Menschen.",
+        "en": "Learning is multidimensional. One score is only a local task observation, not a measure of general intelligence or a person's worth."
+      },
+      "hint": {
+        "de": "Frage nach Behalten und Transfer, nicht nur nach dem Moment der Antwort.",
+        "en": "Ask about retention and transfer, not only the moment of answering."
+      },
+      "competencies": [
+        "EXPLAIN",
+        "TRANSFER",
+        "TEACH"
+      ],
+      "source_refs": [
+        "src-gaming-video",
+        "src-gaming-meta-analysis"
+      ],
+      "scoring": {
+        "accuracy": 10,
+        "reasoning": 4,
+        "evidence_hygiene": 3,
+        "transfer": 3,
+        "wrong_answer_penalty": 0,
+        "hint_penalty": 0,
+        "skip_penalty": 0
+      }
+    }
+  ],
+  "accessibility": {
+    "text_only_fallback": true,
+    "keyboard_first": true,
+    "no_time_limit": true,
+    "retry_allowed": true,
+    "pause_allowed": true
+  },
+  "completion_message": {
+    "de": "Die Wissensbrücke ist stabil. Die sechs Welten teilen jetzt nicht nur Antworten, sondern nachvollziehbare Begründungen, Quellenstatus und reproduzierbare Lernpfade.",
+    "en": "The Knowledge Bridge is stable. The six worlds now share not only answers, but traceable reasoning, source status and reproducible learning paths."
+  }
+}
