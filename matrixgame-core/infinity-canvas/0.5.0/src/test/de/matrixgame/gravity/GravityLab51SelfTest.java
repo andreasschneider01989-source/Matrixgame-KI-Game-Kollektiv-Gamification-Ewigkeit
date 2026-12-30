@@ -31,6 +31,7 @@ public final class GravityLab51SelfTest {
         testDynamicBarnesHutMultiSeedSweep();
         testDynamicBarnesHutCloseEncounterSoftening();
         testIcosahedralFarFieldImprovesOnCubic51Set();
+        testGeometryCandidateAuditComparesCommonObjective();
         testNewtonianSimilarityScalingIsCovariant();
         testEnergyNormalizationIsWellConditionedNearZeroTotalEnergy();
         testEqualVolumeSphereRadius();
@@ -42,6 +43,51 @@ public final class GravityLab51SelfTest {
         testAdaptiveRunStaysFiniteAndTracksInvariants();
         testSnapshotCarriesModelProvenance();
         System.out.println("Gravity Lab 51 / 6 self-tests: " + passed + " passed.");
+    }
+
+    private static void testGeometryCandidateAuditComparesCommonObjective() {
+        List<GravityGeometryCandidateAudit.CandidateSummary> summaries =
+                GravityGeometryCandidateAudit.measureCandidates();
+        check(summaries.size() == 5,
+                "geometry audit compares six, eight, twelve, twenty-seven and fifty-one point candidates");
+        String[] names = {"six-axes", "eight-corners", "icosahedral-12",
+                "27-grid-core", "51-grid-plus-shell"};
+        int[] counts = {6, 8, 12, 27, 51};
+        for (int i = 0; i < summaries.size(); i++) {
+            GravityGeometryCandidateAudit.CandidateSummary summary = summaries.get(i);
+            check(summary.name().equals(names[i]) && summary.pointCount() == counts[i],
+                    "geometry candidate identity and point count: " + names[i]);
+            check(summary.centroidResidual() < 1e-12,
+                    "geometry candidate has zero centre of mass: " + names[i]);
+            check(summary.secondMomentIsotropyResidual() < 1e-12,
+                    "geometry candidate has isotropic second moment: " + names[i]);
+            for (int radius = 0; radius < 4; radius++) {
+                check(Double.isFinite(summary.rmsFieldError(radius))
+                                && Double.isFinite(summary.maximumFieldError(radius)),
+                        "geometry candidate field errors are finite: " + names[i]);
+                check(summary.maximumFieldError(radius) >= summary.rmsFieldError(radius),
+                        "geometry maximum field error bounds its RMS: " + names[i]);
+            }
+        }
+        GravityGeometryCandidateAudit.CandidateSummary ico = summaries.get(2);
+        GravityGeometryCandidateAudit.CandidateSummary core27 = summaries.get(3);
+        GravityGeometryCandidateAudit.CandidateSummary module51 = summaries.get(4);
+        near(ico.fourthMomentRatio(), 3.0, 1e-12,
+                "icosahedral shell fourth-order isotropy");
+        near(core27.fourthMomentRatio(), 1.5, 1e-12,
+                "27-grid fourth-order anisotropy");
+        near(module51.fourthMomentRatio(), 3.5, 1e-12,
+                "51-point fourth-order anisotropy");
+        check(module51.rmsFieldError(1) < ico.rmsFieldError(1),
+                "51-point module is more accurate than icosahedral shell at r/R=2");
+        check(ico.rmsFieldError(3) < module51.rmsFieldError(3),
+                "icosahedral shell is more accurate than 51-point module at r/R=5");
+        check(module51.rmsFieldError(1) < core27.rmsFieldError(1),
+                "51-point module improves on 27-grid core at r/R=2");
+        System.out.println("Geometry candidate comparison:");
+        for (GravityGeometryCandidateAudit.CandidateSummary summary : summaries) {
+            System.out.print(summary.toReport());
+        }
     }
 
     private static void testFiftyOneUniqueModuleCoordinates() {
