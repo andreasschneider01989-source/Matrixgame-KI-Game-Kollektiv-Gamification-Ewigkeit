@@ -769,6 +769,10 @@ public final class GravityLab51SelfTest {
                         && relativeDifference(oneSGrid.secondMomentYYBohrSquared(),
                         oneSGrid.secondMomentZZBohrSquared()) < 1e-10,
                 "1s voxel second-moment tensor is isotropic under cubic sampling");
+        check(relativeDifference(oneSGrid.secondMomentXXBohrSquared(), 1.0) < 0.01
+                        && relativeDifference(oneSGrid.secondMomentYYBohrSquared(), 1.0) < 0.01
+                        && relativeDifference(oneSGrid.secondMomentZZBohrSquared(), 1.0) < 0.01,
+                "1s voxel second moments converge near the hydrogenic analytic value");
 
         double pointMassSum = 0.0;
         for (MassPoint point : oneSGrid.massPoints()) pointMassSum += point.mass();
@@ -812,6 +816,35 @@ public final class GravityLab51SelfTest {
                         && relativeDifference(dGrid.secondMomentYYBohrSquared(), 30.0) < 0.02
                         && relativeDifference(dGrid.secondMomentZZBohrSquared(), 66.0) < 0.02,
                 "3d z-squared voxel moments reproduce its expected anisotropic second moments");
+        System.out.printf(java.util.Locale.ROOT,
+                "Hydrogenic voxel capture: 1s=%.9f 2s=%.9f 3d_z2=%.9f; "
+                        + "moments1s=(%.6f,%.6f,%.6f) "
+                        + "moments2s=(%.6f,%.6f,%.6f) "
+                        + "moments3d_z2=(%.6f,%.6f,%.6f)%n",
+                oneSGrid.capturedProbability(), twoSGrid.capturedProbability(),
+                dGrid.capturedProbability(),
+                oneSGrid.secondMomentXXBohrSquared(),
+                oneSGrid.secondMomentYYBohrSquared(),
+                oneSGrid.secondMomentZZBohrSquared(),
+                twoSGrid.secondMomentXXBohrSquared(),
+                twoSGrid.secondMomentYYBohrSquared(),
+                twoSGrid.secondMomentZZBohrSquared(),
+                dGrid.secondMomentXXBohrSquared(),
+                dGrid.secondMomentYYBohrSquared(),
+                dGrid.secondMomentZZBohrSquared());
+        check(oneSGrid.voxelCount() == 48 * 48 * 48
+                        && twoSGrid.voxelCount() == 40 * 40 * 40
+                        && dGrid.voxelCount() == 40 * 40 * 40,
+                "hydrogenic voxel sources preserve the expected cubic grid counts");
+
+        checkDOrbitalGridMoments(HydrogenicOrbitalMassSource.Orbital.THREE_D_XZ,
+                32, 24.0, 54.0, 18.0, 54.0);
+        checkDOrbitalGridMoments(HydrogenicOrbitalMassSource.Orbital.THREE_D_YZ,
+                32, 24.0, 18.0, 54.0, 54.0);
+        checkDOrbitalGridMoments(HydrogenicOrbitalMassSource.Orbital.THREE_D_X2_MINUS_Y2,
+                32, 24.0, 54.0, 54.0, 18.0);
+        checkDOrbitalGridMoments(HydrogenicOrbitalMassSource.Orbital.THREE_D_XY,
+                32, 24.0, 54.0, 54.0, 18.0);
 
         Vec3 dFieldX = GravityFractalModuleLab.directAcceleration(dGrid.massPoints(),
                 new Vec3(probeRadius, 0.0, 0.0), gravitationalConstant);
@@ -823,6 +856,24 @@ public final class GravityLab51SelfTest {
                 dAxisRatio);
         check(dAxisRatio > 1.005,
                 "3d z-squared probability mass source exhibits a measurable quadrupole field");
+    }
+
+    private static void checkDOrbitalGridMoments(
+            HydrogenicOrbitalMassSource.Orbital orbital, int resolution,
+            double extentBohrRadii, double expectedXX, double expectedYY,
+            double expectedZZ) {
+        HydrogenicOrbitalMassSource.GridResult grid =
+                new HydrogenicOrbitalMassSource(orbital, 1.0)
+                        .discretize(resolution, extentBohrRadii);
+        check(grid.capturedProbability() > 0.995,
+                orbital.spectroscopicLabel() + " grid captures more than 99.5 percent");
+        check(grid.centerOfMassMeters().norm()
+                        < 1e-9 * HydrogenicOrbitalMassSource.BOHR_RADIUS_METERS,
+                orbital.spectroscopicLabel() + " voxel centre of mass remains at the nucleus");
+        check(relativeDifference(grid.secondMomentXXBohrSquared(), expectedXX) < 0.02
+                        && relativeDifference(grid.secondMomentYYBohrSquared(), expectedYY) < 0.02
+                        && relativeDifference(grid.secondMomentZZBohrSquared(), expectedZZ) < 0.02,
+                orbital.spectroscopicLabel() + " voxel moments reproduce its analytic angular symmetry");
     }
 
     private static HydrogenicOrbitalMassSource.GridResult threeDz2Grid() {
