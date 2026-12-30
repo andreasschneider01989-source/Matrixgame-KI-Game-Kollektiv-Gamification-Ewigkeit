@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_date": "2026-12-30",
-  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY.",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik.",
   "sources": [
     {
       "id": "yt.vazs.001",
@@ -338,6 +338,86 @@
       "status": "REFERENCE_PAGE_READ",
       "lang": "en",
       "method": "OpenStax text checked via web search; field equations, electromagnetic waves and Lorentz force"
+    },
+    {
+      "id": "yt.vazs.011",
+      "url": "https://www.youtube.com/watch?v=NL6Cg2nPpuA",
+      "title": "Atomstruktur, Radioaktivität, Rutherford und Bohr",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 23,181 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.012",
+      "url": "https://www.youtube.com/watch?v=NPe54JzFYTY",
+      "title": "Spezielle Relativität — Lorentzfaktor, Zeitdilatation",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 28,048 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.013",
+      "url": "https://www.youtube.com/watch?v=7xyAI4CeIFU",
+      "title": "Rätsel der Zeit — Myonen, Atomuhren, Zwillingsparadoxon",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 19,423 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.014",
+      "url": "https://www.youtube.com/watch?v=AJ1prUzQ878",
+      "title": "Energie-Masse-Äquivalenz und relativistischer Impuls",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 19,330 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.openstax.bohr",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+      "title": "OpenStax — Bohr’s Model of the Hydrogen Atom",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; Rutherford and Bohr model sequence and limitations"
+    },
+    {
+      "id": "ref.openstax.time",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+      "title": "OpenStax — Time Dilation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; Lorentz factor and proper time"
+    },
+    {
+      "id": "ref.openstax.length",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-4-length-contraction",
+      "title": "OpenStax — Length Contraction",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; proper length and muon example"
+    },
+    {
+      "id": "ref.openstax.lorentz",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+      "title": "OpenStax — The Lorentz Transformation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; spacetime events and transformation"
+    },
+    {
+      "id": "ref.openstax.energy",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+      "title": "OpenStax — Relativistic Energy",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; rest energy, total energy and energy-momentum relation"
+    },
+    {
+      "id": "ref.openstax.momentum",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
+      "title": "OpenStax — Relativistic Momentum",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; relativistic momentum and Lorentz factor"
     }
   ],
   "access_boundaries": [
