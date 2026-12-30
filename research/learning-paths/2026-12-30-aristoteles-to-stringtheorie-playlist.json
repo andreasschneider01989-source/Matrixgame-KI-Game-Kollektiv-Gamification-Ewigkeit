@@ -11,7 +11,10 @@
       100,
       43
     ],
-    "note": "Metadaten-Snapshot in YouTube-Playlist-Reihenfolge. Relative Veröffentlichungsangaben sind unverändert übernommen und nicht in erfundene Kalenderdaten umgerechnet. Transcript status marks only successful transcript retrieval in this analysis."
+    "note": "Metadaten-Snapshot in YouTube-Playlist-Reihenfolge. Relative Veröffentlichungsangaben sind unverändert übernommen und nicht in erfundene Kalenderdaten umgerechnet. Transcript status marks only successful transcript retrieval in this analysis.",
+    "transcript_retrieved_count": 7,
+    "transcript_not_retrieved_count": 136,
+    "transcript_status_note": "Seven content bodies were retrieved: episodes 1, 2, 3 and 5 via the YouTube transcript capability (German auto-generated ASR with timed segments), and episodes 7, 9 and 58 from a public page scrape where a Transcript section was present (German text, no cue timestamps). Other entries remain NOT_RETRIEVED; this does not establish that captions do not exist."
   },
   "curriculum_arcs": [
     {
@@ -85,7 +88,10 @@
         "track": "German auto-generated ASR",
         "segments": 583,
         "duration_seconds": 1528,
-        "published_at": "2016-10-07T19:00:04Z"
+        "published_at": "2016-10-07T19:00:04Z",
+        "method": "youtube_transcript_capability",
+        "timestamps_available": true,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -101,7 +107,10 @@
         "track": "German auto-generated ASR",
         "segments": 573,
         "duration_seconds": 1562,
-        "published_at": "2016-10-14T19:00:01Z"
+        "published_at": "2016-10-14T19:00:01Z",
+        "method": "youtube_transcript_capability",
+        "timestamps_available": true,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -117,7 +126,10 @@
         "track": "German auto-generated ASR",
         "segments": 372,
         "duration_seconds": 1015,
-        "published_at": "2016-11-04T20:00:03Z"
+        "published_at": "2016-11-04T20:00:03Z",
+        "method": "youtube_transcript_capability",
+        "timestamps_available": true,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -145,7 +157,10 @@
         "track": "German auto-generated ASR",
         "segments": 630,
         "duration_seconds": 1815,
-        "published_at": "2017-01-27T18:00:03Z"
+        "published_at": "2017-01-27T18:00:03Z",
+        "method": "youtube_transcript_capability",
+        "timestamps_available": true,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -169,7 +184,13 @@
       "published_relative": "9 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German page transcript; explicit Transcript section, no cue timestamps",
+        "method": "public_page_scrape",
+        "duration_seconds": 2434,
+        "segments": null,
+        "timestamps_available": false,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -193,7 +214,13 @@
       "published_relative": "9 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German page transcript; explicit Transcript section, no cue timestamps",
+        "method": "public_page_scrape",
+        "duration_seconds": 1897,
+        "segments": null,
+        "timestamps_available": false,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
@@ -781,7 +808,13 @@
       "published_relative": "6 years ago",
       "channel": "Urknall, Weltall und das Leben",
       "transcript": {
-        "status": "NOT_RETRIEVED"
+        "status": "RETRIEVED",
+        "track": "German page transcript; explicit Transcript section, no cue timestamps",
+        "method": "public_page_scrape",
+        "duration_seconds": 2342,
+        "segments": null,
+        "timestamps_available": false,
+        "transcript_retrieval_date": "2026-12-30"
       }
     },
     {
