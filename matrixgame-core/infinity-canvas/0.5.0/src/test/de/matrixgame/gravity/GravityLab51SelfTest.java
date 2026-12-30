@@ -750,15 +750,15 @@ public final class GravityLab51SelfTest {
 
     private static void testGaussianCubeElectronDensityImport() {
         String bohrCube =
-                "Hydrogen test density\\n"
-                + "Total electron density; scalar grid\\n"
-                + "1 0 0 0 1\\n"
-                + "2 1 0 0\\n"
-                + "2 0 1 0\\n"
-                + "2 0 0 1\\n"
-                + "1 1.0 0 0 0\\n"
-                + "1 1 1 1 1 1\\n"
-                + "1 1\\n";
+                "Hydrogen test density\n"
+                + "Total electron density; scalar grid\n"
+                + "1 0 0 0 1\n"
+                + "2 1 0 0\n"
+                + "2 0 1 0\n"
+                + "2 0 0 1\n"
+                + "1 1.0 0 0 0\n"
+                + "1 1 1 1 1 1\n"
+                + "1 1\n";
         GaussianCubeElectronDensitySource.GridResult bohr;
         try {
             bohr = GaussianCubeElectronDensitySource.read(
@@ -787,14 +787,14 @@ public final class GravityLab51SelfTest {
                 "Bohr CUBE atom identity is preserved");
 
         String angstromShearedCube =
-                "Sheared Angstrom grid\\n"
-                + "Single scalar electron density\\n"
-                + "1 0 0 0\\n"
-                + "-2 1 0 0\\n"
-                + "-2 0.5 1 0\\n"
-                + "-2 0 0 1\\n"
-                + "1 1.0 0 0 0\\n"
-                + "1 1 1 1 1 1 1 1\\n";
+                "Sheared Angstrom grid\n"
+                + "Single scalar electron density\n"
+                + "1 0 0 0\n"
+                + "-2 1 0 0\n"
+                + "-2 0.5 1 0\n"
+                + "-2 0 0 1\n"
+                + "1 1.0 0 0 0\n"
+                + "1 1 1 1 1 1 1 1\n";
         GaussianCubeElectronDensitySource.GridResult angstrom;
         try {
             angstrom = GaussianCubeElectronDensitySource.read(
@@ -816,14 +816,14 @@ public final class GravityLab51SelfTest {
                 "sheared CUBE determinant gives the correct cell volume");
 
         String cornerCube =
-                "Corner sample\\n"
-                + "Point order x outer z inner\\n"
-                + "1 0 0 0\\n"
-                + "2 1 0 0\\n"
-                + "2 0 1 0\\n"
-                + "2 0 0 1\\n"
-                + "1 1.0 0 0 0\\n"
-                + "0 0 0 0 0 0 0 8\\n";
+                "Corner sample\n"
+                + "Point order x outer z inner\n"
+                + "1 0 0 0\n"
+                + "2 1 0 0\n"
+                + "2 0 1 0\n"
+                + "2 0 0 1\n"
+                + "1 1.0 0 0 0\n"
+                + "0 0 0 0 0 0 0 8\n";
         GaussianCubeElectronDensitySource.GridResult corner;
         try {
             corner = GaussianCubeElectronDensitySource.read(
@@ -844,11 +844,11 @@ public final class GravityLab51SelfTest {
                 "negative NATOMS multi-dataset CUBE is rejected");
         expectCubeImportFailure(bohrCube.replace("1 0 0 0 1", "1 0 0 0 2"),
                 "multi-channel NVAL CUBE is rejected");
-        expectCubeImportFailure(bohrCube.replace("1 1 1 1 1 1\\n", "1 1 1 1 1 1 -0.5\\n"),
+        expectCubeImportFailure(bohrCube.replace("1 1 1 1 1 1\n", "1 1 1 1 1 1 -0.5\n"),
                 "signed difference density is rejected as total electron density");
-        expectCubeImportFailure(bohrCube.replace("1 1\\n", "1 1 1\\n"),
+        expectCubeImportFailure(bohrCube.replace("1 1\n", "1 1 1\n"),
                 "extra CUBE scalar values are rejected");
-        expectCubeImportFailure(bohrCube.replace("1 1\\n", ""),
+        expectCubeImportFailure(bohrCube.replace("1 1\n", ""),
                 "truncated CUBE scalar data is rejected");
 
         System.out.printf(java.util.Locale.ROOT,
