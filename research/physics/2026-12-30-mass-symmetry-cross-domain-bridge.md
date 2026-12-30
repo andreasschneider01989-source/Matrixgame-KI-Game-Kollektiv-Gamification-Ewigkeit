@@ -248,3 +248,21 @@ Next gates:
 4. Compare moments and external multipoles against direct voxel-source evaluation.
 5. Apply the 6/8/12/27/51 geometric candidates to exactly the same measured source and objective.
 6. Only after neutral-iron data provenance is verified, use an iron calculation; do not substitute a hydrogenic Z=26 state for neutral Fe.
+
+
+## 10. Grid convergence and finite-domain error accounting
+
+The analytic hydrogenic voxel source now has separate tests for discretization convergence and finite-domain truncation.
+
+For 1s at fixed half extent 12 a0, the 24³ → 64³ resolution sweep reduced the relative error of the second moment Mxx from 3.51199% to 0.0770519%, while captured probability increased from 0.968825809 to 0.999242777.
+
+For 3d_z2 at fixed half extent 24 a0, coarse-grid moments were compared with an n=64 grid reference over the same finite box. The combined Mxx/Mzz moment distance decreased from 0.269241 at 16³ to 0.00359520 at 40³.
+
+A separate 3d_z2 extent sweep held voxel spacing at approximately 2/3 a0 while increasing both the box and resolution:
+- 48³, half extent 16 a0: captured probability 0.947455186; moments Mxx=26.948840935, Mzz=56.954743528.
+- 72³, half extent 24 a0: captured probability 0.998373926; moments Mxx=29.801804653, Mzz=65.360216559.
+- 96³, half extent 32 a0: captured probability 0.999969392; moments Mxx=29.993585932, Mzz=65.978286948.
+
+For the hydrogenic 3d_z2 full-space analytic reference, Mxx=Myy=30 a0² and Mzz=66 a0². The final expanded grid's relative errors were 0.0213802% and 0.0328986%, respectively.
+
+These tests reveal an important numerical distinction: increasing resolution inside a fixed finite box reduces voxel quadrature error, but cannot recover the probability tail outside that box. Since second moments weight density by squared distance, finite-domain truncation can remain a material bias even after voxel-level quadrature is fine. Therefore every imported density should report both its resolution and physical extent, plus an integrated electron-count residual; a converged grid at fixed extent does not by itself establish convergence to the full-space density.
