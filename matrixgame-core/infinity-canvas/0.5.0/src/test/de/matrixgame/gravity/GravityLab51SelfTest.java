@@ -14,6 +14,10 @@ public final class GravityLab51SelfTest {
         testFiftyOneUniqueModuleCoordinates();
         testSecondMomentIsIsotropic();
         testFourthMomentRecordsCubicAnisotropy();
+        testIcosahedralShellHasFourthOrderIsotropy();
+        testRecursiveModuleCountsAndRandomMassLedger();
+        testModuleTreeForceConvergesToDirectSummation();
+        testIcosahedralFarFieldImprovesOnCubic51Set();
         testNewtonianSimilarityScalingIsCovariant();
         testEnergyNormalizationIsWellConditionedNearZeroTotalEnergy();
         testEqualVolumeSphereRadius();
@@ -73,6 +77,135 @@ public final class GravityLab51SelfTest {
                         && audit.radialShellCounts().get(3.0) == 8
                         && audit.radialShellCounts().get(5.0) == 24,
                 "radial shell occupancy is exactly 1/6/12/8/24");
+    }
+
+
+    private static void testIcosahedralShellHasFourthOrderIsotropy() {
+        List<Vec3> directions = GravityFractalModuleLab.icosahedralDirectionsForAudit();
+        check(directions.size() == 12, "icosahedral shell has 12 directions");
+        double sx = 0.0, sy = 0.0, sz = 0.0;
+        double xx = 0.0, yy = 0.0, zz = 0.0, xy = 0.0, xz = 0.0, yz = 0.0;
+        double xxxx = 0.0, yyyy = 0.0, zzzz = 0.0;
+        double xxyy = 0.0, xxzz = 0.0, yyzz = 0.0;
+        for (Vec3 point : directions) {
+            sx += point.x(); sy += point.y(); sz += point.z();
+            xx += point.x() * point.x(); yy += point.y() * point.y(); zz += point.z() * point.z();
+            xy += point.x() * point.y(); xz += point.x() * point.z(); yz += point.y() * point.z();
+            xxxx += Math.pow(point.x(), 4); yyyy += Math.pow(point.y(), 4);
+            zzzz += Math.pow(point.z(), 4);
+            xxyy += point.x() * point.x() * point.y() * point.y();
+            xxzz += point.x() * point.x() * point.z() * point.z();
+            yyzz += point.y() * point.y() * point.z() * point.z();
+        }
+        near(sx, 0.0, 1e-12, "icosahedral centroid x");
+        near(sy, 0.0, 1e-12, "icosahedral centroid y");
+        near(sz, 0.0, 1e-12, "icosahedral centroid z");
+        near(xx, 4.0, 1e-12, "icosahedral second moment xx");
+        near(yy, 4.0, 1e-12, "icosahedral second moment yy");
+        near(zz, 4.0, 1e-12, "icosahedral second moment zz");
+        near(xy, 0.0, 1e-12, "icosahedral second moment xy");
+        near(xz, 0.0, 1e-12, "icosahedral second moment xz");
+        near(yz, 0.0, 1e-12, "icosahedral second moment yz");
+        near(xxxx, 2.4, 1e-12, "icosahedral fourth pure xxxx");
+        near(yyyy, 2.4, 1e-12, "icosahedral fourth pure yyyy");
+        near(zzzz, 2.4, 1e-12, "icosahedral fourth pure zzzz");
+        near(xxyy, 0.8, 1e-12, "icosahedral fourth mixed xxyy");
+        near(xxzz, 0.8, 1e-12, "icosahedral fourth mixed xxzz");
+        near(yyzz, 0.8, 1e-12, "icosahedral fourth mixed yyzz");
+        near(xxxx / xxyy, 3.0, 1e-12, "icosahedral fourth-order isotropy ratio");
+    }
+
+    private static void testRecursiveModuleCountsAndRandomMassLedger() {
+        int[] expectedCounts = {1, 12, 144, 1728, 20736};
+        for (int depth = 0; depth < expectedCounts.length; depth++) {
+            GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                    42L, depth, 10.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+            check(model.leafCount() == expectedCounts[depth],
+                    "12-ary module count at depth " + depth);
+            near(model.totalMass(), 10.0, 1e-12, "module total mass");
+            check(model.centerOfMass().norm() < 1e-10,
+                    "random radial-shell masses preserve the global centre of mass");
+            check(model.boundingRadius() <= model.nominalRadius() + 1e-10,
+                    "recursive children remain inside the parent support radius");
+        }
+
+        GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                42L, 3, 10.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+        double minimumMass = Double.POSITIVE_INFINITY;
+        double maximumMass = 0.0;
+        double summedMass = 0.0;
+        for (MassPoint leaf : model.leaves()) {
+            minimumMass = Math.min(minimumMass, leaf.mass());
+            maximumMass = Math.max(maximumMass, leaf.mass());
+            summedMass += leaf.mass();
+        }
+        check(model.massShellCount() > 1, "radial shells receive seeded mass multipliers");
+        check(maximumMass / minimumMass > 1.1,
+                "random shell masses create real but bounded submass contrasts");
+        near(summedMass, 10.0, 1e-10, "random shell masses renormalize to exact module mass");
+
+        List<GravityFractalModuleLab.DensityBin> profile = model.densityProfile(16);
+        check(profile.size() == 16, "radial density profile has requested bin count");
+        near(profile.get(profile.size() - 1).cumulativeMass(), 10.0, 1e-10,
+                "radial density profile conserves total mass");
+        for (GravityFractalModuleLab.DensityBin bin : profile) {
+            check(Double.isFinite(bin.density()) && bin.density() >= 0.0,
+                    "radial density bins remain finite and non-negative");
+        }
+    }
+
+    private static void testModuleTreeForceConvergesToDirectSummation() {
+        GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                42L, 3, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+        Vec3 probe = new Vec3(4.0 * model.boundingRadius(), 0.0, 0.0);
+        Vec3 exact = GravityFractalModuleLab.directAcceleration(model.leaves(), probe, 1.0);
+        GravityFractalModuleLab.FieldEstimate uncompressed =
+                model.accelerationAt(probe, 1.0, 0.0);
+        nearVectorRelative(uncompressed.acceleration(), exact, 2e-13,
+                "theta zero module traversal equals direct summation");
+        check(uncompressed.leafInteractions() == model.leafCount(),
+                "theta zero visits every leaf");
+
+        GravityFractalModuleLab.FieldEstimate compressed =
+                model.accelerationAt(probe, 1.0, 0.50);
+        check(compressed.acceptedModules() > 0,
+                "finite opening angle accepts a distant aggregate module");
+        check(compressed.sourceEvaluations() < model.leafCount(),
+                "module aggregation reduces source evaluations");
+        check(GravityFractalModuleLab.relativeFieldError(compressed.acceleration(), exact) < 2e-4,
+                "far-field module approximation remains within the tested error budget");
+    }
+
+    private static void testIcosahedralFarFieldImprovesOnCubic51Set() {
+        GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                42L, 3, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+        Vec3 fractalProbe = new Vec3(4.0 * model.boundingRadius(), 0.0, 0.0);
+        Vec3 fractalExact = GravityFractalModuleLab.directAcceleration(
+                model.leaves(), fractalProbe, 1.0);
+        Vec3 fractalMonopole = GravityFractalModuleLab.directAcceleration(
+                java.util.Collections.singletonList(
+                        new MassPoint("fractal-monopole", 1.0, Vec3.ZERO, Vec3.ZERO)),
+                fractalProbe, 1.0);
+        double fractalError = GravityFractalModuleLab.relativeFieldError(
+                fractalMonopole, fractalExact);
+
+        List<MassPoint> cubic51 = new java.util.ArrayList<MassPoint>();
+        double inverseOuterRadius = 1.0 / Math.sqrt(5.0);
+        for (int i = 0; i < GravityLab51Scenario.moduleOffsets(1.0).size(); i++) {
+            cubic51.add(new MassPoint("cubic51-" + i, 1.0 / 51.0,
+                    GravityLab51Scenario.moduleOffsets(1.0).get(i).scale(inverseOuterRadius),
+                    Vec3.ZERO));
+        }
+        Vec3 cubicProbe = new Vec3(4.0, 0.0, 0.0);
+        Vec3 cubicExact = GravityFractalModuleLab.directAcceleration(cubic51, cubicProbe, 1.0);
+        Vec3 cubicMonopole = GravityFractalModuleLab.directAcceleration(
+                java.util.Collections.singletonList(
+                        new MassPoint("cubic51-monopole", 1.0, Vec3.ZERO, Vec3.ZERO)),
+                cubicProbe, 1.0);
+        double cubicError = GravityFractalModuleLab.relativeFieldError(cubicMonopole, cubicExact);
+        check(fractalError < 2e-4, "icosahedral far-field monopole residual is small");
+        check(fractalError < cubicError * 0.5,
+                "fourth-order isotropic module improves the tested far field over the cubic 51 set");
     }
 
     private static void testNewtonianSimilarityScalingIsCovariant() {
