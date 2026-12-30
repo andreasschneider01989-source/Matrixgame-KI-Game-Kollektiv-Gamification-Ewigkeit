@@ -62,7 +62,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
 
-- [Grid Tactics AI Lab v0.3](GRID_TACTICS_AND_MINIMAX_V0_1.md) — editierbares 2D-Taktikspiel mit Treffer-Vorschau, Round-Robin aller vier KI-Profile und ausführbarem Java-JAR.
+- [Grid Tactics AI Lab v0.5](GRID_TACTICS_AND_MINIMAX_V0_1.md) — editierbares Zwei-Team-Taktikspiel mit separater Live-KI-Konfiguration, messbarem Suchprotokoll, Wiederholungsremis und ausführbarem Java-JAR.
 - [GRID-TACTICS-001](learning-quests/GRID-TACTICS-001.md) — freiwillige erste Partie und Beobachtungs-/Strategiequest.
 
 - [GRID-TACTICS-002](learning-quests/GRID-TACTICS-002.md) — Evaluierungsprofile, KI-gegen-KI und farbgetauschte Vergleiche.
@@ -70,3 +70,6 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 - [Grid Tactics AI Lab v0.4](GRID_TACTICS_AND_MINIMAX_V0_1.md) — ausführbarer Zwei-Team-Editor mit Mensch/KI-Menüs pro Farbe, Wiederholungsremis, freien Einheitensymbolen/-farben und dimensionslosem Erhaltungs-Ledger.
 - [GRID-TACTICS-004](learning-quests/GRID-TACTICS-004.md) — freiwillige Testquest für Zugübergabe, Konfiguration, freie Unit-Identität und Erhaltungsbilanzen.
+
+- [GRID-TACTICS-005](learning-quests/GRID-TACTICS-005.md) — Thinking Trace: Suchzeit, erreichte Tiefe, Knotenzahl, Stoppgrund und nächste Minimax-Forschungsaufgaben.
+- [MATH-GAME-043](learning-quests/MATH-GAME-043.md) — dokumentierter 43-Punkte-Meilenstein und freiwillige Lernquest zur sichtbaren Themenbreite.
