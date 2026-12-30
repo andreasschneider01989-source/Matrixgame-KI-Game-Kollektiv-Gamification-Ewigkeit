@@ -1,0 +1,58 @@
+name: Grid Tactics Campaign
+on:
+  push:
+    branches:
+      - feature/grid-tactics-campaign-v0.1-eclipse-2026-12-30
+  pull_request:
+    paths:
+      - "matrixgame-core/matrixgame-core/apps/grid-tactics-campaign/**"
+      - "docs/learning-quests/GRID-TACTICS-006.md"
+      - ".github/workflows/grid-tactics-campaign.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile campaign
+        working-directory: matrixgame-core/matrixgame-core/apps/grid-tactics-campaign
+        run: |
+          mkdir -p build/classes build/test-classes
+          javac --release 21 -encoding UTF-8 -Xlint:all -d build/classes \
+            src/matrixgame/strategy/GameDefinition.java \
+            src/matrixgame/gridtactics/GridTacticsGame.java \
+            src/matrixgame/gridtactics/GridTacticsSearch.java \
+            src/matrixgame/gridtactics/GridTacticsCampaign.java
+      - name: Run campaign self-checks
+        working-directory: matrixgame-core/matrixgame-core/apps/grid-tactics-campaign
+        run: |
+          javac --release 21 -encoding UTF-8 -Xlint:all -cp build/classes -d build/test-classes \
+            test/matrixgame/gridtactics/GridTacticsCampaignSelfCheck.java
+          java -cp build/classes:build/test-classes matrixgame.gridtactics.GridTacticsCampaignSelfCheck
+      - name: Package runnable JAR and Eclipse project ZIP
+        run: |
+          APP="matrixgame-core/matrixgame-core/apps/grid-tactics-campaign"
+          jar --create --file "$APP/Matrixgame-Grid-Tactics-Campaign-v0.1.jar" \
+            --main-class matrixgame.gridtactics.GridTacticsCampaign -C "$APP/build/classes" .
+          cd "$(dirname "$APP")"
+          zip -r "$GITHUB_WORKSPACE/Matrixgame-Grid-Tactics-Campaign-v0.1-Eclipse.zip" grid-tactics-campaign \
+            -x "grid-tactics-campaign/build/*" "grid-tactics-campaign/bin/*"
+      - name: Upload campaign artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrixgame-grid-tactics-campaign-v0.1
+          path: |
+            Matrixgame-Grid-Tactics-Campaign-v0.1-Eclipse.zip
+            matrixgame-core/matrixgame-core/apps/grid-tactics-campaign/Matrixgame-Grid-Tactics-Campaign-v0.1.jar
+          if-no-files-found: error
+          retention-days: 30
