@@ -20,6 +20,7 @@ public final class GravityLab51SelfTest {
         testDynamicBarnesHutMatchesDirectAndReducesWork();
         testDynamicTreeTrajectoryAndConservationDiagnostics();
         testDynamicBarnesHutThetaParetoSweep();
+        testMutualBarnesHutConservesInstantaneousMomentumAndTorque();
         testDynamicBarnesHutMultiSeedSweep();
         testDynamicBarnesHutCloseEncounterSoftening();
         testIcosahedralFarFieldImprovesOnCubic51Set();
@@ -342,6 +343,89 @@ public final class GravityLab51SelfTest {
                 "direct reference energy diagnostic remains small over the short test window");
         check(directMomentumDrift < 1e-10,
                 "direct reference momentum drift remains small over the short test window");
+    }
+
+    private static void testMutualBarnesHutConservesInstantaneousMomentumAndTorque() {
+        GravityFractalModuleLab.Model model = GravityFractalModuleLab.generate(
+                42L, 3, 1.0, 1.0, 0.30, 0.34, 0.5, 2.0);
+        List<MassPoint> bodies = model.leaves();
+        GravityConfig gravity = new GravityConfig(1.0, 0.01);
+        Vec3[] direct = GravityEngine.accelerations(bodies, gravity);
+
+        MutualBarnesHutGravityEngine.AccelerationResult exact =
+                MutualBarnesHutGravityEngine.accelerations(bodies, gravity, 0.0);
+        Vec3[] exactValues = exact.accelerations();
+        for (int i = 0; i < direct.length; i++) {
+            nearVectorRelative(exactValues[i], direct[i], 3e-12,
+                    "mutual tree theta=0 acceleration equals direct force");
+        }
+        check(exact.directPairInteractions() == (long) bodies.size()
+                        * (bodies.size() - 1) / 2L,
+                "mutual tree theta=0 evaluates every unordered direct pair exactly once");
+
+        MutualBarnesHutGravityEngine.AccelerationResult approximate =
+                MutualBarnesHutGravityEngine.accelerations(bodies, gravity, 0.50);
+        Vec3[] approximateValues = approximate.accelerations();
+        double maximumRelativeError = 0.0;
+        Vec3 netForce = Vec3.ZERO;
+        Vec3 netTorque = Vec3.ZERO;
+        double forceScale = 0.0;
+        double torqueScale = 0.0;
+        for (int i = 0; i < bodies.size(); i++) {
+            double denominator = Math.max(1e-12, direct[i].norm());
+            maximumRelativeError = Math.max(maximumRelativeError,
+                    approximateValues[i].subtract(direct[i]).norm() / denominator);
+            Vec3 force = approximateValues[i].scale(bodies.get(i).mass());
+            Vec3 torque = bodies.get(i).position().cross(force);
+            netForce = netForce.add(force);
+            netTorque = netTorque.add(torque);
+            forceScale += force.norm();
+            torqueScale += torque.norm();
+        }
+        double relativeForceResidual = netForce.norm() / Math.max(1e-12, forceScale);
+        double relativeTorqueResidual = netTorque.norm() / Math.max(1e-12, torqueScale);
+        System.out.printf(java.util.Locale.ROOT,
+                "Mutual Barnes-Hut: theta=0.50 maxRelativeError=%.6g "
+                        + "interactionRatio=%.6g acceptedCellPairs=%d "
+                        + "relativeForceResidual=%.6g relativeTorqueResidual=%.6g%n",
+                maximumRelativeError,
+                (double) approximate.interactionCount() / approximate.directPairBudget(),
+                approximate.acceptedCellPairs(), relativeForceResidual, relativeTorqueResidual);
+        check(approximate.acceptedCellPairs() > 0,
+                "mutual Barnes-Hut accepts at least one distant cell pair");
+        check(Double.isFinite(maximumRelativeError) && maximumRelativeError < 0.25,
+                "mutual Barnes-Hut force approximation remains finite and within 25 percent");
+        check(relativeForceResidual < 1e-11,
+                "mutual cell-cell interactions preserve total force to roundoff");
+        check(relativeTorqueResidual < 1e-11,
+                "mutual cell-cell interactions preserve total torque to roundoff");
+
+        Vec3 rotationAxis = new Vec3(0.31, 0.53, 0.77);
+        rotationAxis = rotationAxis.scale(1.0 / rotationAxis.norm());
+        List<MassPoint> moving = new java.util.ArrayList<MassPoint>();
+        for (MassPoint body : bodies) {
+            moving.add(body.withKinematics(body.position(),
+                    rotationAxis.cross(body.position()).scale(0.04)));
+        }
+        GravityState initial = new GravityState(0.0, moving);
+        GravityDiagnostics.Summary before = GravityDiagnostics.measure(initial, gravity);
+        MutualBarnesHutGravityEngine.StepResult advanced =
+                MutualBarnesHutGravityEngine.step(initial, gravity, 1e-4, 0.50);
+        GravityDiagnostics.Summary after = GravityDiagnostics.measure(advanced.state(), gravity);
+        double angularDrift = after.angularMomentum().subtract(before.angularMomentum()).norm()
+                / Math.max(1e-12, before.angularMomentum().norm());
+        double momentumDrift = after.linearMomentum().subtract(before.linearMomentum()).norm();
+        double energyDrift = Math.abs(GravityLab51ParameterSweep.normalizedEnergyChange(before, after));
+        System.out.printf(java.util.Locale.ROOT,
+                "Mutual Barnes-Hut one-step drift: angularMomentum=%.6g linearMomentum=%.6g "
+                        + "normalizedEnergy=%.6g%n",
+                angularDrift, momentumDrift, energyDrift);
+        check(angularDrift < 1e-10,
+                "mutual tree one-step angular momentum is conserved to numerical tolerance");
+        check(momentumDrift < 1e-10,
+                "mutual tree one-step linear momentum is conserved to numerical tolerance");
+        check(Double.isFinite(energyDrift),
+                "mutual tree one-step energy diagnostic remains finite");
     }
 
     private static void testDynamicBarnesHutThetaParetoSweep() {
