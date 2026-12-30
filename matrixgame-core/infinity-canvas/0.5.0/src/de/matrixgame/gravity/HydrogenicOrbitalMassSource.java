@@ -46,8 +46,8 @@ public final class HydrogenicOrbitalMassSource {
         public int principalQuantumNumber() { return n; }
         public int angularMomentumQuantumNumber() { return l; }
         public String spectroscopicLabel() {
-            String letter = l == 0 ? "s" : "d";
-            return n + letter + (l == 0 ? "" : "_" + angularShape.name().toLowerCase());
+            if (l == 0) return n + "s";
+            return n + "d_" + angularShape.name().substring(2).toLowerCase();
         }
     }
 
