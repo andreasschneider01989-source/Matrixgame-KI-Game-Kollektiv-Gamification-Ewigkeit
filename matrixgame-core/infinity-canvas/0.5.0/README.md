@@ -154,3 +154,18 @@ A separate **`BarnesHutGravityEngine`** now rebuilds a spatial octree from the c
 This is a numerical prototype, not yet a production integrator. It does not replace the direct reference engine. The next acceptance gate is a longer multi-seed trajectory benchmark with close encounters and matched-accuracy / matched-cost comparisons, including energy and momentum drift.
 
 Run the existing self-test first via `RunGravityLab.bat`; the new engine is headless and is not yet a control in the Swing viewer.
+
+
+## Hydrogenic orbital mass-source bridge (experimental input)
+
+`de.matrixgame.gravity.HydrogenicOrbitalMassSource` is an isolated quantum-data adapter for a small set of analytically solvable hydrogenic one-electron states:
+- 1s and 2s;
+- five real 3d angular shapes: d_z2, d_xz, d_yz, d_x2-y2 and d_xy.
+
+It evaluates normalized hydrogenic radial functions and real spherical harmonics, forms the Born density `|psi|^2`, and discretizes the probability on a cell-centred cubic grid. Each occupied voxel is exposed as a `MassPoint` with mass `m_e * probability_voxel`. The result includes captured/omitted probability, represented electron mass, centre of mass and second moments; no silent renormalization is applied.
+
+**Physics boundary:** this is a semi-classical expected mass-density source for separate Newtonian field / multipole tests. It does not derive orbitals from gravity, and it does not claim that an electron is a classical cloud. The model uses the infinite-nuclear-mass hydrogenic approximation. Using Z=26 would represent a one-electron hydrogen-like ion approximation, not neutral iron. A realistic neutral-iron source needs a validated multi-electron electronic-density calculation and provenance.
+
+The hydrogenic radial functions are based on the [DePrince Lab hydrogen-atom tutorial](https://www.chem.fsu.edu/~deprince/tutorials/jupyter_notebooks/hydrogen/hydrogen.html); constants use [NIST CODATA 2022](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958143).
+
+The complete deterministic orbital checks are part of `GravityLab51SelfTest`. Latest five-shape d-grid audit: 7,187 checks passed in [Gravity Lab CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921) and [repository-wide Matrixgame CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986892). Detailed capture fractions, second moments, and error boundaries are recorded in `GRAVITY_LAB_PRECISION_AUDIT_0_1.md`, section 10.13.
