@@ -109,7 +109,9 @@ Run RunGravityLab.bat to compile the Java engine and Swing view, run dependency-
 
 Variable-step Verlet does not inherit the same long-term symplectic guarantee as fixed-step Verlet. The adaptive controller is an accuracy experiment, not a promise of zero energy drift. The lab records total energy, linear momentum, angular momentum, minimum pair distance, timestep range, accepted/rejected attempts, and local error estimate. No random variables are used in the Newtonian force loop.
 
-The 51 geometric positions are generated as 27 points on a 3×3×3 inner grid plus 24 signed permutations of (2,1,0). Their centroid is zero and their second-moment tensor is 58 I in unit cell coordinates. The equal-volume sphere radius is a·cuberoot(153/(4π)) ≈ 2.301a; it is a volume reference, not a proof that a discrete physical core has spherical shape.
+The 51 geometric positions are generated as 27 points on a 3×3×3 inner grid plus 24 signed permutations of (2,1,0). Their centroid is zero and their second-moment tensor is 58 I in unit cell coordinates. The fourth pure/mixed moment ratio is 154/44 = 3.5 rather than the rotationally invariant reference 3, so cubic anisotropy remains at fourth order. See [the precision audit](GRAVITY_LAB_PRECISION_AUDIT_0_1.md) and run GravityLab51GeometryAudit for the exact shell counts and moment sums. The equal-volume sphere radius is a·cuberoot(153/(4π)) ≈ 2.301a; it is a volume reference, not a proof that a discrete physical core has spherical shape.
 
-The JSON export writes a read-only matrixgame.world-snapshot.v1 MODEL snapshot for later Canvas/data-bridge work. It contains dynamic bodies and explicit provenance, not hidden force calculations in the renderer.
+The JSON export writes a read-only matrixgame.world-snapshot.v1 MODEL snapshot for later Canvas/data-bridge work. It contains dynamic bodies and explicit provenance, not hidden force calculations in the renderer. The Newtonian kernel also has a tested similarity transform across mass and length scales; this is a solver-consistency check, not an empirical confirmation of gravity at arbitrary scales.
+
+ResearchSignal: [RS-20261230-012](../../../../research/inbox/2026-12-30-gravity-51-geometry-scale-covariance.signal.json).
 
