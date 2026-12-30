@@ -182,3 +182,12 @@ The current scope rejects multi-orbital / multi-channel datasets, negative diffe
 References: [Gaussian CUBE / cubegen](https://gaussian.com/cubegen/) and [OVITO Gaussian Cube reader](https://www.ovito.org/docs/current/reference/file_formats/input/gaussian_cube.html).
 
 Synthetic parser tests cover Bohr and sheared Ångström grids, mixed axis-count signs, integrated electron count, electron-mass conversion, centre of mass, cell volume, grid ordering and rejection of unsupported/corrupted input. The first implementation passed **7,202 Gravity Lab checks** in [dedicated CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127319) and [repository-wide Matrixgame CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52731127311). Detailed scope and validation are in `GRAVITY_LAB_PRECISION_AUDIT_0_1.md`, section 10.14.
+
+
+### Orbital grid-convergence note
+
+The analytic hydrogenic voxel source now has separate tests for:
+- resolution convergence at fixed spatial extent, compared either with analytic full-space moments for s states or a common fine-grid reference within the same box;
+- joint box-extent and resolution convergence at approximately fixed voxel spacing for 3d_z2.
+
+This distinction is important: increasing resolution reduces voxel quadrature error, but a fixed finite box still omits the probability tail. The 3d_z2 96³ grid at half extent 32 a0 captured 0.999969392 probability and reproduced Mxx=29.993585932 a0² and Mzz=65.978286948 a0², against analytic values 30 and 66. The full suite reports 7,231 passed checks in [Gravity Lab CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245626) and [repository-wide Matrixgame CI](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52732245617). See audit section 10.15.
