@@ -13,6 +13,8 @@ public final class GravityLab51SelfTest {
     public static void main(String[] args) {
         testFiftyOneUniqueModuleCoordinates();
         testSecondMomentIsIsotropic();
+        testFourthMomentRecordsCubicAnisotropy();
+        testNewtonianSimilarityScalingIsCovariant();
         testEqualVolumeSphereRadius();
         testResidualMassLedgerIsExactByConstruction();
         testSixSatellitePairsStartWithZeroNetLinearMomentum();
@@ -50,6 +52,79 @@ public final class GravityLab51SelfTest {
         near(xz, 0.0, 1e-12, "second moment xz");
         near(yz, 0.0, 1e-12, "second moment yz");
         pass();
+    }
+
+    private static void testFourthMomentRecordsCubicAnisotropy() {
+        GravityLab51GeometryAudit.Summary audit = GravityLab51GeometryAudit.measure(1.0);
+        near(audit.fourthPure(0), 154.0, 1e-12, "fourth pure moment xxxx");
+        near(audit.fourthPure(1), 154.0, 1e-12, "fourth pure moment yyyy");
+        near(audit.fourthPure(2), 154.0, 1e-12, "fourth pure moment zzzz");
+        near(audit.fourthMixed(0, 1), 44.0, 1e-12, "fourth mixed moment xxyy");
+        near(audit.fourthMixed(0, 2), 44.0, 1e-12, "fourth mixed moment xxzz");
+        near(audit.fourthMixed(1, 2), 44.0, 1e-12, "fourth mixed moment yyzz");
+        near(audit.fourthOrderIsotropyRatio(), 3.5, 1e-12, "fourth-order moment ratio");
+        near(audit.fourthOrderCubicResidual(), 22.0, 1e-12, "fourth-order cubic residual");
+        check(audit.fourthOrderIsotropyRatio() != 3.0,
+                "second-moment isotropy does not imply full rotational isotropy");
+        check(audit.radialShellCounts().get(0.0) == 1
+                        && audit.radialShellCounts().get(1.0) == 6
+                        && audit.radialShellCounts().get(2.0) == 12
+                        && audit.radialShellCounts().get(3.0) == 8
+                        && audit.radialShellCounts().get(5.0) == 24,
+                "radial shell occupancy is exactly 1/6/12/8/24");
+    }
+
+    private static void testNewtonianSimilarityScalingIsCovariant() {
+        GravityConfig gravity = new GravityConfig(1.0, 0.0);
+        GravityState original = GravityLab51Scenario.create(
+                GravityLab51Scenario.RESIDUAL_PER_SATELLITE, 2.8, 1.03);
+
+        // Newtonian similarity transform: r' = lambda r, m' = mu m,
+        // t' = sqrt(lambda^3 / mu) t, v' = sqrt(mu / lambda) v.
+        double lambda = 3.7;
+        double mu = 5.2;
+        double timeScale = Math.sqrt(lambda * lambda * lambda / mu);
+        double velocityScale = lambda / timeScale;
+
+        List<MassPoint> scaledBodies = new java.util.ArrayList<MassPoint>();
+        for (MassPoint body : original.bodies()) {
+            scaledBodies.add(new MassPoint(body.id(), mu * body.mass(),
+                    body.position().scale(lambda), body.velocity().scale(velocityScale)));
+        }
+        GravityState scaled = new GravityState(0.0, scaledBodies);
+
+        Vec3[] originalAcceleration = GravityEngine.accelerations(original.bodies(), gravity);
+        Vec3[] scaledAcceleration = GravityEngine.accelerations(scaled.bodies(), gravity);
+        double accelerationScale = mu / (lambda * lambda);
+        for (int i = 0; i < originalAcceleration.length; i++) {
+            nearVectorRelative(scaledAcceleration[i],
+                    originalAcceleration[i].scale(accelerationScale), 2e-12,
+                    "Newton acceleration similarity");
+        }
+
+        double dt = 0.0007;
+        GravityState originalNext = GravityEngine.step(original, gravity, dt);
+        GravityState scaledNext = GravityEngine.step(scaled, gravity, dt * timeScale);
+        for (int i = 0; i < originalNext.bodies().size(); i++) {
+            nearVectorRelative(scaledNext.bodies().get(i).position(),
+                    originalNext.bodies().get(i).position().scale(lambda), 2e-12,
+                    "Newton trajectory position similarity");
+            nearVectorRelative(scaledNext.bodies().get(i).velocity(),
+                    originalNext.bodies().get(i).velocity().scale(velocityScale), 2e-12,
+                    "Newton trajectory velocity similarity");
+        }
+        pass();
+    }
+
+    private static void nearVectorRelative(Vec3 actual, Vec3 expected,
+                                           double tolerance, String label) {
+        double scale = Math.max(1.0, expected.norm());
+        double relativeError = actual.subtract(expected).norm() / scale;
+        if (!Double.isFinite(relativeError) || relativeError > tolerance) {
+            throw new AssertionError(label + ": relative error " + relativeError
+                    + " exceeds " + tolerance + "; actual=" + actual + ", expected=" + expected);
+        }
+        passed++;
     }
 
     private static void testEqualVolumeSphereRadius() {
