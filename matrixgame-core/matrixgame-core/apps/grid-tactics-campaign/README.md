@@ -1,52 +1,61 @@
-# Matrixgame Grid Tactics — Taktik-Kampagne v0.1
+# Matrixgame Grid Tactics — Taktik-Kampagne v0.2
 
-Ein eigenständiges, importierbares Eclipse-Projekt für taktische Rätsel auf Basis der Grid-Tactics-Regeln aus v0.5.
+Eine eigenständige Eclipse-Kampagne mit sechs zunehmend anspruchsvollen Rätseln. v0.2 baut auf den Regeln und der KI-Suche aus Grid Tactics v0.5 auf und ergänzt explizite, maschinell geprüfte Taktikziele.
 
 ## Start in Eclipse
 
-1. Lade und entpacke \`Matrixgame-Grid-Tactics-Campaign-v0.1-Eclipse.zip\`.
-2. Öffne Eclipse und wähle **File → Import → General → Existing Projects into Workspace**.
-3. Wähle den entpackten Ordner \`grid-tactics-campaign\` als Root Directory und bestätige.
-4. Öffne \`src/matrixgame/gridtactics/GridTacticsCampaign.java\`.
-5. Rechtsklick auf die Datei → **Run As → Java Application**.
+1. Lade und entpacke **Matrixgame-Grid-Tactics-Campaign-v0.2-Eclipse.zip**.
+2. Öffne Eclipse: **File → Import → General → Existing Projects into Workspace**.
+3. Wähle den entpackten Ordner **grid-tactics-campaign** als Root Directory.
+4. Öffne **src/matrixgame/gridtactics/GridTacticsCampaign.java**.
+5. Rechtsklick → **Run As → Java Application**.
 
-Voraussetzung ist ein JDK **21 oder neuer**. Das Projekt verwendet nur Java und Swing, keine externen Bibliotheken. Java 22 funktioniert.
+Voraussetzung ist JDK **21 oder neuer**. Es werden nur Java und Swing verwendet, keine externen Bibliotheken. Java 22 ist geeignet.
 
-## Level der ersten Kampagne
+## Die sechs Level
 
-- **GT-001 – Der direkte Schlag:** einen sofort möglichen Königstreffer erkennen.
-- **GT-002 – Vorrücken und abschließen:** die Aktionsökonomie „Bewegen + Angreifen“ in einer Unit-Aktivierung nutzen.
-- **GT-003 – Der freie Schusskorridor:** Blockfelder, Bewegung und diagonale Sichtlinien zusammen denken.
+| Level | Rätsel | Grundprinzip |
+|---|---|---|
+| GT-001 | Der direkte Schlag | Sofortigen Gewinnzug erkennen |
+| GT-002 | Vorrücken und abschließen | Bewegung + Angriff in derselben Unit-Aktivierung |
+| GT-003 | Der freie Schusskorridor | Wegfindung, Hindernisse und Sichtlinie |
+| GT-004 | Die Gabel über den Umweg | Mit einer Bewegung zwei Gegner bedrohen |
+| GT-005 | Der sichere Rückzug | König aus allen aktuellen Angriffsbereichen bewegen |
+| GT-006 | Zwei Treffer, ein Ziel | Zwei verschiedene Units auf dasselbe Ziel koordinieren |
 
-Alle drei Level sind feste, reproduzierbare Startstellungen. Die Referenzsuche wird vor dem Start berechnet. Rot antwortet anschließend mit der v0.5-Minimax-/Alpha-Beta-KI.
+Die Szenarien sind feste, reproduzierbare Startstellungen. Die rote KI reagiert mit der v0.5-Minimax-/Alpha-Beta-Suche. Für GT-004 und GT-005 wird das taktische Ziel direkt nach dem Spielerzug überprüft; bei GT-001 bis GT-003 und GT-006 ist der Königssieg weiterhin das Abschlusskriterium. GT-002/003 erhalten zusätzlich einen objektiven Bonus für eine echte Move-then-Attack-Aktivierung.
 
-## Messung und XP
+## Zeitmessung und Bewertung
 
-- Jede Spielerentscheidung erhält ein eigenes Zeitfenster (45–75 Sekunden, je nach Level).
-- Die Uhr stoppt nicht das Spiel: Nach Ablauf kannst du weiterdenken und ziehen. Es entfällt lediglich der Zeitbonus.
-- Pro gelöstem Level gibt es 100 XP, bis zu 20 XP für Übereinstimmung mit dem Referenzzug und bis zu 15 XP Zeitbonus.
-- Hinweise und Fehlversuche ziehen keine XP ab.
-- Die Anzeige enthält Session-XP und den lokal gespeicherten persönlichen Level-Bestwert.
-- Der Button **Ergebnis als JSON speichern** oder **Bericht in Chat kopieren** erzeugt ein übertragbares Protokoll mit Zeiten, Zügen, KI-Spur und XP.
+- Jede Entscheidung hat ein weiches Zeitfenster von 45 bis 80 Sekunden.
+- Nach Ablauf bleibt Weiterspielen möglich. Es gibt keinen Zeitdruck-Abbruch und keine Strafpunkte.
+- Eine gelöste Aufgabe gibt 100 XP Basis.
+- Ein erfülltes Level-spezifisches Taktikziel gibt zusätzlich 20 XP.
+- Bis zu 15 XP Zeitbonus sind möglich.
+- Hinweise und Fehlversuche kosten keine XP.
+- Die Anzeige trennt Session-XP und Best-of-Level-XP.
+- Der Exportbericht enthält Aktionszeiten, Zugfolge, Referenz-Erstzug-Match, Blue-Aktionszahl und die gemessenen Taktikziele.
+
+referenceOpeningActionMatch ist nur ein Vergleich des ersten Spielerzugs mit einem KI-Vorschlag. Er ist weder ein Beweis für einen einzig richtigen Zug noch eine Messung von allgemeiner Intelligenz. Die v0.2-Boni hängen stattdessen an überprüfbaren taktischen Bedingungen.
 
 ## Speicherung und Datenschutz
 
-Highscores werden ausschließlich lokal gespeichert unter:
+Persönliche Bestwerte werden lokal gespeichert unter:
 
-\`%USERPROFILE%\\.matrixgame\\grid-tactics-campaign\\scores.csv\`
+%USERPROFILE%\.matrixgame\grid-tactics-campaign-v0.2\scores.csv
 
-Es gibt keine Telemetrie, keine Netzwerkverbindung und keinen automatischen Upload. Um die Ergebnisse in die Matrixgame-/Chat-Highscore einzubringen, exportiere den JSON-Bericht und füge ihn hier ein. Die Chat-Wertung und XP-Vergabe erfolgen anschließend nachvollziehbar im Gespräch.
+Es gibt keine Telemetrie, keine Netzwerkverbindung und keinen automatischen Upload. Über **Ergebnis als JSON speichern** oder **Bericht in Chat kopieren** kannst du Resultate hierher übertragen. Die kollektive Chat-Wertung erfolgt erst nach dem Import des Berichts.
 
 ## Regeln und technische Grenzen
 
-Die Kampagne nutzt das vorhandene Zwei-Team-Regelwerk (Blau/Rot). Sie führt noch keine Abklingzeiten, Mehrteam-Runden oder zusätzlichen Bewegungsaktionen ein. Das ist Absicht: Die ersten Rätsel trainieren Angriffserkennung, Aktionsökonomie, Wegfindung und Sichtlinien unter vergleichbaren Bedingungen.
+Die Kampagne nutzt weiterhin zwei Teams (Blau/Rot), die vorhandene Aktionsökonomie und die bestehende Bewegungs-/Angriffslogik. Mehrteam-Runden, Cooldowns und mehrere frei wählbare Aktionen pro Zeitschritt sind nicht Teil von v0.2. Sie bleiben getrennte spätere Regelvarianten.
 
-Die KI ist weiterhin die vorhandene Minimax-/Alpha-Beta-Suche mit handdefinierten Bewertungsprofilen. Der Referenzzug ist ein reproduzierbarer Engine-Vorschlag, kein mathematischer Beweis für den einzig richtigen Spielzug und keine allgemeine Messung von Intelligenz.
+Die KI ist weiterhin iterative Minimax-Suche mit Alpha-Beta-Pruning und handdefinierten Bewertungsprofilen. Diese Kampagne testet taktische Grundprinzipien, nicht die Stärke der KI gegen moderne Schach- oder Strategiespielsysteme.
 
 ## Build und Tests
 
-- \`build-campaign.bat\`: erstellt das ausführbare JAR.
-- \`test-campaign.bat\`: kompiliert und prüft die drei Szenarien.
-- \`test-campaign.sh\`: dieselben Checks für Linux/macOS.
+- build-campaign.bat: baut das ausführbare JAR.
+- test-campaign.bat: prüft alle sechs taktischen Ziele.
+- test-campaign.sh: dieselben Engine-Checks für Linux/macOS.
 
-Die Kampagne enthält eine versionierte Kopie der drei benötigten v0.5-Kernquellen, damit sie auch dann als Eclipse-Projekt geöffnet werden kann, wenn das große Matrixgame-Repository nicht importiert wurde.
+Die App enthält gepinnte v0.5-Kernquellen als lokale Kopie. Daher kann das Eclipse-Projekt eigenständig importiert werden, ohne das große Matrixgame-Repository als Ganzes zu importieren.
