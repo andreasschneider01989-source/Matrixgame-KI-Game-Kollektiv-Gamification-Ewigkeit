@@ -471,3 +471,6 @@ Cross-reference the existing ratio/factorization document and test any proposed 
 **Not claimed as completed:** new physical law, ether-like entity, unification of interactions, derivation of the proton/electron mass ratio, experimental verification, new simulation engine, or laboratory measurement.
 
 **Next action:** review this note against the existing #269 / #272 acceptance criteria, then add only the smallest validated teaching or test increment to the existing Physics A–Z / Gravity Lab / LUMINI structures.
+
+
+**Implementation backlog:** [Issue #352 — Turn the learning and research quests into typed Matrixgame learning nodes](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/352). This issue is intentionally BACKLOG and reuses the existing #269 / #272 architecture.
