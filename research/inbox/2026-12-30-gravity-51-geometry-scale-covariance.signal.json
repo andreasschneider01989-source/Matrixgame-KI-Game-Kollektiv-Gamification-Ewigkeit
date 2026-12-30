@@ -115,12 +115,17 @@
       "relation": "CONTEXT_FOR",
       "target_ref": "PR #349 — Adaptive 3D Gravity Lab",
       "reason": "Adds evidence hygiene and reproducible verification to the open Gravity Lab workstream."
+    },
+    {
+      "relation": "OPEN_SOURCE_QUEST",
+      "target_ref": "Issue #350 — Gravity Lab: 51-point precision audit and parameter/convergence sweep",
+      "reason": "Follow-up work item for a deterministic parameter matrix, matched-cost fixed/adaptive comparison and independent review."
     }
   ],
   "routing": {
     "route": "VALIDATION_BACKLOG",
     "reason": "The geometry and Newtonian similarity properties are now executable and regression tested. The next step is a deterministic parameter/convergence matrix; no further visualization or physical proton-structure claim is warranted yet.",
-    "target_quest": "Q-GRAVITY-51-PRECISION-SWEEP",
-    "status": "DESIGN"
+    "target_quest": "Issue #350 — Gravity Lab: 51-point precision audit and parameter/convergence sweep",
+    "status": "OPEN"
   }
 }
