@@ -10,7 +10,7 @@
 
 Die öffentliche Playlist wurde vollständig paginiert: **143 Videos** in zwei Abfrageergebnissen mit 100 und 43 Einträgen. Die genaue Reihenfolge und Videometadaten sind zusätzlich in der maschinenlesbaren Datei `2026-12-30-aristoteles-to-stringtheorie-playlist.json` gespeichert.
 
-In dieser Arbeitssitzung konnten vier deutsche Transkripte erfolgreich abgerufen werden:
+In der erweiterten Arbeitssitzung konnten sieben inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
 
 | Folge | Titel | Laufzeit | Transkript |
 |---|---|---:|---|
@@ -18,10 +18,13 @@ In dieser Arbeitssitzung konnten vier deutsche Transkripte erfolgreich abgerufen
 | 2 | Planet Erde: Scheibe oder Kugel? Aristoteles, Aristarch & Eratosthenes | 26:03 | 573 Segmente |
 | 3 | Heliozentrisches Weltbild: Kopernikus, Brahe, Kepler bis Lipperhey | 16:55 | 372 Segmente |
 | 5 | Newtonsche Gravitation | 30:15 | 630 Segmente |
+| 7 | Lagrange-Punkte und Potential | 40:34 | Seiten-Transkript, ohne Zeitmarken |
+| 9 | Prinzip der stationären Wirkung und Lagrange-Formalismus | 31:37 | Seiten-Transkript, ohne Zeitmarken |
+| 58 | Weltformel, Theory of Everything und Planck-Welt | 39:02 | Seiten-Transkript, ohne Zeitmarken |
 
-Alle vier Transkripte kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`). Automatische Spracherkennung kann Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen Lehrquellen.
+Die Folgen 1, 2, 3 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 7, 9 und 58 lag im öffentlichen YouTube-Seiteninhalt ein eigener Transcript-Abschnitt vor; diese drei Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
 
-Für die Folgen 4, 6, 7, 9 sowie die späteren Weltformel-/Quantengravitations-/Stringtheorie-Folgen liegen in dieser Runde **Playlist-Metadaten, aber keine erfolgreich abgerufenen Transkripte** vor. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
+Für Folge 4 und 6 sowie die übrigen Folgen der Playlist liegen weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
 
 Das vollständige Videotranskript wird aus Urheberrechtsgründen nicht in das Repository kopiert. Gespeichert werden Links, Metadaten, knappe eigene Zusammenfassungen, Quellenstatus und daraus abgeleitete Lern- und Forschungsstrukturen.
 
@@ -291,3 +294,14 @@ Dazu gehören ein fester Datensatz, Einheitenprüfung, Tests und ein RunManifest
 Die ersten beiden OpenStax-Kapitel unterstützen die geometrisch-dynamische Verbindung zwischen Brahes Messungen, Keplers Gesetzen und Newtons Gravitation. CERN und Einstein Online stützen die Einordnung, dass das Standardmodell die Gravitation nicht enthält und eine vollständige Quantentheorie der Gravitation offen bleibt.
 
 **Abschließende Leitidee:** Die Weltformel-Quest ist kein Wettlauf um die größte Gleichung. Es ist ein gemeinsames Rekonstruktionsspiel: Wir verbinden Daten, Begriffe, mathematische Beweise, Modelle, Experimente und Gegenbeispiele so, dass möglichst viele Menschen und KI-Systeme den Erkenntnisweg verstehen, prüfen, verbessern und weitergeben können.
+
+
+## Nachtrag am 30.12.2026 — erweiterter Transkriptzugriff
+
+Drei weitere Folgen wurden über die öffentlichen YouTube-Seiten mit explizitem Abschnitt „Transcript“ gelesen:
+
+- Folge 7 — [Lagrange-Punkte und Potential](https://www.youtube.com/watch?v=Eg8SGgpGeyU): zentrale Symmetrie, Gravitationspotential, Arbeit, Äquipotentialflächen und konservative Felder.
+- Folge 9 — [Prinzip der Wirkung / Lagrange-Formalismus](https://www.youtube.com/watch?v=IE7yvseghOA): kinetische und potentielle Energie, Lagrangefunktion L=T−V und Wirkungsfunktional S=∫L dt. Wissenschaftliche Präzisierung: Die Euler-Lagrange-Bedingung ist im Allgemeinen Stationarität δS=0, nicht zwingend ein globales Minimum.
+- Folge 58 — [Weltformel / Theory of Everything / Planck-Welt](https://www.youtube.com/watch?v=jE5RkSSC3II): historische Vereinheitlichungsversuche, Kaluza-Klein-Idee zusätzlicher kompaktifizierter Dimensionen, Quantenfeldtheorie und die offene Einbeziehung der Gravitation.
+
+Diese drei Seiten-Transkripte haben keine Zeitmarken und wurden nicht als YouTube-Caption-Track behandelt. Die Gesamtzahl der tatsächlich abgerufenen Transkripttexte beträgt jetzt sieben von 143 Playlist-Einträgen. Die anderen 136 bleiben im JSON-Index als NOT_RETRIEVED markiert.
