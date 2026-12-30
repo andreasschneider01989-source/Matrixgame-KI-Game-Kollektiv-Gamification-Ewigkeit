@@ -43,6 +43,14 @@ jobs:
       - name: Print deterministic 51-point geometry audit
         working-directory: matrixgame-core/infinity-canvas/0.5.0
         run: java -cp build de.matrixgame.gravity.GravityLab51GeometryAudit
+      - name: Run fixed-versus-adaptive parameter sweep
+        working-directory: matrixgame-core/infinity-canvas/0.5.0
+        run: java -cp build de.matrixgame.gravity.GravityLab51ParameterSweep build/gravity-51-parameter-sweep.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gravity-51-parameter-sweep
+          path: matrixgame-core/infinity-canvas/0.5.0/build/gravity-51-parameter-sweep.csv
+          if-no-files-found: error
       - name: Verify existing Infinity Canvas self-tests
         working-directory: matrixgame-core/infinity-canvas/0.5.0
         run: java -Djava.awt.headless=true -cp build ordner1.MatrixgameInfinityCanvas --selftest
