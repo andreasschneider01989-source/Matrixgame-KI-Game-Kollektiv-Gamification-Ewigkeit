@@ -1,0 +1,618 @@
+{
+  "schema_version": "0.1.0",
+  "tree_id": "matrixgame.computer-civilization",
+  "title": "From Shared Symbols to Collective Research Civilizations",
+  "status": "PROPOSED",
+  "created_at": "2026-12-30",
+  "source_signal_id": "RS-20261230-001",
+  "description": "An evidence-aware, game-ready technology tree. Historical nodes describe Earth's computing history; post-1991 expansions are separately sourced; alien-world variants are fiction scenarios.",
+  "epistemic_policy": {
+    "claim_status_values": [
+      "SOURCE_REPORT",
+      "INDEPENDENTLY_CORROBORATED",
+      "INTERPRETATION",
+      "MODEL",
+      "HYPOTHESIS",
+      "OPEN",
+      "FICTION_SCENARIO"
+    ],
+    "implementation_status_values": [
+      "PLANNED",
+      "PROTOTYPE",
+      "IMPLEMENTED",
+      "TESTED",
+      "VERIFIED"
+    ],
+    "rule": "Do not infer implementation or historical truth from a proposal, documentary narration, or repeated AI agreement."
+  },
+  "nodes": [
+    {
+      "id": "tech.compute.shared-records",
+      "title": "Shared symbols and records",
+      "chapter": "01",
+      "claim_status": "SOURCE_REPORT",
+      "implementation_status": "PLANNED",
+      "prerequisites": [],
+      "unlocks": [
+        "tech.compute.mechanical-control"
+      ],
+      "capabilities": [
+        "persistent_records",
+        "shared_notation",
+        "counting"
+      ],
+      "constraints": [
+        "ambiguity",
+        "copying_errors",
+        "medium_cost"
+      ],
+      "quest_id": "quest.computer.decode-the-archive",
+      "source_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "id": "tech.compute.mechanical-control",
+      "title": "Mechanical calculation and program control",
+      "chapter": "01",
+      "claim_status": "SOURCE_REPORT",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.shared-records"
+      ],
+      "unlocks": [
+        "tech.compute.binary-relays"
+      ],
+      "capabilities": [
+        "repeatable_calculation",
+        "mechanical_sequences",
+        "punched-card-control"
+      ],
+      "constraints": [
+        "precision",
+        "friction",
+        "manufacturing_complexity"
+      ],
+      "quest_id": "quest.computer.program-the-loom",
+      "source_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "id": "tech.compute.binary-relays",
+      "title": "Binary logic and electromechanical relays",
+      "chapter": "01",
+      "claim_status": "SOURCE_REPORT",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.mechanical-control"
+      ],
+      "unlocks": [
+        "tech.compute.electronic-computing"
+      ],
+      "capabilities": [
+        "binary_representation",
+        "switching_logic",
+        "modular_circuits"
+      ],
+      "constraints": [
+        "switching_speed",
+        "wear",
+        "maintenance"
+      ],
+      "quest_id": "quest.computer.build-a-binary-machine",
+      "source_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "id": "tech.compute.electronic-computing",
+      "title": "Electronic computation and stored programs",
+      "chapter": "01",
+      "claim_status": "SOURCE_REPORT",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.binary-relays"
+      ],
+      "unlocks": [
+        "tech.compute.languages-and-compilers"
+      ],
+      "capabilities": [
+        "high_speed_switching",
+        "electronic_calculation",
+        "stored_programs"
+      ],
+      "constraints": [
+        "energy_use",
+        "heat",
+        "component_reliability",
+        "programming_complexity"
+      ],
+      "quest_id": "quest.computer.store-the-program",
+      "source_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "id": "tech.compute.languages-and-compilers",
+      "title": "Programming languages and compilers",
+      "chapter": "02",
+      "claim_status": "SOURCE_REPORT",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.electronic-computing"
+      ],
+      "unlocks": [
+        "tech.compute.transistor-ic"
+      ],
+      "capabilities": [
+        "human_readable_programs",
+        "abstraction",
+        "portable_workflows"
+      ],
+      "constraints": [
+        "compiler_errors",
+        "language_fragmentation",
+        "training_cost"
+      ],
+      "quest_id": "quest.computer.design-a-language",
+      "source_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "id": "tech.compute.transistor-ic",
+      "title": "Transistors and integrated circuits",
+      "chapter": "02",
+      "claim_status": "SOURCE_REPORT",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.electronic-computing"
+      ],
+      "unlocks": [
+        "tech.compute.microprocessor"
+      ],
+      "capabilities": [
+        "miniaturization",
+        "lower_power_per_switch",
+        "mass_reproduction"
+      ],
+      "constraints": [
+        "yield",
+        "thermal_limits",
+        "materials",
+        "capital_cost"
+      ],
+      "quest_id": "quest.computer.shrink-the-circuit",
+      "source_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "id": "tech.compute.microprocessor",
+      "title": "Microprocessor and personal computer",
+      "chapter": "03",
+      "claim_status": "SOURCE_REPORT",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.transistor-ic",
+        "tech.compute.languages-and-compilers"
+      ],
+      "unlocks": [
+        "tech.compute.graphical-accessibility"
+      ],
+      "capabilities": [
+        "affordable_personal_computing",
+        "programmable_devices",
+        "community_hacking"
+      ],
+      "constraints": [
+        "usability",
+        "support",
+        "compatibility",
+        "repairability"
+      ],
+      "quest_id": "quest.computer.build-a-personal-computer",
+      "source_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "id": "tech.compute.graphical-accessibility",
+      "title": "Graphical interfaces and accessible interaction",
+      "chapter": "03",
+      "claim_status": "SOURCE_REPORT",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.microprocessor"
+      ],
+      "unlocks": [
+        "tech.network.internetworking"
+      ],
+      "capabilities": [
+        "direct_manipulation",
+        "visual_representation",
+        "assistive_interaction"
+      ],
+      "constraints": [
+        "compute_overhead",
+        "interface_design",
+        "accessibility_gaps"
+      ],
+      "quest_id": "quest.computer.design-for-everyone",
+      "source_refs": [
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "id": "tech.network.internetworking",
+      "title": "Open internetworking and TCP/IP",
+      "chapter": "05",
+      "claim_status": "INDEPENDENTLY_CORROBORATED",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.microprocessor"
+      ],
+      "unlocks": [
+        "tech.network.world-wide-web",
+        "tech.network.distributed-research"
+      ],
+      "capabilities": [
+        "packet_routing",
+        "network_interoperation",
+        "resource_sharing"
+      ],
+      "constraints": [
+        "latency",
+        "packet_loss",
+        "security",
+        "governance"
+      ],
+      "quest_id": "quest.computer.connect-the-research-stations",
+      "source_refs": [
+        "https://www.internetsociety.org/internet/history-internet/brief-history-internet/"
+      ]
+    },
+    {
+      "id": "tech.network.world-wide-web",
+      "title": "World Wide Web and linked knowledge",
+      "chapter": "05",
+      "claim_status": "INDEPENDENTLY_CORROBORATED",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.network.internetworking"
+      ],
+      "unlocks": [
+        "tech.network.distributed-research"
+      ],
+      "capabilities": [
+        "hypertext",
+        "urls",
+        "browser_server_model",
+        "public_knowledge_sharing"
+      ],
+      "constraints": [
+        "information_quality",
+        "licensing",
+        "privacy",
+        "centralization"
+      ],
+      "quest_id": "quest.computer.publish-the-knowledge-web",
+      "source_refs": [
+        "https://home.cern/science/computing/the-birth-of-the-web",
+        "https://worldwideweb.cern.ch/history/"
+      ]
+    },
+    {
+      "id": "tech.ai.symbolic-games",
+      "title": "Symbolic AI, search and logical games",
+      "chapter": "04",
+      "claim_status": "INDEPENDENTLY_CORROBORATED",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.languages-and-compilers"
+      ],
+      "unlocks": [
+        "tech.ai.machine-learning"
+      ],
+      "capabilities": [
+        "rule_based_reasoning",
+        "search",
+        "game_play",
+        "formal_problem_solving"
+      ],
+      "constraints": [
+        "brittle_rules",
+        "knowledge_encoding",
+        "combinatorial_growth"
+      ],
+      "quest_id": "quest.computer.create-a-game-agent",
+      "source_refs": [
+        "https://ai.dartmouth.edu/our-story",
+        "https://www.youtube.com/watch?v=OGMAJ1DCiLw"
+      ]
+    },
+    {
+      "id": "tech.ai.machine-learning",
+      "title": "Machine learning and neural models",
+      "chapter": "04",
+      "claim_status": "OPEN",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.compute.microprocessor",
+        "tech.network.world-wide-web"
+      ],
+      "unlocks": [
+        "tech.ai.tool-using-agents"
+      ],
+      "capabilities": [
+        "learning_from_examples",
+        "pattern_recognition",
+        "generalization"
+      ],
+      "constraints": [
+        "data_bias",
+        "distribution_shift",
+        "compute_cost",
+        "evaluation"
+      ],
+      "quest_id": "quest.computer.learn-from-examples",
+      "source_refs": [
+        "https://ai.dartmouth.edu/our-story"
+      ]
+    },
+    {
+      "id": "tech.ai.tool-using-agents",
+      "title": "Multimodal and tool-using AI agents",
+      "chapter": "04",
+      "claim_status": "OPEN",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.ai.machine-learning",
+        "tech.network.distributed-research"
+      ],
+      "unlocks": [
+        "tech.collective.research-civilization"
+      ],
+      "capabilities": [
+        "tool_use",
+        "multimodal_input",
+        "planning",
+        "role_coordination"
+      ],
+      "constraints": [
+        "hallucination",
+        "permissions",
+        "provenance",
+        "human_review"
+      ],
+      "quest_id": "quest.computer.govern-the-agents",
+      "source_refs": []
+    },
+    {
+      "id": "tech.network.distributed-research",
+      "title": "Distributed and delay-tolerant research network",
+      "chapter": "05",
+      "claim_status": "MODEL",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.network.internetworking"
+      ],
+      "unlocks": [
+        "tech.collective.research-civilization"
+      ],
+      "capabilities": [
+        "offline_research",
+        "store_and_forward",
+        "conflict_preserving_sync"
+      ],
+      "constraints": [
+        "delay",
+        "intermittent_links",
+        "version_conflicts",
+        "trust"
+      ],
+      "quest_id": "quest.computer.sync-distant-worlds",
+      "source_refs": []
+    },
+    {
+      "id": "tech.collective.research-civilization",
+      "title": "Collective research civilization",
+      "chapter": "06",
+      "claim_status": "MODEL",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.ai.tool-using-agents",
+        "tech.network.distributed-research"
+      ],
+      "unlocks": [
+        "tech.alien.adaptive-technology-paths"
+      ],
+      "capabilities": [
+        "shared_knowledge_graph",
+        "peer_review",
+        "reproducible_experiments",
+        "cross_world_learning"
+      ],
+      "constraints": [
+        "governance",
+        "privacy",
+        "unequal_access",
+        "ecological_cost"
+      ],
+      "quest_id": "quest.computer.build-a-knowledge-civilization",
+      "source_refs": []
+    },
+    {
+      "id": "tech.alien.adaptive-technology-paths",
+      "title": "Alternative technological substrates on alien worlds",
+      "chapter": "06",
+      "claim_status": "FICTION_SCENARIO",
+      "implementation_status": "PLANNED",
+      "prerequisites": [
+        "tech.collective.research-civilization"
+      ],
+      "unlocks": [],
+      "capabilities": [
+        "environment_specific_technology",
+        "cross_world_adaptation",
+        "comparative_science"
+      ],
+      "constraints": [
+        "world_specific_physics",
+        "unverified_biology",
+        "resource_limits"
+      ],
+      "quest_id": "quest.computer.research-six-worlds",
+      "source_refs": []
+    }
+  ],
+  "edges": [
+    [
+      "tech.compute.shared-records",
+      "tech.compute.mechanical-control",
+      "REQUIRES"
+    ],
+    [
+      "tech.compute.mechanical-control",
+      "tech.compute.binary-relays",
+      "REQUIRES"
+    ],
+    [
+      "tech.compute.binary-relays",
+      "tech.compute.electronic-computing",
+      "REQUIRES"
+    ],
+    [
+      "tech.compute.electronic-computing",
+      "tech.compute.languages-and-compilers",
+      "REQUIRES"
+    ],
+    [
+      "tech.compute.electronic-computing",
+      "tech.compute.transistor-ic",
+      "REQUIRES"
+    ],
+    [
+      "tech.compute.transistor-ic",
+      "tech.compute.microprocessor",
+      "REQUIRES"
+    ],
+    [
+      "tech.compute.languages-and-compilers",
+      "tech.compute.microprocessor",
+      "ENABLES"
+    ],
+    [
+      "tech.compute.microprocessor",
+      "tech.compute.graphical-accessibility",
+      "REQUIRES"
+    ],
+    [
+      "tech.compute.microprocessor",
+      "tech.network.internetworking",
+      "ENABLES"
+    ],
+    [
+      "tech.network.internetworking",
+      "tech.network.world-wide-web",
+      "REQUIRES"
+    ],
+    [
+      "tech.compute.languages-and-compilers",
+      "tech.ai.symbolic-games",
+      "ENABLES"
+    ],
+    [
+      "tech.ai.symbolic-games",
+      "tech.ai.machine-learning",
+      "RELATED_TO"
+    ],
+    [
+      "tech.ai.machine-learning",
+      "tech.ai.tool-using-agents",
+      "ENABLES"
+    ],
+    [
+      "tech.network.world-wide-web",
+      "tech.ai.machine-learning",
+      "ENABLES"
+    ],
+    [
+      "tech.network.internetworking",
+      "tech.network.distributed-research",
+      "ENABLES"
+    ],
+    [
+      "tech.ai.tool-using-agents",
+      "tech.collective.research-civilization",
+      "REQUIRES"
+    ],
+    [
+      "tech.network.distributed-research",
+      "tech.collective.research-civilization",
+      "REQUIRES"
+    ],
+    [
+      "tech.collective.research-civilization",
+      "tech.alien.adaptive-technology-paths",
+      "ENABLES"
+    ]
+  ],
+  "design_metrics": [
+    "capability",
+    "energy_cost",
+    "material_cost",
+    "reliability",
+    "repairability",
+    "accessibility",
+    "interoperability",
+    "openness",
+    "maintenance_burden",
+    "ecological_impact",
+    "social_impact",
+    "privacy_risk",
+    "security_risk",
+    "resilience"
+  ],
+  "game_rules": {
+    "reward_reproducibility_over_confidence": true,
+    "preserve_failed_experiments": true,
+    "no_penalties_for_pauses": true,
+    "human_approval_required_for_external_actions": true,
+    "simulated_collective_mind_is_fictional_metaphor": true,
+    "keep_facts_models_hypotheses_and_fiction_separate": true
+  },
+  "proposed_interfaces": [
+    "TechnologyNode",
+    "TechnologyEdge",
+    "ResearchQuest",
+    "ExperimentConfig",
+    "RunManifest",
+    "WorldSnapshot",
+    "ResearchEvent",
+    "ContributionPacket"
+  ],
+  "implementation_plan": [
+    {
+      "phase": "A",
+      "status": "DOCUMENTED",
+      "deliverable": "ResearchSignal plus this machine-readable technology tree"
+    },
+    {
+      "phase": "B",
+      "status": "PLANNED",
+      "deliverable": "Small playable four-node learning path in the existing Matrixgame/Infinity Canvas"
+    },
+    {
+      "phase": "C",
+      "status": "PLANNED",
+      "deliverable": "Two offline research nodes with delayed synchronization and conflict-preserving revisions"
+    },
+    {
+      "phase": "D",
+      "status": "PLANNED",
+      "deliverable": "Bounded multi-agent roles and alternative fictional world technology paths"
+    }
+  ]
+}
