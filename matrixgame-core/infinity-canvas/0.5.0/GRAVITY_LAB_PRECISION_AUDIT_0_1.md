@@ -534,3 +534,25 @@ CI after this refactor passed:
 - [Matrixgame CI run #52726058827](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52726058827)
 
 The suite still reports **7,149 passed checks**. This verifies numerical regression equivalence for the refactor; it does not yet quantify a wall-clock speed improvement. A runtime benchmark and allocation/profile analysis remain open.
+
+
+### 10.12 First wall-clock probe after single-pass propagation
+
+A diagnostic runtime probe was added to the CI self-test. It uses the seed-42 depth-3 hierarchy (1,728 bodies), G=1, softening 0.01 and θ=0.50. Each of the direct, target-local tree and mutual tree force evaluators is warmed up five times; then nine elapsed-time samples are measured and the median is reported.
+
+Two independent GitHub Actions jobs on the same code revision produced:
+
+| CI workflow | Direct median | Target-local tree median | Mutual tree median | Target-local / direct | Mutual / direct |
+|---|---:|---:|---:|---:|---:|
+| Dedicated Gravity Lab | 28.6809 ms | 31.8076 ms | 23.4372 ms | 1.1090 | 0.8172 |
+| Repository-wide Matrixgame CI | 47.9380 ms | 57.0155 ms | 37.0950 ms | 1.1894 | 0.7738 |
+
+In these two CI samples, the mutual tree's median was 18.3–22.6% lower than direct summation for this 1,728-body force evaluation, while target-local Barnes–Hut was 10.9–18.9% slower than direct. This is the first actual elapsed-time measurement in the experiment; it supports the single-pass propagation optimization as promising.
+
+**Limitations:** GitHub-hosted runner load, CPU allocation, JVM compilation state and garbage collection affect short microbenchmarks. The two workflows do not establish a general speedup, especially for different seeds, sizes, masses, opening angles or full multi-step trajectories. The benchmark times only one force evaluation after warm-up; it is not an end-to-end integrator benchmark. The self-test reports medians and does not use a performance threshold as a pass criterion.
+
+The benchmark-enabled suite reports **7,150 passed checks**. Both CI workflows passed:
+- [Adaptive Gravity Lab run #52726440217](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52726440217)
+- [Matrixgame CI run #52726440186](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52726440186)
+
+Next performance gate: repeat across several seeds and body counts (including smaller systems where tree overhead may dominate), collect end-to-end trajectory timings and allocations, and compare at matched force error and conservation tolerances.
