@@ -87,6 +87,7 @@ public final class GravityLab51SelfTest {
         double xx = 0.0, yy = 0.0, zz = 0.0, xy = 0.0, xz = 0.0, yz = 0.0;
         double xxxx = 0.0, yyyy = 0.0, zzzz = 0.0;
         double xxyy = 0.0, xxzz = 0.0, yyzz = 0.0;
+        double xxxxxx = 0.0, xxxxyy = 0.0;
         for (Vec3 point : directions) {
             sx += point.x(); sy += point.y(); sz += point.z();
             xx += point.x() * point.x(); yy += point.y() * point.y(); zz += point.z() * point.z();
@@ -96,6 +97,8 @@ public final class GravityLab51SelfTest {
             xxyy += point.x() * point.x() * point.y() * point.y();
             xxzz += point.x() * point.x() * point.z() * point.z();
             yyzz += point.y() * point.y() * point.z() * point.z();
+            xxxxxx += Math.pow(point.x(), 6);
+            xxxxyy += Math.pow(point.x(), 4) * point.y() * point.y();
         }
         near(sx, 0.0, 1e-12, "icosahedral centroid x");
         near(sy, 0.0, 1e-12, "icosahedral centroid y");
@@ -113,6 +116,9 @@ public final class GravityLab51SelfTest {
         near(xxzz, 0.8, 1e-12, "icosahedral fourth mixed xxzz");
         near(yyzz, 0.8, 1e-12, "icosahedral fourth mixed yyzz");
         near(xxxx / xxyy, 3.0, 1e-12, "icosahedral fourth-order isotropy ratio");
+        near(xxxxxx, 1.6, 1e-12, "icosahedral sixth pure moment");
+        near(xxxxxx / xxxxyy, 5.0 + Math.sqrt(5.0), 1e-12,
+                "icosahedral sixth-order anisotropy ratio");
     }
 
     private static void testRecursiveModuleCountsAndRandomMassLedger() {
