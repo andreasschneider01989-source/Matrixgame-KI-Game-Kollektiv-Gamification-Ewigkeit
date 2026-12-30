@@ -17,9 +17,13 @@ In der erweiterten Arbeitssitzung konnten elf inhaltliche deutsche Transkripte b
 | 1 | Können wir die Welt verstehen? Die großen Theorien von Aristoteles zur Stringtheorie | 25:28 | 583 Segmente |
 | 2 | Planet Erde: Scheibe oder Kugel? Aristoteles, Aristarch & Eratosthenes | 26:03 | 573 Segmente |
 | 3 | Heliozentrisches Weltbild: Kopernikus, Brahe, Kepler bis Lipperhey | 16:55 | 372 Segmente |
-| 4 | Galileo Galilei — wissenschaftlicher Umbruch | 40:03 | deutscher ASR-Text mit Zeitmarken; 29.106 Zeichen |\n| 5 | Newtonsche Gravitation | 30:15 | 630 Segmente |\n| 6 | Newton, Flächensatz und Rømer | 33:59 | Seiten-Transkript, ohne Cue-Zeitmarken |
-| 7 | Lagrange-Punkte und Potential | 40:34 | Seiten-Transkript, ohne Zeitmarken |\n| 8 | Spektralanalyse — der kosmische Code | 39:22 | Seiten-Transkript, ohne Cue-Zeitmarken |
-| 9 | Prinzip der stationären Wirkung und Lagrange-Formalismus | 31:37 | Seiten-Transkript, ohne Zeitmarken |\n| 10 | Elektromagnetismus bis Maxwell | 40:33 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 4 | Galileo Galilei — wissenschaftlicher Umbruch | 40:03 | deutscher ASR-Text mit Zeitmarken; 29.106 Zeichen |
+| 5 | Newtonsche Gravitation | 30:15 | 630 Segmente |
+| 6 | Newton, Flächensatz und Rømer | 33:59 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 7 | Lagrange-Punkte und Potential | 40:34 | Seiten-Transkript, ohne Zeitmarken |
+| 8 | Spektralanalyse — der kosmische Code | 39:22 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 9 | Prinzip der stationären Wirkung und Lagrange-Formalismus | 31:37 | Seiten-Transkript, ohne Zeitmarken |
+| 10 | Elektromagnetismus bis Maxwell | 40:33 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 58 | Weltformel, Theory of Everything und Planck-Welt | 39:02 | Seiten-Transkript, ohne Zeitmarken |
 
 Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 7, 9 und 58 lag im öffentlichen YouTube-Seiteninhalt ein eigener Transcript-Abschnitt vor; diese drei Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
@@ -304,7 +308,7 @@ Drei weitere Folgen wurden über die öffentlichen YouTube-Seiten mit explizitem
 - Folge 9 — [Prinzip der Wirkung / Lagrange-Formalismus](https://www.youtube.com/watch?v=IE7yvseghOA): kinetische und potentielle Energie, Lagrangefunktion L=T−V und Wirkungsfunktional S=∫L dt. Wissenschaftliche Präzisierung: Die Euler-Lagrange-Bedingung ist im Allgemeinen Stationarität δS=0, nicht zwingend ein globales Minimum.
 - Folge 58 — [Weltformel / Theory of Everything / Planck-Welt](https://www.youtube.com/watch?v=jE5RkSSC3II): historische Vereinheitlichungsversuche, Kaluza-Klein-Idee zusätzlicher kompaktifizierter Dimensionen, Quantenfeldtheorie und die offene Einbeziehung der Gravitation.
 
-Diese drei Seiten-Transkripte haben keine Zeitmarken und wurden nicht als YouTube-Caption-Track behandelt. Die Gesamtzahl der tatsächlich abgerufenen Transkripttexte beträgt jetzt sieben von 143 Playlist-Einträgen. Die anderen 136 bleiben im JSON-Index als NOT_RETRIEVED markiert.
+Diese drei Seiten-Transkripte haben keine Zeitmarken und wurden nicht als YouTube-Caption-Track behandelt. Die Gesamtzahl der tatsächlich abgerufenen Transkripttexte beträgt jetzt elf von 143 Playlist-Einträgen. Die anderen 132 bleiben im JSON-Index als NOT_RETRIEVED markiert.
 
 
 ## Nachtrag am 30.12.2026 — Folgen 4, 6, 8 und 10
