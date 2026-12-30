@@ -36,8 +36,8 @@ public final class GravityLab51ParameterSweep {
         rows.add("satellite_mass_me, satellite_to_core_ratio, orbit_radius_model, speed_ratio_v_over_vcirc, "
                 + "solver, setting, reference_steps, completed_time_model, endpoint_position_rms_over_R, "
                 + "endpoint_velocity_rms_over_vcirc, endpoint_position_max_over_R, relative_energy_drift, "
-                + "linear_momentum_over_M_vcirc, relative_angular_momentum_drift, min_radius_over_R, "
-                + "max_radius_over_R, min_pair_distance_over_R, accepted_steps, rejected_attempts, "
+                + "linear_momentum_over_M_vcirc, relative_angular_momentum_drift, reference_sampled_min_radius_over_R, "
+                + "reference_sampled_max_radius_over_R, reference_sampled_min_pair_distance_over_R, accepted_steps, rejected_attempts, "
                 + "force_evaluations_estimate");
 
         int scenarios = 0;
@@ -175,9 +175,11 @@ public final class GravityLab51ParameterSweep {
                 endDiagnostics.angularMomentum().subtract(initialDiagnostics.angularMomentum()).norm()
                         / initialAngular;
 
-        double minimumRadius = candidate.tracker.minimumSatelliteRadius / radius;
-        double maximumRadius = candidate.tracker.maximumSatelliteRadius / radius;
-        double minimumPair = candidate.tracker.minimumPairDistance / radius;
+        // Use the common finer reference trajectory for sampled excursion diagnostics,
+        // so their sampling density does not depend on the candidate solver.
+        double minimumRadius = reference.tracker.minimumSatelliteRadius / radius;
+        double maximumRadius = reference.tracker.maximumSatelliteRadius / radius;
+        double minimumPair = reference.tracker.minimumPairDistance / radius;
 
         return String.format(Locale.ROOT,
                 "%.12g, %.12g, %.12g, %.12g, %s, %s, %d, %.12g, %.12g, %.12g, %.12g, %.12g, "
