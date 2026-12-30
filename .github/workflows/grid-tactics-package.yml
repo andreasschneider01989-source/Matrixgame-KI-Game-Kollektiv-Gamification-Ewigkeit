@@ -52,7 +52,8 @@ jobs:
             src/matrixgame/gridtactics/GridTacticsGame.java \
             src/matrixgame/gridtactics/GridTacticsSearch.java \
             src/matrixgame/gridtactics/GridTacticsTournament.java \
-            src/matrixgame/gridtactics/GridTacticsEditor.java \\\n            src/matrixgame/gridtactics/GridTacticsPhysics.java
+            src/matrixgame/gridtactics/GridTacticsEditor.java \
+            src/matrixgame/gridtactics/GridTacticsPhysics.java
       - name: Create executable JAR
         working-directory: matrixgame-core/matrixgame-core
         run: |
@@ -66,7 +67,8 @@ jobs:
           javac --release 21 -encoding UTF-8 -Xlint:all -cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar -d dist/tests \
             src/matrixgame/strategy/SearchAlgorithms.java \
             test/matrixgame/gridtactics/GridTacticsSelfCheck.java \
-            test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java \\\n            test/matrixgame/gridtactics/GridTacticsV04SelfCheck.java
+            test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java \
+            test/matrixgame/gridtactics/GridTacticsV04SelfCheck.java
           java -Djava.awt.headless=true -cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar:dist/tests matrixgame.gridtactics.GridTacticsSelfCheck
           java -Djava.awt.headless=true -cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar:dist/tests matrixgame.gridtactics.GridTacticsAdvancedSelfCheck
           java -Djava.awt.headless=true -cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar:dist/tests matrixgame.gridtactics.GridTacticsV04SelfCheck
