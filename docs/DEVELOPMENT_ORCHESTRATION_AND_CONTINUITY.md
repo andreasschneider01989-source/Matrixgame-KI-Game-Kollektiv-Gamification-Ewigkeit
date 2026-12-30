@@ -270,3 +270,16 @@ For each later session append:
 - New quest designs remain backlog only: UNCERTAINTY_REFERENCE_LAB, VACUUM_BOUNDARY_LAB, SCHRODINGER_CORRESPONDENCE_LAB, QUANTUM_MISCONCEPTION_COURT, QUANTUM_INTERPRETATION_COURT.
 - Guardrails: energy-time relations are formulation-dependent; ideal Casimir formula has strict assumptions; Lamb-shift derivation is not fully present in the transcript; Schrödinger is nonrelativistic; expectation values not classical trajectories; interpretations are separate from the shared prediction formalism.
 - No quantum runtime. Follow Issue #22/#271/#293 and Q279 dependency chain.
+
+ 
+### 2026-12-30 — QED and path-integral learning tranche (PR #342)
+
+- Added listener-friendly analysis for playlist episodes 35–38: quantum eraser, quantum electrodynamics, photon path amplitudes and Feynman path integrals.
+- Retrieved four German auto-generated transcript tracks with timed cues (493, 1,065, 568 and 867 segments); ASR provenance is recorded in the playlist and source register.
+- Added ResearchSignal RS-20261230-011 and updated playlist coverage to 39/143 retrieved, 104 NOT_RETRIEVED.
+- Updated the research matrix with four episode records, 12 concept tokens and five cross-domain bridges; current snapshot is 32 analyzed episodes / 105 tokens.
+- Added four backlog/design learning quests only. No QED runtime, path-integral solver, complex-amplitude engine or new knowledge graph was implemented.
+- Scientific guardrails: the delayed-choice quantum eraser is conditional-correlation analysis, not retrocausality or signalling; stationary action is not necessarily a global minimum; virtual internal lines may be off-shell while four-momentum remains conserved at each vertex.
+- Matrixgame transfer: preserve immutable raw event records, explicit coincidence/filter manifests, conditioned subsets and separately scoped claims.
+- CI status: not yet verified for the latest branch head at the time of this entry. No merge performed.
+- Next: verify JSON consistency, review PR #342 description and latest CI; then continue with the next chronological playlist segment only after inspecting its actual metadata and available transcript.
