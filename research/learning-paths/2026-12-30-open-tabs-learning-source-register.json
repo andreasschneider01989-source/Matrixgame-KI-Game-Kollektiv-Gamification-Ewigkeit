@@ -306,6 +306,38 @@
       "status": "TAB_LISTED_ONLY",
       "lang": "de",
       "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.openstax.kepler",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion",
+      "title": "OpenStax University Physics — Kepler's Laws of Planetary Motion",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; angular momentum and areal velocity derivation"
+    },
+    {
+      "id": "ref.nasa.spectroscopy",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-beyond-temperature-and-composition/",
+      "title": "NASA — Spectroscopy 101: Beyond Temperature and Composition",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "NASA public educational reference checked via web search; spectral lines and Doppler shift"
+    },
+    {
+      "id": "ref.openstax.faraday",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+      "title": "OpenStax University Physics — Faraday's Law",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; magnetic flux and induced EMF"
+    },
+    {
+      "id": "ref.openstax.maxwell",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves",
+      "title": "OpenStax University Physics — Maxwell's Equations and Electromagnetic Waves",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; field equations, electromagnetic waves and Lorentz force"
     }
   ],
   "access_boundaries": [
