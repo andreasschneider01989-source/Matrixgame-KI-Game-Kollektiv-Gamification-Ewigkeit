@@ -4,7 +4,7 @@ Status: research synthesis and proposed learning route; documentation only, no n
 
 ## Evidence access
 
-The 143-video playlist has nineteen transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–18 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 124 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
+The 143-video playlist has twenty-three transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–22 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 120 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
 
 Additional open videos with transcript text: Boolean circuits (https://www.youtube.com/watch?v=DOjP8rTjCWs), neural networks (https://www.youtube.com/watch?v=mH6Jy2COhFQ), gaming and cognition (https://www.youtube.com/watch?v=Ts2rfY6naGU), fusion energy (https://www.youtube.com/watch?v=lj4IC70kDIU). The Chemistry Telekolleg page (https://www.youtube.com/watch?v=LAt02x4Pplc) returned has_transcript=false and is not summarized.
 
@@ -109,3 +109,16 @@ The next four transcript sections extend the path from special to general relati
 The playlist snapshot now stands at **19/143 retrieved transcript texts**; 124 remain NOT_RETRIEVED. The matrix now contains 12 analyzed episodes (4,6,8,10–18) and 34 reusable tokens. New design/backlog quests: FRAME_CHECK_COURT, MINKOWSKI_WORLDLINE_LAB, EQUIVALENCE_ELEVATOR and METRIC_TENSOR_WORKSHOP.
 
 Key guardrail: equivalence is local; tidal effects remain. The Einstein equation is a nonlinear coupled PDE system. A symbolic metric/tensor exercise is not a GR solver. No GR runtime, second engine or parallel solver is claimed.
+
+
+## 30 December 2026 — next chronological playlist tranche (episodes 19–22)
+
+New transcript sections cover:
+- Episode 19: gravitational time dilation and Schwarzschild radius.
+- Episode 20: Schwarzschild metric, areal radius, event horizon and coordinate singularity.
+- Episode 21: gravitational redshift/Pound-Rebka and Shapiro radar time delay.
+- Episode 22: proper-time functional and timelike geodesics.
+
+The playlist snapshot now stands at **23/143 retrieved transcript texts**; 120 remain NOT_RETRIEVED. The matrix now contains 16 analyzed episodes (4,6,8,10–22) and 46 reusable tokens. New design/backlog quests: GR_CLOCK_NETWORK, SCHWARZSCHILD_GEOMETRY_LAB, GRAVITY_SIGNAL_OBSERVATORY and GEODESIC_PATH_COURT.
+
+Important corrections: static-clock time dilation is not an infaller's proper time; a Schwarzschild-coordinate divergence at the horizon is not a physical singularity; Pound-Rebka frequency shift is different from Shapiro radar delay; timelike geodesics locally extremize proper time, with local/global caveats. No GR runtime or second engine is claimed.
