@@ -10,7 +10,7 @@
 
 Die öffentliche Playlist wurde vollständig paginiert: **143 Videos** in zwei Abfrageergebnissen mit 100 und 43 Einträgen. Die genaue Reihenfolge und Videometadaten sind zusätzlich in der maschinenlesbaren Datei `2026-12-30-aristoteles-to-stringtheorie-playlist.json` gespeichert.
 
-In der erweiterten Arbeitssitzung konnten fünfzehn inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
+In der erweiterten Arbeitssitzung konnten neunzehn inhaltliche deutsche Transkripte bzw. Transkripttexte erfolgreich abgerufen werden:
 
 | Folge | Titel | Laufzeit | Transkript |
 |---|---|---:|---|
@@ -23,12 +23,20 @@ In der erweiterten Arbeitssitzung konnten fünfzehn inhaltliche deutsche Transkr
 | 7 | Lagrange-Punkte und Potential | 40:34 | Seiten-Transkript, ohne Zeitmarken |
 | 8 | Spektralanalyse — der kosmische Code | 39:22 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 9 | Prinzip der stationären Wirkung und Lagrange-Formalismus | 31:37 | Seiten-Transkript, ohne Zeitmarken |
-| 10 | Elektromagnetismus bis Maxwell | 40:33 | Seiten-Transkript, ohne Cue-Zeitmarken |\n| 11 | Atomstruktur, Radioaktivität und Kernmodell | 30:16 | Seiten-Transkript, ohne Cue-Zeitmarken |\n| 12 | Spezielle Relativität — Lorentzfaktor und Zeitdilatation | 39:53 | Seiten-Transkript, ohne Cue-Zeitmarken |\n| 13 | Rätsel der Zeit — Myonen und Zwillingsparadoxon | 26:40 | Seiten-Transkript, ohne Cue-Zeitmarken |\n| 14 | Energie-Masse-Äquivalenz und relativistischer Impuls | 28:58 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 10 | Elektromagnetismus bis Maxwell | 40:33 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 11 | Atomstruktur, Radioaktivität und Kernmodell | 30:16 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 12 | Spezielle Relativität — Lorentzfaktor und Zeitdilatation | 39:53 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 13 | Rätsel der Zeit — Myonen und Zwillingsparadoxon | 26:40 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 14 | Energie-Masse-Äquivalenz und relativistischer Impuls | 28:58 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 15 | Spezielle Relativität — Nachfragen und Korrekturen | 21:32 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 16 | Raumzeitdiagramme und Zwillingsparadoxon | 32:10 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 17 | Allgemeine Relativität — Äquivalenzprinzip und Krümmung | 26:27 | Seiten-Transkript, ohne Cue-Zeitmarken |
+| 18 | Tensor, Metrik und Einstein-Feldgleichung | 18:49 | Seiten-Transkript, ohne Cue-Zeitmarken |
 | 58 | Weltformel, Theory of Everything und Planck-Welt | 39:02 | Seiten-Transkript, ohne Zeitmarken |
 
-Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 6 bis 14 sowie Folge 58 lag im öffentlichen YouTube-Seiteninhalt jeweils ein Transcript-Abschnitt vor; diese zehn Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
+Die Folgen 1, 2, 3, 4 und 5 kamen als automatisch erzeugte deutsche YouTube-Untertitel (`kind=asr`) mit Zeitsegmenten. Für Folgen 6 bis 18 sowie Folge 58 lag im öffentlichen YouTube-Seiteninhalt jeweils ein Transcript-Abschnitt vor; diese vierzehn Texte wurden per Seitenabruf extrahiert und haben hier keine Cue-Zeitmarken. ASR und Seitentranskripte können Namen und mathematische Ausdrücke falsch wiedergeben. Ich paraphrasiere daher die Argumente und prüfe wichtige Physik zusätzlich gegen unabhängige Lehr- und Primärquellen.
 
-Für die übrigen 128 Playlist-Einträge liegen in diesem Snapshot weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
+Für die übrigen 124 Playlist-Einträge liegen in diesem Snapshot weiterhin nur Metadaten vor. Folge 58 ist nun als Transkripttext abgerufen; Folgen 7 und 9 ebenfalls. Ein fehlendes Transkript im Register bedeutet „in dieser Runde nicht abgerufen“, nicht zwingend „keine Untertitel verfügbar“. Insbesondere werden Lagrange-Punkte und das Wirkungsprinzip hier nur als Themen aus den Playlist-Titeln eingeordnet, nicht als gehörte Vorlesungsinhalte.
 
 Das vollständige Videotranskript wird aus Urheberrechtsgründen nicht in das Repository kopiert. Gespeichert werden Links, Metadaten, knappe eigene Zusammenfassungen, Quellenstatus und daraus abgeleitete Lern- und Forschungsstrukturen.
 
@@ -338,3 +346,17 @@ Die detaillierte Auswertung steht in [Folgen 11 bis 14 — Atom, Raumzeit und En
 Die vier vorgeschlagenen Lernquests sind ATOMIC_MODEL_COURT, RELATIVITY_FRAME_LAB, MUON_SURVIVAL_CHALLENGE und ENERGY_MOMENTUM_LEDGER. Sie bleiben BACKLOG/Design, nicht ausführbare Simulatoren. Besonders Folge 14 wird präzise dargestellt: (E_0=mc^2) bezeichnet Ruheenergie, (E=\gamma mc^2) die Gesamtenergie eines bewegten massiven Teilchens; die Energie-Impuls-Beziehung lautet (E^2=(pc)^2+(mc^2)^2). Ruhemasse bleibt invariant.
 
 OpenStax liefert unabhängige Referenzen zu Bohrs historischem Atommodell, Eigenzeit, Längenkontraktion, Lorentztransformation und relativistischer Energie/Impuls. Die Modellgrenzen und die jeweilige Bezugssystemdefinition bleiben Bestandteil der Lernaufgabe.
+
+
+## Nachtrag am 30.12.2026 — Folgen 15 bis 18: Übergang zur Allgemeinen Relativität
+
+Der nächste Viererblock wurde als öffentlicher Transcript-Text gelesen. Der aktuelle Playliststand beträgt **19 von 143** abgerufenen Transkripttexten; **124** Einträge bleiben NOT_RETRIEVED. Die neuen Seiten-Transkripte haben keine Cue-Zeitmarken.
+
+- Folge 15: begriffliche Korrekturen zur speziellen Relativität; Bezugssystem, Eigenzeit, Eigenlänge und Abgrenzung zur Gravitation.
+- Folge 16: Minkowski-Diagramm, Lichtkegel, Ereignisse und Weltlinien; Zwillingsparadoxon als Eigenzeitvergleich.
+- Folge 17: lokales Äquivalenzprinzip, frei fallende Bezugssysteme und Gezeitenkräfte als Hinweis auf Inhomogenität/Krümmung.
+- Folge 18: Metrik, Tensorbegriff, Einstein-Tensor, Energie-Impuls-Tensor und kosmologische Konstante.
+
+Die Detailanalyse steht in [Folgen 15 bis 18 — Raumzeit, Äquivalenzprinzip und Einstein-Gleichung](2026-12-30-aristoteles-to-stringtheorie-episodes-015-016-017-018.md). Die Forschungsmatrix umfasst nun **12 ausgewertete Folgen** (4, 6, 8, 10–18) und **34 Konzept-Tokens**. Vier weitere Quests bleiben DESIGN/BACKLOG: FRAME_CHECK_COURT, MINKOWSKI_WORLDLINE_LAB, EQUIVALENCE_ELEVATOR und METRIC_TENSOR_WORKSHOP.
+
+Eine wichtige fachliche Grenze: Die Äquivalenz zwischen Gravitation und Beschleunigung ist lokal und setzt voraus, dass Gezeitenwirkungen vernachlässigbar sind. Die Einstein-Feldgleichung ist eine gekoppelte nichtlineare PDE; sie ist nicht bereits durch die Einführung eines symbolischen Tensors ausführbar. Das vorhandene LUMINI Model IR 0.1.0 besitzt keine GR-Tensor-/Metrik-Runtime. Als fachliche Referenzen dienen das Albert-Einstein-Institut, IOP und Cambridge.
