@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/matrixgame-protocol/simulation-bridge.schema.json",
+  "title": "Matrixgame Simulation Bridge Contract",
+  "description": "Versioned JSON contract for local simulation snapshots, bounded agent actions and action receipts. This is a local engine interface, not a network or authentication protocol.",
+  "oneOf": [
+    { "$ref": "#/$defs/WorldSnapshot" },
+    { "$ref": "#/$defs/ActionEnvelope" },
+    { "$ref": "#/$defs/ActionReceipt" }
+  ],
+  "$defs": {
+    "Vector2": { "type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": { "x": { "type": "number" }, "y": { "type": "number" } } },
+    "WorldBounds": { "type": "object", "additionalProperties": false, "required": ["width", "height", "unit"], "properties": { "width": { "type": "number", "exclusiveMinimum": 0 }, "height": { "type": "number", "exclusiveMinimum": 0 }, "unit": { "const": "game_unit" } } },
+    "UnitRecord": {
+      "type": "object", "required": ["id", "faction", "type", "position"],
+      "properties": {
+        "id": { "type": ["string", "integer"] }, "faction": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "minLength": 1, "maxLength": 80 }, "name": { "type": "string", "maxLength": 100 },
+        "position": { "$ref": "#/$defs/Vector2" }, "velocity": { "$ref": "#/$defs/Vector2" },
+        "radius": { "type": "number", "minimum": 0 }, "health": { "type": "number", "minimum": 0 },
+        "maxHealth": { "type": "number", "exclusiveMinimum": 0 }, "stamina": { "type": "number", "minimum": 0 },
+        "energy": { "type": "number", "minimum": 0 }, "angle": { "type": "number" }, "alive": { "type": "boolean" },
+        "order": { "type": "string", "maxLength": 80 }, "carrying": {}, "buildTask": { "type": ["string", "integer", "null"] }
+      }, "additionalProperties": true
+    },
+    "ActionEnvelope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "action_id", "actor_id", "expected_tick", "action"],
+      "properties": {
+        "schema_version": { "const": "0.1.0" },
+        "action_id": { "type": "string", "minLength": 1, "maxLength": 96 },
+        "actor_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "expected_tick": { "type": "integer", "minimum": 0 },
+        "action": {
+          "oneOf": [
+            { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "start" } } },
+            { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "reset" } } },
+            { "type": "object", "additionalProperties": false, "required": ["type", "mode"], "properties": { "type": { "const": "set_mode" }, "mode": { "enum": ["arena", "survival", "macro", "micro"] } } },
+            { "type": "object", "additionalProperties": false, "required": ["type", "paused"], "properties": { "type": { "const": "pause" }, "paused": { "type": "boolean" } } },
+            { "type": "object", "additionalProperties": false, "required": ["type", "dx", "dy"], "properties": { "type": { "const": "move" }, "dx": { "type": "number", "minimum": -1, "maximum": 1 }, "dy": { "type": "number", "minimum": -1, "maximum": 1 } } },
+            { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "stop" } } },
+            { "type": "object", "additionalProperties": false, "required": ["type", "enabled"], "properties": { "type": { "const": "block" }, "enabled": { "type": "boolean" } } },
+            { "type": "object", "additionalProperties": false, "required": ["type", "style"], "properties": { "type": { "const": "attack" }, "style": { "enum": ["slash", "thrust"] } } },
+            { "type": "object", "additionalProperties": false, "required": ["type", "weapon", "target"], "properties": { "type": { "const": "fire" }, "weapon": { "enum": ["bolt", "arrow"] }, "target": { "$ref": "#/$defs/Vector2" } } },
+            { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "place_trap" } } },
+            { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "interact" } } }
+          ]
+        }
+      }
+    },
+    "ActionReceipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "action_id", "actor_id", "accepted", "code", "accepted_at_tick", "run_id"],
+      "properties": {
+        "schema_version": { "const": "0.1.0" }, "action_id": { "type": "string", "minLength": 1, "maxLength": 96 },
+        "actor_id": { "type": "string", "minLength": 1, "maxLength": 64 }, "accepted": { "type": "boolean" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 80 }, "accepted_at_tick": { "type": "integer", "minimum": 0 },
+        "run_id": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    "WorldSnapshot": {
+      "type": "object", "additionalProperties": true,
+      "required": ["schema_version", "snapshot_type", "engine_id", "run_id", "tick", "simulation_time_seconds", "mode", "status", "world_bounds", "units"],
+      "properties": {
+        "schema_version": { "const": "0.1.0" }, "snapshot_type": { "const": "matrixgame.simulation.world" },
+        "engine_id": { "type": "string", "minLength": 1, "maxLength": 80 }, "run_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "seed": { "type": "integer", "minimum": 0 }, "rng_state": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 0 }, "simulation_time_seconds": { "type": "number", "minimum": 0 },
+        "mode": { "type": "string", "minLength": 1, "maxLength": 80 }, "status": { "enum": ["ready", "running", "paused", "ended"] },
+        "world_bounds": { "$ref": "#/$defs/WorldBounds" }, "resources": { "type": "object" }, "factions": { "type": "object" },
+        "player": { "$ref": "#/$defs/UnitRecord" }, "units": { "type": "array", "items": { "$ref": "#/$defs/UnitRecord" }, "maxItems": 100000 },
+        "structures": { "type": "array", "items": { "type": "object" } }, "resource_patches": { "type": "array", "items": { "type": "object" } },
+        "projectiles": { "type": "array", "items": { "type": "object" } }, "obstacles": { "type": "array", "items": { "type": "object" } },
+        "pickups": { "type": "array", "items": { "type": "object" } }, "traps": { "type": "array", "items": { "type": "object" } },
+        "quests": { "type": "array", "items": { "type": "object" } }, "recent_events": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  }
+}

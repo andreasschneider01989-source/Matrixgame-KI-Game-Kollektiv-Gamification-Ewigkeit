@@ -32,6 +32,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Python package: Matrixgame Science](../matrixgame_science/README.md) — erste ausführbare, getestete Modellbausteine.
 - [Vier-Ebenen-Matching: Gemini-Output, Vision und Automatisierung](MATCHING_SCORE_MODEL_AND_VISION.md) — archivierter Gemini-Output, Vision, Score-Vertrag, Sicherheitsgrenzen und Anschluss an die bestehende CI.
 - [Matrixgame Protocol](../matrixgame-protocol/README.md) — lokaler Prototyp, kein öffentlicher Multiplayer-Dienst.
+- [Simulation Bridge v0.1](SIMULATION_BRIDGE_V0_1.md) — versionierter Snapshot-/Action-/Receipt-Vertrag, wiederverwendbarer JavaScript-Adapter und Teststatus.
 - [Transparent Assistance Protocol](TRANSPARENT_ASSISTANCE_PROTOCOL.md) — Status, Gründe und sichere Alternativen bei vollständiger, teilweiser oder blockierter KI-Hilfe.
 
 ## Fragment 6 – Kontinuität und Synthese
