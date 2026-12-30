@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0.0",
+  "captured_at": "2026-12-30T04:42:00+01:00",
+  "scope": {
+    "playlist_url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "video_count": 143,
+    "transcripts_retrieved": 11,
+    "not_retrieved": 132,
+    "episodes_analyzed": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "status": "partial_research_snapshot"
+  },
+  "epistemic_statuses": {
+    "SOURCE_REPORT": "Aussage oder Erzählung aus dem Transkript; noch keine unabhängige Bestätigung.",
+    "INDEPENDENTLY_CORROBORATED": "Kernaussage zusätzlich durch benannte unabhängige Lehr- oder Referenzquelle gestützt.",
+    "MODEL": "Mathematische oder physikalische Rekonstruktion unter angegebenen Voraussetzungen.",
+    "HYPOTHESIS": "Zu prüfende Vermutung oder Designannahme.",
+    "OPEN": "Ungeklärt oder weitere Quelle/Implementierung nötig.",
+    "ANALOGY_ONLY": "Strukturelle Ähnlichkeit, keine Identität oder Kausalbehauptung."
+  },
+  "episodes": [
+    {
+      "episode": 4,
+      "video": "https://www.youtube.com/watch?v=1WWbUzLugrU",
+      "title": "Galilei: geneigte Ebene, freier Fall und Differentialrechnung",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "deutscher ASR-Text mit Zeitmarken",
+        "chars": 29106,
+        "segment_count": null
+      },
+      "source_claims": [
+        "Gedankenexperiment mit verbundenen Körpern stellt eine einfache Masse-Geschwindigkeits-These infrage.",
+        "Die geneigte Ebene macht schnelle Fallbewegung messbar.",
+        "Bei gleichen Zeitintervallen wächst der Weg quadratisch mit der Zeit; Geschwindigkeit steigt linear."
+      ],
+      "model_equations": [
+        "x(t)=x0+v0*t+(1/2)*a*t^2",
+        "v(t)=dx/dt=v0+a*t",
+        "a(t)=dv/dt=a"
+      ],
+      "assumptions": [
+        "konstante Beschleunigung",
+        "eindimensionale Bewegungsnäherung",
+        "Reibung und Rotationsanteile als mögliche Mess-/Modellgrenzen"
+      ],
+      "game": {
+        "id": "GALILEI_MEASUREMENT_LAB",
+        "goal": "Beschleunigung aus verrauschten Weg-Zeit-Messungen schätzen",
+        "controls": [
+          "incline_angle",
+          "time_interval",
+          "friction",
+          "measurement_noise"
+        ],
+        "tests": [
+          "konstante Beschleunigung innerhalb der Messunsicherheit rekonstruieren",
+          "gefitte Ableitung mit Geschwindigkeitsmessung vergleichen",
+          "Residuen und Gültigkeitsbereich ausgeben"
+        ]
+      },
+      "routes": [
+        "Physics A-Z Atlas",
+        "Knowledge Forge",
+        "Issue #22 Model IR/Adapter"
+      ],
+      "status": "SOURCE_REPORT+MODEL"
+    },
+    {
+      "episode": 6,
+      "video": "https://www.youtube.com/watch?v=9h5OvKHBsVs",
+      "title": "Newton: Flächensatz und Rømers Argument zur Lichtlaufzeit",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "öffentlicher Transcript-Abschnitt",
+        "chars": 25363,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Der Vortrag unterscheidet Keplers empirische Regel aus Brahes Beobachtungen von Newtons dynamischer Herleitung.",
+        "Newtons geometrische Konstruktion unter zentraler Kraft führt zu gleichen überstrichenen Flächen in gleichen Zeiten.",
+        "Rømer nutzt Zeitverschiebungen bei Verfinsterungen der Jupitermonde als Evidenz für endliche Lichtlaufzeit."
+      ],
+      "model_equations": [
+        "L=r×p=m(r×v)",
+        "tau=r×F=dL/dt",
+        "central_force: tau=0 => L=constant",
+        "dA/dt=|r×v|/2=|L|/(2m)=constant"
+      ],
+      "assumptions": [
+        "Kraft ist zentral/radial",
+        "Drehimpuls wird um das Kraftzentrum definiert",
+        "Masse ist im klassischen Modell konstant"
+      ],
+      "game": {
+        "id": "KEPLER_AREA_INVARIANT",
+        "goal": "Arealgeschwindigkeit im vorhandenen Orbitsimulator messen",
+        "controls": [
+          "initial_state",
+          "time_step",
+          "integrator",
+          "measurement_window"
+        ],
+        "tests": [
+          "Fläche pro Zeit ist unter zentraler Kraft näherungsweise konstant",
+          "Konvergenz verbessert sich bei kleinerer Zeitschrittweite",
+          "nicht-zentrale Störung verändert die Invariante messbar"
+        ],
+        "implementation_guardrail": "Erweitert bestehendes Gravity Lab / Issue #269; kein dritter Gravitationssolver."
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 8,
+      "video": "https://www.youtube.com/watch?v=8Hog865-AhE",
+      "title": "Spektralanalyse: Chemie, Bewegung und Temperatur aus Licht",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "öffentlicher Transcript-Abschnitt",
+        "chars": 31812,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Fraunhofer-Linien und Laborreferenzen helfen Elemente im Sternenlicht zu identifizieren.",
+        "Dopplerverschiebung gibt Hinweise auf relative Radialbewegung.",
+        "Spektralverteilung und Linienbreite enthalten Informationen über thermische und physikalische Bedingungen."
+      ],
+      "model_equations": [
+        "Delta_E=h*nu=h*c/lambda",
+        "lambda_max*T=b"
+      ],
+      "assumptions": [
+        "kalibrierte Wellenlängenskala",
+        "bekannte Laborreferenzlinien",
+        "Instrumentauflösung und Rauschen deklariert",
+        "mehrere Linienverbreiterungsmechanismen können beitragen"
+      ],
+      "game": {
+        "id": "STAR_SPECTRA_DETECTIVE",
+        "goal": "Zusammensetzung und Radialbewegung aus Referenzspektren ableiten",
+        "controls": [
+          "reference_library",
+          "spectral_resolution",
+          "noise",
+          "doppler_shift",
+          "temperature"
+        ],
+        "tests": [
+          "bekannte Linien innerhalb der Auflösung rekonstruieren",
+          "Rot- und Blauverschiebung unterscheiden",
+          "Mehrdeutigkeit bei Linienüberlagerung oder starkem Rauschen anzeigen",
+          "Unsicherheit ausgeben"
+        ]
+      },
+      "independent_sources": [
+        "https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-beyond-temperature-and-composition/"
+      ],
+      "status": "SOURCE_REPORT+MODEL"
+    },
+    {
+      "episode": 10,
+      "video": "https://www.youtube.com/watch?v=SO-eNY_8hyk",
+      "title": "Elektromagnetismus: Coulomb, Faraday, Lorentz und Maxwell",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "öffentlicher Transcript-Abschnitt",
+        "chars": 31338,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Coulombs Gesetz beschreibt eine inverse-quadratische elektrostatische Wechselwirkung.",
+        "Magnetische Effekte entstehen im klassischen Modell auch durch bewegte Ladungen; Faradays Experimente führen zur Induktion.",
+        "Maxwells Feldgleichungen vereinheitlichen Elektrizität und Magnetismus und sagen elektromagnetische Wellen voraus."
+      ],
+      "model_equations": [
+        "F_C=(1/(4*pi*epsilon0))*abs(q1*q2)/r^2",
+        "F=q*(E+v×B)",
+        "emf=-N*d(Phi_B)/dt",
+        "c=1/sqrt(mu0*epsilon0) in vacuum"
+      ],
+      "assumptions": [
+        "klassische Elektrodynamik",
+        "deklarierter Einheitensatz und Vorzeichenkonvention",
+        "Feldgeometrie und Bezugssystem explizit",
+        "Induktion wird über Flussänderung dargestellt"
+      ],
+      "game": {
+        "id": "ELECTROMAGNETISM_FIELD_LAB",
+        "goal": "Lorentzkraftrichtung und Induktion bei verändertem Magnetfluss prüfen",
+        "controls": [
+          "charge",
+          "velocity_vector",
+          "E_field",
+          "B_field",
+          "coil_turns",
+          "magnetic_flux"
+        ],
+        "tests": [
+          "Dimensionsanalyse liefert Newton für Kraft",
+          "Kreuzprodukt-Richtung folgt der Rechte-Hand-Regel",
+          "verschwindende Flussableitung liefert keine induzierte EMK",
+          "numerische einfache Fälle stimmen mit analytischer Lösung überein"
+        ],
+        "implementation_guardrail": "Model-IR-/Vektor-Adapterbedarf dokumentieren; nicht behaupten, dass das skalare IR diese Operationen bereits ausführt."
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+        "https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    }
+  ],
+  "tokens": [
+    {
+      "token_id": "EXPERIMENT_DESIGN",
+      "definition": "Messbedingungen so gestalten, dass konkurrierende Modelle unterscheidbar werden.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "MODEL_VS_DATA",
+      "definition": "Beobachtung und Interpretation getrennt speichern.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "DERIVATIVE_CHAIN",
+      "definition": "Ort auf Geschwindigkeit auf Beschleunigung abbilden.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "CENTRAL_FORCE",
+      "definition": "Kraftrichtung ist radial zu einem deklarierten Zentrum.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "AREAL_VELOCITY",
+      "definition": "Überstrichene Fläche pro Zeiteinheit; bei zentraler Kraft erhalten.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "SPECTRAL_FINGERPRINT",
+      "definition": "Referenzlinien zur Zusammensetzungsinferenz verwenden.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "DOPPLER_INFERENCE",
+      "definition": "Radialbewegung aus Wellenlängenverschiebung ableiten.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "WIEN_DISPLACEMENT",
+      "definition": "Thermisches Spektralmaximum mit Temperatur verknüpfen.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "FIELD_FORCE",
+      "definition": "Kraft auf eine Ladung aus elektrischen und magnetischen Feldern berechnen.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "FLUX_CHANGE",
+      "definition": "Induzierte EMK hängt von der zeitlichen Änderung des Magnetflusses ab.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "UNIFICATION_STEP",
+      "definition": "Mehrere empirische Gesetze in konsistenter Feldtheorie verbinden.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "UNCERTAINTY_AWARE",
+      "definition": "Auflösung, Rauschen und Inferenzunsicherheit protokollieren.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    }
+  ],
+  "cross_domain_bridges": [
+    {
+      "from": "mathematics",
+      "to": "classical_physics",
+      "relation": "SUPPORTS",
+      "note": "Algebra, Geometrie, Trigonometrie und Analysis unterstützen Ableitungs- und Vektorrechnung."
+    },
+    {
+      "from": "boolean_logic",
+      "to": "game_action_validation",
+      "relation": "ANALOGY_ONLY",
+      "note": "Logische Vorbedingungen validieren erlaubte Spielaktionen; sie sind keine physikalischen Gesetze."
+    },
+    {
+      "from": "neural_networks",
+      "to": "AI_agents",
+      "relation": "MODEL",
+      "note": "Gewichte, Training und Generalisierung sind Computermodelle; künstliche Neuronen nicht mit biologischen Zellen gleichsetzen."
+    },
+    {
+      "from": "psychology",
+      "to": "learning_quest_design",
+      "relation": "CONTEXT_FOR",
+      "note": "Gedächtnis, Aufmerksamkeit, Emotion und Motivation können Didaktik informieren, benötigen aber eigene Fachevidenz."
+    },
+    {
+      "from": "action_potential",
+      "to": "biological_state_model",
+      "relation": "MODEL",
+      "note": "Membranpotential und Ionenkanalzustände benötigen biophysikalische Validierung."
+    },
+    {
+      "from": "immune_system",
+      "to": "agent_memory",
+      "relation": "ANALOGY_ONLY",
+      "note": "Erkennung und Immungedächtnis können als Modellanalogie inspirieren, nicht AI-Gedächtnis biologisch gleichsetzen."
+    },
+    {
+      "from": "mind_uploading",
+      "to": "assumption_review",
+      "relation": "OPEN",
+      "note": "Als hypothetisches Szenario mit expliziten Annahmen behandeln, nicht als etablierte Technologie."
+    }
+  ],
+  "common_learning_loop": [
+    "question",
+    "predict",
+    "design_measurement",
+    "collect_data",
+    "fit_or_derive_model",
+    "test_on_new_case",
+    "inspect_counterexample",
+    "record_uncertainty",
+    "teach_and_recall_later"
+  ],
+  "guardrails": [
+    "Keine Volltranskriptverbreitung.",
+    "Kein neuer Graph, Compiler, Engine oder Solver.",
+    "Einheiten, Annahmen, Quellenherkunft und Modellgültigkeit getrennt prüfen.",
+    "Analogien als ANALOGY_ONLY markieren.",
+    "Keine coercive oder punitive Gamification.",
+    "Bestehende P0/P1-Implementierungsabhängigkeiten unverändert lassen."
+  ]
+}
