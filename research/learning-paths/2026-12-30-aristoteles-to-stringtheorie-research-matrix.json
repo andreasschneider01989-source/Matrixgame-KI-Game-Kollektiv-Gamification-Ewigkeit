@@ -4,8 +4,8 @@
   "scope": {
     "playlist_url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
     "video_count": 143,
-    "transcripts_retrieved": 31,
-    "not_retrieved": 112,
+    "transcripts_retrieved": 35,
+    "not_retrieved": 108,
     "episodes_analyzed": [
       4,
       6,
@@ -30,7 +30,11 @@
       27,
       28,
       29,
-      30
+      30,
+      31,
+      32,
+      33,
+      34
     ],
     "status": "partial_research_snapshot"
   },
@@ -1209,6 +1213,204 @@
         "https://openstax.org/books/chemistry/pages/6-3-development-of-quantum-theory"
       ],
       "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 31,
+      "video": "https://www.youtube.com/watch?v=S_catiHOwiw",
+      "title": "Uncertainty relation, Casimir effect, Lamb shift and quantum fluctuations",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section; German text; no cue timestamps",
+        "chars": 18917,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The video discusses the position-momentum uncertainty relation and energy-time uncertainty ideas.",
+        "The title and transcript mention Casimir effect, Lamb shift and vacuum fluctuation themes, but the retrieved text does not provide complete derivations for both precision effects.",
+        "Virtual-particle language needs careful distinction from directly observable particles."
+      ],
+      "model_equations": [
+        "Delta_x*Delta_p >= hbar/2",
+        "Mandelstam_Tamm: Delta_E*tau_A >= hbar/2 (for a defined observable-change timescale)",
+        "ideal_Casimir_pressure= -pi^2*hbar*c/(240*a^4)"
+      ],
+      "assumptions": [
+        "Delta x and Delta p are standard deviations of a quantum state",
+        "time-energy uncertainty has multiple formulations and is not the same as a canonical position-momentum pair",
+        "ideal Casimir formula assumes perfect parallel conductors, zero temperature and vacuum",
+        "Lamb shift requires bound-state QED corrections; transcript does not derive it"
+      ],
+      "game": {
+        "id": "UNCERTAINTY_REFERENCE_LAB",
+        "goal": "distinguish state variance, measurement disturbance and energy-time evolution scales",
+        "controls": [
+          "wavepacket_width",
+          "momentum_spread",
+          "observable_A",
+          "energy_spread",
+          "measurement_coupling"
+        ],
+        "tests": [
+          "Delta_x*Delta_p >= hbar/2",
+          "standard-deviation uncertainty distinguished from apparatus disturbance",
+          "energy-time relation requires a stated formulation and time scale",
+          "no claim that energy conservation is arbitrarily violated"
+        ]
+      },
+      "independent_sources": [
+        "https://openstax.org/books/university-physics-volume-3/pages/6-6-the-heisenberg-uncertainty-principle",
+        "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 32,
+      "video": "https://www.youtube.com/watch?v=hY2AdjYcTro",
+      "title": "Time-dependent Schrödinger equation and correspondence principle",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section; German text; no cue timestamps",
+        "chars": 34975,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The time-dependent Schrödinger equation governs nonrelativistic quantum-state evolution under a declared Hamiltonian.",
+        "Expectation values obey Ehrenfest relations but do not generally follow exact classical trajectories.",
+        "Classical behavior emerges in appropriate limits and states; it is not obtained by blindly equating every expectation value with a classical coordinate."
+      ],
+      "model_equations": [
+        "i*hbar*dPsi/dt=H_hat*Psi",
+        "H_hat=p_hat^2/(2m)+V(x_hat,t)",
+        "d<x>/dt=<p>/m",
+        "d<p>/dt=-<dV/dx>"
+      ],
+      "assumptions": [
+        "nonrelativistic single-particle model unless extended",
+        "potential and boundary conditions specified",
+        "Ehrenfest theorem does not generally imply <V'(x)>=V'(<x>)",
+        "correspondence depends on state, scales and coarse-graining"
+      ],
+      "game": {
+        "id": "SCHRODINGER_CORRESPONDENCE_LAB",
+        "goal": "evolve a wavepacket and compare expectation-value motion with a classical trajectory",
+        "controls": [
+          "potential_shape",
+          "initial_wavepacket",
+          "hamiltonian",
+          "time_step",
+          "measurement_resolution"
+        ],
+        "tests": [
+          "norm conserved for closed-system unitary evolution within tolerance",
+          "Ehrenfest relations validated in chosen test potentials",
+          "expectation-value/classical path difference visible for broad packets or nonlinear potentials",
+          "classical approximation improves in declared narrow-packet regime",
+          "nonrelativistic domain explicitly declared"
+        ]
+      },
+      "independent_sources": [
+        "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Introductory_Quantum_Mechanics_%28Fitzpatrick%29/03%3A_Fundamentals_of_Quantum_Mechanics/3.04%3A_Ehrenfest%27s_Theorem",
+        "https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
+    },
+    {
+      "episode": 33,
+      "video": "https://www.youtube.com/watch?v=RavR29kXUGw",
+      "title": "Ten misconceptions about quantum mechanics",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section; German text; no cue timestamps",
+        "chars": 24330,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "The video challenges treating the wavefunction as an ordinary classical wave in three-dimensional space.",
+        "Spin is intrinsic quantum angular momentum, not literal rotation of a tiny sphere.",
+        "Uncertainty is a state/observable variance relation, not merely an instrument disturbance.",
+        "Expected values are statistical quantities and need not equal individual measurement outcomes.",
+        "Measurement is a physical interaction; conscious observers are not required by the operational formalism."
+      ],
+      "model_equations": [
+        "rho(x)=abs(psi(x))^2",
+        "Delta_x*Delta_p >= hbar/2",
+        "P(outcome_i)=abs(c_i)^2"
+      ],
+      "assumptions": [
+        "single-particle wavefunction can be a function on position space; many-particle wavefunctions generally live on configuration space",
+        "spin is intrinsic and follows angular-momentum algebra",
+        "measurement formalism and interpretation are distinct"
+      ],
+      "game": {
+        "id": "QUANTUM_MISCONCEPTION_COURT",
+        "goal": "sort and repair statements across formalism, measurement, interpretation and false analogy",
+        "controls": [
+          "claim_card",
+          "domain_tag",
+          "counterexample",
+          "corrected_statement"
+        ],
+        "tests": [
+          "spin not described as classical ball rotation",
+          "uncertainty relation not reduced to measurement disturbance",
+          "expectation value distinguished from individual outcome",
+          "wavefunction distinguished from ordinary material wave",
+          "conscious observer not required for measurement update"
+        ]
+      },
+      "status": "SOURCE_REPORT+MODEL"
+    },
+    {
+      "episode": 34,
+      "video": "https://www.youtube.com/watch?v=THu3tWcZnC4",
+      "title": "Wavefunction collapse: Bohmian mechanics, pilot wave and many worlds",
+      "transcript": {
+        "status": "RETRIEVED",
+        "method": "public page Transcript section; English-rendered/translated text; no cue timestamps",
+        "chars": 15322,
+        "cue_timestamps": false
+      },
+      "source_claims": [
+        "Bohmian mechanics supplements wavefunction evolution with particle configurations guided by the wavefunction; the standard nonrelativistic theory is deterministic and nonlocal.",
+        "Everett/many-worlds keeps universal unitary wavefunction evolution and describes effectively decohered branches instead of a fundamental collapse.",
+        "Copenhagen is a family of interpretations, not a single uniquely specified ontology.",
+        "Interpretations must be distinguished from their shared empirical formalism and tested only where concrete variants make different predictions."
+      ],
+      "model_equations": [
+        "Bohmian_guidance: dQ_k/dt=(hbar/m_k)*Im[(grad_k(Psi)/Psi)] evaluated at q=Q(t)",
+        "Everett_unitary: i*hbar*d|Psi>/dt=H_hat|Psi>",
+        "decoherence: suppression of interference between effectively distinct environmental records"
+      ],
+      "assumptions": [
+        "guidance formula shown for a standard spinless nonrelativistic formulation",
+        "Bohmian mechanics is nonlocal in entangled systems",
+        "many-worlds branching language depends on decoherence and interpretation",
+        "Copenhagen covers a family of positions about measurement and classical apparatus"
+      ],
+      "game": {
+        "id": "QUANTUM_INTERPRETATION_COURT",
+        "goal": "compare interpretation manifests against common predictions and explicit ontological additions",
+        "controls": [
+          "interpretation_manifest",
+          "shared_formalism",
+          "additional_postulates",
+          "observable_prediction",
+          "experiment_record"
+        ],
+        "tests": [
+          "shared standard predictions marked as common empirical core",
+          "Bohmian configuration and guiding law represented as additional structure",
+          "Everett unitary evolution distinguished from collapse postulate",
+          "decoherence distinguished from a complete philosophical solution to measurement",
+          "no interpretation declared empirically proven solely by ontology"
+        ]
+      },
+      "independent_sources": [
+        "https://plato.stanford.edu/entries/qm-bohm/",
+        "https://plato.stanford.edu/entries/qm-manyworlds/",
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "status": "SOURCE_REPORT+INDEPENDENTLY_CORROBORATED+MODEL"
     }
   ],
   "tokens": [
@@ -1971,6 +2173,176 @@
         "Physics A-Z",
         "Learning Quest"
       ]
+    },
+    {
+      "token_id": "HEISENBERG_UNCERTAINTY",
+      "definition": "Lower bound on joint standard deviations for noncommuting observables such as position and momentum.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "TIME_ENERGY_RELATION",
+      "definition": "A family of energy/time-scale inequalities; state the specific formulation and observable-change timescale.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "CASIMIR_BOUNDARY_CONDITIONS",
+      "definition": "Boundary/material conditions change the electromagnetic mode structure and measurable force.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "LAMB_SHIFT_QED",
+      "definition": "Bound-state QED level correction involving radiative effects such as electron self-energy and vacuum polarization.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "VIRTUAL_PARTICLE_LANGUAGE",
+      "definition": "Perturbative internal-line language, not a directly observed free particle.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "TIME_DEPENDENT_SCHRODINGER",
+      "definition": "Unitary state evolution generated by a declared Hamiltonian.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "EHRENFEST_THEOREM",
+      "definition": "Expectation values obey equations analogous to classical equations, with important nonlinear-potential caveats.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "CORRESPONDENCE_PRINCIPLE",
+      "definition": "Quantum predictions approach classical descriptions in an appropriate regime, state and resolution.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "NONRELATIVISTIC_QM_DOMAIN",
+      "definition": "Standard Schrödinger dynamics assumes nonrelativistic kinematics and no particle creation.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "EXPECTATION_VS_TRAJECTORY",
+      "definition": "Statistical expectation value is not generally an individual particle path.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "MEASUREMENT_INTERACTION",
+      "definition": "Measurement is a physical coupling to apparatus/environment; interpretations explain its meaning differently.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "SPIN_INTRINSIC",
+      "definition": "Spin is intrinsic quantum angular momentum, not literal rotation of a classical sphere.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "QUANTUM_INTERPRETATION",
+      "definition": "Separate shared formalism and predictions from ontology/postulates added by an interpretation.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "PILOT_WAVE_GUIDANCE",
+      "definition": "Bohmian particle configurations follow a guiding law determined by the wavefunction.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "BOHMIAN_NONLOCALITY",
+      "definition": "Bohmian theory is deterministic but nonlocal for entangled configurations.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "EVERETT_BRANCHING",
+      "definition": "Many-worlds describes effectively distinct branches of a universal unitary state.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
+    },
+    {
+      "token_id": "DECOHERENCE",
+      "definition": "Environment correlations suppress interference between selected alternatives; interpretation remains a separate question.",
+      "status": "MODEL",
+      "reuse": [
+        "ConceptFrame",
+        "Physics A-Z",
+        "Learning Quest"
+      ]
     }
   ],
   "cross_domain_bridges": [
@@ -2135,6 +2507,30 @@
       "to": "neutron_star_matter",
       "relation": "CONTEXT_FOR",
       "note": "Degeneracy pressure is relevant, but neutron-star stability needs a dense-matter equation of state and beta equilibrium."
+    },
+    {
+      "from": "uncertainty_relations",
+      "to": "measurement_design",
+      "relation": "SUPPORTS",
+      "note": "State variance, apparatus disturbance and energy-time change scales require separate definitions."
+    },
+    {
+      "from": "casimir_effect",
+      "to": "quantum_fields",
+      "relation": "SUPPORTS",
+      "note": "Boundary conditions and material response create measurable changes to field stress/force; virtual particle cartoons are not the formal derivation."
+    },
+    {
+      "from": "schrodinger_dynamics",
+      "to": "classical_mechanics",
+      "relation": "EXTENDS",
+      "note": "Ehrenfest relations and appropriate semiclassical regimes support a qualified quantum-to-classical connection."
+    },
+    {
+      "from": "quantum_formalism",
+      "to": "quantum_interpretations",
+      "relation": "CONTEXT_FOR",
+      "note": "Compare interpretations via additional postulates and empirical predictions, preserving common formal core."
     }
   ],
   "common_learning_loop": [
