@@ -24,6 +24,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Folgen 4, 6, 8 und 10: Forschungs- und Spielmatrix](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-004-006-008-010.md) — Transkriptanalysen, Formeln, Annahmen, Einschränkungen und vier Questdesigns.
 - [Folgen 11 bis 14: Atom, Raumzeit und Energie](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-011-012-013-014.md) — Transkriptanalysen und Relativitäts-/Energie-Impuls-Quests.
 - [Folgen 15 bis 18: Raumzeit, Äquivalenzprinzip und Einstein-Gleichung](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-015-016-017-018.md) — Weltlinien, Eigenzeit, lokale Krümmung und Tensorbegriffe.
+- [Folgen 19 bis 22: Schwarzschild, klassische GR-Tests und Geodäten](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-019-020-021-022.md) — gravitative Uhrengänge, Ereignishorizont, Shapiro/Pound-Rebka und Eigenzeit.
 - [Maschinenlesbare Folge-/Token-Matrix](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json) — Episodenkonzepte, Formeln, Tests, Tokens und Cross-Domain-Routen.
 - [Playlist-Metadaten und Transkriptstatus](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-playlist.json) — alle 143 Videos in Reihenfolge, explizite Transkriptzugriffs- und Statusfelder.
 - [Offenes Quellenregister](../research/learning-paths/2026-12-30-open-tabs-learning-source-register.json) — Provenienz für öffentliche Tabs, Transcript-Status und Zugriffsgrenzen.
@@ -61,6 +62,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Playlist ResearchSignal RS-20261230-004](../research/inbox/2026-12-30-playlist-episodes-004-006-008-010.signal.json) — Galilei bis Maxwell, Quellenstatus und vier Lernquest-Routen.
 - [Playlist ResearchSignal RS-20261230-005](../research/inbox/2026-12-30-playlist-episodes-011-012-013-014.signal.json) — Atommodelle, spezielle Relativität, Myonen und Energie-Impuls.
 - [Playlist ResearchSignal RS-20261230-006](../research/inbox/2026-12-30-playlist-episodes-015-016-017-018.signal.json) — Minkowski-Weltlinien, lokales Äquivalenzprinzip, Gezeiten, Metrik und Einstein-Gleichung.
+- [Playlist ResearchSignal RS-20261230-007](../research/inbox/2026-12-30-playlist-episodes-019-020-021-022.signal.json) — Schwarzschild-Zeitdilatation, Horizont, Rotverschiebung, Shapiro-Delay und Geodäten.
 - [Cross-domain ResearchSignal RS-20261230-003](../research/inbox/2026-12-30-cross-domain-learning.signal.json) — neun quellen- und statusgetrennte Aussagen mit acht Verknüpfungen zu bestehenden Matrixgame-Arbeiten.
 
 ## Forschung und konkrete Artefakte
