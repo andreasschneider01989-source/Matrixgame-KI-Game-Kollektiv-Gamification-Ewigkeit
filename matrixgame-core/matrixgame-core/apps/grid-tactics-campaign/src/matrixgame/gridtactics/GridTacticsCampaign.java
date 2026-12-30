@@ -40,6 +40,7 @@ import javax.swing.UIManager;
  * Local, self-contained tactical puzzle campaign built on the v0.5 Grid Tactics rules.
  * No telemetry, cloud connection, or automatic upload is performed.
  */
+@SuppressWarnings("serial")
 public final class GridTacticsCampaign extends JFrame {
     private static final long serialVersionUID = 1L;
     private static final int BOARD_SIZE = 8;
