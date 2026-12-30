@@ -459,8 +459,8 @@ With G=1, softening 0.01 and θ=0.50:
 - maximum relative acceleration error against direct summation: 5.27214%;
 - accepted aggregate cell pairs: 82,983;
 - interaction-count ratio (direct leaf-pair interactions plus accepted cell-pair interactions, divided by the direct unordered-pair budget): 59.5648%;
-- normalized net-force residual: 1.45675×10⁻¹⁶;
-- normalized net-torque residual: 2.73519×10⁻¹⁷.
+- normalized net-force residual: 9.68363×10⁻¹⁷;
+- normalized net-torque residual: 1.18833×10⁻¹⁷.
 
 The interaction-count ratio is a **kernel interaction proxy**, not a wall-clock speedup. Applying an accepted module-pair acceleration to all descendant bodies still requires visiting those bodies; no runtime performance claim is made from this counter.
 
@@ -490,12 +490,12 @@ The mutual cell-cell tree was extended beyond the initial seed-42 comparison. Th
 
 | Seed | θ | Maximum relative acceleration error | Pair-interaction count ratio | Normalized total-force residual | Normalized total-torque residual |
 |---:|---:|---:|---:|---:|---:|
-| 7 | 0.25 | 0.306635% | 96.7156% | 1.36171×10⁻¹⁶ | 4.42349×10⁻¹⁷ |
-| 7 | 0.50 | 3.23774% | 58.5310% | 1.43531×10⁻¹⁶ | 4.62405×10⁻¹⁷ |
-| 42 | 0.25 | 0.384679% | 97.2041% | 1.25468×10⁻¹⁶ | 5.57052×10⁻¹⁷ |
-| 42 | 0.50 | 5.27214% | 59.5648% | 1.45675×10⁻¹⁶ | 2.73519×10⁻¹⁷ |
-| 2026 | 0.25 | 0.338075% | 97.5817% | 9.84693×10⁻¹⁷ | 7.07999×10⁻¹⁷ |
-| 2026 | 0.50 | 3.29206% | 66.8099% | 1.48824×10⁻¹⁶ | 4.70614×10⁻¹⁷ |
+| 7 | 0.25 | 0.306635% | 96.7156% | 1.31240×10⁻¹⁶ | 4.96579×10⁻¹⁷ |
+| 7 | 0.50 | 3.23774% | 58.5310% | 1.88071×10⁻¹⁶ | 1.79621×10⁻¹⁷ |
+| 42 | 0.25 | 0.384679% | 97.2041% | 1.22426×10⁻¹⁶ | 3.08159×10⁻¹⁷ |
+| 42 | 0.50 | 5.27214% | 59.5648% | 9.68363×10⁻¹⁷ | 1.18833×10⁻¹⁷ |
+| 2026 | 0.25 | 0.338075% | 97.5817% | 1.07149×10⁻¹⁶ | 6.33976×10⁻¹⁷ |
+| 2026 | 0.50 | 3.29206% | 66.8099% | 1.78338×10⁻¹⁶ | 3.82003×10⁻¹⁷ |
 
 The mutual tree's aggregate pair forces kept total force and torque residuals near floating-point roundoff across these six cases. At θ=0.50, the force approximation error ranged from 3.24% to 5.27%; the pair-interaction count proxy ranged from 58.5% to 66.8% of the direct unordered-pair budget. At θ=0.25, the errors were below 0.39%, but the interaction-count proxy remained around 97%. These are deterministic model outcomes for three seeds and one depth, not universal bounds.
 
@@ -512,3 +512,25 @@ The dedicated Java workflow and repository-wide CI passed with **7,149 Gravity L
 - [Matrixgame CI run #52725705465](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52725705465)
 
 **Interpretation:** mutual aggregation now has more than a one-seed, one-step result. It preserves global force/torque to roundoff across three seed instances, and the 144-body longer run preserves linear and angular momentum to near roundoff across 128 steps. The remaining major questions are energy behaviour under topology changes, broader close encounters, larger depths, and actual wall-clock/memory cost after acceleration distribution is optimized.
+
+
+### 10.11 One-pass propagation of accepted module accelerations
+
+The initial mutual tree prototype distributed each accepted aggregate cell-pair acceleration immediately by recursively visiting every body in both modules. This preserved the force/torque construction, but repeated accepted pairs could revisit the same descendants many times.
+
+The implementation now accumulates the accepted acceleration contribution on each node during the mutual traversal, then performs one top-down propagation pass after all cell pairs are processed. Each node receives the sum of its inherited acceleration and local accumulated acceleration; leaves receive the resulting total once. Direct near-field leaf-pair forces remain applied directly and equally/oppositely.
+
+This changes the distribution cost from repeated descendant walks per accepted cell pair to one traversal of the hierarchy after the pair calculation. The mathematical force contributions are unchanged; only the accumulation/propagation strategy changes. The implementation and all tests pass on code commit `5d8ec5c76e1221cb1930363363e678baa281bc78`.
+
+The updated force/torque residuals in the multi-seed test are:
+- Seed 7, θ=.25 / .50: force 1.31240e-16 / 1.88071e-16; torque 4.96579e-17 / 1.79621e-17.
+- Seed 42, θ=.25 / .50: force 1.22426e-16 / 9.68363e-17; torque 3.08159e-17 / 1.18833e-17.
+- Seed 2026, θ=.25 / .50: force 1.07149e-16 / 1.78338e-16; torque 6.33976e-17 / 3.82003e-17.
+
+The 128-step, 144-body conservation result is unchanged to reported precision: angular momentum 4.23959e-16, linear momentum 8.09643e-19 and normalized energy 9.02652e-13.
+
+CI after this refactor passed:
+- [Adaptive Gravity Lab run #52726058876](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52726058876)
+- [Matrixgame CI run #52726058827](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52726058827)
+
+The suite still reports **7,149 passed checks**. This verifies numerical regression equivalence for the refactor; it does not yet quantify a wall-clock speed improvement. A runtime benchmark and allocation/profile analysis remain open.
