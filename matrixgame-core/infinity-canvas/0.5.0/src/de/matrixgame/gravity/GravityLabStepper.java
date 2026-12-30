@@ -10,6 +10,9 @@ public final class GravityLabStepper {
     public static AdaptiveGravityIntegrator.StepResult advance(
             GravityState state, GravityConfig gravity, double proposedDt,
             AdaptiveGravityIntegrator.Options options, double encounterSafety) {
+        if (state == null || gravity == null || options == null) {
+            throw new IllegalArgumentException("state, gravity and adaptive options are required");
+        }
         if (!Double.isFinite(proposedDt) || proposedDt <= 0.0) {
             throw new IllegalArgumentException("proposedDt must be finite and positive");
         }
