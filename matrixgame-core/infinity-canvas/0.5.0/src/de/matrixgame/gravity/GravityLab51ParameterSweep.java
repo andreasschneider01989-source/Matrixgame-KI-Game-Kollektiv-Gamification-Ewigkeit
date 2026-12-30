@@ -156,7 +156,10 @@ public final class GravityLab51ParameterSweep {
                 GravityDiagnostics.measure(reference.tracker.initialState, GRAVITY);
         GravityDiagnostics.Summary endDiagnostics =
                 GravityDiagnostics.measure(candidate.state, GRAVITY);
-        double energyScale = Math.max(Math.abs(initialDiagnostics.totalEnergy()), 1e-30);
+        // Normalize by |K0|+|U0|, not |E0|, which becomes ill-conditioned near zero total energy.
+        double energyScale = Math.max(
+                Math.abs(initialDiagnostics.kineticEnergy())
+                        + Math.abs(initialDiagnostics.potentialEnergy()), 1e-30);
         double relativeEnergyDrift =
                 (endDiagnostics.totalEnergy() - initialDiagnostics.totalEnergy()) / energyScale;
         double momentumScale = Math.max(
