@@ -490,3 +490,55 @@ The source contains several alternative helpers. They must not be collapsed into
 - Keep physics updates off the UI event thread and render once per completed batch. For the ACM test, compare the current `removeAll()` / recreate-`GOval` style against persistent GObjects with auto-repaint disabled and against one batched Java2D renderer.
 
 **Compile status:** no compile was run for these pasted units. `Massekugeln` needs the ACM dependency; `KreispunktAlt` is a separate class and was not wired into the `Massekugeln` source. The copied rich-text formatting around `Math.abs` / `Math.pow` must be normalized before compilation. These source reviews are not performance measurements.
+
+
+### 11.7 Candidate C source completed — `farbpunkte.KreisPunkt` (supplied 30 Dec 2026)
+
+This is the actual class referenced by `MassekugelnReloaded7`. It closes the earlier missing-`KreisPunkt` source gap. `MaterieStruktur` and the ACM JAR are still not supplied, so the complete Candidate C application cannot yet be compiled. This class is analyzed as supplied; it is not assumed to be byte-for-byte identical to the separate historical `KreispunktAlt` class.
+
+#### 11.7.1 Active path: `grav()` uses `kpbesch()`, not `kpbeschNorm()`
+
+- `grav(kp)` calls `this.kpbesch(kp)`, then `this.move()`, then `kp.kpbesch(this)`, then `kp.move()`. The second body's force calculation therefore uses the first body's already changed position. This is a sequential, order-dependent pair update, not a simultaneous force evaluation from one shared old state.
+- `kpbesch()` calculates `distq = dx² + dy²` using **only XY separation**, then `dist = sqrt(distq)`. It builds a direction-like vector from all three coordinate differences, dividing x, y and z by that XY distance.
+- It scales `distq` by 10,000 and, only when `0 < distq < 1`, clamps it to 1. The acceleration components are then `(deltaComponent / rXY) * sourceMass / (10,000*rXY²)` outside the clamp.
+- In the XY plane (z difference zero), this gives an acceleration magnitude proportional to (1/r_{XY}^{2}), with an arbitrary scale factor and source mass. But it is not a full 3D inverse-square law: a nonzero z difference is divided by (r_{XY}), not 3D distance. For a fixed XY separation, the z acceleration can grow with the z separation.
+- If XY separation is exactly zero, `dist` is zero. Division creates NaN/Infinity intermediates, but `distq != 0` is false, so no velocity update is applied. Two vertically separated points therefore do not interact through the active routine.
+- The active method has no explicit gravitational constant (G), no fixed time step (dt), and no maximum-acceleration clamp.
+- **Important:** `kpbeschNorm()` is a separate alternative and is not called by `grav()` in this source.
+
+#### 11.7.2 Alternative `kpbeschNorm()` — closest shown candidate for 3D Newtonian acceleration
+
+- It computes the full three-dimensional Euclidean distance (r = \sqrt{dx^2+dy^2+dz^2}).
+- Each acceleration component is evaluated as (Delta x_i \cdot m_{source}/r^3). The resulting vector has magnitude (m_{source}/r^2) and points toward the source. This matches the Newtonian acceleration's spatial dependence for (G=1) in the source's implicit units.
+- The method does not include an explicit (G), physical unit system, time step, velocity integration policy or softening radius. It therefore is a **force-kernel candidate**, not yet a complete validated Newtonian N-body integrator.
+- At exactly zero separation, it first computes (1/r) and invalid intermediate components, but the final `if (distq != 0)` prevents those components from being added to velocity. Very small nonzero distances remain unbounded and can cause extremely large accelerations or overflow.
+- The additional-dimension force calculation is commented out. `azusatz` is allocated as a fresh zero-filled array on every call and its values are added to `zusatzspeed`; the allocation has no functional effect in the pasted version and is avoidable in a performance implementation.
+- This routine does not use a fixed (dt) or enforce action-reaction momentum balance at the pair-update level; it only adds the source-mass acceleration to the current body's velocity. A full N-body step would accumulate all bodies' accelerations from the old positions before updating velocities/positions.
+
+#### 11.7.3 Other interaction variants
+
+1. **`gravity(b)` + `eigenbeschleunigung(b)`:** `gravity()` still uses the malformed denominator `dx² + dy²*dz²`, not (dx²+dy²+dz²). A pure z-axis separation with dx=dy=0 but dz nonzero produces a zero denominator even though the bodies are not coincident; `eigenbeschleunigung()` can then inject NaN into velocity. This method is not used by `grav()`.
+2. **`beschleunigungNeu(b)`:** returns `b.masse / r²) using full 3D squared distance. It is a scalar acceleration coefficient only, has no zero-distance protection and is not wired into the active `grav()` method.
+3. **`kpbeschR(kp)`:** uses 3D squared separation multiplied by 1,000,000 and applies velocity-difference coupling, not position-directed gravity. It floors the denominator at 1,024. The update changes both bodies' velocities, but the reciprocal adjustment is not generally momentum-conserving: the first body's velocity changes by `ax`, while the second changes by `-ax/kp.masse`; the first body's own mass is not included in the reciprocal impulse. It is only balanced in special mass cases.
+4. **`kpbesch2(kp)`:** uses XY squared separation multiplied by 10,000, builds a displacement-scaled term, then subtracts it from this body's velocity, making the update repulsive in the XY direction for positive masses. It is one-sided and adds random velocity changes at ±200 boundaries. It is not the active `grav()` path.
+5. **`pendeln()`:** uses displacement from `pendelpunkt` and adds a velocity increment in the direction `pos - pivot`, i.e. away from the pivot. With the positive sign, this is not a restoring pendulum force; it behaves as a weak outward/anti-restoring term after its distance scaling. The denominator is floored at 1,024.
+6. **`gravpendel(kp)`:** calls `kp.pendeln()`, `kp.kpbeschR(this)`, then `kp.move()`. It therefore combines the outward pivot term, velocity-difference coupling and a movement of `kp`; it does not call the active gravity kernel.
+7. **`beschleunigenP()`:** normalizes the target vector by its L1 norm `abs(dx)+abs(dy)+abs(dz)`; a zero-length target vector divides by zero and can contaminate velocity.
+8. **`dimmove()`:** requires a preallocated `dimensionsarray`, but the constructor shown does not allocate it. Calling this method without external initialization throws NullPointerException. Its derivative-like update uses a fixed (10^{-8}) coefficient, not a documented physical (dt).
+9. **`move()`:** draws one independent random factor (r\in[0,1)) per call and advances all three positions by `velocity*r`; the ten extra coordinates are similarly advanced by `zusatzspeed*r`. This is a stochastic per-call time multiplier, not a fixed time step. As `grav()` calls `move()` twice in pair order, each body receives its own random movement factor.
+10. Position values beyond ±10,000,000 are teleported to the opposite boundary rather than wrapped by a periodic modulo rule or reflected. This can introduce a large discontinuity in pair distances and energy.
+11. The constructor initializes `zusatzdim` with `Math.random()`, so same-seed reproducibility is not possible without injecting a seeded RNG. `zusatzspeed` defaults to zero and the extra-dimensional force path is commented out.
+12. **Octet children:** `konstUnterStrukt()` constructs eight children, with the first three given exactly one eighth of parent mass and the remaining five assigned random cubic fractions. It then floors child masses `<= 0` to 1. This can make the children's total mass exceed the parent's mass, especially for small parent masses. The child size is calculated before the mass floor and can therefore be derived from zero/zero or another invalid ratio when the parent mass is zero.
+13. Child positions are sampled independently in ranges based on ±3 times each `pos*Max`; child velocities start at zero. `getKreisUnterp()` randomly selects pairs of children for eight calls to the active `grav()` method, then sets parent mass to the sum of child masses.
+14. `setX()`, `setY()`, and `setZ()` assign the parent position to the unweighted arithmetic mean of child positions multiplied by a fresh random number on each axis. This is not the mass-weighted centre of mass and it randomly shrinks the parent coordinate toward the origin.
+15. The child-pair sampling in `getKreisUnterp()` may select the same child twice. The pair method then invokes `grav(self)`; its force update is skipped for zero XY separation, but `move()` is called twice on the same object.
+
+#### 11.7.4 Implications for M2 and the benchmark
+
+- The shown `KreisPunkt.move()` still contains random time scaling. The later M2 stabilization record describes deterministic fixed-(dt) movement, minimum-distance protection and an acceleration cap. Those are material corrective changes; do not overwrite the historical source or claim they are present in this class.
+- For a verified Newtonian kernel, `kpbeschNorm()` is the strongest candidate in this file: retain the full 3D displacement and (m/r^3) vector scaling, but add an explicit (G), defined units, softening (ε), acceleration limit, fixed (dt), seeded initial conditions and a symmetric accumulate-then-integrate step.
+- Compare `kpbesch()`, `kpbeschNorm()`, `kpbeschR()) and `kpbesch2()` as separate research models. Do not select the method called `grav()` merely by its name.
+- For Candidate C renderer stress, keep the same precomputed snapshots and object counts for ACM, Java2D and BufferStrategy. The model updates must not run inside the paint callback.
+- Candidate C can now be audited at source level, but the application still cannot be compiled from the supplied sources because `MaterieStruktur` and the exact ACM library dependency are absent.
+
+**Updated source intake status (30 Dec 2026):** `KreisPunkt` — supplied and reviewed; `MaterieStruktur` — still missing; exact ACM JAR/version/license — still missing. No compile or performance benchmark has been run for this class.
