@@ -776,30 +776,59 @@ public final class GravityLab51SelfTest {
         HydrogenicOrbitalMassSource threeDz2 =
                 new HydrogenicOrbitalMassSource(
                         HydrogenicOrbitalMassSource.Orbital.THREE_D_Z2, 1.0);
-        int[] dResolutions = {16, 20, 28, 40};
-        double previousDXError = Double.POSITIVE_INFINITY;
-        double previousDZError = Double.POSITIVE_INFINITY;
-        double previousDCapture = 0.0;
-        for (int resolution : dResolutions) {
+        HydrogenicOrbitalMassSource.GridResult fixedBoxReference =
+                threeDz2.discretize(64, 24.0);
+        double referenceXX = fixedBoxReference.secondMomentXXBohrSquared();
+        double referenceZZ = fixedBoxReference.secondMomentZZBohrSquared();
+        int[] fixedBoxResolutions = {16, 20, 28, 40};
+        double previousResolutionError = Double.POSITIVE_INFINITY;
+        for (int resolution : fixedBoxResolutions) {
             HydrogenicOrbitalMassSource.GridResult grid = threeDz2.discretize(resolution, 24.0);
-            double xError = relativeDifference(grid.secondMomentXXBohrSquared(), 30.0);
-            double zError = relativeDifference(grid.secondMomentZZBohrSquared(), 66.0);
+            double resolutionError = Math.hypot(
+                    grid.secondMomentXXBohrSquared() - referenceXX,
+                    grid.secondMomentZZBohrSquared() - referenceZZ);
             System.out.printf(java.util.Locale.ROOT,
-                    "Hydrogenic 3d_z2 grid convergence: n=%d capture=%.9f "
-                            + "Mxx=%.9f Mzz=%.9f errors=(%.6g,%.6g)%n",
+                    "Hydrogenic 3d_z2 fixed-box resolution: n=%d capture=%.9f "
+                            + "Mxx=%.9f Mzz=%.9f errorToN64Reference=%.6g%n",
                     resolution, grid.capturedProbability(),
                     grid.secondMomentXXBohrSquared(), grid.secondMomentZZBohrSquared(),
-                    xError, zError);
-            check(grid.capturedProbability() > previousDCapture,
-                    "3d_z2 captured probability converges upward as voxel resolution increases");
-            check(xError < previousDXError && zError < previousDZError,
-                    "3d_z2 anisotropic moment errors decrease as voxel resolution increases");
+                    resolutionError);
+            check(resolutionError < previousResolutionError,
+                    "3d_z2 moment discretization error decreases against a common fixed-box reference");
             check(grid.centerOfMassMeters().norm()
                             < 1e-9 * HydrogenicOrbitalMassSource.BOHR_RADIUS_METERS,
-                    "3d_z2 grid-refinement centre of mass remains at the nucleus");
-            previousDCapture = grid.capturedProbability();
-            previousDXError = xError;
-            previousDZError = zError;
+                    "3d_z2 fixed-box refinement centre of mass remains at the nucleus");
+            previousResolutionError = resolutionError;
+        }
+
+        int[] extentResolutions = {48, 72, 96};
+        double[] halfExtents = {16.0, 24.0, 32.0};
+        double previousExtentCapture = 0.0;
+        double previousXXAnalyticError = Double.POSITIVE_INFINITY;
+        double previousZZAnalyticError = Double.POSITIVE_INFINITY;
+        for (int i = 0; i < extentResolutions.length; i++) {
+            HydrogenicOrbitalMassSource.GridResult grid =
+                    threeDz2.discretize(extentResolutions[i], halfExtents[i]);
+            double xxError = relativeDifference(grid.secondMomentXXBohrSquared(), 30.0);
+            double zzError = relativeDifference(grid.secondMomentZZBohrSquared(), 66.0);
+            double spacing = 2.0 * halfExtents[i] / extentResolutions[i];
+            System.out.printf(java.util.Locale.ROOT,
+                    "Hydrogenic 3d_z2 extent sweep: n=%d halfExtent=%.1f a0 "
+                            + "spacing=%.6f a0 capture=%.9f Mxx=%.9f Mzz=%.9f "
+                            + "analyticErrors=(%.6g,%.6g)%n",
+                    extentResolutions[i], halfExtents[i], spacing,
+                    grid.capturedProbability(), grid.secondMomentXXBohrSquared(),
+                    grid.secondMomentZZBohrSquared(), xxError, zzError);
+            check(grid.capturedProbability() > previousExtentCapture,
+                    "3d_z2 captured probability increases as spatial extent grows");
+            check(xxError < previousXXAnalyticError && zzError < previousZZAnalyticError,
+                    "3d_z2 moments converge toward the full-space analytic values as the box expands");
+            check(grid.centerOfMassMeters().norm()
+                            < 1e-9 * HydrogenicOrbitalMassSource.BOHR_RADIUS_METERS,
+                    "3d_z2 expanding-grid centre of mass remains at the nucleus");
+            previousExtentCapture = grid.capturedProbability();
+            previousXXAnalyticError = xxError;
+            previousZZAnalyticError = zzError;
         }
     }
 
