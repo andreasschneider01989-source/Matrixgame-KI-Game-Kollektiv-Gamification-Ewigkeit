@@ -86,9 +86,9 @@ jobs:
           cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar dist/package/
           cp apps/grid-tactics-editor/start-game.bat dist/package/
           cp apps/grid-tactics-editor/README.md dist/package/README.txt
-          sha256sum dist/Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar > dist/SHA256SUMS.txt
+          sha256sum dist/Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar | sed 's#dist/##' > dist/SHA256SUMS.txt
           cp dist/SHA256SUMS.txt dist/package/
-          (cd dist/package && zip -r ../Matrixgame-Grid-Tactics-AI-Lab-v0.4-Windows.zip .)
+          (cd dist/package && sha256sum -c SHA256SUMS.txt && zip -r ../Matrixgame-Grid-Tactics-AI-Lab-v0.4-Windows.zip .)
           jar --list --file dist/Matrixgame-Grid-Tactics-AI-Lab-v0.4.jar | grep -q "matrixgame/gridtactics/GridTacticsEditor.class"
       - name: Upload desktop downloads
         uses: actions/upload-artifact@v4
