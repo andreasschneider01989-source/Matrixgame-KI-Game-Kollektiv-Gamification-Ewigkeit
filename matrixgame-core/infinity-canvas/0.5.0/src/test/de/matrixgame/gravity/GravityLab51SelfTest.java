@@ -27,6 +27,7 @@ public final class GravityLab51SelfTest {
         testHydrogenicOrbitalProbabilityAndNodes();
         testOrbitalMassGridAndGravitationalMultipoles();
         testGaussianCubeElectronDensityImport();
+        testHydrogenicGridResolutionConvergence();
         testDynamicBarnesHutMultiSeedSweep();
         testDynamicBarnesHutCloseEncounterSoftening();
         testIcosahedralFarFieldImprovesOnCubic51Set();
@@ -746,6 +747,60 @@ public final class GravityLab51SelfTest {
         check(dxy.probabilityDensity(new Vec3(
                         dRadius / Math.sqrt(2.0), dRadius / Math.sqrt(2.0), 0.0)) > 0.0,
                 "hydrogenic 3d xy orbital has nonzero density between its nodal axes");
+    }
+
+    private static void testHydrogenicGridResolutionConvergence() {
+        HydrogenicOrbitalMassSource oneS =
+                new HydrogenicOrbitalMassSource(HydrogenicOrbitalMassSource.Orbital.ONE_S, 1.0);
+        int[] sResolutions = {24, 32, 48, 64};
+        double previousSMomentError = Double.POSITIVE_INFINITY;
+        double previousSCapture = 0.0;
+        for (int resolution : sResolutions) {
+            HydrogenicOrbitalMassSource.GridResult grid = oneS.discretize(resolution, 12.0);
+            double momentError = relativeDifference(grid.secondMomentXXBohrSquared(), 1.0);
+            System.out.printf(java.util.Locale.ROOT,
+                    "Hydrogenic 1s grid convergence: n=%d capture=%.9f Mxx=%.9f error=%.6g%n",
+                    resolution, grid.capturedProbability(),
+                    grid.secondMomentXXBohrSquared(), momentError);
+            check(grid.capturedProbability() > previousSCapture,
+                    "1s captured probability converges upward as voxel resolution increases");
+            check(momentError < previousSMomentError,
+                    "1s second-moment error decreases as voxel resolution increases");
+            check(grid.centerOfMassMeters().norm()
+                            < 1e-9 * HydrogenicOrbitalMassSource.BOHR_RADIUS_METERS,
+                    "1s grid-refinement centre of mass remains at the origin");
+            previousSCapture = grid.capturedProbability();
+            previousSMomentError = momentError;
+        }
+
+        HydrogenicOrbitalMassSource threeDz2 =
+                new HydrogenicOrbitalMassSource(
+                        HydrogenicOrbitalMassSource.Orbital.THREE_D_Z2, 1.0);
+        int[] dResolutions = {16, 20, 28, 40};
+        double previousDXError = Double.POSITIVE_INFINITY;
+        double previousDZError = Double.POSITIVE_INFINITY;
+        double previousDCapture = 0.0;
+        for (int resolution : dResolutions) {
+            HydrogenicOrbitalMassSource.GridResult grid = threeDz2.discretize(resolution, 24.0);
+            double xError = relativeDifference(grid.secondMomentXXBohrSquared(), 30.0);
+            double zError = relativeDifference(grid.secondMomentZZBohrSquared(), 66.0);
+            System.out.printf(java.util.Locale.ROOT,
+                    "Hydrogenic 3d_z2 grid convergence: n=%d capture=%.9f "
+                            + "Mxx=%.9f Mzz=%.9f errors=(%.6g,%.6g)%n",
+                    resolution, grid.capturedProbability(),
+                    grid.secondMomentXXBohrSquared(), grid.secondMomentZZBohrSquared(),
+                    xError, zError);
+            check(grid.capturedProbability() > previousDCapture,
+                    "3d_z2 captured probability converges upward as voxel resolution increases");
+            check(xError < previousDXError && zError < previousDZError,
+                    "3d_z2 anisotropic moment errors decrease as voxel resolution increases");
+            check(grid.centerOfMassMeters().norm()
+                            < 1e-9 * HydrogenicOrbitalMassSource.BOHR_RADIUS_METERS,
+                    "3d_z2 grid-refinement centre of mass remains at the nucleus");
+            previousDCapture = grid.capturedProbability();
+            previousDXError = xError;
+            previousDZError = zError;
+        }
     }
 
     private static void testGaussianCubeElectronDensityImport() {
