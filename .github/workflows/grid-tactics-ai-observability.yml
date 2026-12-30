@@ -4,21 +4,11 @@ on:
   push:
     branches:
       - feature/grid-tactics-ai-observability-v0.5-2026-12-30
-      - feature/grid-tactics-ai-observability-v0.5-2026-12-30
     paths:
       - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
       - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
       - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
-      - ".github/workflows/grid-tactics-package.yml"
-  pull_request:
-    branches:
-      - feature/grid-tactics-ai-observability-v0.5-2026-12-30
-
-      - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
-      - "matrixgame-core/matrixgame-core/src/matrixgame/strategy/GameDefinition.java"
-      - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
-      - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
-      - ".github/workflows/grid-tactics-package.yml"
+      - ".github/workflows/grid-tactics-ai-observability.yml"
   pull_request:
     branches:
       - feature/grid-tactics-v0.4-repetition-controls-physics-2026-12-30
@@ -26,7 +16,7 @@ on:
       - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
       - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
       - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
-      - ".github/workflows/grid-tactics-package.yml"
+      - ".github/workflows/grid-tactics-ai-observability.yml"
   workflow_dispatch:
 
 permissions:
@@ -52,7 +42,7 @@ jobs:
             /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsV04SelfCheck.java
             /matrixgame-core/matrixgame-core/apps/grid-tactics-editor/README.md
             /matrixgame-core/matrixgame-core/apps/grid-tactics-editor/start-game.bat
-            /.github/workflows/grid-tactics-package.yml
+            /.github/workflows/grid-tactics-ai-observability.yml
           sparse-checkout-cone-mode: false
       - name: Set up Java 21
         uses: actions/setup-java@v4
