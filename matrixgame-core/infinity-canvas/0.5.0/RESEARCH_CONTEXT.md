@@ -72,3 +72,5 @@ The equal-volume sphere for 51 cubic module volumes of edge a has radius a·cube
 
 Read GRAVITY_LAB_ADAPTIVE_0_2.md for equations, implementation boundary, tests, and next milestones.
 
+
+The Swing lab now exposes editable satellite mass, orbit radius, circular-speed multiplier and module edge. A pair of preset buttons set the residual-split or 1 m_e/satellite mass, while the numeric spinner permits arbitrary exploratory masses. The initial velocity remains the point-monopole circular-speed estimate times the chosen multiplier; it is not an exact equilibrium of the fully interacting seven-body system.
