@@ -16,6 +16,7 @@ public final class GravityLab51SelfTest {
         testEqualVolumeSphereRadius();
         testResidualMassLedgerIsExactByConstruction();
         testSixSatellitePairsStartWithZeroNetLinearMomentum();
+        testOrbitRadiusAndVelocityScaleAreConfigurable();
         testEncounterGuardRespondsToDistanceAndRelativeSpeed();
         testStepDoublingRejectsAnInaccurateLargeStep();
         testAdaptiveRunStaysFiniteAndTracksInvariants();
@@ -73,6 +74,18 @@ public final class GravityLab51SelfTest {
                 state, new GravityConfig(1.0, 0.0));
         near(summary.linearMomentum().norm(), 0.0, 1e-12, "initial total momentum");
         check(state.bodies().size() - 1 == 6, "six dynamic satellite bodies");
+    }
+
+    private static void testOrbitRadiusAndVelocityScaleAreConfigurable() {
+        GravityState state = GravityLab51Scenario.create(2.0, 4.0, 0.5);
+        MassPoint firstSatellite = state.bodies().get(1);
+        near(firstSatellite.position().norm(), 4.0, 1e-12, "configured orbital radius");
+        near(firstSatellite.velocity().norm(), 0.5 * Math.sqrt(1836.0 / 4.0),
+                1e-12, "configured circular-speed multiplier");
+        GravityDiagnostics.Summary summary = GravityDiagnostics.measure(
+                state, new GravityConfig(1.0, 0.0));
+        near(summary.totalMass(), 1836.0 + 6.0 * 2.0, 1e-12,
+                "configured satellite mass total");
     }
 
     private static void testEncounterGuardRespondsToDistanceAndRelativeSpeed() {
