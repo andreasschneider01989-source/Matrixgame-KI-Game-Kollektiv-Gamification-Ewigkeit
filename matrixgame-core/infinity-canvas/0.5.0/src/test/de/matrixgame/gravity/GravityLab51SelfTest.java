@@ -728,7 +728,10 @@ public final class GravityLab51SelfTest {
         Vec3 dConeNode = new Vec3(
                 dRadius * Math.sqrt(1.0 - coneCosine * coneCosine),
                 0.0, dRadius * coneCosine);
-        near(threeDz2.wavefunction(dConeNode), 0.0, 1e-13,
+        double dNodeAmplitude = Math.abs(threeDz2.wavefunction(dConeNode));
+        double dReferenceAmplitude = Math.abs(
+                threeDz2.wavefunction(new Vec3(0.0, 0.0, dRadius)));
+        check(dNodeAmplitude / dReferenceAmplitude < 1e-12,
                 "hydrogenic 3d z-squared angular wavefunction has its conical node");
         double dAlongZ = threeDz2.probabilityDensity(new Vec3(0.0, 0.0, dRadius));
         double dAlongX = threeDz2.probabilityDensity(new Vec3(dRadius, 0.0, 0.0));
