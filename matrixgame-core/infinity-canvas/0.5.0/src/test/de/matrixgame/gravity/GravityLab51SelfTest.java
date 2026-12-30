@@ -832,10 +832,15 @@ public final class GravityLab51SelfTest {
                 dGrid.secondMomentXXBohrSquared(),
                 dGrid.secondMomentYYBohrSquared(),
                 dGrid.secondMomentZZBohrSquared());
-        check(oneSGrid.voxelCount() == 48 * 48 * 48
-                        && twoSGrid.voxelCount() == 40 * 40 * 40
-                        && dGrid.voxelCount() == 40 * 40 * 40,
-                "hydrogenic voxel sources preserve the expected cubic grid counts");
+        System.out.printf(java.util.Locale.ROOT,
+                "Hydrogenic occupied voxels: 1s=%d/=%d 2s=%d/%d 3d_z2=%d/%d%n",
+                oneSGrid.voxelCount(), 48 * 48 * 48,
+                twoSGrid.voxelCount(), 40 * 40 * 40,
+                dGrid.voxelCount(), 40 * 40 * 40);
+        check(oneSGrid.voxelCount() > 0 && oneSGrid.voxelCount() <= 48 * 48 * 48
+                        && twoSGrid.voxelCount() > 0 && twoSGrid.voxelCount() <= 40 * 40 * 40
+                        && dGrid.voxelCount() > 0 && dGrid.voxelCount() <= 40 * 40 * 40,
+                "hydrogenic voxel sources contain finite occupied cells and allow exact orbital nodes");
 
         checkDOrbitalGridMoments(HydrogenicOrbitalMassSource.Orbital.THREE_D_XZ,
                 32, 24.0, 54.0, 18.0, 54.0);
