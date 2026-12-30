@@ -161,3 +161,34 @@ New transcript sections cover:
 The playlist snapshot now stands at **35/143 retrieved transcript texts**; 108 remain NOT_RETRIEVED. The matrix contains 28 analyzed episodes (4,6,8,10–34) and 93 reusable tokens. New design/backlog quests: UNCERTAINTY_REFERENCE_LAB, VACUUM_BOUNDARY_LAB, SCHRODINGER_CORRESPONDENCE_LAB, QUANTUM_MISCONCEPTION_COURT, QUANTUM_INTERPRETATION_COURT.
 
 Guardrails: the energy-time relation is not simply another position-momentum pair; Casimir ideal formula requires explicit perfect-plate/zero-temperature assumptions; Lamb shift remains source-gated without a full transcript derivation; standard Schrödinger dynamics is nonrelativistic; expectation values are not generally individual paths; interpretations must be separated from shared empirical predictions. No new quantum runtime is claimed.
+
+ 
+## 30 December 2026 — QED, quantum eraser and path-integral learning bridge (episodes 35–38)
+
+### Evidence chain
+
+- Four German auto-generated YouTube caption transcripts retrieved: episode 35 quantum eraser (493 timed segments); episode 36 QED/Feynman (1,065); episode 37 photon paths (568); episode 38 path integral (867).
+- Independent controls: Kim et al. (2000) delayed-choice quantum eraser; David Tong's QFT notes for Feynman rules and four-momentum conservation; MIT OCW path-integral classical-limit notes; National Academies QED precision-test chapter.
+- Playlist snapshot: 39/143 retrieved transcript bodies; 104 remain NOT_RETRIEVED. This is a retrieval status, not a claim that the other videos have no captions.
+
+### Reusable concepts and design-only quests
+
+- `CONDITIONAL_INTERFERENCE`, `WHICH_PATH_MARKING`, `COMPLEX_PROBABILITY_AMPLITUDE`, `AMPLITUDE_PHASE`, `QED_INTERACTION`, `FEYNMAN_DIAGRAM_BOOKKEEPING`, `PATH_INTEGRAL`, `ACTION_PHASE`, `STATIONARY_ACTION`, `STATIONARY_PHASE_LIMIT`, `VIRTUAL_OFF_SHELL`, `DATA_PROVENANCE_FILTER`.
+- `QUANTUM_ERASER_DATA_SORTING_LAB`: immutable raw event log; explicit coincidence window; marker grouping; compare marginal and conditional histograms.
+- `QED_AMPLITUDE_BOOKKEEPING_LAB`: represent complex amplitudes as magnitude plus phase; add alternatives before squaring.
+- `OPTICS_STATIONARY_PHASE_LAB`: discrete phase toy model for coherent reinforcement near stationary optical action.
+- `PATH_INTEGRAL_PHASE_CANCELLATION_LAB`: finite toy sum demonstrating phase cancellation, explicitly not a quantum field solver.
+
+All four are BACKLOG/DESIGN only. No new graph, compiler, engine or solver is authorized by this learning tranche. The scalar LUMINI Formula IR 0.1.0 does not support complex amplitude arithmetic, functional integration, state vectors or QED scattering calculations.
+
+### Scientific guardrails
+
+- Delayed-choice quantum eraser results concern joint correlations and post-selected subensembles; the unsorted local signal distribution does not change retroactively and no message is sent into the past.
+- Add quantum amplitudes first, then take the squared modulus. Do not mix this with classical probability addition.
+- The stationary-phase argument yields the classical stationary-action approximation; stationary is not synonymous with globally minimal.
+- Feynman diagrams are a perturbative bookkeeping language. Four-momentum is conserved at each vertex; an internal virtual line may be off-shell without violating conservation laws.
+- Keep raw observations, filter manifests, conditioned cohorts, model claims and interpretations as separate provenance layers.
+
+### Matrixgame routing
+
+Route through the existing ResearchSignal → SourceObservation → Claim/Evidence → ConceptFrame → ModelManifest/Model IR → adapter → RunManifest/EventJournal → Validation → Learning Quest pipeline. The strongest direct reuse is the event-journal provenance pattern and Knowledge Forge; no parallel quantum knowledge graph should be created.
