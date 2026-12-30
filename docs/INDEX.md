@@ -62,7 +62,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - Dateinamen und Schreibweisen historischer Dateien sind uneinheitlich; markante Begriffe suchen.
 - Vor Veröffentlichung oder Indexierung historische Inhalte auf persönliche und sensible Daten prüfen.
 
-- [Grid Tactics AI Lab v0.2](GRID_TACTICS_AND_MINIMAX_V0_1.md) — editierbares 2D-Taktikspiel mit Aktionsökonomie, Angriffsmarkierung, KI-Profilen, zeitbegrenztem Alpha-Beta und KI-Vergleich.
+- [Grid Tactics AI Lab v0.3](GRID_TACTICS_AND_MINIMAX_V0_1.md) — editierbares 2D-Taktikspiel mit Treffer-Vorschau, Round-Robin aller vier KI-Profile und ausführbarem Java-JAR.
 - [GRID-TACTICS-001](learning-quests/GRID-TACTICS-001.md) — freiwillige erste Partie und Beobachtungs-/Strategiequest.
 
 - [GRID-TACTICS-002](learning-quests/GRID-TACTICS-002.md) — Evaluierungsprofile, KI-gegen-KI und farbgetauschte Vergleiche.
+- [GRID-TACTICS-003](learning-quests/GRID-TACTICS-003.md) — Round-Robin-Turnier über mehrere Seeds und Suchkonfigurationen.
