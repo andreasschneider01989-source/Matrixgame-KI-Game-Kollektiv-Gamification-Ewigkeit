@@ -43,6 +43,16 @@ jobs:
       - name: Print deterministic 51-point geometry audit
         working-directory: matrixgame-core/infinity-canvas/0.5.0
         run: java -cp build de.matrixgame.gravity.GravityLab51GeometryAudit
+      - name: Run recursive icosahedral fractal module audit
+        working-directory: matrixgame-core/infinity-canvas/0.5.0
+        run: java -cp build de.matrixgame.gravity.GravityFractalModuleLab build/gravity-fractal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gravity-fractal-module-audit
+          path: |
+            matrixgame-core/infinity-canvas/0.5.0/build/gravity-fractal-density.csv
+            matrixgame-core/infinity-canvas/0.5.0/build/gravity-fractal-field.csv
+          if-no-files-found: error
       - name: Run fixed-versus-adaptive parameter sweep
         working-directory: matrixgame-core/infinity-canvas/0.5.0
         run: java -cp build de.matrixgame.gravity.GravityLab51ParameterSweep build/gravity-51-parameter-sweep.csv
