@@ -78,8 +78,7 @@ A standard parameterization, up to an irrelevant global phase, is
 
 \[
 |\psi\rangle =
-\cos(\theta/2)|0\rangle +
-e^{i\varphi}\sin(\theta/2)|1\rangle.
+\cos(\theta/2)|0\rangle + e^{i\varphi}\sin(\theta/2)|1\rangle.
 \]
 
 Here \(\theta\) and \(\varphi\) locate a pure state on the Bloch sphere. Mixed states require a density matrix and occupy the interior of the Bloch ball; the supplied video focuses on pure states.
