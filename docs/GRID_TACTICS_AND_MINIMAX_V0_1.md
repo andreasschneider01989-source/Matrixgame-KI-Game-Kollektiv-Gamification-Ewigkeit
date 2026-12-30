@@ -136,3 +136,23 @@ GridTacticsV04SelfCheck prüft den unmittelbaren Mensch-zu-KI-Wechsel im Demo-Mo
 ### Architekturgrenzen / nächste große Erweiterung
 
 Mehr als zwei Teams erfordert eine verallgemeinerte Spielerzahl, eine konfigurierbare Zugreihenfolge, Team-spezifische Sieg- und Remisbedingungen, Team-Utilities für Minimax/Max-n oder Paranoid Search sowie Mehrteam-Benchmarks. Die v0.4-Einzelfarbe bleibt daher rein visuell. Ein nächster Evolution-/Physik-Prototyp kann auf dem unveränderlichen Zustandsmodell und dem Erhaltungs-Ledger aufbauen, sollte aber zuerst Einheitenmasse, Energiequellen/-speicher, Bewegungszustände und Systemgrenzen explizit modellieren.
+
+
+## 11. Version 0.5 — KI-Einstellungen eindeutig und Suche messbar
+
+Die v0.4-Oberfläche enthielt eine irreführende Dopplung: Die älteren Seitenpanel-Felder für Suchtiefe und Zeitbudget wurden nur vom Paar-/Round-Robin-Benchmark gelesen. Die normale Partie verwendete separat gespeicherte Einstellungen aus den Team-Menüs Blau und Rot. Wer lediglich die Benchmark-Felder veränderte, änderte damit nicht die laufende Partie. v0.5 zeigt deshalb die tatsächlich verwendeten Tiefen- und Zeitbudgets direkt für beide Farben im Seitenpanel; Benchmark-Parameter sind getrennt beschriftet.
+
+Das Suchprotokoll zeigt pro KI-Zug die tatsächlich abgeschlossene Tiefe, das konfigurierte Tiefenlimit, den Stoppgrund, genaue Zeit in Millisekunden, maximales Zeitbudget, Wurzel-Verzweigung, besuchte Knoten, Blattbewertungen, Alpha-Beta-Prunes und Knoten pro Sekunde. Die maximale Suchbegrenzung steigt auf 32 Teamaktivierungen.
+
+**Zeitbudget-Semantik:** Das Zeitbudget ist eine Obergrenze, keine Mindestdenkzeit. Iterative Vertiefung liefert eine Entscheidung, sobald die konfigurierte maximale Tiefe vollständig untersucht wurde oder das Zeitbudget endet. Ein schneller Zug ist daher kein Qualitätsbeweis. Umgekehrt bedeutet eine lange Suche nicht automatisch eine bessere Bewertung.
+
+### Nächste algorithmische Qualitätsstufe
+
+GRID-TACTICS-005 erfasst als Forschungsarbeit:
+- Transposition Table mit vollständigen Positions-/Repetition-Keys und Exact/Lower/Upper-Bounds.
+- Principal Variation zur Anzeige der besten untersuchten Folge.
+- Begrenzte taktische Quiescence-/Capture-Extensions.
+- Bessere Evaluation und feste Holdout-Stellungen.
+- Farbgetauschte, reproduzierbare Vergleichspartien; Knoten, Zeit und Spielqualität getrennt messen.
+
+Diese Funktionen sind Forschungsaufgaben, keine behaupteten Bestandteile von v0.5. Die vier Profile verwenden weiterhin handdefinierte Bewertungsgewichte. Die aktuelle Minimax-Suche ist damit eine brauchbare Experimentierbasis, noch kein leistungsstarker Schach-/Taktik-Solver.
