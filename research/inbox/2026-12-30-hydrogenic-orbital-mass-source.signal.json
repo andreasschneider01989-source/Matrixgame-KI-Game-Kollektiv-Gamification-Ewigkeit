@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-015",
+  "captured_at": "2026-12-30T10:44:00+01:00",
+  "source": {
+    "kind": "implemented_research_artifact_with_physics_references",
+    "url": "https://www.chem.fsu.edu/~deprince/tutorials/jupyter_notebooks/hydrogen/hydrogen.html",
+    "title": "Hydrogenic orbital probability-to-mass source bridge",
+    "creator_or_publisher": "Matrixgame Gravity Lab; DePrince Lab; National Institute of Standards and Technology",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "implemented_and_CI_verified",
+    "language": "en"
+  },
+  "topic": {
+    "primary": "hydrogenic orbital probability densities as provenance-labelled spatial mass inputs",
+    "domain": "quantum_reference_data_and_newtonian_mass_distribution",
+    "tags": [
+      "Hydrogen atom",
+      "1s",
+      "2s",
+      "3d",
+      "real spherical harmonics",
+      "Born probability density",
+      "voxel quadrature",
+      "electron expectation mass density",
+      "Newtonian multipole",
+      "CODATA 2022",
+      "MODEL",
+      "FACT",
+      "evidence boundary"
+    ]
+  },
+  "digest": {
+    "short_summary": "Implemented HydrogenicOrbitalMassSource.java, an analytic one-electron hydrogenic Coulomb reference model. It supports 1s, 2s and the five real 3d angular shapes, forms |psi|^2, voxelizes the probability on cell-centred cubic grids, and gives each occupied voxel a mass m_e times its voxel probability. Captured/omitted probability, represented electron mass, centre of mass and second moments are retained. Radial Simpson integrals for 1s, 2s and 3d are 1.00000000000. Main grid capture fractions: 1s 0.997670575; 2s 0.991989301; 3d_z2 0.998385009. The 3d real-orbital moment grids reproduce the expected anisotropic second moments within 2%. For 1s, the exterior Newtonian field at 100a0 matches the captured-source monopole to about 8.3e-12 relative error; 3d_z2 has z-axis/x-axis field ratio 1.0163051 at 100a0. The full CI suite reports 7,187 passed checks.",
+    "why_it_matters": "The project now has a tested data bridge between a quantum-derived probability density and a modular mass-distribution engine. A wavefunction can supply spatial weights, which are converted into a mass ledger and then passed to an independent Newtonian field calculation. This is a useful reusable geometry interface without claiming that gravity generates atomic orbitals.",
+    "limitations": [
+      "This is a hydrogenic one-electron Coulomb model, not a multi-electron neutral iron or general atom solver.",
+      "The infinite-nuclear-mass approximation is used (reduced mass treated as approximately the electron mass).",
+      "Setting Z=26 describes a one-electron hydrogen-like ion approximation, not neutral iron with 26 interacting electrons.",
+      "The mass source m_e|psi|^2 is a semi-classical expectation-density modelling convention for a separate Newtonian calculation, not a claim that the electron is literally a classical material cloud.",
+      "Newtonian gravity does not derive or explain the orbital; electromagnetic interaction and quantum mechanics remain the governing atomic physics.",
+      "Finite voxel extents omit probability tails. Captured and omitted fractions are reported and not renormalized away.",
+      "Grid moments depend on finite resolution and extent; further convergence sweeps are open.",
+      "No general Gaussian-cube or equivalent volumetric quantum-chemistry density importer has yet been implemented.",
+      "No validated neutral-iron multi-electron electron density, nuclear mass integration, or experimentally benchmarked atom-scale gravity prediction has been implemented."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Analytic hydrogenic 1s, 2s and five real 3d angular wavefunctions are implemented as probability densities |psi|^2, with CODATA 2022 Bohr radius and electron mass parameters.",
+      "status": "IMPLEMENTED_AND_CI_PASSED",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/HydrogenicOrbitalMassSource.java",
+        "https://www.chem.fsu.edu/~deprince/tutorials/jupyter_notebooks/hydrogen/hydrogen.html",
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958143"
+      ],
+      "notes": "DePrince Lab describes the hydrogenic nucleus-plus-single-electron Coulomb problem, including the reduced mass, radial equation and spherical-harmonic separation. The Java class uses the infinite-nuclear-mass approximation."
+    },
+    {
+      "claim": "Each occupied voxel receives mass m_e times its integrated voxel probability, with captured/omitted probability, represented mass, centre of mass and second moments reported; no probability tail is silently renormalized away.",
+      "status": "IMPLEMENTED_AND_CI_PASSED",
+      "evidence_refs": [
+        "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/HydrogenicOrbitalMassSource.java",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921"
+      ],
+      "notes": "This is an expectation-source discretization of quantum probability, intended as a spatial-mass input to a separate gravity calculation."
+    },
+    {
+      "claim": "Radial Simpson integrals for 1s, 2s and 3d are 1.00000000000 at the reported output precision. Main voxel capture fractions are 0.997670575 (1s), 0.991989301 (2s) and 0.998385009 (3d_z2).",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "The grids are cell-centred and finite. Omitted probability is an explicit tail, not renormalized into the occupied cells."
+    },
+    {
+      "claim": "All five real 3d shapes reproduce their expected anisotropic second-moment tensors within 2% on 32^3 voxel grids at half extent 24a0.",
+      "status": "REPRODUCED_IN_JAVA_11_CI",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "The recorded measured moments are 3d_xz=(53.835354,17.976768,53.835354), 3d_yz=(17.976768,53.835354,53.835354), 3d_x2-y2=(53.513536,53.513536,17.949993), 3d_xy=(53.835354,53.835354,17.976768), all in a0^2. The grid for d_x2-y2 contains exactly zero-density nodal voxels."
+    },
+    {
+      "claim": "At 100a0, the 1s voxel source's exterior Newtonian field matches the monopole of its captured mass to about 8.3e-12 relative error on the tested x and z axes; the 3d_z2 source has a z-axis/x-axis field magnitude ratio of 1.0163051.",
+      "status": "REPRODUCED_IN_JAVA_11_CI_MODEL_FIELD_TEST",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921",
+        "matrixgame-core/infinity-canvas/0.5.0/src/test/de/matrixgame/gravity/GravityLab51SelfTest.java"
+      ],
+      "notes": "This is the Newtonian field of the chosen expectation mass source. It does not explain orbital formation or atomic binding."
+    }
+  ],
+  "links": [
+    {
+      "relation": "IMPLEMENTATION_SOURCE",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/src/de/matrixgame/gravity/HydrogenicOrbitalMassSource.java",
+      "reason": "Reproducible hydrogenic radial/angular probability data and finite voxel mass source."
+    },
+    {
+      "relation": "VALIDATION_AUDIT",
+      "target_ref": "matrixgame-core/infinity-canvas/0.5.0/GRAVITY_LAB_PRECISION_AUDIT_0_1.md#10.13",
+      "reason": "Records radial normalization, voxel capture, second moments, field multipoles and model limitations."
+    },
+    {
+      "relation": "CROSS_DOMAIN_RESEARCH_DESIGN",
+      "target_ref": "research/physics/2026-12-30-mass-symmetry-cross-domain-bridge.md#8",
+      "reason": "Separates geometric mass modules, Newtonian forces and quantum-provided density inputs."
+    },
+    {
+      "relation": "GRAVITY_LAB_CI",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921",
+      "reason": "Dedicated Java 11 Gravity Lab validation, 7,187 checks passed."
+    }
+  ],
+  "routing": {
+    "route": "GRAVITY_LAB_PHYSICS_INPUTS",
+    "reason": "Provide a tested quantum-derived source for the general mass-moments/multipole pipeline while retaining explicit physics provenance and preserving the direct Newtonian force engine as a separate reference.",
+    "target_quest": "Gravity Lab — recursive mass modules, atomic density inputs and multipole validation",
+    "status": "HYDROGENIC_ONE_ELECTRON_SOURCE_IMPLEMENTED; NEUTRAL_IRON_MULTI_ELECTRON_SOURCE_AND_GENERAL_GRID_IMPORT_OPEN"
+  }
+}
