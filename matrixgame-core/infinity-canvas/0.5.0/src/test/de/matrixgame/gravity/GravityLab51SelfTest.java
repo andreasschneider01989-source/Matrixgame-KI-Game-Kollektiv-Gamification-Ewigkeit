@@ -791,8 +791,8 @@ public final class GravityLab51SelfTest {
                 + "Single scalar electron density\n"
                 + "1 0 0 0\n"
                 + "-2 1 0 0\n"
-                + "-2 0.5 1 0\n"
-                + "-2 0 0 1\n"
+                + "2 0.5 1 0\n"
+                + "2 0 0 1\n"
                 + "1 1.0 0 0 0\n"
                 + "1 1 1 1 1 1 1 1\n";
         GaussianCubeElectronDensitySource.GridResult angstrom;
