@@ -150,7 +150,7 @@ public final class GravityLab51ParameterSweep {
         maximumPosition /= radius;
 
         GravityDiagnostics.Summary initialDiagnostics =
-                GravityDiagnostics.measure(reference.initialState, GRAVITY);
+                GravityDiagnostics.measure(reference.tracker.initialState, GRAVITY);
         GravityDiagnostics.Summary endDiagnostics =
                 GravityDiagnostics.measure(candidate.state, GRAVITY);
         double energyScale = Math.max(Math.abs(initialDiagnostics.totalEnergy()), 1e-30);
