@@ -99,7 +99,7 @@ The **Adaptive Gravity Lab 3D** is an additional Java Swing research view. It is
 - A pair-timescale guard additionally limits the proposed step using both the dynamical timescale and relative-velocity crossing time.
 - The initial scenario contains a central 1836 m_e monopole plus six dynamic satellites in three orthogonal orbital planes. The 51 module points are a geometric overlay; their gravity is not yet resolved as 51 independent masses. This avoids inventing an unverified binding force to hold a distributed core together.
 - The default residual-split satellite preset distributes the difference 1836.152673426 − 1836 equally across six markers. This matches the chosen numerical total by construction; it is **not** evidence that the proton contains six such physical satellites. The alternative 1 m_e per satellite preset is explicitly exploratory and is not mass-balanced to the proton ratio.
-- The engine uses G=1, model-length and model-time units. It is not SI-calibrated and does not claim a physical proton model.
+- The engine exposes satellite mass, orbit radius, circular-speed multiplier and module-edge size as editable controls. The engine uses G=1, model-length and model-time units. It is not SI-calibrated and does not claim a physical proton model.
 
 ### Launch and verification
 
