@@ -197,3 +197,8 @@ Die Messung bleibt ein Vektor. Ein Gesamtscore darf nur optional als klar deklar
 Die bestehenden P0/P1-Integrationsprioritäten aus docs/DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md bleiben unberührt. Jede Erweiterung wird über einen kleinen, überprüfbaren Vertical Slice eingebracht.
 
 **Definition of Done:** Code, Tests, synthetisches Beispiel, Benchmark-Baseline, Einheiten/Komplexitätsnotiz, Quellen, bekannte Grenzen und ein kurzes Lernziel.
+
+
+## 9. Backlog tracking
+
+The first benchmarked learning vertical slice is tracked in [Issue #343 — Build the first benchmarked Data Structures learning quest](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/343). It remains a backlog item until current P0/P1 integrations are unblocked.
