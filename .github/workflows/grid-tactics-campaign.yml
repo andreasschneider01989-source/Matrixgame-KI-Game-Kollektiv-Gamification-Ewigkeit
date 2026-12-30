@@ -17,12 +17,15 @@ jobs:
   build-test-package:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout only the campaign project and required workflow files
-        uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            .github/workflows/grid-tactics-campaign.yml
-            matrixgame-core/matrixgame-core/apps/grid-tactics-campaign
+      - name: Fetch and sparsely check out only the standalone campaign project
+        shell: bash
+        run: |
+          git init .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin "${GITHUB_SHA}"
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone "/matrixgame-core/matrixgame-core/apps/grid-tactics-campaign/"
+          git checkout --detach FETCH_HEAD
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
