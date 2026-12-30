@@ -183,3 +183,15 @@ For each later session append:
 - Next small slice when priorities permit: reproduce the exact horizon approximation and its error bound, then connect a Kepler/Newton circular-orbit benchmark to the existing Gravity Lab reference path.
 - Source transcripts were auto-generated German ASR. No full transcript text was copied into the repository.
 
+
+### 2026-12-30 — Cross-domain learning bridge and source expansion
+
+- The main playlist transcript coverage grew to seven retrieved texts: episodes 1, 2, 3 and 5 via timed German auto-generated ASR; episodes 7, 9 and 58 via public page Transcript sections without cue timestamps. The 143-video index retains 136 NOT_RETRIEVED entries.
+- Added the cross-domain blueprint and open-tab source register under research/learning-paths; added ResearchSignal RS-20261230-003 under research/inbox.
+- Cross-domain routes connect Boolean truth tables to PR #293 / Issue #178 / Q279; Newton/potential/stationary action to Issue #22 / #269 / #271; reference frames to PR #325; neural generalization and game training to PR #324 / #304 / #291; fusion balance to LUMINI / RunManifest.
+- The blueprint does not create a second graph, compiler, quest manager or simulation runtime. The Learning Quests remain backlog design routed into existing Quest Hub/Physics A–Z/Knowledge Forge.
+- Scientific precision: stationary action is δS=0, not universally a global minimum; classical action and quantum path integrals are related but not identical; vectors need matching frame/origin/epoch/units; artificial neurons are not biological neurons; plasma Q is not net grid electricity.
+- External learning evidence is qualified: the 2026 classroom meta-analysis reports positive average effects for retrieval, spacing and interleaving with moderators; a 2026 game-cognition meta-analysis reports small associations, not a universal intelligence effect.
+- ITER's 19.11.2026 update is project progress, not commercial electricity. The older fusion explainer is not used as current project status.
+- Access boundary: other ChatGPT conversation tabs were blocked by browser security; the Chemistry Telekolleg returned no transcript; no private personal data was exported.
+- No merge, new gravity solver or runtime engine. Current P0/P1 dependency chain and the Q279 shared-world sequence remain authoritative.
