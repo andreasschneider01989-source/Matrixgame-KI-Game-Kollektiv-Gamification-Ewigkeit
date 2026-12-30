@@ -2,11 +2,11 @@ name: Grid Tactics Campaign
 on:
   push:
     branches:
-      - feature/grid-tactics-campaign-v0.1-eclipse-2026-12-30
+      - feature/grid-tactics-campaign-v0.2-progressive-puzzles-2026-12-30
   pull_request:
     paths:
       - "matrixgame-core/matrixgame-core/apps/grid-tactics-campaign/**"
-      - "docs/learning-quests/GRID-TACTICS-006.md"
+      - "docs/learning-quests/GRID-TACTICS-007.md"
       - ".github/workflows/grid-tactics-campaign.yml"
   workflow_dispatch:
 
@@ -49,15 +49,15 @@ jobs:
       - name: Package runnable JAR and Eclipse project ZIP
         run: |
           APP="matrixgame-core/matrixgame-core/apps/grid-tactics-campaign"
-          jar --create --file "$APP/Matrixgame-Grid-Tactics-Campaign-v0.1.jar" \
+          jar --create --file "$APP/Matrixgame-Grid-Tactics-Campaign-v0.2.jar" \
             --main-class matrixgame.gridtactics.GridTacticsCampaign -C "$APP/build/classes" .
           cd "$(dirname "$APP")"
-          zip -r "$GITHUB_WORKSPACE/Matrixgame-Grid-Tactics-Campaign-v0.1-Eclipse.zip" grid-tactics-campaign \
+          zip -r "$GITHUB_WORKSPACE/Matrixgame-Grid-Tactics-Campaign-v0.2-Eclipse.zip" grid-tactics-campaign \
             -x "grid-tactics-campaign/build/*" "grid-tactics-campaign/bin/*"
       - name: Upload campaign artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: matrixgame-grid-tactics-campaign-v0.1
+          name: matrixgame-grid-tactics-campaign-v0.2
           path: |
             Matrixgame-Grid-Tactics-Campaign-v0.1-Eclipse.zip
             matrixgame-core/matrixgame-core/apps/grid-tactics-campaign/Matrixgame-Grid-Tactics-Campaign-v0.1.jar
