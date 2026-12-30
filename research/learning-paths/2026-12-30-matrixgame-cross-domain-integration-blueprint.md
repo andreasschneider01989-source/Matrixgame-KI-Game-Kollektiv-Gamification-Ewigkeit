@@ -4,7 +4,7 @@ Status: research synthesis and proposed learning route; documentation only, no n
 
 ## Evidence access
 
-The 143-video playlist has thirty-one transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, and episodes 6–30 plus episode 58 from public page Transcript sections without cue timestamps. The remaining 112 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
+The 143-video playlist has thirty-five transcript texts retrieved: episodes 1–5 via German auto-generated ASR with timed cues, episodes 6–33 plus episode 58 from public page Transcript sections without cue timestamps, and episode 34 from an English-rendered/translated transcript. The remaining 108 entries are NOT_RETRIEVED in this session; this does not prove that captions do not exist.
 
 Additional open videos with transcript text: Boolean circuits (https://www.youtube.com/watch?v=DOjP8rTjCWs), neural networks (https://www.youtube.com/watch?v=mH6Jy2COhFQ), gaming and cognition (https://www.youtube.com/watch?v=Ts2rfY6naGU), fusion energy (https://www.youtube.com/watch?v=lj4IC70kDIU). The Chemistry Telekolleg page (https://www.youtube.com/watch?v=LAt02x4Pplc) returned has_transcript=false and is not summarized.
 
@@ -148,3 +148,16 @@ New transcript sections cover:
 The playlist snapshot now stands at **31/143 retrieved transcript texts**; 112 remain NOT_RETRIEVED. The matrix contains 24 analyzed episodes (4,6,8,10–30) and 76 reusable tokens. New design/backlog quests: PHOTON_MATTER_COLLISION_LAB, WAVEFUNCTION_PROBABILITY_LAB, QUANTUM_BARRIER_LAB, PAULI_SHELL_BUILDER.
 
 Guardrails: photoelectric frequency and intensity are distinct; Compton is a separate collision process; `|psi|^2` is probability density; tunneling does not violate energy conservation; Pauli applies to identical fermions, while neutron-star stability needs a dense-matter equation of state and beta-equilibrium beyond a simple cartoon. No quantum runtime is claimed; current scalar LUMINI IR 0.1.0 does not execute complex amplitudes, Schrödinger solvers or fermionic many-body states.
+
+
+## 30 December 2026 — quantum foundations tranche (episodes 31–34)
+
+New transcript sections cover:
+- Episode 31: position-momentum uncertainty and energy-time relations. The title references Casimir and Lamb effects, but the retrieved text is not a full derivation of either; separate technical references are recorded.
+- Episode 32: time-dependent Schrödinger equation, Ehrenfest theorem and qualified correspondence with classical mechanics.
+- Episode 33: common misconceptions around wavefunctions, spin, uncertainty, expectation values and measurement.
+- Episode 34: Copenhagen family, Bohmian mechanics/pilot wave, and Everett/many-worlds; source text was rendered/translated in English.
+
+The playlist snapshot now stands at **35/143 retrieved transcript texts**; 108 remain NOT_RETRIEVED. The matrix contains 28 analyzed episodes (4,6,8,10–34) and 93 reusable tokens. New design/backlog quests: UNCERTAINTY_REFERENCE_LAB, VACUUM_BOUNDARY_LAB, SCHRODINGER_CORRESPONDENCE_LAB, QUANTUM_MISCONCEPTION_COURT, QUANTUM_INTERPRETATION_COURT.
+
+Guardrails: the energy-time relation is not simply another position-momentum pair; Casimir ideal formula requires explicit perfect-plate/zero-temperature assumptions; Lamb shift remains source-gated without a full transcript derivation; standard Schrödinger dynamics is nonrelativistic; expectation values are not generally individual paths; interpretations must be separated from shared empirical predictions. No new quantum runtime is claimed.
