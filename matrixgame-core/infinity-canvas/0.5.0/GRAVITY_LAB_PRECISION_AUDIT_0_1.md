@@ -378,3 +378,24 @@ The tree reduced the source-evaluation count by about 42.65% in this short run. 
 The successful Java 11 CI run [#52721683927](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52721683927) compiled the new engine, ran **5,331 Gravity Lab checks**, and also completed the geometry audit, static fractal audit, 80-row solver sweep, existing Infinity Canvas tests, and Cosmic Reference Frame checks.
 
 **Interpretation:** the first dynamic tree prototype is validated against the direct engine for (	heta=0) and has a measurable accuracy/cost trade-off for (	heta>0). It is not yet a replacement for direct summation. The next gate is a multi-seed, longer-duration, close-encounter benchmark with matched error budgets and conservation diagnostics.
+
+
+### 10.7 Multi-seed dynamic force and close-encounter validation
+
+A further validation increment adds three deterministic depth-3 models, each containing 1,728 leaf masses, with seeds 7, 42 and 2026. For each seed, dynamic Barnes–Hut accelerations at opening angles 0.25 and 0.50 are compared target-by-target with direct summation for identical positions, masses, G and softening.
+
+| Seed | Max. relative error, θ=0.25 | Cost ratio, θ=0.25 | Max. relative error, θ=0.50 | Cost ratio, θ=0.50 |
+|---:|---:|---:|---:|---:|
+| 7 | 9.45112×10⁻⁵ (0.009451%) | 95.3335% | 2.39516×10⁻³ (0.239516%) | 57.1740% |
+| 42 | 1.36367×10⁻⁴ (0.013637%) | 95.8020% | 5.43864×10⁻³ (0.543864%) | 57.1825% |
+| 2026 | 1.45334×10⁻⁴ (0.014533%) | 95.9753% | 3.86454×10⁻³ (0.386454%) | 64.9631% |
+
+Across these three seeded depth-3 models, θ=0.25 remained below 0.015% maximum relative acceleration error while using approximately 95.3–96.0% of the direct source-evaluation budget. θ=0.50 remained below 0.55% maximum relative error and used approximately 57.2–65.0% of the direct budget. This confirms the same qualitative accuracy–cost trade-off across the three sampled seeds. It is not a universal bound: all cases share the same generator family, depth, unit scale and selected softening.
+
+A separate softened close-encounter test contains a pair initially separated by 2×10⁻⁵ model-length units and twelve more distant bodies. It checks finite direct and tree accelerations, verifies that stronger Plummer-style softening reduces the close-pair acceleration, bounds the close-pair target's tree-vs-direct discrepancy, and advances a short Velocity-Verlet step without non-finite state values. The test passes, but does not yet establish accuracy for long-duration chaotic encounters or physical collision modelling.
+
+The updated self-test suite reports **5,371 passed checks**. Both the dedicated Gravity Lab workflow and repository-wide Matrixgame CI completed successfully:
+- [Adaptive Gravity Lab run #52724307489](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724307489)
+- [Matrixgame CI run #52724307433](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52724307433)
+
+The test implementation is in `src/test/de/matrixgame/gravity/GravityLab51SelfTest.java`. It remains a deterministic MODEL experiment; the original direct engine remains the reference.
