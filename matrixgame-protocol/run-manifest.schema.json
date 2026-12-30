@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/main/matrixgame-protocol/run-manifest.schema.json",
+  "title": "Matrixgame Run Manifest 1.0.0",
+  "description": "Engine-neutral, provenance-aware contract for completed Matrixgame simulation and experiment runs. Version 1.0.0 currently supports scalar SI outputs; future result types require an explicit schema revision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "protocol_version",
+    "run_id",
+    "model",
+    "engine",
+    "compiler",
+    "execution",
+    "provenance",
+    "results",
+    "validation",
+    "limitations",
+    "adaptation"
+  ],
+  "properties": {
+    "protocol": { "const": "matrixgame.run-manifest" },
+    "protocol_version": { "const": "1.0.0" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "epistemic_status": {
+          "enum": ["FACT", "MODEL", "HYPOTHESIS", "OPEN", "FICTION"]
+        }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "compiler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "determinism", "random_seed"],
+      "properties": {
+        "status": { "enum": ["COMPLETED", "FAILED", "CANCELLED"] },
+        "determinism": { "type": "string", "minLength": 1 },
+        "random_seed": { "type": ["integer", "null"] },
+        "started_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "duration_ms": { "type": "number", "minimum": 0 }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "description": "Optional only when the producer has recorded these values; do not infer missing inputs.",
+      "properties": {
+        "parameters": { "type": "object" },
+        "dataset_hashes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sha256" },
+          "uniqueItems": true
+        },
+        "solver": { "type": "object" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_sha256", "model_ir_sha256"],
+      "properties": {
+        "source_sha256": { "$ref": "#/$defs/sha256" },
+        "model_ir_sha256": { "$ref": "#/$defs/sha256" },
+        "source_commit": { "type": "string", "pattern": "^[a-f0-9]{40,64}$" }
+      }
+    },
+    "results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outputs"],
+      "properties": {
+        "outputs": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/scalarOutput" }
+        },
+        "result_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checks", "scientific_validation"],
+      "properties": {
+        "checks": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/checkState" }
+        },
+        "scientific_validation": {
+          "enum": ["NOT_PERFORMED", "PASS", "FAIL", "REVIEW_REQUIRED"]
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "adaptation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapter_id", "adapter_version", "source_format", "source_version"],
+      "properties": {
+        "adapter_id": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 },
+        "source_format": { "type": "string", "minLength": 1 },
+        "source_version": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "checkState": {
+      "enum": ["PASS", "FAIL", "NOT_PERFORMED", "REVIEW_REQUIRED", "SKIPPED"]
+    },
+    "dimension": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": { "type": "integer" }
+    },
+    "scalarOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value_si", "dimension", "kind"],
+      "properties": {
+        "value_si": { "type": "number" },
+        "dimension": { "$ref": "#/$defs/dimension" },
+        "kind": { "enum": ["parameter", "constant", "formula"] }
+      }
+    }
+  }
+}

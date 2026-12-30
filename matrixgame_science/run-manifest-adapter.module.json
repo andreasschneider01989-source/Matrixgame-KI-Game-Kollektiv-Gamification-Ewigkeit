@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "matrixgame.module-manifest.v1",
+  "module": {
+    "id": "org.matrixgame.protocol.run-manifest-adapter",
+    "name": "Matrixgame Run Manifest Adapter",
+    "version": "1.0.0",
+    "description": "Validates and normalizes completed LUMINI 0.1.0 run manifests into the engine-neutral Matrixgame Run Manifest 1.0.0 protocol."
+  },
+  "compatibility": {
+    "schemas": [
+      "lumini.run-manifest@0.1.0",
+      "matrixgame.run-manifest@1.0.0"
+    ]
+  },
+  "entrypoint": {
+    "kind": "python",
+    "path": "matrixgame_science/run_manifest.py",
+    "exports": [
+      "adapt_lumini_run_manifest",
+      "RunManifestAdapterError"
+    ]
+  },
+  "capabilities": [
+    "manifest.validate",
+    "manifest.normalize",
+    "provenance.preserve"
+  ],
+  "inputs": [
+    {
+      "id": "lumini-run-manifest",
+      "schema": "lumini.run-manifest@0.1.0",
+      "access": "read-only"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "matrixgame-run-manifest",
+      "schema": "matrixgame.run-manifest@1.0.0"
+    }
+  ],
+  "determinism": {
+    "reproducible": true,
+    "seeded": false,
+    "notes": "Pure deterministic data transformation; preserves the source run_id and does not add timestamps or inferred metadata."
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": false,
+    "canonicalStateWrite": false,
+    "dynamicCode": false
+  },
+  "validation": {
+    "testCommand": "python -m pytest tests/test_run_manifest_adapter.py",
+    "tested": true
+  },
+  "dependencies": [],
+  "license": "MIT"
+}
