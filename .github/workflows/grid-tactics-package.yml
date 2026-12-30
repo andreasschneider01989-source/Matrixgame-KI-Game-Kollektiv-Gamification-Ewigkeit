@@ -1,0 +1,82 @@
+name: Grid Tactics Desktop Package
+
+on:
+  push:
+    branches:
+      - feature/grid-tactics-ai-lab-v0.3-packaged-2026-12-30
+    paths:
+      - "matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/src/matrixgame/strategy/GameDefinition.java"
+      - "matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/**"
+      - "matrixgame-core/matrixgame-core/apps/grid-tactics-editor/**"
+      - ".github/workflows/grid-tactics-package.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /matrixgame-core/matrixgame-core/src/matrixgame/strategy/GameDefinition.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsGame.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsSearch.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsTournament.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsEditor.java
+            /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsSelfCheck.java
+            /matrixgame-core/matrixgame-core/test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java
+            /matrixgame-core/matrixgame-core/apps/grid-tactics-editor/README.md
+            /matrixgame-core/matrixgame-core/apps/grid-tactics-editor/start-game.bat
+            /.github/workflows/grid-tactics-package.yml
+          sparse-checkout-cone-mode: false
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile desktop application
+        working-directory: matrixgame-core/matrixgame-core
+        run: |
+          mkdir -p dist/classes dist/tests
+          javac --release 21 -encoding UTF-8 -Xlint:all -d dist/classes \
+            src/matrixgame/strategy/GameDefinition.java \
+            src/matrixgame/gridtactics/GridTacticsGame.java \
+            src/matrixgame/gridtactics/GridTacticsSearch.java \
+            src/matrixgame/gridtactics/GridTacticsTournament.java \
+            src/matrixgame/gridtactics/GridTacticsEditor.java
+      - name: Compile and run regression tests
+        working-directory: matrixgame-core/matrixgame-core
+        run: |
+          javac --release 21 -encoding UTF-8 -Xlint:all -cp dist/classes -d dist/tests \
+            test/matrixgame/gridtactics/GridTacticsSelfCheck.java \
+            test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java
+          java -Djava.awt.headless=true -cp dist/classes:dist/tests matrixgame.gridtactics.GridTacticsSelfCheck
+          java -Djava.awt.headless=true -cp dist/classes:dist/tests matrixgame.gridtactics.GridTacticsAdvancedSelfCheck
+      - name: Create executable JAR and Windows package
+        working-directory: matrixgame-core/matrixgame-core
+        run: |
+          mkdir -p dist/package
+          jar --create --file dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar \
+            --main-class matrixgame.gridtactics.GridTacticsEditor -C dist/classes .
+          cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar dist/package/
+          cp apps/grid-tactics-editor/start-game.bat dist/package/
+          cp apps/grid-tactics-editor/README.md dist/package/README.txt
+          sha256sum dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar > dist/SHA256SUMS.txt
+          cp dist/SHA256SUMS.txt dist/package/
+          (cd dist/package && zip -r ../Matrixgame-Grid-Tactics-AI-Lab-v0.3-Windows.zip .)
+          jar --list --file dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar | grep -q "matrixgame/gridtactics/GridTacticsEditor.class"
+      - name: Upload desktop downloads
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrixgame-grid-tactics-ai-lab-v0.3
+          path: |
+            matrixgame-core/matrixgame-core/dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar
+            matrixgame-core/matrixgame-core/dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3-Windows.zip
+            matrixgame-core/matrixgame-core/dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
