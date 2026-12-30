@@ -330,6 +330,60 @@ public final class GravityFractalModuleLab {
                 + "continuous spherical symmetry is not claimed.");
         System.out.println("density CSV: " + density.getPath());
         System.out.println("field CSV: " + field.getPath());
+        printNumericalSummary(model);
+    }
+
+    private static void printNumericalSummary(Model model) {
+        List<DensityBin> bins = model.densityProfile(16);
+        int occupiedBins = 0;
+        for (DensityBin bin : bins) if (bin.leafCount > 0) occupiedBins++;
+        System.out.println("radial density profile: " + occupiedBins
+                + " occupied / " + bins.size() + " bins; cumulative mass="
+                + bins.get(bins.size() - 1).cumulativeMass);
+        for (DensityBin bin : bins) {
+            System.out.printf(java.util.Locale.ROOT,
+                    "  shell %02d r=[%.5f, %.5f] n=%d mass=%.7g rho=%.7g M(<r)=%.7g%n",
+                    bin.index, bin.innerRadius, bin.outerRadius, bin.leafCount,
+                    bin.shellMass, bin.density, bin.cumulativeMass);
+        }
+
+        double[] radialFactors = {1.5, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0};
+        Vec3[] directions = {
+            new Vec3(1, 0, 0), new Vec3(0, 1, 0), new Vec3(0, 0, 1),
+            new Vec3(1, 1, 1), new Vec3(1, 1, 0), new Vec3(1, 0, 1),
+            new Vec3(0, 1, 1)
+        };
+        double maxMonopole = 0.0;
+        double maxTree025 = 0.0;
+        double maxTree050 = 0.0;
+        double totalEval025 = 0.0;
+        double totalEval050 = 0.0;
+        int samples = radialFactors.length * directions.length;
+        for (double factor : radialFactors) {
+            for (Vec3 rawDirection : directions) {
+                Vec3 direction = rawDirection.scale(1.0 / rawDirection.norm());
+                Vec3 probe = direction.scale(model.root.boundingRadius * factor);
+                Vec3 exact = directAcceleration(model.leaves, probe, 1.0);
+                Vec3 monopole = accelerationFromPoint(model.root.centerOfMass,
+                        model.root.mass, probe, 1.0);
+                FieldEstimate quarter = model.accelerationAt(probe, 1.0, 0.25);
+                FieldEstimate half = model.accelerationAt(probe, 1.0, 0.50);
+                maxMonopole = Math.max(maxMonopole, relativeFieldError(monopole, exact));
+                maxTree025 = Math.max(maxTree025,
+                        relativeFieldError(quarter.acceleration, exact));
+                maxTree050 = Math.max(maxTree050,
+                        relativeFieldError(half.acceleration, exact));
+                totalEval025 += quarter.sourceEvaluations();
+                totalEval050 += half.sourceEvaluations();
+            }
+        }
+        System.out.printf(java.util.Locale.ROOT,
+                "external-field probes=%d; max relative error monopole=%.7g, theta=0.25=%.7g, theta=0.50=%.7g%n",
+                samples, maxMonopole, maxTree025, maxTree050);
+        System.out.printf(java.util.Locale.ROOT,
+                "mean source evaluations: theta=0.25 %.1f / %d leaves; theta=0.50 %.1f / %d leaves%n",
+                totalEval025 / samples, model.leaves.size(),
+                totalEval050 / samples, model.leaves.size());
     }
 
     private static final class Node {
