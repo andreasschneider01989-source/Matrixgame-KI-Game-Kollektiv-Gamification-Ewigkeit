@@ -234,3 +234,97 @@ The regression suite includes a near-zero-total-energy case to ensure the diagno
 6. Regression tests: `src/test/de/matrixgame/gravity/GravityLab51SelfTest.java`.
 
 **Bottom line:** we found a precisely defined second-order symmetry and also measured its fourth-order limitation. That makes the model more informative, not less promising: we now know exactly which symmetry claim the current geometry supports, and which claim still needs a different construction or physical justification.
+
+## 10. Recursive icosahedral module experiment (MODEL only)
+
+### 10.1 A higher-order symmetric child shell
+
+The next hierarchy uses the 12 normalized vertices of an icosahedron as child-module directions:
+
+[
+(0,pm1,pmarphi),quad(pm1,pmarphi,0),quad
+(pmarphi,0,pm1),qquad
+arphi=rac{1+sqrt5}{2},
+]
+
+with all coordinates divided by (sqrt{1+arphi^2}).
+
+For the 12 equal-weight directions, the centroid is zero, the second moment is (4I), and the fourth moments are:
+
+[
+sum x^4=sum y^4=sum z^4=2.4,qquad
+sum x^2y^2=sum x^2z^2=sum y^2z^2=0.8.
+]
+
+Thus the pure/mixed fourth-moment ratio is exactly 3. This improves the fourth-order angular balance over the 51-point cubic arrangement, whose ratio is 3.5. It still is a finite discrete shell, not a continuous sphere: the sixth-order pure/mixed ratio is (5+sqrt5), rather than the rotationally invariant value 5. Symmetry must therefore be reported by moment order, not compressed into an unqualified “perfect sphere” claim.
+
+### 10.2 Recursive construction and finite size sequence
+
+Each module is replaced by 12 child modules. At level (l), a contraction factor (q_l) controls the child radius; the child centres are placed at radius ((1-q_l)R_l) along the icosahedral directions, and child support radius is (q_lR_l). The construction enforces:
+
+[
+q_l < rac{d_{min}}{2+d_{min}},
+]
+
+where (d_{min}) is the smallest chord between normalized icosahedral directions. This makes the child support spheres non-overlapping in the current idealized geometry.
+
+The number of leaves is (N=12^d):
+
+| Depth | Leaf masses |
+|---:|---:|
+| 0 | 1 |
+| 1 | 12 |
+| 2 | 144 |
+| 3 | 1,728 |
+| 4 | 20,736 |
+| 5 | 248,832 |
+
+The CI demonstration uses depth 4. Depth 5 is permitted by the generator but is not part of the default run. No row in this sequence is infinite; the intended numerical question is whether observables approach a stable limit as depth increases.
+
+### 10.3 Randomness without destroying the designed symmetry
+
+The random seed determines one contraction factor per generation and log-uniform mass multipliers per radial shell. Every leaf assigned to the same radial shell receives the same multiplier, followed by normalization to the requested total module mass.
+
+This creates a non-uniform radial mass ledger while preserving the icosahedral shell symmetry and the global centre of mass. It is a controlled random hierarchy, **not** a model of fully independent random masses at every node. The latter should be studied separately because unrestricted random noise breaks exact symmetry and makes the centre of mass wander.
+
+The finite self-similar dimension reported by the generator is:
+
+[
+D_s=rac{dln 12}{sum_{l=1}^{d}ln(1/q_l)}.
+]
+
+For a constant contraction (q), this reduces to (D_s=ln 12/ln(1/q)). This is a geometric dimension of the selected separated self-similar construction. It does not by itself prove a density law. If a spherically averaged cumulative mass is independently found to scale as (M(<r)propto r^D), then the corresponding averaged density would scale as (ho(r)propto r^{D-3}); that relationship must be tested from the exported shell-mass data, not assumed from the name “fractal”.
+
+### 10.4 Computation and field validation
+
+The generator stores an explicit hierarchy of modules, their total masses, calculated centres of mass and bounding radii. For external probes, the field routine offers three reference levels:
+
+1. Direct sum over all leaf masses.
+2. One total-mass monopole at the computed global centre of mass.
+3. Recursive tree traversal: accept a distant module monopole when (s/d<	heta), otherwise descend to its children.
+
+At (	heta=0), every leaf is visited and the result equals direct summation (up to floating-point summation order). At positive (	heta), the evaluation count can fall, but the field error must be measured against the direct sum. This is a Barnes–Hut-like **static field prototype**, not yet a time-dependent tree N-body integrator. Its next acceptance gate is a matched-error / matched-force-evaluation comparison against direct integration before it replaces any existing solver.
+
+### 10.5 First reproducible CI instance
+
+The deterministic seed-42 depth-4 run used:
+- total mass 1 in MODEL units;
+- nominal root radius 1;
+- four random contraction factors in [0.30, 0.34];
+- radial-shell mass multipliers in [0.5, 2.0];
+- 20,736 leaves and 208 distinct radial mass shells.
+
+The generator reported a finite similarity dimension of approximately 2.1518 and a centre of mass within floating-point roundoff of the origin (components of order (10^{-17})). These figures describe this seeded model instance only. The CI job produced:
+- `gravity-fractal-density.csv`: radial shell counts, masses, shell volumes, density and cumulative mass;
+- `gravity-fractal-field.csv`: direct field versus monopole/tree approximations across multiple radii and directions.
+
+The automated 51/6 suite currently reports 132 passed checks, including:
+- exact icosahedral centroid and second/fourth moments;
+- explicit sixth-order anisotropy;
+- the 12-ary count sequence through depth 4;
+- total-mass normalization and centre-of-mass preservation under radial-shell mass variation;
+- finite, mass-conserving density bins;
+- equality of the (	heta=0) tree traversal and direct leaf summation;
+- a far-field approximation error budget and a comparison with the earlier cubic 51-point arrangement.
+
+**Interpretation:** this is a validated computational construction and a starting point for a convergence study. It does not establish a naturally occurring fractal mass distribution, an infinitely resolved object, or a new law of gravity. Dynamic tree forces, multiple seeds, unrestricted independent submass draws, depth-convergence of density slopes, and 3D rendering remain separate follow-up experiments.
