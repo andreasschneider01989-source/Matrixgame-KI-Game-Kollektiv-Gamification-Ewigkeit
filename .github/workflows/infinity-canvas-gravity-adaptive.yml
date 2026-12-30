@@ -1,0 +1,44 @@
+name: Infinity Canvas 0.5.0 — Adaptive Gravity Lab
+
+on:
+  push:
+    branches:
+      - feat/adaptive-gravity-51-core-six-satellite-2026-12-30
+    paths:
+      - "matrixgame-core/infinity-canvas/0.5.0/**"
+      - ".github/workflows/infinity-canvas-gravity-adaptive.yml"
+  pull_request:
+    paths:
+      - "matrixgame-core/infinity-canvas/0.5.0/**"
+      - ".github/workflows/infinity-canvas-gravity-adaptive.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  java-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+      - name: Compile gravity engine, tests, and Infinity Canvas UI
+        working-directory: matrixgame-core/infinity-canvas/0.5.0
+        run: |
+          mkdir -p build
+          javac --release 11 -Xlint:all -d build \
+            src/de/matrixgame/gravity/*.java \
+            src/test/de/matrixgame/gravity/GravityLab51SelfTest.java \
+            MatrixgameInfinityCanvas.java ResearchWorkspace.java \
+            CosmicReferenceFrameModel.java GravityLab3DApp.java
+      - name: Verify the 51-core / six-satellite scenario
+        working-directory: matrixgame-core/infinity-canvas/0.5.0
+        run: java -cp build de.matrixgame.gravity.GravityLab51SelfTest
+      - name: Verify existing Infinity Canvas self-tests
+        working-directory: matrixgame-core/infinity-canvas/0.5.0
+        run: java -Djava.awt.headless=true -cp build ordner1.MatrixgameInfinityCanvas --selftest
+      - name: Verify cosmic reference-frame model
+        working-directory: matrixgame-core/infinity-canvas/0.5.0
+        run: java -cp build ordner1.CosmicReferenceFrameModel
