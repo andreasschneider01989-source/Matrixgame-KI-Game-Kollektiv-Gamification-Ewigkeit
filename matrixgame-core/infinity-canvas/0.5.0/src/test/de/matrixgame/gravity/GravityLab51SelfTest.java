@@ -24,6 +24,8 @@ public final class GravityLab51SelfTest {
         testMutualBarnesHutMultiSeedAccuracyAndCost();
         testMutualBarnesHutLongerConservationRun();
         testGravityEnginesWallClockProbe();
+        testHydrogenicOrbitalProbabilityAndNodes();
+        testOrbitalMassGridAndGravitationalMultipoles();
         testDynamicBarnesHutMultiSeedSweep();
         testDynamicBarnesHutCloseEncounterSoftening();
         testIcosahedralFarFieldImprovesOnCubic51Set();
@@ -691,6 +693,138 @@ public final class GravityLab51SelfTest {
                 (double) mutualMedian / directMedian);
         check(directMedian > 0L && targetLocalMedian > 0L && mutualMedian > 0L,
                 "gravity wall-clock diagnostic produces positive median durations");
+    }
+
+    private static void testHydrogenicOrbitalProbabilityAndNodes() {
+        double a0 = HydrogenicOrbitalMassSource.BOHR_RADIUS_METERS;
+        HydrogenicOrbitalMassSource oneS =
+                new HydrogenicOrbitalMassSource(HydrogenicOrbitalMassSource.Orbital.ONE_S, 1.0);
+        HydrogenicOrbitalMassSource twoS =
+                new HydrogenicOrbitalMassSource(HydrogenicOrbitalMassSource.Orbital.TWO_S, 1.0);
+        HydrogenicOrbitalMassSource threeDz2 =
+                new HydrogenicOrbitalMassSource(HydrogenicOrbitalMassSource.Orbital.THREE_D_Z2, 1.0);
+        double oneSNorm = oneS.integrateRadialProbability(40.0, 20000);
+        double twoSNorm = twoS.integrateRadialProbability(60.0, 20000);
+        double threeDNorm = threeDz2.integrateRadialProbability(120.0, 20000);
+        System.out.printf(java.util.Locale.ROOT,
+                "Hydrogenic radial normalization: 1s=%.12g 2s=%.12g 3d=%.12g%n",
+                oneSNorm, twoSNorm, threeDNorm);
+        check(Math.abs(oneSNorm - 1.0) < 1e-10,
+                "hydrogenic 1s radial probability normalizes to one");
+        check(Math.abs(twoSNorm - 1.0) < 1e-10,
+                "hydrogenic 2s radial probability normalizes to one");
+        check(Math.abs(threeDNorm - 1.0) < 1e-10,
+                "hydrogenic 3d radial probability normalizes to one");
+
+        Vec3 xAxis = new Vec3(3.0 * a0, 0.0, 0.0);
+        Vec3 zAxis = new Vec3(0.0, 0.0, 3.0 * a0);
+        near(oneS.probabilityDensity(xAxis), oneS.probabilityDensity(zAxis), 1e-12,
+                "hydrogenic 1s probability density is spherically symmetric");
+        near(twoS.radialWavefunction(2.0 * a0), 0.0, 1e-14,
+                "hydrogenic 2s radial wavefunction has its expected node at 2 a0");
+
+        double dRadius = 5.0 * a0;
+        double coneCosine = 1.0 / Math.sqrt(3.0);
+        Vec3 dConeNode = new Vec3(
+                dRadius * Math.sqrt(1.0 - coneCosine * coneCosine),
+                0.0, dRadius * coneCosine);
+        near(threeDz2.wavefunction(dConeNode), 0.0, 1e-13,
+                "hydrogenic 3d z-squared angular wavefunction has its conical node");
+        double dAlongZ = threeDz2.probabilityDensity(new Vec3(0.0, 0.0, dRadius));
+        double dAlongX = threeDz2.probabilityDensity(new Vec3(dRadius, 0.0, 0.0));
+        near(dAlongZ / dAlongX, 4.0, 1e-11,
+                "hydrogenic 3d z-squared axis density ratio is four");
+
+        HydrogenicOrbitalMassSource dxy =
+                new HydrogenicOrbitalMassSource(HydrogenicOrbitalMassSource.Orbital.THREE_D_XY, 1.0);
+        near(dxy.probabilityDensity(new Vec3(dRadius, 0.0, 0.0)), 0.0, 1e-30,
+                "hydrogenic 3d xy orbital has its x-axis angular node");
+        check(dxy.probabilityDensity(new Vec3(
+                        dRadius / Math.sqrt(2.0), dRadius / Math.sqrt(2.0), 0.0)) > 0.0,
+                "hydrogenic 3d xy orbital has nonzero density between its nodal axes");
+    }
+
+    private static void testOrbitalMassGridAndGravitationalMultipoles() {
+        double a0 = HydrogenicOrbitalMassSource.BOHR_RADIUS_METERS;
+        double electronMass = HydrogenicOrbitalMassSource.ELECTRON_MASS_KG;
+
+        HydrogenicOrbitalMassSource oneS =
+                new HydrogenicOrbitalMassSource(HydrogenicOrbitalMassSource.Orbital.ONE_S, 1.0);
+        HydrogenicOrbitalMassSource.GridResult oneSGrid = oneS.discretize(48, 12.0);
+        check(oneSGrid.capturedProbability() > 0.995
+                        && oneSGrid.capturedProbability() < 1.0,
+                "1s voxel grid reports a finite captured fraction below unity");
+        check(oneSGrid.omittedProbability() > 0.0,
+                "1s voxel grid exposes the omitted tail instead of renormalizing it away");
+        check(oneSGrid.representedElectronMassKg()
+                        < HydrogenicOrbitalMassSource.ELECTRON_MASS_KG,
+                "1s grid represented mass reflects its captured probability");
+        check(oneSGrid.centerOfMassMeters().norm() < 1e-9 * a0,
+                "1s voxel source centre of mass remains at the nucleus");
+        check(relativeDifference(oneSGrid.secondMomentXXBohrSquared(),
+                        oneSGrid.secondMomentYYBohrSquared()) < 1e-10
+                        && relativeDifference(oneSGrid.secondMomentYYBohrSquared(),
+                        oneSGrid.secondMomentZZBohrSquared()) < 1e-10,
+                "1s voxel second-moment tensor is isotropic under cubic sampling");
+
+        double pointMassSum = 0.0;
+        for (MassPoint point : oneSGrid.massPoints()) pointMassSum += point.mass();
+        check(relativeDifference(pointMassSum, oneSGrid.representedElectronMassKg()) < 1e-10,
+                "1s voxel masses sum to the explicitly represented electron mass");
+
+        double gravitationalConstant = 6.67430e-11;
+        double probeRadius = 100.0 * a0;
+        Vec3 sFieldX = GravityFractalModuleLab.directAcceleration(oneSGrid.massPoints(),
+                new Vec3(probeRadius, 0.0, 0.0), gravitationalConstant);
+        Vec3 sFieldZ = GravityFractalModuleLab.directAcceleration(oneSGrid.massPoints(),
+                new Vec3(0.0, 0.0, probeRadius), gravitationalConstant);
+        double sMonopole = gravitationalConstant
+                * oneSGrid.representedElectronMassKg() / (probeRadius * probeRadius);
+        double sErrorX = Math.abs(sFieldX.norm() - sMonopole) / sMonopole;
+        double sErrorZ = Math.abs(sFieldZ.norm() - sMonopole) / sMonopole;
+        System.out.printf(java.util.Locale.ROOT,
+                "Hydrogenic 1s far-field monopole residual: x=%.6g z=%.6g%n",
+                sErrorX, sErrorZ);
+        check(sErrorX < 1e-8 && sErrorZ < 1e-8,
+                "spherically symmetric 1s mass source approaches its exterior monopole field");
+
+        HydrogenicOrbitalMassSource twoS =
+                new HydrogenicOrbitalMassSource(HydrogenicOrbitalMassSource.Orbital.TWO_S, 1.0);
+        HydrogenicOrbitalMassSource.GridResult twoSGrid = twoS.discretize(40, 24.0);
+        check(twoSGrid.capturedProbability() > 0.99,
+                "2s voxel grid captures more than 99 percent of the radial probability");
+        check(twoSGrid.centerOfMassMeters().norm() < 1e-9 * a0,
+                "2s voxel source centre of mass remains at the nucleus");
+        check(relativeDifference(twoSGrid.secondMomentXXBohrSquared(), 14.0) < 0.01
+                        && relativeDifference(twoSGrid.secondMomentYYBohrSquared(), 14.0) < 0.01
+                        && relativeDifference(twoSGrid.secondMomentZZBohrSquared(), 14.0) < 0.01,
+                "2s voxel second moments converge near the hydrogenic analytic value");
+
+        HydrogenicOrbitalMassSource.GridResult dGrid = threeDz2Grid();
+        check(dGrid.capturedProbability() > 0.995,
+                "3d voxel grid captures more than 99.5 percent of the radial probability");
+        check(dGrid.centerOfMassMeters().norm() < 1e-9 * a0,
+                "3d z-squared voxel source centre of mass remains at the nucleus");
+        check(relativeDifference(dGrid.secondMomentXXBohrSquared(), 30.0) < 0.02
+                        && relativeDifference(dGrid.secondMomentYYBohrSquared(), 30.0) < 0.02
+                        && relativeDifference(dGrid.secondMomentZZBohrSquared(), 66.0) < 0.02,
+                "3d z-squared voxel moments reproduce its expected anisotropic second moments");
+
+        Vec3 dFieldX = GravityFractalModuleLab.directAcceleration(dGrid.massPoints(),
+                new Vec3(probeRadius, 0.0, 0.0), gravitationalConstant);
+        Vec3 dFieldZ = GravityFractalModuleLab.directAcceleration(dGrid.massPoints(),
+                new Vec3(0.0, 0.0, probeRadius), gravitationalConstant);
+        double dAxisRatio = dFieldZ.norm() / dFieldX.norm();
+        System.out.printf(java.util.Locale.ROOT,
+                "Hydrogenic 3d z-squared far-field anisotropy: fieldZ/fieldX=%.8g%n",
+                dAxisRatio);
+        check(dAxisRatio > 1.005,
+                "3d z-squared probability mass source exhibits a measurable quadrupole field");
+    }
+
+    private static HydrogenicOrbitalMassSource.GridResult threeDz2Grid() {
+        return new HydrogenicOrbitalMassSource(
+                HydrogenicOrbitalMassSource.Orbital.THREE_D_Z2, 1.0).discretize(40, 24.0);
     }
 
     private static void testIcosahedralFarFieldImprovesOnCubic51Set() {
