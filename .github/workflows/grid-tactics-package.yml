@@ -24,6 +24,7 @@ jobs:
         with:
           sparse-checkout: |
             /matrixgame-core/matrixgame-core/src/matrixgame/strategy/GameDefinition.java
+            /matrixgame-core/matrixgame-core/src/matrixgame/strategy/SearchAlgorithms.java
             /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsGame.java
             /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsSearch.java
             /matrixgame-core/matrixgame-core/src/matrixgame/gridtactics/GridTacticsTournament.java
@@ -53,6 +54,7 @@ jobs:
         working-directory: matrixgame-core/matrixgame-core
         run: |
           javac --release 21 -encoding UTF-8 -Xlint:all -cp dist/classes -d dist/tests \
+            src/matrixgame/strategy/SearchAlgorithms.java \
             test/matrixgame/gridtactics/GridTacticsSelfCheck.java \
             test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java
           java -Djava.awt.headless=true -cp dist/classes:dist/tests matrixgame.gridtactics.GridTacticsSelfCheck
