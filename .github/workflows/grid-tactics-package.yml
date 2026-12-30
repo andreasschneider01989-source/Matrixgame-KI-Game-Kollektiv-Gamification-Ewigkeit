@@ -50,21 +50,25 @@ jobs:
             src/matrixgame/gridtactics/GridTacticsSearch.java \
             src/matrixgame/gridtactics/GridTacticsTournament.java \
             src/matrixgame/gridtactics/GridTacticsEditor.java
-      - name: Compile and run regression tests
-        working-directory: matrixgame-core/matrixgame-core
-        run: |
-          javac --release 21 -encoding UTF-8 -Xlint:all -cp dist/classes -d dist/tests \
-            src/matrixgame/strategy/SearchAlgorithms.java \
-            test/matrixgame/gridtactics/GridTacticsSelfCheck.java \
-            test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java
-          java -Djava.awt.headless=true -cp dist/classes:dist/tests matrixgame.gridtactics.GridTacticsSelfCheck
-          java -Djava.awt.headless=true -cp dist/classes:dist/tests matrixgame.gridtactics.GridTacticsAdvancedSelfCheck
-      - name: Create executable JAR and Windows package
+      - name: Create executable JAR
         working-directory: matrixgame-core/matrixgame-core
         run: |
           mkdir -p dist/package
           jar --create --file dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar \
             --main-class matrixgame.gridtactics.GridTacticsEditor -C dist/classes .
+          jar --list --file dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar | grep -q "matrixgame/gridtactics/GridTacticsEditor.class"
+      - name: Compile and run regression tests against the JAR
+        working-directory: matrixgame-core/matrixgame-core
+        run: |
+          javac --release 21 -encoding UTF-8 -Xlint:all -cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar -d dist/tests \
+            src/matrixgame/strategy/SearchAlgorithms.java \
+            test/matrixgame/gridtactics/GridTacticsSelfCheck.java \
+            test/matrixgame/gridtactics/GridTacticsAdvancedSelfCheck.java
+          java -Djava.awt.headless=true -cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar:dist/tests matrixgame.gridtactics.GridTacticsSelfCheck
+          java -Djava.awt.headless=true -cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar:dist/tests matrixgame.gridtactics.GridTacticsAdvancedSelfCheck
+      - name: Create Windows ZIP and checksums
+        working-directory: matrixgame-core/matrixgame-core
+        run: |
           cp dist/Matrixgame-Grid-Tactics-AI-Lab-v0.3.jar dist/package/
           cp apps/grid-tactics-editor/start-game.bat dist/package/
           cp apps/grid-tactics-editor/README.md dist/package/README.txt
