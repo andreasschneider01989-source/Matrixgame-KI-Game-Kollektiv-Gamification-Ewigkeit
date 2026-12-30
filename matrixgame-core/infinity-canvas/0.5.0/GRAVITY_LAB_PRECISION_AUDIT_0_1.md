@@ -556,3 +556,50 @@ The benchmark-enabled suite reports **7,150 passed checks**. Both CI workflows p
 - [Matrixgame CI run #52726440186](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52726440186)
 
 Next performance gate: repeat across several seeds and body counts (including smaller systems where tree overhead may dominate), collect end-to-end trajectory timings and allocations, and compare at matched force error and conservation tolerances.
+
+
+### 10.13 Hydrogenic orbital probability densities as provenance-labelled mass sources
+
+A separate input class, `HydrogenicOrbitalMassSource`, now connects analytic one-electron quantum probability densities to the existing spatial-mass and gravity data path.
+
+Supported reference states:
+- hydrogenic 1s and 2s;
+- all five real 3d angular shapes: d_z2, d_xz, d_yz, d_x2-y2 and d_xy.
+
+The class uses hydrogenic Coulomb radial functions and normalized real spherical-harmonic angular factors. It computes the Born density `|psi|^2`, samples it on a cell-centred cubic grid, and assigns each occupied voxel a point mass `m_e * probability_voxel`. It reports captured probability, omitted tail, represented mass, centre of mass and second spatial moments. It deliberately does not renormalize away the probability outside the finite grid.
+
+Constants use NIST CODATA 2022: `a0=5.29177210544e-11 m`, `m_e=9.1093837139e-31 kg`; the separate gravitational-field probe uses `G=6.67430e-11 m^3 kg^-1 s^-2`. Hydrogenic orbital functions follow the DePrince Lab one-electron Coulomb derivation: [The Hydrogen Atom](https://www.chem.fsu.edu/~deprince/tutorials/jupyter_notebooks/hydrogen/hydrogen.html). Constants source: [NIST CODATA 2022](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=958143).
+
+#### CI results and numerical diagnostics
+
+The five-shape d-grid audit and supporting orbital tests passed on source head `8c45c993dc22cb27522ab3f9b688555dc35025ea`:
+- [Adaptive Gravity Lab run #52728986921](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986921)
+- [Repository-wide Matrixgame CI run #52728986892](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728986892)
+- **7,187 Gravity Lab checks passed.**
+
+The radial Simpson integrals were 1.00000000000 for 1s, 2s and 3d. The main voxel grids produced:
+
+| Orbital | Grid and half extent | Captured probability | Second moments (xx, yy, zz), a0² |
+|---|---|---:|---:|
+| 1s | 48³, 12 a0 | 0.997670575 | (1.002403, 1.002403, 1.002403) |
+| 2s | 40³, 24 a0 | 0.991989301 | (14.114031, 14.114031, 14.114031) |
+| 3d_z2 | 40³, 24 a0 | 0.998385009 | (29.803084, 29.803084, 65.364060) |
+
+Additional 32³ d-state checks at half extent 24 a0:
+
+| Orbital | Captured probability | Second moments (xx, yy, zz), a0² | Occupied / total voxels |
+|---|---:|---:|---:|
+| 3d_xz | 0.999533640 | (53.835354, 17.976768, 53.835354) | 32,768 / 32,768 |
+| 3d_yz | 0.999533640 | (17.976768, 53.835354, 53.835354) | 32,768 / 32,768 |
+| 3d_x2-y2 | 0.998380976 | (53.513536, 53.513536, 17.949993) | 31,232 / 32,768 |
+| 3d_xy | 0.999533640 | (53.835354, 53.835354, 17.976768) | 32,768 / 32,768 |
+
+The 40³ d_z2 grid had 63,949 occupied cells out of 64,000; exactly zero-valued nodal voxels are omitted. For 1s, the relative exterior monopole-field residual at 100 a0 was 8.28090e-12 along x and 8.28904e-12 along z. For 3d_z2, the exterior field magnitude ratio at 100 a0 was 1.0163051 (z-axis / x-axis), exposing the expected quadrupole anisotropy in this finite-grid source.
+
+#### Evidence boundary
+
+This is a **semi-classical expectation-source calculation**: a quantum-derived `|psi|^2` is used as input, and `m_e |psi|^2` is treated as an expected spatial mass density for a separate Newtonian multipole computation. It is not a classical orbit, not a literal claim that the electron is a diffuse material cloud, and not a theory of orbital formation.
+
+The solver is a hydrogenic one-electron model in the infinite-nuclear-mass approximation. `Z=26` would be a one-electron hydrogen-like ion approximation, not neutral iron. It does not account for the 26-electron electronic structure, screening, exchange or correlation of neutral iron. Multi-electron iron density ingestion and a general quantum-chemistry volumetric-file adapter are still open tasks.
+
+The grid moments are finite-volume quadrature results and depend on resolution and extent. The captured fraction and omitted tail are retained explicitly. The current tests establish formula normalization, node placement, moment symmetry, centre-of-mass behaviour and a separate gravitational-field calculation for these reference states; they do not establish an experimentally validated atom model or a new law of gravity.
