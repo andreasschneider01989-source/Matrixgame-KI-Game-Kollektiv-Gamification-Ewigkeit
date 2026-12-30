@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-002",
+  "captured_at": "2026-12-30T02:55:00+01:00",
+  "source": {
+    "kind": "other",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie — Playlist",
+    "creator_or_publisher": "Urknall, Weltall und das Leben",
+    "access_status": "public",
+    "content_status": "partial_transcript",
+    "language": "de-DE",
+    "notes": "Öffentliche Playlist mit 143 gelisteten Videos. Vier Transkripte (Folgen 1, 2, 3 und 5) wurden als automatisch erzeugte deutsche Untertitel erfolgreich abgerufen. Bei weiteren Folgen wurde in dieser Sitzung kein Transkriptinhalt zurückgegeben; das bedeutet nicht, dass keine Untertitel existieren. Nicht den gesamten Transkripttext archivieren."
+  },
+  "topic": {
+    "primary": "Von astronomischen Beobachtungen und klassischer Mechanik zu Weltformel, Quantenmechanik und Quantengravitation",
+    "domain": "physics",
+    "tags": [
+      "World Model",
+      "Aristoteles",
+      "Eratosthenes",
+      "Heliozentrik",
+      "Kepler",
+      "Newton",
+      "Näherung",
+      "Lagrange",
+      "Wirkungsprinzip",
+      "Relativität",
+      "Quantenmechanik",
+      "Standardmodell",
+      "Quantengravitation",
+      "Serious Games",
+      "Proof-to-Simulation"
+    ]
+  },
+  "digest": {
+    "short_summary": "Die 143-teilige Playlist bildet eine große Lernreise von wissenschaftlicher Erkenntnismethodik, antiker Astronomie und Messgeometrie über Heliozentrik, Keplers Gesetze und Newtonsche Mechanik bis zu Quantenmechanik, Standardmodell, Kosmologie und Ansätzen der Quantengravitation. Vier frühe Transkripte wurden tatsächlich abgerufen und mit bestehenden Matrixgame-Strukturen verknüpft.",
+    "why_it_matters": "Die Playlist passt zu Matrixgames Physics A–Z Atlas, Universal Knowledge Engine, LUMINI Model IR, matrixgame_science, Gravity Lab und Proof-to-Simulation Bridge. Besonders wertvoll sind drei didaktische Ergänzungen: Argumentgültigkeit von Schlussfolgerungswahrheit trennen, Näherungen mit Fehler- und Gültigkeitsangaben speichern und Beobachtung → Modell → Prognose → Test als spielbaren Zyklus abbilden.",
+    "limitations": [
+      "Nur die Transkripte der Folgen 1, 2, 3 und 5 wurden in dieser Sitzung erfolgreich abgerufen; die anderen 139 Videoinhalte wurden nicht als Transkript analysiert.",
+      "Die vier Transkripte sind automatisch erzeugte deutsche Untertitel und können Namen oder Gleichungen fehlerhaft erkennen.",
+      "Der Playlist-Snapshot enthält englisch lokalisierte Titel für einige Videos; die ursprüngliche gesprochene Sprache wurde nur für vier erfolgreiche deutsche ASR-Tracks bestätigt.",
+      "Die exakte mathematische Rekonstruktion der Kreisbahnbeziehung ist eine didaktische Brücke und kein vollständiger Beweis aller allgemeinen Kepler-/Newton-Sätze.",
+      "Das Approximation Ledger und DerivationRecord sind Designvorschläge, nicht implementierte Schema- oder Runtime-Funktionen.",
+      "Der Draft erweitert Dokumentation und Metadaten; es wurde keine neue Physik-Engine und keine Weltformel behauptet oder implementiert.",
+      "Playlist-Metadaten zu Folge 58-60 (Weltformel, Schleifenquantengravitation, Stringtheorie) sind gesichert; die gesprochenen Inhalte dieser Folgen wurden hier nicht transkribiert."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Das Transkript der ersten Folge stellt heraus, dass empirische Beobachtungen allein keine eindeutige Theorie festlegen und wissenschaftliche Theorien zusätzlich prognosefähig sein müssen.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=mS1-V2EzIqo"
+      ],
+      "notes": "Automatisch erzeugtes deutsches Transkript; die Matrixgame-Auswertung ist eine eigene Paraphrase."
+    },
+    {
+      "claim": "Die zweite Folge zeigt geometrische Wege, aus Beobachtungen am Horizont, Sternhöhen und Sonnenständen die Kugelgestalt und den Erdumfang abzuleiten.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=VA_C5vTf9ks"
+      ],
+      "notes": "Transkript automatisch erzeugt; historische Einzeldetails und numerische Werte sollten bei weiterer Verwendung quellenkritisch geprüft werden."
+    },
+    {
+      "claim": "Die dritte Folge verbindet Brahes Beobachtungsdaten mit Keplers Gesetzen und zeigt, wie eine geänderte Bahnannahme die Prognosequalität verbessern kann.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=zDI5MZsob7I",
+        "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion"
+      ],
+      "notes": "Das OpenStax-Lehrbuch bestätigt unabhängig die Rolle Brahes Messungen und Keplers Analyse in der Entwicklung der Keplerschen Gesetze."
+    },
+    {
+      "claim": "Die fünfte Folge entwickelt eine didaktische Brücke von gekrümmter Bewegung, Zentripetalbeschleunigung und Keplers drittem Gesetz zur invers-quadratischen Gravitationsabhängigkeit.",
+      "status": "INTERPRETATION",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=SeORz7UV2wI",
+        "https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation"
+      ],
+      "notes": "Die im Bericht angegebene Gleichungskette erläutert den Kreisbahnfall; sie wird nicht als vollständiger allgemeiner Beweis ausgegeben."
+    },
+    {
+      "claim": "Das Standardmodell enthält die elektromagnetische, starke und schwache Wechselwirkung, aber keine Gravitation; eine vollständige Theorie der Quantengravitation ist noch nicht etabliert.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://home.cern/science/physics/standard-model/",
+        "https://www.einstein-online.info/en/conclusion-quantum/"
+      ],
+      "notes": "CERN beschreibt die fehlende Gravitation im Standardmodell; Einstein Online bezeichnet eine vollständige Vereinigung von Allgemeiner Relativität und Quantentheorie weiterhin als ungelöst."
+    },
+    {
+      "claim": "Ein versionierter Approximation Ledger kann exakten Ausdruck, Kleinheitsparameter, ausgelassene Terme, Fehlergrenze und Gültigkeitsbereich zusammen mit einer Modellbehauptung speichern.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=VA_C5vTf9ks",
+        "https://www.youtube.com/watch?v=SeORz7UV2wI"
+      ],
+      "notes": "Designvorschlag für eine additive Erweiterung bestehender Matrixgame-Knowledge-Nodes und LUMINI/Model-IR-Verweise."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "docs/PHYSICS_AZ_ATLAS.md",
+      "reason": "Ergänzt den existierenden Bewegungs-/Kräftepfad um eine historische Playlist-Lernroute und konkrete Micro-Quests."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "docs/UNIVERSAL_KNOWLEDGE_ENGINE.md",
+      "reason": "Operationalisiert Observe→Describe→Classify→Connect→Test→Review→Teach→Improve an realen Wissenschaftsbeispielen."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "docs/MATRIXGAME_CROSS_DISCIPLINARY_MODEL_ARCHITECTURE.md",
+      "reason": "Zeigt die Verbindung von Mathematik, Physik, Messung und Lernen und bewahrt die Grenze gegen naive Reduktion."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "GitHub Issue #269 — Gravity Lab",
+      "reason": "Die Kepler-/Newton-Lernbrücke nutzt vorhandene Gravity-Lab- und analytische Referenzarbeit; kein dritter Solver."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "GitHub Issue #271 — Formal Methods Bridge",
+      "reason": "Präzise mathematische Aussagen, Voraussetzungen und unabhängige Tests bleiben getrennte Evidence-Schichten."
+    },
+    {
+      "relation": "INSPIRES",
+      "target_ref": "quest.worldmodel.approximation-archaeologist.001",
+      "reason": "Vorgeschlagene Quest zum rekonstruktiven Erlernen von Näherung, Fehlergrenze und Modellgültigkeit."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Die Playlist liefert eine wertvolle, breite Lernroute. Die erste kleine Vertikalscheibe ist die Näherungs-/Kepler-/Newton-Brücke; die P0/P1-Implementierungsprioritäten bleiben unverändert.",
+    "target_quest": "GitHub Issue #269 — Gravity Lab; ergänzende formale Prüfschicht über Issue #271",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}
