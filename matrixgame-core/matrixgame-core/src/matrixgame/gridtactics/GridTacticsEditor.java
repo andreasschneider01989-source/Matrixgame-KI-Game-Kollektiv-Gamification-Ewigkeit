@@ -693,8 +693,11 @@ public final class GridTacticsEditor extends JFrame {
                     status.setText("KI Team " + teamName(actingTeam) + ": " + describe(action)
                             + " | Tiefe " + result.completedDepth() + "/" + depth
                             + " | " + result.nodesVisited() + " Knoten"
-                            + (game.isTerminal(state) ? " | Team " + teamName(game.winner(state)) + " gewinnt!"
-                            : " | Team " + teamName(state.currentPlayer()) + " ist am Zug."));
+                            + (game.isTerminal(state)
+                                    ? (game.winner(state) < 0
+                                            ? " | Remis durch dreifache Stellungswiederholung"
+                                            : " | Team " + teamName(game.winner(state)) + " gewinnt!")
+                                    : " | Team " + teamName(state.currentPlayer()) + " ist am Zug."));
                     if (game.isTerminal(state)) consecutiveAiActions = 0;
                     refresh();
                     runAiIfNeeded();
