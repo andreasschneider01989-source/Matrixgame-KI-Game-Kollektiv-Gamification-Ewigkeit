@@ -167,7 +167,7 @@ The hydrogenic radial functions and the separation `psi(r,theta,phi) = R(r) Y_lm
 
 ### Reproducible CI results
 
-The orbital tests run in the full Java 11 Gravity Lab self-test suite. On code head `ab3eab6acba4c92b9d3d54c1753af7ce82ff80c2`, the dedicated Gravity Lab and full Matrixgame CI both passed, reporting **7,187 checks**:
+The orbital tests run in the full Java 11 Gravity Lab self-test suite. On code head `8c45c993dc22cb27522ab3f9b688555dc35025ea`, the dedicated Gravity Lab and full Matrixgame CI both passed, reporting **7,187 checks**:
 - [Dedicated Gravity Lab run #52728711198](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728711198)
 - [Repository-wide Matrixgame CI run #52728710818](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/52728710818)
 
