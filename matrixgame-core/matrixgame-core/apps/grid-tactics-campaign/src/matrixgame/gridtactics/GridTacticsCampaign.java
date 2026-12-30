@@ -48,6 +48,14 @@ public final class GridTacticsCampaign extends JFrame {
     private static final long AI_TIME_MS = 650L;
     private static final int AI_CHAIN_CAP = 12;
 
+    public enum TacticalGoal {
+        KING_CAPTURE,
+        MOVE_AND_ATTACK_CAPTURE,
+        FORK,
+        KING_ESCAPE,
+        FOCUS_FIRE_CAPTURE
+    }
+
     public record Placement(int team, int x, int y, GridTacticsGame.UnitSpec spec) {
         public Placement {
             if ((team != 0 && team != 1) || x < 0 || y < 0 || x >= BOARD_SIZE || y >= BOARD_SIZE) {
@@ -60,12 +68,13 @@ public final class GridTacticsCampaign extends JFrame {
     public record Scenario(String id, String title, String focus, String description,
                            String objective, String hint, int decisionLimitSeconds,
                            boolean lineOfSightRequired, List<Placement> units,
-                           List<GridTacticsGame.Position> blocked) {
+                           List<GridTacticsGame.Position> blocked, TacticalGoal tacticalGoal) {
         public Scenario {
             if (id == null || id.isBlank() || title == null || title.isBlank()) {
                 throw new IllegalArgumentException("Scenario id and title are required.");
             }
             if (decisionLimitSeconds < 10) throw new IllegalArgumentException("Decision limit is too short.");
+            if (tacticalGoal == null) throw new IllegalArgumentException("Tactical goal is required.");
             units = List.copyOf(units);
             blocked = List.copyOf(blocked);
         }
@@ -73,7 +82,9 @@ public final class GridTacticsCampaign extends JFrame {
 
     private record Attempt(String scenarioId, String title, boolean won, int xp,
                            long totalDecisionMs, long slowestDecisionMs,
-                           boolean matchedReference, int hintsUsed,
+                           boolean matchedReference, boolean tacticalObjectiveMet,
+                           int blueActionCount, boolean sameActivationMoveAttack,
+                           boolean coordinatedFocusFire, int hintsUsed,
                            List<Long> decisionTimes, List<String> actionLog,
                            String aiTrace) {
         private Attempt {
@@ -95,12 +106,12 @@ public final class GridTacticsCampaign extends JFrame {
                                     "Bogenschütze", 8, 8, 1, 4, false,
                                     GridTacticsGame.ActionEconomy.SINGLE_ACTION, 'A')),
                             new Placement(1, 6, 3, kingSpec())),
-                    List.of()),
+                    List.of(), TacticalGoal.KING_CAPTURE),
             new Scenario(
                     "GT-002", "Vorrücken und abschließen", "Zwei-Phasen-Taktik",
-                    "Der Sturmspäher kann in einer Aktivierung erst ziehen und danach angreifen. Die Entfernung ist anfangs noch zu groß.",
-                    "Nutze dieselbe Unit zum Vorrücken und zum anschließenden Königstreffer.",
-                    "Der Späher hat die Aktionsökonomie BEWEGEN + ANGREIFEN. Suche ein Feld, von dem aus der König direkt erreichbar ist.",
+                    "Der Sturmspäher kann in derselben Unit-Aktivierung ziehen und angreifen. Entscheidend ist das Zielfeld: Nach dem Zug muss der rote König bereits in Reichweite sein.",
+                    "Gewinne und führe Bewegung + Angriff mit derselben Unit ohne roten Zwischenzug aus.",
+                    "Von der Startposition aus gibt es viele mögliche Felder. Suche eines, das den Abstand zum roten König auf höchstens ein Feld reduziert.",
                     60, false,
                     List.of(
                             new Placement(0, 0, 0, kingSpec()),
@@ -108,12 +119,12 @@ public final class GridTacticsCampaign extends JFrame {
                                     "Sturmspäher", 8, 8, 2, 1, false,
                                     GridTacticsGame.ActionEconomy.MOVE_AND_ATTACK, 'S')),
                             new Placement(1, 5, 4, kingSpec())),
-                    List.of()),
+                    List.of(), TacticalGoal.MOVE_AND_ATTACK_CAPTURE),
             new Scenario(
                     "GT-003", "Der freie Schusskorridor", "Wegfindung und Sichtlinie",
-                    "Eine Mauer sperrt den direkten Schuss. Du musst eine geeignete Position um die Blockfelder herum finden und danach die freie diagonale Linie nutzen.",
-                    "Umlaufe die Sperre und schalte den roten König in derselben Unit-Aktivierung aus.",
-                    "Die direkte Reihe ist blockiert. Denke an diagonale Sichtlinien: Nach dem Vorrücken muss zwischen Schütze und König eine freie gerade oder diagonale Linie liegen.",
+                    "Eine Mauer sperrt die direkte Reihe. Finde einen Weg um die Sperre und richte den Linienbrecher so aus, dass anschließend eine freie diagonale oder gerade Schusslinie entsteht.",
+                    "Gewinne durch Bewegung + Angriff derselben Unit in einer Aktivierung.",
+                    "Bewege dich nicht nur möglichst nah heran. Entscheidend sind zugleich Reichweite und die tatsächliche Sichtlinie nach dem Zug.",
                     75, true,
                     List.of(
                             new Placement(0, 0, 0, kingSpec()),
@@ -124,7 +135,64 @@ public final class GridTacticsCampaign extends JFrame {
                     List.of(
                             new GridTacticsGame.Position(3, 4),
                             new GridTacticsGame.Position(4, 4),
-                            new GridTacticsGame.Position(5, 4)))
+                            new GridTacticsGame.Position(5, 4)),
+                    TacticalGoal.MOVE_AND_ATTACK_CAPTURE),
+            new Scenario(
+                    "GT-004", "Die Gabel über den Umweg", "Doppelte Bedrohung",
+                    "Der Gabelmeister steht vor einer Sperre. Ein einziges gutes Zielfeld bringt den roten König und seine Wache gleichzeitig in Angriffsreichweite.",
+                    "Erzeuge mit einer Bewegung eine Gabel: Mindestens zwei rote Units müssen danach von derselben blauen Unit angreifbar sein.",
+                    "Die direkte Reihe ist versperrt. Prüfe auch diagonale Nachbarfelder und zähle danach die tatsächlich legalen Angriffsziele.",
+                    65, true,
+                    List.of(
+                            new Placement(0, 0, 0, kingSpec()),
+                            new Placement(0, 1, 4, new GridTacticsGame.UnitSpec(
+                                    "Gabelmeister", 10, 3, 2, 2, false,
+                                    GridTacticsGame.ActionEconomy.SINGLE_ACTION, 'G')),
+                            new Placement(1, 5, 4, kingSpec()),
+                            new Placement(1, 4, 4, new GridTacticsGame.UnitSpec(
+                                    "Wache", 10, 2, 1, 1, false,
+                                    GridTacticsGame.ActionEconomy.SINGLE_ACTION, 'W'))),
+                    List.of(new GridTacticsGame.Position(2, 4)),
+                    TacticalGoal.FORK),
+            new Scenario(
+                    "GT-005", "Der sichere Rückzug", "Königssicherheit",
+                    "Der blaue König steht bereits in Reichweite eines roten Fernkämpfers. Ein Zug muss die unmittelbare Bedrohung beenden.",
+                    "Bewege den blauen König auf ein Feld, von dem aus keine rote Unit ihn aktuell angreifen kann.",
+                    "Nicht jedes erreichbare Nachbarfeld ist sicher. Prüfe die Angriffsreichweite und die Sichtlinie aus der neuen Position.",
+                    70, false,
+                    List.of(
+                            new Placement(0, 2, 3, kingSpec()),
+                            new Placement(1, 7, 7, kingSpec()),
+                            new Placement(1, 6, 3, new GridTacticsGame.UnitSpec(
+                                    "Fernkämpfer", 8, 5, 0, 4, false,
+                                    GridTacticsGame.ActionEconomy.SINGLE_ACTION, 'F'))),
+                    List.of(),
+                    TacticalGoal.KING_ESCAPE),
+            new Scenario(
+                    "GT-006", "Zwei Treffer, ein Ziel", "Koordinierter Angriff",
+                    "Der rote König ist von zwei blauen Angreifern erreichbar, aber ein einzelner Treffer reicht nicht. Konzentriere zwei verschiedene Units auf dasselbe Ziel.",
+                    "Gewinne, indem zwei unterschiedliche blaue Units denselben roten König nacheinander treffen.",
+                    "Ein einzelner Angriff reduziert nur die Lebenspunkte. Plane bereits vor dem ersten Treffer, welche zweite Unit den Angriff abschließt.",
+                    80, false,
+                    List.of(
+                            new Placement(0, 0, 0, kingSpec()),
+                            new Placement(0, 5, 3, new GridTacticsGame.UnitSpec(
+                                    "Angreifer Alpha", 8, 4, 1, 1, false,
+                                    GridTacticsGame.ActionEconomy.SINGLE_ACTION, 'A')),
+                            new Placement(0, 5, 5, new GridTacticsGame.UnitSpec(
+                                    "Angreifer Beta", 8, 4, 1, 1, false,
+                                    GridTacticsGame.ActionEconomy.SINGLE_ACTION, 'B')),
+                            new Placement(1, 6, 4, new GridTacticsGame.UnitSpec(
+                                    "Belagerter König", 8, 0, 0, 0, true,
+                                    GridTacticsGame.ActionEconomy.SINGLE_ACTION, 'K'))),
+                    List.of(
+                            new GridTacticsGame.Position(5, 4),
+                            new GridTacticsGame.Position(6, 3),
+                            new GridTacticsGame.Position(6, 5),
+                            new GridTacticsGame.Position(7, 3),
+                            new GridTacticsGame.Position(7, 4),
+                            new GridTacticsGame.Position(7, 5)),
+                    TacticalGoal.FOCUS_FIRE_CAPTURE)
     );
 
     private final GridTacticsGame game = new GridTacticsGame();
@@ -175,6 +243,13 @@ public final class GridTacticsCampaign extends JFrame {
     private boolean solved;
     private boolean failed;
     private boolean attemptRecorded;
+    private boolean tacticalObjectiveMet;
+    private int blueActionCount;
+    private String pendingMoveAttackUnitId;
+    private boolean sameActivationMoveAttack;
+    private String firstFocusFireTargetId;
+    private String firstFocusFireAttackerId;
+    private boolean coordinatedFocusFire;
 
     public static List<Scenario> scenarios() {
         return SCENARIOS;
@@ -336,13 +411,21 @@ public final class GridTacticsCampaign extends JFrame {
         solved = false;
         failed = false;
         attemptRecorded = false;
+        tacticalObjectiveMet = false;
+        blueActionCount = 0;
+        pendingMoveAttackUnitId = null;
+        sameActivationMoveAttack = false;
+        firstFocusFireTargetId = null;
+        firstFocusFireAttackerId = null;
+        coordinatedFocusFire = false;
         campaignLabel.setText("Level " + (scenarioIndex + 1) + " / " + SCENARIOS.size()
                 + "   ·   " + scenario.focus());
         titleLabel.setText("<html><div style='width:270px'>" + escapeHtml(scenario.title()) + "</div></html>");
         descriptionLabel.setText(wrapHtml(scenario.description()));
         objectiveLabel.setText(wrapHtml("<b>Ziel:</b> " + scenario.objective()
-                + "<br><br><b>Regel:</b> Eine Entscheidung hat ein Zeitfenster von "
-                + scenario.decisionLimitSeconds() + " Sekunden. Danach darfst du weiterhin ziehen; es entfällt nur der Zeitbonus."));
+                + "<br><br><b>Taktik-Prinzip:</b> " + tacticalGoalDescription()
+                + "<br><br><b>Zeitfenster:</b> " + scenario.decisionLimitSeconds()
+                + " Sekunden pro Entscheidung. Danach darfst du ohne XP-Abzug weiterspielen."));
         statusLabel.setText("Taktik-Lupe: Die Startstellung wird analysiert …");
         traceLabel.setText("<html><b>KI-Protokoll</b><br>" + escapeHtml(lastAiTrace) + "</html>");
         refreshAll();
@@ -437,6 +520,7 @@ public final class GridTacticsCampaign extends JFrame {
 
         try {
             state = game.apply(state, action);
+            updateTacticalCounters(action);
         } catch (IllegalArgumentException exception) {
             statusLabel.setText("Zug wurde nicht übernommen: " + safeMessage(exception));
             beginDecisionClock();
@@ -445,7 +529,9 @@ public final class GridTacticsCampaign extends JFrame {
         }
 
         selectedUnitId = state.activeUnitId();
-        if (game.isTerminal(state)) {
+        if (nonTerminalObjectiveSatisfied(action)) {
+            finishTacticalObjective();
+        } else if (game.isTerminal(state)) {
             finishTerminal();
         } else if (state.currentPlayer() == 1) {
             selectedUnitId = null;
@@ -536,7 +622,8 @@ public final class GridTacticsCampaign extends JFrame {
             int xp = calculateXp();
             sessionXp += xp;
             recordAttempt(true, xp);
-            statusLabel.setText("Level gelöst! +" + xp + " XP. Keine Strafpunkte für Hinweise oder Umwege.");
+            statusLabel.setText("Level gelöst! +" + xp + " XP"
+                    + (tacticalObjectiveMet ? " · Taktikziel erfüllt." : " · Basis-Sieg, Taktikbonus offen."));
         } else if (winner == 1) {
             failed = true;
             recordAttempt(false, 0);
@@ -549,12 +636,114 @@ public final class GridTacticsCampaign extends JFrame {
         refreshAll();
     }
 
+    private String tacticalGoalDescription() {
+        return switch (scenario.tacticalGoal()) {
+            case KING_CAPTURE -> "Den roten König mit einem legalen Angriff ausschalten.";
+            case MOVE_AND_ATTACK_CAPTURE -> "Nach dem Bewegen muss dieselbe Unit noch in derselben Aktivierung angreifen.";
+            case FORK -> "Eine blaue Unit bedroht nach einer Bewegung mindestens zwei rote Units.";
+            case KING_ESCAPE -> "Der blaue König muss nach seinem Zug außerhalb aller roten Angriffe stehen.";
+            case FOCUS_FIRE_CAPTURE -> "Zwei verschiedene blaue Units treffen denselben roten König.";
+        };
+    }
+
+    private void updateTacticalCounters(GridTacticsGame.Action action) {
+        blueActionCount++;
+        if (action.type() == GridTacticsGame.ActionType.MOVE) {
+            pendingMoveAttackUnitId = state.currentPlayer() == 0
+                    && action.unitId().equals(state.activeUnitId()) ? action.unitId() : null;
+        } else if (action.type() == GridTacticsGame.ActionType.ATTACK) {
+            if (pendingMoveAttackUnitId != null
+                    && pendingMoveAttackUnitId.equals(action.unitId())) {
+                sameActivationMoveAttack = true;
+            }
+            pendingMoveAttackUnitId = null;
+
+            if (firstFocusFireTargetId == null) {
+                firstFocusFireTargetId = action.targetUnitId();
+                firstFocusFireAttackerId = action.unitId();
+            } else if (firstFocusFireTargetId.equals(action.targetUnitId())
+                    && !firstFocusFireAttackerId.equals(action.unitId())) {
+                coordinatedFocusFire = true;
+            } else if (!firstFocusFireTargetId.equals(action.targetUnitId())) {
+                firstFocusFireTargetId = action.targetUnitId();
+                firstFocusFireAttackerId = action.unitId();
+            }
+        } else {
+            pendingMoveAttackUnitId = null;
+        }
+    }
+
+    private boolean nonTerminalObjectiveSatisfied(GridTacticsGame.Action action) {
+        if (game.isTerminal(state)) return false;
+        return switch (scenario.tacticalGoal()) {
+            case FORK -> action.type() == GridTacticsGame.ActionType.MOVE
+                    && hasFork(game, state, action.unitId());
+            case KING_ESCAPE -> {
+                GridTacticsGame.Unit moved = action.type() == GridTacticsGame.ActionType.MOVE
+                        ? state.unit(action.unitId()) : null;
+                yield moved != null && moved.team() == 0 && moved.spec().king()
+                        && kingIsSafe(game, state, 0);
+            }
+            default -> false;
+        };
+    }
+
+    public static boolean hasFork(GridTacticsGame engine, GridTacticsGame.State position, String attackerId) {
+        GridTacticsGame.Unit attacker = position.unit(attackerId);
+        if (attacker == null || attacker.team() != 0) return false;
+        int threatened = 0;
+        for (GridTacticsGame.Unit target : position.units()) {
+            if (target.team() == 1 && engine.canAttack(position, attacker, target)) {
+                threatened++;
+            }
+        }
+        return threatened >= 2;
+    }
+
+    public static boolean kingIsSafe(GridTacticsGame engine, GridTacticsGame.State position, int team) {
+        GridTacticsGame.Unit king = position.units().stream()
+                .filter(unit -> unit.team() == team && unit.spec().king())
+                .findFirst().orElse(null);
+        if (king == null) return false;
+        for (GridTacticsGame.Unit enemy : position.units()) {
+            if (enemy.team() != team && engine.canAttack(position, enemy, king)) return false;
+        }
+        return true;
+    }
+
+    private boolean tacticalObjectiveSatisfied() {
+        if (scenario.tacticalGoal() == TacticalGoal.FORK || scenario.tacticalGoal() == TacticalGoal.KING_ESCAPE) {
+            return tacticalObjectiveMet;
+        }
+        if (!game.isTerminal(state) || game.winner(state) != 0) return false;
+        return switch (scenario.tacticalGoal()) {
+            case KING_CAPTURE -> true;
+            case MOVE_AND_ATTACK_CAPTURE -> sameActivationMoveAttack;
+            case FOCUS_FIRE_CAPTURE -> coordinatedFocusFire;
+            case FORK, KING_ESCAPE -> tacticalObjectiveMet;
+        };
+    }
+
+    private void finishTacticalObjective() {
+        decisionTimer.stop();
+        tacticalObjectiveMet = true;
+        solved = true;
+        int xp = calculateXp();
+        sessionXp += xp;
+        recordAttempt(true, xp);
+        statusLabel.setText("Taktikziel erfüllt! +" + xp + " XP · Keine Strafpunkte für Umwege oder Hinweise.");
+        refreshAll();
+    }
+
     private int calculateXp() {
-        boolean matched = referenceAction != null && firstHumanAction != null
-                && game.actionKey(referenceAction).equals(game.actionKey(firstHumanAction));
+        boolean objectiveMet = tacticalObjectiveSatisfied();
         long limitMs = scenario.decisionLimitSeconds() * 1_000L;
         int timeBonus = (int) Math.min(15L, Math.max(0L, (limitMs - slowestDecisionMs) / 3_000L));
-        return 100 + (matched ? 20 : 0) + timeBonus;
+        return 100 + (objectiveMet ? 20 : 0) + timeBonus;
+    }
+
+    private int bestOfLevelXp() {
+        return personalBests.values().stream().mapToInt(Integer::intValue).sum();
     }
 
     private void recordAttempt(boolean won, int xp) {
@@ -562,8 +751,10 @@ public final class GridTacticsCampaign extends JFrame {
         attemptRecorded = true;
         boolean matched = referenceAction != null && firstHumanAction != null
                 && game.actionKey(referenceAction).equals(game.actionKey(firstHumanAction));
+        tacticalObjectiveMet = won && tacticalObjectiveSatisfied();
         Attempt attempt = new Attempt(scenario.id(), scenario.title(), won, xp,
-                totalDecisionMs, slowestDecisionMs, matched, hintsUsed,
+                totalDecisionMs, slowestDecisionMs, matched, tacticalObjectiveMet,
+                blueActionCount, sameActivationMoveAttack, coordinatedFocusFire, hintsUsed,
                 decisionTimes, actionLog, lastAiTrace);
         attempts.add(attempt);
         if (won) {
@@ -579,12 +770,14 @@ public final class GridTacticsCampaign extends JFrame {
             Files.createDirectories(directory);
             if (!Files.exists(file)) {
                 Files.writeString(file,
-                        "timestamp,scenario_id,won,xp,total_decision_ms,slowest_decision_ms,hints,reference_match\n",
+                        "timestamp,scenario_id,won,xp,total_decision_ms,slowest_decision_ms,hints,reference_match,tactical_objective_met,blue_actions,same_activation_move_attack,coordinated_focus_fire\n",
                         StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW);
             }
             String row = Instant.now() + "," + attempt.scenarioId() + ",true," + attempt.xp()
                     + "," + attempt.totalDecisionMs() + "," + attempt.slowestDecisionMs()
-                    + "," + attempt.hintsUsed() + "," + attempt.matchedReference() + "\n";
+                    + "," + attempt.hintsUsed() + "," + attempt.matchedReference()
+                    + "," + attempt.tacticalObjectiveMet() + "," + attempt.blueActionCount()
+                    + "," + attempt.sameActivationMoveAttack() + "," + attempt.coordinatedFocusFire() + "\n";
             Files.writeString(file, row, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException exception) {
             statusLabel.setText("Level gelöst, aber der lokale Highscore konnte nicht gespeichert werden: "
@@ -593,7 +786,7 @@ public final class GridTacticsCampaign extends JFrame {
     }
 
     private Path scoreDirectory() {
-        return Path.of(System.getProperty("user.home"), ".matrixgame", "grid-tactics-campaign");
+        return Path.of(System.getProperty("user.home"), ".matrixgame", "grid-tactics-campaign-v0.2");
     }
 
     private void loadPersonalBests() {
@@ -652,7 +845,7 @@ public final class GridTacticsCampaign extends JFrame {
 
     private void refreshAll() {
         refreshBoard();
-        scoreLabel.setText("Session: " + sessionXp + " XP");
+        scoreLabel.setText("Session: " + sessionXp + " XP · Best-of-Level: " + bestOfLevelXp() + " XP");
         highScoreLabel.setText("Persönlicher Level-Bestwert: "
                 + personalBests.getOrDefault(scenario.id(), 0) + " XP");
         selectedLabel.setText(selectedDescription());
@@ -763,11 +956,13 @@ public final class GridTacticsCampaign extends JFrame {
     private String reportJson() {
         StringBuilder json = new StringBuilder();
         json.append("{\n");
-        json.append("  \"format\": \"Matrixgame Grid Tactics Campaign Result v0.1\",\n");
+        json.append("  \"format\": \"Matrixgame Grid Tactics Campaign Result v0.2\",\n");
         json.append("  \"sessionId\": \"").append(sessionId).append("\",\n");
         json.append("  \"createdAt\": \"").append(Instant.now()).append("\",\n");
         json.append("  \"sessionXp\": ").append(sessionXp).append(",\n");
+        json.append("  \"bestOfLevelXp\": ").append(bestOfLevelXp()).append(",\n");
         json.append("  \"currentLevel\": \"").append(jsonEscape(scenario.id())).append("\",\n");
+        json.append("  \"currentTacticalGoal\": \"").append(scenario.tacticalGoal()).append("\",\n");
         json.append("  \"attempts\": [\n");
         for (int i = 0; i < attempts.size(); i++) {
             Attempt a = attempts.get(i);
@@ -778,7 +973,11 @@ public final class GridTacticsCampaign extends JFrame {
             json.append("      \"xp\": ").append(a.xp()).append(",\n");
             json.append("      \"totalDecisionMs\": ").append(a.totalDecisionMs()).append(",\n");
             json.append("      \"slowestDecisionMs\": ").append(a.slowestDecisionMs()).append(",\n");
-            json.append("      \"matchedReference\": ").append(a.matchedReference()).append(",\n");
+            json.append("      \"referenceOpeningActionMatch\": ").append(a.matchedReference()).append(",\n");
+            json.append("      \"tacticalObjectiveMet\": ").append(a.tacticalObjectiveMet()).append(",\n");
+            json.append("      \"blueActionCount\": ").append(a.blueActionCount()).append(",\n");
+            json.append("      \"sameActivationMoveAttack\": ").append(a.sameActivationMoveAttack()).append(",\n");
+            json.append("      \"coordinatedFocusFire\": ").append(a.coordinatedFocusFire()).append(",\n");
             json.append("      \"hintsUsed\": ").append(a.hintsUsed()).append(",\n");
             json.append("      \"decisionTimesMs\": ").append(numberArray(a.decisionTimes())).append(",\n");
             json.append("      \"actionLog\": ").append(stringArray(a.actionLog())).append(",\n");
