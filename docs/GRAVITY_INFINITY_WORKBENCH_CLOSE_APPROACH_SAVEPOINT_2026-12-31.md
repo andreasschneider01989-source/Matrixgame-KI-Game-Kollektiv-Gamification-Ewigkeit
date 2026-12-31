@@ -158,7 +158,7 @@ When resumed:
 - CERN, [The Standard Model](https://home.cern/science/physics/standard-model/) — carrier particles and the Standard Model's scope; gravity remains outside.
 - CERN, [The Z boson](https://home.cern.ch/science/physics/z-boson/) — W/Z mediation and approximate weak-interaction range.
 - U.S. Department of Energy, [The Weak Force](https://www.energy.gov/science/doe-explainsthe-weak-force) — flavour change and beta-decay examples.
-- Particle Data Group, [Quantum Chromodynamics review](https://ccwww.kek.jp/pdg/2025/reviews/rpp2025-rev-qcd.pdf) — running strong coupling and asymptotic freedom. 2025 edition (review of QCD and asymptotic freedom).
+- Particle Data Group, [Quantum Chromodynamics review](https://pdg.lbl.gov/2026/reviews/rpp2026-rev-qcd.pdf) — running strong coupling and asymptotic freedom. 2026 Review of Particle Physics (latest edition available on 31 December 2026).
 
 ---
 
