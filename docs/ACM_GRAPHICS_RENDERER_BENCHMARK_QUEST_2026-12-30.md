@@ -700,3 +700,23 @@ This separation is important: an attribute-conservation law, a stochastic pair-f
 **Gate E — view and game:** once snapshots pass validation, add the read-only renderer adapter and quests. No graphics library, camera, scale selector, interpolator or image asset is allowed to change physical state or overwrite the user's legacy source.
 
 **Status:** research reconciliation added; no solver branch merged, no legacy source overwritten, no image asset created or changed, and no new solver introduced.
+
+
+### 11.10 Source provenance, authorship and asset safety (31 Dec 2026)
+
+The public source repository `AndreasSchneider89/meine-java-projekte` describes its contents as Java projects programmed by the repository owner for publication. Its README specifically documents `GravityMaterieSimulator16122021.zip`, `KreisGravitationSim16_12But.jar`, and the instruction to add the ACM Java library before running `MassekugelnReloaded4`.
+
+- Public repository README: https://github.com/AndreasSchneider89/meine-java-projekte/blob/main/README.md
+- Repository LICENSE: https://github.com/AndreasSchneider89/meine-java-projekte/blob/main/LICENSE
+
+The repository LICENSE contains CC0 1.0 Universal. CC0 is a broad rights waiver for works to which the affirmer has rights, but its own section 4(c) states that the affirmer does not clear rights belonging to third parties. Therefore the ACM library, any embedded third-party assets and other dependencies must be identified and licensed independently. Do not assume that a repository-level CC0 file automatically licenses a separately downloaded ACM JAR.
+
+**Authorship-preservation policy for this integration:**
+1. Keep the original `Massekugeln`, `KreispunktAlt`, `KreisPunkt), `MaterieStruktur` and ZIP/JAR artifacts read-only. Never silently rewrite the user's historical implementation.
+2. New corrected kernels, adapters, tests and documentation must live in clearly named new files/commits and identify the original source path, repository, version/commit/blob SHA when known, and the mathematical delta.
+3. Preserve the user's author/source note in derivative documentation even where CC0 may not legally require attribution; this is a project provenance choice requested by the author.
+4. Record any AI-assisted changes as contributions, not as a replacement author identity. Do not infer co-authorship or replace the original author's name.
+5. Keep screenshots, diagrams and other image assets separate from simulation data. No images were created, saved, replaced or deleted during this research pass. A wrong or unverified image must not be added as an authoritative scientific reference.
+6. Treat user-supplied Google Docs and local Visual Studio state as read-only unless access and intended write scope are explicit. In this turn the local browser tab list was available, but page-context retrieval failed; no Google Doc or local IDE was changed.
+
+This provenance section records the public repository's stated origin and license without assuming that every dependency in every archive has the same licensing status.
