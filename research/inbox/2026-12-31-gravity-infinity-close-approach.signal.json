@@ -70,7 +70,7 @@
       "claim": "Plummer softening replaces 1/r by 1/sqrt(r^2+epsilon^2) in the potential and gives a finite central free-fall speed.",
       "status": "INDEPENDENTLY_CORROBORATED",
       "evidence_refs": [
-        "https://academic.oup.com/mnras/article/512/4/5813/6533286"
+        "https://doi.org/10.1093/mnras/stad3935"
       ],
       "notes": "The exact preset uses this style of softened pair interaction."
     },
@@ -81,7 +81,7 @@
         "https://home.cern/science/physics/standard-model/",
         "https://home.cern.ch/science/physics/z-boson/",
         "https://www.energy.gov/science/doe-explainsthe-weak-force",
-        "https://pdg.lbl.gov/2020/reviews/rpp2020-rev-qcd.pdf"
+        "https://ccwww.kek.jp/pdg/2025/reviews/rpp2025-rev-qcd.pdf"
       ]
     }
   ],
