@@ -623,3 +623,80 @@ This tree-level mass assignment is different from the eight-child mass rule insi
 6. Render benchmark: compare identical precomputed leaf snapshots rendered as persistent ACM GObjects, as one batched Java2D pass, and (where appropriate) AWT BufferStrategy. Do not build the recursive tree or execute gravity on the UI event thread during renderer-only tests.
 
 **Updated source intake status (30 Dec 2026):** `KreisPunkt` — supplied and reviewed (§11.7); `MaterieStruktur` — supplied and reviewed (§11.8); exact ACM JAR/version/license — still outstanding. Source-level review is complete for the four supplied Java units, but no complete compile or ACM/Java2D/BufferStrategy comparison has been performed.
+
+
+### 11.9 Crosswalk to the existing Gravity Lab cores — mathematical reconciliation (31 Dec 2026)
+
+This section prevents the four legacy files from becoming a third gravity solver and reconciles them with the two current Gravity Lab development lines. It is an architecture and verification proposal only; it does not merge or alter either solver implementation.
+
+#### 11.9.1 Current Matrixgame solver candidates already exist
+
+| Existing line | Verified source / described capability | Current boundary |
+|---|---|---|
+| PR #255 — `de.matrixgame.physics.GravityLaboratory` | Explicit SI body fields (kg, m, m/s); direct ALL_PAIRS Newtonian reference; seeded RANDOM_SAMPLE distinct-pair experiment scaled by (P/K); fixed-step velocity-Verlet; mass, linear/angular momentum and energy diagnostics; optional contact merger with mass, centre-of-mass velocity and angular-momentum/spin bookkeeping. | Mutable body state; no softening in the shown pair kernel (exact coincidence is skipped); sampled mode has stochastic force/trajectory error and only tests contacts among sampled pairs. |
+| PR #256 — Precision Lab | `SimulationTime`, `SplitVector3D`, step-doubling controller, Hermite dense-output interpolation. | Stacked on #255. Its adaptive controller is an alternative implementation to compare against #266, not an additional default integrator. Split precision should be justified by scale-specific tests, not assumed to be universally more accurate. |
+| PR #260 — `de.matrixgame.gravity.GravityEngine` | Immutable `GravityState` / `MassPoint` model; direct pairwise equal-and-opposite forces; explicit optional Plummer-style softening and matching potential; fixed-step velocity-Verlet; conservation diagnostics; advisory timestep; versioned read-only WorldSnapshot JSON; existing Infinity Canvas projection. | Generic coherent units must be stated by configuration/manifest; direct sum is (O(N^2)); no real ephemeris validation in the synthetic prototype. Stacked on #85. |
+| PR #261 — Kepler reference | Analytic elliptic two-body solution with safeguarded Kepler-equation solver, barycentric initial states and convergence tests; selectable Canvas snapshot. | Analytic Newtonian two-body model, not an empirical ephemeris and not a general N-body closed-form solution. Stacked on #260. |
+| PR #266 — adaptive GravityEngine | Optional step-doubling: one step (h) versus two steps (h/2), scaled error acceptance, retries, accepted/rejected counters and a cost/accuracy experiment. | Stacked on #261. Variable stepping can reduce the long-term symplectic advantages of fixed-step Verlet; it remains an optional comparator. |
+
+**Branch dependencies are binding:** #255 → #256; separately #85 → #260 → #261 → #266. Issue #269 requires the API, unit, collision, snapshot, diagnostics and test contracts to be compared before choosing one authoritative engine. Do not merge either stack out of order, and do not create a third solver under this audit.
+
+**Provisional integration anchor:** #260 is the strongest application-integration candidate because it already has immutable model state, explicit softening semantics, a snapshot contract and a read-only Canvas path, with #261 as the analytic two-body reference and #266 as an optional adaptive experiment. This is not a merge decision. #255 contains valuable SI-first and stochastic-sampling/contact-merger features; compare and port only capabilities that are missing and testable. In particular:
+- Keep direct ALL_PAIRS as the force/trajectory reference.
+- Keep RANDOM_SAMPLE as a distinct stochastic estimator experiment; unbiased expected instantaneous force does not mean an exact sampled trajectory.
+- Keep collision/merger rules separate from conservative point-mass orbital integration, and report dissipated energy / spin / momentum explicitly.
+- Compare #256's precision/time utilities and step-doubling work with #266 before retaining one common implementation.
+- Keep Hermite interpolation in the observation/render layer; it must not create new force evaluations or be presented as additional physical integration accuracy.
+
+#### 11.9.2 Legacy source-to-engine mapping
+
+| Legacy source / method | Mathematical classification | Safe integration destination |
+|---|---|---|
+| `Massekugeln.getKreisGrav()` | Random conservative redistribution of attributes 1–15 based on a threshold distance; pair attribute totals are conserved in exact arithmetic. Not force integration. | A separate `EntropyExchangeExperiment` with per-attribute ledger, finite-state checks, seeded RNG and its own UI label. |
+| `Massekugeln.getKreisGrav2()` | Same style of stochastic redistribution, but distance uses attributes 1–3 and has no zero-distance guard/clamp. | Historical comparison fixture only, after NaN/overflow guards; never the Newton reference. |
+| `KreispunktAlt.kpbesch()` | XY-only squared distance scales an XYZ vector. The z-only interaction is missing and sequential pair stepping is order-dependent. | Regression test demonstrating the legacy defect. |
+| `KreisPunkt.kpbesch()` | Active `grav()` path still uses XY-only distance and random per-call movement. | Preserve source; use as an explicitly named historical baseline. |
+| `KreisPunkt.kpbeschNorm()` | Correct 3D vector shape (Delta\mathbf r\,m/r^3), i.e. inverse-square acceleration magnitude for (G=1) in the source's implicit units. It is not the active `grav()` path and lacks explicit (G), units, softening, fixed (dt) and symmetric accumulate-then-integrate. | A force-kernel regression candidate. Compare it to #260 `GravityEngine.accelerations()` with (epsilon=0), (G=1), identical two-body states and explicit tolerances. |
+| `KreisPunkt.move()` | Fresh random factor (r\in[0,1)) per movement; stochastic step length, not fixed `dt`. | Keep only in a stochastic historical experiment; use fixed-step integration for the Newton reference. |
+| `KreisPunkt.kpbeschR()` | Velocity-difference coupling, not position-directed gravity; its reciprocal velocity adjustment is not generally mass-weighted impulse conservation. | Separate phenomenological coupling experiment, with a precisely named conserved quantity or no conservation claim. |
+| `KreisPunkt.kpbesch2()` / `pendeln()` | One-sided repulsive XY response / outward-from-pivot acceleration. | Separate force-law experiments; not part of the Newtonian engine. |
+| `KreisPunkt.konstUnterStrukt()` | Eight-child visual/fractal generator with expected child mass (29M/64); child position is not a centre-of-mass construction. | `FractalFragmentationHypothesis` or graphics preset until mass, momentum, energy, radius and density rules are defined. |
+| `MaterieStruktur` | Random binary branching whose spatial bounds are not correctly split; not a valid complete octree and not Barnes–Hut. | Preserve as a `RandomBinaryHierarchy` fixture. Build a separate correct spatial tree only after explicit tree tests. |
+| `MatStrukGrav()` | Sibling leaf-pair update only; no long-range aggregation or interaction across subtrees. | Local-edge interaction benchmark, not a long-range N-body force approximation. |
+
+This separation is important: an attribute-conservation law, a stochastic pair-force estimator, Newtonian pair forces, a velocity-coupling model and a random branching process are different mathematical objects. A shared UI must not imply that they share a physical interpretation.
+
+#### 11.9.3 Tests required before a legacy kernel can become an engine component
+
+1. **Two-body vector law:** force points along the full 3D displacement; test x-only, y-only, z-only and arbitrary 3D separations.
+2. **Inverse-square scaling:** double separation; acceleration magnitude for a fixed source mass must fall by a factor of four.
+3. **Mass scaling:** double source mass; acceleration doubles. The accelerated body's own mass cancels from its Newtonian acceleration.
+4. **Action–reaction:** calculate each pair once from the same old positions; impulses are equal and opposite. Test total momentum and angular momentum.
+5. **Integrator convergence:** compare (h), (h/2), and (h/4) against the analytic Kepler reference over the same physical time interval; report position, velocity, energy and angular-momentum residuals.
+6. **Finite-state / singularity gates:** reject or explicitly soften coincident point masses; verify every position, velocity, acceleration, energy and snapshot field is finite.
+7. **Random-sampling statistics:** for fixed positions, compare sample mean, variance and bias against ALL_PAIRS over many seeded trials; separately report trajectory divergence across time. Do not mix this with the legacy attribute-exchange experiment.
+8. **Tree invariants:** for a binary tree, test its binary structure. For an octree, require exactly eight child cells per subdivided cell, correct midpoint boundaries, no unintended overlaps/gaps, parent containment, unique body assignment and mass/centre-of-mass aggregation.
+9. **Fractal mass ledger:** record parent and child sums in every realization; expected conservation is not exact per-run conservation.
+10. **Renderer independence:** for the same immutable `WorldSnapshot`, ACM, Java2D and BufferStrategy must return the same state hash because rendering cannot mutate physics.
+
+#### 11.9.4 Academic / primary references to use as acceptance standards
+
+- Newtonian pair force and vector direction: [OpenStax University Physics, §13.1 — Newton's Law of Universal Gravitation](https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation). Use (mathbf F_{ij}=Gm_im_j(mathbf r_j-mathbf r_i)/|mathbf r_j-mathbf r_i|^3), with an equal-and-opposite reaction force.
+- Current recommended constant: [NIST CODATA 2022](https://www.nist.gov/publications/codata-recommended-values-fundamental-physical-constants-2022) gives (G=6.67430(15)\times10^{-11}\;\mathrm{m^3\,kg^{-1}\,s^{-2}}). A newer independent BIPM-torsion-balance redetermination was published by NIST on 16 April 2026, but it is a measurement result, not a new CODATA recommended constant: [NIST 2026 redetermination](https://www.nist.gov/publications/redetermination-gravitational-constant-bipm-torsion-balance-nist). CODATA states that the 2026 adjustment results are planned for early 2027: [CODATA Task Group](https://codata.org/initiatives/data-science-and-stewardship/fundamental-physical-constants/). Therefore do not silently replace the CODATA value with one single new measurement; store the constant version and uncertainty in the run manifest and re-check the official adjustment when released.
+- Velocity-Verlet: [HALMD Velocity-Verlet algorithm documentation](https://halmd.org/modules/mdsim/integrators/verlet.html) gives the kick-drift-kick form and identifies the method as symplectic for Hamiltonian dynamics. The fixed-step conservative reference should be validated by convergence and long-term diagnostics, not by requiring exact floating-point energy at every instant.
+- Barnes–Hut: [Barnes & Hut, Nature 324, 446–449 (1986)](https://doi.org/10.1038/324446a0) describes recursive subdivision of cubic spatial cells into eight subcells and an (O(N\log N)) hierarchical force-calculation algorithm. A binary hierarchy with randomly selected sibling pairs is not this algorithm.
+- JPL Horizons: [manual](https://ssd.jpl.nasa.gov/horizons/manual.html) and [API](https://ssd-api.jpl.nasa.gov/doc/horizons.html) specify state-vector outputs and configurable centre, reference frame, time scale, units and corrections. Keep those data provenance fields with every imported ephemeris; do not infer physical validation from a synthetic Kepler fixture.
+
+#### 11.9.5 Integration order proposed
+
+**Gate A — reconcile, do not merge yet:** compare the two solver stacks side-by-side with identical analytic two-body, eccentric Kepler, z-only separation, close-encounter and deterministic replay fixtures. Record force and potential formulas, units, softening, time step, state mutability, collision rules, diagnostics, snapshots and CI evidence.
+
+**Gate B — choose one authoritative core:** prefer the #260/#261 path as provisional application anchor if its current parent #85 dependency remains the intended Infinite Explorer base; port verified SI / collision / random-sampling features from #255 only if they fill an accepted gap. Respect the stacked merge order and retain one adaptive-step controller.
+
+**Gate C — bridge legacy models:** add adapters that export historical states into the canonical `MassPoint/GravityState` representation. Preserve original classes unchanged and attach source commit/blob identity to each adapter. Legacy `kpbeschNorm()` may be a differential test; do not call the legacy `grav()` as the validated reference.
+
+**Gate D — model branches:** keep Entropy Exchange, Fractal Fragmentation, Random Binary Hierarchy, Barnes–Hut and exact ALL_PAIRS as separate versioned experiments with separate labels, metrics and acceptance tests.
+
+**Gate E — view and game:** once snapshots pass validation, add the read-only renderer adapter and quests. No graphics library, camera, scale selector, interpolator or image asset is allowed to change physical state or overwrite the user's legacy source.
+
+**Status:** research reconciliation added; no solver branch merged, no legacy source overwritten, no image asset created or changed, and no new solver introduced.
