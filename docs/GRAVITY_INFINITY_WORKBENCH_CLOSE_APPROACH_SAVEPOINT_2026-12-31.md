@@ -154,11 +154,11 @@ When resumed:
 ## 9. References
 
 - OpenStax, [Newton's Law of Universal Gravitation](https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation) — inverse-square point-mass force and its geometrical basis.
-- Oxford Academic, [Plummer softening appendix and free-fall velocity](https://academic.oup.com/mnras/article/512/4/5813/6533286) — softened potential / acceleration / free-fall formula.
+- Oxford Academic, [Plummer softening appendix and free-fall velocity](https://doi.org/10.1093/mnras/stad3935) — softened potential / acceleration / free-fall formula.
 - CERN, [The Standard Model](https://home.cern/science/physics/standard-model/) — carrier particles and the Standard Model's scope; gravity remains outside.
 - CERN, [The Z boson](https://home.cern.ch/science/physics/z-boson/) — W/Z mediation and approximate weak-interaction range.
 - U.S. Department of Energy, [The Weak Force](https://www.energy.gov/science/doe-explainsthe-weak-force) — flavour change and beta-decay examples.
-- Particle Data Group, [Quantum Chromodynamics review](https://pdg.lbl.gov/2020/reviews/rpp2020-rev-qcd.pdf) — running strong coupling and asymptotic freedom. Use a newer PDG edition when updating numerical QCD parameters.
+- Particle Data Group, [Quantum Chromodynamics review](https://ccwww.kek.jp/pdg/2025/reviews/rpp2025-rev-qcd.pdf) — running strong coupling and asymptotic freedom. 2025 edition (review of QCD and asymptotic freedom).
 
 ---
 
