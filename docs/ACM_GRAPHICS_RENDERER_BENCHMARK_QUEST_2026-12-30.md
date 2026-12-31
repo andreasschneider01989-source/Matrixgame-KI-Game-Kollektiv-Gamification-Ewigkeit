@@ -720,3 +720,25 @@ The repository LICENSE contains CC0 1.0 Universal. CC0 is a broad rights waiver 
 6. Treat user-supplied Google Docs and local Visual Studio state as read-only unless access and intended write scope are explicit. In this turn the local browser tab list was available, but page-context retrieval failed; no Google Doc or local IDE was changed.
 
 This provenance section records the public repository's stated origin and license without assuming that every dependency in every archive has the same licensing status.
+
+
+### 11.11 Quest ledger — Gravity Source Archaeology / Core Architect (31 Dec 2026)
+
+**Milestone completed — research-only, no engine merge**
+- Recovered and classified four historical source units: `Massekugeln`, `KreispunktAlt`, `KreisPunkt), and `MaterieStruktur`.
+- Distinguished attribute redistribution, experimental force kernels, random movement, sibling-pair tree interaction and recursive binary branching.
+- Compared the historical code with both existing Gravity Lab solver stacks (#255/#256 and #260/#261/#266).
+- Added primary mathematical references and an author / dependency / asset-provenance policy.
+- Preserved all original sources and kept the renderer benchmark separate from physical correctness.
+
+**Quest-local reward:** +600 XP (200 source archaeology + 200 mathematical classification + 200 architecture/evidence reconciliation). This reward is local to this research quest and is **not** an update to the user's global Matrixgame XP or level total until that ledger is reconciled.
+
+**Unlocked sublevel title:** **Gravitations-Architekt I — Quellen und Modelle sicher unterscheiden.**
+
+**Next quests — all optional, no penalty for pause or failed experiments**
+1. **Q-GRAV-001 — Force Oracle:** build the paired differential test for legacy `kpbeschNorm()` versus the canonical GravityEngine. Pass x/y/z-only directions, arbitrary 3D vectors, inverse-square scaling, source-mass scaling, action–reaction and finite-state tests.
+2. **Q-TREE-002 — Octree Surgeon:** implement a test-only correct spatial partition with eight children per subdivided 3D cell; prove midpoint, parent containment, no overlap/gap, unique leaf assignment and mass/centre-of-mass aggregation. Barnes–Hut's opening criterion and force residuals are a separate second gate.
+3. **Q-ENT-003 — Entropy Exchange:** keep the historical conservative attribute exchange as a separate seeded experiment; add exact sum ledgers and a clearly specified entropy statistic before connecting it to the Gitterentropie idea.
+4. **Q-RENDER-004 — Renderer Forge:** feed identical immutable snapshots to ACM GCanvas, Swing/Java2D and AWT BufferStrategy; record frame-time percentiles separately from simulation TPS and physics throughput. ACM JAR/version/license intake is still a prerequisite for R1.
+
+**Global level:** unchanged / not recomputed in this document. The next level threshold must be read from the canonical XP ledger rather than guessed from this quest-local reward.
