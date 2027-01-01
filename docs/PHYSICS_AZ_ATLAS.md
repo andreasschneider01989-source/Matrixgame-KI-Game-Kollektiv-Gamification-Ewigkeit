@@ -5,7 +5,6 @@
 **Source context:** A physics A–Z transcript shared in the Matrixgame discussion. This is a navigation aid, not a complete or canonical classification of physics.
 
 ## 1. Purpose
-
 The A–Z list makes it easier to discover concepts and create cross-links between mathematics, experiments, physical models, simulations, and learning quests.
 
 Alphabetical order is useful for browsing, but it is not a scientific hierarchy. The graph should also connect concepts by prerequisite, law, scale, mathematical method, experimental technique, and application.
@@ -94,13 +93,11 @@ Connect spacetime, Lorentz transformations, mass–energy equivalence, gravity, 
 ## 5. Knowledge graph structure
 
 Suggested node types:
-
 - CONCEPT — a term or physical idea.
 - LAW — a law with scope, assumptions, and limitations.
 - EQUATION — a mathematical expression with variables and units.
 - EXPERIMENT — an observation or measurement method.
 - MODEL — a representation with explicit assumptions.
-- SIMULATION — an executable or reproducible model configuration.
 - OPEN_QUESTION — an unresolved research question.
 - LEARNING_QUEST — a practice task with acceptance criteria.
 
@@ -133,10 +130,18 @@ Suggested foundations:
 
 ## Further research connection — atomic interaction and shell exchange
 
-The atlas also links to an exploratory Matrixgame research module on the proton–electron mass ratio, closed-shell analogies, Coulomb interaction, quantum exchange, and a 2D core–satellite simulation:
+The atlas also links to an exploratory Matrixgame research module on the proton–electron mass ratio, sixfold scaling, closed-shell analogies, Coulomb interaction, quantum exchange, and a 2D core–satellite simulation:
 
 - [Proton–electron mass ratio and 2D shell-exchange research](RESEARCH_PROTON_ELECTRON_RATIO_AND_2D_SHELL_EXCHANGE.md)
 
 The arithmetic 8–27–51 pattern is recorded as a checked integer identity; its physical interpretation remains OPEN. The satellite-exchange mechanism is a HYPOTHESIS / MODEL, not established chemistry.
 
-**Next step:** turn the density pathway into the first tested learning node, then add other concepts only as their sources, units, equations, and acceptance criteria are checked.
+## Further research connection — Newton, gravity, geometry and wave media
+
+For the distinction between Newton's three motion laws and the separate universal-gravity force law, the assumptions behind inverse-square scaling, Earth-drop mechanics, sound versus electromagnetic propagation, plasma dispersion, historical ether models, and the Hafele–Keating clock experiment, see:
+
+- [Matrixgame Physics Foundations — Newton, Gravitation, Geometry, Waves and Medium Analogies](MATRIXGAME_PHYSICS_FOUNDATIONS_NEWTON_GRAVITY_GEOMETRY_WAVES_2026-12-30.md)
+
+This note adds didactic quests and research gates while reusing issues #269 and #272. The phrases "molecular ether" and "electron ether" are classified as ANALOGY_ONLY / OPEN unless a distinct, testable physical model is specified.
+
+**Next step:** turn the density pathway and the new Newton/gravity foundation quests into tested learning nodes, then add other concepts only as their sources, units, equations, assumptions, and acceptance criteria are checked.
