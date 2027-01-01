@@ -1,0 +1,32 @@
+name: Grid Physics Core
+
+on:
+  pull_request:
+    paths:
+      - 'modules/grid-physics-core/**'
+      - '.github/workflows/grid-physics-core.yml'
+  push:
+    paths:
+      - 'modules/grid-physics-core/**'
+      - '.github/workflows/grid-physics-core.yml'
+
+jobs:
+  java17:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: modules/grid-physics-core
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile with warnings as errors
+        working-directory: modules/grid-physics-core
+        run: |
+          mkdir -p out
+          javac --release 17 -Xlint:all -Werror -d out $(find src tests -name '*.java')
+      - name: Run deterministic self-tests
+        working-directory: modules/grid-physics-core
+        run: java -cp out matrixgame.gridphysics.GridPhysicsSelfTest
