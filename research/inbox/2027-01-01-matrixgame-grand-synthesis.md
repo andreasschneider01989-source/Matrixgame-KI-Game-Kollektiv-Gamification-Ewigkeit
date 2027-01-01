@@ -123,6 +123,7 @@ The following statuses were checked against GitHub and the current monday boards
 - PR #364: Matrixgame CI run #53097488381 completed successfully; browser gravity tests and Java tests both passed.
 - PR #365: Python application workflow run #53099042437 completed successfully. The PR's separate Node adapter check is described as a local test; do not confuse it with that Python workflow.
 - PR #360: Python application workflow run #53082640189 completed successfully.
+- This synthesis PR #366: Python application workflow run #53129901111 completed successfully; pytest reported 51 passed versus 45 in the preceding 31 Dec run, confirming the six new ResearchSignal tests were collected.
 - These PRs remain open drafts. No merge to `main` is implied by passing CI.
 
 ## 4. monday.com project state — operational view
