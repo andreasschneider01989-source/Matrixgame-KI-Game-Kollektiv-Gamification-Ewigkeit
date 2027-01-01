@@ -41,6 +41,8 @@ All are open drafts or open PRs at the time of this snapshot. Verify current sta
 
 ## Verified CI snapshot
 
+- This safe-point PR #366: Python application run #53129901111 passed; pytest reports **51 passed**. The previous 31 Dec baseline run had 45 passed, so the six new checks were included.
+
 - PR #361 Python workflow #53095029676: success.
 - PR #364 Matrixgame CI #53097488381: success (browser gravity tests and Java tests).
 - PR #365 Python workflow #53099042437: success.
