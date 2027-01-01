@@ -11,6 +11,12 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Laufende Entwicklung und Kontinuität
 
+- [Matrixgame Regenerative Safe Point — 1 January 2027](savepoints/MATRIXGAME_REGENERATIVE_SAFEPOINT_2027-01-01.md) — dated recovery handoff for current game branches, CI evidence, integration priorities and browser/tooling safety.
+- [Matrixgame Integration Map — 1 January 2027](architecture/MATRIXGAME_INTEGRATION_MAP_2027-01-01.md) — shared contracts, domain-engine boundaries, adapters and evidence rules.
+- [Research → Quest → Agent Governance v0.1](automation/RESEARCH_TO_QUEST_AND_AGENT_GOVERNANCE_V0_1.md) — draft-only research intake, WorkPackets, agent roles, CI security and human approval.
+- [Matrixgame Grand Synthesis — Browser, Games, Models and Regenerative Development](../research/inbox/2027-01-01-matrixgame-grand-synthesis.md) — curated browser/project snapshot and P0–P4 roadmap.
+- [Browser ResearchSignals — 1 January 2027](../research/inbox/2027-01-01-browser-project-signals.jsonl) — machine-readable source records with access/transcript status and existing-project routing.
+
 - [Development Orchestration & Continuity](DEVELOPMENT_ORCHESTRATION_AND_CONTINUITY.md) — lebender Arbeitsplan für menschliche und KI-Entwicklungssitzungen: Lesereihenfolge, Prioritäten, PR-Abhängigkeiten, Definition of Done und Fortschrittsprotokoll.
 
 ## Architektur und Zusammenarbeit
