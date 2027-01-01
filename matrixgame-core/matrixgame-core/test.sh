@@ -6,3 +6,4 @@ java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.SelfCheck
 java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.planning.ProjectPlannerSelfCheck
 java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.planning.GentleRoutineSelfCheck
 java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.physics.GravityLawSelfCheck
+java -Xms16m -Xmx128m -XX:+UseSerialGC -ea -cp out matrixgame.knowledge.KnowledgeForgeSelfCheck

@@ -16,6 +16,7 @@
 - [ ] Produktionsloop mit Basis-, Kandidaten- und Stressszenario über feste Seeds vergleichen
 
 ## Phase 3 – Wissensschicht
+- [x] Minimaler KnowledgeForge-Prototyp mit stabilen IDs, PAL-/Tagindizes, deterministischer Reihenfolge und Selbsttests (noch ohne Persistenz)
 - [ ] Matrixgraph: `KnowledgeObject` mit Relationen `CAUSES`, `SUPPORTS`, `CONTRADICTS` und PAL-Status
 - [ ] Ergebnisse (`Result`) automatisch als KnowledgeObjects ablegen
 - [ ] Lumini-Tokens als Vokabular für `Message`
