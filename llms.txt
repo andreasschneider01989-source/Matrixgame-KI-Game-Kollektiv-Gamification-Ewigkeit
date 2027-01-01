@@ -26,3 +26,14 @@ This repository is a changing collection of prototypes, proposals, research note
 ## Handling
 
 Distinguish implementation, tests, proposals, observations, hypotheses, metaphors, and fiction. Do not present game scores or speculative claims as validated findings. Do not repeat personal/contact/payment or sensitive health details from historical files. Keep sharing voluntary; verify scientific and medical claims against reliable sources.
+
+
+## Matrixgame safe point — 1 January 2027
+
+- [Regenerative Safe Point](docs/savepoints/MATRIXGAME_REGENERATIVE_SAFEPOINT_2027-01-01.md): current game branches, CI evidence, preservation rules and next integration task.
+- [Integration Map](docs/architecture/MATRIXGAME_INTEGRATION_MAP_2027-01-01.md): one authoritative state per run, shared contracts and domain adapters.
+- [Research → Quest → Agent Governance](docs/automation/RESEARCH_TO_QUEST_AND_AGENT_GOVERNANCE_V0_1.md): bounded WorkPackets, specialist agents, privacy, CI and human approval.
+- [Grand Synthesis](research/inbox/2027-01-01-matrixgame-grand-synthesis.md): curated browser/project synthesis and prioritized roadmap.
+- [ResearchSignals JSONL](research/inbox/2027-01-01-browser-project-signals.jsonl): source metadata, evidence status and routing.
+
+These are dated, curated handoff documents. Draft PRs remain unmerged; verify live repository state before continuing.
