@@ -49,12 +49,7 @@ Ether levels, collective-consciousness scenarios and faster-than-light travel ma
 ## Relationship to existing Matrixgame work
 This is additive and does not replace Infinity Canvas 0.4.9, `gravity/GravityEngine.java`, Gravity Infinity Workbench, the LUMINI scalar formula compiler or Matrix Core. Existing unmerged work PR #207 (grid/collision/combat) and PR #205 (immutable scene snapshot), plus issue #208 (legacy Unit bridge), are relevant integration predecessors.
 
-## Next steps
-1. Add versioned WorldSnapshot JSON import/export and stable IDs.
-2. Add explicit game-unit↔SI scale profile and a read-only adapter for legacy Java Units.
-3. Add quadtree/octree broad phase, adaptive-step and timestep convergence studies, and continuous collision detection.
-4. Add reusable scenario editor, Tower Defense, labyrinth and space-combat modes, replay and strategy benchmark arena.
-5. Add WebGL instancing, worker simulation and level-of-detail for larger populations.
-6. Connect LUMINI formulas, claims, experiments, forecasts and research quests.
+## Implementation roadmap
+See [ROADMAP.md](ROADMAP.md) for the staged M0–M8 delivery plan, architecture invariants, acceptance tests, existing issue map and risk register. Work is deliberately sequenced: first preserve a runnable slice, then unify snapshots, bridge physics, ship one playable arena, improve Canvas UX, add editing, measure scaling, connect research, and only then expand collective campaigns.
 
-Status: runnable prototype + deterministic tests. It is not yet a live Java-to-Canvas adapter or empirically validated physical model.
+Status: runnable prototype + deterministic local tests. It is not yet a live Java-to-Canvas adapter or empirically validated physical model.
