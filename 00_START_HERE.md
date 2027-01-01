@@ -16,6 +16,8 @@ This repository is an evolving collection of Matrixgame / Collective AI Game con
 
 ## Selected concrete artifacts
 
+- [Gravity & Decision Workbench (Web)](gravity/web-workbench/README.md): browser-based N-body inspector with model snapshots and cross-runtime tests.
+- [Java Gravity Snapshot CLI](gravity/GravitySnapshotCli.java): JSON exporter for the production Java gravity engine.
 - [`MatrixgameBoulderDash.java`](MatrixgameBoulderDash.java): standalone Java Swing grid-game prototype.
 - [`modellierung_des_kollektiven_bewusstseins.py`](modellierung_des_kollektiven_bewusstseins.py): Python model derived from a notebook; its assumptions are not automatically empirically validated.
 
