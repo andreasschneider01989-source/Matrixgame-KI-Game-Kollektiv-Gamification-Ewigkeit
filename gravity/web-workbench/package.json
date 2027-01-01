@@ -1,0 +1,13 @@
+{
+  "name": "matrixgame-gravity-web-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser visualization and independent reference engine for Matrixgame GravityEngine.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
