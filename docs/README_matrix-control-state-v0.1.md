@@ -17,4 +17,4 @@ Run the test with Node.js 18 or newer:
 node tests/test_matrix_control_state_v0.1.cjs
 ```
 
-The standalone offline HTML companion is provided separately as a compressed repository asset; it mirrors this adapter inline so it can be opened locally without a build step.
+The standalone offline HTML companion is distributed as a separate review/build artifact. This repository PR tracks the reusable adapter and its Node test; the HTML mirrors the adapter inline so it can be opened locally without a build step.
