@@ -63,16 +63,24 @@ export function accelerations(bodies, config) {
       const r2 = dx * dx + dy * dy + dz * dz + eps2;
       if (r2 === 0) throw new RangeError("coincident point masses require positive softening: " + a.id + " / " + b.id);
       const invR3 = 1 / (r2 * Math.sqrt(r2));
-      const scale = config.G * a.mass * b.mass * invR3;
-      force[i].x += dx * scale; force[i].y += dy * scale; force[i].z += dz * scale;
-      force[j].x -= dx * scale; force[j].y -= dy * scale; force[j].z -= dz * scale;
+      const pairScale = config.G * invR3;
+      const massProduct = a.mass * b.mass;
+      force[i].x += dx * pairScale * massProduct;
+      force[i].y += dy * pairScale * massProduct;
+      force[i].z += dz * pairScale * massProduct;
+      force[j].x -= dx * pairScale * massProduct;
+      force[j].y -= dy * pairScale * massProduct;
+      force[j].z -= dz * pairScale * massProduct;
     }
   }
-  return force.map((f, index) => ({
-    x: f.x / bodies[index].mass,
-    y: f.y / bodies[index].mass,
-    z: f.z / bodies[index].mass
-  }));
+  return force.map((f, index) => {
+    const inverseMass = 1 / bodies[index].mass;
+    return {
+      x: f.x * inverseMass,
+      y: f.y * inverseMass,
+      z: f.z * inverseMass
+    };
+  });
 }
 
 export function step(state, config, dt = config.dt) {
@@ -97,9 +105,9 @@ export function step(state, config, dt = config.dt) {
   const advanced = drifted.map((body, index) => ({
     ...body,
     velocity: {
-      x: state.bodies[index].velocity.x + 0.5 * (oldA[index].x + newA[index].x) * dt,
-      y: state.bodies[index].velocity.y + 0.5 * (oldA[index].y + newA[index].y) * dt,
-      z: state.bodies[index].velocity.z + 0.5 * (oldA[index].z + newA[index].z) * dt
+      x: state.bodies[index].velocity.x + (oldA[index].x + newA[index].x) * (0.5 * dt),
+      y: state.bodies[index].velocity.y + (oldA[index].y + newA[index].y) * (0.5 * dt),
+      z: state.bodies[index].velocity.z + (oldA[index].z + newA[index].z) * (0.5 * dt)
     }
   }));
   return { time: nextTime, bodies: advanced };
