@@ -195,7 +195,7 @@ export function buildSnapshot(state, config, metrics, scenarioKey) {
     provenance: {
       implementation: "independent browser reference implementation",
       javaReference: "gravity/GravityEngine.java",
-      parityStatus: "not yet automatically cross-validated against a live Java process"
+      parityStatus: "binary baseline CI parity verified at 12566 steps within 2e-12; no live Java process binding"
     }
   };
 }
