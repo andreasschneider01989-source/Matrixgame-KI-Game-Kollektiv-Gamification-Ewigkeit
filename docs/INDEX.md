@@ -48,6 +48,8 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 ## Forschung und konkrete Artefakte
 
+- [Quantum Computing Foundations and Matrixgame Integration (2026-12-30)](QUANTUM_COMPUTING_FOUNDATIONS_AND_MATRIXGAME_INTEGRATION_2026-12-30.md) — kuratierte Quanten-Grundlagen, Willow/Helios/Nighthawk-Stand, Moore’s-Law-Abgrenzung, Instagram-Provenienz und Qubit-Forge-Quest mit wissenschaftlichen Grenzen.
+
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Life to Biosphere: Evolution and Regenerative Agriculture](LIFE_TO_BIOSPHERE_EVOLUTION_AND_REGENERATIVE_AGRICULTURE_2026-12-19.md) — evidenzbewusste Quest-Spezifikation von präbiotischer Chemie über Ökosysteme und Landwirtschaft bis zu Astrobiologie und geschlossenen Lebenserhaltungssystemen; Status BACKLOG, keine neue Engine.
