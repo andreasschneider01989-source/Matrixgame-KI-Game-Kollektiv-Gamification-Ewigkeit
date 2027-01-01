@@ -204,7 +204,7 @@
       </section>
 
       <section class="card stage">
-        <div class="stage-head"><strong>SIMULATION SPACE · X/Y PROJECTION</strong><span>Scroll / Zoom unten · Klick auf Körper zum Inspizieren</span></div>
+        <div class="stage-head"><strong>SIMULATION SPACE · X/Y PROJECTION</strong><span>Zoom unten · Klick auf Körper zum Inspizieren</span></div>
         <div class="canvas-wrap">
           <canvas id="universe" aria-label="Interaktive zweidimensionale Projektion der Massepunkte"></canvas>
           <div class="canvas-overlay"><strong>LIVE STATE</strong><span id="overlay-time">t = 0.000000</span><span id="overlay-bodies">2 bodies</span></div>
@@ -254,7 +254,7 @@
           <div id="event-log" class="event-log"><div class="event"><time>READY</time><span>Workbench initialisiert. Wähle ein Szenario oder starte die Baseline.</span></div></div>
         </div>
       </section>
-      <p class="bottom-note"><strong>Wissenschaftliche Einordnung:</strong> Dies ist ein numerisches Referenzmodell für Punktmassen mit Velocity-Verlet. Die Darstellung projiziert x/y; z bleibt Teil des Zustands. Energie-Drift misst numerische Abweichung im gewählten diskreten Modell, nicht die Gültigkeit eines physikalischen Szenarios. Die Decision Engine liefert prüfbare Heuristiken, keine kalibrierten Wahrscheinlichkeiten. Java-Parität ist noch nicht automatisch bestätigt.</p>
+      <p class="bottom-note"><strong>Wissenschaftliche Einordnung:</strong> Dies ist ein numerisches Referenzmodell für Punktmassen mit Velocity-Verlet. Die Darstellung projiziert x/y; z bleibt Teil des Zustands. Energie-Drift misst numerische Abweichung im gewählten diskreten Modell, nicht die Gültigkeit eines physikalischen Szenarios. Die Decision Engine liefert prüfbare Heuristiken, keine kalibrierten Wahrscheinlichkeiten. Java/Browser-Parität ist für die binäre Baseline per CI geprüft; weitere Szenarien sind noch offen.</p>
     </main>
   </div>
   <script type="module" src="./app.mjs"></script>
