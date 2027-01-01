@@ -9,7 +9,9 @@ export function evaluateSimulation(metrics, config, limits = {}) {
   const closeThreshold = Math.max(config.softening * closeFactor, 0.02);
   const reasons = [];
 
-  if (![metrics.total, metrics.energyDrift, metrics.momentum, metrics.minDistance].every(Number.isFinite)) {
+  const finiteCoreMetrics = [metrics.total, metrics.energyDrift, metrics.momentum].every(Number.isFinite);
+  const validPairDistance = metrics.minDistance === null || Number.isFinite(metrics.minDistance);
+  if (!finiteCoreMetrics || !validPairDistance) {
     return {
       status: "HALT",
       title: "Simulation anhalten",
@@ -29,7 +31,7 @@ export function evaluateSimulation(metrics, config, limits = {}) {
       reasons
     };
   }
-  if (metrics.minDistance !== Infinity && metrics.minDistance < closeThreshold) {
+  if (metrics.minDistance !== null && metrics.minDistance < closeThreshold) {
     reasons.push("Zwei Körper befinden sich nahe beieinander; die Dynamik kann schnell variieren.");
     if (config.softening === 0) reasons.push("Ohne Softening ist das Punktmassenpotential am Zusammenfallen singulär.");
     return {
