@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-006",
+  "captured_at": "2026-12-30T04:42:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie — Folgen 15 bis 18: Raumzeit, Äquivalenzprinzip und Einstein-Gleichung",
+    "creator_or_publisher": "Urknall, Weltall und das Leben",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de-DE",
+    "notes": "Vier öffentliche Transcript-Abschnitte gelesen, jeweils ohne Cue-Zeitmarken. Transkriptzeichen und Video-URLs sind im Playlist-Register dokumentiert."
+  },
+  "topic": {
+    "primary": "Minkowski-Raumzeit, Weltlinien, Äquivalenzprinzip, Gezeitenkräfte, Metrik und Einstein-Feldgleichung",
+    "domain": "physics",
+    "tags": [
+      "Spezielle Relativität",
+      "Minkowski-Diagramm",
+      "Weltlinie",
+      "Eigenzeit",
+      "Äquivalenzprinzip",
+      "Raumzeitkrümmung",
+      "Gezeitenkräfte",
+      "Metrik",
+      "Tensor",
+      "Einstein-Gleichung",
+      "Kosmologische Konstante",
+      "SeriousGames"
+    ]
+  },
+  "digest": {
+    "short_summary": "Die Folgen 15–18 vertiefen spezielle Relativität und leiten zur Allgemeinen Relativität über: korrekte Frame-Begriffe, Raumzeitdiagramme und Eigenzeit, lokale Äquivalenz von Gravitation/Beschleunigung mit Gezeiten-Ausnahme sowie Metrik/Tensor/Feldgleichung. Vier überprüfbare Questentwürfe werden in bestehende Matrixgame-Arbeit geroutet.",
+    "why_it_matters": "Der Übergang von Newton zu Einstein verlangt eine präzise Sprache für Bezugssysteme, Ereignisse, Invarianten und Geometrie. Eine künftige Simulation muss lokale Näherung, globale Krümmung, Energie-Impuls und numerische Lösung getrennt modellieren.",
+    "limitations": [
+      "Nur 19 von 143 Playlist-Transkripttexten sind in diesem Snapshot abgerufen; 124 bleiben NOT_RETRIEVED.",
+      "Alle vier neuen Transcript-Texte sind öffentliche Seitenabschnitte ohne Cue-Zeitmarken.",
+      "Die Äquivalenz zwischen Gravitation und Beschleunigung ist lokal und nur verlässlich, wenn Gezeitenwirkungen vernachlässigbar sind.",
+      "Die Einstein-Gleichung ist eine gekoppelte nichtlineare PDE; die Signalnotiz beschreibt keine laufende GR-Simulation.",
+      "Vor einer GR-Runtime müssen Metriksignatur, Krümmungskonvention, Einheiten, Koordinaten und Testlösungen ausdrücklich festgelegt werden.",
+      "LUMINI Model IR 0.1.0 bietet keine Tensor-/Metrik-/Krümmungs-/GR-Solver-Runtime."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "In der speziellen Relativität müssen Zeit- und Längenangaben mit Beobachter, Bezugssystem und Messdefinition verbunden werden.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=3AjM40SZhWg",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation"
+      ],
+      "notes": "Eigenzeit und Eigenlänge von Koordinatenzeit und im bewegten Frame gemessener Länge unterscheiden."
+    },
+    {
+      "claim": "Minkowski-Diagramme stellen Ereignisse und Weltlinien dar; Eigenzeit kann entlang einer zeitartigen Weltlinie integriert werden und das Intervall bleibt unter Lorentztransformation invariant.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=wvvngeHEq2M",
+        "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation"
+      ],
+      "notes": "45-Grad-Lichtlinien gelten in Diagrammen mit gleichen Maßstäben auf x- und ct-Achse."
+    },
+    {
+      "claim": "Das Äquivalenzprinzip macht Gravitation und Beschleunigung lokal in einem hinreichend kleinen Labor vergleichbar; Gezeitenkräfte zeigen reale Inhomogenität.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=RWb_3XLP4mI",
+        "https://eo.aei.mpg.de/en/spotlight/equivalence_principle/",
+        "https://iopscience.iop.org/book/mono/978-0-7503-1478-7/chapter/bk978-0-7503-1478-7ch1"
+      ],
+      "notes": "Nicht behaupten, dass Gravitation global nur Beschleunigung sei oder dass ein frei fallendes Labor überall global gravitationsfrei wäre."
+    },
+    {
+      "claim": "Die Metrik g_munu definiert das Raumzeitintervall; der Einstein-Tensor und Energie-Impuls-Tensor stehen in der Einstein-Feldgleichung in Beziehung.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=keQUeGEkCtQ",
+        "https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html",
+        "https://pure.mpg.de/rest/items/item_3678032_2/component/file_3678033/content#page=10"
+      ],
+      "notes": "Konventionen zu Signatur und Krümmung explizit festlegen; Einstein-Tensor G_munu nicht mit Newton-Konstante G_N verwechseln."
+    },
+    {
+      "claim": "Vier Lernquest-Designs können Frame-Konsistenz, Minkowski-Weltlinien, lokale Äquivalenz/Gezeiten und metrische Invarianten prüfbar vermitteln.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/271",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/325"
+      ],
+      "notes": "Design- und Testvorschläge, nicht bereits laufende Simulationen."
+    },
+    {
+      "claim": "Ein spätere GR-Simulation sollte zunächst eine flache Metrik und danach eine analytisch bekannte Lösung testen, bevor komplexere dynamische Geometrie zugelassen wird.",
+      "status": "HYPOTHESIS",
+      "evidence_refs": [
+        "https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html",
+        "https://www.staff.uni-mainz.de/doria/PartCosm/PartCosm.pdf"
+      ],
+      "notes": "Engineering-Strategie zur Validierung; konkrete Implementierungsreihenfolge bleibt vom bestehenden Issue #22/P0/P1-Plan abhängig."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-015-016-017-018.md",
+      "reason": "Detaillierte Transkriptanalysen und Modell-/Queststruktur für Folgen 15–18."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json",
+      "reason": "Erweitert Episoden-/Token-/Questmatrix bis zur allgemeinen Relativität."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #325 — Cosmic Motion Reference Frames",
+      "reason": "Ereignisse und Messwerte benötigen explizite Frames, Epochen und Transformationen."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #22 — LUMINI compiler and engine contract",
+      "reason": "Metrik-, Tensor- und Raumzeitoperationen benötigen versionierte Typen/Adapter statt einer impliziten Erweiterung des Skalar-IR."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #271 — Formal Methods Bridge",
+      "reason": "Metrikidentitäten und Invarianten können unter expliziten Annahmen formal geprüft werden."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #269 — Gravity Lab",
+      "reason": "Äquivalenz-/Gezeiten-Demonstrationen sollen auf vorhandene Gravitationstests aufbauen und keine neue Solverlinie eröffnen."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #304 — Knowledge Forge; PR #291 — Training Register",
+      "reason": "Sichert die Begriffsprogression und späteren Abruf-/Transferquests."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Die Inhalte und Testideen sind reviewbar, die konkrete Tensor-/GR-Runtime benötigt jedoch bestehende Model-IR-/Adapterverträge und bestehende P0/P1-Freigaben. Keine neue Engine oder parallele Solverarchitektur starten.",
+    "target_quest": "Existing Physics A–Z / Knowledge Forge / Q279 route",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}

@@ -119,7 +119,33 @@ Useful links include REQUIRES, DERIVES_FROM, SUPPORTS, CHALLENGES, MODELS, TESTS
 
 **Acceptance criteria:** calculation, units, assumptions, and simulation result are recorded; another learner can reproduce the example.
 
-## 7. Source and verification policy
+
+## 8. Historical-to-model learning route — Aristotle to string theory
+
+**Playlist:** [Urknall, Weltall und das Leben — Von Aristoteles zur Stringtheorie](https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj)
+
+Use this route as a cross-cutting teaching sequence, not as a strict scientific dependency tree:
+
+1. Observation and model choice: distinguish data, assumptions, mathematical consequence and empirical support.
+2. Geometry and measurement: horizon distance, shadow geometry and Earth-circumference estimation.
+3. Competing world models: heliocentric predictions, observational residuals and Kepler's laws.
+4. Classical dynamics: connect acceleration, inverse-square gravity, orbits and conservation laws.
+5. Mathematical formulations: compare Newtonian forces with later Lagrangian/Hamiltonian descriptions once their source material is reviewed.
+6. Quantum, field and cosmological frontiers: mark the domain boundaries and open research status of quantum gravity.
+
+### Micro-quest — Approximation Archaeologist
+
+- Start from the exact horizon relation `x² = (R + h)² − R²`.
+- Identify the omitted term and define `ε = h/R`.
+- State why `h²` is negligible for the selected range.
+- Estimate the approximation error and test a larger `h/R` counterexample.
+- Link the derivation to the Newtonian small-arc argument without claiming the two physical problems are identical.
+
+**Acceptance:** reproducible calculation, stated units, assumptions, omitted term, estimated error, validity range and one counterexample/limiting case.
+
+This route is based on the four transcripts actually retrieved in the 30 Dec 2026 research pass (episodes 1, 2, 3 and 5). It is not a summary of all 143 videos. See the [research report](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-learning-path.md) and [playlist metadata map](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-playlist.json).
+
+## 9. Source and verification policy
 
 The A–Z names are an educational index from material discussed in this project. Each detailed concept page should add a suitable primary, textbook, institutional, or peer-reviewed source before it is marked SOURCE_LINKED or stronger.
 

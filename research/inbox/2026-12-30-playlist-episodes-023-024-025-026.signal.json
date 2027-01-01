@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-008",
+  "captured_at": "2026-12-30T04:42:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie — Folgen 23 bis 26: Modellkritik, Planck, Wellenfronten und Doppelspalt",
+    "creator_or_publisher": "Urknall, Weltall und das Leben",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de-DE",
+    "notes": "Vier öffentliche Transcript-Abschnitte gelesen, jeweils ohne Cue-Zeitmarken. Transkriptzeichen und Video-URLs sind im Playlist-Register."
+  },
+  "topic": {
+    "primary": "Modellregime, Schwarzkörperstrahlung, Planck-Quantisierung, Fermat/Huygens und Doppelspaltinterferenz",
+    "domain": "physics",
+    "tags": [
+      "Modellbildung",
+      "Falsifizierbarkeit",
+      "Planck",
+      "Wirkungsquantum",
+      "Ultraviolettkatastrophe",
+      "Huygens",
+      "Fermat",
+      "Wellenfront",
+      "Doppelspalt",
+      "Interferenz",
+      "Wahrscheinlichkeitsamplitude",
+      "Born-Regel",
+      "Weginformation"
+    ]
+  },
+  "digest": {
+    "short_summary": "Die Folgen 23–26 schließen den GR-Kommentar ab und leiten in die Quantenmechanik über. Sie behandeln Modellgrenzen, Plancks Quantenhypothese, Huygens/Fermat und Doppelspaltinterferenz. Vier didaktische Quests werden als prüfbare Designvorschläge in die vorhandenen Matrixgame-Strukturen integriert.",
+    "why_it_matters": "Der Block demonstriert einen wissenschaftlichen Modellwechsel an konkreten Daten und Experimenten: klassisches Strahlungsgesetz scheitert im UV-Bereich; Quantisierung löst das Problem; Wellenfronten erklären Optik; beim Doppelspalt zeigen klassische Feldinterferenz und Quanten-Amplitudeninterferenz verwandte, aber nicht identische Strukturen.",
+    "limitations": [
+      "Nur 27 von 143 Playlist-Transkripttexten sind in diesem Snapshot abgerufen; 116 bleiben NOT_RETRIEVED.",
+      "Alle vier neuen Transcript-Texte sind öffentliche Seitenabschnitte ohne Cue-Zeitmarken.",
+      "Plancks historisches Oszillatormodell, spätere Photonenbeschreibung und moderne Quantenharmonische-Oszillator-Energien dürfen nicht vermischt werden.",
+      "Plancksche Energiedichte pro Frequenzintervall ist nicht dieselbe Größe wie spektrale Strahldichte pro Wellenlängenintervall.",
+      "Fermat-Prinzip ist präziser als Stationaritätsprinzip formuliert; nicht jeder Extremalpfad ist global die kürzeste Zeit.",
+      "Klassische Feldinterferenz und quantenmechanische Wahrscheinlichkeitsamplituden sind mathematisch verwandt, aber physikalisch verschieden.",
+      "Weginformation und Dekohärenz beruhen auf physikalischer Kopplung/Informationsspeicherung; kein Bewusstseinserfordernis.",
+      "Das vorhandene LUMINI scalar Formula IR 0.1.0 führt keine Wellenfelder, komplexen Amplituden oder Quantenmessung aus."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Wissenschaftliche Modelle sind Beschreibungen mit Annahmen, Vorhersagen und Gültigkeitsbereichen; die Modellwahl hängt von Messfrage und Testbedingungen ab.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=f-117DUVJD8"
+      ],
+      "notes": "Das ist eine methodische Einordnung aus der kommentierenden Folge; konkrete Modellvergleiche benötigen jeweils messbare Vorhersagen."
+    },
+    {
+      "claim": "Plancks Quantisierung mit Energieabständen h*nu löst die Ultraviolettdivergenz der klassischen Rayleigh-Jeans-Beschreibung des Schwarzkörperspektrums.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=kvrsbepx7Wo",
+        "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation"
+      ],
+      "notes": "Historische Oszillatorenergie, Photonenenergie und moderne Nullpunktsenergie auseinanderhalten."
+    },
+    {
+      "claim": "Huygens' sekundäre Wellenfronten und Fermats stationärer optischer Weg erklären Reflexion, Brechung und Beugungserscheinungen unter deklarierten Medienannahmen.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=pHX5GzyE1EE",
+        "https://openstax.org/books/university-physics-volume-3/pages/1-6-huygenss-principle",
+        "https://labs.phys.utk.edu/mbreinig/phys421/modules/m1/Fermat.html"
+      ],
+      "notes": "Fermat präzise als stationär, nicht in allen Situationen als global minimal formulieren."
+    },
+    {
+      "claim": "Youngs Doppelspalt zeigt konstruktive/destruktive Interferenz; im Quantenregime bauen lokalisierte Einzelereignisse statistisch ein Interferenzmuster auf.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=BtgNrFU4kgg",
+        "https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference",
+        "https://uwaterloo.ca/institute-for-quantum-computing/outreach/quantum-101/quantum-mechanics"
+      ],
+      "notes": "Klassische Feldamplituden vs Quanten-Wahrscheinlichkeitsamplituden trennen."
+    },
+    {
+      "claim": "Physikalische Weginformation kann die kohärente Überlagerung so beeinflussen, dass der Interferenzterm verschwindet oder reduziert wird; bewusste Beobachtung ist keine erforderliche Ursache.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://sciencedemonstrations.fas.harvard.edu/presentations/single-photon-interference",
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "notes": "Messung als physikalische Kopplung/Informationskorrelation, nicht als menschliches Bewusstsein darstellen."
+    },
+    {
+      "claim": "Vier Quests können Modellregime, Planck-Spektren, Fermat/Huygens und den klassischen/quantischen Doppelspalt in getrennten Modi prüfen.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/271",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/293"
+      ],
+      "notes": "Design- und Testvorschläge, nicht laufende Simulatoren."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-023-024-025-026.md",
+      "reason": "Detaillierte Transkriptanalysen und Modell-/Queststruktur für Folgen 23–26."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json",
+      "reason": "Erweitert Episode-/Token-/Questmatrix bis zum Doppelspalt und Planck."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #22 — LUMINI compiler and engine contract",
+      "reason": "Planck-Formeln, Wellenfelder und komplexe Quantenamplituden benötigen klare typisierte Modell-/Adapterverträge."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #271 — Formal Methods Bridge",
+      "reason": "Spektren, Interferenzbedingungen und Modellgrenzen können formal und dimensional getestet werden."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #293 — Cognitive Lab and Boolean validation",
+      "reason": "Experimentbedingungen und Aktionsregeln können getrennt von physikalischen Zustandsmodellen validiert werden."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #304 — Knowledge Forge; PR #291 — Training Register",
+      "reason": "Spaced recall und Transfer zwischen Wellenoptik und Quantenmechanik."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Die Transkriptanalyse und Testspezifikationen sind reviewbar. Komplexe Amplituden-/Wellenfeld- und Quantenmessmodelle benötigen allerdings die bestehenden Model-IR-/Adapterverträge und P0/P1-Priorität. Keine neue Engine oder Quantum-Solverlinie beginnen.",
+    "target_quest": "Existing Physics A–Z / Knowledge Forge / Q279 route",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}

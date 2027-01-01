@@ -20,6 +20,17 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
 - [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) — dauerhafter Ablauf, um neue Videos, Tabs und Ideen zu erfassen, zu prüfen und an vorhandene Quests zu routen, ohne automatisch neue Projekte zu starten.
 - [Research Signal Schema](../matrixgame-protocol/research-signal.schema.json) — maschinenlesbarer Quellen-/Claim-/Crosslink-/Routing-Vertrag.
+- [Aristoteles → Stringtheorie: Lern- und Forschungsbrücke](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-learning-path.md) — kuratierter Lernpfad für die Playlist, Quellenstatus und Methodenbrücke.
+- [Folgen 4, 6, 8 und 10: Forschungs- und Spielmatrix](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-004-006-008-010.md) — Transkriptanalysen, Formeln, Annahmen, Einschränkungen und vier Questdesigns.
+- [Folgen 11 bis 14: Atom, Raumzeit und Energie](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-011-012-013-014.md) — Transkriptanalysen und Relativitäts-/Energie-Impuls-Quests.
+- [Folgen 15 bis 18: Raumzeit, Äquivalenzprinzip und Einstein-Gleichung](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-015-016-017-018.md) — Weltlinien, Eigenzeit, lokale Krümmung und Tensorbegriffe.
+- [Folgen 19 bis 22: Schwarzschild, klassische GR-Tests und Geodäten](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-019-020-021-022.md) — gravitative Uhrengänge, Ereignishorizont, Shapiro/Pound-Rebka und Eigenzeit.
+- [Folgen 23 bis 26: Modellkritik, Planck, Wellenfronten und Doppelspalt](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-023-024-025-026.md) — Modellregime, Quantisierung, Optik und Quanteninterferenz.
+- [Folgen 27 bis 30: Photon, Wellenfunktion, Tunneln und Pauli-Prinzip](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-027-028-029-030.md) — Photoeffekt, Comptonstreuung, Born-Regel, Schrödinger und fermionische Besetzung.
+- [Folgen 31 bis 34: Unschärfe, Schrödinger-Dynamik und Quanteninterpretationen](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-031-032-033-034.md) — Unschärfe, Casimir/Lamb, Ehrenfest, Missverständnisse und Interpretationen.
+- [Maschinenlesbare Folge-/Token-Matrix](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json) — Episodenkonzepte, Formeln, Tests, Tokens und Cross-Domain-Routen.
+- [Playlist-Metadaten und Transkriptstatus](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-playlist.json) — alle 143 Videos in Reihenfolge, explizite Transkriptzugriffs- und Statusfelder.
+- [Offenes Quellenregister](../research/learning-paths/2026-12-30-open-tabs-learning-source-register.json) — Provenienz für öffentliche Tabs, Transcript-Status und Zugriffsgrenzen.
 - [YouTube Signal Batch 19.12.2026](../research/inbox/2026-12-19-youtube-signal-batch.md) — vorlesefreundliche Auswertung der geöffneten Videothemen mit Quellenstatus und Verknüpfungen zu bestehenden Matrixgame-Quests.
 - [Life, Agriculture and Astrobiology Signal Batch 19.12.2026](../research/inbox/2026-12-19-life-agriculture-astrobiology-video-batch.md) — aktuelle offene Tabs, Transkript-/Kommentarstatus, Wissenschaftsquellen und Routing zur Evolution-Lab-Quest.
 - [Matrixgame × Geodesic Observer — Collaboration, Impact and Funding Readiness](MATRIXGAME_GEODESIC_COLLABORATION_IMPACT_AND_FUNDING_READINESS_2026-12-18.md) — Vergleich beider Forschungsarchitekturen, Proof-to-Simulation-Plan, verantwortliche Open-Source-Kollaboration und Förder-/Supportpfade (Snapshot 18.12.2026).
@@ -45,6 +56,22 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Collective AI Accessibility](COLLECTIVE_AI_ACCESSIBILITY_AND_GLOBAL_PARTICIPATION.md) — Zugänglichkeit und Teilnahme.
 - [Social intelligence](social-intelligence/README.md) — Kommunikation, Zustimmung, Kooperation und Datenschutz.
 - [Consciousness simulator review and plan](CONSCIOUSNESS_SIMULATOR_V014_REVIEW_AND_V015_PLAN.md) — Review und Vorschläge, nicht automatisch implementiert.
+
+- [Von Aristoteles zur Stringtheorie — Matrixgame-Lern- und Forschungsbrücke (30.12.2026)](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-learning-path.md) — kuratierte Auswertung der ersten vier tatsächlich abgerufenen Transkripte, vollständiger 143-Video-Playlist-Index, Näherungs-/Herleitungsstruktur, Proof-to-Simulation-Anschlüsse und Serious-Game-Quests.
+- [Playlist-Metadaten 143 Folgen und Transkriptstatus](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-playlist.json) — maschinenlesbare YouTube-Reihenfolge, Video-IDs, Laufzeiten, relative Veröffentlichungsangaben und tatsächlich geprüfter Transkriptstatus.
+
+- [Matrixgame Cross-Domain Learning Blueprint (30.12.2026)](../research/learning-paths/2026-12-30-matrixgame-cross-domain-integration-blueprint.md) — kuratierte Quellen- und Lernbrücken: Boolesche Logik → Spielaktionen, Newton/Potential → stationäre Wirkung, Bezugssysteme, KI-Generalisation, Lerntransfer und Fusionsbilanz.
+- [Open-tab learning source register](../research/learning-paths/2026-12-30-open-tabs-learning-source-register.json) — URLs, tatsächlich abgerufene Textarten und Grenzen des Quellenzugriffs.
+- [Playlist ResearchSignal RS-20261230-004](../research/inbox/2026-12-30-playlist-episodes-004-006-008-010.signal.json) — Galilei bis Maxwell, Quellenstatus und vier Lernquest-Routen.
+- [Playlist ResearchSignal RS-20261230-005](../research/inbox/2026-12-30-playlist-episodes-011-012-013-014.signal.json) — Atommodelle, spezielle Relativität, Myonen und Energie-Impuls.
+- [Playlist ResearchSignal RS-20261230-006](../research/inbox/2026-12-30-playlist-episodes-015-016-017-018.signal.json) — Minkowski-Weltlinien, lokales Äquivalenzprinzip, Gezeiten, Metrik und Einstein-Gleichung.
+- [Playlist ResearchSignal RS-20261230-007](../research/inbox/2026-12-30-playlist-episodes-019-020-021-022.signal.json) — Schwarzschild-Zeitdilatation, Horizont, Rotverschiebung, Shapiro-Delay und Geodäten.
+- [Playlist ResearchSignal RS-20261230-008](../research/inbox/2026-12-30-playlist-episodes-023-024-025-026.signal.json) — Modellregime, Planck, Fermat/Huygens und Doppelspalt.
+- [Playlist ResearchSignal RS-20261230-009](../research/inbox/2026-12-30-playlist-episodes-027-028-029-030.signal.json) — Photoeffekt/Compton, Wellenfunktion, Tunneln und Pauli-Prinzip.
+- [Playlist ResearchSignal RS-20261230-010](../research/inbox/2026-12-30-playlist-episodes-031-032-033-034.signal.json) — Unschärfe, Schrödinger-Dynamik und Interpretationsfamilien.
+- [Playlist ResearchSignal RS-20261230-011](../research/inbox/2026-12-30-playlist-episodes-035-036-037-038.signal.json) — Quantenradierer, QED, Photonenwege und Pfadintegral.
+- [Hörbericht Folgen 35 bis 38](../research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-035-036-037-038.md) — vom Quantenradierer über Feynmans Amplitudenbild zum stationären Wirkungsprinzip.
+- [Cross-domain ResearchSignal RS-20261230-003](../research/inbox/2026-12-30-cross-domain-learning.signal.json) — neun quellen- und statusgetrennte Aussagen mit acht Verknüpfungen zu bestehenden Matrixgame-Arbeiten.
 
 ## Forschung und konkrete Artefakte
 

@@ -1,0 +1,927 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_date": "2026-12-30",
+  "purpose": "Provenienzregister der in dieser Sitzung tatsächlich geöffneten oder transkribierten öffentlichen Quellen. Zugriffstyp und Inhaltsebene bleiben getrennt; Metadaten oder Titel werden nicht als gesprochener Inhalt ausgegeben. Erweiterung 30.12.2026: Folgen 4,6,8,10 sowie ausgewählte öffentliche Lern- und Kontext-Tabs ergänzt; reine Tabtitel bleiben ausdrücklich TAB_LISTED_ONLY. Nächster chronologischer Batch ergänzt (Playlistfolgen 11–14) sowie sechs unabhängig geprüfte OpenStax-Referenzen zur Atom- und Relativitätsphysik. Nächster chronologischer Viererblock 15–18 ergänzt: Raumzeitdiagramme, Äquivalenzprinzip, Metrik und Einstein-Gleichung; vier weitere GR-Referenzseiten aufgenommen. Nächster chronologischer Viererblock 19–22 ergänzt: gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro/Pound-Rebka und Geodätenprinzip; sieben weitere Fachreferenzen zur Schwarzschild-Geometrie, Rotverschiebung und Eigenzeit. Nächster chronologischer Viererblock 23–26 ergänzt: Modellkritik, Plancksche Quantisierung, Fermat/Huygens und Doppelspalt; sechs weitere Referenzquellen zu Schwarzkörperstrahlung, Wellenoptik und Quanteninterferenz. Nächster chronologischer Viererblock 27–30 ergänzt: Photoeffekt/Compton, Wellenfunktion/Born-Regel, Schrödinger/Tunneln, Pauli-Prinzip und Kernschalen; sieben zusätzliche OpenStax/NIST-Referenzen zur unabhängigen Kontrolle. Nächster chronologischer Viererblock 31–34 ergänzt: Unschärfe, Casimir/Lamb-Themen, zeitabhängige Schrödingerdynamik, klassische Korrespondenz, Missverständnisse und Quanteninterpretationen; acht unabhängige Referenzquellen ergänzt. Folge 34 wurde als englisch dargestellte/übersetzte Transcript-Fassung markiert. Der chronologische Viererblock 35–38 ergänzt Quantenradierer, QED, Photonenwege und Pfadintegral mit vier deutschen ASR-Transkripten sowie sechs unabhängigen Referenzen; Rohdaten, Koinzidenzselektion und Interpretation bleiben explizit getrennt.",
+  "sources": [
+    {
+      "id": "yt.vazs.001",
+      "url": "https://www.youtube.com/watch?v=mS1-V2EzIqo",
+      "title": "Welt verstehen / Einführung",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 583 timed segments"
+    },
+    {
+      "id": "yt.vazs.002",
+      "url": "https://www.youtube.com/watch?v=VA_C5vTf9ks",
+      "title": "Erde, Aristarch und Eratosthenes",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 573 timed segments"
+    },
+    {
+      "id": "yt.vazs.003",
+      "url": "https://www.youtube.com/watch?v=zDI5MZsob7I",
+      "title": "Kopernikus, Brahe und Kepler",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 372 timed segments"
+    },
+    {
+      "id": "yt.vazs.005",
+      "url": "https://www.youtube.com/watch?v=SeORz7UV2wI",
+      "title": "Newtonsche Gravitation",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 630 timed segments"
+    },
+    {
+      "id": "yt.vazs.007",
+      "url": "https://www.youtube.com/watch?v=Eg8SGgpGeyU",
+      "title": "Potential und Lagrange-Punkte",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section, no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.009",
+      "url": "https://www.youtube.com/watch?v=IE7yvseghOA",
+      "title": "Prinzip der stationären Wirkung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section, no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.058",
+      "url": "https://www.youtube.com/watch?v=jE5RkSSC3II",
+      "title": "Weltformel / Theory of Everything",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section, no cue timestamps"
+    },
+    {
+      "id": "yt.logic.001",
+      "url": "https://www.youtube.com/watch?v=DOjP8rTjCWs",
+      "title": "Schaltnetze / logische Verknüpfungen",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; 268 segments"
+    },
+    {
+      "id": "yt.nn.001",
+      "url": "https://www.youtube.com/watch?v=mH6Jy2COhFQ",
+      "title": "Neuronale Netze — Basiswissen",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page includes Transcript section"
+    },
+    {
+      "id": "yt.games.001",
+      "url": "https://www.youtube.com/watch?v=Ts2rfY6naGU",
+      "title": "Gaming und kognitive Prozesse",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page includes Transcript section; video from 2019"
+    },
+    {
+      "id": "yt.fusion.001",
+      "url": "https://www.youtube.com/watch?v=lj4IC70kDIU",
+      "title": "Fusionsenergie erklärt",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page includes Transcript section; video from 2020"
+    },
+    {
+      "id": "yt.chem.001",
+      "url": "https://www.youtube.com/watch?v=LAt02x4Pplc",
+      "title": "Grundlagen der Chemie — Telekolleg",
+      "status": "NO_TRANSCRIPT_RETURNED",
+      "lang": "de",
+      "method": "Transcript capability returned has_transcript=false; metadata only"
+    },
+    {
+      "id": "notion.matrixgame.master",
+      "url": "https://app.notion.com/p/443fb725cedd8180a23ae3e594e3251b",
+      "title": "Matrixgame master roadmap · 27.12.2026",
+      "status": "PAGE_FETCHED",
+      "lang": "de/en",
+      "method": "Connected Notion page fetch"
+    },
+    {
+      "id": "notion.cosmic.frames",
+      "url": "https://app.notion.com/p/444fb725cedd8105b804f0b7d9cf81a5",
+      "title": "Cosmic Motion reference frames · 28.12.2026",
+      "status": "PAGE_FETCHED",
+      "lang": "de",
+      "method": "Connected Notion page fetch"
+    },
+    {
+      "id": "notion.knowledge.forge",
+      "url": "https://app.notion.com/p/441fb725cedd8168bad5f2ec0b57b68c",
+      "title": "Knowledge Forge context synthesis · 25.12.2026",
+      "status": "PAGE_FETCHED",
+      "lang": "de/en",
+      "method": "Connected Notion page fetch"
+    },
+    {
+      "id": "research.learning.meta.2026",
+      "url": "https://link.springer.com/article/10.1007/s10648-026-10225-5",
+      "title": "Ruitenburg et al. 2026 learning meta-analysis",
+      "status": "ABSTRACT_FETCHED",
+      "lang": "en",
+      "method": "Publisher abstract and results searched"
+    },
+    {
+      "id": "research.games.meta.2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42184801/",
+      "title": "Zhao et al. 2026 video-game cognition meta-analysis",
+      "status": "ABSTRACT_FETCHED",
+      "lang": "en",
+      "method": "PubMed abstract searched"
+    },
+    {
+      "id": "official.iter.2026",
+      "url": "https://www.iter.org/39th-iter-council-meeting-iter-sustains-strong-project-execution",
+      "title": "ITER Council update 19.11.2026",
+      "status": "OFFICIAL_UPDATE_FETCHED",
+      "lang": "en",
+      "method": "Official ITER press release"
+    },
+    {
+      "id": "yt.vazs.004",
+      "url": "https://www.youtube.com/watch?v=1WWbUzLugrU",
+      "title": "Galilei, geneigte Ebene, freier Fall und Differentialrechnung",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "vidIQ transcript capability; German ASR with timestamps; 29,106 characters; segment count not recorded"
+    },
+    {
+      "id": "yt.vazs.006",
+      "url": "https://www.youtube.com/watch?v=9h5OvKHBsVs",
+      "title": "Newton, Flächensatz und Rømers Lichtgeschwindigkeitsargument",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 25,363 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.008",
+      "url": "https://www.youtube.com/watch?v=8Hog865-AhE",
+      "title": "Spektralanalyse, Fraunhofer-Linien, Doppler und Wien",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 31,812 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.010",
+      "url": "https://www.youtube.com/watch?v=SO-eNY_8hyk",
+      "title": "Elektromagnetismus, Coulomb, Faraday, Lorentzkraft und Maxwell",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 31,338 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.math.001",
+      "url": "https://www.youtube.com/watch?v=Wn9k0V1kPGs",
+      "title": "ALL OF MATH explained in 54 minutes",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "en",
+      "method": "Public page scrape; English transcript section; algebra, geometry, trigonometry and calculus overview; not yet lesson-by-lesson audited"
+    },
+    {
+      "id": "yt.psych.001",
+      "url": "https://www.youtube.com/watch?v=u9d1NVn1Og8",
+      "title": "Psychology Full Course for Beginners",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "en",
+      "method": "Public page scrape; English transcript section; memory, attention, motivation, emotion, development and cognition; popular educational source"
+    },
+    {
+      "id": "yt.bio.neuron.001",
+      "url": "https://www.youtube.com/watch?v=T-YQRCWnoJs",
+      "title": "Aktionspotential",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; German transcript section; membrane potential and voltage-gated ion channels; values need specialist verification before implementation"
+    },
+    {
+      "id": "yt.bio.immune.001",
+      "url": "https://www.youtube.com/watch?v=nek0lyV8D9o",
+      "title": "Das Immunsystem erklärt",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; German transcript section; inflammation, T-helper cells, B cells, antibodies and memory cells; popular-science presentation"
+    },
+    {
+      "id": "yt.mind.001",
+      "url": "https://www.youtube.com/watch?v=hHvIrQKy90w",
+      "title": "Kannst du dein Bewusstsein auf einem Computer speichern und ewig leben?",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; German transcript section explicitly frames mind uploading as hypothetical and dependent on strong assumptions"
+    },
+    {
+      "id": "yt.informatics.playlist",
+      "url": "https://www.youtube.com/@simpleclub_informatik/playlists",
+      "title": "simpleclub Informatik — Playlists",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; no playlist content audited"
+    },
+    {
+      "id": "yt.biology.playlist",
+      "url": "https://www.youtube.com/@simpleclub_biologie/playlists",
+      "title": "simpleclub Biologie — Playlists",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; no playlist content audited"
+    },
+    {
+      "id": "ref.si.wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Internationales_Einheitensystem",
+      "title": "Internationales Einheitensystem",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; not used as authoritative standards source"
+    },
+    {
+      "id": "ref.physics.portal",
+      "url": "https://de.wikipedia.org/wiki/Portal:Physik",
+      "title": "Portal Physik",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; portal not read"
+    },
+    {
+      "id": "ref.science.portal",
+      "url": "https://de.wikipedia.org/wiki/Portal:Wissenschaft",
+      "title": "Portal Wissenschaft",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; portal not read"
+    },
+    {
+      "id": "ref.natural.science",
+      "url": "https://de.wikipedia.org/wiki/Naturwissenschaft",
+      "title": "Naturwissenschaft",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.engineering.science",
+      "url": "https://de.wikipedia.org/wiki/Ingenieurwissenschaften",
+      "title": "Ingenieurwissenschaften",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.humanities",
+      "url": "https://de.wikipedia.org/wiki/Geisteswissenschaft",
+      "title": "Geisteswissenschaft",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.social.science",
+      "url": "https://de.wikipedia.org/wiki/Sozialwissenschaft",
+      "title": "Sozialwissenschaften",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.structural.science",
+      "url": "https://de.wikipedia.org/wiki/Strukturwissenschaft",
+      "title": "Strukturwissenschaft",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.opensource",
+      "url": "https://de.wikipedia.org/wiki/Open_Source",
+      "title": "Open Source",
+      "status": "TAB_LISTED_ONLY",
+      "lang": "de",
+      "method": "Open browser tab metadata only; article not read"
+    },
+    {
+      "id": "ref.openstax.kepler",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion",
+      "title": "OpenStax University Physics — Kepler's Laws of Planetary Motion",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; angular momentum and areal velocity derivation"
+    },
+    {
+      "id": "ref.nasa.spectroscopy",
+      "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-beyond-temperature-and-composition/",
+      "title": "NASA — Spectroscopy 101: Beyond Temperature and Composition",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "NASA public educational reference checked via web search; spectral lines and Doppler shift"
+    },
+    {
+      "id": "ref.openstax.faraday",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+      "title": "OpenStax University Physics — Faraday's Law",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; magnetic flux and induced EMF"
+    },
+    {
+      "id": "ref.openstax.maxwell",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves",
+      "title": "OpenStax University Physics — Maxwell's Equations and Electromagnetic Waves",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; field equations, electromagnetic waves and Lorentz force"
+    },
+    {
+      "id": "yt.vazs.011",
+      "url": "https://www.youtube.com/watch?v=NL6Cg2nPpuA",
+      "title": "Atomstruktur, Radioaktivität, Rutherford und Bohr",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 23,181 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.012",
+      "url": "https://www.youtube.com/watch?v=NPe54JzFYTY",
+      "title": "Spezielle Relativität — Lorentzfaktor, Zeitdilatation",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 28,048 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.013",
+      "url": "https://www.youtube.com/watch?v=7xyAI4CeIFU",
+      "title": "Rätsel der Zeit — Myonen, Atomuhren, Zwillingsparadoxon",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 19,423 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.014",
+      "url": "https://www.youtube.com/watch?v=AJ1prUzQ878",
+      "title": "Energie-Masse-Äquivalenz und relativistischer Impuls",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 19,330 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.openstax.bohr",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-4-bohrs-model-of-the-hydrogen-atom",
+      "title": "OpenStax — Bohr’s Model of the Hydrogen Atom",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; Rutherford and Bohr model sequence and limitations"
+    },
+    {
+      "id": "ref.openstax.time",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+      "title": "OpenStax — Time Dilation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; Lorentz factor and proper time"
+    },
+    {
+      "id": "ref.openstax.length",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-4-length-contraction",
+      "title": "OpenStax — Length Contraction",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; proper length and muon example"
+    },
+    {
+      "id": "ref.openstax.lorentz",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation",
+      "title": "OpenStax — The Lorentz Transformation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; spacetime events and transformation"
+    },
+    {
+      "id": "ref.openstax.energy",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-9-relativistic-energy",
+      "title": "OpenStax — Relativistic Energy",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; rest energy, total energy and energy-momentum relation"
+    },
+    {
+      "id": "ref.openstax.momentum",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/5-8-relativistic-momentum",
+      "title": "OpenStax — Relativistic Momentum",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax text checked via web search; relativistic momentum and Lorentz factor"
+    },
+    {
+      "id": "yt.vazs.015",
+      "url": "https://www.youtube.com/watch?v=3AjM40SZhWg",
+      "title": "Special Relativity — commentary and conceptual corrections",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 17,002 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.016",
+      "url": "https://www.youtube.com/watch?v=wvvngeHEq2M",
+      "title": "Raumzeitdiagramme und Zwillingsparadoxon",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 22,706 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.017",
+      "url": "https://www.youtube.com/watch?v=RWb_3XLP4mI",
+      "title": "Allgemeine Relativität — Äquivalenzprinzip und Krümmung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 19,692 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.018",
+      "url": "https://www.youtube.com/watch?v=keQUeGEkCtQ",
+      "title": "Tensor, Metrik und Einstein-Feldgleichung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 12,853 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.einsteinonline.equivalence",
+      "url": "https://eo.aei.mpg.de/en/spotlight/equivalence_principle/",
+      "title": "Einstein Online / AEI — The equivalence principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Max Planck Institute for Gravitational Physics; local freely falling frames and tidal effects"
+    },
+    {
+      "id": "ref.iop.gr.tidal",
+      "url": "https://iopscience.iop.org/book/mono/978-0-7503-1478-7/chapter/bk978-0-7503-1478-7ch1",
+      "title": "IOP — General Relativity Essentials",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "IOP textbook chapter; Einstein equation and tidal/geodesic deviation background"
+    },
+    {
+      "id": "ref.cambridge.tong.einstein",
+      "url": "https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html",
+      "title": "David Tong / University of Cambridge — The Einstein Equations",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "University lecture notes; Einstein tensor, stress-energy tensor, cosmological constant"
+    },
+    {
+      "id": "ref.mpg.cosmology.einstein",
+      "url": "https://pure.mpg.de/rest/items/item_3678032_2/component/file_3678033/content#page=10",
+      "title": "Max Planck repository — Einstein equations in cosmology",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Research text; Einstein tensor and metric definitions, energy-momentum source"
+    },
+    {
+      "id": "yt.vazs.019",
+      "url": "https://www.youtube.com/watch?v=f21-L_7m0NU",
+      "title": "Gravitationszeitdilatation und Schwarzschildradius",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 18,641 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.020",
+      "url": "https://www.youtube.com/watch?v=YIZlzt5MPqw",
+      "title": "Schwarzschild-Metrik und Schwarze Löcher",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 14,699 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.021",
+      "url": "https://www.youtube.com/watch?v=2P3Q9jeT0cU",
+      "title": "Shapiro-Effekt und Pound-Rebka-Experiment",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 11,259 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.022",
+      "url": "https://www.youtube.com/watch?v=PjxB4LmFDI8",
+      "title": "Prinzip der maximalen Eigenzeit",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 14,726 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.cambridge.schwarzschild",
+      "url": "https://www.cambridge.org/core/books/abs/general-relativity/schwarzschild-geometry/C5F090E735A1212B23FEC109D69FA867",
+      "title": "Cambridge University Press — Schwarzschild Geometry",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Academic textbook chapter abstract; Schwarzschild exterior solution and spherical symmetry"
+    },
+    {
+      "id": "ref.cambridge.infall",
+      "url": "https://www.damtp.cam.ac.uk/user/us248/Lectures/Notes/shortgrII.pdf",
+      "title": "University of Cambridge — Infalling observers in Schwarzschild spacetime",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Lecture note; finite infaller proper time versus divergent Schwarzschild coordinate time"
+    },
+    {
+      "id": "ref.stanford.redshift",
+      "url": "https://einstein.stanford.edu/SPACETIME/spacetime3.html",
+      "title": "Stanford Gravity Probe B — Gravitational Redshift",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Educational reference; Pound-Rebka and gravitational redshift"
+    },
+    {
+      "id": "ref.harvard.poundrebka",
+      "url": "https://www.physics.harvard.edu/sites/g/files/omnuum6476/files/physics/files/2021-pound-rebka.pdf",
+      "title": "Harvard Physics — Historical Focus: The Pound–Rebka Experiment",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Historical and experimental source; resonant gamma-ray frequency shift"
+    },
+    {
+      "id": "ref.aps.shapiro",
+      "url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.141.1219",
+      "title": "Physical Review — Testing General Relativity with Radar",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Original 1966 Shapiro-delay paper abstract; radar echo times"
+    },
+    {
+      "id": "ref.mit.geodesics",
+      "url": "https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/pages/lecture-summaries/",
+      "title": "MIT OpenCourseWare — General Relativity Lecture Summaries",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Course overview; free fall, geodesics and extremal proper time"
+    },
+    {
+      "id": "ref.cambridge.propertime",
+      "url": "https://davidtong.org/teaching/general-relativity/grhtml/S1",
+      "title": "David Tong / University of Cambridge — Proper Time and Geodesics",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Lecture notes; proper-time functional and extremal geodesics"
+    },
+    {
+      "id": "yt.vazs.023",
+      "url": "https://www.youtube.com/watch?v=f-117DUVJD8",
+      "title": "General Relativity — commentary and model check",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 14,591 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.024",
+      "url": "https://www.youtube.com/watch?v=kvrsbepx7Wo",
+      "title": "Quantenmechanik — Plancksches Wirkungsquantum",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 26,032 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.025",
+      "url": "https://www.youtube.com/watch?v=pHX5GzyE1EE",
+      "title": "Fermat- und Huygens-Prinzip",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 14,159 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.026",
+      "url": "https://www.youtube.com/watch?v=BtgNrFU4kgg",
+      "title": "Quantenmechanik — Doppelspalt",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 16,818 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.openstax.planck",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation",
+      "title": "OpenStax — Blackbody Radiation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; ultraviolet catastrophe, Planck quantization and blackbody spectrum"
+    },
+    {
+      "id": "ref.openstax.huygens",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/1-6-huygenss-principle",
+      "title": "OpenStax — Huygens's Principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; secondary wavelets, reflection, refraction and diffraction"
+    },
+    {
+      "id": "ref.utk.fermat",
+      "url": "https://labs.phys.utk.edu/mbreinig/phys421/modules/m1/Fermat.html",
+      "title": "University of Tennessee — Fermat's Principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Teaching reference; stationary optical path and refraction"
+    },
+    {
+      "id": "ref.openstax.doubleslit",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference",
+      "title": "OpenStax — Young's Double-Slit Interference",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; path difference and constructive/destructive interference"
+    },
+    {
+      "id": "ref.waterloo.quantum",
+      "url": "https://uwaterloo.ca/institute-for-quantum-computing/outreach/quantum-101/quantum-mechanics",
+      "title": "University of Waterloo IQC — Quantum Mechanics and Double Slit",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "University outreach; single-photon buildup and which-path information"
+    },
+    {
+      "id": "ref.harvard.singlephoton",
+      "url": "https://sciencedemonstrations.fas.harvard.edu/presentations/single-photon-interference",
+      "title": "Harvard — Single Photon Interference",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Experimental demonstration; single detection events and accumulated interference pattern"
+    },
+    {
+      "id": "yt.vazs.027",
+      "url": "https://www.youtube.com/watch?v=ePHLPelvlPQ",
+      "title": "Photoeffekt und Comptonstreuung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 25,270 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.028",
+      "url": "https://www.youtube.com/watch?v=iiNEkfitCVI",
+      "title": "Wellenfunktion, Wahrscheinlichkeit und Messung",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 25,156 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.029",
+      "url": "https://www.youtube.com/watch?v=pcOdX6y-LIg",
+      "title": "Schrödinger-Gleichung und Tunneleffekt",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 22,506 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.030",
+      "url": "https://www.youtube.com/watch?v=YtMsShYU3AY",
+      "title": "Pauli-Prinzip, Orbitale und Kernschalenmodell",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 34,586 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.openstax.photo.compton",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-summary",
+      "title": "OpenStax — Photoelectric Effect and Compton Effect",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax summary; threshold frequency, work function, Compton scattering and conservation"
+    },
+    {
+      "id": "ref.openstax.duality",
+      "url": "https://openstax.org/books/physics/pages/21-3-the-dual-nature-of-light",
+      "title": "OpenStax — The Dual Nature of Light",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; photon energy/momentum and Compton collision"
+    },
+    {
+      "id": "ref.openstax.schrodinger",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation",
+      "title": "OpenStax — The Schrödinger Equation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; stationary wave equation, boundary conditions and Born interpretation"
+    },
+    {
+      "id": "ref.openstax.tunneling",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers",
+      "title": "OpenStax — Quantum Tunneling through Potential Barriers",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; transmission probability and barrier-width dependence"
+    },
+    {
+      "id": "ref.openstax.pauli",
+      "url": "https://openstax.org/books/college-physics/pages/30-9-the-pauli-exclusion-principle",
+      "title": "OpenStax — The Pauli Exclusion Principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chapter; fermion exclusion and electron configurations"
+    },
+    {
+      "id": "ref.openstax.quantumchem",
+      "url": "https://openstax.org/books/chemistry/pages/6-3-development-of-quantum-theory",
+      "title": "OpenStax — Development of Quantum Theory",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax chemistry chapter; four electron quantum numbers and two electrons per orbital"
+    },
+    {
+      "id": "ref.nist.codata2022",
+      "url": "https://physics.nist.gov/cuu/pdf/wallet_2022.pdf",
+      "title": "NIST CODATA 2022 Fundamental Constants",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "NIST constants wallet; exact SI-defining values for h, e and c"
+    },
+    {
+      "id": "yt.vazs.031",
+      "url": "https://www.youtube.com/watch?v=S_catiHOwiw",
+      "title": "Uncertainty relation, Casimir effect, Lamb shift and quantum fluctuations",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 18,917 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.032",
+      "url": "https://www.youtube.com/watch?v=hY2AdjYcTro",
+      "title": "Time-dependent Schrödinger equation and correspondence principle",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 34,975 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.033",
+      "url": "https://www.youtube.com/watch?v=RavR29kXUGw",
+      "title": "10 Misconceptions about Quantum Mechanics",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "de",
+      "method": "Public page scrape; explicit Transcript section; 24,330 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "yt.vazs.034",
+      "url": "https://www.youtube.com/watch?v=THu3tWcZnC4",
+      "title": "Wavefunction Collapse: Bohmian Mechanics, Pilot Wave, Multiverses",
+      "status": "TRANSCRIPT_PAGE",
+      "lang": "en",
+      "method": "Public page scrape; English-rendered/translated Transcript section; 15,322 transcript characters; no cue timestamps"
+    },
+    {
+      "id": "ref.openstax.uncertainty",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-6-the-heisenberg-uncertainty-principle",
+      "title": "OpenStax — The Heisenberg Uncertainty Principle",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "OpenStax educational chapter; standard deviations and position-momentum uncertainty"
+    },
+    {
+      "id": "ref.libretexts.ehrenfest",
+      "url": "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Introductory_Quantum_Mechanics_%28Fitzpatrick%29/03%3A_Fundamentals_of_Quantum_Mechanics/3.04%3A_Ehrenfest%27s_Theorem",
+      "title": "Richard Fitzpatrick / UT Austin — Ehrenfest's Theorem",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "University teaching material; expectation-value equations and their classical analogy"
+    },
+    {
+      "id": "ref.scholarpedia.casimir",
+      "url": "http://www.scholarpedia.org/article/Casimir_effect",
+      "title": "Scholarpedia — Casimir Effect",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Technical review; ideal conducting-plate result, boundary conditions and material-response caveats"
+    },
+    {
+      "id": "ref.eides.lamb",
+      "url": "https://arxiv.org/abs/hep-ph/0002158",
+      "title": "Eides, Grotch and Shelyuto — Theory of Light Hydrogenlike Atoms",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Review of bound-state QED corrections including Lamb-shift contributions"
+    },
+    {
+      "id": "ref.sep.bohm",
+      "url": "https://plato.stanford.edu/entries/qm-bohm/",
+      "title": "Stanford Encyclopedia of Philosophy — Bohmian Mechanics",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Reference entry; guiding equation, determinism and nonlocality"
+    },
+    {
+      "id": "ref.sep.manyworlds",
+      "url": "https://plato.stanford.edu/entries/qm-manyworlds/",
+      "title": "Stanford Encyclopedia of Philosophy — Many-Worlds Interpretation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Reference entry; Everett interpretation, branching and decoherence"
+    },
+    {
+      "id": "ref.sep.decoherence",
+      "url": "https://plato.stanford.edu/entries/qm-decoherence/",
+      "title": "Stanford Encyclopedia of Philosophy — The Role of Decoherence in Quantum Mechanics",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Reference entry; environment coupling and suppression of interference"
+    },
+    {
+      "id": "ref.mit.quantum.physics",
+      "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/",
+      "title": "MIT OpenCourseWare — Quantum Physics I",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "University course materials; uncertainty, quantum dynamics and time evolution"
+    },
+    {
+      "id": "yt.vazs.035",
+      "url": "https://www.youtube.com/watch?v=-eHY2yX2gX4",
+      "title": "Quantenradierer (zeitliche Verschränkung)",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; German auto-generated ASR; 493 timed segments; 14,660 characters"
+    },
+    {
+      "id": "yt.vazs.036",
+      "url": "https://www.youtube.com/watch?v=Waqks6Glkyg",
+      "title": "Quantenelektrodynamik (QED) / Feynman",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; German auto-generated ASR; 1,065 timed segments; 34,077 characters"
+    },
+    {
+      "id": "yt.vazs.037",
+      "url": "https://www.youtube.com/watch?v=-YjAT8BlwZU",
+      "title": "Quantenelektrodynamik / Fliegen Photonen geradeaus?",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; German auto-generated ASR; 568 timed segments; 17,714 characters"
+    },
+    {
+      "id": "yt.vazs.038",
+      "url": "https://www.youtube.com/watch?v=j-eUhdfyPoU",
+      "title": "Pfadintegralformalismus / Doppelspalt",
+      "status": "TRANSCRIPT_ASR",
+      "lang": "de",
+      "method": "YouTube transcript capability; German auto-generated ASR; 867 timed segments; 27,564 characters"
+    },
+    {
+      "id": "ref.qed.kim2000",
+      "url": "https://doi.org/10.1103/PhysRevLett.84.1",
+      "title": "Kim et al. — Delayed Choice Quantum Eraser (2000)",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Original Physical Review Letters paper; delayed marker and entangled partner measurement"
+    },
+    {
+      "id": "ref.qm.quantum.eraser",
+      "url": "https://qm.qft.org/experiments/quantum-eraser-experiments",
+      "title": "Quantum Eraser Experiments — correlation and signalling explanation",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Technical explainer; conditional subsets, marginal data and no backward communication"
+    },
+    {
+      "id": "ref.cambridge.tong.qft",
+      "url": "https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S3.html",
+      "title": "David Tong — Quantum Field Theory: Feynman diagrams and rules",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Cambridge QFT lecture notes; Feynman diagrams, momentum conservation at vertices and off-shell internal lines"
+    },
+    {
+      "id": "ref.mit.pathintegral",
+      "url": "https://www.ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/mit8_323_s23_rec04.pdf",
+      "title": "MIT OpenCourseWare — Classical limit of path integrals",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Stationary phase, rapid phase oscillations and stationary action"
+    },
+    {
+      "id": "ref.nap.qed.precision",
+      "url": "https://www.nationalacademies.org/read/25613/chapter/8",
+      "title": "National Academies — Testing Quantum Electrodynamics",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "QED precision tests, alpha determination and fifth-order calculation involving more than 10,000 Feynman diagrams"
+    },
+    {
+      "id": "ref.caltech.feynman",
+      "url": "https://www.feynmanlectures.caltech.edu/I_89.html",
+      "title": "Caltech — Richard Feynman and the 1965 Nobel Prize",
+      "status": "REFERENCE_PAGE_READ",
+      "lang": "en",
+      "method": "Biography and historical confirmation of 1965 Nobel shared by Feynman, Schwinger and Tomonaga"
+    }
+  ],
+  "access_boundaries": [
+    "ChatGPT conversation tabs were visible by title, but browser security blocked their contents; no alternate route was used.",
+    "Google Docs journal tab did not load in this session.",
+    "Private messages, health, finance and personal-account tabs were not inspected or exported.",
+    "Google-Docs-Tabs waren im Browser aufgelistet, aber die Extension hatte keine Berechtigung zum Lesen der Dokumentinhalte; daher keine Ausweichroute und keine inhaltliche Übernahme.",
+    "Die sichtbaren ChatGPT-Unterhaltungstitel wurden nicht als Inhalte gelesen; der Browserzugriff blockierte die Seiteninhalte.",
+    "Öffentliche YouTube-Seiten wurden über ihre Transcript-Abschnitte gelesen; das ersetzt weder Primärliteratur noch eine vollständige fachliche Prüfung der historischen Erzählungen."
+  ]
+}

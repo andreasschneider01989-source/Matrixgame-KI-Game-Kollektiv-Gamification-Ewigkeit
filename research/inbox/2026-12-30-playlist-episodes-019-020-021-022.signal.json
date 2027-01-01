@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-007",
+  "captured_at": "2026-12-30T04:42:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie — Folgen 19 bis 22: Schwarzschild, klassische GR-Tests und Geodäten",
+    "creator_or_publisher": "Urknall, Weltall und das Leben",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de-DE",
+    "notes": "Vier öffentliche Transcript-Abschnitte gelesen, jeweils ohne Cue-Zeitmarken. Transkriptzeichen und Video-URLs im Playlist-Register."
+  },
+  "topic": {
+    "primary": "Gravitative Zeitdilatation, Schwarzschild-Metrik, Shapiro-Laufzeitverzögerung, Pound-Rebka-Rotverschiebung und Geodäten",
+    "domain": "physics",
+    "tags": [
+      "Schwarzschildradius",
+      "Schwarzes Loch",
+      "Gravitative Zeitdilatation",
+      "Schwarzschild-Metrik",
+      "Ereignishorizont",
+      "Koordinatensingularität",
+      "Gravitationsrotverschiebung",
+      "Shapiro-Delay",
+      "Pound-Rebka",
+      "Eigenzeit",
+      "Geodäte",
+      "Newton-Grenzfall"
+    ]
+  },
+  "digest": {
+    "short_summary": "Die Folgen 19–22 führen von gravitativen Uhrengängen und Schwarzschildradius zur Metrik, zu zwei unterscheidbaren klassischen GR-Messsignalen und zum Eigenzeitprinzip freier Geodäten. Vier überprüfbare Questentwürfe ergänzen die bestehende Relativitäts-/GR-Lernprogression.",
+    "why_it_matters": "Sie verknüpfen die abstrakte Metrik aus Folge 18 mit Messverfahren (Frequenz und Laufzeit) sowie Bahnen frei fallender Körper. Die wichtigsten Lernziele sind Koordinatenbewusstsein, Modellregime, Invarianten und die Trennung von lokalem Messwert und globaler Koordinate.",
+    "limitations": [
+      "Nur 23 von 143 Playlist-Transkripttexten sind in diesem Snapshot abgerufen; 120 bleiben NOT_RETRIEVED.",
+      "Alle vier neuen Transcript-Texte sind öffentliche Seitenabschnitte ohne Cue-Zeitmarken.",
+      "Die Schwarzschild-Metrik gilt für den idealisierten statischen, kugelsymmetrischen, ungeladenen Fall; rotierende/geladene Körper verlangen andere Lösungen.",
+      "Die statische-Uhr-Formel gilt für Beobachter außerhalb des Horizonts; statisches Schweben am Horizont ist nicht möglich.",
+      "Schwarzschild-Zeitkoordinate divergiert beim Horizontübergang für den Infallenden, dessen Eigenzeit bleibt jedoch endlich.",
+      "Shapiro-Verzögerung (Zeit) und Gravitationsrotverschiebung (Frequenz) sind verschiedene Messsignale.",
+      "Eigenzeit von Geodäten ist lokal extremal; ein globales Maximum darf nicht pauschal behauptet werden.",
+      "Keine ausführbare GR-/Schwarzschild-Runtime oder neue Physikengine wurde implementiert."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Für eine statische Uhr im Schwarzschild-Außenraum gilt d_tau=sqrt(1-r_s/r)*dt; der Schwarzschildradius ist r_s=2G_NM/c^2.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=f21-L_7m0NU",
+        "https://jila.colorado.edu/~ajsh/bh/schwp.html"
+      ],
+      "notes": "Nur für statische Beobachter mit r>r_s. Frei fallende Beobachter erleben endliche Eigenzeit beim Horizontdurchgang."
+    },
+    {
+      "claim": "Die Schwarzschild-Metrik ist die Außenlösung für eine ideale statische kugelsymmetrische Masse; r_s ist der Horizont, und r ist Arealradius statt proper radial distance.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=YIZlzt5MPqw",
+        "https://www.cambridge.org/core/books/abs/general-relativity/schwarzschild-geometry/C5F090E735A1212B23FEC109D69FA867",
+        "https://www.damtp.cam.ac.uk/user/us248/Lectures/Notes/shortgrII.pdf"
+      ],
+      "notes": "Schwarzschild-Koordinaten sind am Horizont nicht regulär; eine Koordinatensingularität ist keine physikalische Krümmungssingularität."
+    },
+    {
+      "claim": "Gravitationsrotverschiebung und Shapiro-Laufzeitverzögerung sind unterschiedliche Beobachtungsgrößen und müssen getrennt modelliert werden.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=2P3Q9jeT0cU",
+        "https://einstein.stanford.edu/SPACETIME/spacetime3.html",
+        "https://journals.aps.org/pr/abstract/10.1103/PhysRev.141.1219"
+      ],
+      "notes": "Rotverschiebung betrifft lokal gemessene Frequenz; Shapiro-Effekt die Radar-Echo-/Signal-Laufzeit."
+    },
+    {
+      "claim": "Pound-Rebka maß gravitative Rotverschiebung von Gammaquanten über eine etwa 22,5 m hohe Anordnung mit schmaler Resonanz des Mößbauer-Übergangs.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.physics.harvard.edu/sites/g/files/omnuum6476/files/physics/files/2021-pound-rebka.pdf",
+        "https://einstein.stanford.edu/SPACETIME/spacetime3.html"
+      ],
+      "notes": "Experimenthistorie und Messmethode getrennt von späteren Radar-Verzögerungstests behandeln."
+    },
+    {
+      "claim": "Zeitartige freie Geodäten machen die Eigenzeit lokal stationär und unter üblichen lokalen Vergleichsbedingungen maximal; freie Testkörper folgen Geodäten.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=PjxB4LmFDI8",
+        "https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/pages/lecture-summaries/",
+        "https://davidtong.org/teaching/general-relativity/grhtml/S1"
+      ],
+      "notes": "Lokal extremal, nicht stets global maximal. Nicht-gravitative Kräfte können eine Bahn von einer Geodäte ablenken."
+    },
+    {
+      "claim": "Vier Quests können Schwarzschild-Uhrengänge, Metrik/Horizont, Frequenz-/Laufzeitsignale und Geodäten-Eigenzeit prüfbar lehren.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/271"
+      ],
+      "notes": "Questentwürfe und Tests, keine laufenden Simulationsmodule."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-019-020-021-022.md",
+      "reason": "Detaillierte Transkriptanalysen und Modell-/Queststruktur für Folgen 19–22."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json",
+      "reason": "Erweitert Episoden-/Token-/Questmatrix bis zum Eigenzeitprinzip."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #325 — Cosmic Motion Reference Frames",
+      "reason": "Relativistische Frequenzen, Signalzeiten und Uhren benötigen deklarierte Frames und Koordinaten."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #22 — LUMINI compiler and engine contract",
+      "reason": "Schwarzschild-Metrik und Geodäten verlangen typisierte Tensor-/Metrikoperationen und validierte Adapter."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #271 — Formal Methods Bridge",
+      "reason": "Schwarzschild-Formeln, Grenzwerte und Eigenzeit-Invarianten können unter expliziten Annahmen formal getestet werden."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #269 — Gravity Lab",
+      "reason": "Newton-Grenzfälle und Orbit-/Freifallvergleiche sollen auf bestehenden physikalischen Tests aufbauen."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #304 — Knowledge Forge; PR #291 — Training Register",
+      "reason": "Ermöglicht Abruf- und Transferquests über die GR-Folgen hinweg."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Die Inhalte sind quellengestützt und testbar dokumentiert, benötigen aber noch vorhandene Metrik-/Adapterverträge und die bestehenden P0/P1-Freigaben. Keine neue GR-Engine oder Solverlinie starten.",
+    "target_quest": "Existing Physics A–Z / Knowledge Forge / Q279 route",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}

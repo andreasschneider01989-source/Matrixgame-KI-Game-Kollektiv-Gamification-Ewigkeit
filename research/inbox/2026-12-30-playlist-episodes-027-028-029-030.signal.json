@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-009",
+  "captured_at": "2026-12-30T04:42:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie — Folgen 27 bis 30: Photon, Wellenfunktion, Tunneln und Pauli-Prinzip",
+    "creator_or_publisher": "Urknall, Weltall und das Leben",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de-DE",
+    "notes": "Vier öffentliche Transcript-Abschnitte gelesen, jeweils ohne Cue-Zeitmarken. Transkriptzeichen und Video-URLs sind im Playlist-Register dokumentiert."
+  },
+  "topic": {
+    "primary": "Photoeffekt, Comptonstreuung, Wellenfunktion, Born-Regel, Schrödinger-Gleichung, Tunnelwahrscheinlichkeit und fermionische Besetzungsregeln",
+    "domain": "physics",
+    "tags": [
+      "Photoeffekt",
+      "Comptonstreuung",
+      "Photonenimpuls",
+      "Wellenfunktion",
+      "Born-Regel",
+      "Superposition",
+      "Schrödinger-Gleichung",
+      "Potentialbarriere",
+      "Tunneleffekt",
+      "Pauli-Prinzip",
+      "Fermion",
+      "Boson",
+      "Elektronenorbital",
+      "Kernschalenmodell"
+    ]
+  },
+  "digest": {
+    "short_summary": "Die Folgen 27–30 führen von experimentell prüfbaren Photoneneigenschaften über die Wahrscheinlichkeitsinterpretation der Wellenfunktion zur Schrödinger-Dynamik und zum Pauli-Prinzip. Vier Questentwürfe trennen die Experimente und Rechenmodelle in prüfbare, wiederverwendbare Module.",
+    "why_it_matters": "Der Block ergänzt die vorherigen Doppelspalt-/Planckfolgen um Photon-Elektron-Streuung, Born-Regel, Randwertprobleme und Vielteilchen-Austausch-Symmetrie. Damit wächst die Lernreise vom Lichtsignal zu Zustandsfunktionen und quantenstatistischen Besetzungsregeln.",
+    "limitations": [
+      "Nur 31 von 143 Playlist-Transkripttexten sind in diesem Snapshot abgerufen; 112 bleiben NOT_RETRIEVED.",
+      "Alle vier neuen Transcript-Texte sind öffentliche Seitenabschnitte ohne Cue-Zeitmarken; die ASR-/Scrape-Qualität ist nicht mit einer redaktionell geprüften Abschrift gleichzusetzen.",
+      "Photoeffekt- und Comptonstreuung sind unterschiedliche Experimente und sollten im Spiel getrennt bleiben.",
+      "Das Videotranskript zu Folge 28 behandelt hauptsächlich Wellenfunktion/Born-Regel/Superposition/Messung; der Videotitel verweist auf Schrödingers Katze, aber der abgerufene Text enthält keine vollständige Katze-Herleitung.",
+      "Das Schrödinger-Modell ist nichtrelativistisch; die Tunnelnäherung T~exp(-2*kappa*L) gilt nur im angegebenen Barrierenregime und bis auf Vorfaktoren.",
+      "Pauli-Prinzip erklärt nicht allein die Stabilität von Neutronensternen; Zustandsgleichung, Beta-Gleichgewicht, Dichte und gravitative Struktur sind ebenfalls wichtig.",
+      "LUMINI Model IR 0.1.0 ist skalares Formula IR; komplexe Amplituden, Zustandsvektoren, Differentialgleichungs-Solver und Vielteilchenzustände sind keine vorhandenen Runtime-Features."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Im idealisierten Einphotonen-Photoeffekt gilt K_max=h*nu-W; es gibt eine materialspezifische Grenzfrequenz nu_0=W/h.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=ePHLPelvlPQ",
+        "https://openstax.org/books/university-physics-volume-3/pages/6-summary"
+      ],
+      "notes": "Intensität beeinflusst Photonenfluss/Photostrom, während Frequenz die Energie pro Photon und damit K_max bestimmt."
+    },
+    {
+      "claim": "Die Compton-Wellenlängenverschiebung hängt vom Streuwinkel ab: delta_lambda=h/(m_e*c)*(1-cos(theta)).",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=ePHLPelvlPQ",
+        "https://openstax.org/books/physics/pages/21-3-the-dual-nature-of-light"
+      ],
+      "notes": "Formel für Streuung an einem anfänglich ruhenden freien Elektron; Energie und Impuls bleiben erhalten."
+    },
+    {
+      "claim": "Die Born-Regel verknüpft die normierte Wellenfunktion mit der Ortswahrscheinlichkeitsdichte rho=|psi|^2.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=iiNEkfitCVI",
+        "https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation"
+      ],
+      "notes": "Wahrscheinlichkeitsamplituden sind nicht selbst Wahrscheinlichkeiten; komplexe Phase kann Interferenz beeinflussen."
+    },
+    {
+      "claim": "Die zeitunabhängige Schrödinger-Gleichung und Randbedingungen bestimmen zulässige Wellenfunktionen und Energien; endliche Barrieren erlauben nichtverschwindende Transmission bei E<V0.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=pcOdX6y-LIg",
+        "https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation",
+        "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers"
+      ],
+      "notes": "Nichtrelativistisches Einteilchenmodell; Tunnelwahrscheinlichkeit hängt von Barrierenform, Höhe, Breite, Masse und Energie ab."
+    },
+    {
+      "claim": "Identische Fermionen besitzen antisymmetrische Vielteilchenzustände und können nicht denselben vollständigen Quantenzustand einnehmen; identische Bosonen haben symmetrische Austauschzustände.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=YtMsShYU3AY",
+        "https://openstax.org/books/college-physics/pages/30-9-the-pauli-exclusion-principle",
+        "https://openstax.org/books/chemistry/pages/6-3-development-of-quantum-theory"
+      ],
+      "notes": "Bei einem räumlichen Elektronenorbital können deshalb höchstens zwei Elektronen mit entgegengesetztem Spin sitzen; Kernschalen brauchen eigene Wechselwirkungsmodelle."
+    },
+    {
+      "claim": "Vier Lernquests können Photoeffekt/Compton, Born-Wahrscheinlichkeit, 1D-Tunneln und Pauli-Besetzungsregeln mit expliziten Prüfkriterien lehren.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/271",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/293"
+      ],
+      "notes": "Questdesigns und Testvorschläge, nicht laufende Simulatoren."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-027-028-029-030.md",
+      "reason": "Detaillierte Transkriptanalysen und Modell-/Queststruktur für Folgen 27–30."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json",
+      "reason": "Erweitert Episode-/Token-/Questmatrix bis zum Pauli-Prinzip."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #22 — LUMINI compiler and engine contract",
+      "reason": "Quantenamplituden, Differentialgleichungen und Vielteilchenzustände erfordern explizite typisierte Modell-/Adapterverträge."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #271 — Formal Methods Bridge",
+      "reason": "Photoeffekt-Schwellen, Compton-Bilanz, Normierung, Randbedingungen und Austausch-Symmetrie eignen sich für formale Tests."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #293 — Cognitive Lab and Boolean validation",
+      "reason": "Mess-/Aktionsbedingungen können getrennt von Quanten-Zustandsmodellen validiert werden."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #304 — Knowledge Forge; PR #291 — Training Register",
+      "reason": "Verknüpft die Lernprogression vom Photon bis zum Vielteilchenzustand und ermöglicht späteren Abruf/Transfer."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "Transkriptanalyse und Testspezifikationen sind reviewbar, die Runtime benötigt allerdings vorhandene Model-IR-/Adapterverträge und bestehende P0/P1-Priorität. Keine neue Quantenengine oder parallele Solverlinie anfangen.",
+    "target_quest": "Existing Physics A–Z / Knowledge Forge / Q279 route",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}

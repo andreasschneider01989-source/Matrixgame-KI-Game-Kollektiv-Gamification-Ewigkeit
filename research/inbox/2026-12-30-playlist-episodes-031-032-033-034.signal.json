@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261230-010",
+  "captured_at": "2026-12-30T04:42:00+01:00",
+  "source": {
+    "kind": "youtube_video",
+    "url": "https://www.youtube.com/playlist?list=PLmDf0YliVUvGGAE-3CbIEoJM3DJHAaRzj",
+    "title": "Von Aristoteles zur Stringtheorie — Folgen 31 bis 34: Unschärfe, Schrödinger-Dynamik und Quanteninterpretationen",
+    "creator_or_publisher": "Urknall, Weltall und das Leben",
+    "published_at": null,
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de-DE (episode 34 transcript rendered in English)",
+    "notes": "Four public transcript sections were retrieved without cue timestamps. Episode 34 was rendered/translated in English; episodes 31–33 transcript text was German. Exact transcript lengths and per-video URLs are preserved in the playlist/source registers."
+  },
+  "topic": {
+    "primary": "Heisenberg uncertainty, Casimir/Lamb precision effects, time-dependent Schrödinger dynamics, correspondence principle and interpretations of quantum mechanics",
+    "domain": "physics",
+    "tags": [
+      "Heisenberg-Unschärfe",
+      "Energie-Zeit-Relation",
+      "Casimir-Effekt",
+      "Lamb-Verschiebung",
+      "Vakuumfluktuationen",
+      "Zeitabhängige Schrödingergleichung",
+      "Ehrenfest-Theorem",
+      "Korrespondenzprinzip",
+      "Quanten-Missverständnisse",
+      "Bohmsche Mechanik",
+      "Pilotwelle",
+      "Viele-Welten",
+      "Dekohärenz",
+      "Messproblem"
+    ]
+  },
+  "digest": {
+    "short_summary": "Die Folgen 31–34 führen von Unschärfe- und Präzisionsphänomenen über zeitabhängige Quantendynamik und das Korrespondenzprinzip zu häufigen Begriffsfehlern und Interpretationsfamilien (Kopenhagen, Bohm, Everett). Der Report markiert, wo das Transkript nur Themen nennt, und trennt den experimentellen Formalismus von ontologischen Interpretationen.",
+    "why_it_matters": "Der Block baut wissenschaftliche Urteilskraft auf: Standardabweichung ist nicht Messstörung; Energie-Zeit-Relationen sind nicht einfach Orts-Impuls-Paare; Erwartungswerte sind nicht individuelle Trajektorien; Interpretationen sind keine automatisch separat bestätigten Theorien. Diese Unterscheidungen können als überprüfbare Serious-Game-Regeln trainiert werden.",
+    "limitations": [
+      "Nur 35 von 143 Playlist-Transcript-Texten sind in diesem Snapshot abgerufen; 108 bleiben NOT_RETRIEVED.",
+      "Alle vier neuen Transcript-Texte stammen aus öffentlichen Seitenabschnitten ohne Cue-Zeitmarken.",
+      "Der Casimir- und Lamb-Shift-Titel liefert keine vollständige Herleitung beider Effekte im abgerufenen Transkript; zusätzliche Referenzen sind nötig.",
+      "Die einfache Energie-Zeit-Unschärfe ist nicht identisch mit der Orts-Impuls-Standardabweichungsrelation; die konkrete Formulierung muss festgelegt werden.",
+      "Die Schrödinger-Gleichung im Report ist die nichtrelativistische Form und führt für sich genommen keine Teilchenerzeugung aus.",
+      "Bohm-, Everett- und Kopenhagen-Ansätze werden als Interpretationsfamilien behandelt; die gemeinsame Vorhersagebasis und jeweilige Zusatzpostulate müssen getrennt bleiben.",
+      "LUMINI Model IR 0.1.0 bleibt skalares Formula IR; komplexe Zustandsdynamik, Operatoralgebra, Dichtematrizen und Interpretationsmaschinen sind keine implementierten Runtime-Features."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Für Zustandstandardabweichungen gilt die Orts-Impuls-Unschärferelation Delta_x*Delta_p >= hbar/2; sie ist nicht bloß eine Messgeräte-Störung.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=S_catiHOwiw",
+        "https://openstax.org/books/university-physics-volume-3/pages/6-6-the-heisenberg-uncertainty-principle"
+      ],
+      "notes": "Delta_x und Delta_p sind Standardabweichungen im quantenmechanischen Zustand. Messstörungsrelationen sind ein anderes Thema."
+    },
+    {
+      "claim": "Energie-Zeit-Ungleichungen erfordern eine definierte Formulierung und Zeit-/Observable-Skala; sie bedeuten keine beliebige Verletzung der Energieerhaltung.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=S_catiHOwiw",
+        "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/"
+      ],
+      "notes": "Eine Mandelstam-Tamm-Form verwendet Delta_E und eine charakteristische Änderungszeit eines Observablen; Zeit ist im Standardformalismus nicht einfach ein gewöhnlicher kanonischer Operator."
+    },
+    {
+      "claim": "Der ideale Casimir-Grenzfall für zwei parallele perfekte Leiterplatten bei Temperatur null hat Druck F/A=-pi^2*hbar*c/(240*a^4).",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=S_catiHOwiw",
+        "http://www.scholarpedia.org/article/Casimir_effect"
+      ],
+      "notes": "Reale Materialantwort, Temperatur, Rauigkeit und Geometrie erfordern Korrekturen; virtuelle-Teilchen-Bilder sind nicht die vollständige formale Ableitung."
+    },
+    {
+      "claim": "Die Lamb-Verschiebung ist eine gebundene QED-Levelkorrektur mit Beiträgen wie Elektron-Selbstenergie und Vakuumpolarisation; sie wurde im Video-Transkript nicht vollständig hergeleitet.",
+      "status": "OPEN",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=S_catiHOwiw",
+        "https://arxiv.org/abs/hep-ph/0002158"
+      ],
+      "notes": "Transcript titel/mention alone is not enough for a full derivation; retain as a gated research subtopic."
+    },
+    {
+      "claim": "Zeitabhängige Schrödinger-Dynamik und Ehrenfest-Theorem verbinden Quantenzustände mit Erwartungswertgleichungen, aber diese sind nicht generell identisch mit einer klassischen Bahn.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=hY2AdjYcTro",
+        "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Introductory_Quantum_Mechanics_%28Fitzpatrick%29/03%3A_Fundamentals_of_Quantum_Mechanics/3.04%3A_Ehrenfest%27s_Theorem"
+      ],
+      "notes": "In allgemeinen Potentialen gilt <V'(x)> nicht gleich V'(<x>); die Näherung hängt von Zustand und Potential ab."
+    },
+    {
+      "claim": "Spin ist intrinsischer quantenmechanischer Drehimpuls, nicht die klassische Rotation eines kleinen Körpers; Erwartungswerte sind nicht individuelle Messereignisse.",
+      "status": "SOURCE_REPORT",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=RavR29kXUGw"
+      ],
+      "notes": "Die Aussagen sind didaktische Korrekturen aus dem erklärenden Transkript; einzelne Beispiele sind im Report begrifflich präzisiert."
+    },
+    {
+      "claim": "Bohmsche Mechanik ergänzt die Wellenfunktion um Teilchenkonfigurationen und Führungsdynamik; das Standardmodell ist deterministisch, aber nichtlokal.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=THu3tWcZnC4",
+        "https://plato.stanford.edu/entries/qm-bohm/"
+      ],
+      "notes": "Die im Report gezeigte Führungsform ist eine übliche spinlose nichtrelativistische Variante."
+    },
+    {
+      "claim": "Everett/Many-Worlds erhält unitäre universelle Entwicklung und beschreibt effektiv dekohärente Zweige; Ontologie und empirischer Formalismus bleiben getrennt.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://www.youtube.com/watch?v=THu3tWcZnC4",
+        "https://plato.stanford.edu/entries/qm-manyworlds/",
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ],
+      "notes": "Dekohärenz erklärt Interferenzunterdrückung, entscheidet jedoch nicht automatisch alle philosophischen Fragen des Messproblems."
+    },
+    {
+      "claim": "Fünf didaktische Quests können Unschärfe, Casimir-Randbedingungen, Schrödinger/Korrespondenz, Missverständnisse und Quanteninterpretationen prüfbar trennen.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/22",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/271",
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/304"
+      ],
+      "notes": "Quest designs only; no quantum runtime or solver is implemented."
+    }
+  ],
+  "links": [
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-episodes-031-032-033-034.md",
+      "reason": "Detailed transcript analysis, equations, caveats and interpretation comparison."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "research/learning-paths/2026-12-30-aristoteles-to-stringtheorie-research-matrix.json",
+      "reason": "Adds uncertainty, Schrödinger dynamics, Ehrenfest and interpretation concepts with tests."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #22 — LUMINI compiler and engine contract",
+      "reason": "Complex state amplitudes, unitary propagation and operator structures need explicit typed IR/adapter support."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "Issue #271 — Formal Methods Bridge",
+      "reason": "Uncertainty inequalities, norm conservation, Ehrenfest identities and Casimir ideal limits are candidates for assumption-scoped tests."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #304 — Knowledge Forge; PR #291 — Training Register",
+      "reason": "Train distinction between formalism, measurement, ontology and empirical evidence."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "PR #293 — Cognitive Lab and Boolean validation",
+      "reason": "The claim-court interface can use existing validation patterns without treating logic as physics."
+    }
+  ],
+  "routing": {
+    "route": "BACKLOG",
+    "reason": "The transcript batch and source-gated precision topics are documented. Runtime work requires existing Model-IR/adapter agreements and current P0/P1 priority; no second quantum engine or interpretation ontology is to be created.",
+    "target_quest": "Existing Physics A–Z / Knowledge Forge / Q279 route",
+    "next_action": "DESIGN_MICRO_LESSON",
+    "creates_new_project": false
+  }
+}
