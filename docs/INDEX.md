@@ -49,6 +49,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Forschung und konkrete Artefakte
 
 - [Physics A–Z Atlas](PHYSICS_AZ_ATLAS.md) — Strukturvorschlag für physikalische Begriffe.
+- [Legacy GravitySim 2023 — Reverse Engineering and Integration](LEGACY_GRAVITY_SIM_2023_REVERSE_ENGINEERING_AND_INTEGRATION_2026-12-30.md) — Analyse des hochgeladenen Java/Eclipse-Archivs: reparierbare Buttonleiste, Code-Audit, 3D-Kraftpfad, Szenariogeneratoren und Integrationsplan für das bestehende Gravity Lab.
+- [Legacy Java Archive — Rediscovery, Reuse and Privacy Audit](LEGACY_JAVA_ARCHIVE_REDISCOVERY_AND_PRIVACY_AUDIT_2026-12-30.md) — Bestandsaufnahme des öffentlichen Alt-Repositories: GravitySim, LUMINI/Morse, Evolution/Ecology, 4D, Mandelbrot, serious games, ACM-Portabilität, technische Prüfhinweise und Datenschutz-Gate; ZIPs mit offenem Prüfstatus bleiben ausdrücklich unbestätigt.
+- [GravitySim ↔ Infinity Canvas — Integration and Research Savepoint](GRAVITY_SIM_INFINITY_CANVAS_INTEGRATION_SAVEPOINT_2026-12-30.md) — erweiterter Savepoint zu Legacy-Pair-Sampling, ACM-Portabilität, grüner Parameter-Matrix, Infinity-Canvas-Kamera, variablen Achsen, Massepunkt-Clipboard, Orbit-Initialisierung, Präzision und Forschungsquests.
 - [Planet Earth: habitability and evolution](PLANET_EARTH_HABITABILITY_AND_EVOLUTION.md) — Forschungs- und Simulationskonzept.
 - [Life to Biosphere: Evolution and Regenerative Agriculture](LIFE_TO_BIOSPHERE_EVOLUTION_AND_REGENERATIVE_AGRICULTURE_2026-12-19.md) — evidenzbewusste Quest-Spezifikation von präbiotischer Chemie über Ökosysteme und Landwirtschaft bis zu Astrobiologie und geschlossenen Lebenserhaltungssystemen; Status BACKLOG, keine neue Engine.
 - [Global research report (2026-11-06)](../research/MATRIXGAME_GLOBAL_RESEARCH_2026-11-06.md) — datierte Synthese; Evidenz- und Quellenstatus beachten.
