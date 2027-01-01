@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixgame.example/schemas/gravity-snapshot-v1.schema.json",
+  "title": "Matrixgame Gravity Snapshot v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "engine",
+    "integrator",
+    "model",
+    "units",
+    "parameters",
+    "state",
+    "metrics",
+    "provenance"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "engine": {
+      "type": "string"
+    },
+    "integrator": {
+      "const": "velocity-verlet"
+    },
+    "model": {
+      "const": "newtonian-point-mass-direct-sum"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scenario": {
+      "type": "string"
+    },
+    "units": {
+      "type": "object",
+      "required": [
+        "system",
+        "note"
+      ],
+      "properties": {
+        "system": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "required": [
+        "G",
+        "softening",
+        "dt"
+      ],
+      "properties": {
+        "G": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "softening": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "time",
+        "bodies"
+      ],
+      "properties": {
+        "time": {
+          "type": "number"
+        },
+        "bodies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "mass",
+              "position",
+              "velocity"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mass": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "position": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                }
+              },
+              "velocity": {
+                "type": "object",
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "kinetic": {
+          "type": "number"
+        },
+        "potential": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "momentum": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minDistance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "energyDrift": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "implementation",
+        "javaReference",
+        "parityStatus"
+      ],
+      "properties": {
+        "implementation": {
+          "type": "string"
+        },
+        "javaReference": {
+          "type": "string"
+        },
+        "parityStatus": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
