@@ -50,6 +50,22 @@ test("snapshot declares model units and independent Java parity status", () => {
   assert.match(snapshot.provenance.parityStatus, /not yet/);
 });
 
+test("single-body state has no pair distance and remains valid for decisions", () => {
+  const scenario = preset("binary");
+  const single = {
+    time: 0,
+    bodies: [{
+      id: "solo", mass: 2,
+      position: { x: 0, y: 0, z: 0 },
+      velocity: { x: 0.1, y: 0, z: 0 }
+    }]
+  };
+  const metrics = measure(single, scenario.config);
+  assert.equal(metrics.minDistance, null);
+  const decision = evaluateSimulation(metrics, scenario.config);
+  assert.equal(decision.status, "CONTINUE");
+});
+
 test("decision rules recommend reducing dt when energy drift exceeds threshold", () => {
   const result = evaluateSimulation(
     { total: -1, energyDrift: 0.01, momentum: 0, minDistance: 1 },
