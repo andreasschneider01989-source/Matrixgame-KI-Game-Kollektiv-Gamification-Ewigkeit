@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "signal_id": "RS-20261231-001",
+  "captured_at": "2026-12-31T12:05:00+01:00",
+  "source": {
+    "kind": "repository",
+    "url": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/commit/3c3e72ca7a5a28a564a0c7a5be256f8220661853",
+    "title": "Gravity Infinity Workbench source upload and close-approach experiment",
+    "creator_or_publisher": "Andreas Schneider",
+    "published_at": "2026-12-31",
+    "access_status": "public",
+    "content_status": "parsed_text",
+    "language": "de",
+    "notes": "User-reported successful test of the v0.2 executable JAR; the main-branch upload commit contains multiple Java source/package copies. The JAR and local Windows test environment were not independently inspected in this repository commit."
+  },
+  "topic": {
+    "primary": "Two-body gravitational close approach and velocity-distance scaling",
+    "tags": [
+      "GravityInfinityWorkbench",
+      "Velocity-Verlet",
+      "Plummer softening",
+      "close encounter",
+      "energy conservation",
+      "force comparison",
+      "electroweak theory"
+    ],
+    "domain": "physics"
+  },
+  "digest": {
+    "short_summary": "A successful user test of Gravity Infinity Workbench v0.2 makes it possible to inspect both masses' position and velocity during a very close approach. The current near-approach preset is a symmetric radial fall from rest with G=1 MODEL units, initial separation 0.01, Plummer softening epsilon=1e-5 and dt=1e-9. The user's proposed v proportional to 1/r relationship is preserved as a hypothesis. Energy conservation predicts v proportional to r^(-1/2) in the unsoftened close radial-fall regime; Plummer softening makes the speed finite and eventually saturating below epsilon. Existing issue #350 is the research route.",
+    "why_it_matters": "The interactive workbench turns a broad force-unification intuition into a measurable experiment. It can log separation, radial/transverse speed, acceleration, energy and angular momentum, then compare fitted exponents against analytic baselines and timestep/softening convergence. It also provides a user-tested UI checkpoint.",
+    "limitations": [
+      "User observation is not a calibrated measurement dataset; no raw trajectory CSV from the user's session is present.",
+      "Preset quantities are MODEL units, not SI units or m/s.",
+      "The preset uses point masses and Plummer softening; it has no material contact, hydrodynamics or nuclear interaction.",
+      "At r much smaller than epsilon, speed saturates; the run cannot demonstrate the unsoftened singular point-mass limit.",
+      "A classical Newtonian two-body simulation cannot validate QCD, weak interactions, or force unification.",
+      "The uploaded main-branch commit includes overlapping package copies; source layout/build reproducibility still needs review."
+    ]
+  },
+  "claims": [
+    {
+      "claim": "The user reports that the v0.2 executable JAR started and the near-approach simulation and time-slowing controls worked on their Windows machine.",
+      "status": "SOURCE_REPORT",
+      "notes": "User report, 2026-12-31; not an independent test of the user's machine."
+    },
+    {
+      "claim": "The near-approach preset starts two equal masses at rest at positions (-0.005,0,0) and (+0.005,0,0), with G=1, epsilon=1e-5 and dt=1e-9.",
+      "status": "MODEL",
+      "evidence_refs": [
+        "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/blob/main/gravity/ui/gravity/ui/GravityInfinityWorkbench.java"
+      ],
+      "notes": "Read from the uploaded source variant; quantities are dimensionless MODEL units."
+    },
+    {
+      "claim": "The user's observation that approach speed scales approximately as 1/r is a hypothesis requiring logged data and a fit over an explicitly stated radial interval.",
+      "status": "HYPOTHESIS",
+      "notes": "The current preset is radial from rest, not an orbit with non-zero angular momentum."
+    },
+    {
+      "claim": "For unsoftened Newtonian radial fall from rest, conservation of energy gives v_rel squared proportional to (1/r - 1/r0), so v_rel approaches a r^(-1/2) scaling for r much smaller than r0.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation",
+        "https://openstax.org/books/university-physics-volume-1/pages/13-key-equations"
+      ],
+      "notes": "Derived from the Newtonian potential and energy conservation; it is a model prediction, not a claim about a new force."
+    },
+    {
+      "claim": "Plummer softening replaces 1/r by 1/sqrt(r^2+epsilon^2) in the potential and gives a finite central free-fall speed.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://doi.org/10.1093/mnras/stad3935"
+      ],
+      "notes": "The exact preset uses this style of softened pair interaction."
+    },
+    {
+      "claim": "Electromagnetic and weak interactions are unified in electroweak theory, while gravity is not part of the Standard Model; QCD and weak interactions require distinct physics modules rather than a Newtonian power-law substitution.",
+      "status": "INDEPENDENTLY_CORROBORATED",
+      "evidence_refs": [
+        "https://home.cern/science/physics/standard-model/",
+        "https://home.cern.ch/science/physics/z-boson/",
+        "https://www.energy.gov/science/doe-explainsthe-weak-force",
+        "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-qcd.pdf"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/350",
+      "reason": "Existing Gravity Lab precision, parameter and convergence work is the correct home for controlled velocity-distance exponent tests."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/353",
+      "reason": "The working live inspector and close-approach scenario provide a concrete UI reference for recovering and integrating legacy controls."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/269",
+      "reason": "Future integration must reuse the consolidated Gravity Lab engine and common snapshot rather than create another solver."
+    },
+    {
+      "relation": "EXTENDS",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/265",
+      "reason": "Close-encounter timestep convergence and step-doubling error control are directly relevant."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/260",
+      "reason": "The existing GravityEngine/Canvas development line is the physics integration anchor."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/261",
+      "reason": "Analytical Kepler references can provide an independent two-body validation route."
+    },
+    {
+      "relation": "CONTEXT_FOR",
+      "target_ref": "https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/issues/357",
+      "reason": "Display cadence and physics throughput must remain separate measurements."
+    }
+  ],
+  "routing": {
+    "route": "ACTIVE_QUEST",
+    "reason": "Attach the measured close-approach scaling experiment to the existing Gravity Lab precision and convergence programme. Preserve the current tested UI and avoid creating a parallel solver or renderer.",
+    "target_quest": "Gravity Lab #350 — precision, parameter and convergence sweep",
+    "next_action": "ADD_TEST",
+    "creates_new_project": false
+  }
+}
