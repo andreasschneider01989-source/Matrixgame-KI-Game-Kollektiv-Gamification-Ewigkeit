@@ -52,8 +52,10 @@ The decision module uses a relative energy-drift limit and a softening-aware clo
 
 ## Tests
 
-Run the following checks after compiling the Java adapter:
-    
+Compile the Java exporter from the repository root, then run the checks from the web workbench directory:
+
+    javac --release 11 -d gravity/build gravity/Vec3.java gravity/MassPoint.java gravity/GravityState.java gravity/GravityConfig.java gravity/GravityEngine.java gravity/GravitySnapshotCli.java
+    cd gravity/web-workbench
     npm run check:syntax
     npm test
     npm run test:parity
