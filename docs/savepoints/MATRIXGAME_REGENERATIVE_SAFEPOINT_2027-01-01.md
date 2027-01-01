@@ -50,6 +50,45 @@ All are open drafts or open PRs at the time of this snapshot. Verify current sta
 
 Do not upgrade these to claims of complete integration or scientific validation. They verify the workflows and tests that actually ran.
 
+## Session refresh — Gravity Web Workbench and decision records (1 January 2027)
+
+### Verified remote state
+
+- Gravity Web Workbench PR [#364](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/pull/364) is **open, draft, and not merged**. Its branch is `feature/gravity-matrixgame-web-workbench-2027`, at verified head commit `5668654a96bb6a281431da5b7dbc54232600ee6e`.
+- Its GitHub Actions run **#472** (run ID `53097488381`) completed with conclusion **success** on that exact head commit: [Matrixgame CI run #472](https://github.com/andreasschneider01989-source/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/actions/runs/53097488381).
+- Verified browser workbench files include `index.html`, `app.mjs`, `gravity-engine.mjs`, `decision-engine.mjs`, `package.json`, `README.md`, `Run-Workbench.bat`, snapshot schema/examples, Node tests, and the Java snapshot CLI adapter.
+- CI covers Java compilation, browser syntax and Node tests, existing Matrix Core and Infinity Canvas tests, and Java/Browser parity for the binary baseline after 12,566 steps at tolerance 2e-12.
+- **Parity boundary:** only the binary baseline is cross-runtime parity-verified. Close-encounter and figure-eight scenarios still need dedicated Java/Browser parity fixtures.
+- **Runtime boundary:** the UI is local browser software, not a deployed hosted service. The Windows launcher requires Python and serves the files over localhost. A manual browser smoke test is still outstanding.
+- The current Decision Engine is a deterministic, rule-based diagnostic layer. Its thresholds are engineering heuristics, not calibrated probabilities, trained strategy selection, or autonomous control. It does not yet learn from stored outcomes.
+
+### New requirement captured — persist strategy outcomes
+
+The next Decision Engine improvement should preserve each run as an auditable, replayable record before adding any learning behavior.
+
+Proposed `DecisionRunRecord v0.1` fields (specification only; not yet implemented):
+
+- `record_id`, `schema_version`, timestamp, run status, and source/provenance;
+- `strategy_id`, strategy/version, decision proposal, and human acceptance or rejection;
+- `scenario_id`, initial-state snapshot, engine/integrator version, parameters, units, and deterministic random seed (when stochasticity is enabled);
+- explicit objective/goal and success criteria defined before the run;
+- measured outcomes: energy drift, momentum, minimum separation, completion/failure reason, runtime, and other scenario-specific metrics;
+- links to the input snapshot, output snapshot, test evidence, and replay instructions.
+
+Recommended learning loop: **propose → run under recorded conditions → validate metrics → append the result → compare like-for-like runs → report uncertainty → human review → promote a strategy version**. Do not overwrite unsuccessful runs. Do not infer general success from one result or call observed frequencies calibrated probabilities. Keep stochastic seeds replayable and the physics engine separate from the strategy policy.
+
+### Browser capture boundary for this refresh
+
+The existing curated browser digest and ResearchSignal records are preserved in this PR's `research/inbox/` files. A fresh read of the currently open local browser tabs was attempted during this refresh, but the browser connection did not return tab IDs; therefore **no new live-tab content is claimed as captured**. Continue to exclude private messages, email, social accounts, personal journal content, credentials, and personal data from public repository files.
+
+### Resume order for this workstream
+
+1. Open the local browser workbench and perform a manual interaction/smoke test; record any UI defects.
+2. Add Java/Browser parity fixtures for close encounter and figure-eight scenarios, with explicit model-unit assumptions.
+3. Define and test the versioned `DecisionRunRecord` contract and append-only local persistence.
+4. Add seeded parameter/strategy sweeps and comparable-run summaries.
+5. Only after enough validated records exist, evaluate a transparent strategy-ranking or learning method; retain baselines and human approval.
+
 ## Current next action
 
 **P1: review M0 of Issue #362 and complete the shared WorldSnapshot / RunManifest contract (M1).**
