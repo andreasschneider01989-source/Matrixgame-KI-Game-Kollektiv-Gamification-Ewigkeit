@@ -1,9 +1,32 @@
 # Matrixgame Development Orchestration & Continuity
 
-**Living document · Version 1.0 · Updated 2026-12-03**  
+**Living document · Version 1.1 · Updated 2027-01-01**  
 **Purpose:** durable hand-off and execution map for human contributors and AI coding agents working on Matrixgame, Collective AI Games, Infinity Canvas and reusable simulation modules.
 
 This file is the repository's operational source of truth for the next development sequence. It is not a claim that planned modules are implemented. Always verify current GitHub issue, PR and CI state before acting.
+
+
+## Current session handoff — 2027-01-01
+
+The earlier priority tables below are historical continuity records. For the current sequence, use the dated synthesis and savepoint below as the latest operational override:
+
+- [Regenerative Safe Point — 1 January 2027](savepoints/MATRIXGAME_REGENERATIVE_SAFEPOINT_2027-01-01.md)
+- [Grand Browser / Project Synthesis — 1 January 2027](../research/inbox/2027-01-01-matrixgame-grand-synthesis.md)
+- [Integration Map — 1 January 2027](architecture/MATRIXGAME_INTEGRATION_MAP_2027-01-01.md)
+- [Research → Quest → Agent Governance v0.1](automation/RESEARCH_TO_QUEST_AND_AGENT_GOVERNANCE_V0_1.md)
+- [ResearchSignal batch — 1 January 2027](../research/inbox/2027-01-01-browser-project-signals.jsonl)
+
+### Updated priority override
+
+1. **P0 — protect user work and existing savepoints.** Do not overwrite RTS v0.8 or Gravity Java. Do not push the Qwen Coder local task snapshot; its checkout failed and its visible local snapshot showed mass deletions. The private Google Docs journal showed unsaved changes; the owner must save it manually.
+2. **P1 — complete Infinity Simulation Lab M0 and M1** under Issue #362: reproduce the runnable prototype, then define/validate the shared WorldSnapshot and RunManifest contracts.
+3. **P1 — integrate existing snapshots read-only.** Start with Gravity Java/browser snapshot and a read-only Infinity Canvas run card; then test the RTS snapshot path. Camera/view changes must not mutate authoritative state.
+4. **P1 — continue RTS viewport Issue #314** from the preserved v0.8 savepoint with cursor-anchored zoom and a conflict-free pan gesture, backed by input and immutability tests.
+5. **P2 — cross-game QuestSpec.** PR #326 is stacked on LUMINI PR #305 and remains a synthetic reference slice. Review dependency order before using it as a production contract.
+6. **P3 — research and optional rendering.** Continue the 143-video transcript pipeline; treat Skywork Matrix-Game 4.0 as an optional renderer only after license/hardware/latency review.
+7. **P4 — background automation.** Build draft-only ResearchSignal → WorkPacket → PR flows. Scheduled GitHub Actions must be merged to the default branch to run; external posting, merge and data export remain human-approved.
+
+Do not start a new universal engine, a parallel knowledge database, a new compiler/runtime or a large 3D rewrite while these P1 contracts remain unfinished.
 
 ## 1. Session-start protocol — read this first
 
@@ -170,3 +193,13 @@ For each later session append:
 - Key cross-domain synthesis: dynamic systems can be compared through state → input/observation → transformation → feedback → adaptation → evidence → governance, but biological, AI, social, urban and physical mechanisms must not be conflated.
 - Next step only after a stable P0/P1 checkpoint: validate one sample ResearchSignal JSON record and add a compact fixture; then route one signal to an existing quest.
 - The current video analysis used accessible public transcripts/descriptions where available; the WELT Space cosmology page was unavailable/metadata-inconsistent and remains title-only. Some open tabs and private conversation pages were not fully accessible.
+
+
+### 2027-01-01 — browser and project synthesis safe point
+
+- Captured a privacy-conscious browser/project digest in `research/inbox/2027-01-01-matrixgame-grand-synthesis.md` and 10 machine-readable ResearchSignals.
+- Added the canonical integration map and draft-only research/agent governance specification.
+- Reconciled current RTS v0.8, Infinity Simulation Lab, Gravity Web Workbench, Matrix Control Deck, LUMINI, Grid Tactics and 143-video learning-path work against live GitHub and monday.com status.
+- Verified CI: #361 Python run 53095029676 success; #364 Matrixgame CI 53097488381 success; #365 Python run 53099042437 success; #360 Python run 53082640189 success.
+- Important limitations: all named PRs remain unmerged; the Gravity parity check covers the binary baseline only; Infinity Simulation Lab is not yet a live Java/Canvas adapter; Matrix Control Deck is a local navigation UI, not a canonical world model.
+- Current next action: review Issue #362 M0 and complete M1 WorldSnapshot/RunManifest before adding further engines or automation.
