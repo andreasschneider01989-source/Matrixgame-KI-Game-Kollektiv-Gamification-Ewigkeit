@@ -23,6 +23,7 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [YouTube Signal Batch 19.12.2026](../research/inbox/2026-12-19-youtube-signal-batch.md) — vorlesefreundliche Auswertung der geöffneten Videothemen mit Quellenstatus und Verknüpfungen zu bestehenden Matrixgame-Quests.
 - [Life, Agriculture and Astrobiology Signal Batch 19.12.2026](../research/inbox/2026-12-19-life-agriculture-astrobiology-video-batch.md) — aktuelle offene Tabs, Transkript-/Kommentarstatus, Wissenschaftsquellen und Routing zur Evolution-Lab-Quest.
 - [OMNI × Matrixgame — Regenerative Life Systems v0.4](OMNI_REGENERATIVE_LIFE_SYSTEMS_V0_4.md) — Lern- und Modellpfad zu genetischem Code, früher Embryonalentwicklung, Zellseneszenz, Telomer-Trade-offs und freiwilligem Wohlbefinden.
+- [OMNI Regenerative Life ResearchSignals 008–014](../research/inbox/2027-01-01-omni-regenerative-life-signals.jsonl) — sieben strukturierte, versionierte Quellen-/Claim-/Evidence-/Routing-Datensätze.
 - [OMNI Regenerative Life Research Intake (01.01.2027)](../research/inbox/2027-01-01-omni-regenerative-life-systems.md) — drei Transkriptanker, weitere OMNI-Metadaten-Kandidaten, Primärquellen und offene Forschungsfragen.
 
 - [Matrixgame × Geodesic Observer — Collaboration, Impact and Funding Readiness](MATRIXGAME_GEODESIC_COLLABORATION_IMPACT_AND_FUNDING_READINESS_2026-12-18.md) — Vergleich beider Forschungsarchitekturen, Proof-to-Simulation-Plan, verantwortliche Open-Source-Kollaboration und Förder-/Supportpfade (Snapshot 18.12.2026).
