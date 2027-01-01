@@ -47,7 +47,7 @@ test("snapshot declares model units and independent Java parity status", () => {
   const snapshot = buildSnapshot(scenario.state, scenario.config, metrics, "binary");
   assert.equal(snapshot.schemaVersion, 1);
   assert.equal(snapshot.units.system, "MODEL");
-  assert.match(snapshot.provenance.parityStatus, /not yet/);
+  assert.match(snapshot.provenance.parityStatus, /binary baseline CI parity verified/);
 });
 
 test("single-body state has no pair distance and remains valid for decisions", () => {
