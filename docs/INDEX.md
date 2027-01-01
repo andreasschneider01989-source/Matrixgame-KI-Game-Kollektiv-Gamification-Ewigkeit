@@ -39,6 +39,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 - [Fragment 6 – Gesamtsynthese und Zukunftsarchitektur](FRAGMENT_6_SYNTHESIS_AND_FUTURE_ARCHITECTURE_2026-11-23.md) — kuratierte Auswertung des historischen Journals, wissenschaftliche Korrekturen, Governance und Realisierungsplan.
 - [Fragment 6 – kuratiertes Linkregister](FRAGMENT_6_CURATED_LINK_REGISTER_2026-11-23.md) — ausgewählte Primärlinks und Anschlussstellen; keine pauschale Inhaltsbestätigung der externen Ziele.
 
+## Interaktion und Zugänglichkeit
+
+- [Matrixgame Interaction Layer — Voice, Chat and Quest Actions](MATRIXGAME_VOICE_CHAT_INTERFACE_LAYER_2027-01-01.md) — proposed shared response contract for read-aloud, chat cards, permission-aware actions, accessible pacing and voluntary quest flow.
+
 ## Lernen und soziale Gestaltung
 
 - [Learning Quests and Responsible Gamification](LEARNING_QUESTS_AND_GAMIFICATION.md) — Vorschläge für freiwillige Lernmechaniken.
