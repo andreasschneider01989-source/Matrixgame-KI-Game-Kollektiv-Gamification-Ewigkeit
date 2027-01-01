@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <title>Matrixgame · Gravity & Decision Workbench</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090f1d; --panel: #111b2d; --panel2: #152238; --line: #283852;
+      --text: #e8eef8; --muted: #9aaac1; --cyan: #66d9e8; --green: #84e1b4;
+      --amber: #ffca7a; --red: #ff818d; --violet: #b7a4ff; --shadow: 0 18px 50px #0005;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: var(--text); background:
+      radial-gradient(900px 500px at 65% -10%, #1b3555 0%, transparent 65%),
+      radial-gradient(600px 500px at -10% 70%, #1c2547 0%, transparent 60%), var(--bg); }
+    button, input, select { font: inherit; }
+    button { color: var(--text); cursor: pointer; border: 1px solid var(--line); background: #1a2a42; border-radius: 10px; padding: 9px 12px; transition: .15s ease; }
+    button:hover { border-color: #5a789e; background: #223b59; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    button.primary { color: #06121d; font-weight: 750; border-color: transparent; background: linear-gradient(135deg, #7be2e8, #8ee6ba); }
+    button.ghost { background: transparent; }
+    button.danger { color: #ffc2c6; }
+    input, select { width: 100%; color: var(--text); background: #0c1627; border: 1px solid var(--line); border-radius: 8px; padding: 8px 9px; min-width: 0; }
+    input[type="range"] { padding: 0; accent-color: var(--cyan); }
+    input[type="file"] { padding: 7px; font-size: 12px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding: 18px clamp(16px,3vw,34px); border-bottom:1px solid #26364c; background:#0a1220cc; backdrop-filter: blur(16px); position:sticky; top:0; z-index:4; }
+    .brand { display:flex; gap:13px; align-items:center; min-width:0; }
+    .brand-mark { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; color:#071520; font-weight:900; letter-spacing:-2px; background:linear-gradient(145deg,#86e7ee,#ad9cff); box-shadow:0 6px 24px #66d9e833; }
+    .brand h1 { font-size:16px; margin:0; letter-spacing:.02em; }
+    .brand p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+    .top-actions { display:flex; align-items:center; gap:9px; }
+    .pill { font-size:11px; font-weight:750; letter-spacing:.12em; padding:7px 10px; border:1px solid #41627a; border-radius:999px; color:var(--cyan); background:#102537; white-space:nowrap; }
+    .pill.status { color:var(--green); border-color:#34654f; background:#10271f; }
+    .layout { display:grid; grid-template-columns: 310px minmax(0,1fr); gap:18px; padding:18px clamp(14px,2.4vw,30px) 34px; max-width:1800px; margin:0 auto; align-items:start; }
+    aside { display:grid; gap:13px; position:sticky; top:91px; max-height:calc(100vh - 110px); overflow:auto; padding-right:3px; }
+    .panel, .card { border:1px solid var(--line); background:linear-gradient(155deg,#152238ee,#0e1929f5); border-radius:16px; box-shadow:var(--shadow); }
+    .panel { padding:14px; }
+    .panel h2, .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:.13em; color:#b5c5d9; margin:0 0 12px; }
+    .field { display:grid; gap:6px; margin:10px 0; }
+    .field label { color:var(--muted); font-size:12px; display:flex; justify-content:space-between; gap:8px; }
+    .field small, .hint { color:#8194ad; font-size:11px; line-height:1.45; }
+    .button-row { display:flex; gap:7px; flex-wrap:wrap; margin-top:10px; }
+    .button-row button { flex:1; min-width:75px; }
+    .control-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .control-grid .field { margin:4px 0; }
+    .speed-row { display:grid; grid-template-columns:1fr 42px; align-items:center; gap:9px; }
+    .speed-readout { text-align:center; font-variant-numeric:tabular-nums; color:var(--cyan); font-size:12px; }
+    .body-editor { display:grid; gap:7px; }
+    .body-editor .field { margin:0; }
+    .body-editor .field label { font-size:11px; }
+    .body-editor .field input { padding:7px; }
+    .editor-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .file-actions { display:grid; gap:8px; }
+    .main { display:grid; gap:15px; min-width:0; }
+    .hero { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:18px 20px; }
+    .hero h2 { font-size:19px; letter-spacing:-.02em; text-transform:none; color:var(--text); margin:0 0 6px; }
+    .hero p { color:var(--muted); line-height:1.5; margin:0; font-size:13px; max-width:760px; }
+    .hero-tags { display:flex; gap:7px; flex-wrap:wrap; justify-content:flex-end; }
+    .tag { border:1px solid #334964; border-radius:7px; color:#abc3dc; padding:6px 8px; font-size:10px; letter-spacing:.05em; white-space:nowrap; }
+    .stage { overflow:hidden; }
+    .stage-head { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:13px 16px; border-bottom:1px solid var(--line); }
+    .stage-head strong { font-size:12px; letter-spacing:.08em; }
+    .stage-head span { font-size:11px; color:var(--muted); }
+    .canvas-wrap { position:relative; height:min(54vw,570px); min-height:360px; background:
+      radial-gradient(circle at 50% 50%, #1a2f4a 0%, #0c1626 65%, #0a1321 100%); }
+    canvas#universe { display:block; width:100%; height:100%; cursor:crosshair; }
+    .canvas-overlay { position:absolute; pointer-events:none; left:15px; top:13px; display:grid; gap:4px; font-size:10px; color:#8ca1bb; text-shadow:0 1px 5px #000; }
+    .canvas-overlay strong { color:#dcecff; font-size:11px; }
+    .canvas-footer { display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap; padding:10px 14px; border-top:1px solid var(--line); }
+    .legend { display:flex; align-items:center; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:11px; }
+    .dot { width:8px; height:8px; display:inline-block; border-radius:50%; margin-right:5px; box-shadow:0 0 10px currentColor; }
+    .zoom { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:11px; }
+    .zoom input { width:100px; }
+    .metrics { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+    .metric { padding:13px 14px; min-width:0; }
+    .metric span { display:block; color:var(--muted); font-size:11px; margin-bottom:8px; }
+    .metric strong { display:block; font-size:clamp(14px,1.55vw,20px); font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .metric small { display:block; color:#8095af; margin-top:5px; font-size:10px; }
+    .lower { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(260px,.9fr); gap:14px; }
+    .card-body { padding:15px 17px; }
+    .card-title { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+    .card-title h2 { margin:0; }
+    .card-title span { color:var(--muted); font-size:11px; }
+    #decision { border-left:3px solid var(--green); padding:12px 14px; border-radius:8px; background:#102820; }
+    #decision.review { border-color:var(--amber); background:#2b2114; }
+    #decision.caution { border-color:#f0b968; background:#2a2216; }
+    #decision.halt { border-color:var(--red); background:#301820; }
+    #decision strong { display:block; font-size:13px; margin-bottom:5px; }
+    #decision p { margin:0; font-size:12px; color:#c1cedd; line-height:1.5; }
+    #decision ul { color:#aebdd0; font-size:11px; padding-left:18px; margin:8px 0 0; line-height:1.5; }
+    .inspect-table { width:100%; border-collapse:collapse; font-size:11px; }
+    .inspect-table th { color:#8399b3; font-weight:600; text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+    .inspect-table td { padding:8px; border-bottom:1px solid #26364b; font-variant-numeric:tabular-nums; }
+    .inspect-table tr:last-child td { border-bottom:0; }
+    .inspect-table tr.selected { background:#1b3349; }
+    .inspect-table tr { cursor:pointer; }
+    .inspect-table tr:hover { background:#1a2b40; }
+    .bottom-note { font-size:11px; line-height:1.55; color:#879bb4; padding:0 3px; }
+    .bottom-note strong { color:#c8d7e8; }
+    .event-log { min-height:76px; max-height:150px; overflow:auto; display:grid; gap:7px; }
+    .event { display:flex; gap:10px; font-size:11px; color:#a8b8cb; line-height:1.4; }
+    .event time { white-space:nowrap; color:#6f88a5; font-variant-numeric:tabular-nums; }
+    .chart-wrap { height:92px; }
+    canvas#energy-chart { width:100%; height:100%; display:block; }
+    .hidden { display:none !important; }
+    @media (max-width:1100px) { .metrics { grid-template-columns:repeat(3,minmax(0,1fr)); } .layout { grid-template-columns:280px minmax(0,1fr); } .lower { grid-template-columns:1fr; } }
+    @media (max-width:760px) {
+      .topbar { position:static; align-items:flex-start; } .top-actions { flex-direction:column; align-items:flex-end; }
+      .layout { grid-template-columns:1fr; } aside { position:static; max-height:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      aside .panel:first-child, aside .panel:last-child { grid-column:1/-1; }
+      .canvas-wrap { height:420px; min-height:320px; } .hero { flex-direction:column; } .hero-tags { justify-content:flex-start; }
+    }
+    @media (max-width:480px) { aside { grid-template-columns:1fr; } .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .canvas-wrap { height:340px; } .brand p { max-width:190px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">MG</div>
+      <div><h1>GRAVITY & DECISION WORKBENCH</h1><p>Matrixgame · Simulation / Inspect / Compare</p></div>
+    </div>
+    <div class="top-actions">
+      <span class="pill">REFERENCE MODEL · v0.1</span>
+      <span id="run-state" class="pill status">PAUSED</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside aria-label="Simulation controls">
+      <section class="panel">
+        <h2>01 · Szenario</h2>
+        <div class="field"><label for="scenario">Startkonfiguration</label>
+          <select id="scenario">
+            <option value="binary">Kreisendes Doppelsternsystem</option>
+            <option value="encounter">Nahbegegnung mit Softening</option>
+            <option value="figure8">Drei-Körper-Figur-8</option>
+          </select>
+        </div>
+        <p id="scenario-note" class="hint">Normierte Modell-Einheiten. Zwei gleiche Massen auf einer kreisförmigen Bahn.</p>
+        <div class="button-row">
+          <button id="run" class="primary">▶ Start</button>
+          <button id="step" class="ghost">+ Schritt</button>
+          <button id="reset" class="ghost">↺ Reset</button>
+        </div>
+        <div class="field"><label for="speed">Schritte pro Bild <span id="speed-value">8</span></label>
+          <div class="speed-row"><input id="speed" type="range" min="1" max="64" value="8"><span class="speed-readout" id="speed-readout">8×</span></div>
+          <small>Darstellungsrate – keine Änderung der Modellzeit Δt.</small>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>02 · Modellparameter</h2>
+        <div class="control-grid">
+          <div class="field"><label for="g">G (Modell)</label><input id="g" type="number" step="0.1" min="0.000001" value="1"></div>
+          <div class="field"><label for="softening">Softening ε</label><input id="softening" type="number" step="0.001" min="0" value="0"></div>
+          <div class="field"><label for="dt">Zeitschritt Δt</label><input id="dt" type="number" step="0.0001" min="0.000000001" value="0.001"></div>
+          <div class="field"><label for="drift-limit">Drift-Grenze</label><input id="drift-limit" type="number" step="0.00001" min="0.00000001" value="0.0001"></div>
+        </div>
+        <p class="hint">G, Länge, Masse und Zeit sind Modellgrößen, solange keine SI-Kalibrierung dokumentiert ist.</p>
+      </section>
+
+      <section class="panel">
+        <h2>03 · Massepunkt-Inspektor</h2>
+        <div class="field"><label for="body-select">Ausgewählter Körper</label><select id="body-select"></select></div>
+        <div class="body-editor">
+          <div class="editor-grid">
+            <div class="field"><label for="body-mass">Masse</label><input id="body-mass" type="number" step="0.1" min="0.000001"></div>
+            <div class="field"><label for="body-id">ID</label><input id="body-id" type="text" maxlength="24"></div>
+          </div>
+          <div class="editor-grid">
+            <div class="field"><label for="body-x">Position x</label><input id="body-x" type="number" step="0.01"></div>
+            <div class="field"><label for="body-y">Position y</label><input id="body-y" type="number" step="0.01"></div>
+            <div class="field"><label for="body-z">Position z</label><input id="body-z" type="number" step="0.01"></div>
+            <div class="field"><label for="body-vx">Geschwindigkeit vx</label><input id="body-vx" type="number" step="0.01"></div>
+            <div class="field"><label for="body-vy">Geschwindigkeit vy</label><input id="body-vy" type="number" step="0.01"></div>
+            <div class="field"><label for="body-vz">Geschwindigkeit vz</label><input id="body-vz" type="number" step="0.01"></div>
+          </div>
+        </div>
+        <div class="button-row"><button id="apply-body">Anfangszustand anwenden</button></div>
+        <div class="button-row"><button id="add-body">+ Massepunkt</button><button id="remove-body" class="danger">Entfernen</button></div>
+        <p class="hint">Änderungen werden beim Anwenden als neuer Anfangszustand übernommen und setzen die Simulationszeit zurück.</p>
+      </section>
+
+      <section class="panel">
+        <h2>04 · Daten & Übergabe</h2>
+        <div class="file-actions">
+          <button id="export" class="primary">↓ Zustand als JSON exportieren</button>
+          <label class="hint" for="import-file">Vorhandenen Snapshot laden</label>
+          <input id="import-file" type="file" accept=".json,application/json">
+        </div>
+        <p class="hint">Export enthält Modellparameter, Anfangs-/Momentanzustand, Messwerte und Provenienz. Kein automatischer Upload.</p>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section class="card hero">
+        <div><h2 id="scenario-title">Kreisendes Doppelsternsystem</h2>
+          <p>Ein visueller Modellraum für Newtonsche N-Körper-Dynamik und nachvollziehbare Entscheidungsregeln. Körper auswählen, Anfangswerte ändern, simulieren und den Zustand für spätere Module exportieren.</p></div>
+        <div class="hero-tags"><span class="tag">N-BODY · O(N²)</span><span class="tag">VELOCITY-VERLET</span><span class="tag">MODEL UNITS</span></div>
+      </section>
+
+      <section class="card stage">
+        <div class="stage-head"><strong>SIMULATION SPACE · X/Y PROJECTION</strong><span>Scroll / Zoom unten · Klick auf Körper zum Inspizieren</span></div>
+        <div class="canvas-wrap">
+          <canvas id="universe" aria-label="Interaktive zweidimensionale Projektion der Massepunkte"></canvas>
+          <div class="canvas-overlay"><strong>LIVE STATE</strong><span id="overlay-time">t = 0.000000</span><span id="overlay-bodies">2 bodies</span></div>
+        </div>
+        <div class="canvas-footer">
+          <div class="legend"><span><i class="dot" style="background:#73ddea;color:#73ddea"></i>Massepunkt A</span><span><i class="dot" style="background:#b6a2ff;color:#b6a2ff"></i>Massepunkt B</span><span>— Bahnspur</span></div>
+          <div class="zoom"><span>Zoom</span><input id="zoom" type="range" min="0.45" max="3" value="1" step="0.05"><span id="zoom-value">1.00×</span><button id="clear-trails" class="ghost">Spuren leeren</button></div>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Live Messwerte">
+        <div class="card metric"><span>Modellzeit t</span><strong id="metric-time">0.000000</strong><small>kumulierte Integrationszeit</small></div>
+        <div class="card metric"><span>Gesamtenergie E</span><strong id="metric-energy">—</strong><small id="metric-energy-parts">K + U</small></div>
+        <div class="card metric"><span>Relativer Energie-Drift</span><strong id="metric-drift">0.000%</strong><small>gegen Anfangsenergie</small></div>
+        <div class="card metric"><span>Impulsbetrag |p|</span><strong id="metric-momentum">—</strong><small>Gesamtimpuls</small></div>
+        <div class="card metric"><span>Min. Abstand</span><strong id="metric-distance">—</strong><small>kleinster Paarabstand</small></div>
+      </section>
+
+      <div class="lower">
+        <section class="card">
+          <div class="card-body">
+            <div class="card-title"><h2>Energie-Drift · Verlauf</h2><span id="chart-label">relative Abweichung</span></div>
+            <div class="chart-wrap"><canvas id="energy-chart" aria-label="Verlauf des relativen Energie-Drifts"></canvas></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-body">
+            <div class="card-title"><h2>Decision Engine</h2><span>transparent rules · no autopilot</span></div>
+            <div id="decision"><strong id="decision-title">Bereit</strong><p id="decision-reason">Starte einen Lauf, um die numerischen Prüfregeln auszuwerten.</p><ul id="decision-reasons"></ul></div>
+            <div class="button-row"><button id="apply-recommendation" class="hidden">Empfehlung anwenden: Δt halbieren</button></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-body">
+          <div class="card-title"><h2>Massepunkt-Tabelle</h2><span>Zeilen auswählen für Live-Inspektion</span></div>
+          <div style="overflow:auto">
+            <table class="inspect-table"><thead><tr><th>ID</th><th>Masse</th><th>x</th><th>y</th><th>vx</th><th>vy</th><th>|v|</th><th>|a|</th></tr></thead><tbody id="body-rows"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-body">
+          <div class="card-title"><h2>Run Log</h2><span id="log-count">0 events</span></div>
+          <div id="event-log" class="event-log"><div class="event"><time>READY</time><span>Workbench initialisiert. Wähle ein Szenario oder starte die Baseline.</span></div></div>
+        </div>
+      </section>
+      <p class="bottom-note"><strong>Wissenschaftliche Einordnung:</strong> Dies ist ein numerisches Referenzmodell für Punktmassen mit Velocity-Verlet. Die Darstellung projiziert x/y; z bleibt Teil des Zustands. Energie-Drift misst numerische Abweichung im gewählten diskreten Modell, nicht die Gültigkeit eines physikalischen Szenarios. Die Decision Engine liefert prüfbare Heuristiken, keine kalibrierten Wahrscheinlichkeiten. Java-Parität ist noch nicht automatisch bestätigt.</p>
+    </main>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
