@@ -16,6 +16,8 @@ on:
 permissions:
   contents: read
 
+# Gravity web workbench syntax, engine invariants, and Java/browser parity run alongside Matrix Core CI.
+
 jobs:
   java-tests:
     runs-on: ubuntu-latest
