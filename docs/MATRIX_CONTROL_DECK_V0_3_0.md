@@ -28,7 +28,7 @@ Private social, messaging, health, contact and personal journal contents are exc
 
 ## Boundaries
 
-The offline HTML has no credentials and cannot directly call authenticated ChatGPT connectors. Its handoff generator creates a structured task for the active ChatGPT conversation. External writes still require user approval. Video links and the embedded player require internet access; the core UI, local state and exports work offline.
+The standalone HTML companion is distributed as a separate review/build artifact; this source PR contains the reusable state adapter, its tests and the integration contract. The offline HTML has no credentials and cannot directly call authenticated ChatGPT connectors. Its handoff generator creates a structured task for the active ChatGPT conversation. External writes still require user approval. Video links and the embedded player require internet access; the core UI, local state and exports work offline.
 
 The Matrix Control graph is a deterministic toy model for learning how connected node values respond to coupling, rho and a resource budget. It is not a scientific forecast or an implementation of the physical/collective Matrix.
 
