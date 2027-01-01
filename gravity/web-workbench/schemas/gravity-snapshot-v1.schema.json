@@ -165,7 +165,10 @@
           "minimum": 0
         },
         "minDistance": {
-          "type": "number",
+          "type": [
+            "number",
+            "null"
+          ],
           "minimum": 0
         },
         "energyDrift": {
