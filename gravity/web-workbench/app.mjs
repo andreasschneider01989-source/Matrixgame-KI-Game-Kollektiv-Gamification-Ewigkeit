@@ -138,6 +138,14 @@ function applyDraft(nextBodies, message) {
   validateState(next);
   config = getConfigFromInputs();
   scenarioKey = "custom";
+  let customOption = $("scenario").querySelector('option[value="custom"]');
+  if (!customOption) {
+    customOption = document.createElement("option");
+    customOption.value = "custom";
+    customOption.textContent = "Eigenes Szenario";
+    $("scenario").append(customOption);
+  }
+  $("scenario").value = "custom";
   customScenario = {
     title: "Eigenes Szenario",
     note: "Bearbeiteter Anfangszustand. Die Anfangswerte und Modellparameter sind explizit konfiguriert.",
