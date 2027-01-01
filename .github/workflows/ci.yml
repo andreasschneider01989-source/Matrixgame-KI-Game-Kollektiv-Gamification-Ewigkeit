@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "matrixgame-core/**"
+      - "gravity/web-workbench/**"
       - ".github/workflows/ci.yml"
   pull_request:
     paths:
       - "matrixgame-core/**"
+      - "gravity/web-workbench/**"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
@@ -38,3 +40,20 @@ jobs:
           mkdir -p build
           javac --release 21 -encoding UTF-8 -d build MatrixgameInfinityCanvas.java ResearchWorkspace.java
           java -cp build ordner1.MatrixgameInfinityCanvas --selftest
+
+  browser-gravity-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            /gravity/web-workbench/
+          sparse-checkout-cone-mode: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Test browser gravity engine
+        working-directory: gravity/web-workbench
+        run: npm test
