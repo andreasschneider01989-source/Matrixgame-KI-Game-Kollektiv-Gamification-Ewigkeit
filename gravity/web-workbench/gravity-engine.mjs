@@ -138,7 +138,7 @@ export function measure(state, config, referenceEnergy = null) {
   const pMagnitude = Math.hypot(px, py, pz);
   const energyDrift = referenceEnergy === null || Math.abs(referenceEnergy) < Number.EPSILON
     ? 0 : Math.abs(total - referenceEnergy) / Math.abs(referenceEnergy);
-  return { kinetic, potential, total, momentum: pMagnitude, minDistance, energyDrift };
+  return { kinetic, potential, total, momentum: pMagnitude, minDistance: minDistance === Infinity ? null : minDistance, energyDrift };
 }
 
 export function preset(name) {
