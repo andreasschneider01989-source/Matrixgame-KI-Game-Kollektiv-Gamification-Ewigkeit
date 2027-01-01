@@ -225,7 +225,7 @@ function refresh() {
   $("metric-energy-parts").textContent = "K " + fmt(metrics.kinetic, 4) + " · U " + fmt(metrics.potential, 4);
   $("metric-drift").textContent = (metrics.energyDrift * 100).toFixed(5) + "%";
   $("metric-momentum").textContent = fmt(metrics.momentum, 7);
-  $("metric-distance").textContent = metrics.minDistance === Infinity ? "—" : fmt(metrics.minDistance, 6);
+  $("metric-distance").textContent = metrics.minDistance === null ? "—" : fmt(metrics.minDistance, 6);
   $("overlay-time").textContent = "t = " + fmt(state.time, 6);
   $("overlay-bodies").textContent = state.bodies.length + (state.bodies.length === 1 ? " body" : " bodies");
   driftHistory.push(metrics.energyDrift);
