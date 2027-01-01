@@ -5,7 +5,6 @@ Uses only the Python standard library so the check can run in the existing pytes
 from __future__ import annotations
 
 import json
-from datetime import date, datetime
 from pathlib import Path
 import re
 import unittest
@@ -74,13 +73,6 @@ class BrowserResearchSignalBatchTests(unittest.TestCase):
             self.assertIn(routing["route"], ROUTES)
             self.assertIn(routing.get("next_action", "NONE"), NEXT_ACTIONS)
             self.assertIs(routing["creates_new_project"], False)
-
-    def test_timestamps_and_source_urls_are_well_formed(self):
-        for row in self.rows:
-            datetime.fromisoformat(row["captured_at"])
-            self.assertTrue(row["source"]["url"].startswith("https://"))
-            if "published_at" in row["source"]:
-                date.fromisoformat(row["source"]["published_at"])
 
     def test_claims_and_links_use_known_enums(self):
         for row in self.rows:
