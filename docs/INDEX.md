@@ -16,6 +16,10 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Architektur und Zusammenarbeit
 
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
+- [Allesforschung Research Orchestrator v0.1.0](ALLESFORSCHUNG_RESEARCH_ORCHESTRATOR_V0_1.md) — additive, evidenzbewusste Priorisierung und Pareto-Analyse von Forschungsfragen über die bestehenden Matrixgame-Horizonte hinweg.
+- [OMNI Aging × Allesforschung Brief (01.01.2027)](../research/inbox/2027-01-01-omni-aging-allesforschung-brief.md) — Metadatenstand, Fachgebietsbrücken, acht Forschungsfragen, Lern- und Gesundheitsgrenzen.
+- [OMNI Aging Metadata ResearchSignal RS-20270101-015](../research/inbox/2027-01-01-omni-aging-metadata-signal.jsonl) — Metadaten aus der Nutzeransicht; kein wissenschaftlicher Evidenzbeleg.
+
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
 - [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) — dauerhafter Ablauf, um neue Videos, Tabs und Ideen zu erfassen, zu prüfen und an vorhandene Quests zu routen, ohne automatisch neue Projekte zu starten.
