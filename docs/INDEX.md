@@ -16,6 +16,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Architektur und Zusammenarbeit
 
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
+- [Matrixgame Matrix Control Deck v0.3.0](MATRIX_CONTROL_DECK_V0_3_0.md) — sieben Horizonte, lokaler Matrix-Control-Toy-Graph, bestehende Connector-/Workspace-Referenzen und Grenzen der Offline-Oberfläche.
+- [Matrix Control state adapter v0.1.0](../web/matrix-control-state-v0.1.js) — kleiner deterministischer UI-State-Adapter mit Node-Tests; kein zweiter Simulationskern.
+
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
 - [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) — dauerhafter Ablauf, um neue Videos, Tabs und Ideen zu erfassen, zu prüfen und an vorhandene Quests zu routen, ohne automatisch neue Projekte zu starten.
