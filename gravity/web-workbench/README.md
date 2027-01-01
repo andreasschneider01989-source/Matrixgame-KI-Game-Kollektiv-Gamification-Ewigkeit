@@ -4,7 +4,9 @@ A dependency-free browser companion for the existing Java Gravity Infinity Workb
 
 ## Start locally
 
-Use Node.js 20+ for tests. A browser needs a local HTTP server because the app uses native ES modules:
+Use Node.js 20+ for tests. A browser needs a local HTTP server because the app uses native ES modules.
+
+On Windows, double-click Run-Workbench.bat. Or start it manually:
 
     cd gravity/web-workbench
     npm test
@@ -26,7 +28,7 @@ Open http://localhost:8000 in a browser.
 
 The browser reference implementation follows the algorithm in gravity/GravityEngine.java: direct pair-force summation, equal-and-opposite pair forces, acceleration by mass, position drift, and velocity kick. Its equations and integrator are intended to be comparable with the Java engine.
 
-It is **not** a live Java binding and does not claim automatic Java/browser parity. The current snapshot is an explicit handoff format. A later Java adapter can export the same schema; a parity test can load the same seeded initial state in Java and JavaScript and compare positions, velocities, energy, and momentum after fixed step counts.
+It is **not** a live Java binding. The companion Java CLI exporter at gravity/GravitySnapshotCli.java emits the same version-1 JSON handoff format from the production GravityEngine. The automated parity test runs the same binary initial state for 12,566 fixed steps in Java and JavaScript, then compares positions, velocities, kinetic/potential/total energy, momentum and minimum separation with a 2e-12 tolerance.
 
 ## Snapshot contract (version 1)
 
@@ -50,22 +52,21 @@ The decision module uses a relative energy-drift limit and a softening-aware clo
 
 ## Tests
 
-npm test runs deterministic assertions for:
-1. Equal-binary acceleration symmetry.
-2. Energy drift and orbital separation over one binary period.
-3. Momentum conservation to floating-point tolerance.
-4. Rejection of coincident unsoftened bodies.
-5. Duplicate body-ID validation.
-6. Snapshot provenance and unit labels.
-7. Decision response to excessive energy drift.
+Run the following checks after compiling the Java adapter:
+    
+    npm run check:syntax
+    npm test
+    npm run test:parity
+
+The deterministic unit tests cover acceleration symmetry, energy drift and orbital separation, momentum conservation, singularity rejection, duplicate IDs, snapshot provenance, and decision behavior. The parity test compares Java and browser state after the same 12,566 steps.
 
 ## Planned integration increments
 
-1. **Java snapshot adapter:** add a documented JSON exporter to gravity/GravityInfinityWorkbench.java or a small adapter around GravityState.
-2. **Cross-runtime parity harness:** same scenario JSON → Java and browser engines → compare numeric outputs at N steps with tolerances.
+1. **Expand the Java exporter:** support the close-encounter and three-body presets, and allow explicit unit metadata.
+2. **Generalize parity tests:** compare multiple scenarios and step counts; retain declared tolerances and numerical-drift reports.
 3. **Matrixgame Decision API:** expose typed simulation observations and recommendation records through a versioned JSON interface.
 4. **Infinity Canvas bridge:** add a read-only card or node that renders exported run summaries and links back to the full workbench.
-5. **Python analysis:** parse snapshots for convergence studies, parameter sweeps, and plots without changing the engine's physical model.
+5. **Python analysis:** parse snapshots for convergence studies, parameter sweeps, convergence plots, and machine-readable reports.
 
 ## Scope and safety
 
