@@ -16,12 +16,20 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 ## Architektur und Zusammenarbeit
 
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
+- [Allesforschung Research Orchestrator v0.1.0](ALLESFORSCHUNG_RESEARCH_ORCHESTRATOR_V0_1.md) — additive, evidenzbewusste Priorisierung und Pareto-Analyse von Forschungsfragen über die bestehenden Matrixgame-Horizonte hinweg.
+- [OMNI Aging × Allesforschung Brief (01.01.2027)](../research/inbox/2027-01-01-omni-aging-allesforschung-brief.md) — Metadatenstand, Fachgebietsbrücken, acht Forschungsfragen, Lern- und Gesundheitsgrenzen.
+- [OMNI Aging Metadata ResearchSignal RS-20270101-015](../research/inbox/2027-01-01-omni-aging-metadata-signal.jsonl) — Metadaten aus der Nutzeransicht; kein wissenschaftlicher Evidenzbeleg.
+
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
 - [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) — dauerhafter Ablauf, um neue Videos, Tabs und Ideen zu erfassen, zu prüfen und an vorhandene Quests zu routen, ohne automatisch neue Projekte zu starten.
 - [Research Signal Schema](../matrixgame-protocol/research-signal.schema.json) — maschinenlesbarer Quellen-/Claim-/Crosslink-/Routing-Vertrag.
 - [YouTube Signal Batch 19.12.2026](../research/inbox/2026-12-19-youtube-signal-batch.md) — vorlesefreundliche Auswertung der geöffneten Videothemen mit Quellenstatus und Verknüpfungen zu bestehenden Matrixgame-Quests.
 - [Life, Agriculture and Astrobiology Signal Batch 19.12.2026](../research/inbox/2026-12-19-life-agriculture-astrobiology-video-batch.md) — aktuelle offene Tabs, Transkript-/Kommentarstatus, Wissenschaftsquellen und Routing zur Evolution-Lab-Quest.
+- [OMNI × Matrixgame — Regenerative Life Systems v0.4](OMNI_REGENERATIVE_LIFE_SYSTEMS_V0_4.md) — Lern- und Modellpfad zu genetischem Code, früher Embryonalentwicklung, Zellseneszenz, Telomer-Trade-offs und freiwilligem Wohlbefinden.
+- [OMNI Regenerative Life ResearchSignals 008–014](../research/inbox/2027-01-01-omni-regenerative-life-signals.jsonl) — sieben strukturierte, versionierte Quellen-/Claim-/Evidence-/Routing-Datensätze.
+- [OMNI Regenerative Life Research Intake (01.01.2027)](../research/inbox/2027-01-01-omni-regenerative-life-systems.md) — drei Transkriptanker, weitere OMNI-Metadaten-Kandidaten, Primärquellen und offene Forschungsfragen.
+
 - [Matrixgame × Geodesic Observer — Collaboration, Impact and Funding Readiness](MATRIXGAME_GEODESIC_COLLABORATION_IMPACT_AND_FUNDING_READINESS_2026-12-18.md) — Vergleich beider Forschungsarchitekturen, Proof-to-Simulation-Plan, verantwortliche Open-Source-Kollaboration und Förder-/Supportpfade (Snapshot 18.12.2026).
 - [Matrixgame × Geodesic Observer — Parallel World-Model and Knowledge-Evolution Savepoint](MATRIXGAME_GEODESIC_PARALLEL_WORLD_MODEL_AND_KNOWLEDGE_EVOLUTION_SAVEPOINT_2026-12-18.md) — parallele Forschungswege, Weltmodell-Spine, Korrekturen zur historischen Formelsammlung, gemeinsame Proof-to-Simulation-Quests und Verknüpfung von Issues #269–#272.
 - [Von Anonymous zur verantwortlichen kollektiven Intelligenz](../research/ANONYMOUS_HYDRA_TO_MATRIXGAME_2026-11-29.md) — historische Einordnung, Hydra-Governance, Zero Trust, LUMINI-Anschluss und sichere Entwicklungsquests.
