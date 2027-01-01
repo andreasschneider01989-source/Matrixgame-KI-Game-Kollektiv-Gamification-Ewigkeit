@@ -1,0 +1,521 @@
+{
+  "schema_version": "0.1.0",
+  "tree_id": "matrixgame.data-structures-engineering",
+  "title": "The Shape of Knowledge — Data Structures and Algorithms",
+  "status": "PROPOSED",
+  "created_at": "2026-12-30",
+  "source_signal_id": "RS-20261230-002",
+  "description": "A game-ready learning tree that also maps data structures to Matrixgame's existing knowledge, simulation, search and synchronization needs.",
+  "evidence_policy": {
+    "complexity_is_contextual": true,
+    "distinguish_expected_amortized_worst_case": true,
+    "benchmark_before_claiming_performance": true,
+    "correctness_before_optimization": true
+  },
+  "nodes": [
+    {
+      "id": "ds.workload-and-complexity",
+      "title": "Workload analysis and complexity",
+      "status": "PLANNED",
+      "prerequisites": [],
+      "unlocks": [
+        "ds.dynamic-array",
+        "ds.hash-map",
+        "ds.binary-heap",
+        "ds.graph"
+      ],
+      "learning_outcome": "Choose structures from operation patterns and constraints.",
+      "quest_id": "quest.ds.profile-the-workload"
+    },
+    {
+      "id": "ds.dynamic-array",
+      "title": "Dynamic arrays and sequences",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.workload-and-complexity"
+      ],
+      "unlocks": [
+        "ds.binary-heap",
+        "ds.event-log"
+      ],
+      "learning_outcome": "Store ordered entities, observations and time series.",
+      "quest_id": "quest.ds.compare-sequences"
+    },
+    {
+      "id": "ds.hash-map",
+      "title": "Hash maps and sets",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.workload-and-complexity"
+      ],
+      "unlocks": [
+        "ds.trie-and-concept-index",
+        "ds.transposition-table"
+      ],
+      "learning_outcome": "Resolve stable IDs and detect duplicates efficiently.",
+      "quest_id": "quest.ds.build-an-id-index"
+    },
+    {
+      "id": "ds.binary-heap",
+      "title": "Heaps and priority queues",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.dynamic-array",
+        "ds.workload-and-complexity"
+      ],
+      "unlocks": [
+        "ds.quest-scheduler"
+      ],
+      "learning_outcome": "Retrieve the next highest-priority quest transparently.",
+      "quest_id": "quest.ds.schedule-a-quest"
+    },
+    {
+      "id": "ds.balanced-tree",
+      "title": "Balanced search trees and B-trees",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.workload-and-complexity"
+      ],
+      "unlocks": [
+        "ds.ordered-archive"
+      ],
+      "learning_outcome": "Maintain ordered indexes and range queries.",
+      "quest_id": "quest.ds.keep-an-ordered-index"
+    },
+    {
+      "id": "ds.trie-and-concept-index",
+      "title": "Tries and multilingual concept lookup",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.hash-map"
+      ],
+      "unlocks": [
+        "ds.text-search"
+      ],
+      "learning_outcome": "Search LUMINI vocabulary by prefix and root.",
+      "quest_id": "quest.ds.find-a-concept"
+    },
+    {
+      "id": "ds.text-search",
+      "title": "Suffix arrays and inverted indexes",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.trie-and-concept-index"
+      ],
+      "unlocks": [
+        "ds.research-search"
+      ],
+      "learning_outcome": "Search large transcripts and source archives.",
+      "quest_id": "quest.ds.index-a-transcript"
+    },
+    {
+      "id": "ds.graph",
+      "title": "Adjacency lists and knowledge graphs",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.workload-and-complexity",
+        "ds.hash-map"
+      ],
+      "unlocks": [
+        "ds.graph-search",
+        "ds.tech-tree-scheduler"
+      ],
+      "learning_outcome": "Represent evidence, prerequisites, source relations and causal links.",
+      "quest_id": "quest.ds.connect-the-knowledge"
+    },
+    {
+      "id": "ds.graph-search",
+      "title": "BFS, DFS, topological sorting and shortest paths",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.graph"
+      ],
+      "unlocks": [
+        "ds.tech-tree-scheduler"
+      ],
+      "learning_outcome": "Navigate research paths and identify prerequisite order or cycles.",
+      "quest_id": "quest.ds.navigate-the-graph"
+    },
+    {
+      "id": "ds.event-log",
+      "title": "Queues, event logs and deterministic replay",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.dynamic-array"
+      ],
+      "unlocks": [
+        "ds.distributed-sync"
+      ],
+      "learning_outcome": "Preserve event order, snapshots and reproducible runs.",
+      "quest_id": "quest.ds.replay-a-world"
+    },
+    {
+      "id": "ds.spatial-index",
+      "title": "Grid, quadtree and spatial indexes",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.dynamic-array",
+        "ds.hash-map"
+      ],
+      "unlocks": [
+        "ds.canvas-scale"
+      ],
+      "learning_outcome": "Accelerate entity selection and neighborhood queries in large worlds.",
+      "quest_id": "quest.ds.find-nearby-entities"
+    },
+    {
+      "id": "ds.transposition-table",
+      "title": "Hash-based transposition tables",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.hash-map",
+        "ds.graph"
+      ],
+      "unlocks": [
+        "ds.strategy-search"
+      ],
+      "learning_outcome": "Reuse evaluated game states with collision-safe state keys.",
+      "quest_id": "quest.ds.reuse-search-states"
+    },
+    {
+      "id": "ds.quest-scheduler",
+      "title": "Evidence-aware quest scheduling",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.binary-heap",
+        "ds.graph"
+      ],
+      "unlocks": [],
+      "learning_outcome": "Order only eligible work by explicit value, risk and effort estimates.",
+      "quest_id": "quest.ds.build-a-gentle-scheduler"
+    },
+    {
+      "id": "ds.ordered-archive",
+      "title": "Persistent ordered research archive",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.balanced-tree",
+        "ds.event-log"
+      ],
+      "unlocks": [],
+      "learning_outcome": "Combine append-only history with indexed queries and snapshots.",
+      "quest_id": "quest.ds.archive-with-provenance"
+    },
+    {
+      "id": "ds.research-search",
+      "title": "Research search and retrieval benchmarks",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.text-search",
+        "ds.graph-search"
+      ],
+      "unlocks": [],
+      "learning_outcome": "Measure correctness, p50/p95 latency, memory and retrieval quality.",
+      "quest_id": "quest.ds.benchmark-retrieval"
+    },
+    {
+      "id": "ds.tech-tree-scheduler",
+      "title": "Technology dependency and unlock scheduler",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.graph-search",
+        "ds.quest-scheduler"
+      ],
+      "unlocks": [],
+      "learning_outcome": "Validate prerequisites and create replayable unlock events.",
+      "quest_id": "quest.ds.unlock-a-tech-tree"
+    },
+    {
+      "id": "ds.distributed-sync",
+      "title": "Offline queues and conflict-preserving synchronization",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.event-log",
+        "ds.hash-map"
+      ],
+      "unlocks": [],
+      "learning_outcome": "Synchronize authorized versioned updates without erasing conflicts.",
+      "quest_id": "quest.ds.sync-two-worlds"
+    },
+    {
+      "id": "ds.strategy-search",
+      "title": "Measured strategy search and optional caching",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.transposition-table",
+        "ds.quest-scheduler"
+      ],
+      "unlocks": [],
+      "learning_outcome": "Benchmark search depth, nodes, pruning, hit rate and memory.",
+      "quest_id": "quest.ds.optimize-grid-tactics"
+    },
+    {
+      "id": "ds.canvas-scale",
+      "title": "Canvas spatial scaling",
+      "status": "PLANNED",
+      "prerequisites": [
+        "ds.spatial-index",
+        "ds.graph"
+      ],
+      "unlocks": [],
+      "learning_outcome": "Maintain consistent entity IDs while zooming and filtering large scenes.",
+      "quest_id": "quest.ds.scale-the-canvas"
+    }
+  ],
+  "edges": [
+    [
+      "ds.workload-and-complexity",
+      "ds.dynamic-array",
+      "REQUIRES"
+    ],
+    [
+      "ds.workload-and-complexity",
+      "ds.hash-map",
+      "REQUIRES"
+    ],
+    [
+      "ds.workload-and-complexity",
+      "ds.binary-heap",
+      "REQUIRES"
+    ],
+    [
+      "ds.workload-and-complexity",
+      "ds.balanced-tree",
+      "REQUIRES"
+    ],
+    [
+      "ds.hash-map",
+      "ds.trie-and-concept-index",
+      "ENABLES"
+    ],
+    [
+      "ds.trie-and-concept-index",
+      "ds.text-search",
+      "ENABLES"
+    ],
+    [
+      "ds.hash-map",
+      "ds.graph",
+      "ENABLES"
+    ],
+    [
+      "ds.graph",
+      "ds.graph-search",
+      "REQUIRES"
+    ],
+    [
+      "ds.dynamic-array",
+      "ds.event-log",
+      "ENABLES"
+    ],
+    [
+      "ds.dynamic-array",
+      "ds.spatial-index",
+      "ENABLES"
+    ],
+    [
+      "ds.hash-map",
+      "ds.transposition-table",
+      "ENABLES"
+    ],
+    [
+      "ds.binary-heap",
+      "ds.quest-scheduler",
+      "IMPLEMENTS"
+    ],
+    [
+      "ds.balanced-tree",
+      "ds.ordered-archive",
+      "IMPLEMENTS"
+    ],
+    [
+      "ds.event-log",
+      "ds.ordered-archive",
+      "ENABLES"
+    ],
+    [
+      "ds.text-search",
+      "ds.research-search",
+      "REQUIRES"
+    ],
+    [
+      "ds.graph-search",
+      "ds.research-search",
+      "ENABLES"
+    ],
+    [
+      "ds.graph-search",
+      "ds.tech-tree-scheduler",
+      "IMPLEMENTS"
+    ],
+    [
+      "ds.quest-scheduler",
+      "ds.tech-tree-scheduler",
+      "ENABLES"
+    ],
+    [
+      "ds.event-log",
+      "ds.distributed-sync",
+      "REQUIRES"
+    ],
+    [
+      "ds.hash-map",
+      "ds.distributed-sync",
+      "REQUIRES"
+    ],
+    [
+      "ds.transposition-table",
+      "ds.strategy-search",
+      "REQUIRES"
+    ],
+    [
+      "ds.quest-scheduler",
+      "ds.strategy-search",
+      "ENABLES"
+    ],
+    [
+      "ds.spatial-index",
+      "ds.canvas-scale",
+      "REQUIRES"
+    ],
+    [
+      "ds.graph",
+      "ds.canvas-scale",
+      "ENABLES"
+    ]
+  ],
+  "integration_targets": [
+    {
+      "module": "Knowledge Forge",
+      "structures": [
+        "hash_map",
+        "graph",
+        "balanced_tree",
+        "inverted_index"
+      ],
+      "purpose": "Stable IDs, provenance, cross-links, archive search"
+    },
+    {
+      "module": "LUMINI",
+      "structures": [
+        "trie",
+        "hash_map",
+        "graph"
+      ],
+      "purpose": "Roots, Concept IDs, multilingual lookup and semantic relations"
+    },
+    {
+      "module": "Research Inbox",
+      "structures": [
+        "queue",
+        "priority_queue",
+        "hash_set",
+        "graph"
+      ],
+      "purpose": "Signal capture, deduplication, deliberate routing and eligible-quest ordering"
+    },
+    {
+      "module": "Infinity Canvas",
+      "structures": [
+        "dynamic_array",
+        "hash_map",
+        "spatial_index",
+        "graph"
+      ],
+      "purpose": "Entity state, selection, zoom-scale and read-only relation views"
+    },
+    {
+      "module": "Interplanetary Knowledge Network",
+      "structures": [
+        "event_log",
+        "queue",
+        "hash_map",
+        "version_dag"
+      ],
+      "purpose": "Offline work, delayed delivery and conflict-preserving synchronization"
+    },
+    {
+      "module": "Grid Tactics",
+      "structures": [
+        "array_list",
+        "hash_map",
+        "hash_set",
+        "priority_queue",
+        "transposition_table_optional"
+      ],
+      "purpose": "State representation, action ordering, search and benchmark instrumentation"
+    }
+  ],
+  "benchmark_contract": {
+    "required": [
+      "dataset_size",
+      "distribution",
+      "seed",
+      "generator_version",
+      "code_revision",
+      "runtime",
+      "operations",
+      "correctness_result",
+      "p50_latency_ms",
+      "p95_latency_ms",
+      "throughput_ops_per_second",
+      "memory_bytes",
+      "update_cost",
+      "reproducibility"
+    ],
+    "dataset_sizes": [
+      100,
+      1000,
+      10000
+    ],
+    "rule": "Do not publish speedup claims before baseline and candidate runs use the same inputs, seed, runtime and correctness checks."
+  },
+  "engagement_model": {
+    "type": "opt_in_vector",
+    "dimensions": [
+      "curiosity",
+      "learning_transfer",
+      "clarity",
+      "self_reported_flow",
+      "cooperation",
+      "reproducibility",
+      "accessibility",
+      "sustainability"
+    ],
+    "privacy": [
+      "local_by_default",
+      "share_only_with_explicit_consent",
+      "no_hidden_telemetry",
+      "no_biometric_emotion_inference",
+      "no_penalty_for_pause_or_skip"
+    ],
+    "rule": "Do not collapse multidimensional wellbeing, learning, cooperation and safety into one mandatory leaderboard score."
+  },
+  "implementation_plan": [
+    {
+      "phase": "A",
+      "status": "DOCUMENTED",
+      "deliverable": "Data-structure design and technology graph"
+    },
+    {
+      "phase": "B",
+      "status": "PLANNED",
+      "deliverable": "Small Java benchmark for ArrayList, HashMap, PriorityQueue and adjacency-list traversal"
+    },
+    {
+      "phase": "C",
+      "status": "PLANNED",
+      "deliverable": "Tech-tree graph validation and a visible, read-only quest-priority panel"
+    },
+    {
+      "phase": "D",
+      "status": "PLANNED",
+      "deliverable": "LUMINI Trie and transcript search index"
+    },
+    {
+      "phase": "E",
+      "status": "PLANNED",
+      "deliverable": "Grid Tactics transposition-table experiment only after reproducible baseline"
+    }
+  ]
+}
