@@ -1,0 +1,31 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://andreasschneider01989-source.github.io/Matrixgame-KI-Game-Kollektiv-Gamification-Ewigkeit/schemas/life3d-world-snapshot.schema.json",
+ "title":"Matrixgame Life3D World Snapshot","type":"object","additionalProperties":false,
+ "required":["schemaVersion","engineVersion","runId","scenarioId","stageId","tick","seed","timeConvention","geometry","parameters","cells","events","provenance"],
+ "properties":{
+  "schemaVersion":{"const":"matrixgame.life3d.world/0.1.0"},"engineVersion":{"const":"0.1.0"},
+  "runId":{"type":"string","minLength":1},"scenarioId":{"type":"string"},"title":{"type":"string"},
+  "stageId":{"enum":["zygote","two-cell","four-cell","eight-cell","morula","blastocyst"]},
+  "tick":{"type":"integer","minimum":0},"seed":{"type":"integer"},"timeConvention":{"type":"string"},"speciesReference":{"type":"string"},
+  "geometry":{"type":"object","required":["coordinateSystem","unit","zoneRadius","zoneVisible","zoneHatched"],"properties":{
+   "coordinateSystem":{"const":"right-handed Cartesian"},"unit":{"const":"display-model-units"},"zoneRadius":{"type":"number","exclusiveMinimum":0},
+   "cavity":{"type":["object","null"]},"zoneVisible":{"type":"boolean"},"zoneHatched":{"type":"boolean"},"note":{"type":"string"}}},
+  "parameters":{"type":"object","required":["repulsion","adhesion","damping","boundaryStiffness","adhesionRange","dt","groupContext"],"properties":{
+   "repulsion":{"type":"number","minimum":0,"maximum":8},"adhesion":{"type":"number","minimum":0,"maximum":2},
+   "damping":{"type":"number","minimum":0.5,"maximum":0.99},"boundaryStiffness":{"type":"number","minimum":0,"maximum":8},
+   "adhesionRange":{"type":"number","minimum":0,"maximum":6},"dt":{"type":"number","minimum":0.01,"maximum":0.25},
+   "groupContext":{"type":"number","minimum":0,"maximum":1}}},
+  "cells":{"type":"array","items":{"$ref":"#/$defs/cell"}},
+  "events":{"type":"array","items":{"type":"object","required":["eventId","tick","type","epistemicStatus","summary"]}},
+  "provenance":{"type":"object"}},
+ "$defs":{
+  "vec3":{"type":"object","required":["x","y","z"],"properties":{"x":{"type":"number"},"y":{"type":"number"},"z":{"type":"number"}},"additionalProperties":false},
+  "cell":{"type":"object","required":["id","kind","parentIds","position","velocity","radius","lineage","location","state"],"properties":{
+   "id":{"type":"string"},"kind":{"const":"blastomere"},"parentIds":{"type":"array","items":{"type":"string"}},
+   "position":{"$ref":"#/$defs/vec3"},"velocity":{"$ref":"#/$defs/vec3"},"radius":{"type":"number","exclusiveMinimum":0},
+   "lineage":{"enum":["uncommitted","outer_candidate","inner_candidate","trophectoderm","epiblast","primitive_endoderm"]},
+   "location":{"type":"string"},"state":{"enum":["present","lost"]},"modelTags":{"type":"array","items":{"type":"string"}}},
+   "additionalProperties":false}
+ }
+}
