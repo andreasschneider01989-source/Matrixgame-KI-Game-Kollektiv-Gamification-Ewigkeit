@@ -4,25 +4,29 @@
 
 ## What is actually in this repository path
 
-- `java/src/matrixgame/infinitycanvas/Vec3.java` — genuine XYZ vector math.
-- `WorldEntity3D.java` — 3D entity values: position, velocity, radius, mass, energy, age and generation.
-- `WorldSnapshot.java` — seeded embryo / LifeFlow worlds, 3D contact mechanics, time steps, turnover and event journal.
-- `CanvasField.java` — variable mapping for screen X/Y/depth.
-- `InfinityZoomCamera2D.java` — logarithmic zoomPower without a configured min/max clamp, cursor-anchored zoom, inverse-depth pan and BigDecimal camera centre.
-- `ScreenProjection.java` and `InfinityCanvas2DRenderer.java` — flat orthographic 2D rendering, depth painter order and direct entity selection/edit.
+- Java core source: `Vec3.java`, `WorldEntity3D.java`, `WorldSnapshot.java`, `CanvasField.java`, `InfinityZoomCamera2D.java`, `ScreenProjection.java`, and `InfinityCanvas2DRenderer.java`.
+- Browser source modules: `src/infinity-zoom-camera-2d.js`, `src/life-flow-engine.js`, and `src/world-snapshot-adapter.js`.
 - `schemas/world-snapshot-0.5.0.schema.json` — canonical interchange contract.
 - `examples/world-snapshot-four-cell.json` — synthetic 3D sample with independent 2D viewState.
-- `tests/CoreSelfTest.java`, `tests/compile-core.bat` — repeatable core compile/self-test.
+- Java checks: `tests/compile-core.bat` and `tests/CoreSelfTest.java`.
+- JavaScript regression tests and runner in `tests/`.
+- Architecture notes: `ARCHITECTURE.md` and `INTEGRATION_WITH_0.4.9.md`.
 
-## Build the repository Java core
+## Build and test the repository core
 
-From this directory on Windows, run:
+Windows Java core compile/self-test:
 
 ```bat
 tests\compile-core.bat
 ```
 
-This compiles the reusable world/camera/renderer core and runs the deterministic self-test. The full standalone Browser UI and full Java desktop application, including bootstrap and JSON-file exporter, are also supplied in the downloadable v0.5.0 bundle accompanying this work.
+JavaScript regressions (Node.js):
+
+```bat
+tests\run-js-tests.bat
+```
+
+The full standalone Browser UI and full Java desktop application, including bootstrap and JSON-file exporter, are also supplied in the downloadable v0.5.0 bundle accompanying this work.
 
 ## World / view separation
 
