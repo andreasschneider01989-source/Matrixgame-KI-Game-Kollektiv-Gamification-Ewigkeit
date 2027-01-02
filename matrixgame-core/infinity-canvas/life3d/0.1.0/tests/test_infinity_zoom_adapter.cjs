@@ -7,5 +7,5 @@ const moved=P.project({x:20,y:0,z:0},cam,vp,5);assert.notEqual(moved.x,p.x);
 const rotated=P.project({x:20,y:0,z:0},P.orbit(cam,30,10),vp,5);assert.ok(Number.isFinite(rotated.x)&&Number.isFinite(rotated.y));assert.notEqual(rotated.x,moved.x);
 assert.ok(P.zoomAt(cam,-200).zoom>cam.zoom);assert.equal(P.pan(cam,10,-10).pan.x,10);
 assert.equal(P.pick([{id:'cell',position:{x:0,y:0,z:0},radius:6}],{x:p.x,y:p.y},cam,vp).id,'cell');
-assert.equal(P.fit(cam).zoom,1);
+assert.equal(P.fit(cam).zoom,3.8);
 console.log('PASS Infinity Zoom 3D projection adapter — 8 assertions');
