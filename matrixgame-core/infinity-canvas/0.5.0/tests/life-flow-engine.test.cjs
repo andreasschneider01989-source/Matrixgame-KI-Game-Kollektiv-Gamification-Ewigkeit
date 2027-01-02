@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const F=require('../src/life-flow-engine.js');
+const world=F.create(42042),start=F.metrics(world);
+assert.equal(start.representedObjects,152);
+const oneYear=F.step(world,F.DAYS_PER_YEAR);
+assert.equal(F.validate(oneYear),true);
+assert.equal(F.metrics(oneYear).representedObjects,start.representedObjects);
+assert.equal(oneYear.xp,100);assert.equal(oneYear.questCompleted,true);
+assert(oneYear.groups.find(g=>g.id==='gut').cells.some(c=>c.generation>0));
+assert(oneYear.groups.find(g=>g.id==='cortex').cells.every(c=>c.generation===0));
+assert(oneYear.events.some(e=>e.type==='CELL_RENEWAL'));
+assert(F.exportJSONL(oneYear).includes('"schemaVersion":"matrixgame.life-flow.event/0.3.0"'));
+console.log('life-flow-engine: PASS (seeded turnover, population invariants, journal and XP)');
