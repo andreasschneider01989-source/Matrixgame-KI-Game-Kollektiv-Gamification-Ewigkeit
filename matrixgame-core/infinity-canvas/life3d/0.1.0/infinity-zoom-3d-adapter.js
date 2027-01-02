@@ -6,7 +6,7 @@
   "use strict";
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   function camera(overrides={}) {
-    return {target:{x:0,y:0,z:0},yaw:0.62,pitch:0.32,distance:170,focalLength:190,zoom:1,pan:{x:0,y:0},...overrides,
+    return {target:{x:0,y:0,z:0},yaw:0.62,pitch:0.32,distance:170,focalLength:190,zoom:3.8,pan:{x:0,y:0},...overrides,
       target:{x:0,y:0,z:0,...(overrides.target||{})},pan:{x:0,y:0,...(overrides.pan||{})}};
   }
   function transform(point,cam) {
@@ -22,7 +22,7 @@
   function orbit(cam,dx,dy) { return {...cam,pan:{...cam.pan},target:{...cam.target},yaw:cam.yaw+dx*0.008,pitch:clamp(cam.pitch+dy*0.008,-1.35,1.35)}; }
   function pan(cam,dx,dy) { return {...cam,pan:{x:cam.pan.x+dx,y:cam.pan.y+dy},target:{...cam.target}}; }
   function zoomAt(cam,delta) { return {...cam,zoom:clamp(cam.zoom*Math.exp(-delta*0.001),0.18,7.5),pan:{...cam.pan},target:{...cam.target}}; }
-  function fit(cam) { return {...cam,target:{x:0,y:0,z:0},yaw:0.62,pitch:0.32,distance:170,focalLength:190,zoom:1,pan:{x:0,y:0}}; }
+  function fit(cam) { return {...cam,target:{x:0,y:0,z:0},yaw:0.62,pitch:0.32,distance:170,focalLength:190,zoom:3.8,pan:{x:0,y:0}}; }
   function pick(points,mouse,cam,viewport) {
     let selected=null,best=Infinity;
     for(const item of points) { const p=project(item.position,cam,viewport,item.radius),d=Math.hypot(mouse.x-p.x,mouse.y-p.y),limit=Math.max(7,p.radius);
