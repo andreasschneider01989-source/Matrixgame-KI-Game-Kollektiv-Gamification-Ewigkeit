@@ -1,0 +1,22 @@
+{
+  "schemaVersion":"matrixgame.life3d.world/0.1.0",
+  "engineVersion":"0.1.0",
+  "runId":"life3d-seed-42042-four-cell",
+  "scenarioId":"omni-first-four-cells-teaching-scenario",
+  "title":"Four-cell tetrahedral synthetic example",
+  "stageId":"four-cell",
+  "tick":0,
+  "seed":42042,
+  "timeConvention":"model-ticks; not embryo hours or days",
+  "speciesReference":"human-preimplantation-development",
+  "geometry":{"coordinateSystem":"right-handed Cartesian","unit":"display-model-units","zoneRadius":46,"cavity":null,"zoneVisible":true,"zoneHatched":false,"note":"Synthetic display geometry; not a calibrated reconstruction."},
+  "parameters":{"repulsion":2.4,"adhesion":0.2,"damping":0.84,"boundaryStiffness":3,"adhesionRange":1.6,"dt":0.12,"groupContext":0.65},
+  "cells":[
+    {"id":"four-cell-cell-01","kind":"blastomere","parentIds":[],"position":{"x":6.236,"y":6.236,"z":6.236},"velocity":{"x":0,"y":0,"z":0},"radius":8.819,"lineage":"uncommitted","location":"unresolved","state":"present","modelTags":["synthetic-visual-entity"]},
+    {"id":"four-cell-cell-02","kind":"blastomere","parentIds":[],"position":{"x":6.236,"y":-6.236,"z":-6.236},"velocity":{"x":0,"y":0,"z":0},"radius":8.819,"lineage":"uncommitted","location":"unresolved","state":"present","modelTags":["synthetic-visual-entity"]},
+    {"id":"four-cell-cell-03","kind":"blastomere","parentIds":[],"position":{"x":-6.236,"y":6.236,"z":-6.236},"velocity":{"x":0,"y":0,"z":0},"radius":8.819,"lineage":"uncommitted","location":"unresolved","state":"present","modelTags":["synthetic-visual-entity"]},
+    {"id":"four-cell-cell-04","kind":"blastomere","parentIds":[],"position":{"x":-6.236,"y":-6.236,"z":6.236},"velocity":{"x":0,"y":0,"z":0},"radius":8.819,"lineage":"uncommitted","location":"unresolved","state":"present","modelTags":["synthetic-visual-entity"]}
+  ],
+  "events":[{"eventId":"life3d-seed-42042-four-cell-event-0001","tick":0,"type":"WORLD_CREATED","epistemicStatus":"MODEL","summary":"3D-Life-Modell initialisiert.","data":{"stageId":"four-cell","seed":42042,"cellCount":4}}],
+  "provenance":{"sourceIds":["OMNI-FIRST-FOUR-CELLS","TETRAHEDRAL-2014"],"modelStatus":"MODEL","evidenceBoundary":"Schematic geometric teaching model; not a validated biophysical or clinical model."}
+}
