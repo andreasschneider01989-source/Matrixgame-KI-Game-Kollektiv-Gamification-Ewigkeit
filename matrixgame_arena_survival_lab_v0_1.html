@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrixgame – Arena & Survival Lab v0.1</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111d31;--panel2:#17263d;--line:#263b58;--text:#e9f1fb;--muted:#9bb0c9;--cyan:#5eead4;--blue:#60a5fa;--red:#fb7185;--gold:#fbbf24;--green:#86efac}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:radial-gradient(ellipse at 50% -10%,#1d3554 0,#0b1220 56%);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;max-width:1600px;margin:auto;padding:12px;gap:10px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(120deg,#14243a,#101a2b);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 12px 35px #0005}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5eead4,#60a5fa);display:grid;place-items:center;color:#071321;font-weight:900;font-size:17px}.brand strong{display:block;font-size:15px;letter-spacing:.04em}.brand small{color:var(--muted)}
+.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.btn{border:1px solid #36506e;background:#172941;color:var(--text);padding:8px 11px;border-radius:10px;cursor:pointer;font-weight:650;transition:.15s}.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}.btn.active{background:#123d47;border-color:#2dd4bf;color:#b8fff3}.btn.primary{background:#0e625d;border-color:#21b9a7}.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:10px;min-height:0;flex:1}.stage{position:relative;min-height:300px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#08111e;box-shadow:0 16px 40px #0006}canvas{display:block;width:100%;height:100%;touch-action:none}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0}.card{background:linear-gradient(150deg,#14243a,#101a2b);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 22px #0003}.card h2{margin:0 0 9px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b6c8dd}.stats{display:grid;grid-template-columns:1fr auto;gap:6px;color:var(--muted)}.stats b{color:var(--text);font-variant-numeric:tabular-nums}.meter{height:9px;background:#07101c;border:1px solid #29405c;border-radius:20px;overflow:hidden;margin:5px 0 9px}.meter>i{display:block;height:100%;width:100%;border-radius:20px;transition:width .12s}.hp{background:linear-gradient(90deg,#fb7185,#fda4af)}.stam{background:linear-gradient(90deg,#fbbf24,#fde68a)}.energy{background:linear-gradient(90deg,#38bdf8,#a5f3fc)}
+.modeNote{font-size:12px;color:var(--muted);min-height:48px}.quest{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid #263b58}.quest:first-of-type{border-top:0}.quest .check{width:18px;height:18px;flex:0 0 18px;border:1px solid #54708e;border-radius:6px;display:grid;place-items:center;color:#86efac;font-size:12px}.quest.done .check{background:#145646;border-color:#34d399}.quest b{display:block;font-size:12px}.quest small{color:var(--muted);font-size:11px}
+.log{overflow:auto;min-height:85px;max-height:160px;font-size:11px;color:#b9c9dd}.log div{padding:4px 0;border-top:1px solid #263b58}.log div:first-child{border-top:0}.hint{font-size:11px;color:var(--muted)}.key{display:inline-block;padding:1px 5px;border:1px solid #49617e;border-radius:5px;background:#0a1422;color:#deebf8;font:600 10px ui-monospace,monospace}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#101b2c;border:1px solid var(--line);border-radius:13px;padding:9px 12px;color:var(--muted);font-size:11px}.controls{display:flex;gap:10px;flex-wrap:wrap}.controls span{white-space:nowrap}.status{color:#8cebd9;font-weight:700}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#07101ccc;backdrop-filter:blur(5px);z-index:5}.overlay.hidden{display:none}.dialog{width:min(440px,calc(100% - 34px));background:#14243a;border:1px solid #47617f;border-radius:18px;padding:24px;text-align:center;box-shadow:0 20px 70px #0009}.dialog h1{margin:0 0 8px;font-size:25px}.dialog p{color:var(--muted)}.dialog .btn{margin:5px}.canvasTag{position:absolute;left:12px;top:11px;pointer-events:none;background:#0a1421c9;border:1px solid #304762;border-radius:9px;padding:6px 9px;color:#c4d6e8;font-size:11px;backdrop-filter:blur(4px)}
+@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:minmax(280px,1fr) auto}.side{display:grid;grid-template-columns:1fr 1fr}.side .card:last-child{grid-column:1/-1}.log{max-height:90px}}
+@media(max-width:580px){#app{padding:6px;gap:6px}.side{grid-template-columns:1fr}.side .card:last-child{grid-column:auto}.stage{min-height:340px}header{padding:8px}.brand small{display:none}.toolbar .btn{padding:7px 8px;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand"><div class="mark">M</div><div><strong>MATRIXGAME · ARENA LAB</strong><small>Interactive Unit Fight & Survival · Prototyp v0.1</small></div></div>
+  <div class="toolbar">
+    <button class="btn active" id="arenaBtn">Arena Fight</button>
+    <button class="btn" id="survivalBtn">Survival Hunt</button>
+    <button class="btn" id="pauseBtn">Pause</button>
+    <button class="btn" id="restartBtn">Neu starten</button>
+  </div>
+</header>
+<main>
+  <section class="stage" id="stage">
+    <canvas id="game" aria-label="Spielbare Matrixgame 2D Arena"></canvas>
+    <div class="canvasTag" id="sceneTag">WORLD · 2D TOP-DOWN · FIXED STEP 120 Hz</div>
+    <div class="overlay" id="overlay">
+      <div class="dialog">
+        <div class="mark" style="margin:0 auto 12px">M</div>
+        <h1 id="overlayTitle">Willkommen in der Arena</h1>
+        <p id="overlayText">Steuere deine Unit, blocke Angriffe, führe Schwertschläge aus und feuere Projektile ab. Sammle Energie und überlebe.</p>
+        <button class="btn primary" id="startBtn">Spiel starten</button>
+        <button class="btn" id="overlaySurvivalBtn">Survival Hunt</button>
+        <div class="hint" style="margin-top:12px">Lokal im Browser · keine Anmeldung · keine externen Bibliotheken</div>
+      </div>
+    </div>
+  </section>
+  <aside class="side">
+    <section class="card">
+      <h2>Deine Unit · Vanguard</h2>
+      <div class="stats"><span>Health</span><b id="hpText">100 / 100</b></div><div class="meter"><i class="hp" id="hpBar"></i></div>
+      <div class="stats"><span>Ausdauer</span><b id="stText">100 / 100</b></div><div class="meter"><i class="stam" id="stBar"></i></div>
+      <div class="stats"><span>Energie</span><b id="enText">100 / 100</b></div><div class="meter"><i class="energy" id="enBar"></i></div>
+      <div class="stats"><span>Score</span><b id="scoreText">0</b><span>Treffer</span><b id="hitsText">0</b><span>Zeit</span><b id="timeText">0:00</b><span>Biomasse</span><b id="bioText">0</b></div>
+    </section>
+    <section class="card">
+      <h2>Aktuelle Quest</h2>
+      <div class="modeNote" id="modeNote">Besiege Gegner, bleibe in Bewegung und teste die Kombination aus Nah- und Fernkampf.</div>
+      <div class="quest" id="q1"><div class="check"></div><div><b id="q1Title">Erster Treffer</b><small id="q1Desc">Lande einen Treffer auf einem Gegner.</small></div></div>
+      <div class="quest" id="q2"><div class="check"></div><div><b id="q2Title">Kampfbereit</b><small id="q2Desc">Sammle 2 Biomasse-Orbs.</small></div></div>
+      <div class="quest" id="q3"><div class="check"></div><div><b id="q3Title">Überlebenskünstler</b><small id="q3Desc">Überlebe 45 Sekunden.</small></div></div>
+    </section>
+    <section class="card" style="min-height:0;flex:1">
+      <h2>Event Feed</h2><div class="log" id="log"><div>Bereit. Warte auf deinen ersten Zug.</div></div>
+      <div class="hint" style="margin-top:8px">MODEL: vereinfachte Spielphysik. Damage- und Materialwerte sind Gameplay-Parameter, keine realen Verletzungs- oder Werkstoffprognosen.</div>
+    </section>
+  </aside>
+</main>
+<footer>
+  <div class="controls">
+    <span><span class="key">WASD</span> bewegen</span><span><span class="key">Maus</span> zielen</span><span><span class="key">Space</span> Hieb</span><span><span class="key">F</span> Stoß<span><span class="key">Rechtsklick</span>/<span class="key">Shift</span> blocken</span><span><span class="key">Linksklick</span> feuern</span><span><span class="key">1</span>/<span class="key">2</span> Waffe</span><span><span class="key">Q</span> Falle</span><span><span class="key">E</span> sammeln</span>
+  </div><div><span class="status" id="gameStatus">READY</span> · Seed <b id="seedText">42042</b> · <span id="weaponText">PULSE BOLT</span></div>
+</footer>
+</div>
+<script>
+(() => {
+'use strict';
+const canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const W=1200,H=760,STEP=1/120;
+let cw=0,ch=0,dpr=1,scale=1,offsetX=0,offsetY=0;
+let mode='arena',running=false,gameOver=false,paused=false,acc=0,last=0,worldTime=0,seed=42042;
+let player,enemies=[],prey=[],projectiles=[],orbs=[],traps=[],obstacles=[],particles=[],events=[],nextUnitId=10;
+let score=0,hits=0,biomass=0,kills=0,completed={q1:false,q2:false,q3:false},weapon='bolt',mouse={x:W/2,y:H/2,down:false,block:false},keys={},spawnClock=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}
+function rr(a,b){return a+rand()*(b-a)}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function norm(x,y){let l=Math.hypot(x,y)||1;return {x:x/l,y:y/l}}
+function angleDelta(a,b){return Math.atan2(Math.sin(a-b),Math.cos(a-b))}
+function say(s){events.unshift({t:worldTime,s});events=events.slice(0,8);$('log').innerHTML=events.map(e=>`<div><span style="color:#7894b4">${fmt(e.t)}</span> · ${esc(e.s)}</div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(t){let n=Math.floor(t);return `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`}
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);cw=Math.max(1,r.width);ch=Math.max(1,r.height);canvas.width=Math.floor(cw*dpr);canvas.height=Math.floor(ch*dpr);scale=Math.min(cw/W,ch/H);offsetX=(cw-W*scale)/2;offsetY=(ch-H*scale)/2;ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe($('stage'));window.addEventListener('resize',resize);resize();
+function makeUnit(id,team,type,x,y){return {id,team,type,x,y,vx:0,vy:0,r:type==='player'?17:type==='prey'?11:16,hp:type==='player'?100:type==='prey'?24:55,maxHp:type==='player'?100:type==='prey'?24:55,st:type==='player'?100:70,maxSt:type==='player'?100:70,en:100,angle:0,swing:0,swingStart:0,swingDir:1,hitSet:new Set(),cool:rr(.2,.8),fireCool:rr(.3,1),stun:0,flash:0,dead:false,trail:[],ai:rr(0,1),name:type==='player'?'Vanguard':type==='prey'?'Grazer':type==='archer'?'Ranger':'Raider'};}
+function createObstacles(){obstacles=[{x:285,y:210,w:90,h:42},{x:825,y:190,w:100,h:48},{x:540,y:360,w:120,h:38},{x:250,y:550,w:70,h:54},{x:900,y:530,w:84,h:44},{x:575,y:95,w:55,h:34}];}
+function reset(nextMode=mode){mode=nextMode;seed=42042;nextUnitId=10;worldTime=0;acc=0;score=0;hits=0;biomass=0;kills=0;spawnClock=0;completed={q1:false,q2:false,q3:false};projectiles=[];traps=[];particles=[];events=[];prey=[];orbs=[];enemies=[];player=makeUnit(1,'blue','player',W*.5,H*.55);player.en=100;createObstacles();
+ if(mode==='arena'){enemies.push(makeUnit(2,'red','raider',W*.22,H*.25),makeUnit(3,'red','archer',W*.78,H*.24),makeUnit(4,'red','raider',W*.77,H*.76),makeUnit(5,'red','archer',W*.22,H*.75));nextUnitId=6;for(let i=0;i<5;i++)spawnOrb();$('modeNote').textContent='Besiege die Gegner, bleibe in Bewegung und kombiniere Schwert, Schild und Projektile.';$('sceneTag').textContent='WORLD · ARENA FIGHT · 2D TOP-DOWN';$('q1Title').textContent='Erster Treffer';$('q1Desc').textContent='Lande einen Treffer auf einem Gegner.';$('q2Title').textContent='Kampfbereit';$('q2Desc').textContent='Sammle 2 Biomasse-Orbs.';$('q3Title').textContent='Überlebenskünstler';$('q3Desc').textContent='Überlebe 45 Sekunden.';}
+ else {for(let i=0;i<3;i++)spawnPredator();for(let i=0;i<8;i++)spawnPrey();for(let i=0;i<4;i++)spawnOrb();$('modeNote').textContent='Jage die scheuen Grazer für Biomasse, meide die Raubtiere und halte Health, Ausdauer und Energie im Gleichgewicht.';$('sceneTag').textContent='WORLD · SURVIVAL HUNT · PREDATOR / PREY';$('q1Title').textContent='Jäger';$('q1Desc').textContent='Fange oder besiege ein Beutetier.';$('q2Title').textContent='Nahrung';$('q2Desc').textContent='Sammle 3 Biomasse-Orbs.';$('q3Title').textContent='Überlebenskünstler';$('q3Desc').textContent='Überlebe 60 Sekunden.';}
+ $('arenaBtn').classList.toggle('active',mode==='arena');$('survivalBtn').classList.toggle('active',mode==='survival');$('pauseBtn').textContent='Pause';paused=false;gameOver=false;running=false;$('overlay').classList.remove('hidden');$('overlayTitle').textContent=mode==='arena'?'Arena Fight':'Survival Hunt';$('overlayText').textContent=mode==='arena'?'Vier Gegner, zwei Kampfstile. Weiche aus, blocke, schlage zu und setze deine Projektile gezielt ein.':'Jage die Grazer, sammle Biomasse und überlebe die Raubtiere. Du bist Teil eines kleinen Ökosystems.';$('startBtn').textContent='Spiel starten';say('Neue Runde initialisiert · Seed 42042.');updateHud();render();}
+function randomPos(margin=90){let p;for(let i=0;i<80;i++){p={x:rr(margin,W-margin),y:rr(margin,H-margin)};if(dist(p,player)>180&&!obstacles.some(o=>p.x>o.x-30&&p.x<o.x+o.w+30&&p.y>o.y-30&&p.y<o.y+o.h+30))return p;}return p;}
+function spawnPredator(){let p=randomPos();enemies.push(makeUnit(nextUnitId++,'red','raider',p.x,p.y));}
+function spawnPrey(){let p=randomPos();prey.push(makeUnit(nextUnitId++,'neutral','prey',p.x,p.y));}
+function spawnOrb(x,y){let p=x===undefined?randomPos(65):{x,y};orbs.push({x:p.x,y:p.y,r:7,value:1,bob:rand()*Math.PI*2});}
+function worldPointer(e){const r=canvas.getBoundingClientRect();let x=(e.clientX-r.left-offsetX)/scale,y=(e.clientY-r.top-offsetY)/scale;return {x:clamp(x,0,W),y:clamp(y,0,H)}}
+canvas.addEventListener('pointermove',e=>{mouse=Object.assign(mouse,worldPointer(e));if(e.pointerType==='mouse')mouse.block=e.buttons===2});canvas.addEventListener('pointerdown',e=>{mouse=Object.assign(mouse,worldPointer(e));canvas.setPointerCapture?.(e.pointerId);if(e.button===0){mouse.down=true;firePlayer()}if(e.button===2){mouse.block=true;e.preventDefault()}});canvas.addEventListener('pointerup',e=>{if(e.button===0)mouse.down=false;if(e.button===2)mouse.block=false});canvas.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k===' '&&!e.repeat)playerAttack('slash');if(k==='f'&&!e.repeat)playerAttack('thrust');if(k==='q'&&!e.repeat)placeTrap();if(k==='e'&&!e.repeat)interact();if(k==='1')weapon='bolt';if(k==='2')weapon='arrow';if(k==='p'&&!e.repeat)togglePause();if(k==='r'&&!e.repeat)reset(mode)});window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+function firePlayer(){if(!running||paused||gameOver||player.fireCool>0)return;let cost=weapon==='bolt'?9:18;if(player.en<cost){say('Nicht genug Energie für den Schuss.');return}player.en-=cost;player.fireCool=weapon==='bolt'?.24:.65;let dx=mouse.x-player.x,dy=mouse.y-player.y,n=norm(dx,dy),arrow=weapon==='arrow';projectiles.push({x:player.x+n.x*18,y:player.y+n.y*18,z:arrow?.65:1.05,vx:n.x*(arrow?330:590),vy:n.y*(arrow?330:590),vz:arrow?3.5:0,g:arrow?5.8:0,r:arrow?4:3,owner:'player',damage:arrow?30:14,type:weapon,life:arrow?1.15:1.1,targetH:arrow?1.4:1.05,color:arrow?'#fbbf24':'#67e8f9'});say(arrow?'Speer/Pfeil abgefeuert.':'Pulse Bolt abgefeuert.');}
+function playerAttack(kind='slash'){if(!running||paused||gameOver||player.swing>0||player.st<(kind==='thrust'?13:16)||player.stun>0)return;player.st-=kind==='thrust'?13:16;player.swing=kind==='thrust'?.20:.26;player.swingStart=player.swing;player.swingDir=1;player.swingKind=kind;player.hitSet.clear();say(kind==='thrust'?'Schwertstoß!':'Schwertschlag!');}
+function placeTrap(){if(!running||paused||player.en<22)return;player.en-=22;traps.push({x:player.x,y:player.y,r:45,life:8,armed:.35,used:false});say('Falle platziert.');}
+function interact(){if(!running||paused)return;let i=orbs.findIndex(o=>dist(o,player)<48);if(i>=0){collectOrb(i);return}let p=prey.find(t=>dist(t,player)<42);if(p){p.dead=true;player.hp=Math.min(100,player.hp+8);biomass+=1;score+=20;completed.q1=true;say('Grazer gefangen · Biomasse gewonnen.');return}say('Nichts zum Interagieren in Reichweite.');}
+function collectOrb(i){orbs.splice(i,1);biomass++;score+=10;player.en=Math.min(100,player.en+17);player.st=Math.min(100,player.st+10);completed.q2=biomass>=(mode==='arena'?2:3);say('Biomasse aufgenommen · Energie und Ausdauer regeneriert.');}
+function enemySword(u){if(u.swing<=0)return null;let p=1-u.swing/u.swingStart;let thrust=u.swingKind==='thrust';let a=u.angle+(thrust?0:(-.8+p*1.6)*u.swingDir);let len=thrust?72:55;let sx=u.x+Math.cos(a)*12,sy=u.y+Math.sin(a)*12,ex=u.x+Math.cos(a)*len,ey=u.y+Math.sin(a)*len;return {sx,sy,ex,ey,a,thrust}}
+function swordHit(u,target){let s=enemySword(u);if(!s)return false;return pointSeg(target.x,target.y,s.sx,s.sy,s.ex,s.ey)<target.r+5;}
+function pointSeg(px,py,x1,y1,x2,y2){let dx=x2-x1,dy=y2-y1,t=clamp(((px-x1)*dx+(py-y1)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));}
+function segmentDistance(a,b){const cross=(x1,y1,x2,y2)=>x1*y2-y1*x2;let rx=a.ex-a.sx,ry=a.ey-a.sy,sx=b.ex-b.sx,sy=b.ey-b.sy,den=cross(rx,ry,sx,sy),qx=b.sx-a.sx,qy=b.sy-a.sy;if(Math.abs(den)>1e-8){let t=cross(qx,qy,sx,sy)/den,u=cross(qx,qy,rx,ry)/den;if(t>=0&&t<=1&&u>=0&&u<=1)return 0;}return Math.min(pointSeg(a.sx,a.sy,b.sx,b.sy,b.ex,b.ey),pointSeg(a.ex,a.ey,b.sx,b.sy,b.ex,b.ey),pointSeg(b.sx,b.sy,a.sx,a.sy,a.ex,a.ey),pointSeg(b.ex,b.ey,a.sx,a.sy,a.ex,a.ey));}
+function resolveUnitContacts(){let all=[player,...enemies,...prey].filter(u=>!u.dead);for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){let a=all[i],b=all[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.r+b.r;if(d>=min)continue;let n=d>1e-8?{x:dx/d,y:dy/d}:{x:1,y:0};let ma=a.type==='prey'?0.7:1,mb=b.type==='prey'?0.7:1,ia=1/ma,ib=1/mb,sum=ia+ib,overlap=min-d+0.01;a.x-=n.x*overlap*(ia/sum);a.y-=n.y*overlap*(ia/sum);b.x+=n.x*overlap*(ib/sum);b.y+=n.y*overlap*(ib/sum);let rel=(b.vx-a.vx)*n.x+(b.vy-a.vy)*n.y;if(rel<0){let impulse=-(1.12*rel)/sum;a.vx-=impulse*ia*n.x;a.vy-=impulse*ia*n.y;b.vx+=impulse*ib*n.x;b.vy+=impulse*ib*n.y;}}}
+function blockCheck(attacker){if(!mouse.block&&!keys.shift)return false;let a=Math.atan2(attacker.y-player.y,attacker.x-player.x);return Math.abs(angleDelta(a,player.angle))<1.15&&dist(attacker,player)<76&&player.st>4;}
+function damage(target,amount,source,knock){if(target.dead)return;target.hp=Math.max(0,target.hp-amount);target.flash=.14;if(knock){target.vx+=knock.x;target.vy+=knock.y}if(target===player){if(player.hp<=0)endGame(false)}else if(target.hp<=0){target.dead=true;if(target.type==='prey'){spawnOrb(target.x,target.y);completed.q1=true;score+=15;say('Beute erlegt · Biomasse freigesetzt.')}else{kills++;score+=50;spawnOrb(target.x,target.y);say(`${target.name} besiegt.`)}}}
+function endGame(win){gameOver=true;running=false;paused=false;$('overlay').classList.remove('hidden');$('overlayTitle').textContent=win?'Runde geschafft!':'Unit ausgeschaltet';$('overlayText').textContent=`Score ${score} · Kills ${kills} · Biomasse ${biomass} · Überlebenszeit ${fmt(worldTime)}. Starte eine neue Runde und probiere eine andere Strategie.`;$('startBtn').textContent='Noch einmal spielen';$('gameStatus').textContent=win?'VICTORY':'DEFEAT';}
+function togglePause(){if(!running||gameOver)return;paused=!paused;$('pauseBtn').textContent=paused?'Weiter':'Pause';$('gameStatus').textContent=paused?'PAUSED':'LIVE';if(paused){$('overlay').classList.remove('hidden');$('overlayTitle').textContent='Pause';$('overlayText').textContent='Die Simulation steht. Du kannst die Runde fortsetzen oder neu starten.';$('startBtn').textContent='Weiter spielen';}else $('overlay').classList.add('hidden');}
+function update(dt){worldTime+=dt;player.angle=Math.atan2(mouse.y-player.y,mouse.x-player.x);player.fireCool=Math.max(0,player.fireCool-dt);player.st=Math.min(100,player.st+dt*9);player.en=Math.min(100,player.en+dt*2.7);player.swing=Math.max(0,player.swing-dt);player.stun=Math.max(0,player.stun-dt);player.flash=Math.max(0,player.flash-dt);
+ let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),moving=ix||iy,n=norm(ix,iy),dash=keys.shift&&moving&&player.st>1;let speed=dash?340:215;if(dash)player.st=Math.max(0,player.st-dt*42);if(player.stun>0){n={x:0,y:0};speed=0}let accel=13;player.vx+=(n.x*speed-player.vx)*Math.min(1,accel*dt);player.vy+=(n.y*speed-player.vy)*Math.min(1,accel*dt);if(!moving){player.vx*=Math.pow(.03,dt);player.vy*=Math.pow(.03,dt)}player.x+=player.vx*dt;player.y+=player.vy*dt;constrain(player);resolveObstacles(player);
+ if(player.swing>0){for(let e of enemies){if(e.dead||player.hitSet.has(e.id))continue;let ps=enemySword(player),es=enemySword(e);if(es&&ps&&segmentDistance(ps,es)<8){player.hitSet.add(e.id);e.swing=0;e.stun=.42;let kn=norm(e.x-player.x,e.y-player.y);e.vx+=kn.x*105;e.vy+=kn.y*105;player.st=Math.max(0,player.st-3);score+=5;say('Klingenparade · Schwerter prallen aufeinander.');continue;}if(swordHit(player,e)){player.hitSet.add(e.id);let kn=norm(e.x-player.x,e.y-player.y);damage(e,ps.thrust?29:24,'sword',{x:kn.x*(ps.thrust?145:115),y:kn.y*(ps.thrust?145:115)});hits++;score+=10;completed.q1=true;say(ps.thrust?'Schwertstoß trifft · Gegner zurückgedrängt.':'Schwerttreffer · Gegner zurückgedrängt.')}}}
+ if(player.swing>0){for(let p of prey){if(!p.dead&&!player.hitSet.has(p.id)&&swordHit(player,p)){player.hitSet.add(p.id);damage(p,40,'sword',null);hits++;}}}
+ for(let e of enemies){if(e.dead)continue;e.flash=Math.max(0,e.flash-dt);e.stun=Math.max(0,e.stun-dt);e.cool=Math.max(0,e.cool-dt);e.fireCool=Math.max(0,e.fireCool-dt);e.swing=Math.max(0,e.swing-dt);if(e.stun>0){e.vx*=.93;e.vy*=.93;e.x+=e.vx*dt;e.y+=e.vy*dt;constrain(e);continue}
+ let target=player;if(mode==='survival'&&prey.length){let nearest=prey.filter(p=>!p.dead).sort((a,b)=>dist(a,e)-dist(b,e))[0];if(nearest&&dist(e,nearest)<dist(e,player)*.82)target=nearest;}
+ let d=dist(e,target),dir=norm(target.x-e.x,target.y-e.y);e.angle=Math.atan2(dir.y,dir.x);if(e.type==='archer'){if(d>270){e.vx+=(dir.x*115-e.vx)*dt*3;e.vy+=(dir.y*115-e.vy)*dt*3}else if(d<195){e.vx+=(-dir.x*100-e.vx)*dt*2;e.vy+=(-dir.y*100-e.vy)*dt*2}else{e.vx*=Math.pow(.1,dt);e.vy*=Math.pow(.1,dt)}if(d<420&&e.fireCool<=0){let aim=norm(target.x-e.x+rr(-18,18),target.y-e.y+rr(-18,18));projectiles.push({x:e.x+aim.x*17,y:e.y+aim.y*17,z:1.0,vx:aim.x*350,vy:aim.y*350,vz:0,g:0,r:4,owner:'enemy',damage:9,life:1.6,targetH:1,color:'#fb7185'});e.fireCool=rr(1.05,1.55)}}else{if(d>39){e.vx+=(dir.x*145-e.vx)*dt*4;e.vy+=(dir.y*145-e.vy)*dt*4}else{e.vx*=Math.pow(.02,dt);e.vy*=Math.pow(.02,dt);if(e.cool<=0){e.swing=.24;e.swingStart=.24;e.swingDir=1;e.hitSet.clear();e.cool=rr(.75,1.05)}}}e.x+=e.vx*dt;e.y+=e.vy*dt;constrain(e);resolveObstacles(e);
+ if(e.swing>0&&target===player&&!e.hitSet.has(player.id)&&swordHit(e,player)){e.hitSet.add(player.id);if(blockCheck(e)){e.stun=.62;e.vx+=-dir.x*170;e.vy+=-dir.y*170;player.st=Math.max(0,player.st-9);score+=4;say('BLOCK! Gegnerischer Schlag pariert.')}else{damage(player,12,'melee',{x:dir.x*65,y:dir.y*65});player.st=Math.max(0,player.st-6);say('Nahkampftreffer erhalten.')}}
+ }
+ for(let p of prey){if(p.dead)continue;p.flash=Math.max(0,p.flash-dt);let threat=[player,...enemies].filter(u=>!u.dead).sort((a,b)=>dist(p,a)-dist(p,b))[0];let away=threat&&dist(p,threat)<190?norm(p.x-threat.x,p.y-threat.y):norm(Math.sin(worldTime*1.3+p.ai),Math.cos(worldTime*.8+p.ai));p.vx+=(away.x*105-p.vx)*dt*2.7;p.vy+=(away.y*105-p.vy)*dt*2.7;p.x+=p.vx*dt;p.y+=p.vy*dt;constrain(p);resolveObstacles(p);if(threat&&dist(p,threat)<p.r+threat.r+3&&threat!==player){p.hp-=dt*11;if(p.hp<=0&&!p.dead){p.dead=true;spawnOrb(p.x,p.y);say('Ein Grazer wurde von einem Raubtier gefressen.')}}}
+ resolveUnitContacts();
+ for(let b of projectiles){b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.vz-=b.g*dt;b.life-=dt;if(obstacles.some(o=>b.x>=o.x&&b.x<=o.x+o.w&&b.y>=o.y&&b.y<=o.y+o.h)){b.life=0;particles.push({x:b.x,y:b.y,life:.16,max:.16,color:'#94a3b8'})}if(b.z<0){b.z=0;b.life=0;particles.push({x:b.x,y:b.y,life:.18,max:.18,color:b.color})}if(b.life<=0)continue;let targets=b.owner==='player'?[...enemies,...prey]:[player];for(let t of targets){if(t.dead)continue;let h=Math.abs(b.z-b.targetH);if(dist(b,t)<t.r+b.r+3&&h<(b.type==='arrow'?.38:.62)){let dir=norm(t.x-b.x,t.y-b.y),blocked=t===player&&blockCheck({x:b.x,y:b.y});damage(t,b.damage*(blocked?.22:1),b.type,{x:dir.x*(blocked?18:70),y:dir.y*(blocked?18:70)});if(blocked){player.st=Math.max(0,player.st-7);say('Schild pariert das Geschoss teilweise.')}else if(b.owner==='player'){hits++;score+=8;completed.q1=true;say(`${b.type==='arrow'?'Pfeil/Speer':'Pulse Bolt'} trifft ${t.name}.`)}else say('Gegnerisches Projektil trifft.');b.life=0;particles.push({x:b.x,y:b.y,life:.22,max:.22,color:b.color});break}}}
+ projectiles=projectiles.filter(b=>b.life>0&&b.x>-30&&b.x<W+30&&b.y>-30&&b.y<H+30);
+ for(let t of traps){t.life-=dt;t.armed-=dt;if(t.used||t.armed>0)continue;let victim=enemies.find(e=>!e.dead&&dist(e,t)<t.r+e.r);if(victim){t.used=true;victim.stun=1.5;damage(victim,18,'trap',{x:0,y:-80});say('Falle ausgelöst · Gegner festgesetzt.')}}traps=traps.filter(t=>t.life>0);
+ for(let o of orbs)o.bob+=dt*3;for(let i=orbs.length-1;i>=0;i--)if(dist(orbs[i],player)<player.r+orbs[i].r+2)collectOrb(i);
+ particles.forEach(p=>p.life-=dt);particles=particles.filter(p=>p.life>0);enemies=enemies.filter(e=>!e.dead);prey=prey.filter(p=>!p.dead);
+ if(mode==='survival'){spawnClock+=dt;if(spawnClock>5.5&&enemies.length<6){spawnClock=0;spawnPredator()}if(prey.length<7&&rand()<dt*.24)spawnPrey();if(orbs.length<4&&rand()<dt*.16)spawnOrb()}
+ if(worldTime>=(mode==='arena'?45:60))completed.q3=true;if(biomass>=(mode==='arena'?2:3))completed.q2=true;
+ if(mode==='arena'&&enemies.length===0)endGame(true);updateHud();
+}
+function constrain(u){u.x=clamp(u.x,u.r+10,W-u.r-10);u.y=clamp(u.y,u.r+10,H-u.r-10);}
+function resolveObstacles(u){for(let o of obstacles){let cx=clamp(u.x,o.x,o.x+o.w),cy=clamp(u.y,o.y,o.y+o.h),dx=u.x-cx,dy=u.y-cy,d=Math.hypot(dx,dy);if(d<u.r){if(d<.001){let opts=[{x:Math.abs(u.x-o.x),dx:-1,dy:0},{x:Math.abs(o.x+o.w-u.x),dx:1,dy:0},{x:Math.abs(u.y-o.y),dx:0,dy:-1},{x:Math.abs(o.y+o.h-u.y),dx:0,dy:1}].sort((a,b)=>a.x-b.x);u.x+=opts[0].dx*(u.r+1);u.y+=opts[0].dy*(u.r+1)}else{u.x+=dx/d*(u.r-d);u.y+=dy/d*(u.r-d)}}}}
+function drawBar(x,y,w,h,pct,color){ctx.fillStyle='#06101b';ctx.fillRect(x,y,w,h);ctx.fillStyle=color;ctx.fillRect(x,y,w*clamp(pct,0,1),h)}
+function drawUnit(u){ctx.save();ctx.translate(u.x,u.y);ctx.globalAlpha=u.dead ? .25 : 1;ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(2,7,u.r*1.05,u.r*.72,0,0,Math.PI*2);ctx.fill();let col=u.type==='player'?'#38bdf8':u.type==='prey'?'#a3e635':u.type==='archer'?'#c084fc':'#fb7185';if(u.flash>0)col='#fff';ctx.fillStyle=col;ctx.beginPath();ctx.arc(0,0,u.r,0,Math.PI*2);ctx.fill();ctx.lineWidth=u===player?3:2;ctx.strokeStyle=u===player?'#d7fbff':'#401d31';ctx.stroke();ctx.fillStyle='#07111d';ctx.beginPath();ctx.arc(Math.cos(u.angle)*u.r*.46,Math.sin(u.angle)*u.r*.46,3.2,0,Math.PI*2);ctx.fill();if(u===player){ctx.strokeStyle='#a5f3fc';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,u.r+5,-Math.PI/2,-Math.PI/2+Math.PI*2*u.hp/u.maxHp);ctx.stroke()}
+ if(u.swing>0){let s=enemySword(u);ctx.lineCap='round';ctx.strokeStyle='#f8fafc';ctx.lineWidth=s.thrust?5:8;ctx.beginPath();ctx.moveTo(s.sx-u.x,s.sy-u.y);ctx.lineTo(s.ex-u.x,s.ey-u.y);ctx.stroke();ctx.strokeStyle='#fbbf24';ctx.lineWidth=3;ctx.stroke()}
+ else if(u.type==='prey'){ctx.fillStyle='#365314';ctx.beginPath();ctx.ellipse(-5,-u.r+2,4,7,-.3,0,Math.PI*2);ctx.ellipse(5,-u.r+2,4,7,.3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#17210d';ctx.beginPath();ctx.arc(Math.cos(u.angle)*u.r*.7,Math.sin(u.angle)*u.r*.7,2,0,Math.PI*2);ctx.fill()}else if(u.type==='archer'){ctx.save();ctx.rotate(u.angle);ctx.strokeStyle='#d8b4fe';ctx.lineWidth=3;ctx.beginPath();ctx.arc(18,0,15,-1.15,1.15);ctx.stroke();ctx.strokeStyle='#f5e8ff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(18+Math.cos(-1.15)*15,Math.sin(-1.15)*15);ctx.lineTo(18+Math.cos(1.15)*15,Math.sin(1.15)*15);ctx.stroke();ctx.restore()}else{ctx.strokeStyle='#d9e7f2';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(Math.cos(u.angle)*12,Math.sin(u.angle)*12);ctx.lineTo(Math.cos(u.angle)*42,Math.sin(u.angle)*42);ctx.stroke();ctx.strokeStyle='#8b5e34';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(Math.cos(u.angle)*12,Math.sin(u.angle)*12);ctx.lineTo(Math.cos(u.angle)*21,Math.sin(u.angle)*21);ctx.stroke()}
+ if(u===player&&(mouse.block||keys.shift)){ctx.save();ctx.rotate(u.angle);ctx.fillStyle='#60a5fa88';ctx.strokeStyle='#bfdbfe';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(16,-12,18,24,5);ctx.fill();ctx.stroke();ctx.restore()}
+ ctx.restore();if(u!==player){drawBar(u.x-u.r,u.y-u.r-10,u.r*2,4,u.hp/u.maxHp,u.type==='prey'?'#a3e635':'#fb7185');ctx.fillStyle='#dce8f5';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText(u.name,u.x,u.y-u.r-15)}}
+function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);ctx.fillStyle='#081321';ctx.fillRect(0,0,cw,ch);ctx.save();ctx.translate(offsetX,offsetY);ctx.scale(scale,scale);
+ ctx.fillStyle='#0c1a2a';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#18314a';ctx.lineWidth=1;for(let x=0;x<=W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<=H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.strokeStyle='#42617f';ctx.lineWidth=4;ctx.strokeRect(5,5,W-10,H-10);
+ for(let o of obstacles){ctx.fillStyle='#263a4d';ctx.strokeStyle='#4b6681';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(o.x,o.y,o.w,o.h,8);ctx.fill();ctx.stroke();ctx.fillStyle='#3b536b';ctx.fillRect(o.x+7,o.y+7,o.w-14,4)}
+ for(let o of orbs){let bob=Math.sin(o.bob)*3;ctx.fillStyle='#a3e63533';ctx.beginPath();ctx.arc(o.x,o.y,14+bob,0,Math.PI*2);ctx.fill();ctx.fillStyle='#a3e635';ctx.beginPath();ctx.arc(o.x,o.y,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ecfccb';ctx.stroke()}
+ for(let t of traps){ctx.strokeStyle=t.used?'#fb7185':'#fbbf24';ctx.globalAlpha=.5+.4*Math.sin(worldTime*8);ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y,t.r*(1-t.life/20),0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle='#fbbf24';ctx.fillRect(t.x-5,t.y-3,10,6)}
+ // Projectile shadows and elevated projectile sprites.
+ for(let b of projectiles){let shadowY=b.y;ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(b.x,shadowY,b.r+3,b.r*1.4,0,0,Math.PI*2);ctx.fill();let lift=b.z*18;ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(b.x,b.y-lift,b.r+Math.min(2,b.z),0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffffaa';ctx.lineWidth=1;ctx.stroke()}
+ for(let p of particles){ctx.globalAlpha=p.life/p.max;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,5+(1-p.life/p.max)*12,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
+ for(let p of prey)drawUnit(p);for(let e of enemies)drawUnit(e);drawUnit(player);
+ // Aim line and contextual labels.
+ ctx.strokeStyle='#67e8f966';ctx.setLineDash([5,7]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#aec4d9';ctx.font='12px system-ui';ctx.fillText(mode==='arena'?'ELIMINATION ARENA':'HUNT · FEED · SURVIVE',22,H-22);
+ ctx.restore();}
+function updateHud(){if(!player)return;let set=(id,txt)=>$(id).textContent=txt;$('hpText').textContent=`${Math.ceil(player.hp)} / 100`;$('stText').textContent=`${Math.ceil(player.st)} / 100`;$('enText').textContent=`${Math.ceil(player.en)} / 100`;$('hpBar').style.width=`${player.hp}%`;$('stBar').style.width=`${player.st}%`;$('enBar').style.width=`${player.en}%`;set('scoreText',score);set('hitsText',hits);set('timeText',fmt(worldTime));set('bioText',biomass);set('seedText','42042');set('weaponText',weapon==='bolt'?'PULSE BOLT':'SPEAR / ARROW');$('gameStatus').textContent=gameOver?'ENDED':paused?'PAUSED':running?'LIVE':'READY';for(let i=1;i<=3;i++){let el=$('q'+i);el.classList.toggle('done',!!completed['q'+i]);el.querySelector('.check').textContent=completed['q'+i]?'✓':''}}
+function frame(t){if(!last)last=t;let dt=Math.min(.05,(t-last)/1000);last=t;if(running&&!paused&&!gameOver){acc+=dt;let count=0;while(acc>=STEP&&count<10){update(STEP);acc-=STEP;count++}if(count===10)acc=0;}render();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+$('arenaBtn').addEventListener('click',()=>reset('arena'));$('survivalBtn').addEventListener('click',()=>reset('survival'));$('restartBtn').addEventListener('click',()=>reset(mode));$('pauseBtn').addEventListener('click',togglePause);$('startBtn').addEventListener('click',()=>{if(gameOver){reset(mode)}running=true;paused=false;$('overlay').classList.add('hidden');$('pauseBtn').textContent='Pause';$('gameStatus').textContent='LIVE';});$('overlaySurvivalBtn').addEventListener('click',()=>reset('survival'));
+// Initial state
+reset('arena');
+})();
+</script>
+</body>
+</html>
