@@ -1,0 +1,13 @@
+{
+  "module_id":"matrixgame.life3d.embryogenesis",
+  "version":"0.1.0",
+  "status":"PROTOTYPE_TESTED_LOCALLY",
+  "epistemic_status":"MODEL",
+  "entry_points":{"engine":"life3d-engine.js","projection_adapter":"infinity-zoom-3d-adapter.js","standalone_ui":"distributed_as_separate_review_artifact"},
+  "contracts":{"world":"matrixgame.life3d.world/0.1.0","snapshot":"matrixgame.world-snapshot/0.1","events":"matrixgame.life3d.event/0.1.0","infinity_adapter":"matrixgame.infinity-zoom-3d-adapter/0.1.0"},
+  "dependencies":[],
+  "coordinates":{"system":"right-handed Cartesian","units":"arbitrary display-model-units"},
+  "privacy":"local browser storage only; no telemetry or network access",
+  "integration_rule":"Renderer reads versioned snapshots; do not duplicate or mutate canonical simulation state in the view.",
+  "limitations":["Dimensionless mechanical packing model, not measured cell mechanics.","Synthetic morula/blastocyst counts are representative view objects, not biological counts.","Not a clinical, fertility or embryo-development predictor.","Visual Windows/Chrome smoke test remains manual."]
+}

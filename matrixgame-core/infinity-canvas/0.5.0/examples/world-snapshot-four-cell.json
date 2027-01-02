@@ -1,0 +1,19 @@
+{
+  "schemaVersion":"matrixgame.world-snapshot/0.5.0",
+  "worldId":"life3d-seed-42042-four-cell",
+  "scenarioId":"omni-first-four-cells-teaching-scenario",
+  "seed":42042,
+  "tick":0,
+  "elapsedDays":0,
+  "coordinateSystem":"right-handed-cartesian-xyz",
+  "unit":"display-model-units",
+  "entities":[
+    {"id":"cell-01","kind":"blastomere","position":{"x":4.5,"y":4.5,"z":4.5},"velocity":{"x":0,"y":0,"z":0},"mass":0.25,"radius":8.8,"generation":0,"epistemicStatus":"MODEL"},
+    {"id":"cell-02","kind":"blastomere","position":{"x":4.5,"y":-4.5,"z":-4.5},"velocity":{"x":0,"y":0,"z":0},"mass":0.25,"radius":8.8,"generation":0,"epistemicStatus":"MODEL"},
+    {"id":"cell-03","kind":"blastomere","position":{"x":-4.5,"y":4.5,"z":-4.5},"velocity":{"x":0,"y":0,"z":0},"mass":0.25,"radius":8.8,"generation":0,"epistemicStatus":"MODEL"},
+    {"id":"cell-04","kind":"blastomere","position":{"x":-4.5,"y":-4.5,"z":4.5},"velocity":{"x":0,"y":0,"z":0},"mass":0.25,"radius":8.8,"generation":0,"epistemicStatus":"MODEL"}
+  ],
+  "events":[{"tick":0,"type":"WORLD_CREATED","epistemicStatus":"MODEL","summary":"Synthetic tetrahedral four-cell example."}],
+  "provenance":{"sourceIds":["OMNI-FIRST-FOUR-CELLS"],"modelStatus":"MODEL","notes":["Synthetic educational sample; not an embryo prediction."]},
+  "viewState":{"projection":"2d-orthographic","axisX":"x","axisY":"y","depthAxis":"z","zoomPower":1.5,"depthGain":0.62}
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion":"matrixgame.research-source-register/0.1",
+  "scenarioId":"omni-which-part-is-really-you",
+  "sourceTranscript":{"title":"Which Part of You Is Really You?","publisher":"OMNI","duration":"55:33","intakeDate":"2027-01-02","sourceType":"user-supplied YouTube transcript"},
+  "references":[
+    {"id":"SENDER-MILO-2021","topic":"whole-body cell turnover","url":"https://www.nature.com/articles/s41591-020-01182-9","status":"SOURCE"},
+    {"id":"SPALDING-2008","topic":"fat-cell turnover","url":"https://pubmed.ncbi.nlm.nih.gov/18454136/","status":"SOURCE"},
+    {"id":"BERGMANN-2009","topic":"cardiomyocyte renewal","url":"https://pubmed.ncbi.nlm.nih.gov/19342590/","status":"SOURCE"},
+    {"id":"BHARDWAJ-2006","topic":"neocortex neurogenesis","url":"https://pubmed.ncbi.nlm.nih.gov/16901981/","status":"SOURCE"},
+    {"id":"YEUNG-2014","topic":"oligodendrocytes and myelin","url":"https://pubmed.ncbi.nlm.nih.gov/25417154/","status":"SOURCE"},
+    {"id":"SPALDING-2013","topic":"adult hippocampal neurogenesis","url":"https://pubmed.ncbi.nlm.nih.gov/23746839/","status":"CONTESTED_TOPIC"},
+    {"id":"HIPPOCAMPUS-REVIEW","topic":"methodological controversy","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6676862/","status":"CONTESTED_TOPIC"},
+    {"id":"LENS-2008","topic":"lens-core crystallins","url":"https://pubmed.ncbi.nlm.nih.gov/18231610/","status":"SOURCE"},
+    {"id":"TENDON-2013","topic":"Achilles tendon core","url":"https://pubmed.ncbi.nlm.nih.gov/23401563/","status":"SOURCE"}
+  ]
+}

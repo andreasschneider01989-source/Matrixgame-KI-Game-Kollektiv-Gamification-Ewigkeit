@@ -17,6 +17,9 @@ Kuratiertes Inhaltsverzeichnis zu ausgewählten Einstiegs- und Themendokumenten.
 
 - [Universal Knowledge Engine](UNIVERSAL_KNOWLEDGE_ENGINE.md) — vorgeschlagene Architektur für Wissensknoten, Belege, Simulationen und Lernquests.
 - [Knowledge Node and Evidence Schema](KNOWLEDGE_NODE_AND_EVIDENCE_SCHEMA.md) — strukturierte Darstellung von Aussagen und Evidenzstatus.
+- [Life3D × Infinity Zoom Canvas v0.1.0](../matrixgame-core/infinity-canvas/life3d/0.1.0/README.md) — versioniertes 3D-Zell-/Lineage-Modell mit Vec3-Entities, Kontaktgraph, Kameraadapter, Snapshot-Schema und Node-Tests.
+- [OMNI — The First Four Cells → Life3D Research Intake](../research/inbox/2027-01-02-omni-first-four-cells-life3d.md) — Quellenprüfung der humanen Vier-Zell-Studien, Tetraeder-Geometrie und 3D-Simulationsgrenzen.
+
 - [Collective Improvement Network](COLLECTIVE_IMPROVEMENT_NETWORK.md) — Vision und Roadmap für freiwillige Zusammenarbeit.
 - [Research Inbox → Quest Router](RESEARCH_INBOX_AND_QUEST_ROUTER.md) — dauerhafter Ablauf, um neue Videos, Tabs und Ideen zu erfassen, zu prüfen und an vorhandene Quests zu routen, ohne automatisch neue Projekte zu starten.
 - [Research Signal Schema](../matrixgame-protocol/research-signal.schema.json) — maschinenlesbarer Quellen-/Claim-/Crosslink-/Routing-Vertrag.

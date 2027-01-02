@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrixgame LifeFlow · Infinity Zoom Canvas v0.2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#06110e;--p:#0b211a;--p2:#102a20;--line:#245744;--green:#00dc8b;--mint:#9dffd0;--text:#e9fff4;--muted:#a3c6b7;--gold:#ffcf77;--blue:#8ad9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 54% 26%,#143b2c 0,#07140f 58%,#030907 100%);color:var(--text);font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--line);background:#06110fee;position:sticky;top:0;z-index:5;gap:12px}.brand{display:flex;gap:11px;align-items:center}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#00dc8b,#155a45);display:grid;place-items:center;color:#04110c;font-size:20px;font-weight:900}.brand h1{font-size:16px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:11px}.actions{display:flex;gap:6px;flex-wrap:wrap}
+button,select{border:1px solid #33745e;background:#13352a;color:var(--text);padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer}button:hover{border-color:var(--green);background:#194735}button.primary{background:#00b878;color:#03130d;border-color:#00b878;font-weight:750}button.active{border-color:var(--green);background:#174833;box-shadow:inset 0 0 0 1px #00dc8b66}button.small{font-size:11px;padding:5px 8px}button:disabled{opacity:.45;cursor:not-allowed}
+main{display:grid;grid-template-columns:265px minmax(420px,1fr) 282px;grid-template-rows:minmax(575px,calc(100vh - 76px)) auto;gap:9px;padding:9px;max-width:1850px;margin:auto}.panel{background:linear-gradient(180deg,var(--p2),var(--p));border:1px solid var(--line);border-radius:13px;min-width:0;overflow:hidden}.pad{padding:13px}.panel h2{font-size:13px;margin:0 0 8px;color:var(--mint);letter-spacing:.04em}.help{font-size:11px;color:var(--muted);line-height:1.55}.muted{color:var(--muted)}.mini{font-size:10px;color:var(--muted)}.divider{border:0;border-top:1px solid #1e4539;margin:11px 0}.row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1}.row button{min-width:0}.stages{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stage-btn{font-size:11px;text-align:left;min-height:42px;background:#0b211a}.stage-btn b{display:block;color:var(--mint)}.stage-btn span{display:block;color:var(--muted);font-size:9px}.group-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}.group-btn{display:flex;align-items:center;text-align:left;gap:7px;padding:6px 7px;background:#091b14;min-width:0}.group-btn b{display:block;font-size:10px}.group-btn small{display:block;font-size:9px;color:var(--muted);line-height:1.2}.swatch{flex:0 0 9px;width:9px;height:9px;border-radius:50%}.control{margin:8px 0}.control label{display:flex;justify-content:space-between;gap:5px;font-size:11px;color:#cde9d9}.control input[type=range]{width:100%;accent-color:var(--green)}
+.canvas-panel{display:flex;flex-direction:column;position:relative;background:radial-gradient(circle at 50% 45%,#102b21,#06110d 75%)}.canvas-toolbar{padding:8px 11px;border-bottom:1px solid #1e4539;display:flex;justify-content:space-between;gap:7px;align-items:center;flex-wrap:wrap}.canvas-toolbar strong{color:var(--mint)}.tabs{display:flex;gap:5px}.canvas-middle{flex:1;min-height:0;position:relative}#scene{display:block;width:100%;height:100%;min-height:480px;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}.canvas-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 11px;border-top:1px solid #1e4539;font-size:10px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px}.metric{background:#081a13;border:1px solid #204739;border-radius:8px;padding:8px}.metric b{display:block;font-size:17px;color:var(--mint)}.metric span{font-size:9px;color:var(--muted)}#inspector{font-size:11px;color:#d4ede0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:110px}.log{max-height:210px;overflow:auto;background:#06130e;border:1px solid #1b4034;border-radius:8px;padding:8px;font:10px/1.5 ui-monospace,Consolas,monospace;color:#c4ebd8}.pill{display:inline-block;background:#16372b;color:#b8f5d6;border:1px solid #285941;border-radius:20px;padding:2px 6px;font-size:9px;margin:2px}.pill.model{border-color:#9c7940;background:#342711;color:#ffe0a7}.pill.source{border-color:#306580;background:#112c3a;color:#a6e2ff}.notice{border-left:3px solid var(--gold);background:#2c2313;padding:8px 9px;color:#fce0ae;border-radius:5px;font-size:10px}.bottom{grid-column:1/4;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:9px}.bottom .pad{height:100%}.source-card{border:1px solid #214b3b;background:#081911;padding:8px;border-radius:8px;margin-bottom:6px}.source-card a{color:#8cebc0;text-decoration:none}.source-card p{margin:3px 0 0;color:var(--muted);font-size:10px}.report{white-space:pre-wrap;font-size:11px;line-height:1.55;color:#d2eddf;max-height:240px;overflow:auto}.handoff{width:100%;min-height:108px;background:#06150f;color:#c9efda;border:1px solid #285340;border-radius:8px;padding:8px;font:10px ui-monospace,Consolas,monospace}.questline{padding:7px 0;border-bottom:1px solid #1d4336;font-size:11px}.questline:last-child{border:0}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:#103b2b;border:1px solid var(--green);padding:10px 16px;border-radius:10px;color:#dfffee;opacity:0;transition:.3s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}.depth{font:10px ui-monospace,Consolas,monospace;color:#aaf2cb}
+@media(max-width:1180px){main{grid-template-columns:240px minmax(330px,1fr);grid-template-rows:610px auto auto}.right-panel{grid-column:1/3}.bottom{grid-column:1/3;grid-template-columns:1fr 1fr}.bottom .wide{grid-column:1/3}}
+@media(max-width:760px){header{position:static;align-items:flex-start}.brand h1{font-size:13px}main{display:flex;flex-direction:column;padding:6px}.canvas-panel{min-height:560px}.left-panel,.right-panel{width:100%}.bottom{display:flex;flex-direction:column}#scene{min-height:440px}.actions{justify-content:flex-end}}
+</style></head><body>
+<header><div class="brand"><div class="logo">M</div><div><h1>Matrixgame · LifeFlow / Infinity Zoom Canvas</h1><p>Embryo → Körperfluss → Zellalter → Erneuerungsmuster · v0.2.0</p></div></div><div class="actions"><button id="speak" class="small">▶ Vorlesen</button><button id="stopSpeak" class="small">■ Stopp</button><button id="export" class="primary small">JSON exportieren</button></div></header>
+<main>
+<section class="panel left-panel"><div class="pad">
+  <div class="tabs"><button id="embryoTab" class="active small">Embryo / Life3D</button><button id="flowTab" class="small">Körperfluss</button></div>
+  <div id="embryoControls"><hr class="divider"><h2>ENTWICKLUNGSSTUFEN</h2><p class="help">Idealisiertes 3D-Lehrmodell früher Entwicklungsstadien. Zellzahlen nach Morula/Blastozyste sind repräsentative Visualisierungsobjekte.</p><div id="stages" class="stages"></div>
+    <hr class="divider"><h2>MECHANIK-LABOR</h2><div class="control"><label>Abstoßung <b id="repulsionVal">2.40</b></label><input id="repulsion" type="range" min="0" max="8" step="0.1" value="2.4"></div><div class="control"><label>Adhäsion <b id="adhesionVal">0.20</b></label><input id="adhesion" type="range" min="0" max="2" step="0.05" value="0.2"></div><div class="control"><label>Dämpfung <b id="dampingVal">0.84</b></label><input id="damping" type="range" min="0.5" max="0.99" step="0.01" value="0.84"></div><div class="row"><button id="relax" class="primary">Mechanik · 12 Ticks</button><button id="stepEmbryo">1 Tick</button></div><p class="help">Dimensionsloser Packungssolver, keine gemessenen Zellkräfte.</p><div class="row"><button id="removeCell">Zelle entfernen</button><button id="resetEmbryo">Zurücksetzen</button></div>
+  </div>
+  <div id="flowControls" hidden><hr class="divider"><h2>ZELLGRUPPEN · ERNEUERUNG</h2><p class="help">Jeder Punkt steht für ein synthetisches, repräsentatives Objekt. Die Anzahl bleibt je Population konstant, während einzelne Objekte altern und ersetzt werden.</p><div id="groups" class="group-list"></div>
+    <hr class="divider"><h2>SIMULATIONSZEIT</h2><div class="row"><button id="play" class="primary">▶ Start</button><button id="stepDay">+1 Tag</button></div><div class="row" style="margin-top:5px"><button id="stepWeek">+1 Woche</button><button id="stepMonth">+30 Tage</button><button id="stepYear">+1 Jahr</button></div><div class="control"><label>Schrittweite <b>pro Tick</b></label><select id="stepSize" style="width:100%"><option value="1">1 Tag</option><option value="7">7 Tage</option><option value="30">30 Tage</option><option value="365.2425">1 Jahr</option></select></div><div class="control"><label>Game-Loop-Geschwindigkeit</label><select id="speed" style="width:100%"><option value="1">1 Tick / Intervall</option><option value="3">3 Ticks / Intervall</option><option value="8">8 Ticks / Intervall</option></select></div><div class="row"><button id="stepFlow">Ein Tick ausführen</button><button id="resetFlow">Simulation zurücksetzen</button></div><p class="help" id="questStatus">Quest: Simuliere ein Jahr und beobachte den unterschiedlichen Austausch.</p><p><span class="pill" id="xp">0 XP</span><span class="pill model">Freiwillige Quest · keine Strafe</span></p>
+  </div>
+  <hr class="divider"><h2>INFINITY-KAMERA</h2><div class="row"><button id="zoomIn">＋ Zoom rein</button><button id="zoomOut">－ Zoom raus</button></div><div class="row" style="margin-top:5px"><button id="panLeft">←</button><button id="panUp">↑</button><button id="panDown">↓</button><button id="panRight">→</button></div><div class="row" style="margin-top:5px"><button id="fit">Ansicht zentrieren</button></div><p class="help">Logarithmische Zoomtiefe ohne feste Zoom-Endpunkte. Außerhalb der normalen Weltansicht wechselt das Canvas auf Makro- bzw. Mikro-LOD. Pan-Schrittweite wird mit zunehmender Tiefe feiner.</p><div class="depth">Zoomtiefe: <b id="zoomDepth">2^1.93</b></div>
+</div></section>
+<section class="panel canvas-panel"><div class="canvas-toolbar"><div><strong id="canvasTitle">4 Zellen · Tetraeder</strong> <span class="pill model">MODEL · LEHRDARSTELLUNG</span></div><div class="row" style="flex:0 0 auto"><button id="prev" class="small">← Stadium</button><button id="next" class="small">Weiter →</button></div></div><div class="canvas-middle"><canvas id="scene" aria-label="Interaktive Infinity-Zoom-Canvas-Simulation"></canvas><div class="toast" id="toast"></div></div><div class="canvas-footer"><span>Orbit: Ziehen · Pan: Shift/Rechtsziehen · Zoom: Mausrad / ± · Pfeiltasten bewegen</span><span id="cameraInfo">Log-Zoom · LOD · 3D</span></div></section>
+<section class="panel right-panel"><div class="pad"><h2>WORLD INSPECTOR</h2><div class="metrics"><div class="metric"><b id="objectCount">4</b><span id="objectLabel">Zellen</span></div><div class="metric"><b id="replacementCount">0</b><span id="flowMetricLabel">Kontakte</span></div><div class="metric"><b id="elapsed">0</b><span>Simulationszeit / Tick</span></div><div class="metric"><b id="timeLabel">Tag 0</b><span>Zeitstatus</span></div></div><hr class="divider"><h2>AKTUELLES OBJEKT</h2><div id="inspector">Klicke eine Zelle / Gruppe an.</div><hr class="divider"><h2>GRUPPENÜBERSICHT</h2><div id="groupDetail" class="help"></div><hr class="divider"><h2>EVENT JOURNAL</h2><div id="eventLog" class="log"></div><hr class="divider"><div class="notice"><b>Wissenschaftliche Grenze</b><br>Das Modell zeigt unterschiedliche Erneuerungs-Muster. Es ist keine medizinische Simulation und liefert keine individuellen Gesundheits- oder Prognoseaussagen.</div></div></section>
+<section class="bottom">
+ <div class="panel"><div class="pad"><h2>TRANSKRIPT · „WHICH PART OF YOU IS REALLY YOU?“</h2><div class="report">Der Film beschreibt den Körper als dynamischen Stofffluss: Darmepithel und Blut werden schnell ersetzt, Fettzellen und Herzmuskelzellen deutlich langsamer. Neokortikale Neuronen, zentrale Linsenproteine, Sehnenkern und Gelenkknorpel sind sehr langlebig. Die übergeordnete Struktur bleibt durch Regeln und Erneuerung erhalten. Das Modell trennt Zellpopulationen von austauschenden Zellbestandteilen.</div><p class="mini">Quelle: OMNI-Transkript, 55:33 · übernommene Aussagen sind als Quelle / Modell / offene Frage markiert.</p></div></div>
+ <div class="panel"><div class="pad"><h2>RESEARCH QUEST · MUSTER BLEIBT</h2><div class="questline">01 · Wähle eine Zellgruppe und lies die Erneuerungsrate.</div><div class="questline">02 · Starte die Game Loop oder gehe schrittweise vor.</div><div class="questline">03 · Simuliere ein Jahr und vergleiche schnelle und langsame Populationen.</div><div class="questline">04 · Prüfe im Event Journal, welche Objekte ausgetauscht wurden.</div><p class="help">Erfolg: +100 XP beim ersten simulierten Jahr. Kein Streak, keine Strafe, kein Nachteil durch Pausen.</p><div class="notice">Hippocampus-Neurogenese: OPEN / DEBATTE — in der Standardberechnung bewusst nicht simuliert.</div></div></div>
+ <div class="panel"><div class="pad"><h2>QUELLEN & EXPORT</h2><div class="source-card"><b>Turnover im menschlichen Körper (2021)</b><p><a href="https://www.nature.com/articles/s41591-020-01182-9" target="_blank" rel="noreferrer">Nature Medicine · Sender & Milo</a> · rund 330 Milliarden Zellen täglich.</p></div><div class="source-card"><b>Fettzellen / Herz / Hirn / Linse</b><p><a href="https://pubmed.ncbi.nlm.nih.gov/18454136/" target="_blank" rel="noreferrer">Fettzellen</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/19342590/" target="_blank" rel="noreferrer">Herz</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/16901981/" target="_blank" rel="noreferrer">Neokortex</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/18231610/" target="_blank" rel="noreferrer">Linsenkern</a></p></div><div class="source-card"><b>Komponentenfluss / offene Debatte</b><p><a href="https://pubmed.ncbi.nlm.nih.gov/25417154/" target="_blank" rel="noreferrer">Myelin / Oligodendrozyten</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/23746839/" target="_blank" rel="noreferrer">Hippocampus 2013</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6676862/" target="_blank" rel="noreferrer">Methodendebatte</a></p></div><div class="row"><button id="exportEvents">Events · JSONL</button><button id="buildHandoff">Handoff erzeugen</button></div><textarea class="handoff" id="handoff" placeholder="Handoff für den nächsten Matrixgame-Schritt…"></textarea></div></div>
+</section>
+</main>
+<div id="fatalError" role="alert" style="display:none;position:fixed;inset:12px 12px auto 12px;z-index:99;background:#3a1010;color:#ffe9e9;border:2px solid #ff7777;border-radius:12px;padding:14px;font:14px/1.5 system-ui;box-shadow:0 10px 30px #0009"><b>Matrixgame LifeFlow konnte nicht starten.</b><div id="fatalErrorText" style="margin-top:5px"></div></div>
+
+<script>
+/* Embedded source: life3d-engine.js */
+/* Embedded Life3D engine: single-file distribution */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.MatrixgameLife3D = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  const VERSION = "0.1.0";
+  const SCHEMA = "matrixgame.life3d.world/0.1.0";
+  const STAGES = Object.freeze([
+    { id: "zygote", label: "Zygote", expectedCells: 1, note: "Eine befruchtete Zelle; elterliche Vorkerne sind im Detailmodell nicht dargestellt." },
+    { id: "two-cell", label: "2 Zellen", expectedCells: 2, note: "Erste Furchungsteilung. Die Tochterzellen sind im Lehrmodell gleich groß." },
+    { id: "four-cell", label: "4 Zellen · Tetraeder", expectedCells: 4, note: "Vier Blastomeren in idealisierter tetraedrischer Anordnung." },
+    { id: "eight-cell", label: "8 Zellen", expectedCells: 8, note: "Weitere Furchung; die Darstellung ist eine räumliche Lehrgeometrie." },
+    { id: "morula", label: "Morula", expectedCells: 16, note: "Kompakter Zellverband; 16 repräsentative Kugeln, nicht die reale Zellzahl." },
+    { id: "blastocyst", label: "Blastozyste", expectedCells: 24, note: "Synthetische Darstellung von Trophektoderm und innerer Zellmasse." }
+  ]);
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+  function finite(n) { return Number.isFinite(n); }
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function vec(x=0, y=0, z=0) { return {x, y, z}; }
+  function add(a,b) { return vec(a.x+b.x,a.y+b.y,a.z+b.z); }
+  function sub(a,b) { return vec(a.x-b.x,a.y-b.y,a.z-b.z); }
+  function scale(a,s) { return vec(a.x*s,a.y*s,a.z*s); }
+  function length(a) { return Math.hypot(a.x,a.y,a.z); }
+  function normalize(a) { const l=length(a); return l>1e-10?scale(a,1/l):vec(0,0,0); }
+  function volume(r) { return (4/3)*Math.PI*r*r*r; }
+  function seeded(seed) {
+    let x = (Number(seed) >>> 0) || 1;
+    return function () { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296; };
+  }
+  function goldenSphere(count, radius, seed=42) {
+    const random = seeded(seed), points = [], golden = Math.PI * (3 - Math.sqrt(5));
+    const offset = random() * Math.PI * 2;
+    for (let i=0;i<count;i++) {
+      const y = 1 - (2*(i+0.5))/count;
+      const r = Math.sqrt(Math.max(0,1-y*y));
+      const theta = golden*i + offset;
+      points.push(vec(radius*r*Math.cos(theta), radius*r*Math.sin(theta), radius*y));
+    }
+    return points;
+  }
+  function rotateZ(p, angle) { const c=Math.cos(angle),s=Math.sin(angle); return vec(c*p.x-s*p.y,s*p.x+c*p.y,p.z); }
+  function makeCell(id, parentIds, position, radius, lineage="uncommitted", location="unresolved") {
+    return { id, kind:"blastomere", parentIds:parentIds.slice(), position:clone(position), velocity:vec(0,0,0), radius,
+      lineage, location, state:"present", modelTags:["synthetic-visual-entity"] };
+  }
+  function getParents(previous, index) {
+    if (!previous || !previous.cells.length) return [];
+    const parent = previous.cells[index % previous.cells.length];
+    return parent ? [parent.id] : [];
+  }
+  function createCells(stageId, seed=42, previous=null) {
+    const baseRadius = 14, cells = [], angle = (seeded(seed)()*2-1)*Math.PI*0.2;
+    let positions=[], radii=[], lineages=[], locations=[];
+    if (stageId === "zygote") {
+      positions=[vec(0,0,0)]; radii=[baseRadius]; lineages=["uncommitted"]; locations=["single-cell"];
+    } else if (stageId === "two-cell") {
+      const r=baseRadius/Math.cbrt(2);
+      positions=[vec(-r,0,0),vec(r,0,0)]; radii=[r,r];
+      lineages=["uncommitted","uncommitted"]; locations=["outer_candidate","outer_candidate"];
+    } else if (stageId === "four-cell") {
+      const r=baseRadius/Math.cbrt(4), k=r/Math.sqrt(2);
+      const signs=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+      positions=signs.map(s=>rotateZ(vec(s[0]*k,s[1]*k,s[2]*k),angle));
+      radii=positions.map(()=>r); lineages=positions.map(()=>"uncommitted"); locations=positions.map(()=>"unresolved");
+    } else if (stageId === "eight-cell") {
+      const r=baseRadius/Math.cbrt(8);
+      for (const x of [-1,1]) for (const y of [-1,1]) for (const z of [-1,1]) {
+        positions.push(rotateZ(vec(x*r,y*r,z*r),angle)); radii.push(r);
+        lineages.push("uncommitted"); locations.push("unresolved");
+      }
+    } else if (stageId === "morula") {
+      const r=baseRadius/Math.cbrt(16);
+      positions=goldenSphere(16, 15.2, seed+19).map(p=>rotateZ(p,angle));
+      radii=positions.map(()=>r*0.96); lineages=positions.map(()=>"uncommitted");
+      locations=positions.map(p=>length(p)>10.5?"outer_candidate":"inner_candidate");
+    } else if (stageId === "blastocyst") {
+      // Synthetic display fixture: 18 outer TE cells + 6 ICM cells.
+      // Counts and positions are illustrative, not a measured embryo reconstruction.
+      const outer=goldenSphere(18,26,seed+31).map(p=>rotateZ(p,angle));
+      const outerR=4.8, innerR=4.0;
+      positions=outer.concat([vec(-13,-4,-2),vec(-13,4,-2),vec(-17,0,3),vec(-9,0,4),vec(-17,-2,-5),vec(-9,3,-4)]);
+      radii=positions.map((_,i)=>i<18?outerR:innerR);
+      lineages=positions.map((_,i)=>i<18?"trophectoderm":(i<22?"epiblast":"primitive_endoderm"));
+      locations=positions.map((_,i)=>i<18?"outer":"inner_cell_mass");
+    } else throw new Error("Unknown developmental stage: "+stageId);
+    for (let i=0;i<positions.length;i++) {
+      const id=stageId+"-cell-"+String(i+1).padStart(2,"0");
+      cells.push(makeCell(id,getParents(previous,i),positions[i],radii[i],lineages[i],locations[i]));
+    }
+    return cells;
+  }
+  function makeEvent(world, type, summary, data={}) {
+    const event={eventId:world.runId+"-event-"+String(world.events.length+1).padStart(4,"0"),tick:world.tick,type,
+      epistemicStatus:"MODEL",summary,data:clone(data)};
+    world.events.push(event); return event;
+  }
+  function createWorld(options={}) {
+    const seed=Number.isInteger(options.seed)?options.seed:42042;
+    const stageId=STAGES.some(s=>s.id===options.stageId)?options.stageId:"four-cell";
+    const world={
+      schemaVersion:SCHEMA,engineVersion:VERSION,runId:"life3d-seed-"+seed+"-"+stageId,
+      scenarioId:"omni-first-four-cells-teaching-scenario",title:"OMNI · The First Four Cells — 3D teaching model",
+      stageId,tick:0,seed,timeConvention:"model-ticks; not embryo hours or days",speciesReference:"human-preimplantation-development",
+      geometry:{coordinateSystem:"right-handed Cartesian",unit:"display-model-units",zoneRadius:46,cavity:null,zoneVisible:true,zoneHatched:false,
+        note:"Display units are arbitrary. No micrometre calibration is implied."},
+      parameters:{repulsion:2.4,adhesion:0.20,damping:0.84,boundaryStiffness:3.0,adhesionRange:1.6,dt:0.12,groupContext:0.65},
+      cells:[],events:[],provenance:{sourceIds:["OMNI-FIRST-FOUR-CELLS","VAN-DE-VELDE-2008","TETRAHEDRAL-2014","HUMAN-CELL-ATLAS-2016","NATURE-TE-2020"],
+        modelStatus:"MODEL",evidenceBoundary:"Schematic geometric teaching model; not a validated biophysical or clinical model."}
+    };
+    world.cells=createCells(stageId,seed,null);
+    if(stageId==="blastocyst") world.geometry.cavity={center:vec(3,0,0),radius:16.5,kind:"illustrative-blastocoel"};
+    makeEvent(world,"WORLD_CREATED","3D-Life-Modell initialisiert.",{stageId,seed,cellCount:world.cells.length});
+    validateWorld(world); return world;
+  }
+  function validateWorld(world) {
+    if(!world || world.schemaVersion!==SCHEMA) throw new Error("Unsupported Life3D schema.");
+    if(!Array.isArray(world.cells)||!Array.isArray(world.events)) throw new Error("cells/events must be arrays.");
+    const seen=new Set();
+    for(const c of world.cells) {
+      if(!c.id||seen.has(c.id)) throw new Error("Cell IDs must be unique."); seen.add(c.id);
+      if(!c.position||!["x","y","z"].every(k=>finite(c.position[k]))) throw new Error("Cell position must be finite 3D.");
+      if(!finite(c.radius)||c.radius<=0) throw new Error("Cell radius must be positive.");
+      if(!Array.isArray(c.parentIds)) throw new Error("parentIds must be an array.");
+      if(!["uncommitted","outer_candidate","inner_candidate","trophectoderm","epiblast","primitive_endoderm"].includes(c.lineage)) throw new Error("Unknown lineage.");
+    }
+    if(!finite(world.geometry.zoneRadius)||world.geometry.zoneRadius<=0) throw new Error("zoneRadius must be positive.");
+    for(const k of ["repulsion","adhesion","damping","boundaryStiffness","adhesionRange","dt","groupContext"]) if(!finite(world.parameters[k])) throw new Error("Invalid parameter: "+k);
+    return true;
+  }
+  function stageIndex(stageId) { return STAGES.findIndex(s=>s.id===stageId); }
+  function setStage(input, stageId) {
+    validateWorld(input); if(stageIndex(stageId)<0) throw new Error("Unknown stage.");
+    const world=clone(input), oldStage=world.stageId;
+    world.stageId=stageId; world.tick++; world.cells=createCells(stageId,world.seed+world.tick,input);
+    world.geometry.cavity=stageId==="blastocyst"?{center:vec(3,0,0),radius:16.5,kind:"illustrative-blastocoel"}:null;
+    world.runId="life3d-seed-"+world.seed+"-"+stageId+"-t"+world.tick;
+    makeEvent(world,"STAGE_CHANGED","Entwicklungsansicht gewechselt.",{from:oldStage,to:stageId,cellCount:world.cells.length});
+    validateWorld(world); return world;
+  }
+  function nextStage(input,direction=1) { const i=stageIndex(input.stageId); return setStage(input,STAGES[clamp(i+direction,0,STAGES.length-1)].id); }
+  function removeCell(input,cellId) {
+    validateWorld(input); const world=clone(input),index=world.cells.findIndex(c=>c.id===cellId);
+    if(index<0) throw new Error("Selected cell not found.");
+    const [removed]=world.cells.splice(index,1); world.tick++;
+    makeEvent(world,"CELL_REMOVED","Eine Zelle wurde im Szenario entfernt (Perturbationsexperiment).",{cellId:removed.id,lineage:removed.lineage});
+    validateWorld(world); return world;
+  }
+  function setParameter(input,key,value) {
+    validateWorld(input);
+    const allowed={repulsion:[0,8],adhesion:[0,2],damping:[0.5,0.99],boundaryStiffness:[0,8],adhesionRange:[0,6],dt:[0.01,0.25],groupContext:[0,1]};
+    if(!allowed[key]||!finite(value)) throw new Error("Unknown or non-finite model parameter.");
+    const world=clone(input); world.parameters[key]=clamp(value,allowed[key][0],allowed[key][1]); return world;
+  }
+  function contactGraph(world,tolerance=1.5) {
+    validateWorld(world); const edges=[];
+    for(let i=0;i<world.cells.length;i++) for(let j=i+1;j<world.cells.length;j++) {
+      const a=world.cells[i],b=world.cells[j],d=length(sub(a.position,b.position)),gap=d-(a.radius+b.radius);
+      if(gap<=tolerance) edges.push({from:a.id,to:b.id,kind:"geometric-contact",gap:Number(gap.toFixed(4))});
+    }
+    return edges;
+  }
+  function geometryMetrics(world) {
+    const edges=contactGraph(world); let overlaps=0,minDistance=Infinity,outside=0,totalCellVolume=0;
+    for(let i=0;i<world.cells.length;i++) {
+      const c=world.cells[i]; totalCellVolume+=volume(c.radius);
+      if(length(c.position)+c.radius>world.geometry.zoneRadius+1e-6) outside++;
+      for(let j=i+1;j<world.cells.length;j++) {
+        const d=length(sub(c.position,world.cells[j].position)); minDistance=Math.min(minDistance,d);
+        if(d<c.radius+world.cells[j].radius-0.1) overlaps++;
+      }
+    }
+    const counts={}; for(const c of world.cells) counts[c.lineage]=(counts[c.lineage]||0)+1;
+    return {cellCount:world.cells.length,contactCount:edges.length,overlapPairs:overlaps,
+      minCenterDistance:finite(minDistance)?Number(minDistance.toFixed(3)):null,boundaryViolations:outside,
+      totalCellVolume:Number(totalCellVolume.toFixed(3)),lineageCounts:counts};
+  }
+  function mechanicsStep(input) {
+    validateWorld(input); const world=clone(input),cells=world.cells,p=world.parameters,forces=cells.map(()=>vec(0,0,0));
+    // Pairwise soft-sphere contact/adhesion. Dimensionless toy forces only.
+    for(let i=0;i<cells.length;i++) for(let j=i+1;j<cells.length;j++) {
+      const a=cells[i],b=cells[j],delta=sub(b.position,a.position),d=length(delta); if(d<1e-8) continue;
+      const n=scale(delta,1/d),gap=d-(a.radius+b.radius); let magnitude=0;
+      if(gap<0) magnitude=p.repulsion*(-gap);
+      else if(gap<p.adhesionRange) magnitude=-p.adhesion*(p.adhesionRange-gap)*p.groupContext;
+      const f=scale(n,magnitude); forces[i]=sub(forces[i],f); forces[j]=add(forces[j],f);
+    }
+    for(let i=0;i<cells.length;i++) {
+      const c=cells[i],radius=length(c.position),over=radius+c.radius-world.geometry.zoneRadius;
+      if(over>0&&radius>1e-8) forces[i]=sub(forces[i],scale(normalize(c.position),p.boundaryStiffness*over));
+      // Radius cubed is only a relative mass proxy in this illustrative mechanics model.
+      const massProxy=Math.max(0.08,Math.pow(c.radius/14,3));
+      const acceleration=scale(forces[i],1/massProxy);
+      c.velocity=scale(add(c.velocity,scale(acceleration,p.dt)),p.damping);
+      const speed=length(c.velocity); if(speed>3.5) c.velocity=scale(c.velocity,3.5/speed);
+      c.position=add(c.position,scale(c.velocity,p.dt));
+      const r=length(c.position),max=world.geometry.zoneRadius-c.radius;
+      if(r>max&&r>1e-8) c.position=scale(normalize(c.position),max);
+    }
+    world.tick++;
+    makeEvent(world,"MECHANICS_STEP","Ein Schritt des dimensionslosen 3D-Packungsmodells wurde ausgeführt.",{parameters:clone(p),metrics:geometryMetrics(world),
+      caveat:"Mechanik-Demonstrator, keine gemessenen Zellkräfte oder echte Embryonalmechanik."});
+    validateWorld(world); return world;
+  }
+  function relax(input,steps=10) { let world=clone(input); const n=clamp(Math.floor(steps),1,100); for(let i=0;i<n;i++) world=mechanicsStep(world); return world; }
+  function toWorldSnapshot(world) {
+    validateWorld(world);
+    return {schemaVersion:"matrixgame.world-snapshot/0.1",domainModel:SCHEMA,runId:world.runId,scenarioId:world.scenarioId,
+      tick:world.tick,stageId:world.stageId,seed:world.seed,coordinateSystem:world.geometry.coordinateSystem,unit:world.geometry.unit,
+      entities:world.cells.map(c=>({entityId:c.id,kind:c.kind,parentIds:c.parentIds.slice(),position:clone(c.position),radius:c.radius,
+        lineage:c.lineage,location:c.location,state:c.state,epistemicStatus:"MODEL"})),
+      relations:contactGraph(world).concat(world.cells.flatMap(c=>c.parentIds.map(parentId=>({from:parentId,to:c.id,kind:"cell-lineage"})))),
+      geometry:clone(world.geometry),parameters:clone(world.parameters),metrics:geometryMetrics(world),events:clone(world.events),provenance:clone(world.provenance)};
+  }
+  function toInfinityCanvasSnapshot(world) {
+    const snap=toWorldSnapshot(world);
+    return {adapterVersion:"matrixgame.infinity-zoom-3d-adapter/0.1.0",sourceEngine:"MatrixgameLife3D/0.1.0",tick:snap.tick,seed:snap.seed,
+      entities:snap.entities.map(e=>({id:e.entityId,position:{x:e.position.x,y:e.position.y,z:e.position.z},radius:e.radius,type:e.lineage,
+        label:e.entityId,parentIds:e.parentIds,state:e.state,epistemicStatus:e.epistemicStatus})),
+      edges:snap.relations,bounds:{radius:snap.geometry.zoneRadius},metadata:{stageId:snap.stageId,unit:snap.unit,readOnlyProjection:true}};
+  }
+  function exportEventsJSONL(world) {
+    validateWorld(world);
+    return world.events.map(e=>JSON.stringify({schemaVersion:"matrixgame.life3d.event/0.1.0",runId:world.runId,scenarioId:world.scenarioId,
+      seed:world.seed,tick:e.tick,eventId:e.eventId,type:e.type,epistemicStatus:e.epistemicStatus,summary:e.summary,data:e.data})).join("\n")+(world.events.length?"\n":"");
+  }
+  function importWorld(raw) { const world=typeof raw==="string"?JSON.parse(raw):clone(raw); validateWorld(world); return world; }
+  function lineageTree(world) { validateWorld(world); return world.cells.map(c=>({id:c.id,parents:c.parentIds.slice(),lineage:c.lineage,location:c.location})); }
+  return Object.freeze({VERSION,SCHEMA,STAGES,clone,vec,add,sub,scale,length,normalize,volume,createWorld,validateWorld,setStage,nextStage,removeCell,setParameter,
+    contactGraph,geometryMetrics,mechanicsStep,relax,toWorldSnapshot,toInfinityCanvasSnapshot,exportEventsJSONL,importWorld,lineageTree});
+});
+
+</script>
+<script>
+/* Embedded source: infinity-zoom-3d-adapter.js */
+/* Matrixgame logarithmic Infinity Zoom camera.
+ * Camera depth is unbounded state; rendering switches LOD outside the ordinary viewport band.
+ * Pan is world-space and inversely proportional to zoom depth, matching the legacy Java camera.
+ */
+(function(root,factory){
+  const api=factory();
+  if(typeof module!=="undefined"&&module.exports) module.exports=api;
+  if(root) root.MatrixgameInfinityZoom3D=api;
+})(typeof globalThis!=="undefined"?globalThis:this,function(){
+  "use strict";
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  const renderExponent=p=>clamp(p,-12,12);
+  function camera(overrides={}){
+    const base={target:{x:0,y:0,z:0},targetResidual:{x:0,y:0,z:0},yaw:0.62,pitch:0.32,distance:170,focalLength:190,zoomPower:1.925,pan:{x:0,y:0}};
+    const c={...base,...overrides};
+    c.target={...base.target,...(overrides.target||{})};
+    c.targetResidual={...base.targetResidual,...(overrides.targetResidual||{})};
+    c.pan={...base.pan,...(overrides.pan||{})};
+    return c;
+  }
+  // Error-free two-sum keeps sub-pixel pan deltas when the camera centre is large.
+  function addSplit(hi,lo,delta){
+    const sum=hi+delta, virtual=sum-hi;
+    const error=(hi-(sum-virtual))+(delta-virtual);
+    const tail=lo+error, result=sum+tail, residual=tail-(result-sum);
+    return [result,residual];
+  }
+  function addTarget(cam,axis,delta){
+    const [hi,lo]=addSplit(cam.target[axis],cam.targetResidual[axis]||0,delta);
+    const target={...cam.target,[axis]:hi},targetResidual={...cam.targetResidual,[axis]:lo};
+    return {...cam,target,targetResidual,pan:{...cam.pan}};
+  }
+  function relativeCoordinate(value,cam,axis){return (value-cam.target[axis])-(cam.targetResidual[axis]||0);}
+  function zoomScale(cam){return Math.pow(2,renderExponent(cam.zoomPower));}
+  function worldUnitsPerPixel(cam){
+    const depth=Math.max(1,cam.distance);
+    const exponent=clamp(-cam.zoomPower,-900,900);
+    return (depth/cam.focalLength)*Math.pow(2,exponent);
+  }
+  function transform(point,cam){
+    const dx=relativeCoordinate(point.x,cam,"x"),dy=relativeCoordinate(point.y,cam,"y"),dz=relativeCoordinate(point.z,cam,"z");
+    const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),x1=cy*dx-sy*dz,z1=sy*dx+cy*dz;
+    const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),y2=cp*dy-sp*z1,z2=sp*dy+cp*z1;
+    return {x:x1,y:y2,depth:cam.distance-z2};
+  }
+  function project(point,cam,viewport,radius=0){
+    const p=transform(point,cam),safeDepth=Math.max(20,p.depth);
+    const scale=(cam.focalLength/safeDepth)*zoomScale(cam);
+    const x=viewport.width/2+cam.pan.x+p.x*scale;
+    const y=viewport.height/2+cam.pan.y-p.y*scale;
+    return {x,y,depth:p.depth,scale,radius:radius*scale};
+  }
+  function orbit(cam,dx,dy){return {...cam,target:{...cam.target},pan:{...cam.pan},yaw:cam.yaw+dx*.008,pitch:clamp(cam.pitch+dy*.008,-1.45,1.45)};}
+  function pan(cam,dx,dy){
+    const step=worldUnitsPerPixel(cam);
+    return addTarget(addTarget(cam,"x",-dx*step),"y",dy*step);
+  }
+  function panByWorld(cam,dx,dy){return addTarget(addTarget(cam,"x",dx),"y",dy);}
+  function zoomAt(cam,delta,pointer=null,viewport=null){
+    const next={...cam,target:{...cam.target},pan:{...cam.pan},zoomPower:cam.zoomPower-delta*.0015};
+    if(pointer&&viewport){
+      const x=pointer.x-viewport.width/2-cam.pan.x;
+      const y=pointer.y-viewport.height/2-cam.pan.y;
+      const depth=Math.max(20,cam.distance);
+      const base=depth/cam.focalLength;
+      const oldScale=base*zoomScale(cam),newScale=base*zoomScale(next);
+      if(Number.isFinite(oldScale)&&Number.isFinite(newScale)&&oldScale>0&&newScale>0){
+        return addTarget(addTarget(next,"x",x*(1/oldScale-1/newScale)),"y",-y*(1/oldScale-1/newScale));
+      }
+    }
+    return next;
+  }
+  function zoomBy(cam,deltaPower){return {...cam,target:{...cam.target},targetResidual:{...cam.targetResidual},pan:{...cam.pan},zoomPower:cam.zoomPower+deltaPower};}
+  function fit(cam,mode="embryo"){
+    return {...cam,target:{x:0,y:0,z:0},yaw:.62,pitch:.32,distance:170,focalLength:190,zoomPower:mode==="flow"?-.35:1.925,pan:{x:0,y:0}};
+  }
+  function lodLevel(power){
+    if(power<=-8)return "macro";
+    if(power>=8)return "micro";
+    return "world";
+  }
+  function formatDepth(power){
+    const exponent=Math.floor(power);
+    const mantissa=Math.pow(2,power-exponent);
+    return `${mantissa.toFixed(2)} × 2^${exponent}`;
+  }
+  function pick(points,mouse,cam,viewport){
+    let selected=null,best=Infinity;
+    for(const item of points){const p=project(item.position,cam,viewport,item.radius),d=Math.hypot(mouse.x-p.x,mouse.y-p.y),limit=Math.max(7,Math.abs(p.radius));
+      if(d<=limit&&d<best){best=d;selected=item;}}
+    return selected;
+  }
+  return Object.freeze({camera,transform,project,orbit,pan,panByWorld,zoomAt,zoomBy,fit,lodLevel,formatDepth,worldUnitsPerPixel,pick,zoomScale});
+});
+
+</script>
+<script>
+/* Embedded source: life-flow-engine.js */
+/* Didactic model of heterogeneous cellular/component turnover. Not a medical simulator. */
+(function(root,factory){
+  const api=factory();
+  if(typeof module!=="undefined"&&module.exports) module.exports=api;
+  if(root) root.MatrixgameLifeFlow=api;
+})(typeof globalThis!=="undefined"?globalThis:this,function(){
+  "use strict";
+  const VERSION="0.2.0";
+  const DAYS_PER_YEAR=365.2425;
+  const GROUPS=Object.freeze([
+    {id:"gut",name:"Darmepithel",short:"Darm",color:"#6fe2b4",count:22,kind:"cell",meanLifeDays:4.5,rateLabel:"wenige Tage",status:"MODEL·approx",note:"Didaktischer Mittelwert 4,5 Tage; reale Zelltypen und Darmabschnitte unterscheiden sich."},
+    {id:"blood",name:"Rote Blutkörperchen",short:"Blut",color:"#ff8585",count:22,kind:"cell",meanLifeDays:120,rateLabel:"ca. 120 Tage",status:"SOURCE·approx",note:"Rund 3–4 Monate Lebensdauer als Lehrwert."},
+    {id:"fat",name:"Fettzellen",short:"Fett",color:"#ffc76e",count:18,kind:"cell",annualRate:.10,rateLabel:"ca. 10 % / Jahr",status:"SOURCE",note:"Erwachsene Gesamtzahl bleibt im Mittel relativ stabil; etwa ein Zehntel wird jährlich ersetzt."},
+    {id:"heart",name:"Herzmuskelzellen",short:"Herzmuskel",color:"#ff9b72",count:16,kind:"cell",annualRate:.01,rateLabel:"ca. 1 % / Jahr (junges Erw.)",status:"SOURCE·age-dependent",note:"Etwa 1 % jährlich bei jungen Erwachsenen; die Rate nimmt mit dem Alter ab. Dieses Modell hält den jungen Erwachsenen-Basiswert konstant."},
+    {id:"cortex",name:"Neokortikale Neuronen",short:"Kortex",color:"#83c8ff",count:16,kind:"cell",annualRate:0,rateLabel:"kein nachweisbarer Austausch",status:"SOURCE·adult",note:"Die hier gezeigte adulte Kortex-Neuronenpopulation wird im Standardmodell nicht erneuert; Stützzellen sind eine andere Population."},
+    {id:"oligo",name:"Oligodendrozyten",short:"Oligo",color:"#c5a5ff",count:14,kind:"cell",annualRate:1/300,rateLabel:"ca. 1 von 300 / Jahr",status:"SOURCE",note:"Zellpopulation sehr langlebig; jährliche Erneuerung ungefähr 1/300."},
+    {id:"myelin",name:"Myelin-Komponenten",short:"Myelin",color:"#8be2ff",count:14,kind:"component",qualitative:"high",rateLabel:"hoher Austausch · Rate offen",status:"SOURCE·qualitative",note:"Myelin wird dynamisch erneuert, obwohl die produzierenden Zellen meist bleiben. Keine numerische Rate im Transkript angegeben; deshalb nur qualitative Darstellung."},
+    {id:"lens",name:"Linsenkern-Kristalline",short:"Linse",color:"#e7e4ff",count:10,kind:"component",annualRate:0,rateLabel:"sehr persistent",status:"SOURCE·core",note:"Kernproteine werden überwiegend früh im Leben angelegt und kaum ersetzt. Nicht auf alle löslichen Linsenproteine verallgemeinern."},
+    {id:"tendon",name:"Achillessehnen-Kern",short:"Sehne",color:"#d7c6a5",count:10,kind:"component",annualRate:0,rateLabel:"nahezu kein Austausch",status:"SOURCE·core",note:"Der zentrale Sehnenbereich wird nach dem Wachstum kaum erneuert; Muskelgewebe daneben verhält sich anders."},
+    {id:"cartilage",name:"Gelenkknorpel-Kollagen",short:"Knorpel",color:"#a8c1ad",count:10,kind:"component",annualRate:0,rateLabel:"nahezu kein Austausch",status:"SOURCE·core",note:"Zentrales Knorpelkollagen wird nach dem Skelettwachstum praktisch kaum erneuert."}
+  ]);
+  const POSITIONS={gut:{x:-62,y:15,z:12},blood:{x:0,y:-4,z:0},fat:{x:-34,y:-55,z:-10},heart:{x:18,y:8,z:6},cortex:{x:10,y:63,z:4},oligo:{x:42,y:54,z:-8},myelin:{x:62,y:42,z:10},lens:{x:8,y:92,z:14},tendon:{x:60,y:-40,z:-12},cartilage:{x:-8,y:-86,z:2}};
+  function clone(v){return JSON.parse(JSON.stringify(v));}
+  function rng(seed){let x=(Number(seed)>>>0)||1;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296;};}
+  function create(seed=42042){
+    const random=rng(seed),groups=GROUPS.map(g=>({...clone(g),center:clone(POSITIONS[g.id]),cells:Array.from({length:g.count},(_,i)=>({id:`${g.id}-${String(i+1).padStart(3,"0")}`,ageDays:Math.round(random()*Math.max(1,g.meanLifeDays||DAYS_PER_YEAR*12)),generation:0}))}));
+    const world={schemaVersion:"matrixgame.life-flow.world/0.2.0",version:VERSION,seed,tick:0,elapsedDays:0,groups,events:[],nextCellSerial:1000,xp:0,questCompleted:false,hippocampusScenario:"OPEN_DEBATED_NOT_SIMULATED"};
+    event(world,"WORLD_CREATED","Life-Flow-Modell initialisiert",{seed,representativeObjects:groups.reduce((n,g)=>n+g.cells.length,0)});
+    return world;
+  }
+  function event(world,type,summary,data={}){const e={id:`lf-${String(world.events.length+1).padStart(5,"0")}`,tick:world.tick,day:world.elapsedDays,type,epistemicStatus:"MODEL",summary,data:clone(data)};world.events.push(e);return e;}
+  function replacementProbability(group,days){
+    if(group.meanLifeDays>0)return 1-Math.exp(-days/group.meanLifeDays);
+    if(Number.isFinite(group.annualRate)&&group.annualRate>0)return 1-Math.pow(1-group.annualRate,days/DAYS_PER_YEAR);
+    if(group.qualitative==="high")return 0; // qualitative flow is visualized, not assigned an invented numerical rate
+    return 0;
+  }
+  function step(input,days=1){
+    if(!Number.isFinite(days)||days<=0||days>3650)throw new Error("Step must be 0 < days <= 3650.");
+    const w=clone(input),random=rng((w.seed+1)^(w.tick*2654435761));
+    w.tick++;w.elapsedDays+=days;
+    const replaced=[];
+    for(const g of w.groups){
+      const p=replacementProbability(g,days);
+      for(let i=0;i<g.cells.length;i++){
+        const c=g.cells[i];c.ageDays+=days;
+        if(p>0&&random()<p){
+          const old={id:c.id,ageDays:Number(c.ageDays.toFixed(2))};
+          const newId=`${g.id}-${String(w.nextCellSerial++).padStart(4,"0")}`;
+          g.cells[i]={id:newId,ageDays:0,generation:c.generation+1};
+          replaced.push({groupId:g.id,oldCellId:old.id,newCellId:newId,ageDays:old.ageDays});
+        }
+      }
+    }
+    event(w,"TIME_STEP",`Simulationszeit +${days} Tage`,{days,replaced:replaced.length,groups:Object.fromEntries(w.groups.map(g=>[g.id,g.cells.length]))});
+    if(replaced.length)event(w,"CELL_RENEWAL",`${replaced.length} repräsentierte Objekte wurden ersetzt`,{replacements:replaced.slice(0,100)});
+    if(!w.questCompleted&&w.elapsedDays>=DAYS_PER_YEAR){w.questCompleted=true;w.xp+=100;event(w,"QUEST_COMPLETE","Quest abgeschlossen: Muster bleibt – Material wechselt",{xpAwarded:100,totalXp:w.xp});}
+    return w;
+  }
+  function stepMany(input,daysPerStep,count){let w=input;for(let i=0;i<count;i++)w=step(w,daysPerStep);return w;}
+  function groupMetrics(g){const replaced=g.cells.filter(c=>c.generation>0).length;return {id:g.id,name:g.name,count:g.cells.length,meanAgeDays:Number((g.cells.reduce((s,c)=>s+c.ageDays,0)/Math.max(1,g.cells.length)).toFixed(1)),replacedThisRun:replaced,rateLabel:g.rateLabel,status:g.status,kind:g.kind};}
+  function metrics(w){return {tick:w.tick,elapsedDays:Number(w.elapsedDays.toFixed(2)),elapsedYears:Number((w.elapsedDays/DAYS_PER_YEAR).toFixed(2)),representedObjects:w.groups.reduce((n,g)=>n+g.cells.length,0),replacements:w.groups.reduce((n,g)=>n+g.cells.filter(c=>c.generation>0).length,0),xp:w.xp,groups:w.groups.map(groupMetrics)};}
+  function validate(w){if(w.schemaVersion!=="matrixgame.life-flow.world/0.2.0"||!Array.isArray(w.groups)||!Array.isArray(w.events))throw new Error("Invalid Life-Flow world");for(const g of w.groups){if(g.cells.length!==g.count)throw new Error(`Population invariant failed for ${g.id}`);}return true;}
+  function exportJSONL(w){return w.events.map(e=>JSON.stringify({schemaVersion:"matrixgame.life-flow.event/0.2.0",seed:w.seed,...e})).join("\n")+"\n";}
+  return Object.freeze({VERSION,DAYS_PER_YEAR,GROUPS,create,step,stepMany,replacementProbability,metrics,validate,exportJSONL,clone});
+});
+
+</script>
+<script>
+/* Embedded source: app.js */
+window.addEventListener('error',function(e){const b=document.getElementById('fatalError'),d=document.getElementById('fatalErrorText');if(b&&d){b.style.display='block';d.textContent=(e.message||'Unbekannter JS-Fehler')+' · '+(e.filename||'')+':'+(e.lineno||'');}});
+(() => {
+  'use strict';
+  const M=window.MatrixgameLife3D, P=window.MatrixgameInfinityZoom3D, F=window.MatrixgameLifeFlow;
+  if(!M||!P||!F) throw new Error('Engine oder Infinity-Zoom-Adapter fehlt.');
+  const $=id=>document.getElementById(id);
+  const canvas=$('scene'),ctx=canvas.getContext('2d');
+  let mode='embryo', embryo=M.createWorld({seed:42042,stageId:'four-cell'}), flow=F.create(42042);
+  let camera=P.camera(), selectedId=embryo.cells[0]?.id||null, selectedGroupId='gut';
+  let view={width:800,height:600,dpr:1},drag=null,last=null,dragStart=null,playTimer=null;
+  const stageNames={zygote:'Zygote', 'two-cell':'2 Zellen','four-cell':'4 Zellen · Tetraeder','eight-cell':'8 Zellen',morula:'Morula',blastocyst:'Blastozyste'};
+  const stageIds=M.STAGES.map(s=>s.id);
+  const colors={uncommitted:'#60d7ff',outer_candidate:'#4ee0b6',inner_candidate:'#ffcf73',trophectoderm:'#00dc8b',epiblast:'#e9a35a',primitive_endoderm:'#c39aff'};
+  let xpToastShown=false;
+  function download(name,text,type='application/json'){
+    const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+  }
+  function stageButtons(){
+    $('stages').innerHTML='';
+    M.STAGES.forEach(s=>{const b=document.createElement('button');b.className='stage-btn'+(embryo.stageId===s.id?' active':'');b.innerHTML=`<b>${s.label}</b><span>${s.expectedCells} Modellobjekte</span>`;b.onclick=()=>{stopPlay();embryo=M.setStage(embryo,s.id);selectedId=embryo.cells[0]?.id||null;camera=P.fit(camera,'embryo');render();};$('stages').appendChild(b);});
+  }
+  function groupButtons(){
+    $('groups').innerHTML='';
+    flow.groups.forEach(g=>{const b=document.createElement('button');b.className='group-btn'+(selectedGroupId===g.id?' active':'');b.innerHTML=`<span class="swatch" style="background:${g.color}"></span><span><b>${g.short}</b><small>${g.rateLabel}</small></span>`;b.onclick=()=>focusGroup(g.id);$('groups').appendChild(b);});
+  }
+  function focusGroup(id){
+    selectedGroupId=id;const g=flow.groups.find(x=>x.id===id);if(!g)return;
+    camera={...camera,target:{...g.center},zoomPower:Math.max(camera.zoomPower,1.3)};groupButtons();render();
+  }
+  function activeEmbryoCell(){return embryo.cells.find(c=>c.id===selectedId)||null;}
+  function activeFlowGroup(){return flow.groups.find(g=>g.id===selectedGroupId)||flow.groups[0];}
+  function canvasResize(){const r=canvas.getBoundingClientRect(),dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));view={width:Math.max(1,r.width),height:Math.max(1,r.height),dpr};canvas.width=Math.floor(view.width*dpr);canvas.height=Math.floor(view.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
+  function project(p,r=0){return P.project(p,camera,view,r);}
+  function background(){
+    const g=ctx.createRadialGradient(view.width*.52,view.height*.43,20,view.width*.52,view.height*.5,Math.max(view.width,view.height));g.addColorStop(0,'#102b21');g.addColorStop(1,'#04100c');ctx.fillStyle=g;ctx.fillRect(0,0,view.width,view.height);
+  }
+  function drawGrid(){
+    ctx.save();ctx.strokeStyle='rgba(87,180,139,.10)';ctx.lineWidth=1;
+    for(let i=-100;i<=100;i+=10){ctx.beginPath();let a=project({x:i,y:-45,z:-90}),b=project({x:i,y:-45,z:90});ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);a=project({x:-90,y:-45,z:i});b=project({x:90,y:-45,z:i});ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}ctx.restore();
+  }
+  function drawSphereWire(radius,color,alpha=.3){
+    ctx.save();ctx.strokeStyle=color;ctx.globalAlpha=alpha;ctx.lineWidth=1;ctx.setLineDash([5,6]);
+    for(let axis=0;axis<3;axis++){ctx.beginPath();for(let i=0;i<=100;i++){const a=i/100*Math.PI*2;let p;if(axis===0)p={x:0,y:radius*Math.cos(a),z:radius*Math.sin(a)};else if(axis===1)p={x:radius*Math.cos(a),y:0,z:radius*Math.sin(a)};else p={x:radius*Math.cos(a),y:radius*Math.sin(a),z:0};const q=project(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}ctx.stroke();}ctx.restore();
+  }
+  function drawCells(){
+    const arr=embryo.cells.map(c=>({cell:c,p:project(c.position,c.radius)})).sort((a,b)=>a.p.depth-b.p.depth);
+    for(const item of arr){const c=item.cell,p=item.p,r=Math.max(2,Math.abs(p.radius));ctx.save();
+      const g=ctx.createRadialGradient(p.x-r*.34,p.y-r*.4,Math.max(1,r*.05),p.x,p.y,r);const color=colors[c.lineage]||colors.uncommitted;g.addColorStop(0,'#f3fff9');g.addColorStop(.18,color);g.addColorStop(1,'#063b2a');ctx.fillStyle=g;ctx.strokeStyle='rgba(215,255,236,.65)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+      if(c.id===selectedId){ctx.strokeStyle='#fff4a8';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(p.x,p.y,r+4,0,Math.PI*2);ctx.stroke();}
+      if(camera.zoomPower<5&&r>8){ctx.fillStyle='#06150f';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText(c.id.split('-').slice(-1)[0],p.x,p.y+3);}ctx.restore();
+    }
+  }
+  function flowPoints(){
+    const pts=[];
+    for(const g of flow.groups){
+      const n=g.cells.length, golden=Math.PI*(3-Math.sqrt(5));
+      for(let i=0;i<n;i++){
+        const y=1-2*(i+.5)/n,r=Math.sqrt(Math.max(0,1-y*y)),a=golden*i;
+        const pos={x:g.center.x+Math.cos(a)*r*7.2,y:g.center.y+y*7.2,z:g.center.z+Math.sin(a)*r*7.2};
+        pts.push({id:g.cells[i].id,group:g,cell:g.cells[i],position:pos,radius:3.3});
+      }
+    }
+    return pts;
+  }
+  function drawFlow(){
+    drawGrid();drawSphereWire(125,'#62cfa3',.20);
+    const points=flowPoints(),byGroup=new Map();
+    for(const p of points){if(!byGroup.has(p.group.id))byGroup.set(p.group.id,[]);byGroup.get(p.group.id).push(p);}
+    for(const g of flow.groups){
+      const center=project(g.center,7),r=Math.max(8,project({x:g.center.x+13,y:g.center.y,z:g.center.z},7).x-center.x);
+      ctx.save();ctx.strokeStyle=g.color;ctx.globalAlpha=.35;ctx.lineWidth=1.1;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(center.x,center.y,Math.abs(r),0,Math.PI*2);ctx.stroke();ctx.restore();
+    }
+    for(const item of points){const p=project(item.position,item.radius),r=Math.max(2.5,Math.abs(p.radius));ctx.save();ctx.globalAlpha=.94;ctx.fillStyle=item.group.color;ctx.shadowColor=item.group.color;ctx.shadowBlur=6;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      if(item.cell.id===selectedId){ctx.strokeStyle='#fff5b2';ctx.lineWidth=2.3;ctx.beginPath();ctx.arc(p.x,p.y,r+4,0,Math.PI*2);ctx.stroke();}ctx.restore();
+    }
+    for(const g of flow.groups){const p=project(g.center,8);ctx.save();ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillStyle='#e7fff3';ctx.shadowColor='#04100c';ctx.shadowBlur=5;ctx.fillText(g.short,p.x,p.y-15);ctx.font='10px system-ui';ctx.fillStyle=g.color;ctx.fillText(g.rateLabel,p.x,p.y+2);ctx.restore();}
+    if(points.length===0)return;
+  }
+  function drawMacroLOD(){
+    const cx=view.width/2,cy=view.height/2;ctx.save();
+    const levels=[['ORGANISM',0],['ORGANE',1],['ZELLPOPULATION',2],['KOMPONENTEN',3]];
+    for(let i=0;i<4;i++){const r=75+i*52;ctx.strokeStyle=['#7fffc1','#69d9c5','#70bbef','#d0b1ff'][i];ctx.globalAlpha=.58-i*.09;ctx.lineWidth=1.5;ctx.setLineDash(i%2?[3,5]:[]);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#dfffee';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(levels[i][0],cx,cy-r+17);}
+    ctx.globalAlpha=1;ctx.fillStyle='#00dc8b';ctx.beginPath();ctx.arc(cx,cy,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#effff7';ctx.font='bold 14px system-ui';ctx.fillText(mode==='flow'?'MENSCHLICHER KÖRPER':'ENTWICKLUNG',cx,cy+164);
+    ctx.fillStyle='#a7caba';ctx.font='12px system-ui';ctx.fillText('Makro-LOD · Maßstab wechselt, Zoom läuft weiter',cx,cy+187);ctx.restore();
+  }
+  function drawMicroLOD(){
+    const cx=view.width/2,cy=view.height/2;ctx.save();
+    const circles=[['ZELLKONTEXT',150,'#6fe2b4'],['MEMBRAN / MATRIX',112,'#83c8ff'],['PROTEIN-KOMPONENTEN',74,'#c5a5ff'],['DNA / KOHLENSTOFF-MARKE',35,'#ffc76e']];
+    circles.forEach(([label,r,col],i)=>{ctx.strokeStyle=col;ctx.globalAlpha=.75-i*.1;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.fillStyle=col;ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(label,cx,cy-r+17);});
+    ctx.globalAlpha=1;ctx.fillStyle='#effff7';ctx.font='bold 13px system-ui';ctx.fillText('MIKRO-LOD · SCHEMATISCH',cx,cy+181);ctx.fillStyle='#a7caba';ctx.font='11px system-ui';ctx.fillText('Keine molekulare Messskala / keine Atomauflösung',cx,cy+201);ctx.restore();
+  }
+  function draw(){
+    if(!canvas.width)return;ctx.clearRect(0,0,view.width,view.height);background();
+    const lod=P.lodLevel(camera.zoomPower);
+    if(lod==='macro')drawMacroLOD();else if(lod==='micro')drawMicroLOD();else if(mode==='embryo'){drawGrid();drawSphereWire(embryo.geometry.zoneRadius,'#62cfa3',.40);drawSphereWire(embryo.geometry.zoneRadius*.67,'#3f9979',.14);drawCells();}else drawFlow();
+    const depth=P.formatDepth(camera.zoomPower);
+    $('cameraInfo').textContent=`Log-Zoom: ${depth} · LOD: ${lod.toUpperCase()} · Pan-Feinheit: ${P.worldUnitsPerPixel(camera).toExponential(2)} WU/px`;
+    $('zoomDepth').textContent=`2^${camera.zoomPower.toFixed(2)}`;
+  }
+  function updateInspector(){
+    if(mode==='embryo'){
+      const c=activeEmbryoCell(),m=M.geometryMetrics(embryo);$('objectCount').textContent=m.cellCount;$('replacementCount').textContent=m.contactCount;$('elapsed').textContent=embryo.tick;$('objectLabel').textContent='Zellen';$('flowMetricLabel').textContent='Kontakte';
+      $('inspector').textContent=c?`ID: ${c.id}\nEltern: ${c.parentIds.join(', ')||'—'}\nPosition: (${c.position.x.toFixed(2)}, ${c.position.y.toFixed(2)}, ${c.position.z.toFixed(2)})\nRadius: ${c.radius.toFixed(2)} Modell-Einheiten\nLineage: ${c.lineage}\nEpistemik: MODEL`:'Keine Zelle ausgewählt.';
+      $('canvasTitle').textContent=stageNames[embryo.stageId];
+      $('groupDetail').textContent='Die Embryo-Ansicht bleibt eine idealisierte Geometrie-Demonstration. Wechsle zu „Körperfluss“, um die unterschiedlichen Erneuerungszeiten zu simulieren.';
+      $('eventLog').textContent=embryo.events.slice(-7).reverse().map(e=>`T${e.tick} · ${e.type}\n${e.summary}`).join('\n\n');
+      $('timeLabel').textContent=`Modell-Tick ${embryo.tick}`;$('questStatus').textContent='Quest: Geometrie-Stadien erkunden';
+    }else{
+      const m=F.metrics(flow),g=activeFlowGroup();$('objectCount').textContent=m.representedObjects;$('replacementCount').textContent=m.replacements;$('elapsed').textContent=`${m.elapsedYears.toFixed(2)} J`;$('objectLabel').textContent='Objekte';$('flowMetricLabel').textContent='Ersetzungen';
+      $('inspector').textContent=g?`${g.name}\nTyp: ${g.kind==='cell'?'Zellpopulation':'Zellbestandteil'}\nPopulation: ${g.cells.length} repräsentative Objekte\nErneuerung: ${g.rateLabel}\nMittleres Objektalter: ${F.metrics(flow).groups.find(x=>x.id===g.id).meanAgeDays} Tage\nStatus: ${g.status}\n\n${g.note}`:'Wähle eine Zellgruppe.';
+      $('groupDetail').textContent=flow.groups.map(x=>`${x.short}: ${x.rateLabel}`).join('  ·  ');
+      $('eventLog').textContent=flow.events.slice(-8).reverse().map(e=>`T${e.tick} · Tag ${e.day.toFixed(1)} · ${e.type}\n${e.summary}`).join('\n\n');
+      $('timeLabel').textContent=`Tag ${m.elapsedDays.toFixed(0)} · Jahr ${m.elapsedYears.toFixed(2)} · Tick ${m.tick}`;
+      $('questStatus').textContent=flow.elapsedDays>=F.DAYS_PER_YEAR?'✓ Quest erfüllt: 1 Simulationsjahr · +100 XP':'Quest: Simuliere ein Jahr und beobachte den unterschiedlichen Austausch.';
+      $('xp').textContent=`${m.xp} XP`;
+    }
+  }
+  function render(){updateInspector();draw();}
+  function switchMode(next){stopPlay();mode=next;selectedId=null;
+    $('embryoControls').hidden=mode!=='embryo';$('flowControls').hidden=mode!=='flow';$('embryoTab').classList.toggle('active',mode==='embryo');$('flowTab').classList.toggle('active',mode==='flow');
+    $('canvasTitle').textContent=mode==='embryo'?stageNames[embryo.stageId]:'Körperfluss · Zellpopulationen und persistente Komponenten';
+    camera=P.fit(camera,mode);if(mode==='flow'){selectedGroupId='gut';groupButtons();}stageButtons();render();
+  }
+  function stopPlay(){if(playTimer){clearInterval(playTimer);playTimer=null;}$('play').textContent='▶ Start';$('play').classList.remove('active');}
+  function stepTime(days){flow=F.step(flow,days);if(flow.questCompleted&&!xpToastShown){xpToastShown=true;$('toast').textContent='Quest abgeschlossen · +100 XP';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600);}render();}
+  function startPlay(){if(playTimer){stopPlay();return;}if(mode!=='flow')switchMode('flow');$('play').textContent='Ⅱ Pause';$('play').classList.add('active');playTimer=setInterval(()=>{const speed=Number($('speed').value)||1,days=Number($('stepSize').value)||1;for(let i=0;i<speed;i++)stepTime(days);},550);}
+  function canvasPoint(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);last=canvasPoint(e);dragStart={...last};drag={pan:e.button===2||e.button===1||e.shiftKey};});
+  canvas.addEventListener('pointermove',e=>{if(!drag||!last)return;const p=canvasPoint(e),dx=p.x-last.x,dy=p.y-last.y;camera=drag.pan?P.pan(camera,dx,dy):P.orbit(camera,dx,dy);last=p;draw();});
+  canvas.addEventListener('pointerup',e=>{if(drag&&dragStart){const end=canvasPoint(e),moved=Math.hypot(end.x-dragStart.x,end.y-dragStart.y);if(moved<5&&!drag.pan&&P.lodLevel(camera.zoomPower)==='world'){
+      if(mode==='embryo'){const items=embryo.cells.map(c=>({id:c.id,position:c.position,radius:c.radius})),hit=P.pick(items,end,camera,view);if(hit)selectedId=hit.id;}
+      else{const hit=P.pick(flowPoints(),end,camera,view);if(hit){selectedId=hit.id;selectedGroupId=hit.group.id;groupButtons();}}
+      render();}}drag=null;last=null;dragStart=null;});
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());
+  canvas.addEventListener('wheel',e=>{e.preventDefault();camera=P.zoomAt(camera,e.deltaY,canvasPoint(e),view);draw();},{passive:false});
+  $('embryoTab').onclick=()=>switchMode('embryo');$('flowTab').onclick=()=>switchMode('flow');
+  $('prev').onclick=()=>{stopPlay();embryo=M.nextStage(embryo,-1);selectedId=embryo.cells[0]?.id||null;stageButtons();render();};
+  $('next').onclick=()=>{stopPlay();embryo=M.nextStage(embryo,1);selectedId=embryo.cells[0]?.id||null;stageButtons();render();};
+  $('fit').onclick=()=>{camera=P.fit(camera,mode);draw();};
+  $('zoomIn').onclick=()=>{camera=P.zoomBy(camera,.5);draw();};$('zoomOut').onclick=()=>{camera=P.zoomBy(camera,-.5);draw();};
+  $('panLeft').onclick=()=>{camera=P.panByWorld(camera,-P.worldUnitsPerPixel(camera)*50,0);draw();};$('panRight').onclick=()=>{camera=P.panByWorld(camera,P.worldUnitsPerPixel(camera)*50,0);draw();};$('panUp').onclick=()=>{camera=P.panByWorld(camera,0,P.worldUnitsPerPixel(camera)*50);draw();};$('panDown').onclick=()=>{camera=P.panByWorld(camera,0,-P.worldUnitsPerPixel(camera)*50);draw();};
+  $('stepEmbryo').onclick=()=>{embryo=M.mechanicsStep(embryo);render();};$('stepFlow').onclick=()=>stepTime(Number($('stepSize').value));
+  $('stepDay').onclick=()=>stepTime(1);$('stepWeek').onclick=()=>stepTime(7);$('stepMonth').onclick=()=>stepTime(30);$('stepYear').onclick=()=>stepTime(F.DAYS_PER_YEAR);
+  $('play').onclick=startPlay;$('resetFlow').onclick=()=>{stopPlay();flow=F.create(flow.seed);selectedGroupId='gut';xpToastShown=false;groupButtons();render();};
+  $('relax').onclick=()=>{embryo=M.relax(embryo,12);render();};$('removeCell').onclick=()=>{const c=activeEmbryoCell();if(!c)return;embryo=M.removeCell(embryo,c.id);selectedId=embryo.cells[0]?.id||null;render();};$('resetEmbryo').onclick=()=>{embryo=M.createWorld({seed:embryo.seed,stageId:embryo.stageId});selectedId=embryo.cells[0]?.id||null;render();};
+  $('export').onclick=()=>download('matrixgame-life-flow-world-v0.2.0.json',JSON.stringify({schemaVersion:'matrixgame.life-flow-and-life3d/0.2.0',mode,embryo,flow,camera},null,2));
+  $('exportEvents').onclick=()=>download('matrixgame-life-flow-events-v0.2.0.jsonl',F.exportJSONL(flow),'application/x-ndjson');
+  $('buildHandoff').onclick=()=>{$('handoff').value=`MATRIXGAME LIFE FLOW / INFINITY ZOOM HANDOFF · v0.2.0\n\nMode: ${mode}\nFlow tick: ${flow.tick}\nElapsed days: ${flow.elapsedDays.toFixed(2)}\nGroups: ${flow.groups.length}\nXP: ${flow.xp}\nCamera zoomPower: ${camera.zoomPower}\nLOD: ${P.lodLevel(camera.zoomPower)}\n\nCore: logarithmic zoomPower without a min/max stop; pan step is inverse to zoom depth.\nCore loop: Observation → decide → Action → Resource update → Feedback → learn.\nModel boundary: representative synthetic objects only; not a medical model.\nHippocampal neurogenesis: OPEN / debated; excluded from baseline.\nMyelin component turnover: qualitative, no invented numeric rate.\n\nExport events as JSONL for reproducible inspection.`;};
+  $('speak').onclick=()=>{if(!('speechSynthesis'in window))return;const text=mode==='flow'?`Körperfluss. ${flow.groups.map(g=>g.name+': '+g.rateLabel).join('. ')}. Simulationszeit ${flow.elapsedDays.toFixed(0)} Tage.`:`Embryonalentwicklung. ${stageNames[embryo.stageId]}.` ;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.95;speechSynthesis.speak(u);};$('stopSpeak').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();};
+  window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)){const d=P.worldUnitsPerPixel(camera)*48;const v={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,d],ArrowDown:[0,-d]}[e.key];camera=P.panByWorld(camera,v[0],v[1]);draw();e.preventDefault();}});
+  window.addEventListener('resize',canvasResize);
+  ['repulsion','adhesion','damping'].forEach(id=>$(id).addEventListener('input',e=>{embryo=M.setParameter(embryo,id,Number(e.target.value));$(id+'Val').textContent=Number(e.target.value).toFixed(2);render();}));
+  groupButtons();stageButtons();render();canvasResize();
+  window.MatrixgameLifeFlowApp={getState:()=>({mode,embryo,flow,camera}),stepTime,stopPlay,switchMode};
+})();
+
+</script>
+</body></html>

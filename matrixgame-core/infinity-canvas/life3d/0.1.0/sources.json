@@ -1,0 +1,11 @@
+{
+ "schema_version":"matrixgame.life3d.sources/0.1.0",
+ "snapshot_date":"2027-01-02",
+ "items":[
+  {"id":"OMNI-FIRST-FOUR-CELLS","kind":"video","title":"The First Four Cells That Made You","url":"https://www.youtube.com/watch?v=vqB9kE8pytk","publisher":"OMNI · @Omniautica","status":"user_supplied_transcript","epistemic":"SOURCE_REPORT","notes":"Automatic speech recognition contains errors; narrative source, not a primary study."},
+  {"id":"VAN-DE-VELDE-2008","kind":"primary-paper","title":"The four blastomeres of a 4-cell stage human embryo are able to develop individually into blastocysts with inner cell mass and trophectoderm","url":"https://pubmed.ncbi.nlm.nih.gov/18503052/","doi":"10.1093/humrep/den190","status":"abstract_checked","epistemic":"SOURCE_LINKED","notes":"Six four-cell embryos; 12 blastocysts in vitro; the four cells of one embryo individually formed blastocysts. Not a test of development into a person."},
+  {"id":"TETRAHEDRAL-2014","kind":"primary-paper","title":"Developmental capacity and pregnancy rate of tetrahedral- versus non-tetrahedral-shaped 4-cell stage human embryos","url":"https://pubmed.ncbi.nlm.nih.gov/24522985/","doi":"10.1007/s10815-014-0221-4","status":"abstract_checked","epistemic":"SOURCE_LINKED","notes":"3,546 embryos; 2,803 (79%) tetrahedral; early development correlation, no significant clinical pregnancy-rate difference after selected transfers."},
+  {"id":"HUMAN-CELL-ATLAS-2016","kind":"primary-paper","title":"Single-Cell RNA-Seq Reveals Lineage and X Chromosome Dynamics in Human Preimplantation Embryos","url":"https://pubmed.ncbi.nlm.nih.gov/27062923/","doi":"10.1016/j.cell.2016.03.023","status":"abstract_checked","epistemic":"SOURCE_LINKED","notes":"1,529 cells from 88 embryos; intermediate co-expression followed by TE, epiblast and primitive endoderm lineages."},
+  {"id":"NATURE-TE-2020","kind":"primary-paper","title":"Initiation of a conserved trophectoderm program in human, cow and mouse embryos","url":"https://www.nature.com/articles/s41586-020-2759-x","doi":"10.1038/s41586-020-2759-x","status":"abstract_checked","epistemic":"SOURCE_LINKED","notes":"Outer-cell polarity, aPKC, Hippo effectors and GATA3; species scope remains explicit."}
+ ]
+}
