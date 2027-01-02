@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const P=require('../web/infinity-zoom-3d-adapter-v0.1.js');
+const P=require('../infinity-zoom-3d-adapter.js');
 const cam=P.camera(),vp={width:800,height:600};
 const p=P.project({x:0,y:0,z:0},cam,vp,5);assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.radius>0);
 const moved=P.project({x:20,y:0,z:0},cam,vp,5);assert.notEqual(moved.x,p.x);
