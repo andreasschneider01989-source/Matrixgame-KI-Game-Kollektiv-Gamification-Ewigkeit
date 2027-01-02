@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const M=require('../web/life3d-engine-v0.1.js');
+const M=require('../life3d-engine.js');
 const w1=M.createWorld({seed:42042,stageId:'four-cell'}),w2=M.createWorld({seed:42042,stageId:'four-cell'});
 assert.deepEqual(w1,w2); assert.equal(M.validateWorld(w1),true); assert.equal(w1.cells.length,4);
 const radii=w1.cells.map(c=>c.radius); assert.ok(radii.every(r=>Math.abs(r-radii[0])<1e-10));
